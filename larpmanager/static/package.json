@@ -6,7 +6,7 @@
     "@tholman/intense-images": "1.x",
     "chart.js": "4.x",
     "chartjs-adapter-date-fns": "3.x",
-    "chartjs-plugin-zoom": "2.x",
+    "chartjs-plugin-zoom": "3.x",
     "datatables.net-buttons": "3.2.6",
     "datatables.net-buttons-dt": "3.2.6",
     "datatables.net-columncontrol": "1.2.1",
