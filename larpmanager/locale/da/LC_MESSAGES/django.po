@@ -5954,9 +5954,6 @@ msgstr "Indtast en gyldig numerisk værdi"
 msgid "Event context not available"
 msgstr "Eventkontekst er ikke tilgængelig"
 
-msgid "Extras in first installment"
-msgstr "Ekstraudgifter i første rate"
-
 #, python-format
 msgid "Feature %(name)s activated!"
 msgstr "Funktion %(name)s aktiveret!"
@@ -6730,6 +6727,9 @@ msgstr "Opdag spillets fraktioner"
 
 msgid "Do you want to tell us something?"
 msgstr "Vil du fortælle os noget?"
+
+msgid "Installments on ticket price only"
+msgstr "Afdrag gælder kun billetprisen"
 
 msgid "Is it selectable by participants?"
 msgstr "Kan den vælges af deltagere?"
@@ -16314,13 +16314,13 @@ msgstr ""
 "referencenummer for at se karakterens navn."
 
 msgid ""
-"If enabled, the voluntary donation and the price of the options chosen in "
-"the registration form are added to the first fixed installment, instead of "
-"being left for the final installment."
+"If enabled, the fixed installments apply only to the ticket price; the "
+"voluntary donation and the price of the options chosen in the registration "
+"form are added to the first installment."
 msgstr ""
-"Hvis denne funktion er aktiveret, lægges det frivillige bidrag og prisen for"
-" de valgmuligheder, der er angivet i tilmeldingsformularen, til den første "
-"faste rate i stedet for at blive overført til den sidste rate."
+"Hvis denne funktion er aktiveret, gælder de faste afdrag kun billetprisen; "
+"det frivillige bidrag og prisen på de valgmuligheder, der er angivet i "
+"tilmeldingsformularen, lægges oven i det første afdrag."
 
 msgid ""
 "The following items will have their quantities reduced based on the "

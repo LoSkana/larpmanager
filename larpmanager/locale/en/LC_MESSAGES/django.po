@@ -1981,13 +1981,13 @@ msgid ""
 "received."
 msgstr ""
 
-msgid "Extras in first installment"
+msgid "Installments on ticket price only"
 msgstr ""
 
 msgid ""
-"If enabled, the voluntary donation and the price of the options chosen in "
-"the registration form are added to the first fixed installment, instead of "
-"being left for the final installment."
+"If enabled, the fixed installments apply only to the ticket price; the "
+"voluntary donation and the price of the options chosen in the registration "
+"form are added to the first installment."
 msgstr ""
 
 msgid "Disable Tokens"

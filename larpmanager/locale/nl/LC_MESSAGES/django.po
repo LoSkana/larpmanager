@@ -5954,9 +5954,6 @@ msgstr "Voer een geldige numerieke waarde in"
 msgid "Event context not available"
 msgstr "Gebeurteniscontext niet beschikbaar"
 
-msgid "Extras in first installment"
-msgstr "Extra's in de eerste termijn"
-
 #, python-format
 msgid "Feature %(name)s activated!"
 msgstr "Functie %(name)s geactiveerd!"
@@ -6730,6 +6727,9 @@ msgstr "Ontdek de facties in het spel"
 
 msgid "Do you want to tell us something?"
 msgstr "Wil je ons iets vertellen?"
+
+msgid "Installments on ticket price only"
+msgstr "Termijnen gelden alleen voor de ticketprijs"
 
 msgid "Is it selectable by participants?"
 msgstr "Is het selecteerbaar door deelnemers?"
@@ -16703,14 +16703,13 @@ msgstr ""
 "referentienummer selecteren om de naam van het personage te zien."
 
 msgid ""
-"If enabled, the voluntary donation and the price of the options chosen in "
-"the registration form are added to the first fixed installment, instead of "
-"being left for the final installment."
+"If enabled, the fixed installments apply only to the ticket price; the "
+"voluntary donation and the price of the options chosen in the registration "
+"form are added to the first installment."
 msgstr ""
-"Als deze optie is ingeschakeld, worden de vrijwillige donatie en de prijs "
-"van de opties die je in het registratieformulier hebt gekozen, bij de eerste"
-" vaste termijn opgeteld, in plaats van dat ze bij de laatste termijn worden "
-"meegerekend."
+"Als deze optie is ingeschakeld, gelden de vaste termijnen alleen voor de "
+"ticketprijs; de vrijwillige donatie en de prijs van de opties die je in het "
+"registratieformulier hebt gekozen, worden bij de eerste termijn opgeteld."
 
 msgid ""
 "The following items will have their quantities reduced based on the "

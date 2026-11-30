@@ -5954,9 +5954,6 @@ msgstr "Syötä kelvollinen numeerinen arvo"
 msgid "Event context not available"
 msgstr "Tapahtumakonteksti ei ole käytettävissä"
 
-msgid "Extras in first installment"
-msgstr "Lisäpalvelut ensimmäisessä erässä"
-
 #, python-format
 msgid "Feature %(name)s activated!"
 msgstr "Ominaisuus %(name)s aktivoitu!"
@@ -6730,6 +6727,9 @@ msgstr "Tutustu pelin ryhmittymiin"
 
 msgid "Do you want to tell us something?"
 msgstr "Haluatko kertoa meille jotain?"
+
+msgid "Installments on ticket price only"
+msgstr "Maksuerät koskevat ainoastaan lipun hintaa"
 
 msgid "Is it selectable by participants?"
 msgstr "Voivatko osallistujat valita sen?"
@@ -16401,14 +16401,13 @@ msgstr ""
 "nimen."
 
 msgid ""
-"If enabled, the voluntary donation and the price of the options chosen in "
-"the registration form are added to the first fixed installment, instead of "
-"being left for the final installment."
+"If enabled, the fixed installments apply only to the ticket price; the "
+"voluntary donation and the price of the options chosen in the registration "
+"form are added to the first installment."
 msgstr ""
-"Jos tämä toiminto on käytössä, vapaaehtoinen lahjoitus ja "
-"rekisteröitymislomakkeessa valittujen vaihtoehtojen hinta lisätään "
-"ensimmäiseen kiinteään erään sen sijaan, että ne jätettäisiin viimeiseen "
-"erään."
+"Jos tämä toiminto on käytössä, kiinteät erät koskevat vain lipun hintaa; "
+"vapaaehtoinen lahjoitus ja ilmoittautumislomakkeessa valittujen "
+"vaihtoehtojen hinta lisätään ensimmäiseen erään."
 
 msgid ""
 "The following items will have their quantities reduced based on the "

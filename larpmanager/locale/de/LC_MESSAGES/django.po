@@ -5954,9 +5954,6 @@ msgstr "Gib einen gültigen numerischen Wert ein"
 msgid "Event context not available"
 msgstr "Ereigniskontext nicht verfügbar"
 
-msgid "Extras in first installment"
-msgstr "Extras in der ersten Rate"
-
 #, python-format
 msgid "Feature %(name)s activated!"
 msgstr "Funktion %(name)s aktiviert!"
@@ -6730,6 +6727,9 @@ msgstr "Entdecke die Fraktionen des Spiels"
 
 msgid "Do you want to tell us something?"
 msgstr "Möchtest du uns etwas sagen?"
+
+msgid "Installments on ticket price only"
+msgstr "Ratenzahlung nur auf den Ticketpreis"
 
 msgid "Is it selectable by participants?"
 msgstr "Ist sie für die Teilnehmer auswählbar?"
@@ -16867,13 +16867,13 @@ msgstr ""
 "Charakters zu sehen."
 
 msgid ""
-"If enabled, the voluntary donation and the price of the options chosen in "
-"the registration form are added to the first fixed installment, instead of "
-"being left for the final installment."
+"If enabled, the fixed installments apply only to the ticket price; the "
+"voluntary donation and the price of the options chosen in the registration "
+"form are added to the first installment."
 msgstr ""
-"Wenn diese Option aktiviert ist, werden die freiwillige Spende und der Preis"
-" der im Anmeldeformular ausgewählten Optionen zur ersten festen Rate "
-"hinzugerechnet, anstatt sie für die letzte Rate aufzuheben."
+"Wenn diese Option aktiviert ist, gelten die festen Raten nur für den "
+"Ticketpreis; die freiwillige Spende und der Preis für die im Anmeldeformular"
+" ausgewählten Optionen werden zur ersten Rate hinzugerechnet."
 
 msgid ""
 "The following items will have their quantities reduced based on the "
