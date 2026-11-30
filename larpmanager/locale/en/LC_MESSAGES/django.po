@@ -62,6 +62,13 @@ msgid "Expected total income from participation fees selected by participants"
 msgstr ""
 
 #, python-format
+msgid ""
+"Installments apply to the ticket price only: your donation and chosen "
+"options (%(amount)s%(currency)s in total) are added to the first "
+"installment, or to the next one if you add them later."
+msgstr ""
+
+#, python-format
 msgid "Registration fee %(number)d of %(user)s per %(event)s"
 msgstr ""
 
@@ -6216,6 +6223,12 @@ msgstr ""
 msgid ""
 "Your registration will now be saved in provisional status. It will be "
 "confirmed when your ticket payment is received."
+msgstr ""
+
+msgid ""
+"Installments apply to the ticket price only: the donation and the price of "
+"the chosen options are added to the first installment, or to the next one if "
+"you add them later."
 msgstr ""
 
 msgid "Includes membership fee"
