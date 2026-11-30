@@ -26,6 +26,8 @@ from typing import Any
 from unittest.mock import patch
 
 import pytest
+from django.db import connection
+from django.test.utils import CaptureQueriesContext
 
 from larpmanager.accounting.base import round_to_nearest_cent
 from larpmanager.accounting.member import get_membership_fee_for_reg
@@ -41,6 +43,7 @@ from larpmanager.accounting.registration import (
     installment_check,
     quota_check,
     registration_payments_status,
+    update_registration_accounting,
 )
 from larpmanager.models.accounting import (
     AccountingItemDiscount,
@@ -1033,17 +1036,70 @@ class TestInstallmentExtrasFirst(BaseTestCase):
         self.assertEqual(registration.quota, Decimal("170.00"))
         self.assertEqual(registration.deadline, -1)
 
-    def test_extras_overdue_when_only_fixed_amount_paid(self) -> None:
-        """Test extras are still requested after the deadline when only the fixed amount was paid"""
+    def test_extras_wait_for_next_installment_when_fixed_amount_paid(self) -> None:
+        """Test extras added after paying an expired first installment wait for the next one"""
         registration = self._registration_with_extras()
-        self._installment(registration, amount=100, days=-1, order=1)
+        self._installment(registration, amount=100, days=-45, order=1)
         self._installment(registration, amount=0, days=60, order=2)
         registration.tot_payed = Decimal("100.00")
 
         installment_check(registration, alert=30, association_id=self.get_association().id)
 
-        self.assertEqual(registration.quota, Decimal("70.00"))
+        self.assertEqual(registration.quota, 0)
+        self.assertEqual(registration.deadline, 0)
+
+    def test_extras_wait_when_discounted_fixed_amount_paid(self) -> None:
+        """Test extras wait for the next installment when a discount lowered the fixed amount already paid"""
+        registration = self._registration_with_extras()
+        self._installment(registration, amount=300, days=-45, order=1)
+        self._installment(registration, amount=0, days=60, order=2)
+        # 20 of discount on the ticket: the first installment was paid with 280
+        registration.tot_iscr = Decimal("350.00")
+        registration.tot_payed = Decimal("280.00")
+
+        installment_check(registration, alert=30, association_id=self.get_association().id)
+
+        self.assertEqual(registration.quota, 0)
+        self.assertEqual(registration.deadline, 0)
+
+    def test_extras_overdue_when_fixed_amount_partly_paid(self) -> None:
+        """Test extras are overdue together with the unpaid part of an expired first installment"""
+        registration = self._registration_with_extras()
+        self._installment(registration, amount=100, days=-1, order=1)
+        self._installment(registration, amount=0, days=60, order=2)
+        registration.tot_payed = Decimal("50.00")
+
+        installment_check(registration, alert=30, association_id=self.get_association().id)
+
+        self.assertEqual(registration.quota, Decimal("120.00"))
         self.assertEqual(registration.deadline, -1)
+
+    def test_extras_overdue_when_all_outstanding_installment_expired(self) -> None:
+        """Test extras do not wait when an installment for all the outstanding amount has expired"""
+        registration = self._registration_with_extras()
+        self._installment(registration, amount=0, days=-5, order=1)
+        self._installment(registration, amount=100, days=60, order=2)
+        registration.tot_payed = Decimal("300.00")
+
+        installment_check(registration, alert=30, association_id=self.get_association().id)
+
+        self.assertEqual(registration.quota, Decimal("70.00"))
+        self.assertEqual(registration.deadline, -5)
+
+    @patch("larpmanager.accounting.registration.get_event_features")
+    def test_extras_reuse_options_and_configs_queries(self, mock_features: Any) -> None:
+        """Test registration accounting reads the options prices and the event configs only once"""
+        mock_features.return_value = {"payment": 1, "reg_installments": 1}
+        registration = self._registration_with_extras()
+        self._installment(registration, amount=100, days=10, order=1)
+
+        with CaptureQueriesContext(connection) as queries:
+            update_registration_accounting(registration)
+
+        self.assertEqual(registration.quota, Decimal("170.00"))
+        for model in (RegistrationChoice, EventConfig):
+            table = f'FROM "{model._meta.db_table}"'
+            self.assertEqual(sum(table in query["sql"] for query in queries), 1, model.__name__)
 
     def test_extras_due_when_first_deadline_is_today(self) -> None:
         """Test extras are due with a first installment expiring today"""
