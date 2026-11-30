@@ -3783,6 +3783,9 @@ msgstr "Förbjuden domän"
 msgid "Handout template"
 msgstr "Mall för handout"
 
+msgid "Hidden character"
+msgstr "Dold karaktär"
+
 msgid "Hide past events"
 msgstr "Dölj tidigare evenemang"
 

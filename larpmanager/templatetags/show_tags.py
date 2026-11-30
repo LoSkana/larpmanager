@@ -210,6 +210,11 @@ def tooltip_factions(character: dict[str, Any], context: dict, tooltip: str) -> 
     return tooltip
 
 
+def _replace_reference(text: str, reference: str, replacement: str) -> str:
+    """Replace a numbered reference (e.g. '@10') only where not followed by another digit (e.g. '@101')."""
+    return re.sub(re.escape(reference) + r"(?!\d)", lambda _match: replacement, text)
+
+
 @register.simple_tag(takes_context=True)
 def replace_chars(context: dict, text: str, limit: int = 200) -> str:
     """Template tag to replace character number references with names.
@@ -231,13 +236,13 @@ def replace_chars(context: dict, text: str, limit: int = 200) -> str:
             continue
         # Escape character name to prevent XSS when used in HTML contexts
         character_name = escape(context["chars"][character_number]["name"])
-        text = text.replace(f"#{character_number}", character_name)
-        text = text.replace(f"@{character_number}", character_name)
+        text = _replace_reference(text, f"#{character_number}", character_name)
+        text = _replace_reference(text, f"@{character_number}", character_name)
 
         first_name_parts = character_name.split()
         if first_name_parts:
             first_name = first_name_parts[0]
-            text = text.replace(f"^{character_number}", first_name)
+            text = _replace_reference(text, f"^{character_number}", first_name)
     return text[:limit]
 
 
@@ -316,7 +321,7 @@ def go_character(
             )
 
     # Replace search pattern with generated link/name
-    return text.replace(search_pattern, formatted_link)
+    return _replace_reference(text, search_pattern, formatted_link)
 
 
 def _remove_unimportant_prefix(text: str) -> str:
@@ -374,6 +379,60 @@ def _remove_unimportant_prefix(text: str) -> str:
     return text
 
 
+CHARACTER_REFERENCE_RE = re.compile(r"([#@^])(\d+)(?!\d)")
+
+
+def _get_hidden_characters(context: dict, run: Run) -> dict[int, tuple[str, str]]:
+    """Return number -> (name, uuid) of event characters missing from the context chars."""
+    if "hidden_chars" not in context:
+        visible_chars = context["chars"]
+        context["hidden_chars"] = {
+            number: (name, uuid)
+            for number, name, uuid in get_event_elements(run.event_id, Character, context=context).values_list(
+                "number", "name", "uuid"
+            )
+            if number not in visible_chars
+        }
+    return context["hidden_chars"]
+
+
+def _replace_hidden_characters(context: dict, text: str, run: Run) -> str:
+    """Replace references to hidden characters.
+
+    Organizer pages show the name linked to the character with a hidden marker,
+    other pages show a placeholder that does not reveal the character.
+    """
+    if "chars" not in context or not text:
+        return text
+
+    hidden_chars = _get_hidden_characters(context, run)
+    if not hidden_chars:
+        return text
+
+    is_orga_page = bool(context.get("orga_page"))
+
+    def _replace(match: re.Match[str]) -> str:
+        number = int(match.group(2))
+        if number not in hidden_chars:
+            return match.group(0)
+
+        if not is_orga_page:
+            return f"<span class='unknown_char'>[{escape(_('Unknown character'))}]</span>"
+
+        name, uuid = hidden_chars[number]
+        if match.group(1) == "^":
+            name_parts = name.split()
+            name = name_parts[0] if name_parts else name
+        character_url = reverse("orga_characters_view", args=[run.get_slug(), uuid])
+        hidden_label = escape(_("Hidden character"))
+        return (
+            f"<a class='hidden_char' href='{escape(character_url)}' title='{hidden_label}'>"
+            f"{escape(name)} <i class='fa-solid fa-eye-slash'></i></a>"
+        )
+
+    return CHARACTER_REFERENCE_RE.sub(_replace, text)
+
+
 @register.simple_tag(takes_context=True)
 def show_char(context: dict, element: dict | str | None, run: Run, include_tooltip: int) -> str:
     """Template tag to process text and convert character references to links.
@@ -423,6 +482,9 @@ def show_char(context: dict, element: dict | str | None, run: Run, include_toolt
         text = go_character(
             context, f"^{character_number}", character_number, text, run, include_tooltip=include_tooltip, simple=True
         )
+
+    # References left are to characters not shown to players (hidden ones)
+    text = _replace_hidden_characters(context, text, run)
 
     # Clean up unimportant tags by removing $unimportant prefix and empty tags
     text = _remove_unimportant_prefix(text)
@@ -509,7 +571,7 @@ def go_trait(
         )
 
     # Replace search pattern with generated link/name
-    return text.replace(search, link)
+    return _replace_reference(text, search, link)
 
 
 @register.simple_tag(takes_context=True)

@@ -27,6 +27,18 @@
   line-height: 1;
 }
 
+.unknown_char {
+  color: gray;
+  font-style: italic;
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.hidden_char {
+  color: gray;
+  font-style: italic;
+}
+
 .show_char b {
   color: white;
 }

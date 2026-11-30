@@ -3783,6 +3783,9 @@ msgstr "Forbudt domæne"
 msgid "Handout template"
 msgstr "Handout-skabelon"
 
+msgid "Hidden character"
+msgstr "Skjult karakter"
+
 msgid "Hide past events"
 msgstr "Skjul tidligere events"
 

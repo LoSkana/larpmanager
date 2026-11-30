@@ -3783,6 +3783,9 @@ msgstr "Απαγορευμένος τομέας"
 msgid "Handout template"
 msgstr "Πρότυπο Handout"
 
+msgid "Hidden character"
+msgstr "Κρυφός χαρακτήρας"
+
 msgid "Hide past events"
 msgstr "Απόκρυψη προηγούμενων εκδηλώσεων"
 

@@ -3783,6 +3783,9 @@ msgstr "Domaine interdit"
 msgid "Handout template"
 msgstr "Modèle de handout"
 
+msgid "Hidden character"
+msgstr "Personnage caché"
+
 msgid "Hide past events"
 msgstr "Masquer les événements passés"
 

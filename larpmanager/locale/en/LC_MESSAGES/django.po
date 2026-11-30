@@ -12574,6 +12574,9 @@ msgstr ""
 msgid "No elements are currently available"
 msgstr ""
 
+msgid "Hidden character"
+msgstr ""
+
 msgid "Show available characters"
 msgstr ""
 

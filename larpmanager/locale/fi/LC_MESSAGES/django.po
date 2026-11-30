@@ -3783,6 +3783,9 @@ msgstr "Kielletty verkkotunnus"
 msgid "Handout template"
 msgstr "Handout-pohja"
 
+msgid "Hidden character"
+msgstr "Piilotettu hahmo"
+
 msgid "Hide past events"
 msgstr "Piilota menneet tapahtumat"
 
