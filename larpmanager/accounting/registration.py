@@ -33,7 +33,12 @@ from django.core.exceptions import ObjectDoesNotExist
 from django.db import models, transaction
 from django.utils import timezone
 
-from larpmanager.accounting.base import is_registration_provisional, round_to_nearest_cent
+from larpmanager.accounting.base import (
+    get_registration_extras,
+    get_registration_options_total,
+    is_registration_provisional,
+    round_to_nearest_cent,
+)
 from larpmanager.accounting.token_credit import handle_tokes_credits
 from larpmanager.cache.basic import get_run_association_id, get_run_basic_cache, get_run_event_id
 from larpmanager.cache.config import get_event_config
@@ -51,7 +56,6 @@ from larpmanager.models.accounting import (
 )
 from larpmanager.models.casting import AssignmentTrait
 from larpmanager.models.event import DevelopStatus, Run
-from larpmanager.models.form import BaseQuestionType, RegistrationChoice, RegistrationOption
 from larpmanager.models.member import Member, MembershipStatus, get_user_membership
 from larpmanager.models.registration import (
     Registration,
@@ -69,6 +73,8 @@ if TYPE_CHECKING:
     from datetime import date
 
     from django.db.models import QuerySet
+
+    from larpmanager.models.form import RegistrationOption
 
 logger = logging.getLogger(__name__)
 
@@ -105,7 +111,7 @@ def get_registration_iscr(registration: Registration) -> int:
         total_registration_fee += registration.pay_what
 
     # Add registration choice options (extras, meals, etc.)
-    registration.options_total = _get_registration_options_total(registration)
+    registration.options_total = get_registration_options_total(registration)
     total_registration_fee += registration.options_total
 
     # Apply discounts only for non-gifted registrations
@@ -319,20 +325,6 @@ def _calculate_installment_cumulative(installment_amount: float, current_cumulat
     if installment_amount:
         return min(current_cumulative + installment_amount, total)
     return total
-
-
-def _get_registration_options_total(registration: Registration) -> Decimal:
-    """Return the total price of the options chosen in the registration form."""
-    return RegistrationChoice.objects.filter(
-        registration=registration, question__typ__in=[BaseQuestionType.SINGLE, BaseQuestionType.MULTIPLE]
-    ).aggregate(total=models.Sum("option__price"))["total"] or Decimal(0)
-
-
-def get_registration_extras(registration: Registration) -> Decimal:
-    """Return the voluntary donation plus the price of the options chosen in the registration form."""
-    if not hasattr(registration, "options_total"):
-        registration.options_total = _get_registration_options_total(registration)
-    return max(Decimal(registration.pay_what or 0) + registration.options_total, Decimal(0))
 
 
 def _get_installment_extras(registration: Registration, event_id: int, context: dict | None) -> Decimal:

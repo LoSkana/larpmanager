@@ -28,6 +28,8 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from cryptography.fernet import Fernet, InvalidToken
+from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 from larpmanager.cache.basic import get_run_association_id, get_run_event_id
 from larpmanager.cache.config import get_association_config, get_event_config
@@ -38,6 +40,7 @@ from larpmanager.models.accounting import (
     AccountingItemTransaction,
     Collection,
 )
+from larpmanager.models.form import BaseQuestionType, RegistrationChoice
 from larpmanager.models.utils import get_payment_details_path
 from larpmanager.utils.larpmanager.tasks import notify_admins
 
@@ -82,6 +85,58 @@ def is_registration_provisional(
     # Check if payment feature is enabled and registration has outstanding balance
     # Registration is provisional if it has a positive total price but zero or negative payment
     return bool("payment" in features and instance.tot_iscr > 0 >= instance.tot_payed)
+
+
+def get_registration_options_total(registration: Registration) -> Decimal:
+    """Return the total price of the options chosen in the registration form."""
+    return RegistrationChoice.objects.filter(
+        registration=registration, question__typ__in=[BaseQuestionType.SINGLE, BaseQuestionType.MULTIPLE]
+    ).aggregate(total=models.Sum("option__price"))["total"] or Decimal(0)
+
+
+def get_registration_extras(registration: Registration) -> Decimal:
+    """Return the voluntary donation plus the price of the options chosen in the registration form."""
+    if not hasattr(registration, "options_total"):
+        registration.options_total = get_registration_options_total(registration)
+    return max(Decimal(registration.pay_what or 0) + registration.options_total, Decimal(0))
+
+
+def has_installment_extras(event_id: int, features: dict, context: dict | None = None) -> bool:
+    """Return True if the event adds donation and options to the first fixed installment."""
+    return bool(
+        "payment" in features
+        and "reg_installments" in features
+        and get_event_config(event_id, "payment_extras_first_installment", context=context)
+    )
+
+
+def get_installment_extras_note(
+    registration: Registration, features: dict, currency_symbol: str, context: dict | None = None
+) -> str:
+    """Return the text telling the player that donation and options are added to the first installment.
+
+    Args:
+        registration: Registration instance to check
+        features: Event features
+        currency_symbol: Currency symbol of the amount
+        context: Optional dict for common data
+
+    Returns:
+        str: Text to show, empty if nothing is added to the first installment
+
+    """
+    event_id = get_run_event_id(registration.run_id, context=context)
+    if not has_installment_extras(event_id, features, context):
+        return ""
+
+    extras = get_registration_extras(registration)
+    if not extras:
+        return ""
+
+    return _(
+        "Installments apply to the ticket price only: your donation and chosen options (%(amount)s%(currency)s in total) "
+        "are added to the first installment, or to the next one if you add them later."
+    ) % {"amount": _format_decimal(extras), "currency": currency_symbol}
 
 
 def get_payment_details(association: Association) -> dict:
