@@ -51,7 +51,7 @@ class Command(BaseCommand):
         if self.llm_agent:
             self.stdout.write(f"Using {self.llm_agent} agent for translations.")
         else:
-            self.translator = deepl.Translator(conf_settings.DEEPL_API_KEY)
+            self.translator = deepl.DeepLClient(conf_settings.DEEPL_API_KEY)
             self.stdout.write(str(self.translator.get_usage()))
 
         # Set target language mappings for translation
@@ -87,7 +87,7 @@ class Command(BaseCommand):
 
             # Normalize target language code and apply any mappings
             usage = self.translator.get_usage()
-            if usage.any_limit_reached:
+            if usage.any_character_limit_reached:
                 msg = "LIMIT EXCEEDED!"
                 raise DeepLLimitExceededError(msg)
             target_language = target_language.upper()
