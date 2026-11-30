@@ -67,14 +67,16 @@ window.jump_to = function(target) {
 // Show the shared <dialog id="lm-modal"> with given HTML content and CSS class.
 window.openLmModal = function(content, cssClass) {
     const dialog = document.getElementById('lm-modal');
+    const modalContent = document.getElementById('lm-modal-content');
     dialog.className = cssClass || 'popup';
-    document.getElementById('lm-modal-content').innerHTML =
+    modalContent.innerHTML =
         '<button class="modal-close-btn">&times;</button>' + content;
     dialog.querySelector('.modal-close-btn').addEventListener('click', function(e) {
         e.preventDefault();
         window.requestCloseLmModal();
     });
     dialog.showModal();
+    modalContent.scrollTop = 0;
 };
 
 // Esc on the shared modal goes through the unsaved edits check.
@@ -692,8 +694,6 @@ function initPopups() {
         el = $('#' + num).find('.popup_text.' + tp).first();
 
         window.openLmModal(el.html(), 'popup');
-
-        $('#lm-modal').scrollTop( 0 );
 
         return false;
     });
@@ -1412,7 +1412,6 @@ function post_popup() {
 
             window.openLmModal(res.v, 'popup');
 
-            $('#lm-modal').scrollTop( 0 );
             $('#lm-modal .hide').hide();
         });
 
