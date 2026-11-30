@@ -24,7 +24,6 @@ window.addEventListener('DOMContentLoaded', function() {
 
             window.openLmModal(res.v, 'popup');
 
-            $('#lm-modal').scrollTop( 0 );
             $('#lm-modal .hide').hide();
         });
 

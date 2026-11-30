@@ -135,7 +135,9 @@
     var row = byUuid[uuid];
     if (!row) return;
     renderDetail(document.getElementById("checkin_detail_content"), row);
-    document.getElementById("checkin_detail_popup").showModal();
+    var popup = document.getElementById("checkin_detail_popup");
+    popup.showModal();
+    popup.scrollTop = 0;
   }
 
   function loadQueue() {
