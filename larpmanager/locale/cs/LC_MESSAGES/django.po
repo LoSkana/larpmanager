@@ -2929,6 +2929,9 @@ msgstr "Není dokončeno"
 msgid "Not signed up"
 msgstr "Bez přihlášky"
 
+msgid "Not specified"
+msgstr "Neuvedeno"
+
 msgid "Number events"
 msgstr "Počet událostí"
 

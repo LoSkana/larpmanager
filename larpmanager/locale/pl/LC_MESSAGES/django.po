@@ -2929,6 +2929,9 @@ msgstr "Nieukończone"
 msgid "Not signed up"
 msgstr "Nie zapisano"
 
+msgid "Not specified"
+msgstr "Nie określono"
+
 msgid "Number events"
 msgstr "Liczba wydarzeń"
 

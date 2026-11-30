@@ -1181,6 +1181,9 @@ def exe_balance(request: HttpRequest) -> HttpResponse:
     for value, label in BalanceChoices.choices:
         context["expenditure"][value] = {"name": label, "value": 0}
 
+    # Bucket for expenses without a balance category
+    context["expenditure"][None] = {"name": _("Not specified"), "value": 0}
+
     # Aggregate approved personal expenses by balance category
     for el in (
         AccountingItemExpense.objects.filter(
@@ -1202,7 +1205,7 @@ def exe_balance(request: HttpRequest) -> HttpResponse:
     context["out"] = 0
     if tot:
         # Recalculate each category's value based on proportion of total reimbursed
-        for bl, _descr in BalanceChoices.choices:
+        for bl in context["expenditure"]:
             v = context["expenditure"][bl]["value"]
             # Resample value based on actual reimbursements issued
             v = (v / tot) * context["rimb"]
@@ -1223,6 +1226,10 @@ def exe_balance(request: HttpRequest) -> HttpResponse:
         bl = el["balance"]
         context["expenditure"][bl]["value"] += value
         context["out"] += value
+
+    # Hide the unspecified bucket when empty
+    if not context["expenditure"][None]["value"]:
+        del context["expenditure"][None]
 
     # Calculate final balance
     context["bal"] = context["in"] - context["out"]

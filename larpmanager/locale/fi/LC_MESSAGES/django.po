@@ -2929,6 +2929,9 @@ msgstr "Ei suoritettu"
 msgid "Not signed up"
 msgstr "Ei ilmoittautunut"
 
+msgid "Not specified"
+msgstr "Ei määritelty"
+
 msgid "Number events"
 msgstr "Tapahtumien lukumäärä"
 

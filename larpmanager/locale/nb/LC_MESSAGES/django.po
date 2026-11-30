@@ -2929,6 +2929,9 @@ msgstr "Ikke fullført"
 msgid "Not signed up"
 msgstr "Ikke påmeldt"
 
+msgid "Not specified"
+msgstr "Ikke spesifisert"
+
 msgid "Number events"
 msgstr "Antall arrangementer"
 

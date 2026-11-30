@@ -13828,6 +13828,9 @@ msgstr ""
 msgid "Remaining credits"
 msgstr ""
 
+msgid "Not specified"
+msgstr ""
+
 msgid "Verified payments!"
 msgstr ""
 

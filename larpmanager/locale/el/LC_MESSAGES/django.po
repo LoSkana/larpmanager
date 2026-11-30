@@ -2929,6 +2929,9 @@ msgstr "Δεν ολοκληρώθηκαν"
 msgid "Not signed up"
 msgstr "Χωρίς εγγραφή"
 
+msgid "Not specified"
+msgstr "Δεν έχει οριστεί"
+
 msgid "Number events"
 msgstr "Αριθμός εκδηλώσεων"
 
