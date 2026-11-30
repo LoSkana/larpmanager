@@ -360,11 +360,13 @@ def _writing_template(
         (template_name, column_keys, row_values_list)
 
     """
-    # Extract non-skipped fields and their corresponding example values
-    column_keys = [key for key, field_type in context["fields"].items() if field_type != "skip"]
-    example_values = [
-        value_mapping[field_type] for _field, field_type in context["fields"].items() if field_type != "skip"
+    # Extract importable fields and their corresponding example values (files cannot be uploaded via csv)
+    excluded_types = {"skip", WritingQuestionType.FILE}
+    template_fields = [
+        (key, field_type) for key, field_type in context["fields"].items() if field_type not in excluded_types
     ]
+    column_keys = [key for key, _field_type in template_fields]
+    example_values = [value_mapping.get(field_type, "") for _key, field_type in template_fields]
 
     # Add type-specific prefix fields based on writing type
     if context["writing_typ"] == QuestionApplicable.QUEST:
