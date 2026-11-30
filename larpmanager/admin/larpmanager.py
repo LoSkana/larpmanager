@@ -47,6 +47,7 @@ from larpmanager.models.larpmanager import (
     LarpManagerText,
     LarpManagerTicket,
     LarpManagerTutorial,
+    NewsletterStatus,
 )
 
 
@@ -235,9 +236,34 @@ class PublisherApiKeyAdmin(DefModelAdmin):
 
 @admin.register(LarpManagerNewsletter)
 class LarpManagerNewsletterAdmin(DefModelAdmin):
-    """Admin interface for PublisherApiKey model."""
+    """Admin interface for LarpManagerNewsletter model."""
 
     list_display = ("email", "status")
+    list_filter = ("status",)
+    search_fields = ("email",)
+    actions: ClassVar[list] = ["set_active", "set_non_active", "set_unsubscribed"]
+
+    def _set_status(self, request: HttpRequest, queryset: Any, status: str) -> None:
+        """Update the status of the selected recipients."""
+        updated = queryset.update(status=status)
+        self.message_user(
+            request, f"{updated} recipients set to {NewsletterStatus(status).label}.", level=messages.SUCCESS
+        )
+
+    @admin.action(description="Set status: Active")
+    def set_active(self, request: HttpRequest, queryset: Any) -> None:
+        """Set selected recipients as active."""
+        self._set_status(request, queryset, NewsletterStatus.ACTIVE)
+
+    @admin.action(description="Set status: Non active")
+    def set_non_active(self, request: HttpRequest, queryset: Any) -> None:
+        """Set selected recipients as non active."""
+        self._set_status(request, queryset, NewsletterStatus.NON_ACTIVE)
+
+    @admin.action(description="Set status: Unsubscribed")
+    def set_unsubscribed(self, request: HttpRequest, queryset: Any) -> None:
+        """Set selected recipients as unsubscribed."""
+        self._set_status(request, queryset, NewsletterStatus.UNSUBSCRIBED)
 
 
 @admin.register(LarpManagerPartner)
