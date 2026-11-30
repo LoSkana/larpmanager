@@ -22,9 +22,10 @@
 
 import pytest
 
+from larpmanager.models.form import QuestionApplicable, WritingQuestionType
 from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.utils.io.download import _get_column_names, _temp_csv_file
-from larpmanager.utils.io.template import _form_template
+from larpmanager.utils.io.template import TEMPLATE_VALUE_MAPPING, _form_template, _writing_template
 
 
 @pytest.mark.django_db(transaction=True)
@@ -62,3 +63,26 @@ class TestFormTemplateFunctions(BaseTestCase):
             self.assertEqual(len(headers), len(row))
         # Building the CSV must not raise (this reproduces the reported bug)
         _temp_csv_file(headers, rows)
+
+
+class TestWritingTemplateFunctions(BaseTestCase):
+    """Test cases for _writing_template field handling."""
+
+    def test_writing_template_skips_file_fields(self) -> None:
+        """File questions cannot be imported via csv, so they are left out of the template."""
+        context = {
+            "writing_typ": QuestionApplicable.CHARACTER,
+            "features": set(),
+            "fields": {
+                "Name": WritingQuestionType.NAME,
+                "Attachment": WritingQuestionType.FILE,
+                "Hidden": "skip",
+                "Notes": WritingQuestionType.TEXT,
+            },
+        }
+
+        exports = _writing_template(context, "character", TEMPLATE_VALUE_MAPPING)
+
+        _name, headers, rows = exports[0]
+        assert headers == ["Name", "Notes"]
+        assert rows == [["element name", "field text"]]
