@@ -7,12 +7,15 @@ import pytest
 from larpmanager.mail.backends import SESEmailBackend, SMTPEmailBackend
 from larpmanager.mail.factory import EmailConnectionFactory
 from larpmanager.models.association import AssociationConfig
+from larpmanager.models.miscellanea import EmailContent, EmailRecipient
 from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.utils.larpmanager.tasks import (
     MailHeaders,
     _build_email_message,
     _prepare_email_metadata,
+    my_send_mail_bkg,
     my_send_simple_mail,
+    send_mail_exec,
 )
 
 
@@ -359,3 +362,36 @@ class TestBackendSelection(BaseTestCase):
 
                         # Should create SES backend
                         mock_ses_backend.assert_called_once()
+
+
+class TestDeletedRunMail(BaseTestCase):
+    """Tests that mails tied to a deleted run are not sent."""
+
+    @pytest.mark.django_db
+    def test_queued_mail_of_deleted_run_is_skipped(self):
+        """A mail queued for a deleted run (e.g. by the deletion cascade) is flagged and never sent."""
+        run = self.get_run()
+        run.delete()
+        content = EmailContent.objects.create(run=run, subj='Subject', body='Body')
+        recipient = EmailRecipient.objects.create(email_content=content, recipient='player@example.com')
+
+        with patch('larpmanager.utils.larpmanager.tasks.my_send_simple_mail') as mock_send:
+            my_send_mail_bkg.task_function(recipient.pk)
+            mock_send.assert_not_called()
+
+        recipient.refresh_from_db()
+        assert recipient.skipped == 'run_deleted'
+        assert recipient.sent is None
+
+    @pytest.mark.django_db
+    def test_bulk_mail_of_deleted_run_is_not_queued(self):
+        """A broadcast scheduled before its run was deleted queues nothing."""
+        run = self.get_run()
+        run_id = run.id
+        run.delete()
+
+        with patch('larpmanager.utils.larpmanager.tasks.my_send_mail_bkg') as mock_bkg:
+            send_mail_exec.task_function('player@example.com', 'Subject', 'Body', run_id=run_id)
+            mock_bkg.assert_not_called()
+
+        assert not EmailContent.objects.filter(subj__contains='Subject').exists()
