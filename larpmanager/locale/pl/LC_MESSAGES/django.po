@@ -3783,6 +3783,9 @@ msgstr "Niedozwolona domena"
 msgid "Handout template"
 msgstr "Szablon handout"
 
+msgid "Hidden character"
+msgstr "Ukryta postać"
+
 msgid "Hide past events"
 msgstr "Ukryj minione wydarzenia"
 

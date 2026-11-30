@@ -3783,6 +3783,9 @@ msgstr "Zakázaná doména"
 msgid "Handout template"
 msgstr "Šablona pro Handout"
 
+msgid "Hidden character"
+msgstr "Skrytá postava"
+
 msgid "Hide past events"
 msgstr "Skrýt minulé události"
 
