@@ -366,10 +366,11 @@ def send_mail_exec(
     if run_id:
         sender_context = Run.objects.filter(pk=run_id).first()
         if not sender_context:
-            # Run was deleted since this task was scheduled; drop the dead FK
-            run_id = None
+            # Run was deleted since this task was scheduled: its mails are no longer relevant
+            logger.info("Run %s not found, mail not sent: %s", run_id, subj)
+            return
         # Extract association_id from run if not provided
-        elif not association_id:
+        if not association_id:
             association_id = sender_context.event.association_id
     elif association_id:
         sender_context = Association.objects.filter(pk=association_id).first()
@@ -442,26 +443,12 @@ def my_send_mail_bkg(email_recipient_pk: int | list[int]) -> None:
             logger.info("Email %s already sent!", pk)
             continue
 
-        if "@" not in email_recipient.recipient:
-            logger.info("Email recipient invalid: %s", email_recipient.recipient)
-            _mark_skipped(email_recipient, "invalid")
-            continue
-
-        domain = email_recipient.recipient.split("@")[-1].lower()
-
-        forbidden = ["demo", "test"]
-        if any(keyword in domain for keyword in forbidden):
-            logger.info("Email recipient forbidden: %s", email_recipient.recipient)
-            _mark_skipped(email_recipient, "forbidden")
-            continue
-
         email_content = email_recipient.email_content
 
-        # Rechecked at send time with the real nature of the mail: a batch queued hours
-        # earlier may hold addresses suppressed after the queue time filter ran
-        if is_suppressed(email_recipient.recipient, bulk=email_content.bulk):
-            logger.info("Email recipient suppressed: %s", email_recipient.recipient)
-            _mark_skipped(email_recipient, "suppressed")
+        skip_reason = _get_skip_reason(email_recipient, email_content)
+        if skip_reason:
+            logger.info("Email %s to %s skipped: %s", pk, email_recipient.recipient, skip_reason)
+            _mark_skipped(email_recipient, skip_reason)
             continue
 
         body = email_content.body
@@ -504,6 +491,27 @@ def my_send_mail_bkg(email_recipient_pk: int | list[int]) -> None:
         # Only mark as sent if successful
         email_recipient.sent = timezone.now()
         email_recipient.save()
+
+
+def _get_skip_reason(email_recipient: EmailRecipient, email_content: EmailContent) -> str | None:
+    """Return why a queued recipient must not be sent, or None if it is deliverable."""
+    if "@" not in email_recipient.recipient:
+        return "invalid"
+
+    domain = email_recipient.recipient.split("@")[-1].lower()
+    if any(keyword in domain for keyword in ["demo", "test"]):
+        return "forbidden"
+
+    # Rechecked at send time with the real nature of the mail: a batch queued hours
+    # earlier may hold addresses suppressed after the queue time filter ran
+    if is_suppressed(email_recipient.recipient, bulk=email_content.bulk):
+        return "suppressed"
+
+    # Run deleted after the mail was queued: its mails are no longer relevant
+    if email_content.run_id and not Run.objects.filter(pk=email_content.run_id).exists():
+        return "run_deleted"
+
+    return None
 
 
 def _mark_skipped(email_recipient: EmailRecipient, reason: str) -> None:
