@@ -467,6 +467,10 @@ class OrgaConfigForm(ConfigForm):
         seller_ticket_help_text = _("If enabled, allow ticket tier: Seller.")
         self.add_configs("ticket_seller", ConfigType.BOOL, seller_ticket_label, seller_ticket_help_text)
 
+        audience_ticket_label = "Audience"
+        audience_ticket_help_text = _("If enabled, allow ticket tier: Audience.")
+        self.add_configs("ticket_audience", ConfigType.BOOL, audience_ticket_label, audience_ticket_help_text)
+
         sold_label = _("Show sold tickets")
         sold_help_text = _(
             "If enabled, show on the event page the total number of tickets sold, plus the number sold "

@@ -5240,6 +5240,7 @@ INSERT INTO public.django_migrations VALUES (271, 'larpmanager', '0203_abilityex
 INSERT INTO public.django_migrations VALUES (273, 'larpmanager', '0204_larpmanagereventreport', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (274, 'larpmanager', '0205_remove_accounting_hide', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (275, 'larpmanager', '0206_handout_template_config', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (276, 'larpmanager', '0207_alter_registrationticket_tier', '2025-01-01 00:00:00.000000+01');
 
 INSERT INTO public.larpmanager_association VALUES (1, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Test Orga', 'def', '2025-01-01 00:00:00.000000+01', 'association/d3f86006e94d41849dfd79d1172b9074.jpg', '', '', 'test@test.it', 'e', '', '', '', '', NULL, NULL, NULL, 'f', '', false, false, '\x5049644e665a4348497a436f4934724659396a76514c744f7254724c31564232717746464351364c566e343d', '', 1, false, 'u1', NULL, 'Europe/Rome');
 
@@ -6794,7 +6795,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (14, NULL, false, '202
 <h2>Gallery and search</h2>
 <p><em>Participants browse the event''s characters from two pages, linked in the event navigation bar: <strong>Gallery</strong> and <strong>Search</strong>.</em></p>
 <ul>
-<li><strong>Gallery</strong> shows the character portraits, each linking to the character''s page. Characters are grouped under their primary faction (see the <a href="https://larpmanager.com/tutorials/factions/" target="_blank" rel="noopener"><em><strong>Factions</strong></em></a> tutorial). At the bottom, under <strong>Registrants</strong>, it lists the participants that do not have a character yet (staff, NPC, collaborator, seller and waiting list tickets are excluded, as are provisional registrations).</li>
+<li><strong>Gallery</strong> shows the character portraits, each linking to the character''s page. Characters are grouped under their primary faction (see the <a href="https://larpmanager.com/tutorials/factions/" target="_blank" rel="noopener"><em><strong>Factions</strong></em></a> tutorial). At the bottom, under <strong>Registrants</strong>, it lists the participants that do not have a character yet (staff, NPC, collaborator, seller, audience and waiting list tickets are excluded, as are provisional registrations).</li>
 <li><strong>Search</strong> lets participants filter the characters and read their public information in one page. The buttons at the top open the filters:</li>
 </ul><ul>
 <li><strong>Instructions</strong>: how the filters work;</li>
@@ -7435,7 +7436,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (25, NULL, false, '202
 <hr>
 <h2>Handouts</h2>
 <p><em>Documents about a plot or the lore, printed as PDF with your own layout.</em> To use it, activate the <a href="https://larpmanager.com/redirect/event/manage/features/handout/on/" target="_blank" rel="noopener"><strong>Handout</strong></a> feature.</p>
-<p>First create a handout model in <a href="https://larpmanager.com/redirect/event/manage/handout_templates/" target="_blank" rel="noopener"><strong>Event &gt; Handout Models</strong></a>: its <strong>CSS</strong> defines the page layout (size, margins, background). The instructions shown in the form explain the options.</p>
+<p>First create a handout model in <a href="https://larpmanager.com/redirect/event/manage/handout_templates/" target="_blank" rel="noopener"><strong>Event &gt; Handout Models</strong></a>: in its <strong>PDF</strong> section choose the page size and margin, header and footer, background image, fonts, sizes and colors, the same options of the character sheets. Its <strong>CSS</strong> is applied last, to customize anything else.</p>
 <p><img src="/static/tutorials/223_writing-extras_03.webp" alt="New handout model" width="1260" height="262"></p>
 <p>Then create the handouts in <a href="https://larpmanager.com/redirect/event/manage/handouts/" target="_blank" rel="noopener"><strong>Event &gt; Handouts</strong></a>, choosing their model:</p>
 <p><img src="/static/tutorials/223_writing-extras_04.webp" alt="New handout" width="1260" height="302"></p>
@@ -7809,9 +7810,9 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (32, NULL, false, '202
 <p><img src="/static/tutorials/270_membership_06.webp" alt="Review a membership request" width="992" height="536"></p>
 <hr>
 <h2>Membership fee</h2>
-<p>If you''ve selected a value for the yearly membership fee, each participant of event in the current year is prompted to pay it.</p>
+<p>If you''ve selected a value for the yearly membership fee, each participant of event in the current year is prompted to pay it. Signups on a waiting list or <strong>Audience</strong> ticket are not asked to pay it.</p>
 <p>In <a href="https://larpmanager.com/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Organization &gt; Members</strong></a> you can review the users that have already paid it, or you can approve the payments done by wire / freeform.</p>
-<p>You can also upload the membership documents for a member, or the receipt of the payment of their membership fee, with the "Upload membership document" and "Upload membership fee" buttons at the top of the list.</p>
+<p>You can also upload the membership documents for a member, or the receipt of the payment of their membership fee, with the "Upload membership document" and "Upload membership fee" buttons at the top of the list. The accounting page of each member lists the membership fees received, above the event payments.</p>
 
 <hr>
 <p>In <a href="https://larpmanager.com/redirect/event/manage/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Registrations</strong></a> of each event, you''ll also find a column with the membership status:</p>
@@ -8352,7 +8353,7 @@ SELECT pg_catalog.setval('public.django_admin_log_id_seq', 1, false);
 
 SELECT pg_catalog.setval('public.django_content_type_id_seq', 1, false);
 
-SELECT pg_catalog.setval('public.django_migrations_id_seq', 275, true);
+SELECT pg_catalog.setval('public.django_migrations_id_seq', 276, true);
 
 SELECT pg_catalog.setval('public.larpmanager_abilityexp_visible_characters_id_seq', 1, false);
 

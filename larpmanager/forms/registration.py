@@ -1293,6 +1293,10 @@ class OrgaRegistrationTicketForm(BaseModelForm):
             ),
             TicketTier.COLLABORATOR: _("For collaborators of the event, counted separately from participants"),
             TicketTier.SELLER: _("For sellers present at the event, counted separately from participants"),
+            TicketTier.AUDIENCE: _(
+                "For spectators attending the event, counted separately from participants and exempt from "
+                "the membership fee"
+            ),
         }
 
         self.fields["tier"].help_text = "<br />".join(
@@ -1334,6 +1338,7 @@ class OrgaRegistrationTicketForm(BaseModelForm):
             TicketTier.NPC: "npc",
             TicketTier.COLLABORATOR: "collaborator",
             TicketTier.SELLER: "seller",
+            TicketTier.AUDIENCE: "audience",
         }
 
         # Get enabled features for this event

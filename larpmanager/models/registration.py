@@ -52,6 +52,7 @@ class TicketTier(models.TextChoices):
     NPC = "n", _("NPC")
     COLLABORATOR = "c", _("Collaborator")
     SELLER = "s", _("Seller")
+    AUDIENCE = "a", _("Audience")
 
     @classmethod
     def get_mapping(cls) -> Any:
@@ -68,6 +69,7 @@ class TicketTier(models.TextChoices):
             TicketTier.NPC: "NPC",
             TicketTier.COLLABORATOR: "Collaborator",
             TicketTier.SELLER: "Seller",
+            TicketTier.AUDIENCE: "Audience",
         }
 
     @classmethod
@@ -82,8 +84,14 @@ class TicketTier(models.TextChoices):
                 cls.NPC,
                 cls.COLLABORATOR,
                 cls.SELLER,
+                cls.AUDIENCE,
             }
         )
+
+    @classmethod
+    def membership_fee_exempt_tiers(cls) -> frozenset:
+        """Return tiers whose registrations never bundle or require the membership fee."""
+        return frozenset({cls.WAITING, cls.AUDIENCE})
 
 
 class RegistrationTicket(UuidMixin, OrderMixin, BaseModel):

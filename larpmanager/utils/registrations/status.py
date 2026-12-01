@@ -27,7 +27,7 @@ from django.utils import formats, timezone
 from django.utils.translation import gettext_lazy as _
 
 from larpmanager.accounting.base import _format_decimal, is_registration_provisional
-from larpmanager.accounting.member import get_membership_fee_for_reg
+from larpmanager.accounting.member import get_membership_fee_for_reg, is_membership_fee_exempt
 from larpmanager.cache.basic import RunBasicCache, get_run_basic_cache
 from larpmanager.cache.config import get_association_config
 from larpmanager.cache.feature import get_event_features
@@ -189,8 +189,10 @@ def registration_status_signed(
         return
 
     # Check for missing membership fee if membership feature is enabled
-    if "membership" in features and _status_membership_fee(
-        run, member, user_membership, run_status, registration_text, run_cache
+    if (
+        "membership" in features
+        and not is_membership_fee_exempt(registration)
+        and _status_membership_fee(run, member, user_membership, run_status, registration_text, run_cache)
     ):
         return
 
@@ -448,6 +450,11 @@ def _set_membership_context(
         context["membership_amount_paid_display"] = ""
         if paid_item.value:
             context["membership_amount_paid_display"] = f"({_format_decimal(paid_item.value)}{currency_symbol})"
+        return
+
+    # Waiting and audience signups do not pay the membership fee
+    is_new_waiting = not registration and "waiting" in context.get("run_status", {})
+    if is_new_waiting or is_membership_fee_exempt(registration):
         return
 
     membership_fee_separated = get_association_config(association_id, "membership_fee_separated")

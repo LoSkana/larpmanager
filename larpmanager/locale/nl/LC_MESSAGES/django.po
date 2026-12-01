@@ -272,6 +272,9 @@ msgstr "Wat"
 msgid "When"
 msgstr "Wanneer"
 
+msgid "Year"
+msgstr "Jaar"
+
 msgid "days"
 msgstr "dagen"
 
@@ -1178,6 +1181,9 @@ msgstr "Goedgekeurd"
 
 msgid "Assigned"
 msgstr "Toegewezen"
+
+msgid "Audience"
+msgstr "Publiek"
 
 msgid "Auto buy"
 msgstr "Automatisch kopen"
@@ -7544,6 +7550,9 @@ msgstr "Van deelnemers die de nabespreking hebben ingevuld"
 
 msgid "IP address from which the token was used"
 msgstr "IP-adres van waaruit het token is gebruikt"
+
+msgid "If enabled, allow ticket tier: Audience."
+msgstr "Als dit is ingeschakeld, is het tickettype toegestaan: Publiek."
 
 msgid "If not found, the option will be skipped"
 msgstr "Als de optie niet wordt gevonden, wordt deze overgeslagen"
@@ -14814,6 +14823,13 @@ msgid ""
 msgstr ""
 "Je inschrijving is voorlopig en wordt bevestigd zodra de betaling van "
 "%(amount)s%(currency)s is voldaan"
+
+msgid ""
+"For spectators attending the event, counted separately from participants and"
+" exempt from the membership fee"
+msgstr ""
+"Voor toeschouwers die het evenement bijwonen; ze worden apart van de "
+"deelnemers geteld en betalen geen lidmaatschapsbijdrage"
 
 #, python-format
 msgid ""

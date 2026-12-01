@@ -166,6 +166,7 @@ def _compute_registration_counts(run: Run) -> dict:
         ("count_staff", _("Staff")),
         ("count_fill", _("Reserve")),
         ("count_seller", _("Seller")),
+        ("count_audience", _("Audience")),
         ("count_lottery", _("Lottery")),
         ("count_npc", _("NPC")),
         ("count_collaborator", _("Collaborator")),

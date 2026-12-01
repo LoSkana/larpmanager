@@ -1471,6 +1471,19 @@ class TestMembershipFeeForReg(BaseTestCase):
         result = get_membership_fee_for_reg(association.id, registration.member_id, registration.run, registration)
         self.assertEqual(result, self.MEMBERSHIP_FEE)
 
+    @patch("larpmanager.accounting.member.get_association_features", return_value={"membership": 1})
+    def test_exempt_tiers_return_zero(self, mock_features: Any) -> None:
+        """Waiting and audience tickets never bundle the membership fee."""
+        from django.utils import timezone
+
+        year = timezone.now().year
+        association, _member, registration = self._setup(year, separated=False)
+        for tier in (TicketTier.WAITING, TicketTier.AUDIENCE):
+            registration.ticket = self.ticket(event=registration.run.event, tier=tier)
+            registration.save()
+            result = get_membership_fee_for_reg(association.id, registration.member_id, registration.run, registration)
+            self.assertEqual(result, 0)
+
     def test_already_paid_returns_zero(self) -> None:
         """Member who already paid membership for event year gets no duplicate charge."""
         from django.utils import timezone

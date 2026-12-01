@@ -15,6 +15,29 @@
             <h3>{% trans "Token balance:" %} {{ member_edit.membership.tokens|format_decimal }}</h3>
         {% endif %}
     {% endif %}
+    {% if membership_fees %}
+        <h2>{% trans "Membership fees" %}</h2>
+        <table id="members_membership" class="writing go_datatable">
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>{% trans "Year" %}</th>
+                    <th>{% trans "Date" %}</th>
+                    <th>{% trans "Value" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for el in membership_fees %}
+                    <tr>
+                        <td></td>
+                        <td>{{ el.year }}</td>
+                        <td data-order="{{ el.created|date:'U' }}">{{ el.created|date:'d/m/Y' }}</td>
+                        <td>{{ el.value }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
     {% if pays %}
         <h2>{% trans "Payments" %}</h2>
         <table id="members_pay" class="writing go_datatable">

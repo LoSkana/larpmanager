@@ -137,6 +137,9 @@ msgstr ""
 msgid "Seller"
 msgstr ""
 
+msgid "Audience"
+msgstr ""
+
 msgid "Lottery"
 msgstr ""
 
@@ -1313,6 +1316,9 @@ msgid "If enabled, allow ticket tier: Collaborator."
 msgstr ""
 
 msgid "If enabled, allow ticket tier: Seller."
+msgstr ""
+
+msgid "If enabled, allow ticket tier: Audience."
 msgstr ""
 
 msgid "Show sold tickets"
@@ -2896,6 +2902,11 @@ msgid "For collaborators of the event, counted separately from participants"
 msgstr ""
 
 msgid "For sellers present at the event, counted separately from participants"
+msgstr ""
+
+msgid ""
+"For spectators attending the event, counted separately from participants and "
+"exempt from the membership fee"
 msgstr ""
 
 msgid ""
@@ -8005,6 +8016,9 @@ msgid "Credit balance:"
 msgstr ""
 
 msgid "Token balance:"
+msgstr ""
+
+msgid "Year"
 msgstr ""
 
 msgid ""

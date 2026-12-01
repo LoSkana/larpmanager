@@ -13,7 +13,8 @@ window['texts'] = {
     'payment': {{ payment_feature | yesno:"true,false" }},
     {% if membership_fee == 'bundled' %}
     'mem': '{% filter escapejs %}{% trans "Includes membership fee" %} {{ run.start.year }}: {% endfilter %}',
-    'mem_amount': {{ membership_amount }}
+    'mem_amount': {{ membership_amount }},
+    'mem_exempt': [{% for ticket_uuid in membership_exempt_tickets %}'{{ ticket_uuid }}'{% if not forloop.last %}, {% endif %}{% endfor %}]
     {% endif %}
 }
 </script>

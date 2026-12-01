@@ -162,9 +162,12 @@ $(document).ready(function(){
            sum -= parseInt($(this).html());
         });
 
-        if (window['texts']['mem_amount']) {
-            sum += window['texts']['mem_amount'];
+        var selected_ticket = $('#id_ticket').val() || $('input[name="ticket"]:checked').val();
+        var mem_amount = window['texts']['mem_amount'] || 0;
+        if (window['texts']['mem_exempt'] && window['texts']['mem_exempt'].includes(selected_ticket)) {
+            mem_amount = 0;
         }
+        sum += mem_amount;
 
         total = sum;
 
@@ -189,8 +192,8 @@ $(document).ready(function(){
         if (total > 0)
             tx += "<tr class='riep'><td>" + window['texts']['upd'] + ": <b>" + total + "{{ currency_symbol }}</b>.";
 
-        if (window['texts']['mem'] && window['texts']['mem_amount'])
-            tx += " (" + window['texts']['mem'] + " <b>" + window['texts']['mem_amount'] + "{{ currency_symbol }}</b>)";
+        if (window['texts']['mem'] && mem_amount)
+            tx += " (" + window['texts']['mem'] + " <b>" + mem_amount + "{{ currency_symbol }}</b>)";
 
         if (tot_payed > 0)
             tx += " " + "" + window['texts']['alr'] + ": <b>" + tot_payed + "{{ currency_symbol }}</b>.";

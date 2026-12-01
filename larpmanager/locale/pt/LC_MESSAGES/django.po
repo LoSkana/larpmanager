@@ -272,6 +272,9 @@ msgstr "O quê"
 msgid "When"
 msgstr "Quando"
 
+msgid "Year"
+msgstr "Ano"
+
 msgid "days"
 msgstr "dias"
 
@@ -1178,6 +1181,9 @@ msgstr "Aprovado"
 
 msgid "Assigned"
 msgstr "Atribuído"
+
+msgid "Audience"
+msgstr "Público"
 
 msgid "Auto buy"
 msgstr "Compra automática"
@@ -7544,6 +7550,9 @@ msgstr "De participantes que preencheram o debrief"
 
 msgid "IP address from which the token was used"
 msgstr "Endereço IP a partir do qual o token foi utilizado"
+
+msgid "If enabled, allow ticket tier: Audience."
+msgstr "Se ativado, permite o tipo de bilhete: Público."
 
 msgid "If not found, the option will be skipped"
 msgstr "Se não for encontrada, a opção será ignorada"
@@ -14670,6 +14679,13 @@ msgid ""
 msgstr ""
 "A tua inscrição é provisória e será confirmada assim que for efetuado o "
 "pagamento de %(amount)s%(currency)s"
+
+msgid ""
+"For spectators attending the event, counted separately from participants and"
+" exempt from the membership fee"
+msgstr ""
+"Para espectadores que assistem ao evento, contados separadamente dos "
+"participantes e isentos da quota de associação"
 
 #, python-format
 msgid ""

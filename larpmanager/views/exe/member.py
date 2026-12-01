@@ -471,6 +471,12 @@ def exe_member_accounting(request: HttpRequest, member_uuid: str) -> HttpRespons
     # Add accounting payment items to context
     member_add_accountingitempayment(context, context["member_edit"])
 
+    # Add membership fee payments to context
+    context["membership_fees"] = AccountingItemMembership.objects.filter(
+        member=context["member_edit"],
+        association_id=context["association_id"],
+    ).order_by("-year")
+
     # Add other accounting items to context
     member_add_accountingitemother(context, context["member_edit"])
 
