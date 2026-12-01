@@ -272,6 +272,9 @@ msgstr "Hvad"
 msgid "When"
 msgstr "Hvornår"
 
+msgid "Year"
+msgstr "År"
+
 msgid "days"
 msgstr "dage"
 
@@ -1178,6 +1181,9 @@ msgstr "Godkendt"
 
 msgid "Assigned"
 msgstr "Tildelt"
+
+msgid "Audience"
+msgstr "Publikum"
 
 msgid "Auto buy"
 msgstr "Automatisk køb"
@@ -7538,6 +7544,9 @@ msgstr "Fra deltagere, der har udfyldt debriefen"
 
 msgid "IP address from which the token was used"
 msgstr "IP-adresse, hvorfra denne token blev brugt"
+
+msgid "If enabled, allow ticket tier: Audience."
+msgstr "Hvis aktiveret, tillad billettypen: Publikum."
 
 msgid "If not found, the option will be skipped"
 msgstr "Hvis den ikke findes, springes muligheden over"
@@ -14464,6 +14473,13 @@ msgid ""
 msgstr ""
 "Din registrering er foreløbig og bekræftes, når betalingen på "
 "%(amount)s%(currency)s er gennemført"
+
+msgid ""
+"For spectators attending the event, counted separately from participants and"
+" exempt from the membership fee"
+msgstr ""
+"Til tilskuere, der deltager i eventet, tælles separat fra deltagerne og er "
+"fritaget for medlemskontingentet"
 
 #, python-format
 msgid ""

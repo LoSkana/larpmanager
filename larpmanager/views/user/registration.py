@@ -44,6 +44,7 @@ from larpmanager.cache.config import get_association_config, get_event_config
 from larpmanager.cache.discount import get_member_reservations, reserve_discount
 from larpmanager.cache.event_text import get_event_text
 from larpmanager.cache.feature import get_association_features
+from larpmanager.cache.registration_lookup import get_registration_tickets
 from larpmanager.forms.base import get_question_key
 from larpmanager.forms.registration import (
     PreRegistrationForm,
@@ -346,6 +347,13 @@ def register_info(request: HttpRequest, context: dict, form: object, registratio
         registration,
         get_run_basic_cache(context["run"].id, context=context),
     )
+    if context.get("membership_fee") == "bundled":
+        exempt_tiers = TicketTier.membership_fee_exempt_tiers()
+        context["membership_exempt_tickets"] = [
+            str(ticket["uuid"])
+            for ticket in get_registration_tickets(context["event"].id)
+            if ticket["tier"] in exempt_tiers
+        ]
 
 
 def init_form_submitted(context: dict, form: object, request: HttpRequest, registration: Any = None) -> None:

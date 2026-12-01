@@ -45,7 +45,7 @@ from larpmanager.models.accounting import (
 from larpmanager.models.event import DevelopStatus, Run
 from larpmanager.models.form import BaseQuestionType, RegistrationChoice, RegistrationOption, RegistrationQuestion
 from larpmanager.models.member import Member, MemberConfig, get_user_membership
-from larpmanager.models.registration import Registration
+from larpmanager.models.registration import Registration, TicketTier
 
 
 def info_accounting(context: dict) -> None:
@@ -399,6 +399,13 @@ def is_membership_fee_reserved(association_id: int, member_id: int, year: int) -
     return MemberConfig.objects.filter(member_id=member_id, name=config_name, deleted__isnull=True).exists()
 
 
+def is_membership_fee_exempt(registration: Registration | None) -> bool:
+    """Return True if the registration ticket tier is exempt from the membership fee."""
+    return bool(
+        registration and registration.ticket and registration.ticket.tier in TicketTier.membership_fee_exempt_tiers()
+    )
+
+
 def get_membership_fee_for_reg(
     association_id: int,
     member_id: int,
@@ -409,6 +416,7 @@ def get_membership_fee_for_reg(
 
     Bundling happens when:
      - membership_fee_separated is False
+     - the ticket tier is not exempt from the membership fee (waiting, audience)
      - the event is not in a past year
      - the member has not already paid the membership fee
      - the member has no wire-transfer membership invoice pending staff approval
@@ -420,6 +428,7 @@ def get_membership_fee_for_reg(
         "membership" not in get_association_features(association_id)
         or get_association_config(association_id, "membership_fee_separated")
         or redeem_code
+        or is_membership_fee_exempt(registration)
     ):
         return 0
 

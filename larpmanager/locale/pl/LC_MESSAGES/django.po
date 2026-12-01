@@ -272,6 +272,9 @@ msgstr "Co"
 msgid "When"
 msgstr "Kiedy"
 
+msgid "Year"
+msgstr "Rok"
+
 msgid "days"
 msgstr "dni"
 
@@ -1178,6 +1181,9 @@ msgstr "Zatwierdzony"
 
 msgid "Assigned"
 msgstr "Przypisany"
+
+msgid "Audience"
+msgstr "Publiczność"
 
 msgid "Auto buy"
 msgstr "Automatyczny zakup"
@@ -7538,6 +7544,9 @@ msgstr "Od uczestników, którzy wypełnili podsumowanie"
 
 msgid "IP address from which the token was used"
 msgstr "Adres IP, z którego token został użyty"
+
+msgid "If enabled, allow ticket tier: Audience."
+msgstr "Jeśli włączone, pozwala na poziom biletu: Publiczność."
 
 msgid "If not found, the option will be skipped"
 msgstr "Jeśli nie zostanie znaleziona, opcja zostanie pominięta"
@@ -14614,6 +14623,13 @@ msgid ""
 msgstr ""
 "Twoja rejestracja ma charakter tymczasowy i zostanie potwierdzona po "
 "dokonaniu płatności w wysokości %(amount)s%(currency)s"
+
+msgid ""
+"For spectators attending the event, counted separately from participants and"
+" exempt from the membership fee"
+msgstr ""
+"Dla widzów uczestniczących w wydarzeniu, liczonych osobno od uczestników i "
+"zwolnionych z opłaty członkowskiej"
 
 #, python-format
 msgid ""

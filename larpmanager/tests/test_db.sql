@@ -4940,12 +4940,13 @@ INSERT INTO public.auth_user VALUES (4, 'banana', NULL, false, 'player@test.it',
 
 INSERT INTO public.background_task VALUES (1, 'larpmanager.utils.larpmanager.tasks.my_send_mail_bkg', '[[1], {"active_timezone": "UTC"}]', '9cd540e16df43a6f30cf2f70867c63843f39cfb8', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'mail', 0, NULL, '', NULL, NULL, NULL, NULL);
 INSERT INTO public.background_task VALUES (2, 'larpmanager.utils.publication.base.publish_event', '[[1], {"active_timezone": "UTC"}]', '5b557bba5c005da79b5e14165bd7f29b86643397', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'pub', 0, NULL, '', NULL, NULL, NULL, NULL);
-INSERT INTO public.background_task VALUES (3, 'larpmanager.accounting.registration.check_registration_background', '[[""], {"active_timezone": "UTC"}]', 'd515623a2f07a9974857b92edbf961ad409bdeb4', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'acc', 0, NULL, '', NULL, NULL, NULL, NULL);
-INSERT INTO public.background_task VALUES (4, 'larpmanager.utils.publication.base.publish_event_role', '[[1], {"active_timezone": "UTC"}]', '29df7ce9ebb8397820823eceb11b4882a7c20cca', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'pub', 0, NULL, '', NULL, NULL, NULL, NULL);
-INSERT INTO public.background_task VALUES (5, 'larpmanager.utils.larpmanager.tasks.my_send_mail_bkg', '[[2], {"active_timezone": "UTC"}]', '7d18a51d0a72825ea5dd44453e4506859f6f41d2', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'mail', 0, NULL, '', NULL, NULL, NULL, NULL);
-INSERT INTO public.background_task VALUES (6, 'larpmanager.accounting.registration.check_registration_background', '[[""], {"active_timezone": "UTC"}]', 'd515623a2f07a9974857b92edbf961ad409bdeb4', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'acc', 0, NULL, '', NULL, NULL, NULL, NULL);
-INSERT INTO public.background_task VALUES (7, 'larpmanager.cache.rels.refresh_character_relationships_background', '[[1], {"active_timezone": "UTC"}]', 'f5b20c558089cd47e5b87b0e6402e6b57adb3631', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'cache-rels', 0, NULL, '', NULL, NULL, NULL, NULL);
-INSERT INTO public.background_task VALUES (8, 'larpmanager.utils.services.character.update_character_referenced_chars_background', '[[1], {"active_timezone": "UTC"}]', 'b087c725f1429ec0db3cd4088ec2987c01430984', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'cache-rels', 0, NULL, '', NULL, NULL, NULL, NULL);
+INSERT INTO public.background_task VALUES (3, 'larpmanager.utils.larpmanager.event_report._send_run_report_task', '[[1], {"active_timezone": "UTC"}]', '5244a5ac1c8d027381dfcf67b4cfd2e6e6b65477', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'event_report', 0, NULL, '', NULL, NULL, NULL, NULL);
+INSERT INTO public.background_task VALUES (4, 'larpmanager.accounting.registration.check_registration_background', '[[""], {"active_timezone": "UTC"}]', 'd515623a2f07a9974857b92edbf961ad409bdeb4', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'acc', 0, NULL, '', NULL, NULL, NULL, NULL);
+INSERT INTO public.background_task VALUES (5, 'larpmanager.utils.publication.base.publish_event_role', '[[1], {"active_timezone": "UTC"}]', '29df7ce9ebb8397820823eceb11b4882a7c20cca', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'pub', 0, NULL, '', NULL, NULL, NULL, NULL);
+INSERT INTO public.background_task VALUES (6, 'larpmanager.utils.larpmanager.tasks.my_send_mail_bkg', '[[2], {"active_timezone": "UTC"}]', '7d18a51d0a72825ea5dd44453e4506859f6f41d2', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'mail', 0, NULL, '', NULL, NULL, NULL, NULL);
+INSERT INTO public.background_task VALUES (7, 'larpmanager.accounting.registration.check_registration_background', '[[""], {"active_timezone": "UTC"}]', 'd515623a2f07a9974857b92edbf961ad409bdeb4', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'acc', 0, NULL, '', NULL, NULL, NULL, NULL);
+INSERT INTO public.background_task VALUES (8, 'larpmanager.cache.rels.refresh_character_relationships_background', '[[1], {"active_timezone": "UTC"}]', 'f5b20c558089cd47e5b87b0e6402e6b57adb3631', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'cache-rels', 0, NULL, '', NULL, NULL, NULL, NULL);
+INSERT INTO public.background_task VALUES (9, 'larpmanager.utils.services.character.update_character_referenced_chars_background', '[[1], {"active_timezone": "UTC"}]', 'b087c725f1429ec0db3cd4088ec2987c01430984', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'cache-rels', 0, NULL, '', NULL, NULL, NULL, NULL);
 
 INSERT INTO public.django_migrations VALUES (1, 'contenttypes', '0001_initial', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (2, 'auth', '0001_initial', '2025-01-01 00:00:00.000000+01');
@@ -5195,7 +5196,7 @@ INSERT INTO public.django_migrations VALUES (245, 'larpmanager', '0193_member_fl
 INSERT INTO public.django_migrations VALUES (246, 'larpmanager', '0194_alter_associationconfig_value_alter_config_value_and_more', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (247, 'larpmanager', '0195_callexp', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (248, 'larpmanager', '0196_accountingitemdiscount_registration', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (249, 'larpmanager', '0197_registrationquestion_ranking', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (249, 'larpmanager', '0197_alter_registrationquestion_max_length_and_more', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (250, 'otp_static', '0001_initial', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (251, 'otp_static', '0002_throttling', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (252, 'otp_static', '0003_add_timestamps', '2025-01-01 00:00:00.000000+01');
@@ -5209,16 +5210,15 @@ INSERT INTO public.django_migrations VALUES (259, 'socialaccount', '0003_extra_d
 INSERT INTO public.django_migrations VALUES (260, 'socialaccount', '0004_app_provider_id_settings', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (261, 'socialaccount', '0005_socialtoken_nullable_app', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (262, 'socialaccount', '0006_alter_socialaccount_extra_data', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (263, 'larpmanager', '0197_alter_registrationquestion_max_length_and_more', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (264, 'larpmanager', '0198_writing_option_run_availability', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (265, 'larpmanager', '0198_association_timezone', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (267, 'larpmanager', '0199_larpmanagerguide_group_video_id', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (268, 'larpmanager', '0200_ability_creation_only_exclusiveexp', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (269, 'larpmanager', '0201_remove_calendar_past_events_config', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (270, 'larpmanager', '0202_chat_log_answer', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (271, 'larpmanager', '0203_abilityexp_visible_characters', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (273, 'larpmanager', '0204_larpmanagereventreport', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (274, 'larpmanager', '0205_remove_accounting_hide', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (263, 'larpmanager', '0198_association_timezone', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (264, 'larpmanager', '0199_larpmanagerguide_group_video_id', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (265, 'larpmanager', '0200_ability_creation_only_exclusiveexp', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (266, 'larpmanager', '0201_remove_calendar_past_events_config', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (267, 'larpmanager', '0202_chat_log_answer', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (268, 'larpmanager', '0203_abilityexp_visible_characters', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (269, 'larpmanager', '0204_larpmanagereventreport', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (270, 'larpmanager', '0205_remove_accounting_hide', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (271, 'larpmanager', '0206_ticket_tier_audience', '2025-01-01 00:00:00.000000+01');
 
 INSERT INTO public.larpmanager_association VALUES (1, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Test Orga', 'def', '2025-01-01 00:00:00.000000+01', 'association/d3f86006e94d41849dfd79d1172b9074.jpg', '', '', 'test@test.it', 'e', '', '', '', '', NULL, NULL, NULL, 'f', '', false, false, '\x5049644e665a4348497a436f4934724659396a76514c744f7254724c31564232717746464351364c566e343d', '', 1, false, 'u1', NULL, 'Europe/Rome');
 
@@ -6448,10 +6448,21 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (9, NULL, false, '2025
 <p>If the <a href="https://larpmanager.com/redirect/event/manage/features/character/on/" target="_blank" rel="noopener"><strong>Characters</strong></a> feature is active (see the <a href="https://larpmanager.com/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a> tutorial), you can assign a character by entering its name in the Character field.</p>
 <p><img src="/static/tutorials/090_registrations_02.webp" alt="Registration with its character" width="1260" height="284"></p>
 <hr>
+<h2>Import and export</h2>
+<p><em>Add or update many registrations at once from a CSV file, and download them for your own records.</em></p>
+<p>At the bottom of <a href="https://larpmanager.com/redirect/event/manage/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Registrations</strong></a> you find two buttons:</p>
+<ul>
+<li><strong>Upload</strong>: imports registrations from a CSV file encoded in UTF-8. The page describes each column, lists the registration questions you can add as extra columns, and lets you download an example template. Existing registrations with the same participant email are overwritten with the uploaded data.</li>
+<li><strong>Download</strong>: exports all registrations, with their answers and accounting data, as CSV files collected in a ZIP archive.</li>
+</ul>
+<p><em>Note: a registration is imported only if the participant has consented to share their data with your organization; otherwise the row is skipped.</em></p>
+<p>The same <strong>Upload</strong> button is available in <a href="https://larpmanager.com/redirect/event/manage/tickets/" target="_blank" rel="noopener"><strong>Event &gt; Tickets</strong></a> and <a href="https://larpmanager.com/redirect/event/manage/form/" target="_blank" rel="noopener"><strong>Event &gt; Form</strong></a>, to import tickets and registration questions with their options.</p>
+<hr>
 <h2>Cancellations</h2>
 <p>To cancel a registration from <a href="https://larpmanager.com/redirect/event/manage/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Registrations</strong></a>, click the "Delete" icon. Participants will find the link to perform this action on their registration page.</p>
 <p>You can manage the cancelled registrations in <a href="https://larpmanager.com/redirect/event/manage/cancellations/" target="_blank" rel="noopener"><strong>Event &gt; Cancellations</strong></a>:</p>
 <p><img src="/static/tutorials/090_registrations_03.webp" alt="Cancelled registrations" width="992" height="250"></p>
+<p>If the event will not take place, set its status to "Cancelled" in <a href="https://larpmanager.com/redirect/event/manage/event/" target="_blank" rel="noopener"><strong>Event &gt; Event</strong></a>. Then in <a href="https://larpmanager.com/redirect/event/manage/cancellations/" target="_blank" rel="noopener"><strong>Event &gt; Cancellations</strong></a> click "Cancel all registrations": every registration is cancelled, the tokens and credits used to pay are returned to the participants, and if the <a href="https://larpmanager.com/redirect/manage/features/credits/on/" target="_blank" rel="noopener"><strong>Credits</strong></a> feature is active the money paid is refunded as credits.</p>
 <hr>
 <h2>Additional tickets</h2>
 <p>To allow participants to register tickets in addition to theirs, activate the <a href="https://larpmanager.com/redirect/event/manage/features/additional_tickets/on/" target="_blank" rel="noopener"><strong>Additional tickets</strong></a> feature.</p>
@@ -6814,6 +6825,26 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (14, NULL, false, '202
 <h2>Single field edit</h2>
 <p>You can edit a character''s field directly by double-clicking on it. This opens a popup allowing you to edit the field without opening the full character editor.</p>
 <p><img src="/static/tutorials/170_characters_05.webp" alt="Popup to edit a single field" width="1901" height="985"></p>
+<hr>
+<h2>Import and export</h2>
+<p><em>Create or update many characters at once from a CSV file, and download them as a backup or to edit them offline.</em></p>
+<p>At the bottom of <a href="https://larpmanager.com/redirect/event/manage/characters/" target="_blank" rel="noopener"><strong>Event &gt; Characters</strong></a> you find two buttons:</p>
+<ul>
+<li><strong>Upload</strong>: imports characters from a CSV file encoded in UTF-8. The first line lists the field names: the page shows the allowed columns (one for each character field) and lets you download an example template. The only mandatory column is the name; existing characters with the same name are overwritten with the uploaded data.</li>
+<li><strong>Download</strong>: exports all characters, with every field, as CSV files collected in a ZIP archive.</li>
+</ul>
+<p>If the <a href="https://larpmanager.com/redirect/event/manage/features/relationships/on/" target="_blank" rel="noopener"><strong>Relationships</strong></a> feature is active, you can upload a second file with the relationships between characters.</p>
+<hr>
+<p>The same buttons are available for every writing element:</p>
+<ul>
+<li>factions, in <a href="https://larpmanager.com/redirect/event/manage/factions/" target="_blank" rel="noopener"><strong>Event &gt; Factions</strong></a> (see the <a href="https://larpmanager.com/tutorials/factions/" target="_blank" rel="noopener"><em><strong>Factions</strong></em></a> tutorial);</li>
+<li>plots, in <a href="https://larpmanager.com/redirect/event/manage/plots/" target="_blank" rel="noopener"><strong>Event &gt; Plots</strong></a>, with a second file for the roles of the characters in each plot (see the <a href="https://larpmanager.com/tutorials/plots/" target="_blank" rel="noopener"><em><strong>Plots</strong></em></a> tutorial);</li>
+<li>quests and traits, in <a href="https://larpmanager.com/redirect/event/manage/quests/" target="_blank" rel="noopener"><strong>Event &gt; Quests</strong></a> and <a href="https://larpmanager.com/redirect/event/manage/traits/" target="_blank" rel="noopener"><strong>Event &gt; Traits</strong></a> (see the <a href="https://larpmanager.com/tutorials/quests/" target="_blank" rel="noopener"><em><strong>Quests and Traits</strong></em></a> tutorial);</li>
+<li>prologues, in <a href="https://larpmanager.com/redirect/event/manage/prologues/" target="_blank" rel="noopener"><strong>Event &gt; Prologues</strong></a> (see the <a href="https://larpmanager.com/tutorials/writing-extras/" target="_blank" rel="noopener"><em><strong>Writing Extras</strong></em></a> tutorial);</li>
+<li>guilds, in <a href="https://larpmanager.com/redirect/event/manage/guilds/" target="_blank" rel="noopener"><strong>Event &gt; Guilds</strong></a> (see the <a href="https://larpmanager.com/tutorials/guilds/" target="_blank" rel="noopener"><em><strong>Guilds</strong></em></a> tutorial).</li>
+</ul>
+<p>To import the questions of the character sheet, with their options, use the <strong>Upload</strong> button in <a href="https://larpmanager.com/redirect/event/manage/writing/form/" target="_blank" rel="noopener"><strong>Event &gt; Sheet</strong></a>.</p>
+<p><em>Note: the buttons are not shown in Lite Mode.</em></p>
 <hr>
 <h2>Relationships</h2>
 <p>Allows staff to define inter-character relationships. To use it, activate the <a href="https://larpmanager.com/redirect/event/manage/features/relationships/on/" target="_blank" rel="noopener"><strong>Relationships</strong></a> feature.</p>
@@ -7251,6 +7282,8 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (21, NULL, false, '202
 <p>If the <a href="https://larpmanager.com/redirect/event/manage/features/user_character/on/" target="_blank" rel="noopener"><strong>Character creation</strong></a> feature is active (see the <a href="https://larpmanager.com/tutorials/character-creation/" target="_blank" rel="noopener"><em><strong>Character Creation</strong></em></a> tutorial), a new checkbox, <strong>Selectable</strong>, is added to the faction form.</p>
 
 <p>Participants can select this faction in the <strong>Faction</strong> field when creating or editing their character.</p>
+<p>To import or export factions as CSV files, see <a href="https://larpmanager.com/tutorials/characters/#import-and-export" target="_blank" rel="noopener"><em><strong>Import and export</strong></em></a> in the Characters tutorial.</p>
+<hr>
 <hr>
 <p><em>Related tutorials: <a href="https://larpmanager.com/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a>, <a href="https://larpmanager.com/tutorials/guilds/" target="_blank" rel="noopener"><em><strong>Guilds</strong></em></a>, <a href="https://larpmanager.com/tutorials/casting/" target="_blank" rel="noopener"><em><strong>Casting</strong></em></a></em></p>', 210);
 INSERT INTO public.larpmanager_larpmanagertutorial VALUES (22, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Ensemble', 'ensemble', '<p>This tutorial presents Ensemble, a tool that helps players learn all the characters of the event before it starts, with printable cards, a booklet and a mobile-friendly list.</p>
@@ -7320,6 +7353,8 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (23, NULL, false, '202
 <p>Organizers can see and edit every guild, including the secret ones, in <a href="https://larpmanager.com/redirect/event/manage/guilds/" target="_blank" rel="noopener"><strong>Event &gt; Guilds</strong></a>:</p>
 <p><img src="/static/tutorials/217_guilds_08.webp" alt="Guilds for the organizers" width="992" height="336"></p>
 <p>To add custom fields to guilds, go to <a href="https://larpmanager.com/redirect/event/manage/writing/guild/form/" target="_blank" rel="noopener"><strong>Event &gt; Sheet</strong></a> (see the <a href="https://larpmanager.com/tutorials/character-form/" target="_blank" rel="noopener"><em><strong>Character Sheet</strong></em></a> tutorial).</p>
+<p>To import or export guilds as CSV files, see <a href="https://larpmanager.com/tutorials/characters/#import-and-export" target="_blank" rel="noopener"><em><strong>Import and export</strong></em></a> in the Characters tutorial.</p>
+<hr>
 <hr>
 <p><em>Related tutorials: <a href="https://larpmanager.com/tutorials/factions/" target="_blank" rel="noopener"><em><strong>Factions</strong></em></a>, <a href="https://larpmanager.com/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a></em></p>', 217);
 INSERT INTO public.larpmanager_larpmanagertutorial VALUES (24, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Plots', 'plots', '<p>Plots are storylines that involve several characters: each plot has a shared text, and a personal role for every character in it. This tutorial explains how to create plots, assign characters to them, and what participants see.</p>
@@ -7355,6 +7390,8 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (24, NULL, false, '202
 <h2>Visibility</h2>
 <p>Plots are shown to a participant only once a character is assigned to them. If you control which elements participants can see, select <strong>Plots</strong> among the elements shown in <a href="https://larpmanager.com/redirect/event/manage/event/" target="_blank" rel="noopener"><strong>Event &gt; Event</strong></a> (see <a href="https://larpmanager.com/tutorials/characters/#characters-configuration" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a>).</p>
 <p>To read all the plots and characters of the event in one place, use <a href="https://larpmanager.com/redirect/event/manage/reading/" target="_blank" rel="noopener"><strong>Event &gt; Reading</strong></a>.</p>
+<p>To import or export plots as CSV files, see <a href="https://larpmanager.com/tutorials/characters/#import-and-export" target="_blank" rel="noopener"><em><strong>Import and export</strong></em></a> in the Characters tutorial.</p>
+<hr>
 <hr>
 <p><em>Related tutorials: <a href="https://larpmanager.com/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a>, <a href="https://larpmanager.com/tutorials/factions/" target="_blank" rel="noopener"><em><strong>Factions</strong></em></a>, <a href="https://larpmanager.com/tutorials/writing-extras/" target="_blank" rel="noopener"><em><strong>Writing Extras</strong></em></a></em></p>', 220);
 INSERT INTO public.larpmanager_larpmanagertutorial VALUES (25, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Writing Extras', 'writing-extras', '<p>Besides characters, plots and factions, LarpManager can manage other writing elements for your event: prologues, handouts, speed larp scenes and workshops. This tutorial covers each of them.</p>
@@ -7399,6 +7436,8 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (25, NULL, false, '202
 <p>Create the modules in <a href="https://larpmanager.com/redirect/event/manage/workshops/modules/" target="_blank" rel="noopener"><strong>Event &gt; Modules</strong></a>, then their questions in <a href="https://larpmanager.com/redirect/event/manage/workshops/questions/" target="_blank" rel="noopener"><strong>Event &gt; Questions</strong></a> and the possible answers, marking the correct ones, in <a href="https://larpmanager.com/redirect/event/manage/workshops/options/" target="_blank" rel="noopener"><strong>Event &gt; Answers</strong></a>:</p>
 <p><img src="/static/tutorials/223_writing-extras_06.webp" alt="New workshop module" width="1260" height="164"></p>
 <p>Participants find a new entry, <strong>Workshop</strong>, in the event menu. <a href="https://larpmanager.com/redirect/event/manage/workshops/" target="_blank" rel="noopener"><strong>Event &gt; Workshops</strong></a> shows which participants have not yet completed all the modules in the last year.</p>
+<p>To import or export prologues as CSV files, see <a href="https://larpmanager.com/tutorials/characters/#import-and-export" target="_blank" rel="noopener"><em><strong>Import and export</strong></em></a> in the Characters tutorial.</p>
+<hr>
 <hr>
 <p><em>Related tutorials: <a href="https://larpmanager.com/tutorials/plots/" target="_blank" rel="noopener"><em><strong>Plots</strong></em></a>, <a href="https://larpmanager.com/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a>, <a href="https://larpmanager.com/tutorials/event-tools/" target="_blank" rel="noopener"><em><strong>Event Tools</strong></em></a></em></p>', 223);
 INSERT INTO public.larpmanager_larpmanagertutorial VALUES (26, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Matchmaker', 'matchmaker', '<p>The matchmaker collects what each participant would like to play, before characters are assigned: the kind of role, the factions they prefer, how much intrigue or combat they want. This tutorial explains how to set up the matchmaker questions and review the answers.</p>
@@ -7546,6 +7585,8 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (28, NULL, false, '202
 <p><img src="/static/tutorials/240_quests_07.webp" alt="Trait preferences for the organizers" width="983" height="623"></p>
 <p>You can also assign a trait directly when editing a registration in <a href="https://larpmanager.com/redirect/event/manage/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Registrations</strong></a>:</p>
 <p><img src="/static/tutorials/240_quests_08.webp" alt="Assign a trait from the registration" width="1260" height="307"></p>
+<p>To import or export quests and traits as CSV files, see <a href="https://larpmanager.com/tutorials/characters/#import-and-export" target="_blank" rel="noopener"><em><strong>Import and export</strong></em></a> in the Characters tutorial.</p>
+<hr>
 <hr>
 <p><em>Related tutorials: <a href="https://larpmanager.com/tutorials/casting/" target="_blank" rel="noopener"><em><strong>Casting</strong></em></a>, <a href="https://larpmanager.com/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a></em></p>', 240);
 INSERT INTO public.larpmanager_larpmanagertutorial VALUES (29, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Deadlines', 'deadlines', '<p>The Deadlines feature lists the participants who are late on a registration step, such as paying, completing their profile or sending their casting preferences, and emails the organizers a periodic summary. The Reminder feature sends automatic emails to the participants themselves. This tutorial covers both.</p>
@@ -8282,13 +8323,13 @@ SELECT pg_catalog.setval('public.axes_accesslog_id_seq', 1, false);
 
 SELECT pg_catalog.setval('public.background_task_completedtask_id_seq', 1, false);
 
-SELECT pg_catalog.setval('public.background_task_id_seq', 8, true);
+SELECT pg_catalog.setval('public.background_task_id_seq', 9, true);
 
 SELECT pg_catalog.setval('public.django_admin_log_id_seq', 1, false);
 
 SELECT pg_catalog.setval('public.django_content_type_id_seq', 1, false);
 
-SELECT pg_catalog.setval('public.django_migrations_id_seq', 274, true);
+SELECT pg_catalog.setval('public.django_migrations_id_seq', 271, true);
 
 SELECT pg_catalog.setval('public.larpmanager_abilityexp_visible_characters_id_seq', 1, false);
 
@@ -12971,4 +13012,4 @@ ALTER TABLE ONLY public.socialaccount_socialaccount
     ADD CONSTRAINT socialaccount_socialaccount_user_id_8146e70c_fk_auth_user_id FOREIGN KEY (user_id) REFERENCES public.auth_user(id) DEFERRABLE INITIALLY DEFERRED;
 
 
--- LARPMANAGER_SCHEMA_VERSION: 0205_remove_accounting_hide
+-- LARPMANAGER_SCHEMA_VERSION: 0206_ticket_tier_audience

@@ -150,6 +150,7 @@ def update_registration_counts(run_id: int, event_id: int) -> dict[str, int]:
                 TicketTier.WAITING: "wait",
                 TicketTier.FILLER: "fill",
                 TicketTier.SELLER: "seller",
+                TicketTier.AUDIENCE: "audience",
                 TicketTier.LOTTERY: "lottery",
                 TicketTier.NPC: "npc",
                 TicketTier.COLLABORATOR: "collaborator",

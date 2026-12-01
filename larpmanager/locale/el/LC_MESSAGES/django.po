@@ -272,6 +272,9 @@ msgstr "Τι"
 msgid "When"
 msgstr "Πότε"
 
+msgid "Year"
+msgstr "Έτος"
+
 msgid "days"
 msgstr "ημέρες"
 
@@ -1178,6 +1181,9 @@ msgstr "Εγκρίθηκε"
 
 msgid "Assigned"
 msgstr "Ανατέθηκε"
+
+msgid "Audience"
+msgstr "Κοινό"
 
 msgid "Auto buy"
 msgstr "Αυτόματη αγορά"
@@ -7539,6 +7545,9 @@ msgstr "Από συμμετέχοντες που συμπλήρωσαν τον �
 
 msgid "IP address from which the token was used"
 msgstr "Διεύθυνση IP από την οποία χρησιμοποιήθηκε το token"
+
+msgid "If enabled, allow ticket tier: Audience."
+msgstr "Αν είναι ενεργοποιημένο, επιτρέπει την κατηγορία εισιτηρίου: Κοινό."
 
 msgid "If not found, the option will be skipped"
 msgstr "Αν δεν βρεθεί, η επιλογή θα παραλειφθεί"
@@ -14903,6 +14912,13 @@ msgid ""
 msgstr ""
 "Η εγγραφή σου είναι προσωρινή και θα επιβεβαιωθεί μόλις πραγματοποιηθεί η "
 "πληρωμή των %(amount)s%(currency)s"
+
+msgid ""
+"For spectators attending the event, counted separately from participants and"
+" exempt from the membership fee"
+msgstr ""
+"Για θεατές που παρακολουθούν την εκδήλωση, μετρώνται ξεχωριστά από τους "
+"συμμετέχοντες και απαλλάσσονται από τη συνδρομή μέλους"
 
 #, python-format
 msgid ""

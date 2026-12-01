@@ -697,6 +697,7 @@ def gallery(request: HttpRequest, event_slug: str) -> HttpResponse:
             TicketTier.NPC,
             TicketTier.COLLABORATOR,
             TicketTier.SELLER,
+            TicketTier.AUDIENCE,
         ]
         excluded_ticket_ids = [
             ticket["id"] for ticket in get_registration_tickets(context["event"].id) if ticket["tier"] in excluded_tiers
@@ -852,6 +853,7 @@ def set_sold_tickets(context: dict) -> None:
         TicketTier.NPC,
         TicketTier.COLLABORATOR,
         TicketTier.SELLER,
+        TicketTier.AUDIENCE,
     ]
 
     counts = get_registration_counts(context["run"].id, context["run"].event_id)

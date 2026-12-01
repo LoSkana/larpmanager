@@ -168,6 +168,7 @@ _TICKET_TIER_TYPES = {
     TicketTier.COLLABORATOR: ("6", _("Collaborator")),
     TicketTier.STAFF: ("7", _("Staff")),
     TicketTier.SELLER: ("8", _("Seller")),
+    TicketTier.AUDIENCE: ("9", _("Audience")),
 }
 
 _DEFAULT_TICKET_TYPE = ("1", _("Participant"))
