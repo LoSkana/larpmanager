@@ -23,10 +23,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from django.db.models import F
+from django.db.models import F, Q
 
 from larpmanager.cache.config import SIGNUP_REQUESTS_OWNER, get_event_config
-from larpmanager.models.event import DevelopStatus, Event, Run
+from larpmanager.models.event import DevelopStatus, Event, EventConfig, Run
 from larpmanager.models.registration import Registration
 
 if TYPE_CHECKING:
@@ -87,6 +87,33 @@ def get_requests_owner(event: Event, *, context: dict | None = None) -> Event | 
     if owner and _can_own_requests(owner, context=context):
         return owner
     return None
+
+
+def get_owner_candidates(event: Event, *, context: dict | None = None) -> list[Event]:
+    """Return the events this one can choose to point to, ordered by name.
+
+    They have a live run and do not point elsewhere; the event already pointed to is always included.
+    """
+    linked_event = get_linked_event(event, context=context)
+    linked_id = linked_event.id if linked_event else None
+
+    other_events = Event.objects.filter(association_id=event.association_id).exclude(pk=event.pk)
+    live_event_ids = _get_live_runs_of_events(other_events.values("pk")).values("event_id")
+    candidates = other_events.filter(Q(template=False, pk__in=live_event_ids) | Q(pk=linked_id)).order_by("name", "pk")
+
+    # Only the events with the setting can point elsewhere
+    configured_ids = set(
+        EventConfig.objects.filter(event__association_id=event.association_id, name=SIGNUP_REQUESTS_OWNER)
+        .exclude(value="")
+        .values_list("event_id", flat=True)
+    )
+    return [
+        candidate
+        for candidate in candidates
+        if candidate.id == linked_id
+        or candidate.id not in configured_ids
+        or get_linked_event(candidate, context=context) is None
+    ]
 
 
 def get_pointing_events(owner: Event, *, context: dict | None = None) -> list[Event]:

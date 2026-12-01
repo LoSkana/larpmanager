@@ -74,7 +74,7 @@ def _clone_object(source_object: Any, target_event_id: int, *, keep_number: bool
     return source_object
 
 
-def copy_class(
+def copy_class(  # noqa: PLR0913  # Optional arguments select what is copied
     target_event_id: int,
     source_event_id: int,
     model_class: type,
@@ -83,6 +83,8 @@ def copy_class(
     match_fields: tuple[str, ...] = ("name",),
     skip_m2m: tuple[str, ...] = (),
     target_filter: dict[str, Any] | None = None,
+    *,
+    exclude_filter: dict[str, Any] | None = None,
 ) -> dict[int, int]:
     """Copy objects of a given class from source event to target event.
 
@@ -100,12 +102,13 @@ def copy_class(
         skip_m2m: Many to many field names not to be copied (typically remapped later)
         target_filter: Optional filter kwargs restricting the target objects considered
             for the match, used for elements identified only inside their parent
+        exclude_filter: Optional filter kwargs of the source objects not to be copied
 
     Returns:
         Mapping of source object ID to the corresponding target object ID
 
     """
-    source_queryset = model_class.objects.all()
+    source_queryset = model_class.objects.exclude(**exclude_filter) if exclude_filter else model_class.objects.all()
     if _has_event_field(model_class):
         source_queryset = source_queryset.filter(event_id=source_event_id)
     if extra_filter:
