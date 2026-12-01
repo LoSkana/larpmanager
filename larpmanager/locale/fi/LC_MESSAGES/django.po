@@ -4732,6 +4732,9 @@ msgstr "Sulje keräys"
 msgid "Color blind friendly"
 msgstr "Värisokeusystävällinen"
 
+msgid "Color of the titles."
+msgstr "Otsikoiden väri."
+
 msgid "Complete sheet (Pdf)"
 msgstr "Täydellinen lomake (Pdf)"
 
@@ -5097,9 +5100,6 @@ msgstr "Lähetä uusi kysymys"
 
 msgid "Tax code verification"
 msgstr "Verokoodin tarkistaminen"
-
-msgid "Template instructions"
-msgstr "Mallin ohjeet"
 
 msgid "The tax code matches!"
 msgstr "Verokoodi vastaa!"
@@ -6740,6 +6740,9 @@ msgstr "Tutustu pelin ryhmittymiin"
 msgid "Do you want to tell us something?"
 msgstr "Haluatko kertoa meille jotain?"
 
+msgid "Installments on ticket price only"
+msgstr "Maksuerät koskevat ainoastaan lipun hintaa"
+
 msgid "Is it selectable by participants?"
 msgstr "Voivatko osallistujat valita sen?"
 
@@ -7324,6 +7327,9 @@ msgstr "Järjestä toiveet uudelleen vetämällä kohteita."
 
 msgid "Fill in your character's relationships"
 msgstr "Täytä hahmosi suhteet"
+
+msgid "Font file (TTF) applied to the titles."
+msgstr "Otsikoihin käytettävä fonttitiedosto (TTF)."
 
 msgid "I confirm that I have made the payment"
 msgstr "Vahvistan, että olen suorittanut maksun"
@@ -9226,6 +9232,10 @@ msgstr "Hyväksy kutsu klikkaamalla <a href='%(url)s'>tästä</a>"
 msgid "Click on the image below (Paypal.me) to open the payment."
 msgstr "Klikkaa alla olevaa kuvaa (Paypal.me) avataksesi maksun."
 
+msgid "Color of the lines under the header, and over the footer."
+msgstr ""
+"Ylätunnisteen alla ja alatunnisteen yläpuolella olevien viivojen väri."
+
 msgid "Content of privacy page linked at the bottom of all pages"
 msgstr "Kaikkien sivujen alareunassa olevan yksityisyydensuojan sivun sisältö"
 
@@ -9360,6 +9370,9 @@ msgstr "Pienennä sivupalkkia saadaksesi lisää tilaa tai suurenna se uudelleen
 
 msgid "Sign up for the event, or update your registration options"
 msgstr "Ilmoittaudu tapahtumaan tai päivitä ilmoittautumisasetuksesi"
+
+msgid "Size of the titles, in percent (100 is the standard size)."
+msgstr "Otsikoiden koko prosentteina (100 on normaali koko)."
 
 msgid "The time transportation is needed (local event time zone)."
 msgstr ""
@@ -12764,6 +12777,12 @@ msgid ""
 "registration options."
 msgstr ""
 "Ilmoittautumisvaihtoehtojen kustannusten summasta laskettava ALV-prosentti."
+
+msgid ""
+"Show on top of each page the name of the organization, of the handout and of"
+" the event."
+msgstr ""
+"Näytä jokaisen sivun yläosassa organisaation, handoutin ja tapahtuman nimi."
 
 msgid ""
 "The payment was not completed. Please try again later or choose another "
@@ -16366,6 +16385,15 @@ msgstr ""
 "valitsemasi tapa. Se julkaistaan muille osallistujille."
 
 msgid ""
+"Installments apply to the ticket price only: the donation and the price of "
+"the chosen options are added to the first installment, or to the next one if"
+" you add them later."
+msgstr ""
+"Maksuerät koskevat ainoastaan lipun hintaa: lahjoitus ja valittujen "
+"vaihtoehtojen hinta lisätään ensimmäiseen maksuerään tai seuraavaan, jos "
+"lisäät ne myöhemmin."
+
+msgid ""
 "By accepting this invitation, your profile data (name, email, and other "
 "information you have provided) will be shared with this organization through"
 " the LarpManager platform."
@@ -16420,6 +16448,15 @@ msgstr ""
 "nimen."
 
 msgid ""
+"If enabled, the fixed installments apply only to the ticket price; the "
+"voluntary donation and the price of the options chosen in the registration "
+"form are added to the first installment."
+msgstr ""
+"Jos tämä toiminto on käytössä, kiinteät erät koskevat vain lipun hintaa; "
+"vapaaehtoinen lahjoitus ja ilmoittautumislomakkeessa valittujen "
+"vaihtoehtojen hinta lisätään ensimmäiseen erään."
+
+msgid ""
 "The following items will have their quantities reduced based on the "
 "assignments for this event. Items marked in red will be deleted because "
 "their final quantity will be zero or negative."
@@ -16436,6 +16473,16 @@ msgstr ""
 "Et ole vielä jättänyt hakemustasi järjestön jäseneksi. Jos et ole jäsen, "
 "emme voi hyväksyä maksuja sinulta, etkä voi vahvistaa "
 "tapahtumailmoittautumisia."
+
+#, python-format
+msgid ""
+"Installments apply to the ticket price only: your donation and chosen "
+"options (%(amount)s%(currency)s in total) are added to the first "
+"installment, or to the next one if you add them later."
+msgstr ""
+"Maksuerät koskevat ainoastaan lipun hintaa: lahjoituksesi ja valitsemasi "
+"vaihtoehdot (yhteensä %(amount)s%(currency)s) lisätään ensimmäiseen "
+"maksuerään tai seuraavaan, jos lisäät ne myöhemmin."
 
 msgid ""
 "In accordance with our statutes, the board will review your application at "

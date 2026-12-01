@@ -25,7 +25,6 @@ from typing import Any, ClassVar
 from django import forms
 from django.conf import settings as conf_settings
 from django.core.exceptions import ValidationError
-from django.core.validators import RegexValidator
 from django.db import transaction
 from django.db.models import QuerySet
 from django.forms import Textarea
@@ -43,7 +42,7 @@ from larpmanager.cache.feature import clear_event_features_cache, get_event_feat
 from larpmanager.cache.question import get_cached_writing_questions
 from larpmanager.forms.association import ExePreferencesForm
 from larpmanager.forms.base import THEME_HELP_TEXT, AppearanceTheme, BaseModelCssForm, BaseModelForm
-from larpmanager.forms.config import ConfigForm, ConfigType
+from larpmanager.forms.config import ConfigForm, ConfigType, PdfStyleConfigMixin
 from larpmanager.forms.feature import FeatureForm, QuickSetupForm
 from larpmanager.forms.utils import (
     AssociationMemberS2WidgetMulti,
@@ -87,8 +86,6 @@ from larpmanager.models.form import (
 from larpmanager.models.utils import generate_id
 from larpmanager.utils.auth.permission import has_event_permission
 from larpmanager.utils.core.copy_class import copy_class
-from larpmanager.utils.core.validators import FileTypeValidator
-from larpmanager.utils.io.pdf.engine import PDF_FONT_TYPES, PDF_PAGE_SIZE_CHOICES
 from larpmanager.utils.publication.ildb import (
     MAX_LATITUDE,
     MAX_LONGITUDE,
@@ -103,7 +100,7 @@ from larpmanager.utils.publication.ildb import (
 from larpmanager.utils.registrations.context import _get_registration_fields
 
 
-class EventCharactersPdfForm(ConfigForm):
+class EventCharactersPdfForm(PdfStyleConfigMixin, ConfigForm):
     """Form for configuring PDF export settings for event characters."""
 
     class Meta:
@@ -126,122 +123,7 @@ class EventCharactersPdfForm(ConfigForm):
         and fonts, the colors of the text, and as last option the free CSS
         code to customize anything else.
         """
-        # Set up the main PDF configuration section
-        self.set_section("pdf", "PDF")
-
-        # Page format of the generated sheets
-        self.add_configs(
-            "pdf_page_size",
-            ConfigType.CHOICE,
-            _("Page size"),
-            _("Format of the generated pages."),
-            extra_data=PDF_PAGE_SIZE_CHOICES,
-        )
-
-        # Page margin, in centimeters
-        self.add_configs(
-            "pdf_margin",
-            ConfigType.CHAR,
-            _("Page margin"),
-            _("Empty space left on each side of the page, in centimeters."),
-            extra_data=[RegexValidator(r"^\d{1,2}(\.\d{1,2})?$", _("Insert a number of centimeters, like 2 or 1.5"))],
-        )
-
-        # Automatic header, with organization, character and event name
-        self.add_configs(
-            "pdf_header",
-            ConfigType.BOOL,
-            _("Header"),
-            _("Show on top of each page the name of the organization, of the character and of the event."),
-        )
-
-        # Automatic footer, with event name and page numbers
-        self.add_configs(
-            "pdf_footer",
-            ConfigType.BOOL,
-            _("Footer"),
-            _("Show on bottom of each page the name of the event, and the page number."),
-        )
-
-        # Background image, stretched over the whole page of every sheet
-        self.add_configs(
-            "pdf_background",
-            ConfigType.FILE,
-            _("Background image"),
-            _("Image applied as background, expanded to cover the whole page."),
-            extra_data={
-                "validators": [FileTypeValidator(["image/jpeg", "image/png", "image/gif", "image/webp"])],
-            },
-        )
-
-        # Font applied to the titles
-        self.add_configs(
-            "pdf_font_title",
-            ConfigType.FILE,
-            _("Title font"),
-            _("Font file (TTF) applied to the name of the character, and to the titles."),
-            extra_data={"validators": [FileTypeValidator(PDF_FONT_TYPES)]},
-        )
-
-        # Font applied to the text
-        self.add_configs(
-            "pdf_font_text",
-            ConfigType.FILE,
-            _("Text font"),
-            _("Font file (TTF) applied to all the other text."),
-            extra_data={"validators": [FileTypeValidator(PDF_FONT_TYPES)]},
-        )
-
-        # Sizes of the text, in percent of the standard one
-        self.add_configs(
-            "pdf_size_title",
-            ConfigType.INT,
-            _("Title size"),
-            _("Size of the name of the character, and of the titles, in percent (100 is the standard size)."),
-        )
-
-        self.add_configs(
-            "pdf_size_text",
-            ConfigType.INT,
-            _("Text size"),
-            _("Size of all the other text, in percent (100 is the standard size)."),
-        )
-
-        # Colors of the various elements of the sheet
-        self.add_configs(
-            "pdf_color_title",
-            ConfigType.COLOR,
-            _("Title color"),
-            _("Color of the name of the character, and of the titles."),
-        )
-
-        self.add_configs(
-            "pdf_color_text",
-            ConfigType.COLOR,
-            _("Text color"),
-            _("Color of all the other text."),
-        )
-
-        self.add_configs(
-            "pdf_color_link",
-            ConfigType.COLOR,
-            _("Link color"),
-            _("Color of the links."),
-        )
-
-        self.add_configs(
-            "pdf_color_bold",
-            ConfigType.COLOR,
-            _("Highlight color"),
-            _("Color of the text in bold."),
-        )
-
-        self.add_configs(
-            "pdf_color_border",
-            ConfigType.COLOR,
-            _("Separator color"),
-            _("Color of the lines under the header, over the footer, and separating the sections."),
-        )
+        self.add_pdf_style_configs()
 
         # Free CSS code, applied after all the other options, to customize anything else
         self.add_configs(
@@ -1330,6 +1212,20 @@ class OrgaConfigForm(ConfigForm):
                 disable_provisional_label,
                 disable_provisional_help_text,
             )
+
+            # Option to apply installments only to the ticket price, with extras added to the first one
+            if "reg_installments" in self.params["features"]:
+                extras_first_label = _("Installments on ticket price only")
+                extras_first_help_text = _(
+                    "If enabled, the fixed installments apply only to the ticket price; the voluntary donation and "
+                    "the price of the options chosen in the registration form are added to the first installment.",
+                )
+                self.add_configs(
+                    "payment_extras_first_installment",
+                    ConfigType.BOOL,
+                    extras_first_label,
+                    extras_first_help_text,
+                )
 
         if "tokens" in self.params["features"]:
             self.set_section("tokens", _("Tokens"))

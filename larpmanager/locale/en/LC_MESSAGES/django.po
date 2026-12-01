@@ -62,6 +62,13 @@ msgid "Expected total income from participation fees selected by participants"
 msgstr ""
 
 #, python-format
+msgid ""
+"Installments apply to the ticket price only: your donation and chosen "
+"options (%(amount)s%(currency)s in total) are added to the first "
+"installment, or to the next one if you add them later."
+msgstr ""
+
+#, python-format
 msgid "Registration fee %(number)d of %(user)s per %(event)s"
 msgstr ""
 
@@ -1096,6 +1103,11 @@ msgid "Header"
 msgstr ""
 
 msgid ""
+"Show on top of each page the name of the organization, of the handout and of "
+"the event."
+msgstr ""
+
+msgid ""
 "Show on top of each page the name of the organization, of the character and "
 "of the event."
 msgstr ""
@@ -1115,6 +1127,9 @@ msgstr ""
 msgid "Title font"
 msgstr ""
 
+msgid "Font file (TTF) applied to the titles."
+msgstr ""
+
 msgid ""
 "Font file (TTF) applied to the name of the character, and to the titles."
 msgstr ""
@@ -1126,6 +1141,9 @@ msgid "Font file (TTF) applied to all the other text."
 msgstr ""
 
 msgid "Title size"
+msgstr ""
+
+msgid "Size of the titles, in percent (100 is the standard size)."
 msgstr ""
 
 msgid ""
@@ -1140,6 +1158,9 @@ msgid "Size of all the other text, in percent (100 is the standard size)."
 msgstr ""
 
 msgid "Title color"
+msgstr ""
+
+msgid "Color of the titles."
 msgstr ""
 
 msgid "Color of the name of the character, and of the titles."
@@ -1164,6 +1185,9 @@ msgid "Color of the text in bold."
 msgstr ""
 
 msgid "Separator color"
+msgstr ""
+
+msgid "Color of the lines under the header, and over the footer."
 msgstr ""
 
 msgid ""
@@ -1985,6 +2009,15 @@ msgstr ""
 msgid ""
 "If enabled, all registrations are confirmed even if no payment has been "
 "received."
+msgstr ""
+
+msgid "Installments on ticket price only"
+msgstr ""
+
+msgid ""
+"If enabled, the fixed installments apply only to the ticket price; the "
+"voluntary donation and the price of the options chosen in the registration "
+"form are added to the first installment."
 msgstr ""
 
 msgid "Disable Tokens"
@@ -6220,6 +6253,12 @@ msgid ""
 "confirmed when your ticket payment is received."
 msgstr ""
 
+msgid ""
+"Installments apply to the ticket price only: the donation and the price of "
+"the chosen options are added to the first installment, or to the next one if "
+"you add them later."
+msgstr ""
+
 msgid "Includes membership fee"
 msgstr ""
 
@@ -6280,12 +6319,6 @@ msgid ""
 "Select from the drop-down list the characters to be added to the guild. "
 "Players can also create guilds themselves, invite characters and manage "
 "membership from the event page."
-msgstr ""
-
-msgid "Template instructions"
-msgstr ""
-
-msgid "Utils"
 msgstr ""
 
 msgid "Application to be given to them to sign and then upload:"
@@ -10772,6 +10805,9 @@ msgid ""
 msgstr ""
 
 msgid "List of newsletter subscribers who have not yet played this event:"
+msgstr ""
+
+msgid "Utils"
 msgstr ""
 
 msgid "Manage uploaded resource files available to participants for this event"

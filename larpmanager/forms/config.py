@@ -27,13 +27,17 @@ from typing import TYPE_CHECKING, Any
 from colorfield.forms import ColorField as ColorFormField
 from django import forms
 from django.core.files.storage import default_storage
+from django.core.validators import RegexValidator
 from django.forms import Textarea
 from django.utils.html import escape, format_html, format_html_join
+from django.utils.translation import gettext_lazy as _
 
 from larpmanager.cache.config import reset_element_configs, save_all_element_configs
 from larpmanager.forms.base import BaseModelForm
 from larpmanager.forms.utils import AssociationMemberS2WidgetMulti, CSRFTinyMCE, get_members_queryset
 from larpmanager.models.utils import display_filename, generate_id
+from larpmanager.utils.core.validators import FileTypeValidator
+from larpmanager.utils.io.pdf.engine import PDF_FONT_TYPES, PDF_PAGE_SIZE_CHOICES
 from larpmanager.utils.security import normalize_filename
 
 if TYPE_CHECKING:
@@ -482,3 +486,138 @@ class ConfigForm(BaseModelForm):
             for config in self.instance.configs.all():
                 config_mapping[config.name] = config.value
         return config_mapping
+
+
+class PdfStyleConfigMixin:
+    """Add to a ConfigForm the options defining the styling of the generated PDF."""
+
+    def add_pdf_style_configs(self, *, handout: bool = False) -> None:
+        """Add the page layout, background, fonts, sizes and colors options of the PDF.
+
+        Args:
+            handout: Whether the PDF is a handout, instead of a character sheet.
+
+        """
+        self.set_section("pdf", "PDF")
+
+        # Page format of the generated sheets
+        self.add_configs(
+            "pdf_page_size",
+            ConfigType.CHOICE,
+            _("Page size"),
+            _("Format of the generated pages."),
+            extra_data=PDF_PAGE_SIZE_CHOICES,
+        )
+
+        # Page margin, in centimeters
+        self.add_configs(
+            "pdf_margin",
+            ConfigType.CHAR,
+            _("Page margin"),
+            _("Empty space left on each side of the page, in centimeters."),
+            extra_data=[RegexValidator(r"^\d{1,2}(\.\d{1,2})?$", _("Insert a number of centimeters, like 2 or 1.5"))],
+        )
+
+        # Automatic header, with organization, character (or handout) and event name
+        self.add_configs(
+            "pdf_header",
+            ConfigType.BOOL,
+            _("Header"),
+            _("Show on top of each page the name of the organization, of the handout and of the event.")
+            if handout
+            else _("Show on top of each page the name of the organization, of the character and of the event."),
+        )
+
+        # Automatic footer, with event name and page numbers
+        self.add_configs(
+            "pdf_footer",
+            ConfigType.BOOL,
+            _("Footer"),
+            _("Show on bottom of each page the name of the event, and the page number."),
+        )
+
+        # Background image, stretched over the whole page
+        self.add_configs(
+            "pdf_background",
+            ConfigType.FILE,
+            _("Background image"),
+            _("Image applied as background, expanded to cover the whole page."),
+            extra_data={
+                "validators": [FileTypeValidator(["image/jpeg", "image/png", "image/gif", "image/webp"])],
+            },
+        )
+
+        # Font applied to the titles
+        self.add_configs(
+            "pdf_font_title",
+            ConfigType.FILE,
+            _("Title font"),
+            _("Font file (TTF) applied to the titles.")
+            if handout
+            else _("Font file (TTF) applied to the name of the character, and to the titles."),
+            extra_data={"validators": [FileTypeValidator(PDF_FONT_TYPES)]},
+        )
+
+        # Font applied to the text
+        self.add_configs(
+            "pdf_font_text",
+            ConfigType.FILE,
+            _("Text font"),
+            _("Font file (TTF) applied to all the other text."),
+            extra_data={"validators": [FileTypeValidator(PDF_FONT_TYPES)]},
+        )
+
+        # Sizes of the text, in percent of the standard one
+        self.add_configs(
+            "pdf_size_title",
+            ConfigType.INT,
+            _("Title size"),
+            _("Size of the titles, in percent (100 is the standard size).")
+            if handout
+            else _("Size of the name of the character, and of the titles, in percent (100 is the standard size)."),
+        )
+
+        self.add_configs(
+            "pdf_size_text",
+            ConfigType.INT,
+            _("Text size"),
+            _("Size of all the other text, in percent (100 is the standard size)."),
+        )
+
+        # Colors of the various elements of the page
+        self.add_configs(
+            "pdf_color_title",
+            ConfigType.COLOR,
+            _("Title color"),
+            _("Color of the titles.") if handout else _("Color of the name of the character, and of the titles."),
+        )
+
+        self.add_configs(
+            "pdf_color_text",
+            ConfigType.COLOR,
+            _("Text color"),
+            _("Color of all the other text."),
+        )
+
+        self.add_configs(
+            "pdf_color_link",
+            ConfigType.COLOR,
+            _("Link color"),
+            _("Color of the links."),
+        )
+
+        self.add_configs(
+            "pdf_color_bold",
+            ConfigType.COLOR,
+            _("Highlight color"),
+            _("Color of the text in bold."),
+        )
+
+        self.add_configs(
+            "pdf_color_border",
+            ConfigType.COLOR,
+            _("Separator color"),
+            _("Color of the lines under the header, and over the footer.")
+            if handout
+            else _("Color of the lines under the header, over the footer, and separating the sections."),
+        )

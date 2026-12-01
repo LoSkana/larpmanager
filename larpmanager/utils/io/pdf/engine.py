@@ -44,7 +44,7 @@ from xhtml2pdf import pisa
 from xhtml2pdf.config.resources import ResourceAccessPolicy
 
 from larpmanager.cache.basic import get_run_basic_cache
-from larpmanager.cache.config import get_event_config
+from larpmanager.cache.config import get_element_config, get_event_config
 from larpmanager.models.miscellanea import Util
 
 # Restricted engine for rendering untrusted database templates
@@ -510,16 +510,15 @@ def _pdf_links(context: dict) -> str:
     return "".join(f'<td class="pdf-center"><a href="{escape(url)}">{escape(name)}</a></td>' for name, url in links)
 
 
-def _pdf_bands(context: dict, configs: dict) -> None:
+def _pdf_bands(context: dict, configs: dict, title: str) -> None:
     """Add to the context the content of the automatic header and footer."""
-    sheet_char = context.get("sheet_char") or {}
     event_name = escape(context["event"].name)
 
     context["header_content"] = ""
     if configs.get("pdf_header"):
         context["header_content"] = _PDF_HEADER_HTML.format(
             organization=escape(context["event"].association.name),
-            character=escape(sheet_char.get("name", "")),
+            character=escape(title),
             event=event_name,
         )
 
@@ -531,57 +530,71 @@ def _pdf_bands(context: dict, configs: dict) -> None:
         context["footer_content"] = _PDF_LINKS_HTML.format(links=links)
 
 
-def _add_pdf_style(context: dict) -> None:
-    """Add to the context the PDF styling built from the event configuration.
+def _add_pdf_style(context: dict, configs: dict, page_css: str, title: str) -> None:
+    """Add to the context the PDF styling built from the given PDF options.
 
     The generated rules are placed before the custom CSS code, so that it keeps
-    the last word on every element.
+    the last word on every element. Utility codes in the format #code# found in
+    the custom CSS are replaced with their URLs.
     """
-    configs = {
-        name: get_event_config(context["event"].id, name, context=context, bypass_cache=True) for name in PDF_CONFIGS
-    }
-
-    _pdf_bands(context, configs)
+    _pdf_bands(context, configs, title)
     bands = {"header": bool(context["header_content"]), "footer": bool(context["footer_content"])}
 
     context["pdf_border"] = _pdf_border(configs)
 
-    page_css = configs.get("page_css") or ""
     style = _pdf_fonts_css(configs) + _pdf_sizes_css(configs) + _pdf_colors_css(configs)
     if bands["header"] or bands["footer"]:
         style += _PDF_BAND_CSS.format(border=context["pdf_border"])
 
     context["page_css"] = style + _pdf_page_rule(configs, page_css, bands)
 
-
-def add_pdf_instructions(context: dict) -> None:
-    """Add PDF generation instructions to template context.
-
-    Builds the styling of the sheet from the PDF options of the event, and the
-    content of the automatic header and footer. Updates the context dictionary
-    in-place.
-
-    Args:
-        context: Template context dictionary containing event and character data.
-             Must include 'event' and 'sheet_char' keys.
-
-    Returns:
-        None: Modifies the context dictionary in-place.
-
-    Side Effects:
-        - Updates context with 'page_css', 'header_content', 'footer_content' keys
-        - Replaces utility codes with URLs
-
-    """
-    # Build the styling and the header / footer content from the event configuration
-    _add_pdf_style(context)
-
-    # Find all utility codes in format #code# in the custom CSS, and replace with URLs
     for utility_code_match in re.findall(r"(#[\w-]+#)", context["page_css"]):
         utility_code = utility_code_match.replace("#", "")
         util = get_object_or_404(Util, cod=utility_code)
         context["page_css"] = context["page_css"].replace(utility_code_match, util.util.url)
     logger.debug("Processed PDF css: %s characters", len(context["page_css"]))
+
+
+def add_pdf_instructions(context: dict) -> None:
+    """Add to the context the styling of the character sheet, and its header and footer.
+
+    The styling is built from the PDF options of the event.
+
+    Args:
+        context: Template context dictionary, must include 'event' and 'sheet_char' keys.
+
+    """
+    configs = {
+        name: get_event_config(context["event"].id, name, context=context, bypass_cache=True) for name in PDF_CONFIGS
+    }
+    title = (context.get("sheet_char") or {}).get("name", "")
+    _add_pdf_style(context, configs, configs.get("page_css") or "", title)
+
+
+def add_handout_pdf_instructions(context: dict) -> None:
+    """Add to the context the styling of the handout, and its header and footer.
+
+    The styling is built from the PDF options of the handout template, followed by
+    its CSS code. A template without PDF options keeps its CSS code untouched.
+
+    Args:
+        context: Template context dictionary, must include 'event' and 'handout' keys.
+
+    """
+    template = context["handout"].template
+    context["page_css"] = (template.css if template else "") or ""
+    context["header_content"] = ""
+    context["footer_content"] = ""
+    if not template:
+        return
+
+    configs = {
+        name: get_element_config(template, name, bypass_cache=True) for name in PDF_CONFIGS if name != "page_css"
+    }
+    if not any(value and str(value).strip() for value in configs.values()):
+        return
+
+    _add_pdf_style(context, configs, context["page_css"], context["handout"].data["name"])
 
 
 def xhtml_pdf(context: dict, template_path: str, output_filename: str, *, html: bool = False) -> None:

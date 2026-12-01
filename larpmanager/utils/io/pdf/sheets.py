@@ -33,6 +33,7 @@ from larpmanager.models.writing import FactionType
 from larpmanager.utils.io.pdf.engine import (
     _PrintableDict,
     _round_image_data_uri,
+    add_handout_pdf_instructions,
     add_pdf_instructions,
     reprint,
     return_pdf,
@@ -283,6 +284,7 @@ def print_handout(context: dict, *, force: bool = True) -> HttpResponse:
     # Generate PDF if forced or if reprint is needed
     if force or reprint(file_path):
         context["handout"].data = context["handout"].show_complete()
+        add_handout_pdf_instructions(context)
         xhtml_pdf(context, "pdf/sheets/handout.html", file_path)
 
     # Return the PDF file response

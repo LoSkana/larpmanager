@@ -29,6 +29,7 @@ from django.utils.translation import gettext_lazy as _
 from larpmanager.cache.config import get_event_config
 from larpmanager.cache.question import get_cached_writing_questions
 from larpmanager.forms.base import BaseForm, BaseModelForm, BaseRegistrationForm
+from larpmanager.forms.config import ConfigForm, PdfStyleConfigMixin
 from larpmanager.forms.utils import (
     CharacterDualListWidget,
     EventCharacterS2Widget,
@@ -737,12 +738,10 @@ class OrgaHandoutForm(WritingForm):
         self.fields["template"].choices = [(m.uuid, m.name) for m in que]
 
 
-class OrgaHandoutTemplateForm(WritingForm):
+class OrgaHandoutTemplateForm(PdfStyleConfigMixin, ConfigForm):
     """Form for HandoutTemplate."""
 
     page_info = _("Manage handout templates used to generate character handouts")
-
-    load_templates: ClassVar[list] = ["handout-template"]
 
     class Meta:
         model = HandoutTemplate
@@ -752,6 +751,10 @@ class OrgaHandoutTemplateForm(WritingForm):
             "template": forms.FileInput(attrs={"accept": "application/vnd.oasis.opendocument.text"}),
             "assigned": RunStaffS2Widget,
         }
+
+    def set_configs(self) -> None:
+        """Add the PDF styling options of the handouts using this template."""
+        self.add_pdf_style_configs(handout=True)
 
 
 class OrgaPrologueTypeForm(WritingForm):

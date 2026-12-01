@@ -4732,6 +4732,9 @@ msgstr "Luk indsamlingen"
 msgid "Color blind friendly"
 msgstr "Farveblindevenlig"
 
+msgid "Color of the titles."
+msgstr "Farven på overskrifterne."
+
 msgid "Complete sheet (Pdf)"
 msgstr "Komplet ark (PDF)"
 
@@ -5097,9 +5100,6 @@ msgstr "Indsend et nyt spørgsmål"
 
 msgid "Tax code verification"
 msgstr "Verifikation af skatte-ID"
-
-msgid "Template instructions"
-msgstr "Skabeloninstruktioner"
 
 msgid "The tax code matches!"
 msgstr "Skatte-ID'et matcher!"
@@ -6740,6 +6740,9 @@ msgstr "Opdag spillets fraktioner"
 msgid "Do you want to tell us something?"
 msgstr "Vil du fortælle os noget?"
 
+msgid "Installments on ticket price only"
+msgstr "Afdrag gælder kun billetprisen"
+
 msgid "Is it selectable by participants?"
 msgstr "Kan den vælges af deltagere?"
 
@@ -7324,6 +7327,9 @@ msgstr "Træk elementerne for at ændre rækkefølgen af præferencerne."
 
 msgid "Fill in your character's relationships"
 msgstr "Udfyld din karakters relationer"
+
+msgid "Font file (TTF) applied to the titles."
+msgstr "Skrifttypefil (TTF), der bruges til overskrifterne."
 
 msgid "I confirm that I have made the payment"
 msgstr "Jeg bekræfter, at jeg har foretaget betalingen"
@@ -9213,6 +9219,9 @@ msgstr "Klik <a href='%(url)s'>her</a> for at acceptere invitationen"
 msgid "Click on the image below (Paypal.me) to open the payment."
 msgstr "Klik på billedet nedenfor (Paypal.me) for at åbne betalingen."
 
+msgid "Color of the lines under the header, and over the footer."
+msgstr "Farven på linjerne under sidehovedet og over sidefoden."
+
 msgid "Content of privacy page linked at the bottom of all pages"
 msgstr "Indhold på privatlivssiden, der er linket nederst på alle sider"
 
@@ -9343,6 +9352,9 @@ msgstr "Formindsk sidepanelet for at få mere plads, eller gør det større igen
 
 msgid "Sign up for the event, or update your registration options"
 msgstr "Tilmeld dig eventet, eller opdater dine tilmeldingsmuligheder"
+
+msgid "Size of the titles, in percent (100 is the standard size)."
+msgstr "Størrelsen på overskrifterne i procent (100 er standardstørrelsen)."
 
 msgid "The time transportation is needed (local event time zone)."
 msgstr ""
@@ -12689,6 +12701,13 @@ msgid ""
 msgstr ""
 "Procentdel af moms, der skal beregnes på summen af omkostningerne for "
 "tilmeldingsmulighederne."
+
+msgid ""
+"Show on top of each page the name of the organization, of the handout and of"
+" the event."
+msgstr ""
+"Vis øverst på hver side navnet på organisationen, på handout'en og på "
+"eventet."
 
 msgid ""
 "The payment was not completed. Please try again later or choose another "
@@ -16279,6 +16298,15 @@ msgstr ""
 "offentligt tilgængeligt for andre deltagere."
 
 msgid ""
+"Installments apply to the ticket price only: the donation and the price of "
+"the chosen options are added to the first installment, or to the next one if"
+" you add them later."
+msgstr ""
+"Afdragene gælder kun billetprisen: donationen og prisen på de valgte "
+"muligheder lægges oven i det første afdrag eller det næste, hvis du tilføjer"
+" dem senere."
+
+msgid ""
 "By accepting this invitation, your profile data (name, email, and other "
 "information you have provided) will be shared with this organization through"
 " the LarpManager platform."
@@ -16333,6 +16361,15 @@ msgstr ""
 "referencenummer for at se karakterens navn."
 
 msgid ""
+"If enabled, the fixed installments apply only to the ticket price; the "
+"voluntary donation and the price of the options chosen in the registration "
+"form are added to the first installment."
+msgstr ""
+"Hvis denne funktion er aktiveret, gælder de faste afdrag kun billetprisen; "
+"det frivillige bidrag og prisen på de valgmuligheder, der er angivet i "
+"tilmeldingsformularen, lægges oven i det første afdrag."
+
+msgid ""
 "The following items will have their quantities reduced based on the "
 "assignments for this event. Items marked in red will be deleted because "
 "their final quantity will be zero or negative."
@@ -16349,6 +16386,16 @@ msgstr ""
 "Du har endnu ikke indsendt din ansøgning om medlemskab af organisationen. "
 "Hvis du ikke er medlem, kan vi ikke modtage betaling fra dig, og du kan ikke"
 " bekræfte dine eventtilmeldinger."
+
+#, python-format
+msgid ""
+"Installments apply to the ticket price only: your donation and chosen "
+"options (%(amount)s%(currency)s in total) are added to the first "
+"installment, or to the next one if you add them later."
+msgstr ""
+"Afdragene gælder kun billetprisen: din donation og de valgte muligheder (i "
+"alt %(amount)s%(currency)s) lægges oven i det første afdrag eller det næste,"
+" hvis du tilføjer dem senere."
 
 msgid ""
 "In accordance with our statutes, the board will review your application at "

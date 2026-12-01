@@ -35,7 +35,7 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
 
-from larpmanager.accounting.base import is_registration_provisional
+from larpmanager.accounting.base import has_installment_extras, is_registration_provisional
 from larpmanager.accounting.member import info_accounting
 from larpmanager.accounting.registration import cancel_reg
 from larpmanager.cache.association_text import get_association_text
@@ -334,6 +334,7 @@ def register_info(request: HttpRequest, context: dict, form: object, registratio
         context["event"].id, "registration_hide_unavailable", context=context
     )
     context["no_provisional"] = get_event_config(context["event"].id, "payment_no_provisional", context=context)
+    context["installment_extras"] = has_installment_extras(context["event"].id, context["features"], context)
 
     init_form_submitted(context, form, request, registration)
 

@@ -4732,6 +4732,9 @@ msgstr "Ferme la cagnotte"
 msgid "Color blind friendly"
 msgstr "Adapté au daltonisme"
 
+msgid "Color of the titles."
+msgstr "Couleur des titres."
+
 msgid "Complete sheet (Pdf)"
 msgstr "Fiche complète (Pdf)"
 
@@ -5097,9 +5100,6 @@ msgstr "Soumets une nouvelle question"
 
 msgid "Tax code verification"
 msgstr "Vérification du code fiscal"
-
-msgid "Template instructions"
-msgstr "Instructions relatives au modèle"
 
 msgid "The tax code matches!"
 msgstr "Le code fiscal correspond !"
@@ -6740,6 +6740,9 @@ msgstr "Découvre les factions du jeu"
 msgid "Do you want to tell us something?"
 msgstr "Veux-tu nous dire quelque chose?"
 
+msgid "Installments on ticket price only"
+msgstr "Versements échelonnés uniquement sur le prix du billet"
+
 msgid "Is it selectable by participants?"
 msgstr "Peut-elle être sélectionnée par les participants ?"
 
@@ -7324,6 +7327,9 @@ msgstr "Fais glisser les éléments pour réorganiser les préférences."
 
 msgid "Fill in your character's relationships"
 msgstr "Complète les relations de ton personnage"
+
+msgid "Font file (TTF) applied to the titles."
+msgstr "Fichier de police (TTF) appliqué aux titres."
 
 msgid "I confirm that I have made the payment"
 msgstr "Je confirme que j'ai effectué le paiement"
@@ -9282,6 +9288,9 @@ msgstr "Clique sur <a href='%(url)s'>ici</a> pour accepter l'invitation"
 msgid "Click on the image below (Paypal.me) to open the payment."
 msgstr "Clique sur l'image ci-dessous (Paypal.me) pour ouvrir le paiement."
 
+msgid "Color of the lines under the header, and over the footer."
+msgstr "Couleur des lignes sous l'en-tête et au-dessus du pied de page."
+
 msgid "Content of privacy page linked at the bottom of all pages"
 msgstr ""
 "Contenu de la page sur la protection de la vie privée, dont le lien figure "
@@ -9442,6 +9451,10 @@ msgstr ""
 
 msgid "Sign up for the event, or update your registration options"
 msgstr "Inscris-toi à l'événement ou modifie tes options d'inscription"
+
+msgid "Size of the titles, in percent (100 is the standard size)."
+msgstr ""
+"Taille des titres, en pourcentage (100 correspond à la taille standard)."
 
 msgid "The time transportation is needed (local event time zone)."
 msgstr ""
@@ -13117,6 +13130,13 @@ msgid ""
 msgstr ""
 "Pourcentage de TVA à calculer sur la somme des coûts des options "
 "d'inscription."
+
+msgid ""
+"Show on top of each page the name of the organization, of the handout and of"
+" the event."
+msgstr ""
+"Affiche en haut de chaque page le nom de l'organisation, du handout et de "
+"l'événement."
 
 msgid ""
 "The payment was not completed. Please try again later or choose another "
@@ -16798,6 +16818,15 @@ msgstr ""
 "Il sera rendu public aux autres participants."
 
 msgid ""
+"Installments apply to the ticket price only: the donation and the price of "
+"the chosen options are added to the first installment, or to the next one if"
+" you add them later."
+msgstr ""
+"Les versements s'appliquent uniquement au prix du billet : le don et le prix"
+" des options choisies sont ajoutés au premier versement, ou au suivant si tu"
+" les ajoutes plus tard."
+
+msgid ""
 "By accepting this invitation, your profile data (name, email, and other "
 "information you have provided) will be shared with this organization through"
 " the LarpManager platform."
@@ -16853,6 +16882,15 @@ msgstr ""
 "personnage."
 
 msgid ""
+"If enabled, the fixed installments apply only to the ticket price; the "
+"voluntary donation and the price of the options chosen in the registration "
+"form are added to the first installment."
+msgstr ""
+"Si cette option est activée, les versements fixes ne s'appliquent qu'au prix"
+" du billet ; le don facultatif et le prix des options choisies dans le "
+"formulaire d'inscription sont ajoutés au premier versement."
+
+msgid ""
 "The following items will have their quantities reduced based on the "
 "assignments for this event. Items marked in red will be deleted because "
 "their final quantity will be zero or negative."
@@ -16869,6 +16907,16 @@ msgstr ""
 "Tu n'as pas encore soumis ta demande d'adhésion à l'Association. Si tu n'es "
 "pas membre, nous ne pouvons pas accepter de paiement de ta part et tu ne "
 "peux pas confirmer tes inscriptions aux événements."
+
+#, python-format
+msgid ""
+"Installments apply to the ticket price only: your donation and chosen "
+"options (%(amount)s%(currency)s in total) are added to the first "
+"installment, or to the next one if you add them later."
+msgstr ""
+"Les versements s'appliquent uniquement au prix du billet : ton don et les "
+"options choisies (%(amount)s%(currency)s au total) sont ajoutés au premier "
+"versement, ou au suivant si tu les ajoutes plus tard."
 
 msgid ""
 "In accordance with our statutes, the board will review your application at "

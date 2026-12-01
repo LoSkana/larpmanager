@@ -33,7 +33,12 @@ from django.core.exceptions import ObjectDoesNotExist
 from django.db import models, transaction
 from django.utils import timezone
 
-from larpmanager.accounting.base import is_registration_provisional, round_to_nearest_cent
+from larpmanager.accounting.base import (
+    get_registration_extras,
+    get_registration_options_total,
+    is_registration_provisional,
+    round_to_nearest_cent,
+)
 from larpmanager.accounting.token_credit import handle_tokes_credits
 from larpmanager.cache.basic import get_run_association_id, get_run_basic_cache, get_run_event_id
 from larpmanager.cache.config import get_event_config
@@ -51,7 +56,6 @@ from larpmanager.models.accounting import (
 )
 from larpmanager.models.casting import AssignmentTrait
 from larpmanager.models.event import DevelopStatus, Run
-from larpmanager.models.form import BaseQuestionType, RegistrationChoice, RegistrationOption
 from larpmanager.models.member import Member, MembershipStatus, get_user_membership
 from larpmanager.models.registration import (
     Registration,
@@ -70,6 +74,8 @@ if TYPE_CHECKING:
 
     from django.db.models import QuerySet
 
+    from larpmanager.models.form import RegistrationOption
+
 logger = logging.getLogger(__name__)
 
 
@@ -86,6 +92,9 @@ def get_registration_iscr(registration: Registration) -> int:
 
     Returns:
         int: Total signup fee after applying discounts and surcharges, minimum 0
+
+    Side effects:
+        Sets registration.options_total with the price of the chosen options
     """
     # Initialize total registration fee
     total_registration_fee = 0
@@ -102,10 +111,8 @@ def get_registration_iscr(registration: Registration) -> int:
         total_registration_fee += registration.pay_what
 
     # Add registration choice options (extras, meals, etc.)
-    for choice in RegistrationChoice.objects.filter(
-        registration=registration, question__typ__in=[BaseQuestionType.SINGLE, BaseQuestionType.MULTIPLE]
-    ).select_related("option"):
-        total_registration_fee += choice.option.price
+    registration.options_total = get_registration_options_total(registration)
+    total_registration_fee += registration.options_total
 
     # Apply discounts only for non-gifted registrations
     if not registration.redeem_code:
@@ -320,10 +327,31 @@ def _calculate_installment_cumulative(installment_amount: float, current_cumulat
     return total
 
 
+def _get_installment_extras(registration: Registration, event_id: int, context: dict | None) -> Decimal:
+    """Return the extras to add to the first fixed installment, if the event charges them early."""
+    # Read without cache, as registration accounting also runs in background tasks
+    if not get_event_config(event_id, "payment_extras_first_installment", context=context, bypass_cache=True):
+        return Decimal(0)
+    return get_registration_extras(registration)
+
+
+def _add_installment_extras(installment_amount: int, pending_extras: Decimal) -> tuple[Decimal | int, Decimal]:
+    """Add the pending extras to an installment with a fixed amount.
+
+    Returns:
+        The installment amount to use and the extras still pending.
+
+    """
+    if not installment_amount:
+        return installment_amount, pending_extras
+    return installment_amount + pending_extras, Decimal(0)
+
+
 def _set_installment_fallback(
     registration: Registration,
     cumulative_amount: float,
     *,
+    deferrable_extras: Decimal,
     has_distant_installments: bool,
     overdue_deadline: int | None = None,
 ) -> None:
@@ -332,17 +360,18 @@ def _set_installment_fallback(
     Args:
         registration: Registration instance
         cumulative_amount: Cumulative amount from installments
+        deferrable_extras: Extras that can wait for a distant installment
         has_distant_installments: Whether installments exist but are beyond alert threshold
         overdue_deadline: Most overdue (most negative) deadline seen, if any
 
     """
     if has_distant_installments:
-        if cumulative_amount > registration.tot_payed:
+        if cumulative_amount - deferrable_extras > registration.tot_payed:
             # Overdue installments exist despite distant future ones: immediate payment
             registration.quota = cumulative_amount - registration.tot_payed
             registration.deadline = overdue_deadline if overdue_deadline is not None else 0
         else:
-            # All installments are beyond alert threshold: player is OK for now
+            # All installments are beyond alert threshold, or only extras are missing: player is OK for now
             registration.quota = 0
             registration.deadline = 0
 
@@ -357,16 +386,20 @@ def _set_installment_fallback(
         registration.deadline = overdue_deadline if overdue_deadline is not None else 0
 
 
-def installment_check(registration: Registration, alert: int, association_id: int) -> None:
+def installment_check(registration: Registration, alert: int, association_id: int, context: dict | None = None) -> None:
     """Check installment payment schedule for a registration.
 
     Processes configured installments for the event and determines
     next payment amount and deadline based on the installment schedule.
+    If the event config "payment_extras_first_installment" is enabled, the voluntary
+    donation and the chosen options are added to the first installment with a fixed amount.
+    If the fixed amounts already due are paid, the missing extras wait for the next installment.
 
     Args:
         registration: Registration instance to check installments for
         alert: Alert threshold in days for deadline filtering
         association_id: Association ID used for payment deadline calculation
+        context: Context dictionary used to share the event configs already loaded
 
     Side Effects:
         Sets registration.quota and registration.deadline
@@ -378,9 +411,13 @@ def installment_check(registration: Registration, alert: int, association_id: in
     cumulative_amount = 0
     has_distant_installments = False
     most_overdue_deadline = None
-    installments_query = RegistrationInstallment.objects.filter(event_id=get_run_event_id(registration.run_id))
+    event_id = get_run_event_id(registration.run_id)
+    installments_query = RegistrationInstallment.objects.filter(event_id=event_id)
     installments_query = installments_query.annotate(tickets_map=ArrayAgg("tickets__id")).order_by("order")
     is_first_deadline = True
+    extras = _get_installment_extras(registration, event_id, context)
+    pending_extras = extras
+    is_all_outstanding_due = False
 
     for installment in installments_query:
         if not _is_installment_applicable(installment.tickets_map, registration.ticket_id):
@@ -391,8 +428,11 @@ def installment_check(registration: Registration, alert: int, association_id: in
             has_distant_installments = True
             continue
 
+        installment_amount, pending_extras = _add_installment_extras(installment.amount, pending_extras)
+        is_all_outstanding_due = is_all_outstanding_due or not installment.amount
+
         cumulative_amount = _calculate_installment_cumulative(
-            installment.amount, cumulative_amount, registration.tot_iscr
+            installment_amount, cumulative_amount, registration.tot_iscr
         )
 
         # Skip installments with invalid deadline
@@ -419,6 +459,7 @@ def installment_check(registration: Registration, alert: int, association_id: in
     _set_installment_fallback(
         registration,
         cumulative_amount,
+        deferrable_extras=Decimal(0) if is_all_outstanding_due else extras,
         has_distant_installments=has_distant_installments,
         overdue_deadline=most_overdue_deadline,
     )
@@ -855,11 +896,14 @@ def update_registration_accounting(registration: Registration) -> None:
     handle_tokes_credits(association_id, event_features, registration, remaining_balance)
 
     # Get payment alert threshold from event configuration
-    alert_days_threshold = int(get_event_config(run_cache["event_id"], "payment_alert", bypass_cache=True))
+    config_context: dict = {}
+    alert_days_threshold = int(
+        get_event_config(run_cache["event_id"], "payment_alert", context=config_context, bypass_cache=True)
+    )
 
     # Calculate payment schedule based on feature flags
     if "reg_installments" in event_features:
-        installment_check(registration, alert_days_threshold, association_id)
+        installment_check(registration, alert_days_threshold, association_id, config_context)
     else:
         quota_check(registration, event_start_date, alert_days_threshold, association_id)
 

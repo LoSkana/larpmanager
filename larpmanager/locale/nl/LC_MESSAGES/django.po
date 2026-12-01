@@ -4732,6 +4732,9 @@ msgstr "Sluit de inzameling"
 msgid "Color blind friendly"
 msgstr "Kleurenblindvriendelijk"
 
+msgid "Color of the titles."
+msgstr "Kleur van de titels."
+
 msgid "Complete sheet (Pdf)"
 msgstr "Volledig blad (Pdf)"
 
@@ -5097,9 +5100,6 @@ msgstr "Een nieuwe vraag indienen"
 
 msgid "Tax code verification"
 msgstr "Verificatie van de belastingcode"
-
-msgid "Template instructions"
-msgstr "Instructies sjabloon"
 
 msgid "The tax code matches!"
 msgstr "De belastingcode komt overeen!"
@@ -6740,6 +6740,9 @@ msgstr "Ontdek de facties in het spel"
 msgid "Do you want to tell us something?"
 msgstr "Wil je ons iets vertellen?"
 
+msgid "Installments on ticket price only"
+msgstr "Termijnen gelden alleen voor de ticketprijs"
+
 msgid "Is it selectable by participants?"
 msgstr "Is het selecteerbaar door deelnemers?"
 
@@ -7324,6 +7327,9 @@ msgstr "Sleep items om de voorkeuren opnieuw te ordenen."
 
 msgid "Fill in your character's relationships"
 msgstr "Vul de relaties van je personage in"
+
+msgid "Font file (TTF) applied to the titles."
+msgstr "Lettertypebestand (TTF) dat op de titels wordt toegepast."
 
 msgid "I confirm that I have made the payment"
 msgstr "Ik bevestig dat ik de betaling heb gedaan"
@@ -9245,6 +9251,9 @@ msgid "Click on the image below (Paypal.me) to open the payment."
 msgstr ""
 "Klik op de onderstaande afbeelding (Paypal.me) om de betaling te openen."
 
+msgid "Color of the lines under the header, and over the footer."
+msgstr "Kleur van de lijnen onder de koptekst en boven de voettekst."
+
 msgid "Content of privacy page linked at the bottom of all pages"
 msgstr "Inhoud van privacy pagina gelinkt onderaan alle pagina's"
 
@@ -9395,6 +9404,9 @@ msgstr ""
 
 msgid "Sign up for the event, or update your registration options"
 msgstr "Schrijf je in voor het evenement, of pas je inschrijvingsopties aan"
+
+msgid "Size of the titles, in percent (100 is the standard size)."
+msgstr "Grootte van de titels, in procenten (100 is de standaardgrootte)."
 
 msgid "The time transportation is needed (local event time zone)."
 msgstr ""
@@ -13013,6 +13025,13 @@ msgid ""
 msgstr ""
 "Btw-percentage dat wordt berekend over de som van de kosten van de "
 "inschrijfopties."
+
+msgid ""
+"Show on top of each page the name of the organization, of the handout and of"
+" the event."
+msgstr ""
+"Toon bovenaan elke pagina de naam van de organisatie, van de handout en van "
+"het evenement."
 
 msgid ""
 "The payment was not completed. Please try again later or choose another "
@@ -16667,6 +16686,15 @@ msgstr ""
 " Het wordt openbaar gemaakt voor andere deelnemers."
 
 msgid ""
+"Installments apply to the ticket price only: the donation and the price of "
+"the chosen options are added to the first installment, or to the next one if"
+" you add them later."
+msgstr ""
+"De termijnen gelden alleen voor de ticketprijs: de donatie en de prijs van "
+"de gekozen opties worden bij de eerste termijn opgeteld, of bij de volgende "
+"termijn als je ze later toevoegt."
+
+msgid ""
 "By accepting this invitation, your profile data (name, email, and other "
 "information you have provided) will be shared with this organization through"
 " the LarpManager platform."
@@ -16722,6 +16750,15 @@ msgstr ""
 "referentienummer selecteren om de naam van het personage te zien."
 
 msgid ""
+"If enabled, the fixed installments apply only to the ticket price; the "
+"voluntary donation and the price of the options chosen in the registration "
+"form are added to the first installment."
+msgstr ""
+"Als deze optie is ingeschakeld, gelden de vaste termijnen alleen voor de "
+"ticketprijs; de vrijwillige donatie en de prijs van de opties die je in het "
+"registratieformulier hebt gekozen, worden bij de eerste termijn opgeteld."
+
+msgid ""
 "The following items will have their quantities reduced based on the "
 "assignments for this event. Items marked in red will be deleted because "
 "their final quantity will be zero or negative."
@@ -16738,6 +16775,16 @@ msgstr ""
 "Je hebt je aanvraag voor lidmaatschap van de Vereniging nog niet ingediend. "
 "Als je geen lid bent, kunnen we geen betalingen van je accepteren en kun je "
 "je inschrijvingen voor evenementen niet bevestigen."
+
+#, python-format
+msgid ""
+"Installments apply to the ticket price only: your donation and chosen "
+"options (%(amount)s%(currency)s in total) are added to the first "
+"installment, or to the next one if you add them later."
+msgstr ""
+"De termijnen gelden alleen voor de ticketprijs: je donatie en de gekozen "
+"opties (in totaal %(amount)s%(currency)s) worden bij de eerste termijn "
+"opgeteld, of bij de volgende termijn als je ze later toevoegt."
 
 msgid ""
 "In accordance with our statutes, the board will review your application at "
