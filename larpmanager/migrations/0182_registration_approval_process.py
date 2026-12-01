@@ -128,7 +128,7 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='registrationticket',
             name='tier',
-            field=models.CharField(choices=[('b', 'Standard'), ('y', 'New player'), ('l', 'Lottery'), ('w', 'Waiting'), ('f', 'Reserve'), ('r', 'Reduced'), ('p', 'Patron'), ('t', 'Staff'), ('n', 'NPC'), ('c', 'Collaborator'), ('s', 'Seller')], default='b', help_text='Type of ticket', max_length=1, verbose_name='Tier'),
+            field=models.CharField(choices=[('b', 'Standard'), ('y', 'New player'), ('l', 'Lottery'), ('w', 'Waiting'), ('f', 'Reserve'), ('r', 'Reduced'), ('p', 'Patron'), ('t', 'Staff'), ('n', 'NPC'), ('c', 'Collaborator'), ('s', 'Seller'), ('a', 'Audience')], default='b', help_text='Type of ticket', max_length=1, verbose_name='Tier'),
         ),
         migrations.AlterField(
             model_name='writingquestion',
