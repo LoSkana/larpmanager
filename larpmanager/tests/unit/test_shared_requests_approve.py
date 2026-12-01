@@ -28,7 +28,7 @@ from unittest.mock import patch
 
 from django.core import mail
 from django.core.cache import cache
-from django.db import connection
+from django.db import IntegrityError, connection
 from django.db.models import Max
 from django.test import override_settings
 from django.test.utils import CaptureQueriesContext
@@ -49,6 +49,7 @@ from larpmanager.models.writing import Character
 from larpmanager.tests.unit.test_shared_requests import APPROVAL, SharedRequestsTestCase
 from larpmanager.utils.core.headers import get_association_url
 from larpmanager.utils.registrations import shared_requests
+from larpmanager.utils.registrations.characters import registration_find
 
 CAMPAIGN_FEATURES_PATH = "larpmanager.utils.services.event.get_event_features"
 FIND_PATH = "larpmanager.utils.registrations.shared_requests.registration_find"
@@ -262,7 +263,7 @@ class TestAssignForm(ApproveRequestsTestCase):
             [self.run_b.uuid, unlinked_run.uuid],
             [concluded_run.uuid],
             [str(self.run_b.pk)],
-            [self.second.uuid],
+            ["missing"],
         ):
             with self.subTest(posted=posted):
                 response = self.submit(self.get_url(), {"runs": posted})
@@ -400,13 +401,44 @@ class TestAssign(ApproveRequestsTestCase):
 
     def test_integrity_error_is_skipped(self) -> None:
         """A registration created in the meantime in another event is not duplicated."""
-        existing = self.create_registration(member=self.player, run=self.run_b)
+        for pending in (False, True):
+            with self.subTest(pending=pending):
+                existing = self.create_registration(member=self.player, run=self.run_b, pending=pending)
+                lookups = iter([lambda _run, _member: None])
 
-        with patch(FIND_PATH, return_value=None):
-            assert shared_requests.assign_request(self.signup_request.pk, [self.run_a, self.run_b, self.run_c]) is True
+                def miss_first(run: Run, member: Member, lookups: Any = lookups) -> Registration | None:
+                    return next(lookups, registration_find)(run, member)
 
-        self.assert_approved(self.run_a, self.run_b, self.run_c)
-        assert self.get_rows(self.run_b) == [existing]
+                with patch(FIND_PATH, side_effect=miss_first):
+                    assigned = shared_requests.assign_request(
+                        self.signup_request.pk, [self.run_a, self.run_b, self.run_c]
+                    )
+
+                assert assigned is True
+                self.assert_approved(self.run_a, self.run_b, self.run_c)
+                assert self.get_rows(self.run_b) == [existing]
+
+            Registration.objects.all().delete()
+            self.signup_request = self.create_request(self.run_a)
+
+    def test_integrity_error_without_registration(self) -> None:
+        """Any other integrity error leaves everything as it was, without emails."""
+        before = self.get_snapshot()
+
+        def fail_in_third(registration: Registration) -> None:
+            if registration.run_id == self.run_c.pk:
+                raise IntegrityError
+
+        with patch(PREVIOUS_CHARACTER_PATH, side_effect=fail_in_third):
+            with self.assertRaises(IntegrityError):
+                shared_requests.assign_request(self.signup_request.pk, [self.run_b, self.run_c])
+            assert self.get_snapshot() == before
+
+            with override_settings(ADMINS=[]), self.assertLogs("django.request"), self.assertRaises(IntegrityError):
+                self.approve(self.run_b, self.run_c)
+
+        assert self.get_snapshot() == before
+        assert self.notified == []
 
     def test_answers_stay_with_request(self) -> None:
         """The answers of a request removed from the owner are removed too, and never reach the other events."""

@@ -204,19 +204,22 @@ def _assign_to_run(signup_request: Registration, run: Run) -> Registration | Non
 
     Return the registration created or approved. A new one has the date of the request.
     """
-    registration = registration_find(run, signup_request.member)
-    if registration:
-        if not registration.pending:
-            return None
-        registration.pending = False
-        registration.save()
-        return registration
+    member = signup_request.member
+    registration = registration_find(run, member)
+    if not registration:
+        try:
+            with transaction.atomic():
+                return Registration.objects.create(
+                    run=run, member=member, created=signup_request.created, pending=False
+                )
+        except IntegrityError:
+            # Go on only if an active registration was created in the meantime
+            registration = registration_find(run, member)
+            if not registration:
+                raise
 
-    try:
-        with transaction.atomic():
-            return Registration.objects.create(
-                run=run, member=signup_request.member, created=signup_request.created, pending=False
-            )
-    except IntegrityError:
-        # An active registration was created in the meantime
+    if not registration.pending:
         return None
+    registration.pending = False
+    registration.save()
+    return registration
