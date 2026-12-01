@@ -101,7 +101,7 @@ from larpmanager.utils.registrations.questions import (
     get_registration_answers_by_question,
     get_registration_choices_by_question,
 )
-from larpmanager.utils.registrations.shared_requests import assign_request, get_assignable_runs
+from larpmanager.utils.registrations.shared_requests import assign_request, get_assignable_runs, get_requests_owner_run
 from larpmanager.utils.security.confirm import confirm_post
 from larpmanager.utils.services.bulk import handle_bulk_registrations
 from larpmanager.utils.users.member_flags import get_member_flags_html, member_flags_active
@@ -1130,6 +1130,7 @@ def orga_registration_discount_del(
 def orga_registration_requests(request: HttpRequest, event_slug: str) -> HttpResponse:
     """Display pending signup requests, with their answers to the request questions."""
     context = check_event_context(request, event_slug, "orga_registration_requests")
+    context["requests_owner_run"] = get_requests_owner_run(context["event"], context=context)
     context["list"] = list(
         Registration.objects.filter(run=context["run"], pending=True).order_by("-created").select_related("member")
     )

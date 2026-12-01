@@ -93,6 +93,12 @@ def get_requests_owner(event: Event, *, context: dict | None = None) -> Event | 
     return None
 
 
+def get_requests_owner_run(event: Event, *, context: dict | None = None) -> Run | None:
+    """Return the first live run of the event that takes the signup requests of this one, if any."""
+    owner = get_requests_owner(event, context=context)
+    return get_live_runs(owner.id).first() if owner else None
+
+
 def get_owner_candidates(event: Event, *, context: dict | None = None) -> list[Event]:
     """Return the events this one can choose to point to, ordered by name.
 

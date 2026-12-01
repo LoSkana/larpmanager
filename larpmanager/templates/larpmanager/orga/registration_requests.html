@@ -7,6 +7,10 @@
     {% trans "Review pending signup requests and approve or reject them" %}
 {% endblock info %}
 {% block content %}
+    {% if requests_owner_run %}
+        {% url 'orga_registration_requests' requests_owner_run.get_slug as requests_owner_url %}
+        {% include "elements/requests_owner_note.html" %}
+    {% endif %}
     <table id="registration_requests" class="go_datatable writing">
         <thead>
             <tr>

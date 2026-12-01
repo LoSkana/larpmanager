@@ -99,11 +99,7 @@ from larpmanager.utils.registrations.context import (
 )
 from larpmanager.utils.registrations.discount import _check_discount
 from larpmanager.utils.registrations.save import save_registration
-from larpmanager.utils.registrations.shared_requests import (
-    find_group_registration,
-    get_live_runs,
-    get_requests_owner,
-)
+from larpmanager.utils.registrations.shared_requests import find_group_registration, get_requests_owner_run
 from larpmanager.utils.registrations.signals import get_reduced_available_count
 from larpmanager.utils.registrations.status import _set_membership_context
 
@@ -613,9 +609,9 @@ def request_signup(request: HttpRequest, event_slug: str) -> HttpResponse:
         return redirect("register", event_slug=registered_run.get_slug())
 
     # Another event takes the requests of this one
-    requests_owner = get_requests_owner(current_event, context=context)
-    if requests_owner:
-        return redirect("request_signup", event_slug=get_live_runs(requests_owner.id).first().get_slug())
+    requests_owner_run = get_requests_owner_run(current_event, context=context)
+    if requests_owner_run:
+        return redirect("request_signup", event_slug=requests_owner_run.get_slug())
 
     pending_instance = Registration(run=current_run, member=context["member"])
 
