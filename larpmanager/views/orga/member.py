@@ -55,7 +55,7 @@ from larpmanager.utils.larpmanager.tasks import (
     split_recipients,
 )
 from larpmanager.utils.security.confirm import confirm_post
-from larpmanager.utils.users.member import get_mail
+from larpmanager.utils.users.member import NOTHING_TO_REPORT_FIELDS, get_mail, is_uninformative_answer
 
 if TYPE_CHECKING:
     from django.http import HttpRequest, HttpResponse
@@ -91,7 +91,7 @@ def orga_safety(request: HttpRequest, event_slug: str) -> HttpResponse:
     """Process safety-related member data forms.
 
     Retrieves and displays safety information for all registered members
-    who have provided safety data longer than the minimum required length.
+    who have provided informative safety data.
     Associates each member with their character information.
 
     Args:
@@ -103,14 +103,13 @@ def orga_safety(request: HttpRequest, event_slug: str) -> HttpResponse:
                      data and their associated characters
 
     Note:
-        Only includes members with safety information longer than min_length
+        Only includes members with informative safety information
         and excludes cancelled registrations.
 
     """
     # Check user permissions and get event context
     context = check_event_context(request, event_slug, "orga_safety")
     get_event_cache_all(context)
-    min_length = 3
 
     # Build mapping of member IDs to their character list
     member_chars = {}
@@ -129,11 +128,11 @@ def orga_safety(request: HttpRequest, event_slug: str) -> HttpResponse:
     # Exclude members without safety data and optimize with select_related
     que = que.exclude(member__safety__isnull=True).select_related("member")
 
-    # Filter members with sufficient safety information length
+    # Filter members with informative safety information
     for el in que:
-        if len(el.member.safety) > min_length:
+        if not is_uninformative_answer(el.member.safety):
             # Attach character list to member if available
-            if el.member_id in member_chars:
+            if el.member.uuid in member_chars:
                 el.member.chars = member_chars[el.member.uuid]
             context["list"].append(el.member)
 
@@ -159,14 +158,13 @@ def orga_diet(request: HttpRequest, event_slug: str) -> HttpResponse:
                      member data and their associated characters
 
     Note:
-        Only shows members with dietary preferences longer than min_length
-        characters and excludes cancelled registrations.
+        Only shows members with informative dietary preferences
+        and excludes cancelled registrations.
 
     """
     # Check user permissions and get event context
     context = check_event_context(request, event_slug, "orga_diet")
     get_event_cache_all(context)
-    min_length = 3
 
     # Build mapping of member IDs to their character names and numbers
     member_chars = {}
@@ -182,10 +180,10 @@ def orga_diet(request: HttpRequest, event_slug: str) -> HttpResponse:
     que = Registration.objects.filter(run=context["run"], cancellation_date__isnull=True)
     que = que.exclude(member__diet__isnull=True).select_related("member")
 
-    # Filter members with substantial dietary info and attach character data
+    # Filter members with informative dietary info and attach character data
     for el in que:
-        if len(el.member.diet) > min_length:
-            if el.member_id in member_chars:
+        if not is_uninformative_answer(el.member.diet):
+            if el.member.uuid in member_chars:
                 el.member.chars = member_chars[el.member.uuid]
             context["list"].append(el.member)
 
@@ -676,6 +674,11 @@ def member_field_correct(member: object, member_fields: list[str]) -> None:
         None: Modifies the member object in place
 
     """
+    # Blank placeholder answers like "no" or "nothing to report"
+    for field_name in NOTHING_TO_REPORT_FIELDS:
+        if field_name in member_fields and is_uninformative_answer(getattr(member, field_name)):
+            setattr(member, field_name, "")
+
     # Format residence address using the member's get_residence method
     if "residence_address" in member_fields:
         member.residence_address = member.get_residence()
