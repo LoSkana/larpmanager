@@ -34,8 +34,11 @@ from larpmanager.utils.larpmanager.versions import LATEST_AVAILABLE_VERSION
 if TYPE_CHECKING:
     from larpmanager.models.base import BaseModel
 
+# Event config holding the uuid of the event that takes its signup requests
+SIGNUP_REQUESTS_OWNER = "signup_requests_owner"
+
 # Configs that must always read from the child event, never from the campaign parent (matched as prefixes)
-EVENT_CONFIGS_OWN_CHILD: frozenset[str] = frozenset({"payment_custom_reason", "theme", "pub_"})
+EVENT_CONFIGS_OWN_CHILD: frozenset[str] = frozenset({"payment_custom_reason", "theme", "pub_", SIGNUP_REQUESTS_OWNER})
 
 # Centralized config defaults, used when a caller does not pass an explicit default_value.
 # Exact-name match first, then prefix, then suffix; falls back to False if nowhere matched.
@@ -147,6 +150,7 @@ CONFIG_DEFAULTS: dict[str, Any] = {
     "show_export": False,
     "show_limitations": False,
     "show_shortcuts_mobile": False,
+    SIGNUP_REQUESTS_OWNER: "",
     "sticky": "{}",
     "token_credit_credit_name": None,
     "token_credit_token_name": None,

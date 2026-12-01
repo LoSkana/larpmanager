@@ -1,0 +1,136 @@
+# LarpManager - https://larpmanager.com
+# Copyright (C) 2025 Scanagatta Mauro
+#
+# This file is part of LarpManager and is dual-licensed:
+#
+# 1. Under the terms of the GNU Affero General Public License (AGPL) version 3,
+#    as published by the Free Software Foundation. You may use, modify, and
+#    distribute this file under those terms.
+#
+# 2. Under a commercial license, allowing use in closed-source or proprietary
+#    environments without the obligations of the AGPL.
+#
+# If you have obtained this file under the AGPL, and you make it available over
+# a network, you must also make the complete source code available under the same license.
+#
+# For more information or to purchase a commercial license, contact:
+# commercial@larpmanager.com
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
+"""Rules deciding when an event takes the signup requests of other events."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from django.db.models import F
+
+from larpmanager.cache.config import SIGNUP_REQUESTS_OWNER, get_event_config
+from larpmanager.models.event import DevelopStatus, Event, Run
+from larpmanager.models.registration import Registration
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
+
+    from django.db.models import QuerySet
+
+    from larpmanager.models.member import Member
+
+
+def get_live_runs(event_id: int) -> QuerySet[Run]:
+    """Return the runs of an event that are neither concluded nor cancelled, in chronological order."""
+    return _get_live_runs_of_events([event_id])
+
+
+def _get_live_runs_of_events(event_ids: Iterable[int]) -> QuerySet[Run]:
+    """Return the runs of the events that are neither concluded nor cancelled, in chronological order."""
+    return (
+        Run.objects.filter(event_id__in=event_ids)
+        .exclude(development__in=[DevelopStatus.DONE, DevelopStatus.CANC])
+        .select_related("event")
+        .order_by(F("start").asc(nulls_last=True), "number", "event_id")
+    )
+
+
+def get_linked_event(event: Event, *, context: dict | None = None) -> Event | None:
+    """Return the event this one points to for its signup requests, ignoring where that event points in turn."""
+    owner_uuid = get_event_config(event.id, SIGNUP_REQUESTS_OWNER, context=context)
+    if not owner_uuid:
+        return None
+
+    owner = Event.objects.filter(uuid=owner_uuid).first()
+    if owner and _can_point_to(event, owner, context=context):
+        return owner
+    return None
+
+
+def _can_point_to(event: Event, owner: Event, *, context: dict | None = None) -> bool:
+    """Check if the events are different, of the same organization, and both with the approval process enabled."""
+    return (
+        event.id != owner.id
+        and event.association_id == owner.association_id
+        and all(
+            get_event_config(event_id, "registration_approval_process", context=context)
+            for event_id in (event.id, owner.id)
+        )
+    )
+
+
+def _can_own_requests(event: Event, *, context: dict | None = None) -> bool:
+    """Check if the event can take the requests of others: it has a live run, and does not point elsewhere."""
+    return get_linked_event(event, context=context) is None and get_live_runs(event.id).exists()
+
+
+def get_requests_owner(event: Event, *, context: dict | None = None) -> Event | None:
+    """Return the event that takes the signup requests of this one, if it has an active link."""
+    owner = get_linked_event(event, context=context)
+    if owner and _can_own_requests(owner, context=context):
+        return owner
+    return None
+
+
+def get_pointing_events(owner: Event, *, context: dict | None = None) -> list[Event]:
+    """Return the events with an active link to the owner."""
+    candidates = Event.objects.filter(
+        association_id=owner.association_id,
+        configs__name=SIGNUP_REQUESTS_OWNER,
+        configs__value=owner.uuid,
+        configs__deleted__isnull=True,
+    ).order_by("pk")
+    pointing_events = [event for event in candidates if _can_point_to(event, owner, context=context)]
+
+    if pointing_events and _can_own_requests(owner, context=context):
+        return pointing_events
+    return []
+
+
+def get_assignable_runs(run: Run, *, context: dict | None = None) -> list[Run]:
+    """Return the runs where a request for this run can be approved, or none if no event points to its event."""
+    pointing_events = get_pointing_events(run.event, context=context)
+    if not pointing_events:
+        return []
+    return [run, *_get_live_runs_of_events([event.id for event in pointing_events])]
+
+
+def find_group_registration(run: Run, member: Member, *, context: dict | None = None) -> Registration | None:
+    """Find the active registration of a member in the other live runs of the linked events.
+
+    Pending requests come first, then the earliest run.
+    """
+    owner = get_requests_owner(run.event, context=context) or run.event
+    pointing_events = get_pointing_events(owner, context=context)
+    if not pointing_events:
+        return None
+
+    group_runs = _get_live_runs_of_events([owner.id, *(event.id for event in pointing_events)]).exclude(id=run.id)
+    return (
+        Registration.objects.filter(
+            run__in=group_runs,
+            member=member,
+            redeem_code__isnull=True,
+            cancellation_date__isnull=True,
+        )
+        .select_related("run__event")
+        .order_by("-pending", F("run__start").asc(nulls_last=True), "run__number", "run__event_id")
+        .first()
+    )
