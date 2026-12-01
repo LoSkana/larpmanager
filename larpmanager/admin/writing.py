@@ -31,6 +31,7 @@ from larpmanager.models.writing import (
     GuildMembership,
     Handout,
     HandoutTemplate,
+    HandoutTemplateConfig,
     Plot,
     PlotCharacterRel,
     Prologue,
@@ -126,7 +127,17 @@ class HandoutTemplateAdmin(DefModelAdmin):
 
     list_display: ClassVar[tuple] = ("event", "name", "number")
     list_filter = (EventFilter,)
+    search_fields: ClassVar[list] = ["id", "uuid", "name"]
     autocomplete_fields: ClassVar[list] = ["event"]
+
+
+@admin.register(HandoutTemplateConfig)
+class HandoutTemplateConfigAdmin(DefModelAdmin):
+    """Admin interface for HandoutTemplateConfig model."""
+
+    list_display = ("handout_template", "name", "value")
+    search_fields: ClassVar[tuple] = ("id", "name")
+    autocomplete_fields: ClassVar[list] = ["handout_template"]
 
 
 @admin.register(Prologue)

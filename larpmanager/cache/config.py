@@ -263,6 +263,7 @@ def update_configs(element_id: int, model_name: str) -> dict[str, str]:
         "run": ("RunConfig", "run_id"),
         "member": ("MemberConfig", "member_id"),
         "character": ("CharacterConfig", "character_id"),
+        "handouttemplate": ("HandoutTemplateConfig", "handout_template_id"),
     }
 
     # Validate that the provided model name exists in our mapping
@@ -383,6 +384,7 @@ def _get_fkey_config_for_class(model_cls: type) -> str | None:
         "Association": "association",
         "Character": "character",
         "Member": "member",
+        "HandoutTemplate": "handout_template",
     }
     return foreign_key_field_map.get(model_cls.__name__)
 

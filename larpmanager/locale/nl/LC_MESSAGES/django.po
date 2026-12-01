@@ -4726,6 +4726,9 @@ msgstr "Sluit de inzameling"
 msgid "Color blind friendly"
 msgstr "Kleurenblindvriendelijk"
 
+msgid "Color of the titles."
+msgstr "Kleur van de titels."
+
 msgid "Complete sheet (Pdf)"
 msgstr "Volledig blad (Pdf)"
 
@@ -5091,9 +5094,6 @@ msgstr "Een nieuwe vraag indienen"
 
 msgid "Tax code verification"
 msgstr "Verificatie van de belastingcode"
-
-msgid "Template instructions"
-msgstr "Instructies sjabloon"
 
 msgid "The tax code matches!"
 msgstr "De belastingcode komt overeen!"
@@ -7319,6 +7319,9 @@ msgstr "Sleep items om de voorkeuren opnieuw te ordenen."
 msgid "Fill in your character's relationships"
 msgstr "Vul de relaties van je personage in"
 
+msgid "Font file (TTF) applied to the titles."
+msgstr "Lettertypebestand (TTF) dat op de titels wordt toegepast."
+
 msgid "I confirm that I have made the payment"
 msgstr "Ik bevestig dat ik de betaling heb gedaan"
 
@@ -9236,6 +9239,9 @@ msgid "Click on the image below (Paypal.me) to open the payment."
 msgstr ""
 "Klik op de onderstaande afbeelding (Paypal.me) om de betaling te openen."
 
+msgid "Color of the lines under the header, and over the footer."
+msgstr "Kleur van de lijnen onder de koptekst en boven de voettekst."
+
 msgid "Content of privacy page linked at the bottom of all pages"
 msgstr "Inhoud van privacy pagina gelinkt onderaan alle pagina's"
 
@@ -9386,6 +9392,9 @@ msgstr ""
 
 msgid "Sign up for the event, or update your registration options"
 msgstr "Schrijf je in voor het evenement, of pas je inschrijvingsopties aan"
+
+msgid "Size of the titles, in percent (100 is the standard size)."
+msgstr "Grootte van de titels, in procenten (100 is de standaardgrootte)."
 
 msgid "The time transportation is needed (local event time zone)."
 msgstr ""
@@ -13004,6 +13013,13 @@ msgid ""
 msgstr ""
 "Btw-percentage dat wordt berekend over de som van de kosten van de "
 "inschrijfopties."
+
+msgid ""
+"Show on top of each page the name of the organization, of the handout and of"
+" the event."
+msgstr ""
+"Toon bovenaan elke pagina de naam van de organisatie, van de handout en van "
+"het evenement."
 
 msgid ""
 "The payment was not completed. Please try again later or choose another "

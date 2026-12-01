@@ -4726,6 +4726,9 @@ msgstr "Uzavření sbírky"
 msgid "Color blind friendly"
 msgstr "Vhodné pro barvoslepé"
 
+msgid "Color of the titles."
+msgstr "Barva nadpisů."
+
 msgid "Complete sheet (Pdf)"
 msgstr "Kompletní list (Pdf)"
 
@@ -5091,9 +5094,6 @@ msgstr "Odeslat novou otázku"
 
 msgid "Tax code verification"
 msgstr "Ověření daňového kódu"
-
-msgid "Template instructions"
-msgstr "Pokyny k šabloně"
 
 msgid "The tax code matches!"
 msgstr "Daňový kód se shoduje!"
@@ -7319,6 +7319,9 @@ msgstr "Přetažením položek změníš pořadí preferencí."
 msgid "Fill in your character's relationships"
 msgstr "Vyplň vztahy své postavy"
 
+msgid "Font file (TTF) applied to the titles."
+msgstr "Soubor písma (TTF) použitý pro nadpisy."
+
 msgid "I confirm that I have made the payment"
 msgstr "Potvrzuji, že jsem provedl/a platbu"
 
@@ -9204,6 +9207,9 @@ msgstr "Kliknutím na <a href='%(url)s'>zde</a> přijmeš pozvánku"
 msgid "Click on the image below (Paypal.me) to open the payment."
 msgstr "Pro otevření platby klikni na obrázek níže (Paypal.me)."
 
+msgid "Color of the lines under the header, and over the footer."
+msgstr "Barva čar pod záhlavím a nad zápatím."
+
 msgid "Content of privacy page linked at the bottom of all pages"
 msgstr ""
 "Obsah stránky o ochraně osobních údajů s odkazem v dolní části všech stránek"
@@ -9335,6 +9341,9 @@ msgstr "Zmenši postranní panel, abys získal víc místa, nebo ho znovu zvět�
 
 msgid "Sign up for the event, or update your registration options"
 msgstr "Zaregistruj se na akci nebo uprav své registrační možnosti"
+
+msgid "Size of the titles, in percent (100 is the standard size)."
+msgstr "Velikost nadpisů v procentech (100 je standardní velikost)."
 
 msgid "The time transportation is needed (local event time zone)."
 msgstr "Čas, kdy je potřeba přeprava (místní časové pásmo akce)."
@@ -12557,6 +12566,12 @@ msgid ""
 "registration options."
 msgstr ""
 "Procento DPH, které se vypočítá ze součtu nákladů registračních možností."
+
+msgid ""
+"Show on top of each page the name of the organization, of the handout and of"
+" the event."
+msgstr ""
+"Zobraz v horní části každé stránky název organizace, handoutu a eventu."
 
 msgid ""
 "The payment was not completed. Please try again later or choose another "

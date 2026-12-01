@@ -3,7 +3,11 @@
 <html>
     <head>
         <meta charset="utf-8">
-        <style>{{ handout.template.css | safe }}</style>
+        <style>{{ page_css | safe }}</style>
     </head>
-    <body>{{ handout.data.text | safe }}</body>
+    <body>
+        {% if header_content %}<div id="header_content">{{ header_content | safe }}</div>{% endif %}
+        {% if footer_content %}<div id="footer_content">{{ footer_content | safe }}</div>{% endif %}
+        {{ handout.data.text | safe }}
+    </body>
 </html>

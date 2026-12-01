@@ -24,10 +24,12 @@ Tests HandoutTemplate creation (name, css), Handout creation (name, text, templa
 assignment), organizer preview rendering, and the public external-access PDF link.
 """
 
+import io
 from typing import Any
 
 import pytest
 from playwright.sync_api import expect
+from pypdf import PdfReader
 
 from larpmanager.tests.utils import (
     check_feature,
@@ -61,6 +63,10 @@ def test_orga_handout(pw_page: Any) -> None:
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#id_name").fill("Template One")
     edit_iframe.locator("#id_css").fill("body { color: red; }")
+    edit_iframe.locator("a.section-link", has_text="PDF").click()
+    edit_iframe.locator("#id_pdf_page_size").select_option("a5")
+    edit_iframe.locator("#id_pdf_header").check()
+    edit_iframe.locator("#id_pdf_size_text").fill("120")
     save_modal(page, edit_iframe)
 
     expect(page.locator("#one")).to_contain_text("Template One")
@@ -84,6 +90,13 @@ def test_orga_handout(pw_page: Any) -> None:
     response = page.request.get(f"{live_server}{view_href}")
     assert response.ok
     assert "pdf" in response.headers.get("content-type", "")
+
+    # The PDF options of the template are applied: A5 page, header with the handout name
+    pdf = PdfReader(io.BytesIO(response.body()))
+    assert round(float(pdf.pages[0].mediabox.width)) == 420
+    text = pdf.pages[0].extract_text()
+    assert "Handout One content" in text
+    assert text.count("Handout One") >= 2
 
     # ========== SECTION 5: Visualize the handout via the public external-access link ==========
     logout(page)
