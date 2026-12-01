@@ -847,6 +847,36 @@ class HandoutTemplate(UuidMixin, BaseModel):
         return download(self.template.path)
 
 
+class HandoutTemplateConfig(BaseModel):
+    """Django app configuration for HandoutTemplate."""
+
+    name = models.CharField(max_length=150)
+
+    value = models.TextField()
+
+    handout_template = models.ForeignKey(HandoutTemplate, on_delete=models.CASCADE, related_name="configs")
+
+    def __str__(self) -> str:
+        """Return string representation."""
+        return f"{self.handout_template} {self.name}"
+
+    class Meta:
+        indexes: ClassVar[list] = [
+            models.Index(fields=["handout_template", "name"]),
+        ]
+        constraints: ClassVar[list] = [
+            UniqueConstraint(
+                fields=["handout_template", "name", "deleted"],
+                name="unique_handout_template_config_with_optional",
+            ),
+            UniqueConstraint(
+                fields=["handout_template", "name"],
+                condition=Q(deleted=None),
+                name="unique_handout_template_config_without_optional",
+            ),
+        ]
+
+
 class Handout(Writing):
     """Represents Handout model."""
 

@@ -1093,6 +1093,11 @@ msgid "Header"
 msgstr ""
 
 msgid ""
+"Show on top of each page the name of the organization, of the handout and of "
+"the event."
+msgstr ""
+
+msgid ""
 "Show on top of each page the name of the organization, of the character and "
 "of the event."
 msgstr ""
@@ -1112,6 +1117,9 @@ msgstr ""
 msgid "Title font"
 msgstr ""
 
+msgid "Font file (TTF) applied to the titles."
+msgstr ""
+
 msgid ""
 "Font file (TTF) applied to the name of the character, and to the titles."
 msgstr ""
@@ -1123,6 +1131,9 @@ msgid "Font file (TTF) applied to all the other text."
 msgstr ""
 
 msgid "Title size"
+msgstr ""
+
+msgid "Size of the titles, in percent (100 is the standard size)."
 msgstr ""
 
 msgid ""
@@ -1137,6 +1148,9 @@ msgid "Size of all the other text, in percent (100 is the standard size)."
 msgstr ""
 
 msgid "Title color"
+msgstr ""
+
+msgid "Color of the titles."
 msgstr ""
 
 msgid "Color of the name of the character, and of the titles."
@@ -1161,6 +1175,9 @@ msgid "Color of the text in bold."
 msgstr ""
 
 msgid "Separator color"
+msgstr ""
+
+msgid "Color of the lines under the header, and over the footer."
 msgstr ""
 
 msgid ""
@@ -6271,12 +6288,6 @@ msgid ""
 "membership from the event page."
 msgstr ""
 
-msgid "Template instructions"
-msgstr ""
-
-msgid "Utils"
-msgstr ""
-
 msgid "Application to be given to them to sign and then upload:"
 msgstr ""
 
@@ -10758,6 +10769,9 @@ msgid ""
 msgstr ""
 
 msgid "List of newsletter subscribers who have not yet played this event:"
+msgstr ""
+
+msgid "Utils"
 msgstr ""
 
 msgid "Manage uploaded resource files available to participants for this event"

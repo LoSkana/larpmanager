@@ -1472,7 +1472,7 @@
       <hr>
       <h2>Handouts</h2>
       <p><em>Documents about a plot or the lore, printed as PDF with your own layout.</em> To use it, activate the <a href="https://larpmanager.com/redirect/event/manage/features/handout/on/" target="_blank" rel="noopener"><strong>Handout</strong></a> feature.</p>
-      <p>First create a handout model in <a href="https://larpmanager.com/redirect/event/manage/handout_templates/" target="_blank" rel="noopener"><strong>Event &gt; Handout Models</strong></a>: its <strong>CSS</strong> defines the page layout (size, margins, background). The instructions shown in the form explain the options.</p>
+      <p>First create a handout model in <a href="https://larpmanager.com/redirect/event/manage/handout_templates/" target="_blank" rel="noopener"><strong>Event &gt; Handout Models</strong></a>: in its <strong>PDF</strong> section choose the page size and margin, header and footer, background image, fonts, sizes and colors, the same options of the character sheets. Its <strong>CSS</strong> is applied last, to customize anything else.</p>
       <p><img src="/static/tutorials/223_writing-extras_03.webp" alt="New handout model" width="1260" height="262"></p>
       <p>Then create the handouts in <a href="https://larpmanager.com/redirect/event/manage/handouts/" target="_blank" rel="noopener"><strong>Event &gt; Handouts</strong></a>, choosing their model:</p>
       <p><img src="/static/tutorials/223_writing-extras_04.webp" alt="New handout" width="1260" height="302"></p>

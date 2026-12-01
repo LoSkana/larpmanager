@@ -4726,6 +4726,9 @@ msgstr "Encerrar a coleta"
 msgid "Color blind friendly"
 msgstr "Adequado para daltonismo"
 
+msgid "Color of the titles."
+msgstr "Cor dos títulos."
+
 msgid "Complete sheet (Pdf)"
 msgstr "Ficha completa (PDF)"
 
@@ -5091,9 +5094,6 @@ msgstr "Enviar uma nova pergunta"
 
 msgid "Tax code verification"
 msgstr "Verificação do número fiscal"
-
-msgid "Template instructions"
-msgstr "Instruções do modelo"
 
 msgid "The tax code matches!"
 msgstr "O número fiscal corresponde!"
@@ -7319,6 +7319,9 @@ msgstr "Arrasta os itens para reordenar as preferências."
 msgid "Fill in your character's relationships"
 msgstr "Preenche as relações da tua personagem"
 
+msgid "Font file (TTF) applied to the titles."
+msgstr "Arquivo de fonte (TTF) aplicado aos títulos."
+
 msgid "I confirm that I have made the payment"
 msgstr "Confirmo que efetuei o pagamento"
 
@@ -9213,6 +9216,9 @@ msgstr "Clica <a href='%(url)s'>aqui</a> para aceitar o convite"
 msgid "Click on the image below (Paypal.me) to open the payment."
 msgstr "Clica na imagem abaixo (Paypal.me) para abrir o pagamento."
 
+msgid "Color of the lines under the header, and over the footer."
+msgstr "Cor das linhas abaixo do cabeçalho e acima do rodapé."
+
 msgid "Content of privacy page linked at the bottom of all pages"
 msgstr "Conteúdo da página de privacidade ligada no final de todas as páginas"
 
@@ -9348,6 +9354,9 @@ msgstr "Reduz a barra lateral para ganhar mais espaço, ou volta a aumentá-la"
 
 msgid "Sign up for the event, or update your registration options"
 msgstr "Inscreve-te no evento ou atualiza as opções da tua inscrição"
+
+msgid "Size of the titles, in percent (100 is the standard size)."
+msgstr "Tamanho dos títulos, em porcentagem (100 é o tamanho padrão)."
 
 msgid "The time transportation is needed (local event time zone)."
 msgstr "A hora em que é necessário transporte (fuso horário local do evento)."
@@ -12864,6 +12873,12 @@ msgid ""
 msgstr ""
 "Percentagem de IVA a calcular sobre a soma dos custos das opções de "
 "inscrição."
+
+msgid ""
+"Show on top of each page the name of the organization, of the handout and of"
+" the event."
+msgstr ""
+"Mostra no topo de cada página o nome da organização, do handout e do evento."
 
 msgid ""
 "The payment was not completed. Please try again later or choose another "

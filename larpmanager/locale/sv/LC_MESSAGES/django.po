@@ -4726,6 +4726,9 @@ msgstr "Stäng insamlingen"
 msgid "Color blind friendly"
 msgstr "Färgblindvänligt"
 
+msgid "Color of the titles."
+msgstr "Färgen på rubrikerna."
+
 msgid "Complete sheet (Pdf)"
 msgstr "Komplett blad (Pdf)"
 
@@ -5091,9 +5094,6 @@ msgstr "Skicka in en ny fråga"
 
 msgid "Tax code verification"
 msgstr "Verifiering av skattekod"
-
-msgid "Template instructions"
-msgstr "Instruktioner för mallar"
 
 msgid "The tax code matches!"
 msgstr "Skattekoden stämmer överens!"
@@ -7319,6 +7319,9 @@ msgstr "Dra objekten för att ändra ordningen på preferenserna."
 msgid "Fill in your character's relationships"
 msgstr "Fyll i din karaktärs relationer"
 
+msgid "Font file (TTF) applied to the titles."
+msgstr "Typsnittsfil (TTF) som används för rubrikerna."
+
 msgid "I confirm that I have made the payment"
 msgstr "Jag bekräftar att jag har gjort betalningen"
 
@@ -9206,6 +9209,9 @@ msgstr "Klicka <a href='%(url)s'>här</a> för att acceptera inbjudan"
 msgid "Click on the image below (Paypal.me) to open the payment."
 msgstr "Klicka på bilden nedan (Paypal.me) för att öppna betalningen."
 
+msgid "Color of the lines under the header, and over the footer."
+msgstr "Färgen på linjerna under sidhuvudet och ovanför sidfoten."
+
 msgid "Content of privacy page linked at the bottom of all pages"
 msgstr "Innehåll på integritetssidan länkad längst ner på alla sidor"
 
@@ -9340,6 +9346,9 @@ msgstr "Minska sidofältet för att få mer utrymme, eller förstora det igen"
 
 msgid "Sign up for the event, or update your registration options"
 msgstr "Anmäl dig till evenemanget eller uppdatera dina anmälningsalternativ"
+
+msgid "Size of the titles, in percent (100 is the standard size)."
+msgstr "Storleken på rubrikerna, i procent (100 är standardstorleken)."
 
 msgid "The time transportation is needed (local event time zone)."
 msgstr "Tidpunkten då transport behövs (lokal tidszon för evenemanget)."
@@ -12739,6 +12748,13 @@ msgid ""
 msgstr ""
 "Momsprocent som ska beräknas på summan av kostnaderna för "
 "registreringsalternativen."
+
+msgid ""
+"Show on top of each page the name of the organization, of the handout and of"
+" the event."
+msgstr ""
+"Visa överst på varje sida namnet på organisationen, på handouten och på "
+"eventet."
 
 msgid ""
 "The payment was not completed. Please try again later or choose another "

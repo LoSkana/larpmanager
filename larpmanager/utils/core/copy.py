@@ -59,6 +59,7 @@ from larpmanager.models.writing import (
     Faction,
     Handout,
     HandoutTemplate,
+    HandoutTemplateConfig,
     Plot,
     PlotCharacterRel,
     Prologue,
@@ -673,6 +674,7 @@ def _copy_writing_elements(
     # Copy handout and template elements
     if "handout" in targets:
         template_map = copy_class(target_event_id, source_event_id, HandoutTemplate)
+        copy_children(target_event_id, source_event_id, HandoutTemplateConfig, template_map, "handout_template")
         handout_map = copy_class(target_event_id, source_event_id, Handout, source_ids=picks.get("handout"))
         remap_fk(Handout, handout_map, template_map, "template")
         _remap_progress(Handout, handout_map, target_event_id, source_event_id)
