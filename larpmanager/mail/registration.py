@@ -58,7 +58,9 @@ from larpmanager.utils.registrations.context import get_checkin_qr_path
 if TYPE_CHECKING:
     from django.http import HttpRequest
 
+    from larpmanager.models.event import Run
     from larpmanager.models.form import WritingOption
+    from larpmanager.models.member import Member
 
 logger = logging.getLogger(__name__)
 
@@ -523,6 +525,25 @@ def send_registration_request_accepted_email(instance: Registration) -> None:
     email_body += "<br /><br />" + _("Please <a href='%(url)s'>complete your registration</a>.") % {"url": register_url}
 
     my_send_mail(email_subject, email_body, instance.member, instance.run)
+
+
+def send_registration_request_assigned_email(member: Member, runs: list[Run]) -> None:
+    """Send email to the player when their signup request is approved into some runs, with the links to register.
+
+    Args:
+        member: Member who sent the request.
+        runs: Runs where the request was approved, at least one.
+
+    """
+    with override(member.language):
+        run_names = ", ".join(str(run) for run in runs)
+        email_subject = hdr_run(runs[0].id) + _("Registration request approved for %(event)s") % {"event": run_names}
+        email_body = str(_("Great news! Your request has been approved. You can now complete your registration for:"))
+        for run in runs:
+            register_url = get_association_url(run.get_slug() + "/register", get_run_association_id(run.id))
+            email_body += f"<br /><br /><a href='{register_url}'>{escape(run)}</a>"
+
+        my_send_mail(email_subject, email_body, member, runs[0])
 
 
 def send_registration_request_rejected_email(instance: Registration) -> None:

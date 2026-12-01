@@ -773,6 +773,20 @@ class RequestApprovalForm(BaseRegistrationForm):
         return self.instance
 
 
+class SignupRequestAssignForm(forms.Form):
+    """Organizer form to choose the runs where a signup request is approved."""
+
+    runs = forms.MultipleChoiceField(
+        widget=forms.CheckboxSelectMultiple(attrs={"class": "reg-checkbox-class"}),
+        error_messages={"required": _("Select at least one event")},
+    )
+
+    def __init__(self, *args: Any, choices: list[tuple[str, str]], **kwargs: Any) -> None:
+        """Initialize form with the uuid and name of the runs to choose from."""
+        super().__init__(*args, **kwargs)
+        self.fields["runs"].choices = choices
+
+
 class OrgaRegistrationForm(BaseRegistrationForm):
     """Form for OrgaRegistration."""
 

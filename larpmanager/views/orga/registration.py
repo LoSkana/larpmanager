@@ -57,8 +57,12 @@ from larpmanager.cache.text_fields import get_cache_registration_field
 from larpmanager.forms.registration import (
     OrgaRegistrationForm,
     RegistrationCharacterRelForm,
+    SignupRequestAssignForm,
 )
-from larpmanager.mail.registration import send_registration_request_accepted_email
+from larpmanager.mail.registration import (
+    send_registration_request_accepted_email,
+    send_registration_request_assigned_email,
+)
 from larpmanager.models.accounting import (
     AccountingItemDiscount,
     AccountingItemOther,
@@ -86,7 +90,7 @@ from larpmanager.models.utils import get_option_form_text
 from larpmanager.models.writing import Character, get_event_class_parent
 from larpmanager.utils.auth.permission import has_event_permission
 from larpmanager.utils.core.checks import check_event_context
-from larpmanager.utils.core.common import get_discount, get_element_event, get_time_diff
+from larpmanager.utils.core.common import get_discount, get_element_event, get_object_uuid, get_time_diff
 from larpmanager.utils.edit.backend import save_log
 from larpmanager.utils.io.download import _orga_registrations_acc, download
 from larpmanager.utils.registrations.context import _get_registration_fields, get_pre_registration, get_registration
@@ -97,6 +101,7 @@ from larpmanager.utils.registrations.questions import (
     get_registration_answers_by_question,
     get_registration_choices_by_question,
 )
+from larpmanager.utils.registrations.shared_requests import assign_request, get_assignable_runs
 from larpmanager.utils.security.confirm import confirm_post
 from larpmanager.utils.services.bulk import handle_bulk_registrations
 from larpmanager.utils.users.member_flags import get_member_flags_html, member_flags_active
@@ -104,6 +109,8 @@ from larpmanager.views.orga.member import member_field_correct
 
 if TYPE_CHECKING:
     from datetime import date
+
+    from larpmanager.models.event import Run
 
 logger = logging.getLogger(__name__)
 
@@ -1167,8 +1174,13 @@ def orga_registration_request_approve(request: HttpRequest, event_slug: str, reg
 
     Shows a confirmation page before applying the change: bare frame popup when opened
     via the iframe modal, full-chrome confirm page on a direct GET otherwise.
+    If the event takes the requests of others, that page asks where to assign the player.
     """
     context = check_event_context(request, event_slug, "orga_registration_requests")
+    assignable_runs = get_assignable_runs(context["run"], context=context)
+    if assignable_runs:
+        return _assign_registration_request(request, context, registration_uuid, assignable_runs)
+
     get_registration(context, registration_uuid)
 
     is_frame = request.GET.get("frame") == "1" or request.POST.get("frame") == "1"
@@ -1185,6 +1197,39 @@ def orga_registration_request_approve(request: HttpRequest, event_slug: str, reg
 
     send_registration_request_accepted_email(registration)
     messages.success(request, _("Signup request approved!"))
+
+    if is_frame:
+        return render(request, "elements/dashboard/form_success.html", context)
+    return redirect("orga_registration_requests", event_slug=context["run"].get_slug())
+
+
+def _assign_registration_request(
+    request: HttpRequest, context: dict, registration_uuid: str, assignable_runs: list[Run]
+) -> HttpResponse:
+    """Approve a pending signup request into the runs chosen by the organizer, warning if it is not pending."""
+    registration = get_object_uuid(
+        Registration, registration_uuid, queryset_base=Registration.all_objects, run=context["run"]
+    )
+    is_frame = request.GET.get("frame") == "1" or request.POST.get("frame") == "1"
+
+    is_assigned = False
+    if registration.pending and not registration.deleted and not registration.cancellation_date:
+        form = SignupRequestAssignForm(
+            request.POST if request.method == "POST" else None,
+            choices=[(run.uuid, str(run)) for run in assignable_runs],
+        )
+        if not form.is_valid():
+            context.update({"form": form, "frame": is_frame, "el_name": str(registration.member)})
+            return render(request, "elements/dashboard/request_assign.html", context)
+
+        runs = [run for run in assignable_runs if run.uuid in form.cleaned_data["runs"]]
+        is_assigned = assign_request(registration.id, runs)
+
+    if is_assigned:
+        send_registration_request_assigned_email(registration.member, runs)
+        messages.success(request, _("Signup request approved!"))
+    else:
+        messages.warning(request, _("This signup request has already been handled"))
 
     if is_frame:
         return render(request, "elements/dashboard/form_success.html", context)

@@ -21,13 +21,17 @@
 
 from __future__ import annotations
 
+from functools import partial
 from typing import TYPE_CHECKING
 
+from django.db import IntegrityError, transaction
 from django.db.models import F, Q
 
 from larpmanager.cache.config import SIGNUP_REQUESTS_OWNER, get_event_config
+from larpmanager.cache.widget import reset_widgets
 from larpmanager.models.event import DevelopStatus, Event, EventConfig, Run
 from larpmanager.models.registration import Registration
+from larpmanager.utils.registrations.characters import registration_find
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -161,3 +165,58 @@ def find_group_registration(run: Run, member: Member, *, context: dict | None = 
         .order_by("-pending", F("run__start").asc(nulls_last=True), "run__number", "run__event_id")
         .first()
     )
+
+
+def assign_request(registration_id: int, runs: list[Run]) -> bool:
+    """Approve a pending signup request into the runs.
+
+    The request becomes the registration of its own run or, if that is not one of the runs, it is removed without
+    notifying anyone. Return False, without any change, if the request is not pending.
+    """
+    with transaction.atomic():
+        signup_request = (
+            Registration.objects.select_for_update()
+            .filter(pk=registration_id, pending=True, cancellation_date__isnull=True)
+            .first()
+        )
+        if not signup_request:
+            return False
+
+        other_runs = [run for run in runs if run.id != signup_request.run_id]
+        changed_registrations = [_assign_to_run(signup_request, run) for run in other_runs]
+
+        if signup_request.run_id in {run.id for run in runs}:
+            signup_request.pending = False
+            signup_request.save()
+        else:
+            signup_request.skip_deletion_email = True
+            signup_request.delete()
+
+        for registration in (signup_request, *changed_registrations):
+            if registration:
+                transaction.on_commit(partial(reset_widgets, registration))
+
+    return True
+
+
+def _assign_to_run(signup_request: Registration, run: Run) -> Registration | None:
+    """Give the member of the request an approved registration in another run, unless there is one already.
+
+    Return the registration created or approved. A new one has the date of the request.
+    """
+    registration = registration_find(run, signup_request.member)
+    if registration:
+        if not registration.pending:
+            return None
+        registration.pending = False
+        registration.save()
+        return registration
+
+    try:
+        with transaction.atomic():
+            return Registration.objects.create(
+                run=run, member=signup_request.member, created=signup_request.created, pending=False
+            )
+    except IntegrityError:
+        # An active registration was created in the meantime
+        return None
