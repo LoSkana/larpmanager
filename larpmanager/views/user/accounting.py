@@ -38,6 +38,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 from httpx import HTTPError
 
+from larpmanager.accounting.base import get_installment_extras_note
 from larpmanager.accounting.gateway import GatewayError, payment_error_info
 from larpmanager.accounting.gateway.paypal_v2 import (
     PAYPAL_V2_COMPLETED,
@@ -449,6 +450,11 @@ def event_payments_registration(
         context["quota"] = registration.quota
     else:
         context["quota"] = registration.tot_iscr - registration.tot_payed
+
+    # Explain the amount of the first installment
+    context["installment_extras_note"] = get_installment_extras_note(
+        registration, context["features"], context["currency_symbol"], context
+    )
 
     # Membership fee is collected in the same payment
     context["membership_fee_bundled"] = get_membership_fee_for_reg(

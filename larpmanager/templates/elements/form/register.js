@@ -201,6 +201,9 @@ $(document).ready(function(){
 
         tx += "</td></tr>";
 
+        if (window['texts']['ext'] && total > 0)
+            tx += "<tr class='riep'><td>" + window['texts']['ext'] + "</td></tr>";
+
         {% if not no_provisional %}
         if (window['texts']['payment'] && sum > 0 && tot_payed == 0)
             tx += "<tr class='riep'><td>" + window['texts']['pro'] + "</td></tr>";

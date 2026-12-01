@@ -1209,6 +1209,20 @@ class OrgaConfigForm(ConfigForm):
                 disable_provisional_help_text,
             )
 
+            # Option to apply installments only to the ticket price, with extras added to the first one
+            if "reg_installments" in self.params["features"]:
+                extras_first_label = _("Installments on ticket price only")
+                extras_first_help_text = _(
+                    "If enabled, the fixed installments apply only to the ticket price; the voluntary donation and "
+                    "the price of the options chosen in the registration form are added to the first installment.",
+                )
+                self.add_configs(
+                    "payment_extras_first_installment",
+                    ConfigType.BOOL,
+                    extras_first_label,
+                    extras_first_help_text,
+                )
+
         if "tokens" in self.params["features"]:
             self.set_section("tokens", _("Tokens"))
 

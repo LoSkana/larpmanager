@@ -39,6 +39,7 @@
                     <p>
                         {% trans "We ask you to pay the amount requested for the next instalment:" %} <b>{{ registration.quota|format_decimal }}{{ currency_symbol }}</b>
                     </p>
+                    {% if installment_extras_note %}<p>{{ installment_extras_note }}</p>{% endif %}
                 {% else %}
                     <p>
                         {% trans "We ask you to pay the remaining amount:" %} <b>{{ quota|format_decimal }}{{ currency_symbol }}</b>

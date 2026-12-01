@@ -28,6 +28,7 @@ from django.core import signing
 from django.utils.html import escape
 from django.utils.translation import gettext_lazy as _
 
+from larpmanager.accounting.base import get_installment_extras_note
 from larpmanager.cache.basic import get_run_association_id, get_run_basic_cache, get_run_event_id
 from larpmanager.cache.config import get_association_config
 from larpmanager.cache.feature import get_event_features
@@ -445,6 +446,11 @@ def registration_payments(instance: Registration, currency: str) -> str:
             _("<i>Payment overdue</i>: Submit payment of <b>%(amount).2f %(currency)s</b> immediately.") % template_data
         )
         body += " " + _("Please make sure to send your payment on time, or we might have to cancel your spot.")
+
+    event_features = get_event_features(get_run_event_id(instance.run_id, context=context))
+    extras_note = get_installment_extras_note(instance, event_features, currency, context)
+    if extras_note:
+        body += "<br /><br />" + extras_note
 
     body += get_payment_info(get_run_association_id(instance.run_id, context=context), payment_url)
     return body

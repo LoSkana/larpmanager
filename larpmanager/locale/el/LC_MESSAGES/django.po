@@ -6734,6 +6734,9 @@ msgstr "Ανακάλυψε τις παρατάξεις του παιχνιδιο
 msgid "Do you want to tell us something?"
 msgstr "Θέλεις να μας πεις κάτι;"
 
+msgid "Installments on ticket price only"
+msgstr "Δόσεις μόνο για την τιμή του εισιτηρίου"
+
 msgid "Is it selectable by participants?"
 msgstr "Μπορούν να το επιλέξουν οι συμμετέχοντες;"
 
@@ -16792,6 +16795,15 @@ msgstr ""
 " επιλέξεις. Θα δημοσιοποιηθεί στους άλλους συμμετέχοντες."
 
 msgid ""
+"Installments apply to the ticket price only: the donation and the price of "
+"the chosen options are added to the first installment, or to the next one if"
+" you add them later."
+msgstr ""
+"Οι δόσεις αφορούν μόνο την τιμή του εισιτηρίου: η δωρεά και η τιμή των "
+"επιλεγμένων επιλογών προστίθενται στην πρώτη δόση ή στην επόμενη, αν τις "
+"προσθέσετε αργότερα."
+
+msgid ""
 "By accepting this invitation, your profile data (name, email, and other "
 "information you have provided) will be shared with this organization through"
 " the LarpManager platform."
@@ -16847,6 +16859,15 @@ msgstr ""
 "επιλέξεις έναν αριθμό αναφοράς για να δεις το όνομα του χαρακτήρα."
 
 msgid ""
+"If enabled, the fixed installments apply only to the ticket price; the "
+"voluntary donation and the price of the options chosen in the registration "
+"form are added to the first installment."
+msgstr ""
+"Εάν η επιλογή αυτή είναι ενεργοποιημένη, οι σταθερές δόσεις ισχύουν μόνο για"
+" την τιμή του εισιτηρίου· η εθελοντική δωρεά και η τιμή των επιλογών που "
+"έχουν επιλεγεί στη φόρμα εγγραφής προστίθενται στην πρώτη δόση."
+
+msgid ""
 "The following items will have their quantities reduced based on the "
 "assignments for this event. Items marked in red will be deleted because "
 "their final quantity will be zero or negative."
@@ -16863,6 +16884,16 @@ msgstr ""
 "Δεν έχεις ακόμη υποβάλει αίτηση εγγραφής ως μέλος στον Οργανισμό. Αν δεν "
 "είσαι Μέλος, δεν μπορούμε να δεχτούμε πληρωμή από εσένα και δεν μπορείς να "
 "επιβεβαιώσεις τις εγγραφές σου σε event."
+
+#, python-format
+msgid ""
+"Installments apply to the ticket price only: your donation and chosen "
+"options (%(amount)s%(currency)s in total) are added to the first "
+"installment, or to the next one if you add them later."
+msgstr ""
+"Οι δόσεις αφορούν μόνο την τιμή του εισιτηρίου: η δωρεά σας και οι "
+"επιλεγμένες επιλογές (συνολικά %(amount)s%(currency)s) προστίθενται στην "
+"πρώτη δόση ή στην επόμενη, αν τις προσθέσετε αργότερα."
 
 msgid ""
 "In accordance with our statutes, the board will review your application at "
