@@ -199,6 +199,13 @@ def print_faction(context: dict, *, force: bool = False) -> HttpResponse:
     return return_pdf(file_path, context["faction"].name)
 
 
+def _remove_hidden_chars(context: dict) -> None:
+    """Drop characters flagged as hidden (e.g. unassigned when gallery_hide_uncasted_characters is set)."""
+    context["chars"] = {
+        number: character_data for number, character_data in context["chars"].items() if not character_data.get("hide")
+    }
+
+
 def print_gallery(context: dict, *, force: bool = False) -> HttpResponse:
     """Generate and return a PDF gallery of character portraits.
 
@@ -221,6 +228,7 @@ def print_gallery(context: dict, *, force: bool = False) -> HttpResponse:
     if force or reprint(filepath):
         # Load all event cache data into context
         get_event_cache_all(context)
+        _remove_hidden_chars(context)
 
         # Initialize list to store characters with first aid capability
         context["first_aid"] = []
@@ -258,6 +266,7 @@ def print_profiles(context: dict, *, force: bool = False) -> HttpResponse:
     if force or reprint(filepath):
         # Load all event cache data
         get_event_cache_all(context)
+        _remove_hidden_chars(context)
         for character_data in context["chars"].values():
             names = []
             for faction_number in character_data.get("factions", []):

@@ -65,6 +65,7 @@ from larpmanager.models.member import (
 from larpmanager.utils.core.common import get_recaptcha_secrets
 from larpmanager.utils.core.validators import FileTypeValidator
 from larpmanager.utils.larpmanager.tasks import my_send_mail
+from larpmanager.utils.users.member import NOTHING_TO_REPORT_FIELDS, is_uninformative_answer
 
 if TYPE_CHECKING:
     from collections.abc import Generator
@@ -648,8 +649,12 @@ class ProfileForm(BaseProfileForm):
         return data
 
     def clean(self) -> dict[str, Any]:
-        """Validate profile photo requirements based on form configuration."""
+        """Validate profile photo requirements, and blank placeholder answers in nothing-to-report fields."""
         cleaned_data = super().clean()
+
+        for field_name in NOTHING_TO_REPORT_FIELDS:
+            if field_name in cleaned_data and is_uninformative_answer(cleaned_data[field_name]):
+                cleaned_data[field_name] = None
 
         # Check if profile photo is both allowed and mandatory, then validate presence
         if "profile" in self.allowed and "profile" in self.mandatory and not self.instance.profile:

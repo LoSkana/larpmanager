@@ -20,6 +20,8 @@
 from __future__ import annotations
 
 import logging
+import re
+import unicodedata
 from typing import TYPE_CHECKING
 
 from django.conf import settings as conf_settings
@@ -40,6 +42,94 @@ if TYPE_CHECKING:
 
 
 logger = logging.getLogger(__name__)
+
+# Free-text profile fields where a placeholder answer means "nothing to report"
+NOTHING_TO_REPORT_FIELDS = ("diet", "safety", "accessibility")
+
+# Normalized answers (lowercase, no accents, no punctuation) that carry no information
+UNINFORMATIVE_ANSWERS = frozenset(
+    {
+        # English
+        "no",
+        "nope",
+        "none",
+        "nothing",
+        "nil",
+        "na",
+        "nd",
+        "not applicable",
+        "no thanks",
+        "nothing to report",
+        "nothing to declare",
+        "nothing special",
+        "dont have any",
+        "i dont have any",
+        "i have none",
+        "no allergies",
+        "no allergy",
+        "no diet",
+        "no restrictions",
+        "no dietary restrictions",
+        "no issues",
+        "no problems",
+        "no needs",
+        "all good",
+        # Italian
+        "nessuno",
+        "nessuna",
+        "nessun",
+        "niente",
+        "nulla",
+        "non ho",
+        "non ne ho",
+        "no grazie",
+        "non applicabile",
+        "niente da segnalare",
+        "nulla da segnalare",
+        "niente da dichiarare",
+        "nulla da dichiarare",
+        "nessuna allergia",
+        "nessuna intolleranza",
+        "nessuna allergia o intolleranza",
+        "nessun problema",
+        "nessuna esigenza",
+        "nessuna dieta",
+        "nessuna restrizione",
+        "non ho allergie",
+        "non ho intolleranze",
+        "non ho esigenze",
+        "tutto ok",
+        # Spanish
+        "ninguno",
+        "ninguna",
+        "nada",
+        "no tengo",
+        "ninguna alergia",
+        # French
+        "non",
+        "aucun",
+        "aucune",
+        "rien",
+        "rien a signaler",
+        "rien a declarer",
+        # German
+        "nein",
+        "kein",
+        "keine",
+        "keiner",
+        "nichts",
+    }
+)
+
+
+def is_uninformative_answer(text: str | None) -> bool:
+    """Return True if a free-text answer is empty or a placeholder like "no" / "nothing to report"."""
+    if not text:
+        return True
+    decomposed = unicodedata.normalize("NFKD", text)
+    normalized = "".join(char for char in decomposed if not unicodedata.combining(char)).lower()
+    normalized = " ".join(re.sub(r"[^\w\s]|_", "", normalized).split())
+    return not normalized or normalized in UNINFORMATIVE_ANSWERS
 
 
 def count_differences(first_string: str, second_string: str) -> int | bool:
