@@ -99,6 +99,11 @@ from larpmanager.utils.registrations.context import (
 )
 from larpmanager.utils.registrations.discount import _check_discount
 from larpmanager.utils.registrations.save import save_registration
+from larpmanager.utils.registrations.shared_requests import (
+    find_group_registration,
+    get_live_runs,
+    get_requests_owner,
+)
 from larpmanager.utils.registrations.signals import get_reduced_available_count
 from larpmanager.utils.registrations.status import _set_membership_context
 
@@ -598,6 +603,19 @@ def request_signup(request: HttpRequest, event_slug: str) -> HttpResponse:
     # Already has a registration (pending or confirmed): nothing to request
     if context.get("registration"):
         return redirect("register", event_slug=current_run.get_slug())
+
+    # Already has a registration in a linked event: nothing to request here either
+    group_registration = find_group_registration(current_run, context["member"], context=context)
+    if group_registration:
+        registered_run = group_registration.run
+        if not group_registration.pending:
+            messages.info(request, _("You already have a registration for %(event)s") % {"event": str(registered_run)})
+        return redirect("register", event_slug=registered_run.get_slug())
+
+    # Another event takes the requests of this one
+    requests_owner = get_requests_owner(current_event, context=context)
+    if requests_owner:
+        return redirect("request_signup", event_slug=get_live_runs(requests_owner.id).first().get_slug())
 
     pending_instance = Registration(run=current_run, member=context["member"])
 

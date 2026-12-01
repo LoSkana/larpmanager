@@ -61,7 +61,7 @@ class SharedRequestsTestCase(BaseTestCase):
 
     def create_linked_events(self) -> tuple[Event, Event, Event]:
         """Create an owner event and two events pointing to it."""
-        owner, second, third = (self.create_approval_event(f"Weekend {name}", slug=f"weekend-{name}") for name in "abc")
+        owner, second, third = (self.create_approval_event(f"Weekend {name}", slug=f"weekend{name}") for name in "abc")
         self.link(second, owner)
         self.link(third, owner)
         return owner, second, third
@@ -294,7 +294,7 @@ class TestGroupRegistration(SharedRequestsTestCase):
         assert find_group_registration(self.run_b, self.member) is None
 
         with self.assertNumQueries(0):
-            assert found_from_owner.run.get_slug() == "weekend-b"
+            assert found_from_owner.run.get_slug() == "weekendb"
 
     def test_found_in_owner(self) -> None:
         """A registration in the owner is found from the events pointing to it."""
