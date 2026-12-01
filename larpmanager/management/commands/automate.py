@@ -19,6 +19,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 from __future__ import annotations
 
+import logging
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 from typing import Any
@@ -33,6 +34,7 @@ from django.core.management.base import BaseCommand
 from django.db import connection
 from django.db.models import Sum
 from django.utils import dateparse, timezone
+from imagekit.registry import cachefile_registry, generator_registry
 
 from larpmanager.accounting.balance import check_accounting, check_run_accounting
 from larpmanager.accounting.token_credit import get_regs, get_regs_paying_incomplete
@@ -81,6 +83,8 @@ from larpmanager.utils.larpmanager.tasks import my_send_mail, notify_admins
 from larpmanager.utils.publication.base import publish_event_all
 from larpmanager.utils.services.miscellanea import _newsletter_set_non_active
 from larpmanager.views.larpmanager import get_run_lm_payment
+
+logger = logging.getLogger(__name__)
 
 # AWS reviews accounts above 5% bounces or 0.1% complaints
 BOUNCE_RATE_LIMIT = 0.05
@@ -140,6 +144,9 @@ class Command(BaseCommand):
 
         # Clean up stale test and inactive associations
         self.clean_associations()
+
+        # Regenerate image thumbnails missing from storage
+        self.regenerate_missing_thumbnails()
 
         # Update accounting for all registrations with incomplete payments
         # Process each registration to recalculate totals and payment status
@@ -726,6 +733,23 @@ class Command(BaseCommand):
         with connection.cursor() as database_cursor:
             for cleanup_sql_query in conf_settings.CLEAN_DB:
                 database_cursor.execute(cleanup_sql_query)
+
+    @staticmethod
+    def regenerate_missing_thumbnails() -> None:
+        """Generate imagekit cache files whose source image exists but cached file is missing from storage."""
+        regenerated = 0
+        failed = 0
+        for generator_id in generator_registry.get_ids():
+            for image_file in cachefile_registry.get(generator_id):
+                try:
+                    if not image_file.name or image_file.storage.exists(image_file.name):
+                        continue
+                    image_file.generate(force=True)
+                    regenerated += 1
+                except Exception:  # noqa: BLE001 - Missing or corrupted source must not stop the other images
+                    failed += 1
+        if regenerated or failed:
+            logger.info("Thumbnails regenerated: %s - failed: %s", regenerated, failed)
 
     def check_achievements(self, association: Association) -> None:
         """Process badge achievements for association members.
