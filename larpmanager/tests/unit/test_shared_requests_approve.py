@@ -37,6 +37,7 @@ from django.utils import timezone
 from django.utils.translation import gettext, override
 
 from larpmanager.cache.config import save_single_config
+from larpmanager.cache.registration_counts import cache_registration_counts_key
 from larpmanager.cache.widget import get_orga_widget_cache, get_widget_cache_key
 from larpmanager.models.access import EventPermission, EventRole, PermissionModule
 from larpmanager.models.base import Feature
@@ -501,10 +502,11 @@ class TestAssign(ApproveRequestsTestCase):
         assert selects[0].endswith("FOR UPDATE")
 
     def test_widgets_reset_after_commit(self) -> None:
-        """Values cached by other requests before the commit are dropped for every run touched."""
+        """Widgets and counts cached by other requests before the commit are dropped for every run touched."""
         existing = self.create_request(self.run_c)
         runs = (self.run_a, self.run_b, existing.run)
         keys = [get_widget_cache_key("run", run.pk, "actions") for run in runs]
+        keys += [cache_registration_counts_key(run.pk) for run in runs]
 
         with self.captureOnCommitCallbacks() as callbacks:
             assert shared_requests.assign_request(self.signup_request.pk, [self.run_b, self.run_c]) is True
@@ -726,5 +728,13 @@ class TestUnchanged(ApproveRequestsTestCase):
         self.signup_request.delete()
         save_single_config(self.second, APPROVAL, False)
         save_single_config(self.third, APPROVAL, False)
+
+        self.assert_own_approval(self.run_a)
+
+    def test_no_other_live_runs(self) -> None:
+        """The owner approves its requests as always when the events pointing to it have no live run."""
+        self.signup_request.delete()
+        self.set_development(self.second, DevelopStatus.DONE)
+        self.set_past(self.third)
 
         self.assert_own_approval(self.run_a)

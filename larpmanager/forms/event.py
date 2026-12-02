@@ -311,12 +311,27 @@ class OrgaConfigForm(ConfigForm):
         self.prevent_canc = True
 
     def clean(self) -> dict:
-        """Check that an event handling the signup requests of others keeps handling its own."""
+        """Check that an event handling the signup requests of others keeps handling its own.
+
+        The event chosen to handle the signup requests must have the approval process enabled.
+        """
         cleaned_data = super().clean()
-        if cleaned_data.get(SIGNUP_REQUESTS_OWNER) and get_pointing_events(self.instance, context=self.params):
+        owner_uuid = cleaned_data.get(SIGNUP_REQUESTS_OWNER)
+        if not owner_uuid:
+            return cleaned_data
+
+        if get_pointing_events(self.instance, context=self.params):
             self.add_error(
                 SIGNUP_REQUESTS_OWNER,
                 _("Other events send their signup requests here, so they cannot be handled by another event"),
+            )
+            return cleaned_data
+
+        owner = Event.objects.filter(uuid=owner_uuid).first()
+        if owner and not get_event_config(owner.id, "registration_approval_process", context=self.params):
+            self.add_error(
+                SIGNUP_REQUESTS_OWNER,
+                _("The approval process is not enabled in %(event)s") % {"event": owner.name},
             )
         return cleaned_data
 

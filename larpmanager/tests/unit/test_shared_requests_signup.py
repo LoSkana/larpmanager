@@ -117,6 +117,19 @@ class TestSharedRequestsSignup(SharedRequestsTestCase):
             with self.subTest(send=send.__name__):
                 self.assert_lands_on(send(self.run_b), "request_signup", next_run)
 
+    def test_past_run_of_owner_is_skipped(self) -> None:
+        """A player registered in a run of the owner that already ended can send a request to its next run."""
+        self.set_past(self.owner)
+        next_run = self.create_run(event=self.owner, number=2)
+        self.create_registration(member=self.member, run=self.run_a)
+
+        for send in (self.open_request, self.submit_request):
+            with self.subTest(send=send.__name__):
+                self.assert_lands_on(send(self.run_b), "request_signup", next_run)
+
+        self.assert_own_form(next_run)
+        self.assert_own_submit(next_run)
+
     def test_pending_in_owner(self) -> None:
         """A pending request is awaiting approval from every event, even if the one it was sent to is hidden."""
         self.create_registration(member=self.member, run=self.run_a, pending=True)

@@ -26,8 +26,10 @@ from typing import TYPE_CHECKING
 
 from django.db import IntegrityError, transaction
 from django.db.models import F, Q
+from django.utils import timezone
 
 from larpmanager.cache.config import SIGNUP_REQUESTS_OWNER, get_event_config
+from larpmanager.cache.registration_counts import clear_registration_counts_cache
 from larpmanager.cache.widget import reset_widgets
 from larpmanager.models.event import DevelopStatus, Event, EventConfig, Run
 from larpmanager.models.registration import Registration
@@ -42,15 +44,19 @@ if TYPE_CHECKING:
 
 
 def get_live_runs(event_id: int) -> QuerySet[Run]:
-    """Return the runs of an event that are neither concluded nor cancelled, in chronological order."""
+    """Return the runs of an event that are neither concluded, cancelled nor ended, in chronological order."""
     return _get_live_runs_of_events([event_id])
 
 
 def _get_live_runs_of_events(event_ids: Iterable[int]) -> QuerySet[Run]:
-    """Return the runs of the events that are neither concluded nor cancelled, in chronological order."""
+    """Return the runs of the events that are neither concluded, cancelled nor ended, in chronological order.
+
+    A run without an end date has not ended.
+    """
     return (
         Run.objects.filter(event_id__in=event_ids)
         .exclude(development__in=[DevelopStatus.DONE, DevelopStatus.CANC])
+        .filter(Q(end__isnull=True) | Q(end__gte=timezone.localdate()))
         .select_related("event")
         .order_by(F("start").asc(nulls_last=True), "number", "event_id")
     )
@@ -142,11 +148,15 @@ def get_pointing_events(owner: Event, *, context: dict | None = None) -> list[Ev
 
 
 def get_assignable_runs(run: Run, *, context: dict | None = None) -> list[Run]:
-    """Return the runs where a request for this run can be approved, or none if no event points to its event."""
+    """Return the runs where a request for this run can be approved.
+
+    None if no event points to its event, or if those events have no live run.
+    """
     pointing_events = get_pointing_events(run.event, context=context)
     if not pointing_events:
         return []
-    return [run, *_get_live_runs_of_events([event.id for event in pointing_events])]
+    other_runs = list(_get_live_runs_of_events([event.id for event in pointing_events]))
+    return [run, *other_runs] if other_runs else []
 
 
 def find_group_registration(run: Run, member: Member, *, context: dict | None = None) -> Registration | None:
@@ -201,6 +211,7 @@ def assign_request(registration_id: int, runs: list[Run]) -> bool:
         for registration in (signup_request, *changed_registrations):
             if registration:
                 transaction.on_commit(partial(reset_widgets, registration))
+                transaction.on_commit(partial(clear_registration_counts_cache, registration.run_id))
 
     return True
 

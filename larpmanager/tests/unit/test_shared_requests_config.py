@@ -163,6 +163,7 @@ class TestChoices(ConfigFormTestCase):
         self.create_approval_event("Other organization", association=other_association)
         for development in (DevelopStatus.DONE, DevelopStatus.CANC):
             self.set_development(self.create_approval_event(f"Weekend {development.label}"), development)
+        self.set_past(self.create_approval_event("Weekend past"))
         self.create_approval_event("Weekend deleted").delete()
         self.get_first_run(self.create_approval_event("Weekend without runs")).delete()
         owner = self.create_approval_event("Weekend z")
@@ -221,6 +222,7 @@ class TestChoices(ConfigFormTestCase):
 
         cases = {
             "concluded": lambda owner: self.set_development(owner, DevelopStatus.DONE),
+            "past": self.set_past,
             "pointing elsewhere": lambda owner: self.link(owner, self.create_approval_event("Weekend y")),
             "template": make_template,
         }
@@ -314,6 +316,23 @@ class TestValidation(ConfigFormTestCase):
         self.save_form(event, {SIGNUP_REQUESTS_OWNER: other.uuid})
 
         assert self.get_stored(event) == [other.uuid]
+
+    def test_owner_without_approval_rejected(self) -> None:
+        """An event without the approval process is offered, but cannot be chosen until it is enabled there."""
+        event = self.create_approval_event("Weekend a")
+        owner = self.create_event(name="Weekend b")
+
+        form = self.get_form(event, {APPROVAL: "on", SIGNUP_REQUESTS_OWNER: owner.uuid})
+
+        assert form.errors == {SIGNUP_REQUESTS_OWNER: ["The approval process is not enabled in Weekend b"]}
+        assert self.get_stored(event) == []
+
+        self.save_form(event, {SIGNUP_REQUESTS_OWNER: ""})
+        assert self.get_stored(event) == [""]
+
+        save_single_config(owner, APPROVAL, True)
+        self.save_form(event, {SIGNUP_REQUESTS_OWNER: owner.uuid})
+        assert self.get_stored(event) == [owner.uuid]
 
     def test_events_not_offered_are_rejected(self) -> None:
         """Only the offered events are accepted."""

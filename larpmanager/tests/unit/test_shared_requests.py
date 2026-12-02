@@ -20,7 +20,7 @@
 
 """Tests for the rules deciding when an event takes the signup requests of other events."""
 
-from datetime import date
+from datetime import date, timedelta
 from typing import Any
 
 from django.utils import timezone
@@ -41,6 +41,7 @@ from larpmanager.utils.registrations.shared_requests import (
     get_live_runs,
     get_pointing_events,
     get_requests_owner,
+    get_requests_owner_run,
 )
 
 APPROVAL = "registration_approval_process"
@@ -73,6 +74,11 @@ class SharedRequestsTestCase(BaseTestCase):
     def set_development(self, event: Event, development: str) -> None:
         """Set the development status of all the runs of the event."""
         Run.objects.filter(event=event).update(development=development)
+
+    def set_past(self, event: Event) -> None:
+        """Make all the runs of the event visible and ended yesterday."""
+        yesterday = timezone.localdate() - timedelta(days=1)
+        Run.objects.filter(event=event).update(development=DevelopStatus.SHOW, start=yesterday, end=yesterday)
 
 
 class TestOwnerSetting(SharedRequestsTestCase):
@@ -159,6 +165,7 @@ class TestLink(SharedRequestsTestCase):
             "approval off in pointing event": lambda _owner, pointing: save_single_config(pointing, APPROVAL, False),
             "owner concluded": lambda owner, _pointing: self.set_development(owner, DevelopStatus.DONE),
             "owner cancelled": lambda owner, _pointing: self.set_development(owner, DevelopStatus.CANC),
+            "owner past": lambda owner, _pointing: self.set_past(owner),
             "chain": lambda owner, _pointing: self.link(owner, self.create_approval_event("Weekend c")),
             "mutual": lambda owner, pointing: self.link(owner, pointing),
         }
@@ -242,6 +249,22 @@ class TestRuns(SharedRequestsTestCase):
 
         assert list(get_live_runs(event.id)) == [earlier, same_day, later, undated]
 
+    def test_past_runs_are_not_live(self) -> None:
+        """A run that ended before today is not live even if visible, one ending today or without an end still is."""
+        event = self.create_approval_event("Weekend a", slug="weekend-a")
+        undated = self.get_first_run(event)
+        today = timezone.localdate()
+        ending_today = self.create_run(event=event, number=2, start=today - timedelta(days=2), end=today)
+        self.create_run(
+            event=event,
+            number=3,
+            start=today - timedelta(days=3),
+            end=today - timedelta(days=1),
+            development=DevelopStatus.SHOW,
+        )
+
+        assert list(get_live_runs(event.id)) == [ending_today, undated]
+
     def test_assignable_runs(self) -> None:
         """The run of the request comes first, followed by the live runs of the events pointing to its event."""
         owner, second, third = self.create_linked_events()
@@ -256,6 +279,31 @@ class TestRuns(SharedRequestsTestCase):
         Run.objects.filter(pk=run_b.pk).update(start=date(2030, 2, 1))
         Run.objects.filter(pk=run_c.pk).update(start=date(2030, 1, 1))
         assert get_assignable_runs(run_a) == [run_a, run_c, run_b]
+
+    def test_past_runs_not_assignable(self) -> None:
+        """The runs of the events pointing to the owner that ended before today are not listed."""
+        owner, second, third = self.create_linked_events()
+        run_a, run_b, run_c = (self.get_first_run(event) for event in (owner, second, third))
+        self.set_past(second)
+
+        assert get_assignable_runs(run_a) == [run_a, run_c]
+
+    def test_assignable_runs_without_other_runs(self) -> None:
+        """Without live runs in the events pointing to it there is nothing to choose from."""
+        owner, second, third = self.create_linked_events()
+        self.set_development(second, DevelopStatus.DONE)
+        self.set_development(third, DevelopStatus.CANC)
+
+        assert get_pointing_events(owner) == [second, third]
+        assert get_assignable_runs(self.get_first_run(owner)) == []
+
+    def test_owner_run_skips_past_runs(self) -> None:
+        """Players are sent to the first run of the owner that has not ended yet."""
+        owner, second, _third = self.create_linked_events()
+        self.set_past(owner)
+        next_run = self.create_run(event=owner, number=2)
+
+        assert get_requests_owner_run(second) == next_run
 
     def test_assignable_runs_without_link(self) -> None:
         """Without events pointing to it there is nothing to choose from."""
@@ -320,13 +368,27 @@ class TestGroupRegistration(SharedRequestsTestCase):
         assert find_group_registration(self.run_a, self.member) is None
 
     def test_runs_not_live_are_ignored(self) -> None:
-        """A registration in a cancelled or concluded run is not found."""
+        """A registration in a cancelled, concluded or past run is not found."""
         self.create_registration(member=self.member, run=self.run_b)
+        cases = {
+            "cancelled": lambda: self.set_development(self.second, DevelopStatus.CANC),
+            "concluded": lambda: self.set_development(self.second, DevelopStatus.DONE),
+            "past": lambda: self.set_past(self.second),
+        }
 
-        for development in (DevelopStatus.CANC, DevelopStatus.DONE):
-            with self.subTest(development.label):
-                self.set_development(self.second, development)
+        for name, make_not_live in cases.items():
+            with self.subTest(name):
+                make_not_live()
                 assert find_group_registration(self.run_a, self.member) is None
+
+    def test_past_run_of_owner_is_ignored(self) -> None:
+        """A registration in a run of the owner that already ended is not found from its next run."""
+        self.set_past(self.owner)
+        next_run = self.create_run(event=self.owner, number=2)
+        self.create_registration(member=self.member, run=self.run_a)
+
+        for run in (next_run, self.run_b):
+            assert find_group_registration(run, self.member) is None
 
     def test_pending_wins_over_approved(self) -> None:
         """A pending request comes before an approved registration, even in an earlier run."""
