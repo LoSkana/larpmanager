@@ -56,6 +56,9 @@ urlpatterns = [
     path('', include('larpmanager.urls')),
 ]
 
+# Error handlers are only read from the root urlconf
+handler500 = 'larpmanager.views.base.error_500'
+
 # Serve static and media files only in development
 if settings.DEBUG:
     urlpatterns.extend(static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT))
