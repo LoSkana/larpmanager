@@ -2127,6 +2127,9 @@ msgstr "Tillæg"
 msgid "Text color"
 msgstr "Tekstfarve"
 
+msgid "This event"
+msgstr "Denne begivenhed"
+
 msgid "Title font"
 msgstr "Titelskrifttype"
 
@@ -4950,6 +4953,10 @@ msgstr "Indkvarteringsdetaljer"
 msgid "Annual membership fee"
 msgstr "Årligt medlemskontingent"
 
+#, python-format
+msgid "Approve %(name)s for:"
+msgstr "Godkend %(name)s til:"
+
 msgid "Approve reimbursement"
 msgstr "Godkend godtgørelse"
 
@@ -5752,6 +5759,9 @@ msgstr "Muligheder i registreringsformularen"
 msgid "Request sent for approval"
 msgstr "Anmodning sendt til godkendelse"
 
+msgid "Select at least one event"
+msgstr "Vælg mindst én begivenhed"
+
 msgid "Set assigned staff member"
 msgstr "Angiv tildelt medarbejder"
 
@@ -5886,6 +5896,9 @@ msgstr "Vælg en eller flere muligheder"
 
 msgid "Short name - international"
 msgstr "Kort navn - internationalt"
+
+msgid "Signup requests handled by"
+msgstr "Tilmeldingsanmodninger behandles af"
 
 msgid "The collection is growing!"
 msgstr "Indsamlingen vokser!"
@@ -8093,6 +8106,9 @@ msgstr "Organisationen, som denne oversættelse tilhører"
 msgid "This page lets you add or edit a pool label."
 msgstr "Denne side lader dig tilføje eller redigere en Pool-etiket."
 
+msgid "This signup request has already been handled"
+msgstr "Denne tilmeldingsanmodning er allerede blevet behandlet"
+
 msgid "Total of expenses submitted by collaborators"
 msgstr "Samlede udgifter indsendt af samarbejdspartnere"
 
@@ -8251,6 +8267,10 @@ msgstr "Klik på en karakter for at tilføje den til præferencerne"
 
 msgid "Complete the checklist to unlock all features:"
 msgstr "Fuldfør tjeklisten for at låse op for alle funktioner:"
+
+#, python-format
+msgid "Enable the approval process in %(event)s first"
+msgstr "Aktivér først godkendelsesprocessen i %(event)s"
 
 msgid "Font file (TTF) applied to all the other text."
 msgstr "Skrifttypefil (TTF) brugt til al anden tekst."
@@ -9274,6 +9294,11 @@ msgstr "Brugeren har bekræftet sin tilmelding til dette arrangement."
 
 msgid "The value has changed: the expense must be approved again"
 msgstr "Beløbet er ændret: udgiften skal godkendes igen"
+
+#, python-format
+msgid "This event also handles the signup requests of %(events)s"
+msgstr ""
+"Denne begivenhed håndterer også tilmeldingsanmodningerne til %(events)s"
 
 msgid "This will remove you from this organization's newsletter."
 msgstr "Dette fjerner dig fra denne organisations nyhedsbrev."
@@ -12647,6 +12672,13 @@ msgstr ""
 "konfigurationsmuligheder"
 
 msgid ""
+"Great news! Your request has been approved. You can now complete your "
+"registration for:"
+msgstr ""
+"Gode nyheder! Din ansøgning er blevet godkendt. Du kan nu færdiggøre din "
+"tilmelding til:"
+
+msgid ""
 "If enabled, allows an option to be visible only to participants with a "
 "selected ticket."
 msgstr ""
@@ -13110,6 +13142,14 @@ msgid ""
 msgstr ""
 "Hemmelig nøgle, der bruges til at signere JWT-tokenet til SSO-godkendelse "
 "med den eksterne applikation."
+
+#, python-format
+msgid ""
+"Signup requests for this event are handled by <a "
+"href=\"%(requests_owner_url)s\">%(name)s</a>"
+msgstr ""
+"Tilmeldingsanmodninger til dette arrangement håndteres af <a "
+"href=\"%(requests_owner_url)s\">%(name)s</a>"
 
 msgid ""
 "The event is sold out, but you can join the waiting list to be notified if a"
@@ -13642,6 +13682,14 @@ msgstr ""
 "Gennemgå de antalændringer, der anvendes på lagerbeholdningen, før du "
 "bekræfter"
 
+#, python-format
+msgid ""
+"This event handles the signup requests of %(events)s, so it cannot send its "
+"own to another event"
+msgstr ""
+"Denne begivenhed behandler tilmeldingsanmodningerne fra %(events)s, så den "
+"kan ikke sende sin egen til en anden begivenhed"
+
 msgid ""
 "Track the progress of the printable character sheet ZIP bundle being "
 "generated in the background"
@@ -13764,6 +13812,14 @@ msgid ""
 msgstr ""
 "Lagerbeholdninger registreret korrekt: %(updated)s varer opdateret, "
 "%(deleted)s varer slettet"
+
+#, python-format
+msgid ""
+"You already have a registration for %(event)s. To join %(other)s as well, "
+"contact the organizers."
+msgstr ""
+"Du er allerede tilmeldt %(event)s. Hvis du også vil deltage i %(other)s, "
+"skal du kontakte arrangørerne."
 
 msgid ""
 "You can optionally add columns for the registration questions, allowed "
@@ -14215,6 +14271,14 @@ msgid ""
 msgstr ""
 "Rabattypen: standard, spil igen (kun tilgængelig for dem, der allerede har "
 "spillet dette arrangement)"
+
+#, python-format
+msgid ""
+"This signup request covers %(events)s. When approving it, the organizers "
+"choose which of them you join."
+msgstr ""
+"Denne tilmeldingsanmodning omfatter %(events)s. Når arrangørerne godkender "
+"den, vælger de, hvilke af disse arrangementer du skal deltage i."
 
 msgid ""
 "Enable or disable features for this event and all its runs; click a feature "
@@ -16163,6 +16227,16 @@ msgstr ""
 "Hvis aktiveret, får en ny begivenhed, der tilføjes til kampagnen, udseendet "
 "(tema, farver, billeder, skrifttyper og tilpasset CSS) fra kampagnens "
 "seneste begivenhed."
+
+msgid ""
+"If set, players send their signup request to the selected event instead of "
+"this one; its organizers choose which events to admit them to when they "
+"approve it."
+msgstr ""
+"Hvis denne indstilling er aktiveret, sender spillerne deres "
+"tilmeldingsanmodning til den valgte begivenhed i stedet for denne; "
+"arrangørerne af den valgte begivenhed vælger, hvilke begivenheder spillerne "
+"skal have adgang til, når de godkender anmodningen."
 
 msgid ""
 "If we do not hear from you, we will assume you are no longer interested in "

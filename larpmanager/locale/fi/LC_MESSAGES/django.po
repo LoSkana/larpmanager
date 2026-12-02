@@ -2127,6 +2127,9 @@ msgstr "Lisämaksut"
 msgid "Text color"
 msgstr "Tekstin väri"
 
+msgid "This event"
+msgstr "Tämä tapahtuma"
+
 msgid "Title font"
 msgstr "Otsikon fontti"
 
@@ -4950,6 +4953,10 @@ msgstr "Majoituksen tiedot"
 msgid "Annual membership fee"
 msgstr "Vuosittainen jäsenmaksu"
 
+#, python-format
+msgid "Approve %(name)s for:"
+msgstr "Hyväksy %(name)s seuraaviin:"
+
 msgid "Approve reimbursement"
 msgstr "Hyväksy korvaus"
 
@@ -5752,6 +5759,9 @@ msgstr "Rekisteröintilomakkeen vaihtoehdot"
 msgid "Request sent for approval"
 msgstr "Pyyntö lähetetty hyväksyttäväksi"
 
+msgid "Select at least one event"
+msgstr "Valitse vähintään yksi tapahtuma"
+
 msgid "Set assigned staff member"
 msgstr "Aseta nimetty toimihenkilö"
 
@@ -5886,6 +5896,9 @@ msgstr "Valitse yksi tai useampi vaihtoehto"
 
 msgid "Short name - international"
 msgstr "Lyhyt nimi - kansainvälinen"
+
+msgid "Signup requests handled by"
+msgstr "Ilmoittautumispyyntöjen käsittelijä"
 
 msgid "The collection is growing!"
 msgstr "Keräys kasvaa!"
@@ -8093,6 +8106,9 @@ msgstr "Organisaatio, jolle tämä käännös kuuluu"
 msgid "This page lets you add or edit a pool label."
 msgstr "Tällä sivulla voit lisätä tai muokata poolin tunnistetta."
 
+msgid "This signup request has already been handled"
+msgstr "Tämä ilmoittautumispyyntö on jo käsitelty"
+
 msgid "Total of expenses submitted by collaborators"
 msgstr "Avustajien lähettämät kulut yhteensä"
 
@@ -8251,6 +8267,10 @@ msgstr "Lisää hahmo toiveisiin klikkaamalla sitä"
 
 msgid "Complete the checklist to unlock all features:"
 msgstr "Täytä tarkistuslista avataksesi kaikki ominaisuudet:"
+
+#, python-format
+msgid "Enable the approval process in %(event)s first"
+msgstr "Ota ensin hyväksymisprosessi käyttöön tapahtumassa %(event)s"
 
 msgid "Font file (TTF) applied to all the other text."
 msgstr "Fonttitiedosto (TTF), jota kaytetaan kaikkeen muuhun tekstiin."
@@ -9290,6 +9310,12 @@ msgstr "Käyttäjä on vahvistanut ilmoittautumisensa tähän tapahtumaan."
 
 msgid "The value has changed: the expense must be approved again"
 msgstr "Arvo on muuttunut: kulu täytyy hyväksyä uudelleen"
+
+#, python-format
+msgid "This event also handles the signup requests of %(events)s"
+msgstr ""
+"Tämä tapahtuma käsittelee myös näiden tapahtumien ilmoittautumispyynnöt: "
+"%(events)s"
 
 msgid "This will remove you from this organization's newsletter."
 msgstr "Tämä poistaa sinut tämän organisaation uutiskirjeestä."
@@ -12725,6 +12751,13 @@ msgstr ""
 "sen asetuksia"
 
 msgid ""
+"Great news! Your request has been approved. You can now complete your "
+"registration for:"
+msgstr ""
+"Hienoja uutisia! Pyyntösi on hyväksytty. Voit nyt viimeistellä "
+"ilmoittautumisesi:"
+
+msgid ""
 "If enabled, allows an option to be visible only to participants with a "
 "selected ticket."
 msgstr ""
@@ -13179,6 +13212,14 @@ msgid ""
 msgstr ""
 "Salainen avain, jolla JWT-tunnus allekirjoitetaan ulkoisen sovelluksen SSO-"
 "todennusta varten."
+
+#, python-format
+msgid ""
+"Signup requests for this event are handled by <a "
+"href=\"%(requests_owner_url)s\">%(name)s</a>"
+msgstr ""
+"Tämän tapahtuman ilmoittautumispyynnöt käsittelee <a "
+"href=\"%(requests_owner_url)s\">%(name)s</a>"
 
 msgid ""
 "The event is sold out, but you can join the waiting list to be notified if a"
@@ -13707,6 +13748,14 @@ msgid ""
 "confirming the commit"
 msgstr "Tarkista varastosaldoon tehtävät määrämuutokset ennen vahvistamista"
 
+#, python-format
+msgid ""
+"This event handles the signup requests of %(events)s, so it cannot send its "
+"own to another event"
+msgstr ""
+"Tämä tapahtuma ei voi lähettää omia ilmoittautumispyyntöjään toiseen "
+"tapahtumaan, koska se käsittelee näiden tapahtumien pyynnöt: %(events)s"
+
 msgid ""
 "Track the progress of the printable character sheet ZIP bundle being "
 "generated in the background"
@@ -13829,6 +13878,14 @@ msgid ""
 msgstr ""
 "Varastomäärät on vahvistettu onnistuneesti: %(updated)s tuotetta päivitetty,"
 " %(deleted)s tuotetta poistettu"
+
+#, python-format
+msgid ""
+"You already have a registration for %(event)s. To join %(other)s as well, "
+"contact the organizers."
+msgstr ""
+"Olet jo ilmoittautunut tapahtumaan %(event)s. Jos haluat osallistua myös "
+"tapahtumaan %(other)s, ota yhteyttä järjestäjiin."
 
 msgid ""
 "You can optionally add columns for the registration questions, allowed "
@@ -14279,6 +14336,14 @@ msgid ""
 msgstr ""
 "Alennuksen tyyppi: tavallinen, pelaa uudelleen (saatavilla vain niille, "
 "jotka ovat jo pelanneet tämän tapahtuman)"
+
+#, python-format
+msgid ""
+"This signup request covers %(events)s. When approving it, the organizers "
+"choose which of them you join."
+msgstr ""
+"Tämä ilmoittautumispyyntö koskee seuraavia tapahtumia: %(events)s. "
+"Hyväksyessään pyynnön järjestäjät valitsevat, mihin niistä osallistut."
 
 msgid ""
 "Enable or disable features for this event and all its runs; click a feature "
@@ -16248,6 +16313,16 @@ msgstr ""
 "Jos tämä on käytössä, kampanjaan lisätty uusi tapahtuma saa kampanjan "
 "viimeisimmän tapahtuman ulkoasun (teeman, värit, kuvat, fontit ja mukautetun"
 " CSS:n)."
+
+msgid ""
+"If set, players send their signup request to the selected event instead of "
+"this one; its organizers choose which events to admit them to when they "
+"approve it."
+msgstr ""
+"Jos tämä asetus on valittuna, pelaajat lähettävät ilmoittautumispyynnönsä "
+"valittuun tapahtumaan tämän tapahtuman sijaan; kyseisen tapahtuman "
+"järjestäjät päättävät, mihin tapahtumiin pelaajat hyväksytään, kun he "
+"hyväksyvät pyynnön."
 
 msgid ""
 "If we do not hear from you, we will assume you are no longer interested in "

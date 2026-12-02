@@ -1226,6 +1226,16 @@ msgid ""
 "event"
 msgstr ""
 
+#, python-format
+msgid ""
+"This event handles the signup requests of %(events)s, so it cannot send its "
+"own to another event"
+msgstr ""
+
+#, python-format
+msgid "Enable the approval process in %(event)s first"
+msgstr ""
+
 msgid "Display"
 msgstr ""
 
@@ -1463,6 +1473,18 @@ msgstr ""
 msgid ""
 "If enabled, players cannot sign up directly; they submit a signup request "
 "that an organizer must approve before they can complete registration."
+msgstr ""
+
+msgid "This event"
+msgstr ""
+
+msgid "Signup requests handled by"
+msgstr ""
+
+msgid ""
+"If set, players send their signup request to the selected event instead of "
+"this one; its organizers choose which events to admit them to when they "
+"approve it."
 msgstr ""
 
 msgid "Character Sheet"
@@ -2834,6 +2856,9 @@ msgid ""
 "Your signup will not be confirmed until an organizer approves this request."
 msgstr ""
 
+msgid "Select at least one event"
+msgstr ""
+
 msgid ""
 "Manage all registrations, character assignments, tickets, options and "
 "accounting status."
@@ -3650,6 +3675,11 @@ msgstr ""
 
 #, python-format
 msgid "Please <a href='%(url)s'>complete your registration</a>."
+msgstr ""
+
+msgid ""
+"Great news! Your request has been approved. You can now complete your "
+"registration for:"
 msgstr ""
 
 #, python-format
@@ -6095,6 +6125,10 @@ msgstr ""
 msgid "Quick tour"
 msgstr ""
 
+#, python-format
+msgid "Approve %(name)s for:"
+msgstr ""
+
 msgid "No results"
 msgstr ""
 
@@ -6577,6 +6611,16 @@ msgid "List"
 msgstr ""
 
 msgid "Players"
+msgstr ""
+
+#, python-format
+msgid ""
+"Signup requests for this event are handled by <a "
+"href=\"%(requests_owner_url)s\">%(name)s</a>"
+msgstr ""
+
+#, python-format
+msgid "This event also handles the signup requests of %(events)s"
 msgstr ""
 
 msgid "Total"
@@ -7369,6 +7413,12 @@ msgid "Conditions of %(event)s"
 msgstr ""
 
 msgid "Request to signup"
+msgstr ""
+
+#, python-format
+msgid ""
+"This signup request covers %(events)s. When approving it, the organizers "
+"choose which of them you join."
 msgstr ""
 
 msgid "Search and filter the characters of the event"
@@ -14196,6 +14246,9 @@ msgstr ""
 msgid "Signup request approved!"
 msgstr ""
 
+msgid "This signup request has already been handled"
+msgstr ""
+
 msgid "Signup request rejected!"
 msgstr ""
 
@@ -14703,6 +14756,12 @@ msgstr ""
 
 msgid ""
 "The reservation of these discounts has expired, so they were not applied"
+msgstr ""
+
+#, python-format
+msgid ""
+"You already have a registration for %(event)s. To join %(other)s as well, "
+"contact the organizers."
 msgstr ""
 
 msgid "Your signup request has been submitted!"
