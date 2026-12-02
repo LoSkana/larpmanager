@@ -10,12 +10,12 @@
     {% if not frame %}{{ block.super }}{% endif %}
 {% endblock info %}
 {% block content %}
-    <form method="post" class="request_assign_form">
+    <form method="post">
         {% csrf_token %}
         {% if frame %}<input type="hidden" name="frame" value="1">{% endif %}
         <div class="form_container{% if frame %} auto_resize{% endif %}">
             <p class="delete-confirm-message">
-                {% blocktrans with name=el_name|truncatechars:50 %}Assign {{ name }} to:{% endblocktrans %}
+                {% blocktrans with name=el_name|truncatechars:50 %}Approve {{ name }} for:{% endblocktrans %}
             </p>
             {{ form.runs.errors }}
             {{ form.runs }}

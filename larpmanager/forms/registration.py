@@ -773,7 +773,7 @@ class RequestApprovalForm(BaseRegistrationForm):
         return self.instance
 
 
-class SignupRequestAssignForm(forms.Form):
+class SignupRequestAssignForm(BaseForm):
     """Organizer form to choose the runs where a signup request is approved."""
 
     runs = forms.MultipleChoiceField(

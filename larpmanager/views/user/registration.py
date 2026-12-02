@@ -99,7 +99,11 @@ from larpmanager.utils.registrations.context import (
 )
 from larpmanager.utils.registrations.discount import _check_discount
 from larpmanager.utils.registrations.save import save_registration
-from larpmanager.utils.registrations.shared_requests import find_group_registration, get_requests_owner_run
+from larpmanager.utils.registrations.shared_requests import (
+    find_group_registration,
+    get_request_run_names,
+    get_requests_owner_run,
+)
 from larpmanager.utils.registrations.signals import get_reduced_available_count
 from larpmanager.utils.registrations.status import _set_membership_context
 
@@ -605,7 +609,11 @@ def request_signup(request: HttpRequest, event_slug: str) -> HttpResponse:
     if group_registration:
         registered_run = group_registration.run
         if not group_registration.pending:
-            messages.info(request, _("You already have a registration for %(event)s") % {"event": str(registered_run)})
+            messages.info(
+                request,
+                _("You already have a registration for %(event)s. To join %(other)s as well, contact the organizers.")
+                % {"event": str(registered_run), "other": str(current_run)},
+            )
         return redirect("register", event_slug=registered_run.get_slug())
 
     # Another event takes the requests of this one
@@ -626,6 +634,7 @@ def request_signup(request: HttpRequest, event_slug: str) -> HttpResponse:
         form = RequestApprovalForm(instance=pending_instance, context=context)
 
     context["form"] = form
+    context["request_events"] = get_request_run_names(current_run, context=context)
     context["approval_text"] = get_event_text(
         current_event.id, EventTextType.REGISTRATION_APPROVAL, context["member"].language
     )

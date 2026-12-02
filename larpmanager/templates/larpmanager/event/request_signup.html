@@ -5,6 +5,12 @@
 {% endblock title %}
 {% block content %}
     <div class="form_container user_resize platform">
+        {% if request_events %}
+            <p>
+                <i class="fas fa-info-circle"></i>
+                {% blocktrans with events=request_events %}This signup request covers {{ events }}. When approving it, the organizers choose which of them you join.{% endblocktrans %}
+            </p>
+        {% endif %}
         {% if approval_text %}<p>{{ approval_text|safe }}</p>{% endif %}
         <form id="request_signup"
               action="{{ request.path }}"

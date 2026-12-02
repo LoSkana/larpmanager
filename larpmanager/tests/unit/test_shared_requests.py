@@ -21,7 +21,6 @@
 """Tests for the rules deciding when an event takes the signup requests of other events."""
 
 from datetime import date, timedelta
-from typing import Any
 
 from django.utils import timezone
 
@@ -33,7 +32,7 @@ from larpmanager.cache.config import (
     save_single_config,
 )
 from larpmanager.models.event import DevelopStatus, Event, Run
-from larpmanager.tests.unit.base import BaseTestCase
+from larpmanager.tests.unit.shared_requests_base import APPROVAL, SharedRequestsTestCase
 from larpmanager.utils.registrations.shared_requests import (
     find_group_registration,
     get_assignable_runs,
@@ -43,42 +42,6 @@ from larpmanager.utils.registrations.shared_requests import (
     get_requests_owner,
     get_requests_owner_run,
 )
-
-APPROVAL = "registration_approval_process"
-
-
-class SharedRequestsTestCase(BaseTestCase):
-    """Helpers to build events linked by their signup requests."""
-
-    def create_approval_event(self, name: str, **kwargs: Any) -> Event:
-        """Create an event with the approval process enabled (its first run is created by signals)."""
-        event = self.create_event(name=name, **kwargs)
-        save_single_config(event, APPROVAL, True)
-        return event
-
-    def link(self, event: Event, owner: Event) -> None:
-        """Make the event send its signup requests to the owner."""
-        save_single_config(event, SIGNUP_REQUESTS_OWNER, owner.uuid)
-
-    def create_linked_events(self) -> tuple[Event, Event, Event]:
-        """Create an owner event and two events pointing to it."""
-        owner, second, third = (self.create_approval_event(f"Weekend {name}", slug=f"weekend{name}") for name in "abc")
-        self.link(second, owner)
-        self.link(third, owner)
-        return owner, second, third
-
-    def get_first_run(self, event: Event) -> Run:
-        """Get the run created together with the event."""
-        return Run.objects.select_related("event").get(event=event, number=1)
-
-    def set_development(self, event: Event, development: str) -> None:
-        """Set the development status of all the runs of the event."""
-        Run.objects.filter(event=event).update(development=development)
-
-    def set_past(self, event: Event) -> None:
-        """Make all the runs of the event visible and ended yesterday."""
-        yesterday = timezone.localdate() - timedelta(days=1)
-        Run.objects.filter(event=event).update(development=DevelopStatus.SHOW, start=yesterday, end=yesterday)
 
 
 class TestOwnerSetting(SharedRequestsTestCase):
@@ -304,6 +267,31 @@ class TestRuns(SharedRequestsTestCase):
         next_run = self.create_run(event=owner, number=2)
 
         assert get_requests_owner_run(second) == next_run
+
+    def test_assignable_runs_include_other_runs_of_owner(self) -> None:
+        """The other live runs of the owner are listed too, a request sent to any of them lists the others."""
+        owner, second, third = self.create_linked_events()
+        run_a, run_b, run_c = (self.get_first_run(event) for event in (owner, second, third))
+        other_run = self.create_run(event=owner, number=2, start=date(2030, 1, 1))
+        self.create_run(event=owner, number=3, development=DevelopStatus.DONE)
+
+        assert get_assignable_runs(run_a) == [run_a, other_run, run_b, run_c]
+        assert get_assignable_runs(other_run) == [other_run, run_a, run_b, run_c]
+
+        self.set_development(second, DevelopStatus.DONE)
+        self.set_development(third, DevelopStatus.CANC)
+        assert get_assignable_runs(run_a) == [run_a, other_run]
+
+    def test_owner_run_skips_hidden_runs(self) -> None:
+        """Players are sent to the first run of the owner that is not hidden, or to its first one if all are."""
+        owner, second, _third = self.create_linked_events()
+        run_a = self.get_first_run(owner)
+        hidden_run = self.create_run(event=owner, number=2, start=date(2030, 1, 1), development=DevelopStatus.START)
+
+        assert get_requests_owner_run(second) == run_a
+
+        self.set_development(owner, DevelopStatus.START)
+        assert get_requests_owner_run(second) == hidden_run
 
     def test_assignable_runs_without_link(self) -> None:
         """Without events pointing to it there is nothing to choose from."""

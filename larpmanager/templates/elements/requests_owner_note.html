@@ -1,5 +1,9 @@
 {% load i18n %}
 <div class="alert alert-info" role="alert">
     <i class="fas fa-info-circle"></i>
-    {% blocktrans with name=requests_owner_run.event.name %}Signup requests for this event are handled by <a href="{{ requests_owner_url }}">{{ name }}</a>{% endblocktrans %}
+    {% if requests_owner_run %}
+        {% blocktrans with name=requests_owner_run.event.name %}Signup requests for this event are handled by <a href="{{ requests_owner_url }}">{{ name }}</a>{% endblocktrans %}
+    {% else %}
+        {% blocktrans with events=requests_pointing_events %}This event also handles the signup requests of {{ events }}{% endblocktrans %}
+    {% endif %}
 </div>

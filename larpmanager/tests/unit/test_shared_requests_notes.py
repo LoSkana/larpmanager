@@ -28,13 +28,14 @@ from larpmanager.cache.config import SIGNUP_REQUESTS_OWNER, get_event_config
 from larpmanager.models.access import EventPermission
 from larpmanager.models.base import Feature
 from larpmanager.models.event import DevelopStatus, Event, Run
-from larpmanager.tests.unit.test_shared_requests_approve import ApproveRequestsTestCase
+from larpmanager.tests.unit.shared_requests_base import ApproveRequestsTestCase
 from larpmanager.utils.registrations import shared_requests
 
 REQUESTS_VIEW = "orga_registration_requests"
 FORM_VIEW = "orga_registration_form"
 
 NOTE = "Signup requests for this event are handled by"
+OWNER_NOTE = "This event also handles the signup requests of"
 
 
 class TestRequestsNote(ApproveRequestsTestCase):
@@ -120,6 +121,33 @@ class TestRequestsNote(ApproveRequestsTestCase):
         for run in (self.run_a, unlinked_run):
             with self.subTest(run=str(run)):
                 self.assert_no_notes(run)
+
+    def test_owner_names_pointing_events(self) -> None:
+        """Requests and request questions of the owner name the events sending their requests there."""
+        self.add_organizer(self.owner, self.other_organizer)
+        unlinked_run = self.get_first_run(self.create_unlinked_event())
+
+        for url in (self.get_requests_url(self.run_a), self.get_form_url(self.run_a)):
+            with self.subTest(url=url):
+                self.assertContains(self.client.get(url), f"{OWNER_NOTE} Weekend b, Weekend c", count=1)
+
+        for url in (
+            self.get_form_url(self.run_a, "registration"),
+            self.get_requests_url(self.run_b),
+            self.get_requests_url(unlinked_run),
+            self.get_form_url(unlinked_run),
+        ):
+            with self.subTest(url=url):
+                self.assertNotContains(self.client.get(url), OWNER_NOTE)
+
+    def test_owner_note_names_escaped(self) -> None:
+        """The names of the events pointing to the owner are shown as plain text."""
+        self.add_organizer(self.owner, self.other_organizer)
+        Event.objects.filter(pk=self.second.pk).update(name="Salt & <b>Iron</b>")
+
+        response = self.client.get(self.get_requests_url(self.run_a))
+
+        self.assertContains(response, f"{OWNER_NOTE} Salt &amp; &lt;b&gt;Iron&lt;/b&gt;, Weekend c")
 
     def test_no_note_in_other_tabs(self) -> None:
         """The questions not asked with the request have no note."""

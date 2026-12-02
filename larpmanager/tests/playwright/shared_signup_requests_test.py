@@ -181,6 +181,7 @@ def submit_request(page: Any, live_server: Any, slug: str) -> None:
     # Whatever the event, the request form is the one of the owner
     go_to(page, live_server, f"/{slug}/register/")
     expect(page).to_have_url(f"{live_server}/{OWNER}/register/request/")
+    expect(page.locator(".form_container")).to_contain_text(f"This signup request covers {EVENT_NAMES[OWNER]}, ")
 
     page.locator("#id_confirm").check()
     page.get_by_role("button", name="Confirm").click()
@@ -198,6 +199,12 @@ def check_pointing_events(page: Any, live_server: Any) -> None:
         go_to(page, live_server, f"/{slug}/manage/registrations/requests/")
         expect(page.locator("#one")).to_contain_text(note)
         expect(page.locator("#one")).to_contain_text("No pending signup requests")
+
+    # The owner is told whose requests it handles
+    pointing_names = ", ".join(EVENT_NAMES[slug] for slug in POINTING)
+    for path in ("form/request", "registrations/requests"):
+        go_to(page, live_server, f"/{OWNER}/manage/{path}/")
+        expect(page.locator("#one")).to_contain_text(f"This event also handles the signup requests of {pointing_names}")
 
 
 def request_row(page: Any, email: str) -> Any:
@@ -265,7 +272,10 @@ def reopen_owner_event(page: Any, live_server: Any) -> None:
 
     go_to(page, live_server, f"/{OWNER}/register/")
     expect(page).to_have_url(f"{live_server}/{slug}/register/")
-    expect(page.locator(".jq-toast-single")).to_contain_text(f"You already have a registration for {EVENT_NAMES[slug]}")
+    expect(page.locator(".jq-toast-single")).to_contain_text(
+        f"You already have a registration for {EVENT_NAMES[slug]}. "
+        f"To join {EVENT_NAMES[OWNER]} as well, contact the organizers."
+    )
 
     logout(page)
 

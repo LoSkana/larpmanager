@@ -101,7 +101,12 @@ from larpmanager.utils.registrations.questions import (
     get_registration_answers_by_question,
     get_registration_choices_by_question,
 )
-from larpmanager.utils.registrations.shared_requests import assign_request, get_assignable_runs, get_requests_owner_run
+from larpmanager.utils.registrations.shared_requests import (
+    assign_request,
+    get_assignable_runs,
+    get_pointing_event_names,
+    get_requests_owner_run,
+)
 from larpmanager.utils.security.confirm import confirm_post
 from larpmanager.utils.services.bulk import handle_bulk_registrations
 from larpmanager.utils.users.member_flags import get_member_flags_html, member_flags_active
@@ -1131,6 +1136,8 @@ def orga_registration_requests(request: HttpRequest, event_slug: str) -> HttpRes
     """Display pending signup requests, with their answers to the request questions."""
     context = check_event_context(request, event_slug, "orga_registration_requests")
     context["requests_owner_run"] = get_requests_owner_run(context["event"], context=context)
+    if not context["requests_owner_run"]:
+        context["requests_pointing_events"] = get_pointing_event_names(context["event"], context=context)
     context["list"] = list(
         Registration.objects.filter(run=context["run"], pending=True).order_by("-created").select_related("member")
     )
@@ -1215,10 +1222,13 @@ def _assign_registration_request(
 
     is_assigned = False
     if registration.pending and not registration.deleted and not registration.cancellation_date:
-        form = SignupRequestAssignForm(
-            request.POST if request.method == "POST" else None,
-            choices=[(run.uuid, str(run)) for run in assignable_runs],
-        )
+        choices = [(run.uuid, str(run)) for run in assignable_runs]
+        if request.method == "POST":
+            form = SignupRequestAssignForm(request.POST, choices=choices)
+        else:
+            form = SignupRequestAssignForm(choices=choices)
+
+        # Shown on a GET, and again with its errors on an invalid POST
         if not form.is_valid():
             context.update({"form": form, "frame": is_frame, "el_name": str(registration.member)})
             return render(request, "elements/dashboard/request_assign.html", context)

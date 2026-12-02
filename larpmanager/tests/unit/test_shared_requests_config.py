@@ -29,7 +29,7 @@ from larpmanager.cache.config import SIGNUP_REQUESTS_OWNER, get_event_config, sa
 from larpmanager.cache.wwyltd import _extract_config_fields
 from larpmanager.forms.event import ExeEventForm, OrgaConfigForm
 from larpmanager.models.event import DevelopStatus, Event, EventConfig, Run
-from larpmanager.tests.unit.test_shared_requests import APPROVAL, SharedRequestsTestCase
+from larpmanager.tests.unit.shared_requests_base import APPROVAL, SharedRequestsTestCase
 from larpmanager.utils.core.copy import copy_event
 from larpmanager.utils.larpmanager.chat import _config_catalog, _config_fields
 from larpmanager.utils.registrations.shared_requests import get_requests_owner
@@ -291,7 +291,7 @@ class TestValidation(ConfigFormTestCase):
 
         assert form.errors == {
             SIGNUP_REQUESTS_OWNER: [
-                "Other events send their signup requests here, so they cannot be handled by another event"
+                "This event handles the signup requests of Weekend b, so it cannot send its own to another event"
             ]
         }
 
@@ -324,7 +324,7 @@ class TestValidation(ConfigFormTestCase):
 
         form = self.get_form(event, {APPROVAL: "on", SIGNUP_REQUESTS_OWNER: owner.uuid})
 
-        assert form.errors == {SIGNUP_REQUESTS_OWNER: ["The approval process is not enabled in Weekend b"]}
+        assert form.errors == {SIGNUP_REQUESTS_OWNER: ["Enable the approval process in Weekend b first"]}
         assert self.get_stored(event) == []
 
         self.save_form(event, {SIGNUP_REQUESTS_OWNER: ""})
@@ -333,6 +333,18 @@ class TestValidation(ConfigFormTestCase):
         save_single_config(owner, APPROVAL, True)
         self.save_form(event, {SIGNUP_REQUESTS_OWNER: owner.uuid})
         assert self.get_stored(event) == [owner.uuid]
+
+    def test_saved_owner_without_approval_kept(self) -> None:
+        """An event saved before its approval process was turned off does not block saving the other settings."""
+        event = self.create_approval_event("Weekend a")
+        owner = self.create_approval_event("Weekend b")
+        self.link(event, owner)
+        save_single_config(owner, APPROVAL, False)
+
+        self.save_form(event, {SIGNUP_REQUESTS_OWNER: owner.uuid, CUSTOM_REASON: "reason"})
+
+        assert self.get_stored(event) == [owner.uuid]
+        assert self.get_stored(event, CUSTOM_REASON) == ["reason"]
 
     def test_events_not_offered_are_rejected(self) -> None:
         """Only the offered events are accepted."""

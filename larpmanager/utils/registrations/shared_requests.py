@@ -100,9 +100,15 @@ def get_requests_owner(event: Event, *, context: dict | None = None) -> Event | 
 
 
 def get_requests_owner_run(event: Event, *, context: dict | None = None) -> Run | None:
-    """Return the first live run of the event that takes the signup requests of this one, if any."""
+    """Return the run where the players of this event send their signup requests, if another event takes them.
+
+    It is the first live run of that event that is not hidden, or its first live run if all of them are.
+    """
     owner = get_requests_owner(event, context=context)
-    return get_live_runs(owner.id).first() if owner else None
+    if not owner:
+        return None
+    live_runs = get_live_runs(owner.id)
+    return live_runs.exclude(development=DevelopStatus.START).first() or live_runs.first()
 
 
 def get_owner_candidates(event: Event, *, context: dict | None = None) -> list[Event]:
@@ -132,6 +138,13 @@ def get_owner_candidates(event: Event, *, context: dict | None = None) -> list[E
     ]
 
 
+def get_copied_config_ids(event_id: int) -> list[int]:
+    """Return the configs of the event to copy to another one: all but the event its signup requests go to."""
+    return list(
+        EventConfig.objects.filter(event_id=event_id).exclude(name=SIGNUP_REQUESTS_OWNER).values_list("pk", flat=True)
+    )
+
+
 def get_pointing_events(owner: Event, *, context: dict | None = None) -> list[Event]:
     """Return the events with an active link to the owner."""
     candidates = Event.objects.filter(
@@ -147,16 +160,39 @@ def get_pointing_events(owner: Event, *, context: dict | None = None) -> list[Ev
     return []
 
 
-def get_assignable_runs(run: Run, *, context: dict | None = None) -> list[Run]:
-    """Return the runs where a request for this run can be approved.
+def get_pointing_event_names(owner: Event, *, context: dict | None = None) -> str:
+    """Return the names of the events with an active link to the owner, comma separated."""
+    return ", ".join(event.name for event in get_pointing_events(owner, context=context))
 
-    None if no event points to its event, or if those events have no live run.
+
+def _get_group_runs(owner: Event, pointing_events: list[Event]) -> QuerySet[Run]:
+    """Return the live runs of the owner and of the events pointing to it, in chronological order."""
+    return _get_live_runs_of_events([owner.id, *(event.id for event in pointing_events)])
+
+
+def get_assignable_runs(run: Run, *, context: dict | None = None) -> list[Run]:
+    """Return the runs where a request for this run can be approved: its own first, then the other live runs.
+
+    None if no event points to its event, or if there is no other live run.
     """
     pointing_events = get_pointing_events(run.event, context=context)
     if not pointing_events:
         return []
-    other_runs = list(_get_live_runs_of_events([event.id for event in pointing_events]))
+    other_runs = list(_get_group_runs(run.event, pointing_events).exclude(id=run.id))
     return [run, *other_runs] if other_runs else []
+
+
+def get_request_run_names(run: Run, *, context: dict | None = None) -> str:
+    """Return the names of the runs where a request for this run can be approved, as shown to players.
+
+    The other runs that are hidden are left out; empty if only its own is left.
+    """
+    other_names = [
+        str(other_run)
+        for other_run in get_assignable_runs(run, context=context)[1:]
+        if other_run.development != DevelopStatus.START
+    ]
+    return ", ".join([str(run), *other_names]) if other_names else ""
 
 
 def find_group_registration(run: Run, member: Member, *, context: dict | None = None) -> Registration | None:
@@ -169,7 +205,7 @@ def find_group_registration(run: Run, member: Member, *, context: dict | None = 
     if not pointing_events:
         return None
 
-    group_runs = _get_live_runs_of_events([owner.id, *(event.id for event in pointing_events)]).exclude(id=run.id)
+    group_runs = _get_group_runs(owner, pointing_events).exclude(id=run.id)
     return (
         Registration.objects.filter(
             run__in=group_runs,

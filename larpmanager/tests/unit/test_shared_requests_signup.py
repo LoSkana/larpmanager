@@ -28,11 +28,13 @@ from django.urls import reverse
 
 from larpmanager.cache.config import SIGNUP_REQUESTS_OWNER, save_single_config
 from larpmanager.models.event import DevelopStatus, Run
+from larpmanager.models.miscellanea import EmailContent
 from larpmanager.models.registration import Registration
-from larpmanager.tests.unit.test_shared_requests import SharedRequestsTestCase
+from larpmanager.tests.unit.shared_requests_base import SharedRequestsTestCase
 
 AWAITING_MESSAGE = "Your signup request is awaiting organizer approval"
 SUBMITTED_MESSAGE = "Your signup request has been submitted!"
+COVERS_NOTE = "This signup request covers"
 
 
 class TestSharedRequestsSignup(SharedRequestsTestCase):
@@ -148,9 +150,10 @@ class TestSharedRequestsSignup(SharedRequestsTestCase):
         for run in (self.run_a, self.run_c):
             for send in (self.open_register, self.open_request, self.submit_request):
                 with self.subTest(run=str(run), send=send.__name__):
-                    self.assert_lands_on(
-                        send(run), "register", self.run_b, "You already have a registration for Weekend b"
+                    message = (
+                        f"You already have a registration for Weekend b. To join {run} as well, contact the organizers."
                     )
+                    self.assert_lands_on(send(run), "register", self.run_b, message)
 
     def test_assigned_elsewhere_skips_owner(self) -> None:
         """A player registered in one of the events is sent there directly, with an informative message."""
@@ -183,10 +186,46 @@ class TestSharedRequestsSignup(SharedRequestsTestCase):
                 assert list(Registration.objects.filter(member=self.member)) == [registration]
                 registration.delete()
 
+    def test_request_names_all_events(self) -> None:
+        """The request form and the email confirming it name all the events the request can be approved into."""
+        events = "Weekend a, Weekend b, Weekend c"
+        self.assertContains(self.open_request(self.run_b), f"{COVERS_NOTE} {events}.", count=1)
+
+        with self.captureOnCommitCallbacks(execute=True):
+            self.submit_request(self.run_a)
+
+        email = EmailContent.objects.get(recipients__recipient="player@example.com")
+        assert email.subj.endswith(f"Registration request received for {events}")
+        assert f"your request to register for <b>{events}</b>" in email.body
+
+    def test_request_names_skip_hidden_runs(self) -> None:
+        """The hidden runs of the other events are not named to the player, the one of the request is."""
+        self.set_development(self.third, DevelopStatus.START)
+        self.assertContains(self.open_request(self.run_a), f"{COVERS_NOTE} Weekend a, Weekend b.", count=1)
+
+        self.set_development(self.owner, DevelopStatus.START)
+        self.assertContains(self.open_request(self.run_a), f"{COVERS_NOTE} Weekend a, Weekend b.", count=1)
+
+        self.set_development(self.second, DevelopStatus.START)
+        self.assertNotContains(self.open_request(self.run_a), COVERS_NOTE)
+
+        with self.captureOnCommitCallbacks(execute=True):
+            self.submit_request(self.run_a)
+        email = EmailContent.objects.get(recipients__recipient="player@example.com")
+        assert email.subj.endswith("Registration request received for Weekend a")
+
+    def test_request_names_escaped(self) -> None:
+        """The names of the events are shown as plain text."""
+        self.second.name = "Salt & <b>Iron</b>"
+        self.second.save()
+
+        self.assertContains(self.open_request(self.run_a), "Weekend a, Salt &amp; &lt;b&gt;Iron&lt;/b&gt;, Weekend c")
+
     def test_owner_cancelled(self) -> None:
         """An event pointing to a cancelled one takes its own requests."""
         self.set_development(self.owner, DevelopStatus.CANC)
 
+        self.assertNotContains(self.open_request(self.run_b), COVERS_NOTE)
         self.assert_own_form(self.run_b)
         self.assert_own_submit(self.run_b)
 
@@ -211,5 +250,6 @@ class TestSharedRequestsSignup(SharedRequestsTestCase):
                     self.assert_own_form(self.run_a)
 
                 self.assert_own_form(unlinked_run)
+                self.assertNotContains(self.open_request(unlinked_run), COVERS_NOTE)
                 self.assert_own_submit(unlinked_run)
                 Registration.objects.get(member=self.member, run=unlinked_run).delete()
