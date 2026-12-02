@@ -96,8 +96,12 @@ CSP_IGNORED_SCHEMES = (
     "user-script",
 )
 
-# Placeholder source files Firefox reports for code run by extensions rather than by the page
-CSP_IGNORED_SOURCES = ("sandbox eval code",)
+# Placeholder source files reported for code run by extensions (Firefox) or injected by the
+# Facebook/Instagram in-app browsers (iabjs), rather than by the page
+CSP_IGNORED_SOURCES = ("sandbox eval code", "iabjs")
+
+# Inline scripts injected by Cloudflare bot detection, which cannot carry the page nonce
+CSP_IGNORED_SAMPLES = ("(function(){function c(){var b=a.content",)
 
 # Resources injected by in-app browsers (Facebook/Instagram) or extensions (Scite), not by the page;
 # Google Ads remarketing redirects to country-specific google domains, which cannot be listed
@@ -184,6 +188,7 @@ def record_csp_report(payload: Any, user_agent: str = "") -> bool:
         or (not source and blocked in CSP_SOURCELESS_BLOCKED)
         # Frames with no blocked URL are spawned by the browser itself (e.g. the built-in PDF viewer)
         or (directive == "frame-src" and not blocked)
+        or sample.startswith(CSP_IGNORED_SAMPLES)
     )
     if not directive or is_extension or is_noise:
         return False

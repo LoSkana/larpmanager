@@ -32,8 +32,10 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView, redirect_to_login
 from django.core.cache import cache
 from django.core.files.storage import default_storage
-from django.http import HttpRequest, HttpResponse, JsonResponse
-from django.shortcuts import redirect, render
+from django.http import HttpRequest, HttpResponse, HttpResponseServerError, JsonResponse
+from django.middleware.csp import get_nonce
+from django.shortcuts import redirect
+from django.template import loader
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
@@ -43,7 +45,7 @@ from django_otp import user_has_device
 from larpmanager.cache.config import save_single_config
 from larpmanager.forms.member import MyAuthForm
 from larpmanager.utils.auth.sso import SESSION_TOKEN_TTL, pop_pending_next_url, safe_local_url, session_token_key
-from larpmanager.utils.core.base import get_context, get_optional_context
+from larpmanager.utils.core.base import get_context
 from larpmanager.utils.core.common import welcome_user
 from larpmanager.utils.larpmanager.versions import LATEST_AVAILABLE_VERSION
 from larpmanager.utils.services.miscellanea import check_centauri
@@ -120,18 +122,10 @@ def home(request: HttpRequest, lang: str | None = None) -> HttpResponse:
     return check_centauri(request, context) or calendar(request, context, lang)
 
 
-def error_404(request: HttpRequest, exception: Exception) -> HttpResponse:
-    """Handle 404 errors with custom template."""
-    # Render the custom 404 template with exception context
-    # The 'exe' variable provides exception details to the template
-    context = get_optional_context(request)
-    context["exe"] = exception
-    return render(request, "404.html", context)
-
-
-def error_500(request: HttpRequest) -> Any:
-    """Handle 500 errors with custom template."""
-    return render(request, "500.html")
+def error_500(request: HttpRequest) -> HttpResponse:
+    """Render the 500 page without context processors, keeping the CSP nonce of the request."""
+    template = loader.get_template("500.html")
+    return HttpResponseServerError(template.render({"csp_nonce": get_nonce(request)}))
 
 
 def after_login(request: HttpRequest, subdomain: str, path: str = "") -> HttpResponse:

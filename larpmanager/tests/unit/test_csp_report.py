@@ -95,6 +95,12 @@ class TestCspAggregation(BaseTestCase):
         assert not record_csp_report(build_report(**{"source-file": "about", "document-uri": "about"}))
         assert not record_csp_report(build_report(**{"source-file": "user-script", "line-number": 1}))
         assert not record_csp_report(
+            build_report(**{"blocked-uri": "https://connect.facebook.net/en_US/promo.v2.js", "source-file": "iabjs"})
+        )
+        assert not record_csp_report(
+            build_report(**{"script-sample": "(function(){function c(){var b=a.content", "line-number": 74})
+        )
+        assert not record_csp_report(
             build_report(
                 **{"effective-directive": "connect-src", "blocked-uri": "https://www.google.com/rmkt/collect/1/"}
             )
@@ -209,6 +215,21 @@ class TestCspNonce(BaseTestCase):
         assert response.status_code == HTTPStatus.OK
         header_nonces = re.findall(r"'nonce-([^']+)'", response.headers["Content-Security-Policy-Report-Only"])
         page_nonces = set(re.findall(r'<script nonce="([^"]+)"', response.content.decode()))
+        assert len(header_nonces) == 1
+        assert page_nonces == {header_nonces[0]}
+
+    def test_server_error_page_nonce_matches_header(self):
+        """The 500 page rendered by the root urlconf handler uses the nonce of the report-only policy."""
+        client = Client(raise_request_exception=False)
+        with (
+            patch("larpmanager.views.base.lm_home", side_effect=RuntimeError("boom")),
+            patch("larpmanager.views.base.calendar", side_effect=RuntimeError("boom")),
+        ):
+            response = client.get("/")
+
+        assert response.status_code == HTTPStatus.INTERNAL_SERVER_ERROR
+        header_nonces = re.findall(r"'nonce-([^']+)'", response.headers["Content-Security-Policy-Report-Only"])
+        page_nonces = set(re.findall(r'<script nonce="([^"]*)"', response.content.decode()))
         assert len(header_nonces) == 1
         assert page_nonces == {header_nonces[0]}
 
