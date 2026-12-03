@@ -60,6 +60,12 @@ def test_overpay_upload_membership_prologue(pw_page: Any) -> None:
 
     check_special_cod(page, live_server)
 
+
+def test_upload_membership(pw_page: Any) -> None:
+    page, live_server, _ = pw_page
+
+    login_orga(page, live_server)
+
     upload_membership(page, live_server)
     upload_membership_fee(page, live_server)
 

@@ -162,10 +162,9 @@ def check_download(page: Any, link: str, locator: Any = None) -> None:
                 if locator is not None:
                     locator.click()
                 else:
-                    target = page.get_by_role("link", name=link)
-                    if target.count() == 0:
-                        target = page.get_by_role("button", name=link)
-                    target.click()
+                    # auto-waits for either, instead of counting before the page has loaded
+                    target = page.get_by_role("link", name=link).or_(page.get_by_role("button", name=link))
+                    target.first.click()
             download = download_info.value
             download_path = download.path()
             assert download_path is not None, "Download failed"
@@ -213,10 +212,9 @@ def check_pdf_zip_download(page: Any, link: str, locator: Any = None) -> None:
                 if locator is not None:
                     locator.click()
                 else:
-                    target = page.get_by_role("link", name=link)
-                    if target.count() == 0:
-                        target = page.get_by_role("button", name=link)
-                    target.click()
+                    # auto-waits for either, instead of counting before the page has loaded
+                    target = page.get_by_role("link", name=link).or_(page.get_by_role("button", name=link))
+                    target.first.click()
             download = download_info.value
             download_path = download.path()
             assert download_path is not None, "Download failed"
@@ -285,7 +283,12 @@ def submit_confirm(page: Any, container_id: str = None) -> None:
     expect(submit_btn).to_be_visible()
 
     # Click normally to ensure actionability, fallback to forced action if styling dictates
-    submit_btn.click(force=True)
+    if submit_btn.evaluate("el => !!el.closest('#main_bulk')"):
+        # bulk operations post via ajax, then reload the page: wait for the reload
+        with page.expect_navigation(timeout=LONG_TIMEOUT):
+            submit_btn.click(force=True)
+    else:
+        submit_btn.click(force=True)
 
     _wait_lm_ready(page, timeout=SHORT_TIMEOUT)
 
@@ -521,11 +524,14 @@ def expand_options(scope):
     before they can be read or clicked. ``scope`` may be a page, a frame or a
     locator; every still-collapsed link inside it is expanded."""
     links = scope.locator(".opt-show-more")
-    try:
-        # the caller may have just navigated, wait for the widgets of the new page
-        links.first.wait_for(state="attached", timeout=SHORT_TIMEOUT)
-    except PlaywrightError:
-        return
+    # the links are rendered by the server: once the document is parsed, they are all there
+    if isinstance(scope, FrameLocatorWithPage):
+        document = scope._get_frame()
+    elif hasattr(scope, "wait_for_load_state"):
+        document = scope
+    else:
+        document = scope.page
+    document.wait_for_load_state("domcontentloaded")
     for index in range(links.count()):
         link = links.nth(index)
         # the link is served by a delegated listener, retry until larpmanager.js is bound
@@ -623,7 +629,9 @@ def click_and_wait_question(page: Any, name: str) -> None:
             load_que = page.locator("a.load_que", has_text=name)
             if load_que.count() > 0:
                 key = load_que.get_attribute("key")
-                load_que.click()
+                # columns shown by default are already loaded: clicking would hide them
+                if "select" not in (load_que.get_attribute("class") or "").split():
+                    load_que.click()
                 wait_question_load(page, key)
             else:
                 toggle = page.locator("a.table_toggle", has_text=name)
@@ -634,6 +642,7 @@ def click_and_wait_question(page: Any, name: str) -> None:
                 page.wait_for_function(f"window._tableToggleDone === '{tog}'", timeout=SHORT_TIMEOUT)
             return
         except PlaywrightError as exc:
+            logger.warning("click_and_wait_question %s attempt %s failed: %s", name, _attempt + 1, exc)
             last_error = exc
     raise last_error
 
