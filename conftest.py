@@ -37,7 +37,7 @@ from django.core.cache import cache
 from django.core.management import call_command
 from django.db import DatabaseError, connection, transaction
 from django.test.utils import ContextList
-from playwright.sync_api import BrowserContext, BrowserType, Dialog, Page, Response
+from playwright.sync_api import Browser, BrowserContext, Dialog, Page, Response
 from pytest_django.fixtures import Settings as SettingsWrapper
 
 from larpmanager.models.access import AssociationRole
@@ -166,18 +166,34 @@ def _capture_test_artifacts(
     return (video_obj, base_filename) if video_obj else None
 
 
+def _is_headed(pytestconfig: pytest.Config) -> bool:
+    """Return True if the browser must be visible (--headed or run from PyCharm)."""
+    is_pycharm = os.getenv("PYCHARM_HOSTED") == "1" or any(
+        "_jb_pytest_runner" in arg or "pycharm" in arg.lower() for arg in sys.argv
+    )
+    return bool(pytestconfig.getoption("--headed")) or is_pycharm
+
+
+@pytest.fixture(scope="session")
+def browser_type_launch_args(browser_type_launch_args: dict, pytestconfig: pytest.Config) -> dict:
+    """Launch options of the browser shared by all the tests of a worker."""
+    return {
+        **browser_type_launch_args,
+        "headless": not _is_headed(pytestconfig),
+        "slow_mo": 0,
+        "args": ["--disable-popup-blocking"],
+    }
+
+
 @pytest.fixture
 def pw_page(
     request: pytest.FixtureRequest,
     pytestconfig: pytest.Config,
-    browser_type: BrowserType,
+    browser: Browser,
     live_server: ContextList,
 ) -> Generator[tuple[Page, str, BrowserContext], None, None]:
-    """Prepares browser, context and finally page, for playwright tests."""
-    is_pycharm = os.getenv("PYCHARM_HOSTED") == "1" or any(
-        "_jb_pytest_runner" in arg or "pycharm" in arg.lower() for arg in sys.argv
-    )
-    headed = pytestconfig.getoption("--headed") or is_pycharm
+    """Prepares a fresh context and page on the worker browser, for playwright tests."""
+    headed = _is_headed(pytestconfig)
     record = os.getenv("RECORD") == "1"
 
     # Configure video recording (only in headed mode)
@@ -186,11 +202,6 @@ def pw_page(
         video_dir = Path(__file__).parent / "test_videos"
         video_dir.mkdir(mode=0o770, exist_ok=True)
 
-    browser = browser_type.launch(
-        headless=not headed,
-        slow_mo=0,
-        args=["--disable-popup-blocking"],
-    )
     context = browser.new_context(
         storage_state=None,
         viewport={"width": 1280, "height": 800},
@@ -228,7 +239,6 @@ def pw_page(
 
     # Close context (this finalizes the video)
     context.close()
-    browser.close()
 
     # Save video after context is closed (only if test failed and not in CI)
     if video_info:
@@ -241,26 +251,126 @@ def pw_page(
         pytest.fail("Test failed due to unexpected dialogs:\n" + "\n".join(dialog_errors))
 
 
-def _truncate_app_tables() -> None:
+_APP_TABLES_QUERY = r"""
+    SELECT c.relname
+    FROM pg_class c
+    JOIN pg_namespace n ON n.oid=c.relnamespace
+    WHERE n.nspname='public'
+      AND c.relkind='r'
+      AND c.relname NOT LIKE 'django\_%'
+      AND c.relname NOT LIKE 'authtoken\_%'
+      AND c.relname NOT LIKE 'sessions\_%'
+      AND c.relname NOT LIKE 'admin\_%'
+    ORDER BY c.relname"""
+
+# Schema holding a copy of the fixture data, restored before each playwright test
+_SNAPSHOT_SCHEMA = "lm_test_snapshot"
+
+# Per worker snapshot: (app tables, tables with rows, sequence values)
+_SNAPSHOT: dict[str, tuple[list[str], list[str], list[tuple[str, int, bool]]]] = {}
+
+
+def _app_tables() -> list[str]:
+    """Return the names of the application tables."""
     with connection.cursor() as cur:
-        cur.execute(r"""
-        DO $$
-        DECLARE r RECORD;
-        BEGIN
-          FOR r IN
-            SELECT format('%I.%I', n.nspname, c.relname) AS fq
-            FROM pg_class c
-            JOIN pg_namespace n ON n.oid=c.relnamespace
-            WHERE n.nspname='public'
-              AND c.relkind='r'
-              AND c.relname NOT LIKE 'django\_%'
-              AND c.relname NOT LIKE 'authtoken\_%'
-              AND c.relname NOT LIKE 'sessions\_%'
-              AND c.relname NOT LIKE 'admin\_%'
-          LOOP
-            EXECUTE 'TRUNCATE TABLE ' || r.fq || ' RESTART IDENTITY CASCADE';
-          END LOOP;
-        END$$;""")
+        cur.execute(_APP_TABLES_QUERY)
+        return [row[0] for row in cur.fetchall()]
+
+
+def _nonempty_tables(tables: list[str]) -> list[str]:
+    """Return the tables having at least a row, checked in a single short statement."""
+    if not tables:
+        return []
+    qn = connection.ops.quote_name
+    query = " UNION ALL ".join(
+        f"SELECT {index} WHERE EXISTS (SELECT 1 FROM public.{qn(table)})"  # noqa: S608
+        for index, table in enumerate(tables)
+    )
+    with connection.cursor() as cur:
+        cur.execute(query)
+        return [tables[row[0]] for row in cur.fetchall()]
+
+
+def _app_sequences(tables: list[str]) -> list[tuple[str, int | None]]:
+    """Return the sequences owned by the given tables, with their last value (None if never used)."""
+    with connection.cursor() as cur:
+        cur.execute(
+            """
+            SELECT format('public.%%I', s.relname), seq.last_value
+            FROM pg_class s
+            JOIN pg_depend d ON d.objid = s.oid
+              AND d.classid = 'pg_class'::regclass
+              AND d.refclassid = 'pg_class'::regclass
+              AND d.deptype IN ('a', 'i')
+            JOIN pg_class t ON t.oid = d.refobjid
+            JOIN pg_namespace n ON n.oid = s.relnamespace
+            JOIN pg_sequences seq ON seq.schemaname = n.nspname AND seq.sequencename = s.relname
+            WHERE s.relkind = 'S' AND n.nspname = 'public' AND t.relname = ANY(%s)
+            """,
+            [tables],
+        )
+        return cur.fetchall()
+
+
+def _truncate_app_tables() -> None:
+    """Empty the application tables holding rows, restarting their sequences.
+
+    Only the non empty tables are truncated: locking every table in a single transaction
+    exhausts the postgres lock table when many workers run it at the same time.
+    """
+    tables = _app_tables()
+    nonempty = _nonempty_tables(tables)
+    with connection.cursor() as cur:
+        if nonempty:
+            quoted = ", ".join(f"public.{connection.ops.quote_name(table)}" for table in nonempty)
+            cur.execute(f"TRUNCATE TABLE {quoted} RESTART IDENTITY CASCADE")
+        # Sequences of empty tables may have advanced too
+        cur.execute(
+            "SELECT setval(seq::regclass, 1, false) FROM unnest(%s::text[]) AS s(seq)",
+            [[name for name, _last in _app_sequences(tables)]],
+        )
+
+
+def _take_snapshot(worker_id: str) -> None:
+    """Copy the fixture data of the application tables, and their sequence values, in the snapshot schema."""
+    qn = connection.ops.quote_name
+    tables = _app_tables()
+    populated = _nonempty_tables(tables)
+    with connection.cursor() as cur:
+        cur.execute(f"DROP SCHEMA IF EXISTS {_SNAPSHOT_SCHEMA} CASCADE")
+        cur.execute(f"CREATE SCHEMA {_SNAPSHOT_SCHEMA}")
+        for table in populated:
+            cur.execute(f"CREATE TABLE {_SNAPSHOT_SCHEMA}.{qn(table)} AS TABLE public.{qn(table)}")
+
+    sequences = [(name, last or 1, last is not None) for name, last in _app_sequences(tables)]
+
+    _SNAPSHOT[worker_id] = (tables, populated, sequences)
+
+
+def _restore_snapshot(worker_id: str) -> None:
+    """Replace the content of the application tables with the snapshot.
+
+    Only the tables holding rows are emptied, and in the same transaction the snapshot is
+    copied back; foreign keys are deferred, so rows can be deleted and inserted in any order.
+    """
+    tables, populated, sequences = _SNAPSHOT[worker_id]
+    qn = connection.ops.quote_name
+    statements = [f"DELETE FROM public.{qn(table)}" for table in _nonempty_tables(tables)]  # noqa: S608
+    statements.extend(
+        f"INSERT INTO public.{qn(table)} SELECT * FROM {_SNAPSHOT_SCHEMA}.{qn(table)}"  # noqa: S608
+        for table in populated
+    )
+    with transaction.atomic(), connection.cursor() as cur:
+        cur.execute(";\n".join(statements))
+
+    if sequences:
+        with connection.cursor() as cur:
+            cur.execute(
+                "SELECT setval(seq::regclass, val, called) FROM unnest(%s::text[], %s::bigint[], %s::bool[])"
+                " AS s(seq, val, called)",
+                [[seq[0] for seq in sequences], [seq[1] for seq in sequences], [seq[2] for seq in sequences]],
+            )
+    cache.clear()
 
 
 def psql(params: list[str], env: Mapping[str, str]) -> None:
@@ -454,9 +564,32 @@ def _load_test_db_sql() -> None:
     psql(["psql", "-v", "ON_ERROR_STOP=1", "-U", user, "-h", host, "-d", name, "-f", str(sql_path)], env)
 
 
-def _reload_fixtures() -> None:
+def _reload_fixtures(worker_id: str) -> None:
+    """Reset the application tables to the fixture data.
+
+    The first call of each worker loads the fixtures and takes a snapshot of them,
+    the next ones restore the snapshot, which is much faster than reloading the fixtures.
+    """
+    if worker_id in _SNAPSHOT:
+        _restore_snapshot(worker_id)
+        return
+
     _truncate_app_tables()
     call_command("init_db")
+    _take_snapshot(worker_id)
+
+
+@pytest.fixture(scope="session")
+def django_db_setup(django_db_setup: Any, django_db_blocker: Any) -> None:  # noqa: ARG001
+    """Start each worker session with empty application tables.
+
+    The worker databases are loaded from the dump by create_dbs.sh: unit tests expect empty
+    tables, playwright tests load their fixtures anyway. Done at session scope, outside the
+    transaction each test is wrapped in.
+    """
+    with django_db_blocker.unblock():
+        if _database_has_tables():
+            _truncate_app_tables()
 
 
 @pytest.fixture(autouse=True)
@@ -489,7 +622,7 @@ def _e2e_db_setup(request: pytest.FixtureRequest, django_db_blocker: Any) -> Non
 
         # For playwright tests, reload fixtures each time
         if "playwright" in str(request.node.fspath):
-            _reload_fixtures()
+            _reload_fixtures(worker_id)
 
 
 @pytest.fixture(autouse=True)
