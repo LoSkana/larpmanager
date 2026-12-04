@@ -8430,6 +8430,9 @@ msgstr "Lähetetäänkö tämä sähköposti kaikille valituille vastaanottajill
 msgid "Shows the calculated tax amount on each payment"
 msgstr "Näyttää kunkin maksun lasketun veron määrän"
 
+msgid "Signup requests for this event are not open yet"
+msgstr "Tämän tapahtuman ilmoittautumispyynnöt eivät ole vielä avoinna"
+
 msgid "Something went wrong in the account activation:"
 msgstr "Jotain meni pieleen tilin aktivoinnissa:"
 

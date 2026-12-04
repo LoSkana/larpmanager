@@ -619,6 +619,9 @@ def request_signup(request: HttpRequest, event_slug: str) -> HttpResponse:
     # Another event takes the requests of this one
     requests_owner_run = get_requests_owner_run(current_event, context=context)
     if requests_owner_run:
+        if requests_owner_run.development == DevelopStatus.START:
+            messages.error(request, _("Signup requests for this event are not open yet"))
+            return redirect("event", event_slug=current_run.get_slug())
         return redirect("request_signup", event_slug=requests_owner_run.get_slug())
 
     pending_instance = Registration(run=current_run, member=context["member"])

@@ -14767,6 +14767,9 @@ msgid ""
 "contact the organizers."
 msgstr ""
 
+msgid "Signup requests for this event are not open yet"
+msgstr ""
+
 msgid "Your signup request has been submitted!"
 msgstr ""
 

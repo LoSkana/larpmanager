@@ -8436,6 +8436,9 @@ msgstr "Να σταλεί αυτό το email σε όλους τους επιλ�
 msgid "Shows the calculated tax amount on each payment"
 msgstr "Εμφανίζει το υπολογισμένο ποσό φόρου σε κάθε πληρωμή"
 
+msgid "Signup requests for this event are not open yet"
+msgstr "Οι αιτήσεις εγγραφής για αυτή την εκδήλωση δεν έχουν ανοίξει ακόμα"
+
 msgid "Something went wrong in the account activation:"
 msgstr "Κάτι πήγε στραβά κατά την ενεργοποίηση του λογαριασμού:"
 

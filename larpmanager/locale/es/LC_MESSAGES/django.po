@@ -8436,6 +8436,9 @@ msgstr "¿Enviar este correo a todos los destinatarios seleccionados?"
 msgid "Shows the calculated tax amount on each payment"
 msgstr "Muestra el importe del impuesto calculado en cada pago"
 
+msgid "Signup requests for this event are not open yet"
+msgstr "Las solicitudes de inscripción para este evento aún no están abiertas"
+
 msgid "Something went wrong in the account activation:"
 msgstr "Algo ha ido mal en la activación de la cuenta:"
 

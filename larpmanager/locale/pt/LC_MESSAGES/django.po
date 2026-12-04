@@ -8430,6 +8430,9 @@ msgstr "Enviar este e-mail para todos os destinatários selecionados?"
 msgid "Shows the calculated tax amount on each payment"
 msgstr "Mostra o valor calculado do imposto em cada pagamento"
 
+msgid "Signup requests for this event are not open yet"
+msgstr "Os pedidos de inscrição para este evento ainda não estão abertos"
+
 msgid "Something went wrong in the account activation:"
 msgstr "Algo correu mal na ativação da conta:"
 

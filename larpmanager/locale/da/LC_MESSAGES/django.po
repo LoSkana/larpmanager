@@ -8429,6 +8429,9 @@ msgstr "Send denne e-mail til alle de valgte modtagere?"
 msgid "Shows the calculated tax amount on each payment"
 msgstr "Viser det beregnede skattebeløb for hver betaling"
 
+msgid "Signup requests for this event are not open yet"
+msgstr "Tilmeldingsanmodninger til dette event er ikke åbne endnu"
+
 msgid "Something went wrong in the account activation:"
 msgstr "Noget gik galt under kontoaktiveringen:"
 

@@ -126,18 +126,18 @@ def get_owner_candidates(event: Event, *, context: dict | None = None) -> list[E
     candidates = other_events.filter(Q(pk__in=live_event_ids) | Q(pk=linked_id), template=False).order_by("name", "pk")
 
     # Only the events with the setting can point elsewhere
-    configured_ids = set(
+    owner_uuid_by_event = dict(
         EventConfig.objects.filter(event__association_id=event.association_id, name="signup_requests_owner")
         .exclude(value="")
-        .values_list("event_id", flat=True)
+        .values_list("event_id", "value")
     )
-    return [
-        candidate
-        for candidate in candidates
-        if candidate.id == linked_id
-        or candidate.id not in configured_ids
-        or get_linked_event(candidate, context=context) is None
-    ]
+    owners_by_uuid = {owner.uuid: owner for owner in Event.objects.filter(uuid__in=owner_uuid_by_event.values())}
+
+    def points_elsewhere(candidate: Event) -> bool:
+        owner = owners_by_uuid.get(owner_uuid_by_event.get(candidate.id))
+        return owner is not None and _can_point_to(candidate, owner, context=context)
+
+    return [candidate for candidate in candidates if candidate.id == linked_id or not points_elsewhere(candidate)]
 
 
 def get_copied_config_ids(event_id: int) -> list[int]:

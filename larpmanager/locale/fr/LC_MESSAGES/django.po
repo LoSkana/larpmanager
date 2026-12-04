@@ -8442,6 +8442,10 @@ msgstr "Envoyer cet e-mail à tous les destinataires sélectionnés ?"
 msgid "Shows the calculated tax amount on each payment"
 msgstr "Affiche le montant de la taxe calculée sur chaque paiement"
 
+msgid "Signup requests for this event are not open yet"
+msgstr ""
+"Les demandes d'inscription pour cet événement ne sont pas encore ouvertes"
+
 msgid "Something went wrong in the account activation:"
 msgstr "Un problème s'est produit lors de l'activation du compte:"
 

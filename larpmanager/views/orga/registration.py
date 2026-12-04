@@ -1220,7 +1220,7 @@ def _assign_registration_request(
     )
     is_frame = request.GET.get("frame") == "1" or request.POST.get("frame") == "1"
 
-    is_assigned = False
+    runs: list[Run] = []
     if registration.pending and not registration.deleted and not registration.cancellation_date:
         choices = [(run.uuid, str(run)) for run in assignable_runs]
         if request.method == "POST":
@@ -1234,9 +1234,8 @@ def _assign_registration_request(
             return render(request, "elements/dashboard/request_assign.html", context)
 
         runs = [run for run in assignable_runs if run.uuid in form.cleaned_data["runs"]]
-        is_assigned = assign_request(registration.id, runs)
 
-    if is_assigned:
+    if runs and assign_request(registration.id, runs):
         send_registration_request_assigned_email(registration.member, runs)
         messages.success(request, _("Signup request approved!"))
     else:

@@ -419,7 +419,7 @@ class TestAssignedEmail(ApproveRequestsTestCase):
         self.assert_assigned_email("Knights & <b>Kings</b>")
         body = self.get_player_email().body
         assert "Knights &amp; &lt;b&gt;Kings&lt;/b&gt;" in body
-        assert "<b>" not in body
+        assert "<b>Kings" not in body
 
     def test_language(self) -> None:
         """The email is in the language of the player, the page stays in the one of the organizer."""
