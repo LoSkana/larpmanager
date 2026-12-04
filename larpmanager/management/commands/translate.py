@@ -145,7 +145,7 @@ class Command(BaseCommand):
                     [entry.msgid for entry in batch], target_language, self.llm_agent, self.llm_model
                 )
             except AgentTranslationError as exception:
-                self.stdout.write(exception)
+                self.stdout.write(str(exception))
                 continue
 
             for entry, translation in zip(batch, translations, strict=True):
