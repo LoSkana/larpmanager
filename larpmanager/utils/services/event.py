@@ -24,7 +24,7 @@ from typing import TYPE_CHECKING, Any
 from django.core.exceptions import ObjectDoesNotExist
 from django.db import transaction
 from django.db.models import F, Prefetch, Q
-from django.utils.translation import activate, gettext_lazy as _
+from django.utils.translation import gettext_lazy as _, override
 
 from larpmanager.cache.accounting import clear_registration_accounting_cache
 from larpmanager.cache.basic import _get_event_parent_id, get_run_basic_cache, reset_event_basic_cache
@@ -292,45 +292,50 @@ def save_event_character_form(features: dict, instance: object) -> None:
         return
 
     # Activate the organization's language for proper localization
-    _activate_orga_lang(instance)
+    with override(_get_orga_lang(instance)):
+        # Define default question types with their properties: only the name is required
+        def_tps = {
+            WritingQuestionType.NAME: ("Name", QuestionStatus.MANDATORY, QuestionVisibility.PUBLIC, 1000, 1),
+            WritingQuestionType.TEASER: ("Presentation", QuestionStatus.OPTIONAL, QuestionVisibility.PUBLIC, 10000, 2),
+            WritingQuestionType.SHEET: ("Text", QuestionStatus.OPTIONAL, QuestionVisibility.PRIVATE, 50000, 3),
+        }
 
-    # Define default question types with their properties: only the name is required
-    def_tps = {
-        WritingQuestionType.NAME: ("Name", QuestionStatus.MANDATORY, QuestionVisibility.PUBLIC, 1000, 1),
-        WritingQuestionType.TEASER: ("Presentation", QuestionStatus.OPTIONAL, QuestionVisibility.PUBLIC, 10000, 2),
-        WritingQuestionType.SHEET: ("Text", QuestionStatus.OPTIONAL, QuestionVisibility.PRIVATE, 50000, 3),
-    }
+        # Get basic custom question types from the system - 'file' is organizer-repeatable
+        # like the basic types, not an auto-managed singleton field like title/cover/hide
+        custom_tps = BaseQuestionType.get_basic_types() | {WritingQuestionType.FILE}
 
-    # Get basic custom question types from the system - 'file' is organizer-repeatable
-    # like the basic types, not an auto-managed singleton field like title/cover/hide
-    custom_tps = BaseQuestionType.get_basic_types() | {WritingQuestionType.FILE}
+        # Initialize character form questions with both custom and default types
+        _init_character_form_questions(custom_tps, def_tps, features, instance)
 
-    # Initialize character form questions with both custom and default types
-    _init_character_form_questions(custom_tps, def_tps, features, instance)
+        # Add quest and trait writing elements if questbuilder feature is enabled
+        if "questbuilder" in features:
+            _init_writing_element(instance, def_tps, [QuestionApplicable.QUEST, QuestionApplicable.TRAIT])
 
-    # Add quest and trait writing elements if questbuilder feature is enabled
-    if "questbuilder" in features:
-        _init_writing_element(instance, def_tps, [QuestionApplicable.QUEST, QuestionApplicable.TRAIT])
+        # Add prologue writing elements if prologue feature is enabled
+        if "prologue" in features:
+            _init_writing_element(instance, def_tps, [QuestionApplicable.PROLOGUE])
 
-    # Add prologue writing elements if prologue feature is enabled
-    if "prologue" in features:
-        _init_writing_element(instance, def_tps, [QuestionApplicable.PROLOGUE])
+        # Add faction writing elements if faction feature is enabled
+        if "faction" in features:
+            extra = [typ for typ in [WritingQuestionType.HIDE, WritingQuestionType.LOCKED] if typ in features]
+            _init_writing_element(instance, def_tps, [QuestionApplicable.FACTION], extra_types=extra or None)
 
-    # Add faction writing elements if faction feature is enabled
-    if "faction" in features:
-        extra = [typ for typ in [WritingQuestionType.HIDE, WritingQuestionType.LOCKED] if typ in features]
-        _init_writing_element(instance, def_tps, [QuestionApplicable.FACTION], extra_types=extra or None)
+        # Add guild writing elements if guild feature is enabled
+        if "guild" in features:
+            _init_writing_element(instance, def_tps, [QuestionApplicable.GUILD])
 
-    # Add guild writing elements if guild feature is enabled
-    if "guild" in features:
-        _init_writing_element(instance, def_tps, [QuestionApplicable.GUILD])
-
-    # Add plot writing elements with modified teaser settings if plot feature is enabled
-    if "plot" in features:
-        # Create a copy of default types with modified teaser for plot concept
-        plot_tps = dict(def_tps)
-        plot_tps[WritingQuestionType.TEASER] = ("Concept", QuestionStatus.OPTIONAL, QuestionVisibility.PUBLIC, 3000, 2)
-        _init_writing_element(instance, plot_tps, [QuestionApplicable.PLOT])
+        # Add plot writing elements with modified teaser settings if plot feature is enabled
+        if "plot" in features:
+            # Create a copy of default types with modified teaser for plot concept
+            plot_tps = dict(def_tps)
+            plot_tps[WritingQuestionType.TEASER] = (
+                "Concept",
+                QuestionStatus.OPTIONAL,
+                QuestionVisibility.PUBLIC,
+                3000,
+                2,
+            )
+            _init_writing_element(instance, plot_tps, [QuestionApplicable.PLOT])
 
 
 def _init_writing_element(
@@ -482,97 +487,94 @@ def save_event_registration_form(features: dict, instance: object) -> None:
 
     """
     # Activate the organization's language for proper translations
-    _activate_orga_lang(instance)
+    with override(_get_orga_lang(instance)):
+        # Define default question types that should always be present
+        def_tps = {RegistrationQuestionType.TICKET}
 
-    # Define default question types that should always be present
-    def_tps = {RegistrationQuestionType.TICKET}
+        # Help text descriptions for default question types
+        help_texts = {
+            RegistrationQuestionType.TICKET: _("Your registration ticket"),
+        }
 
-    # Help text descriptions for default question types
-    help_texts = {
-        RegistrationQuestionType.TICKET: _("Your registration ticket"),
-    }
+        # Get basic question types that are always available
+        basic_tps = BaseQuestionType.get_basic_types()
 
-    # Get basic question types that are always available
-    basic_tps = BaseQuestionType.get_basic_types()
+        # Query existing questions and get their types
+        que = get_event_elements(instance.id, RegistrationQuestion)
+        types = set(que.values_list("typ", flat=True).distinct())
 
-    # Query existing questions and get their types
-    que = get_event_elements(instance.id, RegistrationQuestion)
-    types = set(que.values_list("typ", flat=True).distinct())
+        # Get all available question type choices and filter out basic types
+        choices = dict(RegistrationQuestionType.choices)
+        all_types = choices.keys()
+        all_types -= basic_tps
+        # Faction preference is matchmaker-only and handled separately;
+        # Likert scale and ranking are not tied to a feature flag
+        all_types -= {
+            RegistrationQuestionType.FACTION_PREFERENCE,
+            RegistrationQuestionType.LIKERT,
+            RegistrationQuestionType.RANKING,
+        }
 
-    # Get all available question type choices and filter out basic types
-    choices = dict(RegistrationQuestionType.choices)
-    all_types = choices.keys()
-    all_types -= basic_tps
-    # Faction preference is matchmaker-only and handled separately;
-    # Likert scale and ranking are not tied to a feature flag
-    all_types -= {
-        RegistrationQuestionType.FACTION_PREFERENCE,
-        RegistrationQuestionType.LIKERT,
-        RegistrationQuestionType.RANKING,
-    }
+        # Create default question types if they don't exist
+        for el in def_tps:
+            if el not in types:
+                RegistrationQuestion.objects.create(
+                    event=instance,
+                    typ=el,
+                    name=choices[el],
+                    description=help_texts.get(el, ""),
+                    status=QuestionStatus.MANDATORY,
+                )
 
-    # Create default question types if they don't exist
-    for el in def_tps:
-        if el not in types:
-            RegistrationQuestion.objects.create(
-                event=instance,
-                typ=el,
-                name=choices[el],
-                description=help_texts.get(el, ""),
-                status=QuestionStatus.MANDATORY,
-            )
+        # Determine which types should not be removed (protected types)
+        not_to_remove = set(def_tps)
+        all_types -= not_to_remove
 
-    # Determine which types should not be removed (protected types)
-    not_to_remove = set(def_tps)
-    all_types -= not_to_remove
+        # Define help texts for feature-specific question types
+        help_texts = {
+            "additional_tickets": _("Reserve additional tickets beyond your own"),
+            "pay_what_you_want": _("Freely indicate the amount of your donation"),
+            "reg_surcharges": _("Registration surcharge"),
+            "reg_quotas": _(
+                "Select how many payments to split the fee into (total amount and deadlines are divided equally starting from the registration date)",
+            ),
+        }
 
-    # Define help texts for feature-specific question types
-    help_texts = {
-        "additional_tickets": _("Reserve additional tickets beyond your own"),
-        "pay_what_you_want": _("Freely indicate the amount of your donation"),
-        "reg_surcharges": _("Registration surcharge"),
-        "reg_quotas": _(
-            "Select how many payments to split the fee into (total amount and deadlines are divided equally starting from the registration date)",
-        ),
-    }
+        # Process each feature-specific question type
+        for el in sorted(all_types):
+            # Add question if feature is enabled but question doesn't exist
+            if el in features and el not in types:
+                RegistrationQuestion.objects.create(
+                    event=instance,
+                    typ=el,
+                    name=_(choices[el].capitalize()),
+                    description=help_texts.get(el, ""),
+                    status=QuestionStatus.OPTIONAL,
+                )
+            # Remove question if feature is disabled but question exists
+            if el not in features and el in types:
+                RegistrationQuestion.objects.filter(event=instance, typ=el).delete()
 
-    # Process each feature-specific question type
-    for el in sorted(all_types):
-        # Add question if feature is enabled but question doesn't exist
-        if el in features and el not in types:
-            RegistrationQuestion.objects.create(
-                event=instance,
-                typ=el,
-                name=_(choices[el].capitalize()),
-                description=help_texts.get(el, ""),
-                status=QuestionStatus.OPTIONAL,
-            )
-        # Remove question if feature is disabled but question exists
-        if el not in features and el in types:
-            RegistrationQuestion.objects.filter(event=instance, typ=el).delete()
-
-    # Default matchmaker question: when the matchmaker feature is active and the
-    # event has no matchmaker-applicable question yet, add a faction preference one
-    if "matchmaker" in features:
-        matchmaker_questions = get_event_elements(instance.id, RegistrationQuestion).filter(
-            applicable=RegistrationQuestionApplicable.MATCHMAKER,
-        )
-        if not matchmaker_questions.exists():
-            RegistrationQuestion.objects.create(
-                event=instance,
-                typ=RegistrationQuestionType.FACTION_PREFERENCE,
+        # Default matchmaker question: when the matchmaker feature is active and the
+        # event has no matchmaker-applicable question yet, add a faction preference one
+        if "matchmaker" in features:
+            matchmaker_questions = get_event_elements(instance.id, RegistrationQuestion).filter(
                 applicable=RegistrationQuestionApplicable.MATCHMAKER,
-                name=_("Faction preference"),
-                description=_("Order the factions from your most (top) to least (bottom) preferred"),
-                status=QuestionStatus.OPTIONAL,
             )
+            if not matchmaker_questions.exists():
+                RegistrationQuestion.objects.create(
+                    event=instance,
+                    typ=RegistrationQuestionType.FACTION_PREFERENCE,
+                    applicable=RegistrationQuestionApplicable.MATCHMAKER,
+                    name=_("Faction preference"),
+                    description=_("Order the factions from your most (top) to least (bottom) preferred"),
+                    status=QuestionStatus.OPTIONAL,
+                )
 
 
-def _activate_orga_lang(instance: Event) -> None:
-    """Activate the most common language among event organizers.
+def _get_orga_lang(instance: Event) -> str:
+    """Return the most common language among event organizers.
 
-    Determines the most frequently used language among all organizers
-    of the given event instance and activates it for the current context.
     Falls back to English if no organizers are found.
 
     Args:
@@ -591,10 +593,7 @@ def _activate_orga_lang(instance: Event) -> None:
             language_frequency[organizer_language] += 1
 
     # Select most common language or default to English
-    most_common_language = max(language_frequency, key=language_frequency.get) if language_frequency else "en"
-
-    # Activate the selected language
-    activate(most_common_language)
+    return max(language_frequency, key=language_frequency.get) if language_frequency else "en"
 
 
 def assign_previous_campaign_character(registration: Any) -> None:

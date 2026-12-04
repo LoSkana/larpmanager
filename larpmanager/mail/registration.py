@@ -29,7 +29,7 @@ from django.contrib import messages
 from django.core.exceptions import ObjectDoesNotExist
 from django.db import IntegrityError, transaction
 from django.utils.html import escape
-from django.utils.translation import activate, gettext_lazy as _, override
+from django.utils.translation import gettext_lazy as _, override
 
 from larpmanager.accounting.base import is_registration_provisional
 from larpmanager.cache.association_text import get_association_text
@@ -115,50 +115,49 @@ def update_registration_status(instance: Any) -> None:
     context: dict = {}
 
     # Send notification to the registering user
-    activate(instance.member.language)
+    with override(instance.member.language):
+        # Determine email subject and body based on modification type
+        if instance.modified == 1:
+            email_subject = hdr_run(instance.run_id) + _("Registration for %(event)s") % email_context
+            email_body = _("Hello! Your registration for <b>%(event)s</b> has been confirmed.") % email_context
+        else:
+            email_subject = hdr_run(instance.run_id) + _("Registration updated for %(event)s") % email_context
+            email_body = _("Hello! Your registration for <b>%(event)s</b> has been updated.") % email_context
 
-    # Determine email subject and body based on modification type
-    if instance.modified == 1:
-        email_subject = hdr_run(instance.run_id) + _("Registration for %(event)s") % email_context
-        email_body = _("Hello! Your registration for <b>%(event)s</b> has been confirmed.") % email_context
-    else:
-        email_subject = hdr_run(instance.run_id) + _("Registration updated for %(event)s") % email_context
-        email_body = _("Hello! Your registration for <b>%(event)s</b> has been updated.") % email_context
+        # Append registration details to email body
+        email_body += registration_options(instance)
 
-    # Append registration details to email body
-    email_body += registration_options(instance)
+        # Add link to cancel registration
+        cancel_path = f"{instance.run.get_slug()}/unregister/"
+        cancel_label = _("cancel your registration")
+        cancel_url = get_association_url(cancel_path, get_run_association_id(instance.run_id, context=context))
+        email_body += "<br /><br />" + _("If you no longer wish to attend, you can")
+        email_body += f" <a href='{cancel_url}'>{cancel_label}</a>."
 
-    # Add link to cancel registration
-    cancel_path = f"{instance.run.get_slug()}/unregister/"
-    cancel_label = _("cancel your registration")
-    cancel_url = get_association_url(cancel_path, get_run_association_id(instance.run_id, context=context))
-    email_body += "<br /><br />" + _("If you no longer wish to attend, you can")
-    email_body += f" <a href='{cancel_url}'>{cancel_label}</a>."
+        # Add custom messages from event and association configurations
+        run_cache = get_run_basic_cache(instance.run_id, context=context)
+        for custom_message in [
+            get_event_text(run_cache["event_id"], EventTextType.SIGNUP, instance.member.language),
+            get_association_text(
+                run_cache["association_id"],
+                AssociationTextType.SIGNUP,
+                instance.member.language,
+            ),
+        ]:
+            if custom_message:
+                email_body += "<br />" + custom_message
 
-    # Add custom messages from event and association configurations
-    run_cache = get_run_basic_cache(instance.run_id, context=context)
-    for custom_message in [
-        get_event_text(run_cache["event_id"], EventTextType.SIGNUP, instance.member.language),
-        get_association_text(
-            run_cache["association_id"],
-            AssociationTextType.SIGNUP,
-            instance.member.language,
-        ),
-    ]:
-        if custom_message:
-            email_body += "<br />" + custom_message
-
-    # Prepare the check-in QR code if the feature is enabled
-    attachment_path, attachment_name = _get_checkin_qr_attachment(instance, run_cache["event_id"])
-    # Send email to the user
-    my_send_mail(
-        email_subject,
-        email_body,
-        instance.member,
-        instance.run,
-        attachment_path=attachment_path,
-        attachment_name=attachment_name,
-    )
+        # Prepare the check-in QR code if the feature is enabled
+        attachment_path, attachment_name = _get_checkin_qr_attachment(instance, run_cache["event_id"])
+        # Send email to the user
+        my_send_mail(
+            email_subject,
+            email_body,
+            instance.member,
+            instance.run,
+            attachment_path=attachment_path,
+            attachment_name=attachment_name,
+        )
 
     # Send notifications to event organizers based on configuration
     association_id = run_cache["association_id"]
@@ -311,48 +310,49 @@ def send_character_assignment_email(instance: RegistrationCharacterRel) -> None:
 
     """
     # Set the language context for email localization
-    activate(instance.registration.member.language)
+    with override(instance.registration.member.language):
+        # Early return if no character is assigned
+        if not instance.character:
+            return
 
-    # Early return if no character is assigned
-    if not instance.character:
-        return
+        run_cache = get_run_basic_cache(instance.registration.run_id)
 
-    run_cache = get_run_basic_cache(instance.registration.run_id)
+        # Check if character assignment emails are disabled for this event
+        if get_event_config(run_cache["event_id"], "mail_character"):
+            return
 
-    # Check if character assignment emails are disabled for this event
-    if get_event_config(run_cache["event_id"], "mail_character"):
-        return
+        # Prepare context data for email template
+        email_context = {
+            "event": instance.registration.run,
+            "character": instance.character.name,
+        }
 
-    # Prepare context data for email template
-    email_context = {
-        "event": instance.registration.run,
-        "character": instance.character.name,
-    }
+        # Construct email subject with event header and localized text
+        email_subject = hdr_run(instance.registration.run_id) + _("Character assigned for %(event)s") % email_context
 
-    # Construct email subject with event header and localized text
-    email_subject = hdr_run(instance.registration.run_id) + _("Character assigned for %(event)s") % email_context
+        # Build the main email body with character assignment information
+        email_body = (
+            _("You have been assigned the character <b>%(character)s</b> for <b>%(event)s</b>.") % email_context
+        )
 
-    # Build the main email body with character assignment information
-    email_body = _("You have been assigned the character <b>%(character)s</b> for <b>%(event)s</b>.") % email_context
+        # Generate URL for character access page
+        character_url = get_association_url(
+            f"{instance.registration.run.get_slug()}/character/your",
+            run_cache["association_id"],
+        )
 
-    # Generate URL for character access page
-    character_url = get_association_url(
-        f"{instance.registration.run.get_slug()}/character/your",
-        run_cache["association_id"],
-    )
+        # Add character access link to email body
+        email_body += "<br/><br />" + _("Access your character profile <a href='%(url)s'>here</a>.") % {
+            "url": character_url
+        }
 
-    # Add character access link to email body
-    email_body += "<br/><br />" + _("Access your character profile <a href='%(url)s'>here</a>.") % {
-        "url": character_url
-    }
+        # Append custom assignment message if configured for the event
+        custom_assignment_message = get_event_text(run_cache["event_id"], EventTextType.ASSIGNMENT)
+        if custom_assignment_message:
+            email_body += "<br />" + custom_assignment_message
 
-    # Append custom assignment message if configured for the event
-    custom_assignment_message = get_event_text(run_cache["event_id"], EventTextType.ASSIGNMENT)
-    if custom_assignment_message:
-        email_body += "<br />" + custom_assignment_message
-
-    # Send the email to the registered member
-    my_send_mail(email_subject, email_body, instance.registration.member, instance.registration.run)
+        # Send the email to the registered member
+        my_send_mail(email_subject, email_body, instance.registration.member, instance.registration.run)
 
 
 def update_registration_cancellation(instance: Registration) -> None:
@@ -381,10 +381,10 @@ def update_registration_cancellation(instance: Registration) -> None:
 
     # Send confirmation email to the user who cancelled
     email_context = {"event": instance.run, "user": instance.member}
-    activate(instance.member.language)
-    email_subject = hdr_run(instance.run_id) + _("Registration cancelled for %(event)s") % email_context
-    email_body = _("Your registration for this event has been successfully cancelled. We are sorry to see you go!")
-    my_send_mail(email_subject, email_body, instance.member, instance.run)
+    with override(instance.member.language):
+        email_subject = hdr_run(instance.run_id) + _("Registration cancelled for %(event)s") % email_context
+        email_body = _("Your registration for this event has been successfully cancelled. We are sorry to see you go!")
+        my_send_mail(email_subject, email_body, instance.member, instance.run)
 
     # Send notification emails to organizers if feature is enabled
     if get_association_config(get_run_association_id(instance.run_id), "mail_signup_del"):
@@ -456,10 +456,10 @@ def send_registration_deletion_email(instance: Registration) -> None:
     context = {"event": instance.run, "user": instance.member}
 
     # Send cancellation notification to the registered user
-    activate(instance.member.language)
-    email_subject = hdr_run(instance.run_id) + _("Registration cancelled for %(event)s") % context
-    email_body = _("Your registration for this event has been successfully cancelled.")
-    my_send_mail(email_subject, email_body, instance.member, instance.run)
+    with override(instance.member.language):
+        email_subject = hdr_run(instance.run_id) + _("Registration cancelled for %(event)s") % context
+        email_body = _("Your registration for this event has been successfully cancelled.")
+        my_send_mail(email_subject, email_body, instance.member, instance.run)
 
     # Check if organization wants to receive deletion notifications
     if get_association_config(get_run_association_id(instance.run_id), "mail_signup_del"):
@@ -487,21 +487,21 @@ def send_registration_request_received_email(instance: Registration) -> None:
     """
     context: dict = {}
     events = _get_request_events(instance, context)
-    activate(instance.member.language)
-    email_subject = hdr_run(instance.run_id) + _("Registration request received for %(event)s") % {"event": events}
-    email_body = _(
-        "Hello! We have received your request to register for <b>%(event)s</b>. An organizer will review it shortly."
-    ) % {"event": escape(events)}
+    with override(instance.member.language):
+        email_subject = hdr_run(instance.run_id) + _("Registration request received for %(event)s") % {"event": events}
+        email_body = _(
+            "Hello! We have received your request to register for <b>%(event)s</b>. An organizer will review it shortly."
+        ) % {"event": escape(events)}
 
-    custom_message = get_event_text(
-        get_run_event_id(instance.run_id, context=context),
-        EventTextType.REGISTRATION_APPROVAL,
-        instance.member.language,
-    )
-    if custom_message:
-        email_body += "<br />" + custom_message
+        custom_message = get_event_text(
+            get_run_event_id(instance.run_id, context=context),
+            EventTextType.REGISTRATION_APPROVAL,
+            instance.member.language,
+        )
+        if custom_message:
+            email_body += "<br />" + custom_message
 
-    my_send_mail(email_subject, email_body, instance.member, instance.run)
+        my_send_mail(email_subject, email_body, instance.member, instance.run)
 
     association_id = get_run_association_id(instance.run_id, context=context)
     if get_association_config(association_id, "mail_signup_new"):
@@ -565,19 +565,19 @@ def send_registration_request_rejected_email(instance: Registration) -> None:
 
     """
     events = _get_request_events(instance, {})
-    activate(instance.member.language)
-    email_subject = hdr_run(instance.run_id) + _("Registration request declined for %(event)s") % {"event": events}
-    email_body = _("We regret to inform you that your request to register for <b>%(event)s</b> was not accepted.") % {
-        "event": escape(events)
-    }
-    my_send_mail(email_subject, email_body, instance.member, instance.run)
+    with override(instance.member.language):
+        email_subject = hdr_run(instance.run_id) + _("Registration request declined for %(event)s") % {"event": events}
+        email_body = _(
+            "We regret to inform you that your request to register for <b>%(event)s</b> was not accepted."
+        ) % {"event": escape(events)}
+        my_send_mail(email_subject, email_body, instance.member, instance.run)
 
 
 def send_pre_registration_confirmation_email(pre_registration: Any) -> None:
     """Handle pre-registration pre-save notifications."""
     context = {"event": pre_registration.event}
     if not pre_registration.pk:
-        activate(pre_registration.member.language)
-        subject = hdr(pre_registration.event) + _("Pre-registration for %(event)s") % context
-        body_text = _("Your pre-registration for <b>%(event)s</b> has been successfully confirmed.") % context
-        my_send_mail(subject, body_text, pre_registration.member, pre_registration.event)
+        with override(pre_registration.member.language):
+            subject = hdr(pre_registration.event) + _("Pre-registration for %(event)s") % context
+            body_text = _("Your pre-registration for <b>%(event)s</b> has been successfully confirmed.") % context
+            my_send_mail(subject, body_text, pre_registration.member, pre_registration.event)

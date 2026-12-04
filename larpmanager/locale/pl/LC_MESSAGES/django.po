@@ -6516,6 +6516,9 @@ msgstr "Otrzymano wniosek o członkostwo"
 msgid "Membership registration overdue"
 msgstr "Termin rejestracji członkostwa już minął"
 
+msgid "Need any help with LarpManager?"
+msgstr "Potrzebujesz pomocy z LarpManager?"
+
 msgid "Please correct the error below."
 msgstr "Popraw poniższy błąd."
 

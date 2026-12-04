@@ -6516,6 +6516,9 @@ msgstr "Se ha recibido la solicitud de afiliación"
 msgid "Membership registration overdue"
 msgstr "La inscripción como socio está vencida"
 
+msgid "Need any help with LarpManager?"
+msgstr "¿Necesitas ayuda con LarpManager?"
+
 msgid "Please correct the error below."
 msgstr "Por favor, corrige el error que aparece a continuación."
 

@@ -25,7 +25,7 @@ from typing import TYPE_CHECKING, Any
 
 from django.urls import reverse
 from django.utils import timezone
-from django.utils.translation import activate, gettext_lazy as _
+from django.utils.translation import gettext_lazy as _, override
 
 from larpmanager.cache.basic import get_run_association_id, get_run_basic_cache
 from larpmanager.cache.config import get_association_config, get_member_config
@@ -101,9 +101,9 @@ def my_send_digest_email(
         msg = f"Unknown notification type: {notification_type}"
         raise ValueError(msg)
 
-    activate(member.language)
-    subject, body = generator(instance, run)
-    my_send_mail(subject, body, member, instance)
+    with override(member.language):
+        subject, body = generator(instance, run)
+        my_send_mail(subject, body, member, instance)
 
 
 def _registration_email(email_function: callable) -> callable:
@@ -217,14 +217,14 @@ def my_send_digest_email_exe(
     # Send immediate email
     elif member:
         # Send to individual executive
-        activate(member.language)
-        subject, body = notification_generator(instance)
-        my_send_mail(subject, body, member, instance)
+        with override(member.language):
+            subject, body = notification_generator(instance)
+            my_send_mail(subject, body, member, instance)
     else:
         # Send to main_mail
-        activate(get_exec_language(association))
-        subject, body = notification_generator(instance)
-        my_send_mail(subject, body, association.main_mail, instance)
+        with override(get_exec_language(association)):
+            subject, body = notification_generator(instance)
+            my_send_mail(subject, body, association.main_mail, instance)
 
 
 def send_daily_organizer_summaries() -> None:
@@ -266,21 +266,20 @@ def send_daily_organizer_summaries() -> None:
         )
 
         # Activate association's executive language
-        activate(get_exec_language(association))
+        with override(get_exec_language(association)):
+            # Generate summary email content for this association
+            email_content = generate_association_summary_email(association, notifications)
 
-        # Generate summary email content for this association
-        email_content = generate_association_summary_email(association, notifications)
+            # Build email subject
+            email_subject = f"[{association.name}] " + _("Daily Summary")
 
-        # Build email subject
-        email_subject = f"[{association.name}] " + _("Daily Summary")
-
-        # Send the email to main_mail
-        my_send_mail(
-            email_subject,
-            email_content,
-            association.main_mail,
-            association,
-        )
+            # Send the email to main_mail
+            my_send_mail(
+                email_subject,
+                email_content,
+                association.main_mail,
+                association,
+            )
 
         # Mark all notifications for this association's main_mail as sent
         _mark_notifications_sent(notifications)
@@ -325,40 +324,38 @@ def _daily_member_summaries(member_id: int, all_notifications: list) -> None:
     # Send a summary email for each run this member has notifications for
     for run, notifications in runs_notifications.items():
         # Activate member's preferred language
-        activate(member.language)
+        with override(member.language):
+            # Generate summary email content for this run
+            email_content = generate_summary_email(run, notifications)
 
-        # Generate summary email content for this run
-        email_content = generate_summary_email(run, notifications)
+            # Build email subject
+            email_subject = hdr_run(run.id) + _("Daily Summary") + f" - {run}"
 
-        # Build email subject
-        email_subject = hdr_run(run.id) + _("Daily Summary") + f" - {run}"
-
-        # Send the email
-        my_send_mail(
-            email_subject,
-            email_content,
-            member,
-            run.event,
-        )
+            # Send the email
+            my_send_mail(
+                email_subject,
+                email_content,
+                member,
+                run.event,
+            )
 
     # Send a summary email for each association this member has notifications for
     for association, notifications in associations_notifications.items():
         # Activate member's preferred language
-        activate(member.language)
+        with override(member.language):
+            # Generate summary email content for this association
+            email_content = generate_association_summary_email(association, notifications)
 
-        # Generate summary email content for this association
-        email_content = generate_association_summary_email(association, notifications)
+            # Build email subject
+            email_subject = f"[{association.name}] " + _("Daily Summary")
 
-        # Build email subject
-        email_subject = f"[{association.name}] " + _("Daily Summary")
-
-        # Send the email
-        my_send_mail(
-            email_subject,
-            email_content,
-            member,
-            association,
-        )
+            # Send the email
+            my_send_mail(
+                email_subject,
+                email_content,
+                member,
+                association,
+            )
 
     # Mark all notifications for this member as sent
     _mark_notifications_sent(all_notifications)

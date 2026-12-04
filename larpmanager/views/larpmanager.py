@@ -26,6 +26,7 @@ import unicodedata
 from datetime import date, timedelta
 from http import HTTPStatus
 from typing import TYPE_CHECKING, Any
+from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 from django.conf import settings as conf_settings
@@ -1893,6 +1894,7 @@ def _create_demo(request: HttpRequest, demo_type: LarpManagerDemoType | None = N
     return redirect("after_login", subdomain=demo_association.slug, path=redirect_path)
 
 
+LLMS_BASE_URL = "https://larpmanager.com/"
 _MD_MEDIA_TAGS = frozenset({"img", "video", "audio", "iframe", "source", "picture", "figure", "figcaption"})
 _MD_HEADING_TAGS = frozenset({"h1", "h2", "h3", "h4", "h5", "h6"})
 _MD_BLOCK_TAGS = frozenset({"div", "section", "article", "ul", "ol"})
@@ -1922,7 +1924,7 @@ def _md_tag(tag: str, inner: str, node: Any) -> str:
         return f"{marker}{inner.strip()}"
     if tag == "a":
         href = node.get("href", "")
-        return f"[{inner}]({href})" if href else inner
+        return f"[{inner}]({urljoin(LLMS_BASE_URL, href)})" if href else inner
     if tag == "p":
         return f"\n{inner.strip()}\n"
     return inner

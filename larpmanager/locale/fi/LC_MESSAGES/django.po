@@ -6516,6 +6516,9 @@ msgstr "Jäsenhakemus vastaanotettu"
 msgid "Membership registration overdue"
 msgstr "Jäsenrekisteröinti on myöhässä"
 
+msgid "Need any help with LarpManager?"
+msgstr "Tarvitsetko apua LarpManagerin kanssa?"
+
 msgid "Please correct the error below."
 msgstr "Korjaa alla oleva virhe."
 

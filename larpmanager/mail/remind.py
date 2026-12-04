@@ -20,7 +20,7 @@
 
 from typing import Any
 
-from django.utils.translation import activate, gettext_lazy as _
+from django.utils.translation import gettext_lazy as _, override
 
 from larpmanager.accounting.base import is_registration_provisional
 from larpmanager.cache.association_text import get_association_text
@@ -44,19 +44,18 @@ def remember_membership(registration: Any) -> None:
         Sends email reminder about membership requirement
 
     """
-    activate(registration.member.language)
+    with override(registration.member.language):
+        subject = hdr_run(registration.run_id) + _("Registration confirmation for %(event)s") % {
+            "event": registration.run,
+        }
 
-    subject = hdr_run(registration.run_id) + _("Registration confirmation for %(event)s") % {
-        "event": registration.run,
-    }
+        body = get_association_text(
+            get_run_association_id(registration.run_id),
+            AssociationTextType.REMINDER_MEMBERSHIP,
+            registration.member.language,
+        ) or get_remember_membership_body(registration)
 
-    body = get_association_text(
-        get_run_association_id(registration.run_id),
-        AssociationTextType.REMINDER_MEMBERSHIP,
-        registration.member.language,
-    ) or get_remember_membership_body(registration)
-
-    my_send_mail(subject, body, registration.member, registration.run)
+        my_send_mail(subject, body, registration.member, registration.run)
 
 
 def get_remember_membership_body(registration: Any) -> str:
@@ -112,23 +111,22 @@ def remember_pay(registration: Any) -> None:
         Sends email reminder about payment requirement
 
     """
-    activate(registration.member.language)
+    with override(registration.member.language):
+        is_provisional = is_registration_provisional(registration)
+        email_context = {"event": registration.run}
 
-    is_provisional = is_registration_provisional(registration)
-    email_context = {"event": registration.run}
+        if is_provisional:
+            email_subject = hdr_run(registration.run_id) + _("Confirm registration for %(event)s") % email_context
+        else:
+            email_subject = hdr_run(registration.run_id) + _("Complete payment for %(event)s") % email_context
 
-    if is_provisional:
-        email_subject = hdr_run(registration.run_id) + _("Confirm registration for %(event)s") % email_context
-    else:
-        email_subject = hdr_run(registration.run_id) + _("Complete payment for %(event)s") % email_context
+        email_body = get_association_text(
+            get_run_association_id(registration.run_id),
+            AssociationTextType.REMINDER_PAY,
+            registration.member.language,
+        ) or get_remember_pay_body(email_context, registration, is_provisional=is_provisional)
 
-    email_body = get_association_text(
-        get_run_association_id(registration.run_id),
-        AssociationTextType.REMINDER_PAY,
-        registration.member.language,
-    ) or get_remember_pay_body(email_context, registration, is_provisional=is_provisional)
-
-    my_send_mail(email_subject, email_body, registration.member, registration.run)
+        my_send_mail(email_subject, email_body, registration.member, registration.run)
 
 
 def get_remember_pay_body(context: dict, registration: Registration, *, is_provisional: bool) -> str:
@@ -215,22 +213,22 @@ def remember_profile(registration: Any) -> None:
         Sends email reminder about profile completion requirement
 
     """
-    activate(registration.member.language)
-    basic_cache: dict = {}
-    context = {
-        "event": registration.run,
-        "url": get_association_url("profile", get_run_association_id(registration.run_id, context=basic_cache)),
-    }
+    with override(registration.member.language):
+        basic_cache: dict = {}
+        context = {
+            "event": registration.run,
+            "url": get_association_url("profile", get_run_association_id(registration.run_id, context=basic_cache)),
+        }
 
-    subject = hdr_run(registration.run_id) + _("Profile completion reminder for %(event)s") % context
+        subject = hdr_run(registration.run_id) + _("Profile completion reminder for %(event)s") % context
 
-    body = get_association_text(
-        get_run_association_id(registration.run_id, context=basic_cache),
-        AssociationTextType.REMINDER_PROFILE,
-        registration.member.language,
-    ) or get_remember_profile_body(context)
+        body = get_association_text(
+            get_run_association_id(registration.run_id, context=basic_cache),
+            AssociationTextType.REMINDER_PROFILE,
+            registration.member.language,
+        ) or get_remember_profile_body(context)
 
-    my_send_mail(subject, body, registration.member, registration.run)
+        my_send_mail(subject, body, registration.member, registration.run)
 
 
 def get_remember_profile_body(email_context: Any) -> Any:
@@ -254,18 +252,18 @@ def remember_membership_fee(registration: Any) -> None:
         Sends email reminder about annual membership fee requirement
 
     """
-    activate(registration.member.language)
-    context = {"event": registration.run}
+    with override(registration.member.language):
+        context = {"event": registration.run}
 
-    subject = hdr_run(registration.run_id) + _("Membership fee payment reminder for %(event)s") % context
+        subject = hdr_run(registration.run_id) + _("Membership fee payment reminder for %(event)s") % context
 
-    body = get_association_text(
-        get_run_association_id(registration.run_id),
-        AssociationTextType.REMINDER_MEMBERSHIP_FEE,
-        registration.member.language,
-    ) or get_remember_membership_fee_body(context, registration)
+        body = get_association_text(
+            get_run_association_id(registration.run_id),
+            AssociationTextType.REMINDER_MEMBERSHIP_FEE,
+            registration.member.language,
+        ) or get_remember_membership_fee_body(context, registration)
 
-    my_send_mail(subject, body, registration.member, registration.run)
+        my_send_mail(subject, body, registration.member, registration.run)
 
 
 def get_remember_membership_fee_body(context: dict, registration: Any) -> str:
@@ -316,21 +314,21 @@ def remember_character_creation(registration: Any, *, requires_approval: bool = 
         Sends email reminder about character creation requirement
 
     """
-    activate(registration.member.language)
-    context = {
-        "event": registration.run,
-        "url": get_association_url("characters", get_run_association_id(registration.run_id)),
-    }
+    with override(registration.member.language):
+        context = {
+            "event": registration.run,
+            "url": get_association_url("characters", get_run_association_id(registration.run_id)),
+        }
 
-    subject = hdr_run(registration.run_id) + _("Character creation reminder for %(event)s") % context
+        subject = hdr_run(registration.run_id) + _("Character creation reminder for %(event)s") % context
 
-    body = get_association_text(
-        get_run_association_id(registration.run_id),
-        AssociationTextType.REMINDER_CHARACTER,
-        registration.member.language,
-    ) or get_remember_character_creation_body(context, requires_approval=requires_approval)
+        body = get_association_text(
+            get_run_association_id(registration.run_id),
+            AssociationTextType.REMINDER_CHARACTER,
+            registration.member.language,
+        ) or get_remember_character_creation_body(context, requires_approval=requires_approval)
 
-    my_send_mail(subject, body, registration.member, registration.run)
+        my_send_mail(subject, body, registration.member, registration.run)
 
 
 def get_remember_character_creation_body(email_context: Any, *, requires_approval: bool) -> Any:
@@ -386,18 +384,18 @@ def notify_deadlines(run: Any) -> None:
     }
 
     for organizer in get_event_organizers_by_event(run.event_id):
-        activate(organizer.language)
-        subject = hdr_run(run.id) + _("Deadlines") + f" {run}"
-        body = _("Review users with pending event deadlines:")
-        for deadline_key, description in deadline_elements.items():
-            if deadline_key not in run_deadlines or not run_deadlines[deadline_key]:
-                continue
+        with override(organizer.language):
+            subject = hdr_run(run.id) + _("Deadlines") + f" {run}"
+            body = _("Review users with pending event deadlines:")
+            for deadline_key, description in deadline_elements.items():
+                if deadline_key not in run_deadlines or not run_deadlines[deadline_key]:
+                    continue
 
-            # add description
-            body += "<br /><br /><h2>" + _(description) + "</h2>"
-            # Add names
-            body += f"<p>{', '.join([user_data[0] for user_data in run_deadlines[deadline_key]])}</p>"
-            # Add emails
-            body += f"<p>{', '.join([user_data[1] for user_data in run_deadlines[deadline_key]])}</p>"
+                # add description
+                body += "<br /><br /><h2>" + _(description) + "</h2>"
+                # Add names
+                body += f"<p>{', '.join([user_data[0] for user_data in run_deadlines[deadline_key]])}</p>"
+                # Add emails
+                body += f"<p>{', '.join([user_data[1] for user_data in run_deadlines[deadline_key]])}</p>"
 
-        my_send_mail(subject, body, organizer, run)
+            my_send_mail(subject, body, organizer, run)

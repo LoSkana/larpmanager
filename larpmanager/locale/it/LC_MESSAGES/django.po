@@ -6516,6 +6516,9 @@ msgstr "Richiesta di adesione ricevuta"
 msgid "Membership registration overdue"
 msgstr "Iscrizione associativa in ritardo"
 
+msgid "Need any help with LarpManager?"
+msgstr "Ti serve una mano con LarpManager?"
+
 msgid "Please correct the error below."
 msgstr "Per favore correggi l'errore qui sotto."
 

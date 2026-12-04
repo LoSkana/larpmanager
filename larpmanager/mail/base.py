@@ -30,7 +30,7 @@ from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.html import escape
-from django.utils.translation import activate, gettext_lazy as _, override
+from django.utils.translation import gettext_lazy as _, override
 
 from larpmanager.cache.basic import get_association_basic_cache, get_event_association_id, get_run_basic_cache
 from larpmanager.cache.config import get_event_config
@@ -93,22 +93,21 @@ def join_email(association: Any) -> None:
 
     """
     for executive_member in get_association_executives(association):
-        activate(executive_member.language)
-        welcome_subject = _("Welcome to LarpManager!")
-        welcome_body = render_to_string(
-            "mails/join_association.html",
-            {"member": executive_member, "association": association},
-        )
-        my_send_mail(welcome_subject, welcome_body, executive_member)
+        with override(executive_member.language):
+            welcome_subject = _("Welcome to LarpManager!")
+            welcome_body = render_to_string(
+                "mails/join_association.html",
+                {"member": executive_member, "association": association},
+            )
+            my_send_mail(welcome_subject, welcome_body, executive_member)
 
-        activate(executive_member.language)
-        feedback_subject = "Need any help with LarpManager?"
-        feedback_body = render_to_string(
-            "mails/help_association.html",
-            {"member": executive_member, "association": association},
-        )
-        feedback_delay_seconds = 3600 * 24 * 4
-        my_send_mail(feedback_subject, feedback_body, executive_member, schedule=feedback_delay_seconds)
+            feedback_subject = _("Need any help with LarpManager?")
+            feedback_body = render_to_string(
+                "mails/help_association.html",
+                {"member": executive_member, "association": association},
+            )
+            feedback_delay_seconds = 3600 * 24 * 4
+            my_send_mail(feedback_subject, feedback_body, executive_member, schedule=feedback_delay_seconds)
 
 
 def _is_first_role(
@@ -154,22 +153,22 @@ def send_first_role_email(
         return
 
     association_name = association_cache["name"]
-    activate(member.language)
-    subject = hdr_association(association_id) + _("Welcome to the staff of %(organization)s!") % {
-        "organization": association_name
-    }
-    body = render_to_string(
-        "mails/first_role.html",
-        {
-            "member": member,
-            "association_name": association_name,
-            "manage_url": manage_url,
-            "guide_url": get_url(reverse("guide", args=["first"])),
-            "guides_url": get_url(reverse("guides")),
-            "tutorials_url": get_association_url(reverse("tutorials"), association_id),
-        },
-    )
-    my_send_mail(subject, body, member, context_object)
+    with override(member.language):
+        subject = hdr_association(association_id) + _("Welcome to the staff of %(organization)s!") % {
+            "organization": association_name
+        }
+        body = render_to_string(
+            "mails/first_role.html",
+            {
+                "member": member,
+                "association_name": association_name,
+                "manage_url": manage_url,
+                "guide_url": get_url(reverse("guide", args=["first"])),
+                "guides_url": get_url(reverse("guides")),
+                "tutorials_url": get_association_url(reverse("tutorials"), association_id),
+            },
+        )
+        my_send_mail(subject, body, member, context_object)
 
 
 def on_association_roles_m2m_changed(sender: Any, **kwargs: Any) -> None:  # noqa: ARG001
@@ -257,12 +256,12 @@ def _add_member_association_role(exes: list[Member], instance: AssociationRole, 
     reset_event_links(mb.id, instance.association_id)
     # Send role approval notification to the member
     # Set language context for proper localization
-    activate(mb.language)
-    subj = hdr(instance.association) + _("Role approval %(role)s") % {"role": instance.name}
-    url = get_url(reverse("manage"), instance.association)
-    body = _("Access the management panel <a href='%(url)s'>from here</a>!") % {"url": url}
-    my_send_mail(subj, body, mb, instance.association)
-    send_first_role_email(mb, instance.association_id, url, instance.association, association_role_id=instance.pk)
+    with override(mb.language):
+        subj = hdr(instance.association) + _("Role approval %(role)s") % {"role": instance.name}
+        url = get_url(reverse("manage"), instance.association)
+        body = _("Access the management panel <a href='%(url)s'>from here</a>!") % {"url": url}
+        my_send_mail(subj, body, mb, instance.association)
+        send_first_role_email(mb, instance.association_id, url, instance.association, association_role_id=instance.pk)
 
     # Notify existing executives about the new role assignment
     # Skip notification to the member who just received the role
@@ -270,13 +269,13 @@ def _add_member_association_role(exes: list[Member], instance: AssociationRole, 
         if m.pk == int(mid):
             continue
         # Set language context for each executive
-        activate(m.language)
-        subj = hdr(instance.association) + _("Approval %(user)s as %(role)s") % {
-            "user": mb,
-            "role": instance.name,
-        }
-        body = _("The user has been assigned the specified role.")
-        my_send_mail(subj, body, m, instance.association)
+        with override(m.language):
+            subj = hdr(instance.association) + _("Approval %(user)s as %(role)s") % {
+                "user": mb,
+                "role": instance.name,
+            }
+            body = _("The user has been assigned the specified role.")
+            my_send_mail(subj, body, m, instance.association)
 
 
 def on_event_roles_m2m_changed(sender: type, **kwargs: Any) -> None:  # noqa: ARG001
@@ -340,28 +339,28 @@ def _add_member_event_role(
     if instance.number == 1 and mb.email:
         _newsletter_set_active(mb.email)
 
-    activate(mb.language)
-    subj = hdr_association(association_id) + _("Role approval %(role)s per %(event)s") % {
-        "role": instance.name,
-        "event": instance.event,
-    }
-    url = get_association_url(reverse("manage", kwargs={"event_slug": instance.event.slug}), association_id)
-    body = _("Access the management panel <a href='%(url)s'>from here</a>!") % {"url": url}
-    my_send_mail(subj, body, mb, run or instance.event)
-    send_first_role_email(mb, association_id, url, run or instance.event, event_role_id=instance.pk)
+    with override(mb.language):
+        subj = hdr_association(association_id) + _("Role approval %(role)s per %(event)s") % {
+            "role": instance.name,
+            "event": instance.event,
+        }
+        url = get_association_url(reverse("manage", kwargs={"event_slug": instance.event.slug}), association_id)
+        body = _("Access the management panel <a href='%(url)s'>from here</a>!") % {"url": url}
+        my_send_mail(subj, body, mb, run or instance.event)
+        send_first_role_email(mb, association_id, url, run or instance.event, event_role_id=instance.pk)
 
     # Notify organizers, skipping the member itself
     for m in orgas:
         if m.pk == int(mid):
             continue
-        activate(m.language)
-        subj = hdr_association(association_id) + _("Approval %(user)s as %(role)s for %(event)s") % {
-            "user": mb,
-            "role": instance.name,
-            "event": instance.event,
-        }
-        body = _("The user has been assigned the specified role.")
-        my_send_mail(subj, body, m, run or instance.event)
+        with override(m.language):
+            subj = hdr_association(association_id) + _("Approval %(user)s as %(role)s for %(event)s") % {
+                "user": mb,
+                "role": instance.name,
+                "event": instance.event,
+            }
+            body = _("The user has been assigned the specified role.")
+            my_send_mail(subj, body, m, run or instance.event)
 
 
 def send_role_invite_email(invite: RoleInvite, run: Run | None = None) -> None:
@@ -407,43 +406,42 @@ def bring_friend_instructions(registration: Registration, context: dict) -> None
 
     """
     # Activate user's language for proper email localization
-    activate(registration.member.language)
+    with override(registration.member.language):
+        # Build email subject with event header and localized message
+        email_subject = hdr_run(registration.run_id) + _("Bring a friend to %(event)s!") % {"event": registration.run}
 
-    # Build email subject with event header and localized message
-    email_subject = hdr_run(registration.run_id) + _("Bring a friend to %(event)s!") % {"event": registration.run}
+        # Start email body with the user's personal discount code
+        email_body = _("Personal code: <b>%(cod)s</b>") % {"cod": registration.uuid}
 
-    # Start email body with the user's personal discount code
-    email_body = _("Personal code: <b>%(cod)s</b>") % {"cod": registration.uuid}
-
-    # Add instructions for sharing the code and friend's discount amount
-    currency_symbol = get_run_basic_cache(registration.run_id)["currency_symbol"]
-    email_body += (
-        "<br /><br />"
-        + _("Copy this code and share it with friends!")
-        + " "
-        + _(
-            "Every friend who signs up and uses this code in the 'Discounts' field will "
-            "receive %(amount_to)s %(currency)s off the ticket.",
+        # Add instructions for sharing the code and friend's discount amount
+        currency_symbol = get_run_basic_cache(registration.run_id)["currency_symbol"]
+        email_body += (
+            "<br /><br />"
+            + _("Copy this code and share it with friends!")
+            + " "
+            + _(
+                "Every friend who signs up and uses this code in the 'Discounts' field will "
+                "receive %(amount_to)s %(currency)s off the ticket.",
+            )
+            % {
+                "amount_to": context["bring_friend_discount_to"],
+                "currency": currency_symbol,
+            }
+            + " "
+            # Add information about the user's own discount benefit
+            + _("For each of them, you will receive %(amount_from)s %(currency)s off your own event registration.")
+            % {
+                "amount_from": context["bring_friend_discount_from"],
+                "currency": currency_symbol,
+            }
         )
-        % {
-            "amount_to": context["bring_friend_discount_to"],
-            "currency": currency_symbol,
-        }
-        + " "
-        # Add information about the user's own discount benefit
-        + _("For each of them, you will receive %(amount_from)s %(currency)s off your own event registration.")
-        % {
-            "amount_from": context["bring_friend_discount_from"],
-            "currency": currency_symbol,
-        }
-    )
 
-    # Add link to check remaining discount availability
-    email_body += "<br /><br />" + _("Check the available number of discounts <a href='%(url)s'>on this page</a>.") % {
-        "url": f"{registration.run.get_slug()}/limitations/"
-    }
+        # Add link to check remaining discount availability
+        email_body += "<br /><br />" + _(
+            "Check the available number of discounts <a href='%(url)s'>on this page</a>."
+        ) % {"url": f"{registration.run.get_slug()}/limitations/"}
 
-    my_send_mail(email_subject, email_body, registration.member, registration.run)
+        my_send_mail(email_subject, email_body, registration.member, registration.run)
 
 
 def send_trait_assignment_email(instance: AssignmentTrait) -> None:
@@ -471,41 +469,40 @@ def send_trait_assignment_email(instance: AssignmentTrait) -> None:
         casting.save()
 
     # Set language context to member's preferred language
-    activate(instance.member.language)
+    with override(instance.member.language):
+        run_cache = get_run_basic_cache(instance.run_id)
 
-    run_cache = get_run_basic_cache(instance.run_id)
+        # Skip email if character mail is disabled for this event
+        if get_event_config(run_cache["event_id"], "mail_character"):
+            return
 
-    # Skip email if character mail is disabled for this event
-    if get_event_config(run_cache["event_id"], "mail_character"):
-        return
+        # Get trait and quest display information for the current run
+        trait_display = instance.trait.show(instance.run)
+        quest_display = instance.trait.quest.show(instance.run)
 
-    # Get trait and quest display information for the current run
-    trait_display = instance.trait.show(instance.run)
-    quest_display = instance.trait.quest.show(instance.run)
+        # Build email subject with event header and localized text
+        subject = hdr_run(instance.run_id) + _("Trait assigned for %(event)s") % {"event": instance.run}
 
-    # Build email subject with event header and localized text
-    subject = hdr_run(instance.run_id) + _("Trait assigned for %(event)s") % {"event": instance.run}
+        # Create main email body with trait assignment details
+        body = _(
+            "In the event <b>%(event)s</b> to which you are enrolled, you have been assigned the "
+            "trait: <b>%(trait)s</b> of quest: <b>%(quest)s</b>.",
+        ) % {"event": instance.run, "trait": trait_display["name"], "quest": quest_display["name"]}
 
-    # Create main email body with trait assignment details
-    body = _(
-        "In the event <b>%(event)s</b> to which you are enrolled, you have been assigned the "
-        "trait: <b>%(trait)s</b> of quest: <b>%(quest)s</b>.",
-    ) % {"event": instance.run, "trait": trait_display["name"], "quest": quest_display["name"]}
+        # Add character access link to the email body
+        character_url = get_association_url(
+            reverse("character_your", kwargs={"event_slug": instance.run.get_slug()}),
+            run_cache["association_id"],
+        )
+        body += "<br/><br />" + _("Access your character <a href='%(url)s'>here</a>!") % {"url": character_url}
 
-    # Add character access link to the email body
-    character_url = get_association_url(
-        reverse("character_your", kwargs={"event_slug": instance.run.get_slug()}),
-        run_cache["association_id"],
-    )
-    body += "<br/><br />" + _("Access your character <a href='%(url)s'>here</a>!") % {"url": character_url}
+        # Append custom assignment message if configured for this event
+        custom_assignment_message = get_event_text(run_cache["event_id"], EventTextType.ASSIGNMENT)
+        if custom_assignment_message:
+            body += "<br />" + custom_assignment_message
 
-    # Append custom assignment message if configured for this event
-    custom_assignment_message = get_event_text(run_cache["event_id"], EventTextType.ASSIGNMENT)
-    if custom_assignment_message:
-        body += "<br />" + custom_assignment_message
-
-    # Send the notification email to the member
-    my_send_mail(subject, body, instance.member, instance.run)
+        # Send the notification email to the member
+        my_send_mail(subject, body, instance.member, instance.run)
 
 
 def mail_confirm_casting(
@@ -537,28 +534,27 @@ def mail_confirm_casting(
 
     """
     # Activate member's preferred language for localized email content
-    activate(member.language)
+    with override(member.language):
+        # Build email subject with event header and casting confirmation message
+        email_subject = hdr_run(run.id) + _("Casting preferences saved on '%(type)s' for %(event)s") % {
+            "type": preference_category_name,
+            "event": run,
+        }
 
-    # Build email subject with event header and casting confirmation message
-    email_subject = hdr_run(run.id) + _("Casting preferences saved on '%(type)s' for %(event)s") % {
-        "type": preference_category_name,
-        "event": run,
-    }
+        # Start email body with confirmation message
+        email_body = _("Your preferences have been saved in the system:")
 
-    # Start email body with confirmation message
-    email_body = _("Your preferences have been saved in the system:")
+        # Add selected preferences list to email body
+        email_body += "<br /><br />" + "<br />".join(selected_preferences)
 
-    # Add selected preferences list to email body
-    email_body += "<br /><br />" + "<br />".join(selected_preferences)
+        # Append avoidance preferences if any were specified
+        if elements_to_avoid:
+            email_body += "<br/><br />"
+            email_body += _("Elements you wish to avoid in the assignment:")
+            email_body += f" {elements_to_avoid}"
 
-    # Append avoidance preferences if any were specified
-    if elements_to_avoid:
-        email_body += "<br/><br />"
-        email_body += _("Elements you wish to avoid in the assignment:")
-        email_body += f" {elements_to_avoid}"
-
-    # Send the confirmation email to the member
-    my_send_mail(email_subject, email_body, member, run)
+        # Send the confirmation email to the member
+        my_send_mail(email_subject, email_body, member, run)
 
 
 def send_character_status_update_email(instance: Character) -> None:
@@ -596,30 +592,30 @@ def send_character_status_update_email(instance: Character) -> None:
         return
 
     # Determine appropriate email body based on status
-    activate(instance.player.language)
-    email_body = None
-    if instance.status == CharacterStatus.PROPOSED:
-        email_body = get_event_text(instance.event_id, EventTextType.CHARACTER_PROPOSED)
-    if instance.status == CharacterStatus.REVIEW:
-        email_body = get_event_text(instance.event_id, EventTextType.CHARACTER_REVIEW)
-    if instance.status == CharacterStatus.APPROVED:
-        email_body = get_event_text(instance.event_id, EventTextType.CHARACTER_APPROVED)
+    with override(instance.player.language):
+        email_body = None
+        if instance.status == CharacterStatus.PROPOSED:
+            email_body = get_event_text(instance.event_id, EventTextType.CHARACTER_PROPOSED)
+        if instance.status == CharacterStatus.REVIEW:
+            email_body = get_event_text(instance.event_id, EventTextType.CHARACTER_REVIEW)
+        if instance.status == CharacterStatus.APPROVED:
+            email_body = get_event_text(instance.event_id, EventTextType.CHARACTER_APPROVED)
 
-    # Skip email if no template content found for this status
-    if not email_body:
-        return
+        # Skip email if no template content found for this status
+        if not email_body:
+            return
 
-    # Construct email subject with event, character, and status info
-    email_subject = f"{hdr(instance.event)} - {instance.name} - {instance.get_status_display()}"
+        # Construct email subject with event, character, and status info
+        email_subject = f"{hdr(instance.event)} - {instance.name} - {instance.get_status_display()}"
 
-    # Determine context for email
-    email_context = instance.event
-    if instance.event.runs.exists():
-        # Use the last run if the event has any runs
-        email_context = instance.event.runs.last()
+        # Determine context for email
+        email_context = instance.event
+        if instance.event.runs.exists():
+            # Use the last run if the event has any runs
+            email_context = instance.event.runs.last()
 
-    # Send the notification email to the player
-    my_send_mail(email_subject, email_body, instance.player, email_context)
+        # Send the notification email to the player
+        my_send_mail(email_subject, email_body, instance.player, email_context)
 
 
 def notify_organization_exe(

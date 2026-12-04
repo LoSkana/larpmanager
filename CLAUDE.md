@@ -20,6 +20,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Code Conventions
 
+- **Never commit or push** - leave all git commits and pushes to the user; only modify the working tree.
 - **Never name a variable `_`** - use a descriptive name or a more specific throwaway like `_unused`.
 - **Never use non-ascii characters** - if a symbol is needed, use a font-awesone icon.
 - **Never put css style inline** - always put the css in lm.css.
