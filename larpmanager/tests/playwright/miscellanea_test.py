@@ -47,14 +47,20 @@ from larpmanager.tests.utils import (submit_register,
 pytestmark = pytest.mark.e2e
 
 
-def test_miscellanea(pw_page: Any) -> None:
+def test_gallery_hide_configs(pw_page: Any) -> None:
     page, live_server, _ = pw_page
 
     login_orga(page, live_server)
     go_to(page, live_server, "/manage/")
 
-    # Test gallery hide configs
     gallery_hide_configs(live_server, page)
+
+
+def test_miscellanea(pw_page: Any) -> None:
+    page, live_server, _ = pw_page
+
+    login_orga(page, live_server)
+    go_to(page, live_server, "/manage/")
 
     # Test event / assocs resets
     reset_caches(live_server, page)

@@ -18,8 +18,11 @@ DATABASES = {
 name = os.getenv("POSTGRES_DB","larp_test")
 worker = os.getenv("PYTEST_XDIST_WORKER")
 if worker:
-    name = f"{name}_{worker}"
-    DATABASES["default"]["NAME"] = name
+    DATABASES["default"]["NAME"] = f"{name}_{worker}"
+    if worker.startswith("gw"):
+        # pytest-django appends the xdist worker suffix: reuse the databases loaded by create_dbs.sh
+        # instead of building the schema again in each worker
+        DATABASES["default"]["TEST"] = {"NAME": name}
 
 STATIC_ROOT = os.path.join(BASE_DIR, '../static')
 

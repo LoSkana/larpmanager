@@ -35,7 +35,7 @@ from larpmanager.tests.utils import fill_date, expect_normalized, get_modal_ifra
 pytestmark = pytest.mark.e2e
 
 
-def test_user_new_ticket_orga_bulk(pw_page: Any) -> None:
+def test_user_new_ticket(pw_page: Any) -> None:
     page, live_server, _ = pw_page
 
     login_orga(page, live_server)
@@ -44,9 +44,21 @@ def test_user_new_ticket_orga_bulk(pw_page: Any) -> None:
 
     new_ticket(live_server, page)
 
+
+def test_orga_bulk_warehouse(pw_page: Any) -> None:
+    page, live_server, _ = pw_page
+
+    login_orga(page, live_server)
+
     bulk_warehouse(live_server, page)
 
     bulk_warehouse2(live_server, page)
+
+
+def test_orga_bulk_writing(pw_page: Any) -> None:
+    page, live_server, _ = pw_page
+
+    login_orga(page, live_server)
 
     bulk_writing(live_server, page)
 

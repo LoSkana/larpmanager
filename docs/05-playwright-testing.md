@@ -458,14 +458,17 @@ def test_enable_character_feature(pw_page):
 
 **What it does:**
 - Runs all tests in `larpmanager/tests/playwright/`
-- Uses `$WORKERS` environment variable for parallel execution
-- Reruns failed tests up to 5 times with 2-second delay
+- Uses `$WORKERS` (or the first argument, default 4) for parallel execution, with `--dist worksteal`
+- Reruns failed tests up to 3 times with 1-second delay
+- Runs on the worker databases loaded by `scripts/create_dbs.sh` (`./scripts/clean_test.sh` or `./scripts/test.sh` prepare them)
 
 **Environment variable:**
 ```bash
 export WORKERS=4  # Number of parallel workers
 ./scripts/test_playwright.sh
 ```
+
+**Fast database reset:** the first test of each worker loads the fixtures (`init_db`) and copies the data in the `lm_test_snapshot` schema; every following test restores that snapshot in a few milliseconds. Each worker keeps a single browser, with a fresh context per test.
 
 ### Run Single Test File
 
@@ -985,7 +988,7 @@ assert download.path() is not None
 
 **Cause:** Previous test left data
 
-**Solution:** Database is automatically truncated between tests by `conftest.py:178-190`.
+**Solution:** Before each test, `conftest.py` restores the fixture data from the per-worker snapshot (`_reload_fixtures`).
 
 If issues persist:
 ```bash
