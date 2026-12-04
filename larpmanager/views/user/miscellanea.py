@@ -27,7 +27,7 @@ import jwt
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
-from django.http import Http404, HttpRequest, HttpResponse, HttpResponseForbidden, HttpResponseRedirect
+from django.http import FileResponse, Http404, HttpRequest, HttpResponse, HttpResponseForbidden, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
@@ -134,10 +134,10 @@ def user_help(request: HttpRequest, event_slug: str | None = None) -> HttpRespon
 
 
 @login_required
-def help_attachment(request: HttpRequest, attachment_uuid: str) -> HttpResponseRedirect:
+def help_attachment(request: HttpRequest, attachment_uuid: str) -> FileResponse:
     """Handle attachment download for help questions.
 
-    Validates user permissions and redirects to the attachment URL if authorized.
+    Validates user permissions and streams the attachment if authorized.
     Only the question owner or users with association role can access attachments.
 
     Args:
@@ -145,7 +145,7 @@ def help_attachment(request: HttpRequest, attachment_uuid: str) -> HttpResponseR
         attachment_uuid: UUID of the HelpQuestion to get attachment from
 
     Returns:
-        HttpResponseRedirect: Redirect to the attachment URL
+        FileResponse: The attachment as a download
 
     Raises:
         Http404: If HelpQuestion doesn't exist or user lacks permissions
@@ -162,8 +162,15 @@ def help_attachment(request: HttpRequest, attachment_uuid: str) -> HttpResponseR
         msg = "illegal access"
         raise Http404(msg)
 
-    # Redirect to attachment URL for authorized users
-    return redirect(hp.attachment.url)
+    # Stream the file to authorized users, as the media path itself is not public
+    try:
+        stream = hp.attachment.open("rb")
+    except FileNotFoundError as error:
+        raise Http404 from error
+    response = FileResponse(stream, as_attachment=True)
+    response["X-Content-Type-Options"] = "nosniff"
+    response["Cache-Control"] = "no-store"
+    return response
 
 
 def handout_ext(request: HttpRequest, event_slug: str, code: str) -> HttpResponse:

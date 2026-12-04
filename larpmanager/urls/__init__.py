@@ -18,15 +18,16 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 
+import re
 from typing import Any
 
 from django.conf import (
     settings as conf_settings,
 )
-from django.conf.urls.static import static
-from django.urls import path
+from django.urls import path, re_path
 
 from larpmanager.utils.publication.api import published_events
+from larpmanager.views.media import serve_media
 from larpmanager.views.user import event as views_ue
 
 from .event import urlpatterns as event_urls
@@ -36,19 +37,18 @@ from .orga import urlpatterns as orga_urls
 from .sitemap import urlpatterns as sitemap_urls
 from .user import urlpatterns as user_urls
 
-static_urls = static(
-    conf_settings.MEDIA_URL,
-    document_root=conf_settings.MEDIA_ROOT,
-)
+media_urls = [
+    re_path(rf"^{re.escape(conf_settings.MEDIA_URL.lstrip('/'))}(?P<path>.+)$", serve_media),
+]
 
 urlpatterns = (
-    sitemap_urls
+    media_urls
+    + sitemap_urls
     + user_urls
     + exe_urls
     + lm_urls
     + event_urls
     + orga_urls
-    + static_urls
     + [
         path(
             "api/v1/published-events/",

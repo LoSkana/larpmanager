@@ -67,37 +67,50 @@ docker exec -it larpmanager python manage.py createsuperuser
 
 > **Security recommendation**: It is strongly recommended to enable two-factor authentication (TOTP) for all superuser and staff accounts on the Django admin backend (`/admin/`). After your first login, go to **Home / OTP TOTP devices** in the admin panel and configure a TOTP device using an authenticator app (e.g. Google Authenticator, Authy, Bitwarden). Once a device is enrolled, the next admin login will require OTP verification.
 
-Go to `http://127.0.0.1:8264/admin/larpmanager/association/`, and create your Organization. Put as values only:
-- Name: you should get it;
-- URL identifier: put `def`;
-- Logo: an image;
-- Main mail: the main mail of the organization (duh)
+### HTTPS and media access
 
-Leave the other fields empty, and save.
+The Compose stack binds its HTTP backend to `127.0.0.1:8264`. For production, put a
+TLS-terminating reverse proxy in front of it and set `LARPMANAGER_ALLOWED_HOSTS` to
+the domains the proxy serves. The edge must redirect HTTP to HTTPS and preserve
+the public Host header. Keep the backend restricted to the proxy.
 
-Now expose the port 8264 (we wanted a fancy one) to your reverse proxy of choice for public access. Example configuration for nginx, place this code in `/etc/nginx/sites-available/example.com`:
+If the edge is another Nginx, add the following to its HTTPS server block. Define
+the query-free log format in its `http` block so cross-domain login tokens do not
+appear in access logs:
 
+```nginx
+log_format larpmanager '$remote_addr [$time_local] "$request_method $uri $server_protocol" $status';
 ```
-server {
-    listen 80;
-    server_name example.com;
 
-    location / {
-        proxy_pass http://localhost:8264;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-    }
+```nginx
+access_log /var/log/nginx/larpmanager.log larpmanager;
+location / {
+    proxy_pass http://127.0.0.1:8264;
+    proxy_set_header Host $http_host;
+    proxy_set_header X-Real-IP $remote_addr;
 }
 ```
 
-Now create the symlink:
+Set `LARPMANAGER_TRUSTED_PROXY` to the address of that proxy as seen from the
+container (often the Docker bridge gateway for a host proxy). The default,
+`172.16.0.0/12`, covers the default Docker bridge networks; narrow it to that
+address or a dedicated proxy network. The edge must overwrite `X-Real-IP`.
+If the edge uses other logging or tracing, omit query strings there as well.
 
-```
-ln -s /etc/nginx/sites-available/example.com /etc/nginx/sites-enabled/
-nginx -t && systemctl reload nginx
-```
+For loopback-only setup, set `LARPMANAGER_PROXY_SCHEME=http` and use
+`http://127.0.0.1:8264`. Restore `https` before exposing the service through the
+TLS proxy. Open `/admin/larpmanager/association/` and create the organization with
+its name, URL identifier `def`, logo and main email.
 
-Now you're ready for liftoff!
+On upgrades, merge changes from `main/settings/prod_example.py` into any existing
+`main/settings/prod.py`. The bundled Nginx forwards private media to Django for
+authorization. Custom media servers must also forward `/media/request/`,
+`/media/document/`, `/media/wire/`, `/media/invoice/`, `/media/invoice_outflow/`
+and `/media/contract/gdpr/` to Django, and block direct access to
+`/media/attachment/`, `/media/bkp/`, `/media/onetime_content/`, `/media/receipts/`,
+`/media/tmp_restore/`, `/media/volunteer_registry/` and `/media/pdf/members/`.
+Existing files and links keep their paths.
+
 
 ---
 
@@ -220,45 +233,15 @@ Once the stack is running, open a console into the app container:
 python manage.py createsuperuser
 ```
 
-3. Browse to `http://your-server-ip:8264/admin/larpmanager/association/` and create your organization (Name, URL identifier `def`, Logo, Main mail -- leave everything else empty).
+3. Follow [HTTPS and media access](#https-and-media-access), then open
+   `/admin/larpmanager/association/` on the configured host to create the organization.
 
 ### Verify everything is working
 
-- **App responds**: browse to `http://your-server-ip:8264/` -- you should see the LarpManager login page
-- **Admin works**: browse to `http://your-server-ip:8264/admin/` and log in with the superuser you created
-- **Static files load**: CSS and images render correctly (served by nginx via the `static_data` volume)
-- **Media uploads work**: upload a logo in the association admin; it should save without errors
-
-### Expose on a specific IP or change the port
-
-By default nginx binds port 8264 on all interfaces (`0.0.0.0`). To restrict to a specific IP, edit the `nginx` ports line in the stack editor:
-
-```yaml
-nginx:
-  ports:
-    - "192.168.1.50:8264:80"   # only this IP accepts connections
-```
-
-Replace `192.168.1.50` with your server's LAN or public IP. To use a different host port, change the first number (e.g. `"80:80"`).
-
-### Use a reverse proxy for a domain name
-
-To serve on a domain with standard ports (80/443), run a reverse proxy as a separate Portainer stack (nginx, Traefik, Caddy, etc.). Example minimal nginx config:
-
-```nginx
-server {
-    listen 80;
-    server_name example.com;
-
-    location / {
-        proxy_pass http://localhost:8264;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-    }
-}
-```
-
-With this in place, remove the `ports` section from the `nginx` service in the LarpManager stack so it is no longer exposed directly.
+- Open the login page and the admin panel through your HTTPS proxy.
+- Upload a logo to check that public media loads.
+- Verify that a membership document is available to its owner or an authorized
+  membership administrator and that a signed-out request cannot download it.
 
 ### Day-to-day operations via Portainer
 

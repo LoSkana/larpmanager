@@ -1,0 +1,33 @@
+# Do not include query strings (which can carry login tokens) in access logs.
+log_format larpmanager '$remote_addr - $remote_user [$time_local] "$request_method $uri $server_protocol" $status $body_bytes_sent';
+
+server {
+    listen 80;
+    access_log /var/log/nginx/access.log larpmanager;
+
+    set_real_ip_from ${LARPMANAGER_TRUSTED_PROXY};
+    real_ip_header X-Real-IP;
+
+    location /static/ {
+        alias /code/static/;
+        access_log off;
+    }
+
+    location ~ ^/media/(attachment|bkp|onetime_content|receipts|tmp_restore|volunteer_registry|pdf/members)(/|$) {
+        return 404;
+    }
+
+    location ~ ^/media/(?!(?:request|document|wire|invoice|invoice_outflow|contract/gdpr)(?:/|$)) {
+        root /code;
+        access_log off;
+    }
+
+    location / {
+        proxy_pass http://main:8264;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Host "";
+        proxy_set_header X-Forwarded-Proto ${LARPMANAGER_PROXY_SCHEME};
+    }
+}

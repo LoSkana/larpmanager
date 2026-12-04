@@ -28,15 +28,19 @@ services:
     environment:
       - DOCKER=true
       - env=prod
+      - LARPMANAGER_PROXY_SCHEME=${LARPMANAGER_PROXY_SCHEME:-https}
 
   nginx:
     image: nginx:alpine
     ports:
-      - "8264:80"
+      - "127.0.0.1:8264:80"
+    environment:
+      LARPMANAGER_PROXY_SCHEME: ${LARPMANAGER_PROXY_SCHEME:-https}
+      LARPMANAGER_TRUSTED_PROXY: ${LARPMANAGER_TRUSTED_PROXY:-172.16.0.0/12}
     volumes:
-      - ./scripts/default.conf:/etc/nginx/conf.d/default.conf
-      - media_data:/code/media
-      - static_data:/code/static
+      - ./scripts/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - media_data:/code/media:ro
+      - static_data:/code/static:ro
     depends_on:
       - main
 

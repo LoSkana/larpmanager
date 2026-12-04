@@ -41,10 +41,8 @@ from larpmanager.views.manage import _get_registration_status_code
 
 def get_client_ip(request: HttpRequest) -> str:
     """Extract the client IP address from the HTTP request."""
-    x_forwarded_for_header = request.META.get("HTTP_X_FORWARDED_FOR")
-    # X-Forwarded-For may contain multiple IPs (client, proxy1, proxy2...)
-    # The first IP is the original client, otherwise use REMOTE_ADDR for direct connections
-    return x_forwarded_for_header.split(",")[0] if x_forwarded_for_header else request.META.get("REMOTE_ADDR")
+    ip_header = getattr(settings, "RATELIMIT_IP_META_KEY", "REMOTE_ADDR")
+    return request.META.get(ip_header) or request.META.get("REMOTE_ADDR", "")
 
 
 def log_api_access(api_key: PublisherApiKey, request: HttpRequest, response_status: int, events_count: int = 0) -> None:
