@@ -35,6 +35,7 @@ from larpmanager.cache.permission import (
     get_event_permission_feature,
 )
 from larpmanager.cache.role import get_cache_association_role, get_cache_event_role
+from larpmanager.cache.sidebar_usage import set_sidebar_recent
 from larpmanager.models.access import EventPermission
 from larpmanager.utils.auth.admin import get_allowed_managed, is_allowed_managed, is_lm_admin
 from larpmanager.utils.core.exceptions import UserPermissionError
@@ -191,6 +192,7 @@ def get_index_association_permissions(
         "association",
         has_default=is_admin,
     )
+    set_sidebar_recent(context, "association", context["association_pms"])
 
 
 def get_event_roles(request: HttpRequest, context: dict, slug: str) -> tuple[bool, dict[str, int], list[str]]:
@@ -323,6 +325,7 @@ def get_index_event_permissions(
     context["event_pms"] = get_index_permissions(
         context, event_features, user_event_permissions, "event", has_default=is_organizer
     )
+    set_sidebar_recent(context, "event", context["event_pms"])
 
 
 def check_managed(context: dict, permission: str, *, is_association: bool = True) -> bool:

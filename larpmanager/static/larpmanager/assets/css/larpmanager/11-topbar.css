@@ -565,6 +565,14 @@
   background: rgba(var(--pri-rgb), 0.08);
 }
 
+.tv22-help ul li.tv22-help-role {
+  padding: 0.5em 1em;
+  margin-bottom: 0.3em;
+  border-bottom: 1px solid rgba(var(--pri-rgb), 0.2);
+  font-style: italic;
+  opacity: 0.8;
+}
+
 @media (max-width: 840px) {
   .tv22-help ul {
     position: static;

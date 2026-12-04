@@ -1090,6 +1090,7 @@ function show_sidebar_active() {
     var bestMatch = null;
     var bestLen = -1;
 
+    // on equal match the first link wins, so recent links take precedence over the normal ones
     $('.sidebar-link').each(function() {
       var linkHref = $(this).attr('href').replace(/\/$/, '');
       var safeHref = linkHref.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

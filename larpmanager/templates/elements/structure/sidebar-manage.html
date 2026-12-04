@@ -134,6 +134,7 @@
                                 </span>
                             {% endif %}
                         </div>
+                        {% include "elements/structure/sidebar-recent.html" with recent=event_recent %}
                         {% for mod, list in event_pms.items %}
                             {% if list %}
                                 <div class="sidebar-section">
@@ -141,7 +142,7 @@
                                         {% if not ap.hidden %}
                                             <span class="sidebar-link-wrap">
                                                 <a id="{{ ap.slug }}"
-                                                   class="sidebar-link{% if sidebar_active == ap.slug %} select{% endif %}"
+                                                   class="sidebar-link{% if sidebar_active == ap.slug and ap.slug not in event_recent_slugs %} select{% endif %}"
                                                    href="{% url ap.slug run.get_slug %}"
                                                    title="{% trans ap.name %}">
                                                     <i class="fa-solid fa-{{ ap.icon }}"></i>
@@ -175,6 +176,7 @@
                                 </span>
                             {% endif %}
                         </div>
+                        {% include "elements/structure/sidebar-recent.html" with recent=association_recent %}
                         {% for mod, list in association_pms.items %}
                             {% if list %}
                                 <div class="sidebar-section">
@@ -182,7 +184,7 @@
                                         {% if not ap.hidden %}
                                             <span class="sidebar-link-wrap">
                                                 <a id="{{ ap.slug }}"
-                                                   class="sidebar-link{% if sidebar_active == ap.slug %} select{% endif %}"
+                                                   class="sidebar-link{% if sidebar_active == ap.slug and ap.slug not in association_recent_slugs %} select{% endif %}"
                                                    href="{% url ap.slug %}"
                                                    title="{% trans ap.name %}">
                                                     <i class="fa-solid fa-{{ ap.icon }}"></i>
@@ -198,7 +200,7 @@
                             {% endif %}
                         {% endfor %}
                     {% endif %}
-                    {% if not association.demo %}
+                    {% if not association.demo and eff_ver < 22 %}
                         <hr />
                         {% if role_names and not association.lite_mode %}
                             <div class="roles">

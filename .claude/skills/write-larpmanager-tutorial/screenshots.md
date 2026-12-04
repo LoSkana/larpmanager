@@ -46,7 +46,7 @@ before them names the field instead):
 | 3 | Manage, topbar | User / Admin switch |
 | 4 | `manage/` | Sidebar: Home, Dashboard, Preferences, Organization, Roles, Configuration, Features, Events |
 | 5 | `manage/`, mobile viewport | Mobile bar: menu button, org name, context button |
-| 6 | `manage/` | Sidebar bottom links: Discord, Guides, Tutorials |
+| 6 | `manage/`, topbar | Help menu open: role, search, tutorials, guides, key concepts, tour, Discord |
 
 ## 10 player-information
 

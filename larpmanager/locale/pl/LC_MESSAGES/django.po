@@ -728,6 +728,9 @@ msgstr "Kwoty"
 msgid "Reason"
 msgstr "Powód"
 
+msgid "Recent"
+msgstr "Ostatnie"
+
 msgid "Refund"
 msgstr "Zwrot kosztów"
 
@@ -1532,6 +1535,9 @@ msgstr "Algorytm"
 
 msgid "Assigned:"
 msgstr "Przypisany:"
+
+msgid "Assistant"
+msgstr "Asystent"
 
 msgid "Attending"
 msgstr "Uczestnik"
@@ -2659,6 +2665,9 @@ msgstr "Prezentacja"
 msgid "Questions WS"
 msgstr "Pytania WS"
 
+msgid "Recent pages"
+msgstr "Ostatnie strony"
+
 msgid "Redirect URL"
 msgstr "URL przekierowania"
 
@@ -2802,9 +2811,6 @@ msgstr "Tryb zaawansowany"
 
 msgid "Age selection"
 msgstr "Wybór wieku"
-
-msgid "All tutorials"
-msgstr "Wszystkie samouczki"
 
 msgid "Apply Upgrade"
 msgstr "Zastosuj aktualizację"
@@ -11369,6 +11375,12 @@ msgid ""
 msgstr ""
 "Jeśli włączone, flaga jest resetowana co rok kalendarzowy, zamiast "
 "pozostawać na stałe"
+
+msgid ""
+"If enabled, the pages you use most are also shown at the top of the sidebar."
+msgstr ""
+"Jeśli włączone, najczęściej używane przez ciebie strony są też wyświetlane "
+"na górze paska bocznego."
 
 msgid ""
 "If selected, the sidebar shows a link to view all of a user's registrations."

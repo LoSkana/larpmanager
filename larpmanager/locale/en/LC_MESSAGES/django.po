@@ -957,6 +957,13 @@ msgid ""
 "these settings override the organization defaults for your account only"
 msgstr ""
 
+msgid "Recent pages"
+msgstr ""
+
+msgid ""
+"If enabled, the pages you use most are also shown at the top of the sidebar."
+msgstr ""
+
 msgid "Personal theme preference, overrides the event and organization theme."
 msgstr ""
 
@@ -6730,10 +6737,16 @@ msgstr ""
 msgid "Reset"
 msgstr ""
 
-msgid "Ask a question"
+msgid "Role:"
 msgstr ""
 
-msgid "All tutorials"
+msgid "Assistant"
+msgstr ""
+
+msgid "Tutorials"
+msgstr ""
+
+msgid "Guides"
 msgstr ""
 
 msgid "Key concepts"
@@ -6793,10 +6806,7 @@ msgstr ""
 msgid "Access the organization dashboard"
 msgstr ""
 
-msgid "Role:"
-msgstr ""
-
-msgid "Tutorials"
+msgid "Recent"
 msgstr ""
 
 msgid "Hi"
@@ -8821,6 +8831,9 @@ msgid "Sent"
 msgstr ""
 
 msgid "Redeemed"
+msgstr ""
+
+msgid "Ask a question"
 msgstr ""
 
 msgid "Ask anything about LarpManager, e.g. how do I open registrations?"
@@ -11335,9 +11348,6 @@ msgstr ""
 msgid ""
 "A short video guide that shows every step, from your first event to your "
 "first participant"
-msgstr ""
-
-msgid "Guides"
 msgstr ""
 
 msgid "We suggest watching all the videos in the \\"

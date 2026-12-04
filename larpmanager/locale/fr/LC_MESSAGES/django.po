@@ -728,6 +728,9 @@ msgstr "Quotas"
 msgid "Reason"
 msgstr "Raison"
 
+msgid "Recent"
+msgstr "Récents"
+
 msgid "Refund"
 msgstr "Remboursement"
 
@@ -1532,6 +1535,9 @@ msgstr "Algorithme"
 
 msgid "Assigned:"
 msgstr "Attribué:"
+
+msgid "Assistant"
+msgstr "Assistant"
 
 msgid "Attending"
 msgstr "Participant"
@@ -2659,6 +2665,9 @@ msgstr "Présentation"
 msgid "Questions WS"
 msgstr "Questions WS"
 
+msgid "Recent pages"
+msgstr "Pages récentes"
+
 msgid "Redirect URL"
 msgstr "URL de redirection"
 
@@ -2802,9 +2811,6 @@ msgstr "Mode avancé"
 
 msgid "Age selection"
 msgstr "Sélection de l'âge"
-
-msgid "All tutorials"
-msgstr "Tous les tutoriels"
 
 msgid "Apply Upgrade"
 msgstr "Appliquer la mise à niveau"
@@ -11618,6 +11624,12 @@ msgid ""
 msgstr ""
 "Si activé, l'indicateur se réinitialise chaque année civile au lieu de "
 "rester permanent"
+
+msgid ""
+"If enabled, the pages you use most are also shown at the top of the sidebar."
+msgstr ""
+"Si activé, les pages que tu utilises le plus s'affichent aussi en haut de la"
+" barre latérale."
 
 msgid ""
 "If selected, the sidebar shows a link to view all of a user's registrations."
