@@ -1547,6 +1547,8 @@ def pre_softdelete_registration(sender: type, instance: Registration, **kwargs: 
     """Send email notification before a registration is soft deleted."""
     if is_clone_active():
         return
+    if getattr(instance, "skip_deletion_email", False):
+        return
     if instance.pending:
         send_registration_request_rejected_email(instance)
         return

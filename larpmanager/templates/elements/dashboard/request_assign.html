@@ -1,0 +1,37 @@
+{% extends "utils.html" %}
+{% load i18n %}
+{% block body_class %}
+    {% if frame %}floating_iframe outer_delete{% endif %}
+{% endblock body_class %}
+{% block title %}
+    {% trans "Confirm" %}
+{% endblock title %}
+{% block info %}
+    {% if not frame %}{{ block.super }}{% endif %}
+{% endblock info %}
+{% block content %}
+    <form method="post">
+        {% csrf_token %}
+        {% if frame %}<input type="hidden" name="frame" value="1">{% endif %}
+        <div class="form_container{% if frame %} auto_resize{% endif %}">
+            <p class="delete-confirm-message">
+                {% blocktrans with name=el_name|truncatechars:50 %}Approve {{ name }} for:{% endblocktrans %}
+            </p>
+            {{ form.runs.errors }}
+            {{ form.runs }}
+            <div class="form-actions">
+                <input type="submit" value="{% trans "Confirm" %}" class="btn-save">
+                {% if not frame %}
+                    <a href="{% url 'orga_registration_requests' run.get_slug %}"
+                       class="btn-cancel">{% trans "Cancel" %}</a>
+                {% endif %}
+            </div>
+        </div>
+    </form>
+{% endblock content %}
+{% block js %}
+    {{ block.super }}
+    {% if frame %}
+        {% include "elements/helpers/iframe_resize.js" %}
+    {% endif %}
+{% endblock js %}

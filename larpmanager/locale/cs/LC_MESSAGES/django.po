@@ -2127,6 +2127,9 @@ msgstr "Příplatky"
 msgid "Text color"
 msgstr "Barva textu"
 
+msgid "This event"
+msgstr "Tato akce"
+
 msgid "Title font"
 msgstr "Font titulků"
 
@@ -4891,6 +4894,9 @@ msgstr "Odstranit z přidělení XP"
 msgid "Require registration"
 msgstr "Vyžadovat registraci"
 
+msgid "Select a valid event"
+msgstr "Vyber platnou událost"
+
 msgid "Select the new event"
 msgstr "Vyber novou událost"
 
@@ -4949,6 +4955,10 @@ msgstr "Podrobnosti o ubytování"
 
 msgid "Annual membership fee"
 msgstr "Roční členský poplatek"
+
+#, python-format
+msgid "Approve %(name)s for:"
+msgstr "Schválit %(name)s pro:"
 
 msgid "Approve reimbursement"
 msgstr "Schválit vrácení peněz"
@@ -5752,6 +5762,9 @@ msgstr "Možnosti registračního formuláře"
 msgid "Request sent for approval"
 msgstr "Žádost zaslaná ke schválení"
 
+msgid "Select at least one event"
+msgstr "Vyberte alespoň jednu akci"
+
 msgid "Set assigned staff member"
 msgstr "Nastav přiděleného zaměstnance"
 
@@ -5886,6 +5899,9 @@ msgstr "Vyber jednu nebo více možností"
 
 msgid "Short name - international"
 msgstr "Krátký název - mezinárodní"
+
+msgid "Signup requests handled by"
+msgstr "Žádosti o registraci zpracovává"
 
 msgid "The collection is growing!"
 msgstr "Sbírka roste!"
@@ -8094,6 +8110,9 @@ msgstr "Organizace, do které tento překlad patří"
 msgid "This page lets you add or edit a pool label."
 msgstr "Tato stránka ti umožňuje přidat nebo upravit štítek poolu."
 
+msgid "This signup request has already been handled"
+msgstr "Tato žádost o registraci již byla vyřízena"
+
 msgid "Total of expenses submitted by collaborators"
 msgstr "Součet výdajů odeslaných spolupracovníky"
 
@@ -8253,6 +8272,10 @@ msgstr "Klikni na postavu a přidáš ji do preferencí"
 msgid "Complete the checklist to unlock all features:"
 msgstr "Dokončením kontrolního seznamu odemkneš všechny funkce platformy:"
 
+#, python-format
+msgid "Enable the approval process in %(event)s first"
+msgstr "Nejprve povolte schvalovací proces v %(event)s"
+
 msgid "Font file (TTF) applied to all the other text."
 msgstr "Soubor s fontem (TTF) použitý pro všechen ostatní text."
 
@@ -8406,6 +8429,9 @@ msgstr "Odeslat tento e-mail všem vybraným příjemcům?"
 
 msgid "Shows the calculated tax amount on each payment"
 msgstr "Zobrazuje vypočtenou částku daně u každé platby"
+
+msgid "Signup requests for this event are not open yet"
+msgstr "Žádosti o přihlášení na tuto akci zatím nejsou otevřené"
 
 msgid "Something went wrong in the account activation:"
 msgstr "Něco se pokazilo při aktivaci účtu:"
@@ -9274,6 +9300,11 @@ msgstr "Uživatel potvrdil svou registraci na tuto akci."
 
 msgid "The value has changed: the expense must be approved again"
 msgstr "Hodnota se změnila: výdaj musí být znovu schválen"
+
+#, python-format
+msgid "This event also handles the signup requests of %(events)s"
+msgstr ""
+"Tato akce zpracovává také žádosti o registraci na tyto akce: %(events)s"
 
 msgid "This will remove you from this organization's newsletter."
 msgstr "Tím budeš odstraněn(a) ze zpravodaje této organizace."
@@ -12527,6 +12558,13 @@ msgstr ""
 "Uprav chování každé aktivované funkce změnou jejích konfiguračních parametrů"
 
 msgid ""
+"Great news! Your request has been approved. You can now complete your "
+"registration for:"
+msgstr ""
+"Skvělá zpráva! Vaše žádost byla schválena. Nyní můžete dokončit registraci "
+"na:"
+
+msgid ""
 "If enabled, allows an option to be visible only to participants with a "
 "selected ticket."
 msgstr ""
@@ -12984,6 +13022,14 @@ msgid ""
 msgstr ""
 "Tajný klíč použitý k podepsání tokenu JWT pro SSO ověření s externí "
 "aplikací."
+
+#, python-format
+msgid ""
+"Signup requests for this event are handled by <a "
+"href=\"%(requests_owner_url)s\">%(name)s</a>"
+msgstr ""
+"Žádosti o registraci na tuto akci vyřizují <a "
+"href=\"%(requests_owner_url)s\">%(name)s</a>"
 
 msgid ""
 "The event is sold out, but you can join the waiting list to be notified if a"
@@ -13510,6 +13556,14 @@ msgstr ""
 "Před potvrzením uložení si zkontroluj změny množství, které budou aplikovány"
 " na skladové zásoby"
 
+#, python-format
+msgid ""
+"This event handles the signup requests of %(events)s, so it cannot send its "
+"own to another event"
+msgstr ""
+"Tato akce zpracovává žádosti o registraci na %(events)s, a proto nemůže "
+"odesílat vlastní žádosti na jinou akci"
+
 msgid ""
 "Track the progress of the printable character sheet ZIP bundle being "
 "generated in the background"
@@ -13632,6 +13686,14 @@ msgid ""
 msgstr ""
 "Množství na skladě byla úspěšně zaúčtována: %(updated)s položek "
 "aktualizováno, %(deleted)s položek smazáno"
+
+#, python-format
+msgid ""
+"You already have a registration for %(event)s. To join %(other)s as well, "
+"contact the organizers."
+msgstr ""
+"Na %(event)s jste již zaregistrováni. Chcete-li se zúčastnit i %(other)s, "
+"obraťte se na organizátory."
 
 msgid ""
 "You can optionally add columns for the registration questions, allowed "
@@ -14081,6 +14143,14 @@ msgid ""
 msgstr ""
 "Typ slevy: standardní, hraj znovu (k dispozici pouze těm, kteří už tuto akci"
 " hráli)"
+
+#, python-format
+msgid ""
+"This signup request covers %(events)s. When approving it, the organizers "
+"choose which of them you join."
+msgstr ""
+"Tato žádost o registraci se týká těchto akcí: %(events)s. Při jejím "
+"schválení organizátoři vyberou, kterých z nich se zúčastníte."
 
 msgid ""
 "Enable or disable features for this event and all its runs; click a feature "
@@ -16016,6 +16086,15 @@ msgid ""
 msgstr ""
 "Pokud je zapnuto, nová událost přidaná do kampaně převezme vzhled (motiv, "
 "barvy, obrázky, písma a vlastní CSS) nejnovější události kampaně."
+
+msgid ""
+"If set, players send their signup request to the selected event instead of "
+"this one; its organizers choose which events to admit them to when they "
+"approve it."
+msgstr ""
+"Je-li tato možnost nastavena, hráči zasílají svou přihlášku na vybranou akci"
+" namísto této; její organizátoři při schvalování rozhodnou, na které akce je"
+" přijmou."
 
 msgid ""
 "If we do not hear from you, we will assume you are no longer interested in "

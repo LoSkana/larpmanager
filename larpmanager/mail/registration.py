@@ -54,11 +54,14 @@ from larpmanager.utils.core.headers import get_association_url, hdr, hdr_run
 from larpmanager.utils.larpmanager.tasks import background_auto, my_send_mail
 from larpmanager.utils.registrations.characters import get_character_full_options_message
 from larpmanager.utils.registrations.context import get_checkin_qr_path
+from larpmanager.utils.registrations.shared_requests import get_request_run_names
 
 if TYPE_CHECKING:
     from django.http import HttpRequest
 
+    from larpmanager.models.event import Run
     from larpmanager.models.form import WritingOption
+    from larpmanager.models.member import Member
 
 logger = logging.getLogger(__name__)
 
@@ -470,6 +473,11 @@ def send_registration_deletion_email(instance: Registration) -> None:
             )
 
 
+def _get_request_events(instance: Registration, context: dict) -> str:
+    """Return the names of the runs a signup request is for: its own, and the ones it can be approved into."""
+    return get_request_run_names(instance.run, context=context) or str(instance.run)
+
+
 def send_registration_request_received_email(instance: Registration) -> None:
     """Send confirmation that a signup approval request was received, and notify organizers.
 
@@ -477,14 +485,13 @@ def send_registration_request_received_email(instance: Registration) -> None:
         instance: Pending Registration instance created from the request form.
 
     """
-    email_context = {"event": instance.run, "user": instance.member}
     context: dict = {}
+    events = _get_request_events(instance, context)
     activate(instance.member.language)
-    email_subject = hdr_run(instance.run_id) + _("Registration request received for %(event)s") % email_context
-    email_body = (
-        _("Hello! We have received your request to register for <b>%(event)s</b>. An organizer will review it shortly.")
-        % email_context
-    )
+    email_subject = hdr_run(instance.run_id) + _("Registration request received for %(event)s") % {"event": events}
+    email_body = _(
+        "Hello! We have received your request to register for <b>%(event)s</b>. An organizer will review it shortly."
+    ) % {"event": escape(events)}
 
     custom_message = get_event_text(
         get_run_event_id(instance.run_id, context=context),
@@ -514,15 +521,40 @@ def send_registration_request_accepted_email(instance: Registration) -> None:
         instance: Registration instance whose request was just approved (pending set to False).
 
     """
-    email_context = {"event": instance.run, "user": instance.member}
-    activate(instance.member.language)
-    email_subject = hdr_run(instance.run_id) + _("Registration request approved for %(event)s") % email_context
-    email_body = _("Great news! Your request to register for <b>%(event)s</b> has been approved.") % email_context
+    send_registration_request_assigned_email(instance.member, [instance.run])
 
-    register_url = get_association_url(instance.run.get_slug() + "/register", get_run_association_id(instance.run_id))
-    email_body += "<br /><br />" + _("Please <a href='%(url)s'>complete your registration</a>.") % {"url": register_url}
 
-    my_send_mail(email_subject, email_body, instance.member, instance.run)
+def send_registration_request_assigned_email(member: Member, runs: list[Run]) -> None:
+    """Send email to the player when their signup request is approved into some runs, with the links to register.
+
+    A single run gets the same email as a request approved by its own event.
+
+    Args:
+        member: Member who sent the request.
+        runs: Runs where the request was approved, at least one.
+
+    """
+    with override(member.language):
+        run_names = ", ".join(str(run) for run in runs)
+        email_subject = hdr_run(runs[0].id) + _("Registration request approved for %(event)s") % {"event": run_names}
+        register_urls = [
+            get_association_url(run.get_slug() + "/register", get_run_association_id(run.id)) for run in runs
+        ]
+        if len(runs) == 1:
+            email_body = _("Great news! Your request to register for <b>%(event)s</b> has been approved.") % {
+                "event": escape(runs[0])
+            }
+            email_body += "<br /><br />" + _("Please <a href='%(url)s'>complete your registration</a>.") % {
+                "url": register_urls[0]
+            }
+        else:
+            email_body = str(
+                _("Great news! Your request has been approved. You can now complete your registration for:")
+            )
+            for run, register_url in zip(runs, register_urls, strict=True):
+                email_body += f"<br /><br /><a href='{register_url}'>{escape(run)}</a>"
+
+        my_send_mail(email_subject, email_body, member, runs[0])
 
 
 def send_registration_request_rejected_email(instance: Registration) -> None:
@@ -532,13 +564,12 @@ def send_registration_request_rejected_email(instance: Registration) -> None:
         instance: Pending Registration instance about to be soft-deleted.
 
     """
-    email_context = {"event": instance.run, "user": instance.member}
+    events = _get_request_events(instance, {})
     activate(instance.member.language)
-    email_subject = hdr_run(instance.run_id) + _("Registration request declined for %(event)s") % email_context
-    email_body = (
-        _("We regret to inform you that your request to register for <b>%(event)s</b> was not accepted.")
-        % email_context
-    )
+    email_subject = hdr_run(instance.run_id) + _("Registration request declined for %(event)s") % {"event": events}
+    email_body = _("We regret to inform you that your request to register for <b>%(event)s</b> was not accepted.") % {
+        "event": escape(events)
+    }
     my_send_mail(email_subject, email_body, instance.member, instance.run)
 
 

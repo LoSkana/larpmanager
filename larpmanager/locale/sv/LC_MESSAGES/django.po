@@ -2127,6 +2127,9 @@ msgstr "Tilläggsavgifter"
 msgid "Text color"
 msgstr "Textfärg"
 
+msgid "This event"
+msgstr "Detta evenemang"
+
 msgid "Title font"
 msgstr "Rubrikteckensnitt"
 
@@ -4891,6 +4894,9 @@ msgstr "Ta bort från XP-tilldelning"
 msgid "Require registration"
 msgstr "Kräv registrering"
 
+msgid "Select a valid event"
+msgstr "Välj ett giltigt evenemang"
+
 msgid "Select the new event"
 msgstr "Välj det nya evenemanget"
 
@@ -4949,6 +4955,10 @@ msgstr "Information om boende"
 
 msgid "Annual membership fee"
 msgstr "Årlig medlemsavgift"
+
+#, python-format
+msgid "Approve %(name)s for:"
+msgstr "Godkänn %(name)s för:"
 
 msgid "Approve reimbursement"
 msgstr "Godkänna återbetalning"
@@ -5752,6 +5762,9 @@ msgstr "Alternativ för registreringsformulär"
 msgid "Request sent for approval"
 msgstr "Begäran skickad för godkännande"
 
+msgid "Select at least one event"
+msgstr "Välj minst ett evenemang"
+
 msgid "Set assigned staff member"
 msgstr "Ställ in tilldelad personal"
 
@@ -5886,6 +5899,9 @@ msgstr "Välj ett eller flera alternativ"
 
 msgid "Short name - international"
 msgstr "Kort namn - internationellt"
+
+msgid "Signup requests handled by"
+msgstr "Anmälningsförfrågningar hanteras av"
 
 msgid "The collection is growing!"
 msgstr "Insamlingen växer!"
@@ -8093,6 +8109,9 @@ msgstr "Den organisation som denna översättning tillhör"
 msgid "This page lets you add or edit a pool label."
 msgstr "På den här sidan kan du lägga till eller redigera en pooletikett."
 
+msgid "This signup request has already been handled"
+msgstr "Denna anmälningsförfrågan har redan behandlats"
+
 msgid "Total of expenses submitted by collaborators"
 msgstr "Summa av utgifter som skickats in av medarbetare"
 
@@ -8252,6 +8271,10 @@ msgstr "Klicka på en karaktär för att lägga till den i preferenserna"
 msgid "Complete the checklist to unlock all features:"
 msgstr "Slutför checklistan för att låsa upp alla plattformsfunktioner:"
 
+#, python-format
+msgid "Enable the approval process in %(event)s first"
+msgstr "Aktivera först godkännandeprocessen i %(event)s"
+
 msgid "Font file (TTF) applied to all the other text."
 msgstr "Teckensnittsfil (TTF) som anvands for all ovrig text."
 
@@ -8406,6 +8429,9 @@ msgstr "Skicka det här mejlet till alla valda mottagare?"
 
 msgid "Shows the calculated tax amount on each payment"
 msgstr "Visar det beräknade skattebeloppet för varje betalning"
+
+msgid "Signup requests for this event are not open yet"
+msgstr "Anmälningsförfrågningar för det här eventet är inte öppna än"
 
 msgid "Something went wrong in the account activation:"
 msgstr "Något gick fel vid aktiveringen av kontot:"
@@ -9278,6 +9304,11 @@ msgstr "Användaren har bekräftat sin anmälan till detta evenemang."
 
 msgid "The value has changed: the expense must be approved again"
 msgstr "Värdet har ändrats: utgiften måste godkännas igen"
+
+#, python-format
+msgid "This event also handles the signup requests of %(events)s"
+msgstr ""
+"Detta evenemang hanterar även anmälningsförfrågningarna för %(events)s"
 
 msgid "This will remove you from this organization's newsletter."
 msgstr "Detta kommer att ta bort dig från denna organisations nyhetsbrev."
@@ -12706,6 +12737,13 @@ msgstr ""
 "inställningar"
 
 msgid ""
+"Great news! Your request has been approved. You can now complete your "
+"registration for:"
+msgstr ""
+"Fantastiska nyheter! Din ansökan har godkänts. Du kan nu slutföra din "
+"registrering för:"
+
+msgid ""
 "If enabled, allows an option to be visible only to participants with a "
 "selected ticket."
 msgstr ""
@@ -13169,6 +13207,14 @@ msgid ""
 msgstr ""
 "Hemlig nyckel som används för att signera JWT-token för SSO-autentisering "
 "med den externa applikationen."
+
+#, python-format
+msgid ""
+"Signup requests for this event are handled by <a "
+"href=\"%(requests_owner_url)s\">%(name)s</a>"
+msgstr ""
+"Anmälningar till detta evenemang hanteras av <a "
+"href=\"%(requests_owner_url)s\">%(name)s</a>"
 
 msgid ""
 "The event is sold out, but you can join the waiting list to be notified if a"
@@ -13703,6 +13749,14 @@ msgstr ""
 "Granska de kvantitetsändringar som kommer att tillämpas på lagerbeståndet "
 "innan du bekräftar ändringarna"
 
+#, python-format
+msgid ""
+"This event handles the signup requests of %(events)s, so it cannot send its "
+"own to another event"
+msgstr ""
+"Detta evenemang hanterar anmälningsförfrågningarna för %(events)s, så det "
+"kan inte skicka sina egna till ett annat evenemang"
+
 msgid ""
 "Track the progress of the printable character sheet ZIP bundle being "
 "generated in the background"
@@ -13825,6 +13879,14 @@ msgid ""
 msgstr ""
 "Lagerkvantiteter har registrerats: %(updated)s artiklar har uppdaterats, "
 "%(deleted)s artiklar har raderats"
+
+#, python-format
+msgid ""
+"You already have a registration for %(event)s. To join %(other)s as well, "
+"contact the organizers."
+msgstr ""
+"Du är redan anmäld till %(event)s. Om du även vill delta i %(other)s, "
+"kontakta arrangörerna."
 
 msgid ""
 "You can optionally add columns for the registration questions, allowed "
@@ -14277,6 +14339,14 @@ msgid ""
 msgstr ""
 "Typ av rabatt: standard, spela igen (endast tillgänglig för dig som redan "
 "har spelat detta event)"
+
+#, python-format
+msgid ""
+"This signup request covers %(events)s. When approving it, the organizers "
+"choose which of them you join."
+msgstr ""
+"Denna anmälningsförfrågan gäller %(events)s. När arrangörerna godkänner den "
+"väljer de vilka av dessa evenemang du ska delta i."
 
 msgid ""
 "Enable or disable features for this event and all its runs; click a feature "
@@ -16233,6 +16303,16 @@ msgstr ""
 "Om det är aktiverat får ett nytt evenemang som läggs till i kampanjen samma "
 "utseende (tema, färger, bilder, typsnitt och anpassad CSS) som kampanjens "
 "senaste evenemang."
+
+msgid ""
+"If set, players send their signup request to the selected event instead of "
+"this one; its organizers choose which events to admit them to when they "
+"approve it."
+msgstr ""
+"Om denna inställning är aktiverad skickar spelarna sin anmälningsförfrågan "
+"till det valda evenemanget istället för till detta; arrangörerna för det "
+"valda evenemanget avgör vilka evenemang spelarna ska släppas in till när de "
+"godkänner anmälan."
 
 msgid ""
 "If we do not hear from you, we will assume you are no longer interested in "

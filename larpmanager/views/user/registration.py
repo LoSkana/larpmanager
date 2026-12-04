@@ -99,6 +99,11 @@ from larpmanager.utils.registrations.context import (
 )
 from larpmanager.utils.registrations.discount import _check_discount
 from larpmanager.utils.registrations.save import save_registration
+from larpmanager.utils.registrations.shared_requests import (
+    find_group_registration,
+    get_request_run_names,
+    get_requests_owner_run,
+)
 from larpmanager.utils.registrations.signals import get_reduced_available_count
 from larpmanager.utils.registrations.status import _set_membership_context
 
@@ -599,6 +604,26 @@ def request_signup(request: HttpRequest, event_slug: str) -> HttpResponse:
     if context.get("registration"):
         return redirect("register", event_slug=current_run.get_slug())
 
+    # Already has a registration in a linked event: nothing to request here either
+    group_registration = find_group_registration(current_run, context["member"], context=context)
+    if group_registration:
+        registered_run = group_registration.run
+        if not group_registration.pending:
+            messages.info(
+                request,
+                _("You already have a registration for %(event)s. To join %(other)s as well, contact the organizers.")
+                % {"event": str(registered_run), "other": str(current_run)},
+            )
+        return redirect("register", event_slug=registered_run.get_slug())
+
+    # Another event takes the requests of this one
+    requests_owner_run = get_requests_owner_run(current_event, context=context)
+    if requests_owner_run:
+        if requests_owner_run.development == DevelopStatus.START:
+            messages.error(request, _("Signup requests for this event are not open yet"))
+            return redirect("event", event_slug=current_run.get_slug())
+        return redirect("request_signup", event_slug=requests_owner_run.get_slug())
+
     pending_instance = Registration(run=current_run, member=context["member"])
 
     if request.method == "POST":
@@ -612,6 +637,7 @@ def request_signup(request: HttpRequest, event_slug: str) -> HttpResponse:
         form = RequestApprovalForm(instance=pending_instance, context=context)
 
     context["form"] = form
+    context["request_events"] = get_request_run_names(current_run, context=context)
     context["approval_text"] = get_event_text(
         current_event.id, EventTextType.REGISTRATION_APPROVAL, context["member"].language
     )

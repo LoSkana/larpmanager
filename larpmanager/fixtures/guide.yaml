@@ -256,7 +256,7 @@
       <h4>Step 4 &ndash; Send a Signup Request</h4>
       <p>Players click Register as usual, and find the request form: they answer your questions and confirm. The event page then shows that the request is awaiting organizer approval, and you are notified of the new request.</p>
       <h4>Step 5 &ndash; Approve the Request</h4>
-      <p>The event dashboard counts the signup requests to approve. Open <a href="https://larpmanager.com/redirect/event/manage/registrations/requests/" target="_blank" rel="noopener"><strong>Event &gt; Requests</strong></a> to see everyone waiting, side by side with their answers, and Approve or Reject each player. Approved players receive an email.</p>
+      <p>The event dashboard counts the signup requests to approve. Open <a href="https://larpmanager.com/redirect/event/manage/registrations/requests/" target="_blank" rel="noopener"><strong>Event &gt; Requests</strong></a> to see everyone waiting, side by side with their answers, and Approve or Reject each player. Approved players receive an email. If the event also handles the <a href="/tutorials/registration-form/#approval-process">signup requests of other events</a>, you choose one or more events for each player you approve.</p>
       <h4>Step 6 &ndash; Complete the Registration</h4>
       <p>Once approved, the player opens the registration form, picks a ticket and continues, like any other <a href="/tutorials/registrations/">registration</a>.</p>
       <h4>Step 7 &ndash; Answer the Matchmaker</h4>

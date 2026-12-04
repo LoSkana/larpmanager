@@ -2127,6 +2127,9 @@ msgstr "Προσαυξήσεις"
 msgid "Text color"
 msgstr "Χρώμα κειμένου"
 
+msgid "This event"
+msgstr "Αυτή η εκδήλωση"
+
 msgid "Title font"
 msgstr "Γραμματοσειρά τίτλου"
 
@@ -4891,6 +4894,9 @@ msgstr "Αφαίρεση από ανάθεση XP"
 msgid "Require registration"
 msgstr "Απαιτείται εγγραφή"
 
+msgid "Select a valid event"
+msgstr "Επίλεξε μια έγκυρη εκδήλωση"
+
 msgid "Select the new event"
 msgstr "Επίλεξε τη νέα εκδήλωση"
 
@@ -4949,6 +4955,10 @@ msgstr "Λεπτομέρειες διαμονής"
 
 msgid "Annual membership fee"
 msgstr "Ετήσια συνδρομή μέλους"
+
+#, python-format
+msgid "Approve %(name)s for:"
+msgstr "Εγκρίνετε το %(name)s για:"
 
 msgid "Approve reimbursement"
 msgstr "Έγκριση αποζημίωσης"
@@ -5752,6 +5762,9 @@ msgstr "Επιλογές φόρμας εγγραφής"
 msgid "Request sent for approval"
 msgstr "Το αίτημα στάλθηκε για έγκριση"
 
+msgid "Select at least one event"
+msgstr "Επιλέξτε τουλάχιστον μία εκδήλωση"
+
 msgid "Set assigned staff member"
 msgstr "Ορισμός ανατεθειμένου μέλους προσωπικού"
 
@@ -5886,6 +5899,9 @@ msgstr "Επίλεξε μία ή περισσότερες επιλογές"
 
 msgid "Short name - international"
 msgstr "Σύντομο όνομα - διεθνές"
+
+msgid "Signup requests handled by"
+msgstr "Τα αιτήματα εγγραφής διεκπεραιώνονται από"
 
 msgid "The collection is growing!"
 msgstr "Η συλλογή χρημάτων αυξάνεται!"
@@ -8097,6 +8113,9 @@ msgstr ""
 "Αυτή η σελίδα σού επιτρέπει να προσθέσεις ή να επεξεργαστείς μια ετικέτα "
 "Pool."
 
+msgid "This signup request has already been handled"
+msgstr "Αυτό το αίτημα εγγραφής έχει ήδη διεκπεραιωθεί"
+
 msgid "Total of expenses submitted by collaborators"
 msgstr "Σύνολο εξόδων που υπέβαλαν οι συνεργάτες"
 
@@ -8257,6 +8276,10 @@ msgstr "Κάνε κλικ σε έναν χαρακτήρα για να τον π
 msgid "Complete the checklist to unlock all features:"
 msgstr "Ολοκλήρωσε τη λίστα ελέγχου για να ξεκλειδώσεις όλες τις λειτουργίες:"
 
+#, python-format
+msgid "Enable the approval process in %(event)s first"
+msgstr "Ενεργοποιήστε πρώτα τη διαδικασία έγκρισης στο %(event)s"
+
 msgid "Font file (TTF) applied to all the other text."
 msgstr ""
 "Αρχείο γραμματοσειράς (TTF) που εφαρμόζεται σε όλο το υπόλοιπο κείμενο."
@@ -8412,6 +8435,9 @@ msgstr "Να σταλεί αυτό το email σε όλους τους επιλ�
 
 msgid "Shows the calculated tax amount on each payment"
 msgstr "Εμφανίζει το υπολογισμένο ποσό φόρου σε κάθε πληρωμή"
+
+msgid "Signup requests for this event are not open yet"
+msgstr "Οι αιτήσεις εγγραφής για αυτή την εκδήλωση δεν έχουν ανοίξει ακόμα"
 
 msgid "Something went wrong in the account activation:"
 msgstr "Κάτι πήγε στραβά κατά την ενεργοποίηση του λογαριασμού:"
@@ -9350,6 +9376,11 @@ msgstr "Ο χρήστης επιβεβαίωσε την εγγραφή του σ
 
 msgid "The value has changed: the expense must be approved again"
 msgstr "Η τιμή άλλαξε: η δαπάνη πρέπει να εγκριθεί ξανά"
+
+#, python-format
+msgid "This event also handles the signup requests of %(events)s"
+msgstr ""
+"Αυτή η εκδήλωση διαχειρίζεται επίσης τα αιτήματα εγγραφής για %(events)s"
 
 msgid "This will remove you from this organization's newsletter."
 msgstr "Αυτό θα σε αφαιρέσει από το ενημερωτικό δελτίο αυτού του οργανισμού."
@@ -13080,6 +13111,13 @@ msgstr ""
 "προσαρμόζοντας τις επιλογές διαμόρφωσής της"
 
 msgid ""
+"Great news! Your request has been approved. You can now complete your "
+"registration for:"
+msgstr ""
+"Υπέροχα νέα! Το αίτημά σας έχει εγκριθεί. Μπορείτε πλέον να ολοκληρώσετε την"
+" εγγραφή σας για:"
+
+msgid ""
 "If enabled, allows an option to be visible only to participants with a "
 "selected ticket."
 msgstr ""
@@ -13545,6 +13583,14 @@ msgid ""
 msgstr ""
 "Μυστικό κλειδί που χρησιμοποιείται για την υπογραφή του JWT token για έλεγχο"
 " ταυτότητας SSO με την εξωτερική εφαρμογή."
+
+#, python-format
+msgid ""
+"Signup requests for this event are handled by <a "
+"href=\"%(requests_owner_url)s\">%(name)s</a>"
+msgstr ""
+"Τα αιτήματα εγγραφής για αυτή την εκδήλωση διαχειρίζονται οι <a "
+"href=\"%(requests_owner_url)s\">%(name)s</a>"
 
 msgid ""
 "The event is sold out, but you can join the waiting list to be notified if a"
@@ -14080,6 +14126,14 @@ msgstr ""
 "Έλεγξε τις αλλαγές ποσοτήτων που θα εφαρμοστούν στο απόθεμα της αποθήκης "
 "πριν επιβεβαιώσεις την οριστικοποίηση"
 
+#, python-format
+msgid ""
+"This event handles the signup requests of %(events)s, so it cannot send its "
+"own to another event"
+msgstr ""
+"Αυτή η εκδήλωση διαχειρίζεται τα αιτήματα εγγραφής των %(events)s, οπότε δεν"
+" μπορεί να στείλει τα δικά της αιτήματα σε άλλη εκδήλωση"
+
 msgid ""
 "Track the progress of the printable character sheet ZIP bundle being "
 "generated in the background"
@@ -14202,6 +14256,14 @@ msgid ""
 msgstr ""
 "Οι ποσότητες αποθήκης δεσμεύτηκαν με επιτυχία: ενημερώθηκαν %(updated)s "
 "στοιχεία, διαγράφηκαν %(deleted)s στοιχεία"
+
+#, python-format
+msgid ""
+"You already have a registration for %(event)s. To join %(other)s as well, "
+"contact the organizers."
+msgstr ""
+"Έχετε ήδη εγγραφεί στο %(event)s. Για να συμμετάσχετε και στο %(other)s, "
+"επικοινωνήστε με τους διοργανωτές."
 
 msgid ""
 "You can optionally add columns for the registration questions, allowed "
@@ -14654,6 +14716,14 @@ msgid ""
 msgstr ""
 "Ο τύπος της έκπτωσης: τυπική, παίξε ξανά (διαθέσιμη μόνο σε όσους έχουν ήδη "
 "παίξει αυτή την εκδήλωση)"
+
+#, python-format
+msgid ""
+"This signup request covers %(events)s. When approving it, the organizers "
+"choose which of them you join."
+msgstr ""
+"Αυτό το αίτημα εγγραφής αφορά τις εκδηλώσεις: %(events)s. Κατά την έγκρισή "
+"του, οι διοργανωτές θα επιλέξουν σε ποιες από αυτές θα συμμετάσχετε."
 
 msgid ""
 "Enable or disable features for this event and all its runs; click a feature "
@@ -16671,6 +16741,15 @@ msgstr ""
 "Αν είναι ενεργό, ένα νέο event που προστίθεται στην καμπάνια παίρνει την "
 "εμφάνιση (θέμα, χρώματα, εικόνες, γραμματοσειρές και προσαρμοσμένο CSS) του "
 "πιο πρόσφατου event της καμπάνιας."
+
+msgid ""
+"If set, players send their signup request to the selected event instead of "
+"this one; its organizers choose which events to admit them to when they "
+"approve it."
+msgstr ""
+"Εάν έχει οριστεί, οι παίκτες στέλνουν το αίτημα εγγραφής τους στην "
+"επιλεγμένη διοργάνωση αντί για αυτήν· οι διοργανωτές της επιλέγουν σε ποιες "
+"διοργανώσεις θα τους δεχτούν όταν εγκρίνουν το αίτημα."
 
 msgid ""
 "If we do not hear from you, we will assume you are no longer interested in "

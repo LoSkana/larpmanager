@@ -22,6 +22,12 @@
         </p>
         <hr />
     {% endif %}
+    {% if requests_owner_run %}
+        {% url 'orga_registration_form' requests_owner_run.get_slug typ as requests_owner_url %}
+        {% include "elements/requests_owner_note.html" %}
+    {% elif requests_pointing_events %}
+        {% include "elements/requests_owner_note.html" %}
+    {% endif %}
     {% include "elements/table/header.html" %}
     {% define "-1" as old_section %}
     {% for el in list %}

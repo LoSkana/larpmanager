@@ -2127,6 +2127,9 @@ msgstr "Recargos"
 msgid "Text color"
 msgstr "Color del texto"
 
+msgid "This event"
+msgstr "Este evento"
+
 msgid "Title font"
 msgstr "Fuente del título"
 
@@ -4891,6 +4894,9 @@ msgstr "Eliminar de la asignación de XP"
 msgid "Require registration"
 msgstr "Exigir el registro"
 
+msgid "Select a valid event"
+msgstr "Elige un evento válido"
+
 msgid "Select the new event"
 msgstr "Selecciona el nuevo evento"
 
@@ -4949,6 +4955,10 @@ msgstr "Detalles del alojamiento"
 
 msgid "Annual membership fee"
 msgstr "Cuota anual de afiliación"
+
+#, python-format
+msgid "Approve %(name)s for:"
+msgstr "Aprobar a %(name)s para:"
 
 msgid "Approve reimbursement"
 msgstr "Aprobar reembolso"
@@ -5752,6 +5762,9 @@ msgstr "Opciones del formulario de inscripción"
 msgid "Request sent for approval"
 msgstr "Solicitud enviada para su aprobación"
 
+msgid "Select at least one event"
+msgstr "Selecciona al menos un evento"
+
 msgid "Set assigned staff member"
 msgstr "Establecer el miembro del personal asignado"
 
@@ -5886,6 +5899,9 @@ msgstr "Selecciona una o varias opciones"
 
 msgid "Short name - international"
 msgstr "Nombre corto - internacional"
+
+msgid "Signup requests handled by"
+msgstr "Las solicitudes de inscripción las gestiona"
 
 msgid "The collection is growing!"
 msgstr "¡La colecta está creciendo!"
@@ -8095,6 +8111,9 @@ msgstr "Organización a la que pertenece esta traducción"
 msgid "This page lets you add or edit a pool label."
 msgstr "Esta página te permite añadir o editar una etiqueta de pool."
 
+msgid "This signup request has already been handled"
+msgstr "Esta solicitud de inscripción ya se ha tramitado"
+
 msgid "Total of expenses submitted by collaborators"
 msgstr "Total de gastos enviados por los colaboradores"
 
@@ -8256,6 +8275,10 @@ msgstr ""
 "Completa la lista de verificación para desbloquear todas las funciones de la"
 " plataforma:"
 
+#, python-format
+msgid "Enable the approval process in %(event)s first"
+msgstr "Activa primero el proceso de aprobación en %(event)s"
+
 msgid "Font file (TTF) applied to all the other text."
 msgstr "Archivo de fuente (TTF) aplicado a todo el resto del texto."
 
@@ -8412,6 +8435,9 @@ msgstr "¿Enviar este correo a todos los destinatarios seleccionados?"
 
 msgid "Shows the calculated tax amount on each payment"
 msgstr "Muestra el importe del impuesto calculado en cada pago"
+
+msgid "Signup requests for this event are not open yet"
+msgstr "Las solicitudes de inscripción para este evento aún no están abiertas"
 
 msgid "Something went wrong in the account activation:"
 msgstr "Algo ha ido mal en la activación de la cuenta:"
@@ -9318,6 +9344,11 @@ msgstr "El usuario ha confirmado su inscripción en este evento."
 
 msgid "The value has changed: the expense must be approved again"
 msgstr "El importe ha cambiado: el gasto tiene que aprobarse de nuevo"
+
+#, python-format
+msgid "This event also handles the signup requests of %(events)s"
+msgstr ""
+"Este evento también gestiona las solicitudes de inscripción de %(events)s"
 
 msgid "This will remove you from this organization's newsletter."
 msgstr "Esto te eliminará del boletín de esta organización."
@@ -12956,6 +12987,13 @@ msgstr ""
 "de configuración"
 
 msgid ""
+"Great news! Your request has been approved. You can now complete your "
+"registration for:"
+msgstr ""
+"¡Qué buena noticia! Tu solicitud ha sido aprobada. Ya puedes completar tu "
+"inscripción para:"
+
+msgid ""
 "If enabled, allows an option to be visible only to participants with a "
 "selected ticket."
 msgstr ""
@@ -13421,6 +13459,14 @@ msgid ""
 msgstr ""
 "Clave secreta utilizada para firmar el token JWT para la autenticación SSO "
 "con la aplicación externa."
+
+#, python-format
+msgid ""
+"Signup requests for this event are handled by <a "
+"href=\"%(requests_owner_url)s\">%(name)s</a>"
+msgstr ""
+"Las solicitudes de inscripción para este evento las gestiona <a "
+"href=\"%(requests_owner_url)s\">%(name)s</a>"
 
 msgid ""
 "The event is sold out, but you can join the waiting list to be notified if a"
@@ -13956,6 +14002,14 @@ msgstr ""
 "Revisa los cambios en las cantidades que se aplicarán al stock del almacén "
 "antes de confirmar la operación"
 
+#, python-format
+msgid ""
+"This event handles the signup requests of %(events)s, so it cannot send its "
+"own to another event"
+msgstr ""
+"Este evento gestiona las solicitudes de inscripción de %(events)s, así que "
+"no puede enviar la suya propia a otro evento"
+
 msgid ""
 "Track the progress of the printable character sheet ZIP bundle being "
 "generated in the background"
@@ -14078,6 +14132,14 @@ msgid ""
 msgstr ""
 "Cantidades de almacén registradas correctamente: %(updated)s artículos "
 "actualizados, %(deleted)s artículos eliminados"
+
+#, python-format
+msgid ""
+"You already have a registration for %(event)s. To join %(other)s as well, "
+"contact the organizers."
+msgstr ""
+"Ya estás inscrito en %(event)s. Si quieres apuntarte también a %(other)s, "
+"ponte en contacto con los organizadores."
 
 msgid ""
 "You can optionally add columns for the registration questions, allowed "
@@ -14530,6 +14592,14 @@ msgid ""
 msgstr ""
 "El tipo de descuento: estándar, volver a jugar (disponible solo para quienes"
 " ya hayan jugado este evento)"
+
+#, python-format
+msgid ""
+"This signup request covers %(events)s. When approving it, the organizers "
+"choose which of them you join."
+msgstr ""
+"Esta solicitud de inscripción incluye %(events)s. Al aprobarla, los "
+"organizadores eligen a cuáles de ellos te apuntas."
 
 msgid ""
 "Enable or disable features for this event and all its runs; click a feature "
@@ -16518,6 +16588,15 @@ msgstr ""
 "Si está activado, un nuevo evento añadido a la campaña recibe la apariencia "
 "(tema, colores, imágenes, fuentes y CSS personalizado) del evento más "
 "reciente de la campaña."
+
+msgid ""
+"If set, players send their signup request to the selected event instead of "
+"this one; its organizers choose which events to admit them to when they "
+"approve it."
+msgstr ""
+"Si se activa esta opción, los jugadores envían su solicitud de inscripción "
+"al evento seleccionado en lugar de a este; los organizadores de ese evento "
+"eligen a qué eventos admitirlos cuando aprueben la solicitud."
 
 msgid ""
 "If we do not hear from you, we will assume you are no longer interested in "

@@ -70,6 +70,7 @@ from larpmanager.models.writing import (
 from larpmanager.utils.core.copy_choices import COPY_TARGETS
 from larpmanager.utils.core.copy_class import copy_class, match_map, remap_fk, remap_m2m
 from larpmanager.utils.edit.backend import save_log
+from larpmanager.utils.registrations.shared_requests import get_copied_config_ids
 
 if TYPE_CHECKING:
     from django.http import HttpRequest, HttpResponseRedirect
@@ -320,7 +321,9 @@ def copy_event(
     # Define copy actions for each target type
     copy_actions = {
         "event": lambda: _copy_event_fields(context, target_event, source_event),
-        "config": lambda: copy_class(target_event_id, source_event_id, EventConfig),
+        "config": lambda: copy_class(
+            target_event_id, source_event_id, EventConfig, source_ids=get_copied_config_ids(source_event_id)
+        ),
         "appearance": lambda: copy_appearance_fields(context, target_event, source_event),
         "text": lambda: copy_class(
             target_event_id, source_event_id, EventText, source_ids=picks.get("text"), match_fields=("typ", "language")

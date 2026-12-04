@@ -86,6 +86,7 @@ from larpmanager.utils.registrations.questions import (
     get_registration_answers_by_question,
     get_registration_choices_by_question,
 )
+from larpmanager.utils.registrations.shared_requests import get_pointing_event_names, get_requests_owner_run
 
 
 @login_required
@@ -216,6 +217,9 @@ def orga_registration_form(request: HttpRequest, event_slug: str, registration_t
         context["empty_text"] = _(
             "Request questions collect the information you need to approve a player, before they can register."
         )
+        context["requests_owner_run"] = get_requests_owner_run(context["event"], context=context)
+        if not context["requests_owner_run"]:
+            context["requests_pointing_events"] = get_pointing_event_names(context["event"], context=context)
     else:
         context["empty_text"] = _("Questions collect the information you need from participants when they register.")
 

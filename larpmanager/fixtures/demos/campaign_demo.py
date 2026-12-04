@@ -41,6 +41,7 @@ from larpmanager.models.member import Membership, MembershipStatus
 from larpmanager.models.registration import Registration, RegistrationCharacterRel, RegistrationTicket, TicketTier
 from larpmanager.models.writing import Character, Faction
 from larpmanager.utils.core.copy import copy_class
+from larpmanager.utils.registrations.shared_requests import get_copied_config_ids
 
 ASSOCIATION_SLUG = "demo-campaign"
 DEMO_TYPE_SLUG = "campaign"
@@ -290,7 +291,7 @@ def _copy_chapter_setup(chapters: dict[str, Event]) -> None:
     """Set up the upcoming Chapter 3 by copying Chapter 2's registration setup (as Copy would)."""
     target_id, source_id = chapters["chapter_3"].id, chapters["chapter_2"].id
     copy_class(target_id, source_id, RegistrationTicket)
-    copy_class(target_id, source_id, EventConfig)
+    copy_class(target_id, source_id, EventConfig, source_ids=get_copied_config_ids(source_id))
 
 
 def _build_demo_type_and_hints(association: Association) -> LarpManagerDemoType:

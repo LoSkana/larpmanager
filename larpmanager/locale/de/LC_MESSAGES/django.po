@@ -2127,6 +2127,9 @@ msgstr "Zuschläge"
 msgid "Text color"
 msgstr "Textfarbe"
 
+msgid "This event"
+msgstr "Diese Veranstaltung"
+
 msgid "Title font"
 msgstr "Titelschrift"
 
@@ -4891,6 +4894,9 @@ msgstr "Aus der XP-Vergabe entfernen"
 msgid "Require registration"
 msgstr "Anmeldung verlangen"
 
+msgid "Select a valid event"
+msgstr "Wähle eine gültige Veranstaltung aus"
+
 msgid "Select the new event"
 msgstr "Wähle die neue Veranstaltung"
 
@@ -4949,6 +4955,10 @@ msgstr "Details zur Unterkunft"
 
 msgid "Annual membership fee"
 msgstr "Jährlicher Mitgliedsbeitrag"
+
+#, python-format
+msgid "Approve %(name)s for:"
+msgstr "Genehmige %(name)s für:"
 
 msgid "Approve reimbursement"
 msgstr "Erstattung genehmigen"
@@ -5752,6 +5762,9 @@ msgstr "Optionen für das Anmeldeformular"
 msgid "Request sent for approval"
 msgstr "Antrag zur Genehmigung gesendet"
 
+msgid "Select at least one event"
+msgstr "Wähle mindestens eine Veranstaltung aus"
+
 msgid "Set assigned staff member"
 msgstr "Zugewiesenen Mitarbeiter festlegen"
 
@@ -5886,6 +5899,9 @@ msgstr "Wähle eine oder mehrere Optionen aus"
 
 msgid "Short name - international"
 msgstr "Kurzer Name - international"
+
+msgid "Signup requests handled by"
+msgstr "Anmeldeanfragen werden bearbeitet von"
 
 msgid "The collection is growing!"
 msgstr "Die Geldsammlung wächst!"
@@ -8096,6 +8112,9 @@ msgid "This page lets you add or edit a pool label."
 msgstr ""
 "Auf dieser Seite kannst du eine Pool-Bezeichnung hinzufügen oder bearbeiten."
 
+msgid "This signup request has already been handled"
+msgstr "Diese Anmeldeanfrage wurde bereits bearbeitet"
+
 msgid "Total of expenses submitted by collaborators"
 msgstr "Summe der von Mitarbeitenden eingereichten Ausgaben"
 
@@ -8256,6 +8275,10 @@ msgid "Complete the checklist to unlock all features:"
 msgstr ""
 "Fülle die Checkliste aus, um alle Funktionen der Plattform freizuschalten:"
 
+#, python-format
+msgid "Enable the approval process in %(event)s first"
+msgstr "Aktiviere zuerst den Genehmigungsprozess in %(event)s"
+
 msgid "Font file (TTF) applied to all the other text."
 msgstr "Schriftdatei (TTF) für den gesamten übrigen Text."
 
@@ -8410,6 +8433,9 @@ msgstr "Diese E-Mail an alle ausgewählten Empfänger senden?"
 
 msgid "Shows the calculated tax amount on each payment"
 msgstr "Zeigt den berechneten Steuerbetrag für jede Zahlung an"
+
+msgid "Signup requests for this event are not open yet"
+msgstr "Die Anmeldeanfragen für dieses Event sind noch nicht geöffnet"
 
 msgid "Something went wrong in the account activation:"
 msgstr "Bei der Kontoaktivierung ist etwas schief gelaufen:"
@@ -9340,6 +9366,10 @@ msgstr "Der Nutzer hat seine Anmeldung für diese Veranstaltung bestätigt."
 
 msgid "The value has changed: the expense must be approved again"
 msgstr "Der Wert hat sich geändert: Die Ausgabe muss erneut genehmigt werden"
+
+#, python-format
+msgid "This event also handles the signup requests of %(events)s"
+msgstr "Dieses Event verarbeitet auch die Anmeldeanfragen von %(events)s"
 
 msgid "This will remove you from this organization's newsletter."
 msgstr "Damit wirst du vom Newsletter dieser Organisation abgemeldet."
@@ -13107,6 +13137,13 @@ msgstr ""
 "Konfigurationsoptionen anpasst"
 
 msgid ""
+"Great news! Your request has been approved. You can now complete your "
+"registration for:"
+msgstr ""
+"Tolle Neuigkeiten! Dein Antrag wurde genehmigt. Du kannst deine Anmeldung "
+"jetzt abschließen für:"
+
+msgid ""
 "If enabled, allows an option to be visible only to participants with a "
 "selected ticket."
 msgstr ""
@@ -13572,6 +13609,14 @@ msgid ""
 msgstr ""
 "Geheimer Schlüssel zum Signieren des JWT-Tokens für die SSO-"
 "Authentifizierung mit der externen Anwendung."
+
+#, python-format
+msgid ""
+"Signup requests for this event are handled by <a "
+"href=\"%(requests_owner_url)s\">%(name)s</a>"
+msgstr ""
+"Anmeldungen für diese Veranstaltung werden von <a "
+"href=\"%(requests_owner_url)s\">%(name)s</a> bearbeitet"
 
 msgid ""
 "The event is sold out, but you can join the waiting list to be notified if a"
@@ -14109,6 +14154,14 @@ msgstr ""
 "Überprüfe die Mengenänderungen, die auf den Lagerbestand angewendet werden, "
 "bevor du die Buchung bestätigst"
 
+#, python-format
+msgid ""
+"This event handles the signup requests of %(events)s, so it cannot send its "
+"own to another event"
+msgstr ""
+"Dieses Event verarbeitet die Anmeldeanfragen von %(events)s, daher kann es "
+"keine eigenen an ein anderes Event senden"
+
 msgid ""
 "Track the progress of the printable character sheet ZIP bundle being "
 "generated in the background"
@@ -14231,6 +14284,14 @@ msgid ""
 msgstr ""
 "Lagerbestände erfolgreich verbucht: %(updated)s Artikel aktualisiert, "
 "%(deleted)s Artikel gelöscht"
+
+#, python-format
+msgid ""
+"You already have a registration for %(event)s. To join %(other)s as well, "
+"contact the organizers."
+msgstr ""
+"Du hast dich bereits für %(event)s angemeldet. Wenn du auch an %(other)s "
+"teilnehmen möchtest, wende dich bitte an die Veranstalter."
 
 msgid ""
 "You can optionally add columns for the registration questions, allowed "
@@ -14686,6 +14747,14 @@ msgid ""
 msgstr ""
 "Die Art des Rabatts: Standard, erneut spielen (nur verfügbar für Personen, "
 "die dieses Event bereits gespielt haben)"
+
+#, python-format
+msgid ""
+"This signup request covers %(events)s. When approving it, the organizers "
+"choose which of them you join."
+msgstr ""
+"Diese Anmeldeanfrage umfasst %(events)s. Bei der Genehmigung entscheiden die"
+" Veranstalter, an welchen davon du teilnimmst."
 
 msgid ""
 "Enable or disable features for this event and all its runs; click a feature "
@@ -16710,6 +16779,16 @@ msgstr ""
 "Wenn aktiviert, übernimmt ein neues Event, das der Kampagne hinzugefügt "
 "wird, das Aussehen (Theme, Farben, Bilder, Schriftarten und "
 "benutzerdefiniertes CSS) des neuesten Events der Kampagne."
+
+msgid ""
+"If set, players send their signup request to the selected event instead of "
+"this one; its organizers choose which events to admit them to when they "
+"approve it."
+msgstr ""
+"Wenn diese Option aktiviert ist, senden die Spieler ihre Anmeldeanfrage an "
+"die ausgewählte Veranstaltung statt an diese hier; deren Organisatoren "
+"entscheiden bei der Genehmigung, zu welchen Veranstaltungen sie zugelassen "
+"werden."
 
 msgid ""
 "If we do not hear from you, we will assume you are no longer interested in "
