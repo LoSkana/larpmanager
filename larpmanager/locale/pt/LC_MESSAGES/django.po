@@ -728,6 +728,9 @@ msgstr "Quotas"
 msgid "Reason"
 msgstr "Motivo"
 
+msgid "Recent"
+msgstr "Recentes"
+
 msgid "Refund"
 msgstr "Reembolso"
 
@@ -1532,6 +1535,9 @@ msgstr "Algoritmo"
 
 msgid "Assigned:"
 msgstr "Atribuído:"
+
+msgid "Assistant"
+msgstr "Assistente"
 
 msgid "Attending"
 msgstr "A participar"
@@ -2659,6 +2665,9 @@ msgstr "Apresentação"
 msgid "Questions WS"
 msgstr "Perguntas WS"
 
+msgid "Recent pages"
+msgstr "Páginas recentes"
+
 msgid "Redirect URL"
 msgstr "URL de redirecionamento"
 
@@ -2802,9 +2811,6 @@ msgstr "Modo Avançado"
 
 msgid "Age selection"
 msgstr "Seleção por idade"
-
-msgid "All tutorials"
-msgstr "Todos os tutoriais"
 
 msgid "Apply Upgrade"
 msgstr "Aplicar atualização"
@@ -11389,6 +11395,12 @@ msgid ""
 msgstr ""
 "Se ativado, o marcador é reposto a cada ano civil em vez de permanecer "
 "permanente"
+
+msgid ""
+"If enabled, the pages you use most are also shown at the top of the sidebar."
+msgstr ""
+"Se ativado, as páginas que você mais usa também aparecem no topo da barra "
+"lateral."
 
 msgid ""
 "If selected, the sidebar shows a link to view all of a user's registrations."

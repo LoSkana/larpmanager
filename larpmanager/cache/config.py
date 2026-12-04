@@ -153,6 +153,7 @@ CONFIG_DEFAULTS: dict[str, Any] = {
     "show_export": False,
     "show_limitations": False,
     "show_shortcuts_mobile": False,
+    "sidebar_usage": "",
     "signup_requests_owner": "",
     "sticky": "{}",
     "token_credit_credit_name": None,

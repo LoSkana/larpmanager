@@ -728,6 +728,9 @@ msgstr "Δόσεις"
 msgid "Reason"
 msgstr "Αιτία"
 
+msgid "Recent"
+msgstr "Πρόσφατα"
+
 msgid "Refund"
 msgstr "Επιστροφή χρημάτων"
 
@@ -1532,6 +1535,9 @@ msgstr "Αλγόριθμος"
 
 msgid "Assigned:"
 msgstr "Ανατέθηκε:"
+
+msgid "Assistant"
+msgstr "Βοηθός"
 
 msgid "Attending"
 msgstr "Συμμετέχων"
@@ -2659,6 +2665,9 @@ msgstr "Παρουσίαση"
 msgid "Questions WS"
 msgstr "Ερωτήσεις WS"
 
+msgid "Recent pages"
+msgstr "Πρόσφατες σελίδες"
+
 msgid "Redirect URL"
 msgstr "URL ανακατεύθυνσης"
 
@@ -2802,9 +2811,6 @@ msgstr "Προηγμένη λειτουργία"
 
 msgid "Age selection"
 msgstr "Επιλογή ηλικίας"
-
-msgid "All tutorials"
-msgstr "Όλοι οι οδηγοί"
 
 msgid "Apply Upgrade"
 msgstr "Εφαρμογή αναβάθμισης"
@@ -11619,6 +11625,12 @@ msgid ""
 msgstr ""
 "Αν ενεργοποιηθεί, η σημαία επαναφέρεται κάθε ημερολογιακό έτος αντί να "
 "παραμένει μόνιμη"
+
+msgid ""
+"If enabled, the pages you use most are also shown at the top of the sidebar."
+msgstr ""
+"Αν είναι ενεργό, οι σελίδες που χρησιμοποιείς πιο συχνά εμφανίζονται και "
+"στην κορυφή της πλαϊνής μπάρας."
 
 msgid ""
 "If selected, the sidebar shows a link to view all of a user's registrations."

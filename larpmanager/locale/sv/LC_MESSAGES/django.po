@@ -728,6 +728,9 @@ msgstr "Kvoter"
 msgid "Reason"
 msgstr "Anledning"
 
+msgid "Recent"
+msgstr "Senaste"
+
 msgid "Refund"
 msgstr "Återbetalning"
 
@@ -1532,6 +1535,9 @@ msgstr "Algoritm"
 
 msgid "Assigned:"
 msgstr "Tilldelad:"
+
+msgid "Assistant"
+msgstr "Assistent"
 
 msgid "Attending"
 msgstr "Deltar"
@@ -2659,6 +2665,9 @@ msgstr "Presentation"
 msgid "Questions WS"
 msgstr "Workshop-frågor"
 
+msgid "Recent pages"
+msgstr "Senaste sidor"
+
 msgid "Redirect URL"
 msgstr "URL för omdirigering"
 
@@ -2802,9 +2811,6 @@ msgstr "Avancerat läge"
 
 msgid "Age selection"
 msgstr "Val av ålder"
-
-msgid "All tutorials"
-msgstr "Alla guider"
 
 msgid "Apply Upgrade"
 msgstr "Genomför uppgradering"
@@ -11292,6 +11298,11 @@ msgid ""
 msgstr ""
 "Om aktiverat återställs flaggan varje kalenderår i stället för att vara "
 "permanent"
+
+msgid ""
+"If enabled, the pages you use most are also shown at the top of the sidebar."
+msgstr ""
+"Om aktiverat visas även sidorna du använder mest högst upp i sidofältet."
 
 msgid ""
 "If selected, the sidebar shows a link to view all of a user's registrations."

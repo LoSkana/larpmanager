@@ -4,6 +4,24 @@
         <i class="fa-solid fa-circle-question"></i>
     </summary>
     <ul>
+        {% if role_names and not association.lite_mode %}
+            <li class="tv22-help-role">
+                <i class="fa-solid fa-user-tag"></i>
+                {% trans "Role:" %}
+                {% for rn in role_names %}
+                    {% include "elements/comma.html" %}
+                    {{ rn }}
+                {% endfor %}
+            </li>
+        {% endif %}
+        {% if chat_enabled %}
+            <li>
+                <a href="#" class="chat-widget-open-trigger">
+                    <i class="fa-solid fa-comment-dots"></i>
+                    {% trans "Assistant" %}
+                </a>
+            </li>
+        {% endif %}
         {% if is_larpmanager_skin %}
             <li>
                 <a href="#" id="wwyltd-open" class="wwyltd-open-trigger">
@@ -12,22 +30,24 @@
                 </a>
             </li>
         {% endif %}
-        {% if chat_enabled %}
-            <li>
-                <a href="#" class="chat-widget-open-trigger">
-                    <i class="fa-solid fa-comment-dots"></i>
-                    {% trans "Ask a question" %}
-                </a>
-            </li>
-        {% endif %}
         <li>
             <a href="{% url 'tutorials' %}"
                class="popup-iframe-link"
                data-iframe-url="{% url 'tutorials' %}?in_iframe=1">
                 <i class="fa-solid fa-book"></i>
-                {% trans "All tutorials" %}
+                {% trans "Tutorials" %}
             </a>
         </li>
+        {% if association.skin_id == 1 %}
+            <li>
+                <a href="{% url 'guides' %}"
+                   class="popup-iframe-link"
+                   data-iframe-url="{% url 'guides' %}?in_iframe=1">
+                    <i class="fa-solid fa-book-open"></i>
+                    {% trans "Guides" %}
+                </a>
+            </li>
+        {% endif %}
         <li>
             <a href="{% url 'concepts' %}"
                class="popup-iframe-link"

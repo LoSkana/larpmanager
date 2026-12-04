@@ -728,6 +728,9 @@ msgstr "Kvóty"
 msgid "Reason"
 msgstr "Důvod"
 
+msgid "Recent"
+msgstr "Nedávné"
+
 msgid "Refund"
 msgstr "Vrácení"
 
@@ -1532,6 +1535,9 @@ msgstr "Algoritmus"
 
 msgid "Assigned:"
 msgstr "Přiřazeno:"
+
+msgid "Assistant"
+msgstr "Asistent"
 
 msgid "Attending"
 msgstr "Účast"
@@ -2659,6 +2665,9 @@ msgstr "Prezentace"
 msgid "Questions WS"
 msgstr "Otázky WS"
 
+msgid "Recent pages"
+msgstr "Nedávné stránky"
+
 msgid "Redirect URL"
 msgstr "Adresa URL přesměrování"
 
@@ -2802,9 +2811,6 @@ msgstr "Pokročilý režim"
 
 msgid "Age selection"
 msgstr "Výběr věku"
-
-msgid "All tutorials"
-msgstr "Všechny návody"
 
 msgid "Apply Upgrade"
 msgstr "Použít upgrade"
@@ -11162,6 +11168,12 @@ msgid ""
 msgstr ""
 "Pokud je povoleno, příznak se každý kalendářní rok resetuje, místo aby "
 "zůstal trvalý"
+
+msgid ""
+"If enabled, the pages you use most are also shown at the top of the sidebar."
+msgstr ""
+"Pokud je zapnuto, stránky, které používáš nejčastěji, se zobrazí také v "
+"horní části postranního panelu."
 
 msgid ""
 "If selected, the sidebar shows a link to view all of a user's registrations."

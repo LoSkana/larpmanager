@@ -728,6 +728,9 @@ msgstr "Quota's"
 msgid "Reason"
 msgstr "Reden"
 
+msgid "Recent"
+msgstr "Recent"
+
 msgid "Refund"
 msgstr "Terugbetaling"
 
@@ -1532,6 +1535,9 @@ msgstr "Algoritme"
 
 msgid "Assigned:"
 msgstr "Toegewezen:"
+
+msgid "Assistant"
+msgstr "Assistent"
 
 msgid "Attending"
 msgstr "Aanwezige"
@@ -2659,6 +2665,9 @@ msgstr "Presentatie"
 msgid "Questions WS"
 msgstr "WS Vragen"
 
+msgid "Recent pages"
+msgstr "Recente pagina's"
+
 msgid "Redirect URL"
 msgstr "Omleidings-URL"
 
@@ -2802,9 +2811,6 @@ msgstr "Geavanceerde modus"
 
 msgid "Age selection"
 msgstr "Leeftijdselectie"
-
-msgid "All tutorials"
-msgstr "Alle tutorials"
 
 msgid "Apply Upgrade"
 msgstr "Upgrade toepassen"
@@ -11522,6 +11528,12 @@ msgid ""
 msgstr ""
 "Indien ingeschakeld, wordt de vlag elk kalenderjaar gereset in plaats van "
 "permanent te blijven"
+
+msgid ""
+"If enabled, the pages you use most are also shown at the top of the sidebar."
+msgstr ""
+"Als dit is ingeschakeld, worden de pagina's die je het meest gebruikt ook "
+"bovenaan de zijbalk getoond."
 
 msgid ""
 "If selected, the sidebar shows a link to view all of a user's registrations."

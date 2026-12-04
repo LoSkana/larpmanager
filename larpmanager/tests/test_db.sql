@@ -5759,7 +5759,7 @@ INSERT INTO public.larpmanager_larpmanagerguide VALUES (7, NULL, false, '2025-01
 <h4>Step 4 &ndash; Send a Signup Request</h4>
 <p>Players click Register as usual, and find the request form: they answer your questions and confirm. The event page then shows that the request is awaiting organizer approval, and you are notified of the new request.</p>
 <h4>Step 5 &ndash; Approve the Request</h4>
-<p>The event dashboard counts the signup requests to approve. Open <a href="/redirect/event/manage/registrations/requests/" target="_blank" rel="noopener"><strong>Event &gt; Requests</strong></a> to see everyone waiting, side by side with their answers, and Approve or Reject each player. Approved players receive an email.</p>
+<p>The event dashboard counts the signup requests to approve. Open <a href="/redirect/event/manage/registrations/requests/" target="_blank" rel="noopener"><strong>Event &gt; Requests</strong></a> to see everyone waiting, side by side with their answers, and Approve or Reject each player. Approved players receive an email. If the event also handles the <a href="/tutorials/registration-form/#approval-process">signup requests of other events</a>, you choose one or more events for each player you approve.</p>
 <h4>Step 6 &ndash; Complete the Registration</h4>
 <p>Once approved, the player opens the registration form, picks a ticket and continues, like any other <a href="/tutorials/registrations/">registration</a>.</p>
 <h4>Step 7 &ndash; Answer the Matchmaker</h4>
@@ -6137,8 +6137,8 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (1, NULL, false, '2025
 <hr>
 <p>If in the future you need to update the Organization, go to <a href="/redirect/manage/organization/" target="_blank" rel="noopener"><strong>Organization &gt; Organization</strong></a>.</p>
 <hr>
-<p>Remember to access the LarpManager help pages if you need any help!</p>
-<p><img src="/static/tutorials/001_create-organization_06.webp" alt="Help links" width="271" height="151"></p>
+<p>If you need any help, click the question mark in the top bar: it lists your roles, the tutorials, the guides and the other LarpManager help pages.</p>
+<p><img src="/static/tutorials/001_create-organization_06b.webp" alt="Help menu" width="214" height="511"></p>
 <hr>
 <h2>Organization features</h2>
 <p>LarpManager includes over 100 features, activated only when you need them. Some have an organization-wide scope, and apply to all pages and events of the organization; others have an event scope, and are active only for a specific event (see <a href="/tutorials/manage-events/#event-features" target="_blank" rel="noopener"><em><strong>Manage Events</strong></em></a>).</p>
@@ -6641,6 +6641,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (11, NULL, false, '202
 <p><img src="/static/tutorials/110_registration-form_12.webp" alt="Signup request" width="992" height="399"></p>
 <p>A new page is available, <a href="/redirect/event/manage/registrations/requests/" target="_blank" rel="noopener"><strong>Event &gt; Requests</strong></a>. Here organizers can review the requests; if one is approved, then that participant is allowed to proceed with the normal registration form.</p>
 <p><img src="/static/tutorials/110_registration-form_13.webp" alt="Signup requests to review" width="992" height="250"></p>
+<p>One event can handle the requests of others. In <a href="/redirect/event/manage/config/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Configuration &gt; Registrations</strong></a> of each of the others, set <strong>Signup requests handled by</strong> to that event: participants then send their request there. Every event needs the <strong>Approval process</strong> on. When approving a request, the organizers of the chosen event select one or more events, and the participant gets one email with a link to each. To add a participant to one more event later, open its <a href="/redirect/event/manage/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Registrations</strong></a> and click "New".</p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/registrations/" target="_blank" rel="noopener"><em><strong>Registrations</strong></em></a>, <a href="/tutorials/manage-ticket/" target="_blank" rel="noopener"><em><strong>Registration Ticket</strong></em></a>, <a href="/tutorials/matchmaker/" target="_blank" rel="noopener"><em><strong>Matchmaker</strong></em></a>, <a href="/tutorials/debrief/" target="_blank" rel="noopener"><em><strong>Debrief</strong></em></a></em></p>', 110);
 INSERT INTO public.larpmanager_larpmanagertutorial VALUES (12, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Registration Accounting', 'registration-accounting', '<p>This tutorial covers the optional financial add-ons for the registration system: pay-what-you-want contributions, fixed installment plans, tokens, credits, and discount codes. Each is an independent feature you can activate selectively.</p>

@@ -728,6 +728,9 @@ msgstr "Kvoter"
 msgid "Reason"
 msgstr "Årsak"
 
+msgid "Recent"
+msgstr "Nylig"
+
 msgid "Refund"
 msgstr "Tilbakebetaling"
 
@@ -1532,6 +1535,9 @@ msgstr "Algoritme"
 
 msgid "Assigned:"
 msgstr "Tilordnet:"
+
+msgid "Assistant"
+msgstr "Assistent"
 
 msgid "Attending"
 msgstr "Tilstede"
@@ -2659,6 +2665,9 @@ msgstr "Presentasjon"
 msgid "Questions WS"
 msgstr "WS-spørsmål"
 
+msgid "Recent pages"
+msgstr "Nylige sider"
+
 msgid "Redirect URL"
 msgstr "Omdiriger-URL"
 
@@ -2802,9 +2811,6 @@ msgstr "Avansert modus"
 
 msgid "Age selection"
 msgstr "Valg av alder"
-
-msgid "All tutorials"
-msgstr "Alle veiledninger"
 
 msgid "Apply Upgrade"
 msgstr "Bruk oppgradering"
@@ -11306,6 +11312,10 @@ msgid ""
 msgstr ""
 "Hvis aktivert, tilbakestilles flagget hvert kalenderår i stedet for å være "
 "permanent"
+
+msgid ""
+"If enabled, the pages you use most are also shown at the top of the sidebar."
+msgstr "Hvis aktivert, vises sidene du bruker mest også øverst i sidefeltet."
 
 msgid ""
 "If selected, the sidebar shows a link to view all of a user's registrations."

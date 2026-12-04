@@ -38,10 +38,14 @@ def test_create_organization(browser_type, live_server) -> None:
     page = sh.goto(sh.page(ORGA), "manage/")
     sh.shot(2, page.locator("#tv22-user-pills"), "Organization and event selector")
     sh.shot(3, page.locator("#tv22-switch"), "User and Admin switch")
+    page.locator("#tv22-help summary").click()
+    page.locator("#tv22-help ul").wait_for()
+    sh.shot(6, [page.locator("#tv22-help summary"), page.locator("#tv22-help ul")], "Help menu")
+    # close the menu, so it does not cover the sidebar
+    page.locator("#tv22-help summary").click()
     sh.shot(
         4, [page.locator("#sidebar .sidebar-start"), page.locator("#sidebar a[title='Texts']")], "Management sidebar"
     )
-    sh.shot(6, [page.locator("#sidebar .roles"), page.locator("#sidebar a[title='Tutorials']")], "Help links")
 
     page = sh.goto(sh.page(ORGA, mobile=True), "manage/")
     sh.shot(5, page.locator("#menu-mobile"), "Mobile navigation bar")

@@ -321,8 +321,13 @@ nav#sidebar-nav {
 #sidebar .new-menu .sidebar-footer,
 #sidebar .inner .sidebar-footer {
   margin-top: auto;
-  border-top: 1px solid rgba(var(--pri-rgb), 0.1);
-  padding-top: 0.4em;
+  border-top: 2px solid rgba(var(--pri-rgb), 0.35);
+  padding-top: 0.6em;
+}
+
+/* keep the footer apart from the last section when the sidebar is full */
+#sidebar .new-menu .sidebar-section:has(+ .sidebar-footer) {
+  padding-bottom: 0.8em;
 }
 
 #sidebar .new-menu .sidebar-body {
@@ -856,4 +861,13 @@ body.in-iframe #menu-mobile {
   .new_v22 #menu-mobile .label {
     margin-left: 0.3em;
   }
+}
+
+/**** Recent pages section ****/
+
+#sidebar .new-menu .sidebar-recent .sidebar-recent-title {
+  margin: 0.2em 0.6em;
+  font-size: 0.75em;
+  text-transform: uppercase;
+  opacity: 0.6;
 }

@@ -728,6 +728,9 @@ msgstr "Kiintiöt"
 msgid "Reason"
 msgstr "Syy"
 
+msgid "Recent"
+msgstr "Viimeisimmät"
+
 msgid "Refund"
 msgstr "Palautus"
 
@@ -1532,6 +1535,9 @@ msgstr "Algoritmi"
 
 msgid "Assigned:"
 msgstr "Määrätty:"
+
+msgid "Assistant"
+msgstr "Avustaja"
 
 msgid "Attending"
 msgstr "Osallistuja"
@@ -2659,6 +2665,9 @@ msgstr "Esittely"
 msgid "Questions WS"
 msgstr "Kysymykset WS"
 
+msgid "Recent pages"
+msgstr "Viimeisimmät sivut"
+
 msgid "Redirect URL"
 msgstr "URL-uudelleenohjaus"
 
@@ -2802,9 +2811,6 @@ msgstr "Edistynyt tila"
 
 msgid "Age selection"
 msgstr "Iän valinta"
-
-msgid "All tutorials"
-msgstr "Kaikki opetusohjelmat"
 
 msgid "Apply Upgrade"
 msgstr "Käytä päivitystä"
@@ -11333,6 +11339,12 @@ msgid ""
 msgstr ""
 "Jos käytössä, merkintä nollautuu joka kalenterivuosi sen sijaan, että se "
 "pysyisi pysyvänä"
+
+msgid ""
+"If enabled, the pages you use most are also shown at the top of the sidebar."
+msgstr ""
+"Jos tämä on käytössä, eniten käyttämäsi sivut näkyvät myös sivupalkin "
+"yläosassa."
 
 msgid ""
 "If selected, the sidebar shows a link to view all of a user's registrations."

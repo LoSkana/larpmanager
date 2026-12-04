@@ -91,9 +91,7 @@
     {% endif %}
     {% if topbar_admin %}
         {% if manage %}
-            {% if not association.demo %}
-                {% include "elements/structure/help-menu.html" %}
-            {% endif %}
+            {% include "elements/structure/help-menu.html" %}
             {% if run %}
                 {% url 'event_redirect' event_slug=run.get_slug as user_href %}
             {% else %}

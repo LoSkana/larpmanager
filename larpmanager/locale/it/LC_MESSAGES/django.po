@@ -728,6 +728,9 @@ msgstr "Quote"
 msgid "Reason"
 msgstr "Motivo"
 
+msgid "Recent"
+msgstr "Recenti"
+
 msgid "Refund"
 msgstr "Rimborso"
 
@@ -1532,6 +1535,9 @@ msgstr "Algoritmo"
 
 msgid "Assigned:"
 msgstr "Assegnato:"
+
+msgid "Assistant"
+msgstr "Assistente"
 
 msgid "Attending"
 msgstr "Partecipante"
@@ -2659,6 +2665,9 @@ msgstr "Presentazione"
 msgid "Questions WS"
 msgstr "Domande WS"
 
+msgid "Recent pages"
+msgstr "Pagine recenti"
+
 msgid "Redirect URL"
 msgstr "URL di reindirizzamento"
 
@@ -2802,9 +2811,6 @@ msgstr "Modalità Avanzata"
 
 msgid "Age selection"
 msgstr "Selezione dell'età"
-
-msgid "All tutorials"
-msgstr "Tutti i tutorial"
 
 msgid "Apply Upgrade"
 msgstr "Applica l'aggiornamento"
@@ -11518,6 +11524,12 @@ msgid ""
 msgstr ""
 "Se attivato, il flag si reimposta ogni anno solare invece di rimanere "
 "permanente"
+
+msgid ""
+"If enabled, the pages you use most are also shown at the top of the sidebar."
+msgstr ""
+"Se attivo, le pagine che usi di più vengono mostrate anche in cima alla "
+"barra laterale."
 
 msgid ""
 "If selected, the sidebar shows a link to view all of a user's registrations."

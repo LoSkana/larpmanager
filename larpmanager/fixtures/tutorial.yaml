@@ -31,8 +31,8 @@
       <hr>
       <p>If in the future you need to update the Organization, go to <a href="/redirect/manage/organization/" target="_blank" rel="noopener"><strong>Organization &gt; Organization</strong></a>.</p>
       <hr>
-      <p>Remember to access the LarpManager help pages if you need any help!</p>
-      <p><img src="/static/tutorials/001_create-organization_06.webp" alt="Help links" width="271" height="151"></p>
+      <p>If you need any help, click the question mark in the top bar: it lists your roles, the tutorials, the guides and the other LarpManager help pages.</p>
+      <p><img src="/static/tutorials/001_create-organization_06b.webp" alt="Help menu" width="214" height="511"></p>
       <hr>
       <h2>Organization features</h2>
       <p>LarpManager includes over 100 features, activated only when you need them. Some have an organization-wide scope, and apply to all pages and events of the organization; others have an event scope, and are active only for a specific event (see <a href="/tutorials/manage-events/#event-features" target="_blank" rel="noopener"><em><strong>Manage Events</strong></em></a>).</p>
