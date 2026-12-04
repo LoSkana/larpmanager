@@ -69,7 +69,7 @@ class TestTutorialFixture(BaseTestCase):
         tutorials = _fields("tutorial")
         slugs = {tutorial["slug"] for tutorial in tutorials}
         for tutorial in tutorials:
-            for slug in re.findall(r'href="https://larpmanager\.com/tutorials/([^/"#]+)', tutorial["descr"]):
+            for slug in re.findall(r'href="/tutorials/([^/"#]+)', tutorial["descr"]):
                 assert slug in slugs, f"{tutorial['slug']} links missing tutorial {slug}"
 
     def test_guides_have_video(self) -> None:

@@ -31,14 +31,14 @@ next deploy unless exported with `manage.py export_tutorials` and committed.
 
 ### Mandatory Elements
 
-**Opening paragraph** — one or two sentences explaining what the tutorial covers and when to use it.
+**Opening paragraph** - one or two sentences explaining what the tutorial covers and when to use it.
 
 **Section headings** use `<h2>`:
 ```html
 <h2>Section Title</h2>
 ```
 
-**Horizontal rules** `<hr>` separate every major topic. Use them liberally — after each concept, after screenshots that end a section, before new sub-features.
+**Horizontal rules** `<hr>` separate every major topic. Use them liberally - after each concept, after screenshots that end a section, before new sub-features.
 
 **Screenshots** appear after nearly every step. Use the pattern:
 ```html
@@ -87,22 +87,22 @@ Every page can live in either the **event** dashboard or the **organization** da
 
 | Purpose | Pattern |
 |---|---|
-| Activate event feature (`overall: false`) | `https://larpmanager.com/redirect/event/manage/features/<slug>/on/` |
-| Activate org feature (`overall: true`) | `https://larpmanager.com/redirect/manage/features/<slug>/on/` |
-| Event dashboard | `https://larpmanager.com/redirect/event/manage/` |
-| Event management page | `https://larpmanager.com/redirect/event/manage/<path>/` |
-| Event config section | `https://larpmanager.com/redirect/event/manage/config/<section>/` |
-| Org dashboard | `https://larpmanager.com/redirect/manage/` |
-| Org management page | `https://larpmanager.com/redirect/manage/<path>/` |
-| Org config section | `https://larpmanager.com/redirect/manage/config/<section>/` |
-| Tutorial link | `https://larpmanager.com/tutorials/<slug>/` |
-| Tutorial section | `https://larpmanager.com/tutorials/<slug>/#<slugified h2 text>` |
+| Activate event feature (`overall: false`) | `/redirect/event/manage/features/<slug>/on/` |
+| Activate org feature (`overall: true`) | `/redirect/manage/features/<slug>/on/` |
+| Event dashboard | `/redirect/event/manage/` |
+| Event management page | `/redirect/event/manage/<path>/` |
+| Event config section | `/redirect/event/manage/config/<section>/` |
+| Org dashboard | `/redirect/manage/` |
+| Org management page | `/redirect/manage/<path>/` |
+| Org config section | `/redirect/manage/config/<section>/` |
+| Tutorial link | `/tutorials/<slug>/` |
+| Tutorial section | `/tutorials/<slug>/#<slugified h2 text>` |
 
 - Event pages are always `redirect/event/manage/...`, never `redirect/manage/event/...`.
 - Feature scope decides the activation URL: check `overall` in `feature.yaml`.
 - `<path>` must match a URL in `larpmanager/urls/orga.py` (without the `<slug:event_slug>/` prefix) or `larpmanager/urls/exe.py`. Verify, e.g.: awards are `experience/awards/`, navigation is `buttons/`, the sheet is `writing/form/`, uploaded expenses are `upload_expenses/`.
 - Tutorial section anchors are generated client-side from `<h2>` text (lowercase, spaces to `-`, symbols removed); the target `<h2>` must exist.
-- Never link a test/staging instance (e.g. `test.larpmanager.com`) or use relative hrefs.
+- Always use root-relative hrefs (`/redirect/...`, `/tutorials/...`): they work on every organization domain and on dev, and `llms-full.txt` makes them absolute. Never write a full `https://larpmanager.com/...` URL or link a test/staging instance (e.g. `test.larpmanager.com`).
 
 ## Terminology
 
@@ -134,12 +134,12 @@ Keep a different word only when it is part of a UI label or feature name (e.g. "
 - Every tutorial ends with a related-tutorials line, linking 2-4 tutorials on neighbouring topics:
 ```html
 <hr>
-<p><em>Related tutorials: <a href="https://larpmanager.com/tutorials/<slug>/" target="_blank" rel="noopener"><em><strong>Name</strong></em></a>, ...</em></p>
+<p><em>Related tutorials: <a href="/tutorials/<slug>/" target="_blank" rel="noopener"><em><strong>Name</strong></em></a>, ...</em></p>
 ```
 
 ## Writing Style
 
-- **Second person, imperative**: "Go to…", "Click on…", "Activate the…", "Input the following…"
+- **Second person, imperative**: "Go to...", "Click on...", "Activate the...", "Input the following..."
 - **Feature activation first**: always start a sub-feature section by telling users to activate it
 - **Field-by-field**: when describing a form, list and explain each field
 - **Player perspective**: after explaining staff configuration, explain what players will see
@@ -152,8 +152,8 @@ Keep a different word only when it is part of a UI label or feature name (e.g. "
 
 ```html
 <h2>Sub-feature name</h2>
-<p><em>One-line description of what this does.</em> To use it, activate the <a href="https://larpmanager.com/redirect/event/manage/features/<slug>/on/" target="_blank" rel="noopener"><strong><Feature name></strong></a> feature.</p>
-<p>Go to <a href="https://larpmanager.com/redirect/event/manage/<path>/" target="_blank" rel="noopener"><strong>Event &gt; <Sidebar label></strong></a> and click "Add" to create a new entry.</p>
+<p><em>One-line description of what this does.</em> To use it, activate the <a href="/redirect/event/manage/features/<slug>/on/" target="_blank" rel="noopener"><strong><Feature name></strong></a> feature.</p>
+<p>Go to <a href="/redirect/event/manage/<path>/" target="_blank" rel="noopener"><strong>Event &gt; <Sidebar label></strong></a> and click "Add" to create a new entry.</p>
 <p>[SCREENSHOT: panel overview]</p>
 <p>Define the following values:</p>
 <ul>
@@ -240,9 +240,9 @@ Gotchas:
 ## What to Avoid
 
 - Explaining Django or technical implementation details
-- Using "the system" for every subject — prefer "LarpManager" or direct "you"
-- Skipping the feature activation link — every optional sub-feature must show how to enable it
-- Long paragraphs — each paragraph should cover a single action or concept
+- Using "the system" for every subject - prefer "LarpManager" or direct "you"
+- Skipping the feature activation link - every optional sub-feature must show how to enable it
+- Long paragraphs - each paragraph should cover a single action or concept
 - Link text that hides the scope, or does not match the sidebar/feature/section name (see **Links**)
 - Leftover editor attributes (`data-start`, `data-end`, `data-is-last-node`, ...) from pasted content
 - Inline styles (`style="text-align: center"`, `align=`, styled `<span>`), `&nbsp;` padding and empty `<p>&nbsp;</p>` paragraphs left by the editor
@@ -264,5 +264,5 @@ It checks bold labels against the UI strings, redirect links against the URLconf
 Check every link in the tutorial:
 1. Scope prefix present (`Event &gt;` / `Organization &gt;`) for management and config links.
 2. Label matches the fixture/form name exactly.
-3. The target resolves: strip `https://larpmanager.com/redirect/`, and for `event/...` prefix an event slug, then resolve it against the Django URLconf.
+3. The target resolves: strip `/redirect/`, and for `event/...` prefix an event slug, then resolve it against the Django URLconf.
 4. Feature activation URL scope matches the feature's `overall` flag.

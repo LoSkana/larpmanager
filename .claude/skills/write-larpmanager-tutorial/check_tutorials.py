@@ -69,7 +69,7 @@ LABEL_ALLOWLIST_PATTERNS = [r'^".*"$', r"^#", r"^@", r"^\^", r"^\d"]
 def slugify(text: str) -> str:
     """Anchor id generated client-side from an h2 text."""
     text = unicodedata.normalize("NFD", html.unescape(re.sub(r"<[^>]+>", "", text)))
-    text = re.sub(r"[̀-ͯ]", "", text).lower().strip()
+    text = re.sub(r"[\u0300-\u036f]", "", text).lower().strip()
     text = re.sub(r"\s+", "-", text)
     text = re.sub(r"[^\w\-]+", "", text)
     return re.sub(r"-+", "-", text).strip("-")
@@ -123,7 +123,7 @@ def check(tutorials: list[dict], only: str | None) -> int:
         issues = []
 
         # Tutorial names in links to other tutorials are not UI labels
-        labels_descr = re.sub(r'<a href="https://larpmanager\.com/tutorials/[^"]*"[^>]*>.*?</a>', "", descr, flags=re.S)
+        labels_descr = re.sub(r'<a href="/tutorials/[^"]*"[^>]*>.*?</a>', "", descr, flags=re.S)
         for term in re.findall(r"<strong>(.*?)</strong>", labels_descr):
             label = plain(term).strip(":,. ")
             if not label or ">" in label or len(label) > 40:
@@ -133,14 +133,14 @@ def check(tutorials: list[dict], only: str | None) -> int:
             if label.lower() not in strings and label.lower() not in ACCEPTED_LABELS:
                 issues.append(f"label not in UI strings: {label!r}")
 
-        for href, label in re.findall(r'<a href="https://larpmanager\.com/redirect/([^"]*)"[^>]*>(.*?)</a>', descr, re.S):
+        for href, label in re.findall(r'<a href="/redirect/([^"]*)"[^>]*>(.*?)</a>', descr, re.S):
             if not resolves(href):
                 issues.append(f"redirect does not resolve: {href}")
             label = plain(label)
             if "/features/" not in href and not label.startswith(("Event >", "Organization >")):
                 issues.append(f"link without scope: {label!r} -> {href}")
 
-        for slug, anchor in re.findall(r'larpmanager\.com/tutorials/([\w-]+)/(?:#([\w-]+))?"', descr):
+        for slug, anchor in re.findall(r'href="/tutorials/([\w-]+)/(?:#([\w-]+))?"', descr):
             if slug not in by_slug:
                 issues.append(f"link to missing tutorial: {slug}")
             elif anchor and anchor not in anchors[slug]:
