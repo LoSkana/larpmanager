@@ -6806,6 +6806,15 @@ msgstr ""
 msgid "Access the organization dashboard"
 msgstr ""
 
+msgid "Pinned"
+msgstr ""
+
+msgid "Pin"
+msgstr ""
+
+msgid "Unpin"
+msgstr ""
+
 msgid "Recent"
 msgstr ""
 
@@ -13921,6 +13930,9 @@ msgid "Place of birth not included in the ISTAT list"
 msgstr ""
 
 msgid "Registration completed successfully!"
+msgstr ""
+
+msgid "You have reached the maximum number of pinned pages"
 msgstr ""
 
 msgid "Request approved"

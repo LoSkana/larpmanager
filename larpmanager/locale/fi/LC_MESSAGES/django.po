@@ -47,6 +47,9 @@ msgstr "Yksi"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Pin"
+msgstr "Kiinnitä"
+
 msgid "Tot"
 msgstr "Yht."
 
@@ -502,6 +505,9 @@ msgstr "Roskat"
 msgid "Type:"
 msgstr "Tyyppi:"
 
+msgid "Unpin"
+msgstr "Irrota"
+
 msgid "Users"
 msgstr "Käyttäjät"
 
@@ -712,6 +718,9 @@ msgstr "Ihmiset"
 
 msgid "Photo:"
 msgstr "Kuva:"
+
+msgid "Pinned"
+msgstr "Kiinnitetyt"
 
 msgid "Player"
 msgstr "Pelaaja"
@@ -8840,6 +8849,9 @@ msgstr "Voit nyt määrittää organisaation omat käännökset"
 
 msgid "You can now perform the fiscal code validity check."
 msgstr "Voit nyt tarkistaa verotunnuksen kelpoisuuden."
+
+msgid "You have reached the maximum number of pinned pages"
+msgstr "Olet saavuttanut kiinnitettyjen sivujen enimmäismäärän"
 
 #, python-format
 msgid "Your registration for %(event)s has been cancelled."

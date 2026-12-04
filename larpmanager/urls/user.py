@@ -443,6 +443,7 @@ urlpatterns = [
         views_base.set_member_config,
         name="set_member_config",
     ),
+    path("sidebar_pin/", views_base.sidebar_pin, name="sidebar_pin"),
     path("upload_media/", views_base.upload_media, name="upload_media"),
     path(
         "watch/<str:token>/",

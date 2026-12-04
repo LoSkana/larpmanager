@@ -404,6 +404,11 @@ form .plot {
 
 /*** misc ***/
 
+.totp-qr {
+  display: block;
+  margin: 0 auto;
+}
+
 #player_relationships .teas {
   font-size: 80%;
   display: inline-block;

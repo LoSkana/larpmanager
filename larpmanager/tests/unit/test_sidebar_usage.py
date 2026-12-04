@@ -23,18 +23,23 @@
 import json
 
 from django.core.cache import cache
-from django.test import RequestFactory
+from django.test import RequestFactory, override_settings
+from django.urls import reverse
 
 from larpmanager.cache.config import get_member_config, save_single_config
 from larpmanager.cache.sidebar_usage import (
+    SIDEBAR_PINNED_MAX,
     SIDEBAR_RECENT_MIN_VISITS,
     SIDEBAR_RECENT_SIZE,
     SIDEBAR_USAGE_HALF_LIFE,
     flush_sidebar_usage,
     get_sidebar_usage_key,
     record_sidebar_usage,
-    set_sidebar_recent,
+    set_sidebar_pin,
+    set_sidebar_shortcuts,
 )
+from larpmanager.models.access import EventPermission, PermissionModule
+from larpmanager.models.base import Feature
 from larpmanager.tests.unit.base import BaseTestCase
 
 
@@ -66,7 +71,7 @@ class TestSidebarUsage(BaseTestCase):
     def _recent(self, scope: str, permissions: dict) -> list[str]:
         """Return the slugs of the recent pages shown in the sidebar."""
         context = self._context()
-        set_sidebar_recent(context, scope, permissions)
+        set_sidebar_shortcuts(context, scope, permissions)
         return [permission["slug"] for permission in context.get(f"{scope}_recent", [])]
 
     def test_disabled_does_nothing(self) -> None:
@@ -159,3 +164,68 @@ class TestSidebarUsage(BaseTestCase):
             self.assertEqual(self._recent("event", _permissions("orga_characters")), [])
             self._visit("event", "orga_characters")
             self.assertEqual(self._recent("event", _permissions("orga_characters")), ["orga_characters"])
+
+    def test_pinned_shown_and_not_recent(self) -> None:
+        """Pinned pages are shown in pin order, and left out of the recent ones."""
+        self._visit("event", "orga_characters")
+        self._visit("event", "orga_factions")
+        set_sidebar_pin(self.member, self.association_id, "event", "orga_factions", pinned=True)
+        set_sidebar_pin(self.member, self.association_id, "event", "orga_plots", pinned=True)
+        permissions = _permissions("orga_characters", "orga_plots", "orga_factions")
+
+        context = self._context()
+        set_sidebar_shortcuts(context, "event", permissions)
+        self.assertEqual(
+            [permission["slug"] for permission in context["event_pinned"]], ["orga_factions", "orga_plots"]
+        )
+        self.assertEqual([permission["slug"] for permission in context["event_recent"]], ["orga_characters"])
+        self.assertEqual(context["event_shortcut_slugs"], {"orga_characters", "orga_factions", "orga_plots"})
+
+        set_sidebar_pin(self.member, self.association_id, "event", "orga_factions", pinned=False)
+        self.assertEqual(self._recent("event", permissions), ["orga_characters", "orga_factions"])
+
+    def test_pinned_without_recent(self) -> None:
+        """Pinned pages are shown even with the recent section disabled, only if visible."""
+        save_single_config(self.member, "sidebar_recent", "False")
+        set_sidebar_pin(self.member, self.association_id, "association", "exe_members", pinned=True)
+        set_sidebar_pin(self.member, self.association_id, "association", "exe_hidden", pinned=True)
+        context = self._context()
+        set_sidebar_shortcuts(context, "association", _permissions("exe_members", "exe_hidden", hidden=("exe_hidden",)))
+        self.assertEqual([permission["slug"] for permission in context["association_pinned"]], ["exe_members"])
+        self.assertNotIn("association_recent", context)
+
+    def test_pinned_max(self) -> None:
+        """No more pages are pinned past the maximum."""
+        for index in range(SIDEBAR_PINNED_MAX):
+            self.assertTrue(set_sidebar_pin(self.member, self.association_id, "event", f"orga_{index}", pinned=True))
+        self.assertFalse(set_sidebar_pin(self.member, self.association_id, "event", "orga_extra", pinned=True))
+
+    def test_pin_view(self) -> None:
+        """The pin view accepts only known pages and scopes."""
+        feature = Feature.objects.create(name="Characters", slug="characters_feature")
+        permission_module = PermissionModule.objects.create(name="Writing", slug="writing_perms", icon="pen")
+        EventPermission.objects.create(
+            name="Characters", slug="orga_characters", descr="Characters", feature=feature, module=permission_module
+        )
+        self.client.force_login(self.member.user)
+        site_settings = override_settings(SLUG_ASSOC=self.get_association().slug)
+        site_settings.enable()
+        self.addCleanup(site_settings.disable)
+        response = self.client.post(reverse("sidebar_pin"), {"scope": "event", "slug": "orga_characters", "pin": "1"})
+        self.assertEqual(response.json()["res"], "ok")
+        stored = json.loads(get_member_config(self.member.id, "sidebar_pinned", bypass_cache=True))
+        self.assertEqual(stored[f"{self.association_id}_event"], ["orga_characters"])
+
+        response = self.client.post(reverse("sidebar_pin"), {"scope": "event", "slug": "not_a_page", "pin": "1"})
+        self.assertEqual(response.json()["res"], "ko")
+        response = self.client.post(reverse("sidebar_pin"), {"scope": "other", "slug": "orga_characters", "pin": "1"})
+        self.assertEqual(response.json()["res"], "ko")
+
+    def test_pinned_full_drops_not_visible(self) -> None:
+        """Once the pinned pages are full, the ones no longer visible are dropped to free room."""
+        for index in range(SIDEBAR_PINNED_MAX):
+            set_sidebar_pin(self.member, self.association_id, "event", f"orga_{index}", pinned=True)
+        set_sidebar_shortcuts(self._context(), "event", _permissions("orga_0", "orga_1"))
+        stored = json.loads(get_member_config(self.member.id, "sidebar_pinned", bypass_cache=True))
+        self.assertEqual(stored[f"{self.association_id}_event"], ["orga_0", "orga_1"])
+        self.assertTrue(set_sidebar_pin(self.member, self.association_id, "event", "orga_extra", pinned=True))

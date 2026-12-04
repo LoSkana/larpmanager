@@ -47,6 +47,9 @@ msgstr "Jedna"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Pin"
+msgstr "Připnout"
+
 msgid "Tot"
 msgstr "Celkem"
 
@@ -502,6 +505,9 @@ msgstr "Odpadkový koš"
 msgid "Type:"
 msgstr "Typ:"
 
+msgid "Unpin"
+msgstr "Odepnout"
+
 msgid "Users"
 msgstr "Uživatelé"
 
@@ -712,6 +718,9 @@ msgstr "Lidé"
 
 msgid "Photo:"
 msgstr "Fotografie:"
+
+msgid "Pinned"
+msgstr "Připnuté"
 
 msgid "Player"
 msgstr "Hráč"
@@ -8837,6 +8846,9 @@ msgstr "Nyní můžeš definovat vlastní překlady organizace"
 
 msgid "You can now perform the fiscal code validity check."
 msgstr "Nyní můžeš provést kontrolu platnosti daňového kódu."
+
+msgid "You have reached the maximum number of pinned pages"
+msgstr "Už máš maximální počet připnutých stránek"
 
 #, python-format
 msgid "Your registration for %(event)s has been cancelled."

@@ -366,6 +366,7 @@ body.association.new_v22 .user_resize {
 }
 
 .run-card-meta {
+  text-align: center;
   font-size: 0.88em;
   margin-bottom: 0.3em;
   opacity: 0.85;
@@ -378,6 +379,7 @@ body.association.new_v22 .user_resize {
 }
 
 .run-card-footer {
+  text-align: center;
   padding: 0.6rem 1rem;
   border-top: 1px solid rgba(var(--pri-rgb), 0.1);
   background: rgba(var(--pri-rgb), 0.025);

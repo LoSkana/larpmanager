@@ -1,9 +1,15 @@
 {% load i18n show_tags %}
-{% if recent %}
-    <div class="sidebar-section sidebar-recent">
-        <p class="sidebar-recent-title">{% trans "Recent" %}</p>
-        {% for ap in recent %}
-            <span class="sidebar-link-wrap">
+{% if shortcuts %}
+    <div class="sidebar-section sidebar-recent{% if pinned %} sidebar-pinned{% endif %}">
+        <p class="sidebar-recent-title">
+            {% if pinned %}
+                {% trans "Pinned" %}
+            {% else %}
+                {% trans "Recent" %}
+            {% endif %}
+        </p>
+        {% for ap in shortcuts %}
+            <span class="sidebar-link-wrap" data-slug="{{ ap.slug }}">
                 <a class="sidebar-link{% if sidebar_active == ap.slug %} select{% endif %}"
                    href="{% if run %}{% url ap.slug run.get_slug %}{% else %}{% url ap.slug %}{% endif %}"
                    title="{% trans ap.name %}">
@@ -13,6 +19,7 @@
                         {% if badge %}<span class="sidebar-count-badge only_v22">{{ badge }}</span>{% endif %}
                     {% endwith %}
                 </a>
+                {% include "elements/structure/sidebar-pin.html" with slug=ap.slug scope=scope pinned=pinned %}
             </span>
         {% endfor %}
     </div>

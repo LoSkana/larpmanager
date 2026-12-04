@@ -47,6 +47,9 @@ msgstr "Ένα"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Pin"
+msgstr "Καρφίτσωμα"
+
 msgid "Tot"
 msgstr "Συν."
 
@@ -502,6 +505,9 @@ msgstr "Κάδος"
 msgid "Type:"
 msgstr "Τύπος:"
 
+msgid "Unpin"
+msgstr "Ξεκαρφίτσωμα"
+
 msgid "Users"
 msgstr "Χρήστες"
 
@@ -712,6 +718,9 @@ msgstr "Άτομα"
 
 msgid "Photo:"
 msgstr "Φωτογραφία:"
+
+msgid "Pinned"
+msgstr "Καρφιτσωμένα"
 
 msgid "Player"
 msgstr "Παίκτης"
@@ -8869,6 +8878,9 @@ msgid "You can now perform the fiscal code validity check."
 msgstr ""
 "Τώρα μπορείς να πραγματοποιήσεις τον έλεγχο εγκυρότητας του φορολογικού "
 "κωδικού."
+
+msgid "You have reached the maximum number of pinned pages"
+msgstr "Έφτασες τον μέγιστο αριθμό καρφιτσωμένων σελίδων"
 
 #, python-format
 msgid "Your registration for %(event)s has been cancelled."

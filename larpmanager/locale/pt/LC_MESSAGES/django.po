@@ -47,6 +47,9 @@ msgstr "Um"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Pin"
+msgstr "Fixar"
+
 msgid "Tot"
 msgstr "Tot"
 
@@ -502,6 +505,9 @@ msgstr "Lixo"
 msgid "Type:"
 msgstr "Tipo:"
 
+msgid "Unpin"
+msgstr "Desafixar"
+
 msgid "Users"
 msgstr "Utilizadores"
 
@@ -712,6 +718,9 @@ msgstr "Pessoas"
 
 msgid "Photo:"
 msgstr "Foto:"
+
+msgid "Pinned"
+msgstr "Fixadas"
 
 msgid "Player"
 msgstr "Jogador"
@@ -8844,6 +8853,9 @@ msgstr "Agora podes definir traduções personalizadas para a organização"
 
 msgid "You can now perform the fiscal code validity check."
 msgstr "Agora podes verificar a validade do código fiscal."
+
+msgid "You have reached the maximum number of pinned pages"
+msgstr "Atingiste o número máximo de páginas fixadas"
 
 #, python-format
 msgid "Your registration for %(event)s has been cancelled."

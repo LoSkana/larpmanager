@@ -47,6 +47,9 @@ msgstr "Eins"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Pin"
+msgstr "Anheften"
+
 msgid "Tot"
 msgstr "Gesamt"
 
@@ -502,6 +505,9 @@ msgstr "Papierkorb"
 msgid "Type:"
 msgstr "Typ:"
 
+msgid "Unpin"
+msgstr "Lösen"
+
 msgid "Users"
 msgstr "Benutzer"
 
@@ -712,6 +718,9 @@ msgstr "Personen"
 
 msgid "Photo:"
 msgstr "Foto:"
+
+msgid "Pinned"
+msgstr "Angeheftet"
 
 msgid "Player"
 msgstr "Spieler"
@@ -8865,6 +8874,9 @@ msgstr ""
 
 msgid "You can now perform the fiscal code validity check."
 msgstr "Du kannst jetzt die Gültigkeit der Steuernummer prüfen."
+
+msgid "You have reached the maximum number of pinned pages"
+msgstr "Du hast die maximale Anzahl angehefteter Seiten erreicht"
 
 #, python-format
 msgid "Your registration for %(event)s has been cancelled."

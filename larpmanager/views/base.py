@@ -39,11 +39,14 @@ from django.template import loader
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 from django_otp import user_has_device
 
 from larpmanager.cache.config import save_single_config
+from larpmanager.cache.sidebar_usage import SIDEBAR_SCOPES, set_sidebar_pin
 from larpmanager.forms.member import MyAuthForm
+from larpmanager.models.access import AssociationPermission, EventPermission
 from larpmanager.utils.auth.sso import SESSION_TOKEN_TTL, pop_pending_next_url, safe_local_url, session_token_key
 from larpmanager.utils.core.base import get_context
 from larpmanager.utils.core.common import welcome_user
@@ -350,4 +353,23 @@ def set_member_config(request: HttpRequest) -> JsonResponse:
 
     # Save the configuration and return success response
     save_single_config(request.user.member, config_name, value)
+    return JsonResponse({"res": "ok"})
+
+
+@require_POST
+@login_required
+def sidebar_pin(request: HttpRequest) -> JsonResponse:
+    """Pin (``pin=1``) or unpin (``pin=0``) a manage page in the sidebar of the member."""
+    scope = request.POST.get("scope", "")
+    slug = request.POST.get("slug", "")
+    association_id = request.association["id"]
+    if scope not in SIDEBAR_SCOPES or not association_id:
+        return JsonResponse({"res": "ko", "msg": "invalid scope"})
+
+    permission_model = EventPermission if scope == "event" else AssociationPermission
+    if not permission_model.objects.filter(slug=slug).exists():
+        return JsonResponse({"res": "ko", "msg": "invalid slug"})
+
+    if not set_sidebar_pin(request.user.member, association_id, scope, slug, pinned=request.POST.get("pin") == "1"):
+        return JsonResponse({"res": "ko", "msg": _("You have reached the maximum number of pinned pages")})
     return JsonResponse({"res": "ok"})

@@ -871,3 +871,70 @@ body.in-iframe #menu-mobile {
   text-transform: uppercase;
   opacity: 0.6;
 }
+
+/**** Pin button of sidebar pages ****/
+
+/* the button floats over the right end of the link, so the link keeps the full width */
+#sidebar .sidebar-link-wrap:has(> .sidebar-pin) {
+  position: relative;
+}
+
+#sidebar .sidebar-pin {
+  position: absolute;
+  top: 50%;
+  right: 0.3em;
+  transform: translateY(-50%);
+  margin: 0;
+  padding: 0.15em 0.3em;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font-size: 0.75em;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+/* on the selected link the button takes the link text color */
+#sidebar .sidebar-link.select + .sidebar-pin {
+  color: rgba(var(--sec-rgb), 0.8);
+}
+
+#sidebar .sidebar-link-wrap:hover .sidebar-pin {
+  opacity: 0.1;
+}
+
+#sidebar .sidebar-link-wrap .sidebar-pin:hover,
+#sidebar .sidebar-pin:focus-visible {
+  opacity: 0.8;
+}
+
+/* leave room for the button: the text is cut short and the count badge gives way */
+#sidebar .sidebar-link-wrap:hover > .sidebar-link {
+  padding-right: 1.8em;
+}
+
+#sidebar .sidebar-link-wrap:hover .sidebar-count-badge {
+  visibility: hidden;
+}
+
+/* touch screens have no hover: keep the button faintly visible */
+@media (hover: none) {
+  #sidebar .sidebar-pin {
+    opacity: 0.25;
+  }
+
+  #sidebar .sidebar-link-wrap:has(> .sidebar-pin) > .sidebar-link {
+    padding-right: 1.8em;
+  }
+}
+
+.new_v22 #sidebar.sidebar-collapsed .sidebar-pin {
+  display: none;
+}

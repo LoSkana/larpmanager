@@ -134,7 +134,16 @@
                                 </span>
                             {% endif %}
                         </div>
-                        {% include "elements/structure/sidebar-recent.html" with recent=event_recent %}
+                        <div class="sidebar-shortcuts"
+                             data-scope="event"
+                             data-url="{% url 'sidebar_pin' %}"
+                             data-pinned-title="{% trans "Pinned" %}"
+                             data-pin-title="{% trans "Pin" %}"
+                             data-unpin-title="{% trans "Unpin" %}"
+                             data-error-title="{% trans "An error occurred" %}">
+                            {% include "elements/structure/sidebar-recent.html" with shortcuts=event_pinned pinned=True scope="event" %}
+                            {% include "elements/structure/sidebar-recent.html" with shortcuts=event_recent pinned=False scope="event" %}
+                        </div>
                         {% for mod, list in event_pms.items %}
                             {% if list %}
                                 <div class="sidebar-section">
@@ -142,7 +151,7 @@
                                         {% if not ap.hidden %}
                                             <span class="sidebar-link-wrap">
                                                 <a id="{{ ap.slug }}"
-                                                   class="sidebar-link{% if sidebar_active == ap.slug and ap.slug not in event_recent_slugs %} select{% endif %}"
+                                                   class="sidebar-link{% if sidebar_active == ap.slug and ap.slug not in event_shortcut_slugs %} select{% endif %}"
                                                    href="{% url ap.slug run.get_slug %}"
                                                    title="{% trans ap.name %}">
                                                     <i class="fa-solid fa-{{ ap.icon }}"></i>
@@ -151,6 +160,7 @@
                                                         {% if badge %}<span class="sidebar-count-badge only_v22">{{ badge }}</span>{% endif %}
                                                     {% endwith %}
                                                 </a>
+                                                {% include "elements/structure/sidebar-pin.html" with slug=ap.slug scope="event" pinned=False pinned_slugs=event_pinned_slugs %}
                                             </span>
                                         {% endif %}
                                     {% endfor %}
@@ -176,7 +186,16 @@
                                 </span>
                             {% endif %}
                         </div>
-                        {% include "elements/structure/sidebar-recent.html" with recent=association_recent %}
+                        <div class="sidebar-shortcuts"
+                             data-scope="association"
+                             data-url="{% url 'sidebar_pin' %}"
+                             data-pinned-title="{% trans "Pinned" %}"
+                             data-pin-title="{% trans "Pin" %}"
+                             data-unpin-title="{% trans "Unpin" %}"
+                             data-error-title="{% trans "An error occurred" %}">
+                            {% include "elements/structure/sidebar-recent.html" with shortcuts=association_pinned pinned=True scope="association" %}
+                            {% include "elements/structure/sidebar-recent.html" with shortcuts=association_recent pinned=False scope="association" %}
+                        </div>
                         {% for mod, list in association_pms.items %}
                             {% if list %}
                                 <div class="sidebar-section">
@@ -184,7 +203,7 @@
                                         {% if not ap.hidden %}
                                             <span class="sidebar-link-wrap">
                                                 <a id="{{ ap.slug }}"
-                                                   class="sidebar-link{% if sidebar_active == ap.slug and ap.slug not in association_recent_slugs %} select{% endif %}"
+                                                   class="sidebar-link{% if sidebar_active == ap.slug and ap.slug not in association_shortcut_slugs %} select{% endif %}"
                                                    href="{% url ap.slug %}"
                                                    title="{% trans ap.name %}">
                                                     <i class="fa-solid fa-{{ ap.icon }}"></i>
@@ -193,6 +212,7 @@
                                                         {% if badge %}<span class="sidebar-count-badge only_v22">{{ badge }}</span>{% endif %}
                                                     {% endwith %}
                                                 </a>
+                                                {% include "elements/structure/sidebar-pin.html" with slug=ap.slug scope="association" pinned=False pinned_slugs=association_pinned_slugs %}
                                             </span>
                                         {% endif %}
                                     {% endfor %}

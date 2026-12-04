@@ -328,6 +328,56 @@ function showFrameMessages(messages) {
     });
 }
 
+// Move a sidebar page in or out of the pinned section, after the change was saved.
+function sidebar_pin_update(shortcuts, button, slug, pin) {
+    var pinned = shortcuts.find('.sidebar-pinned');
+    var wrap = button.closest('.sidebar-link-wrap');
+    var selector = '.sidebar-link-wrap[data-slug="' + slug + '"]';
+
+    // every button of the page shows the new state
+    shortcuts.closest('.sidebar-body').find('.sidebar-pin').filter(function() {
+        return String($(this).data('slug')) === String(slug);
+    }).each(function() {
+        $(this).attr('data-pin', pin ? '0' : '1').data('pin', pin ? '0' : '1')
+            .attr('title', shortcuts.data(pin ? 'unpin-title' : 'pin-title'))
+            .find('i').toggleClass('fa-thumbtack', !pin).toggleClass('fa-thumbtack-slash', pin);
+    });
+
+    if (!pin) {
+        var removed = pinned.find(selector);
+        var href = removed.find('.sidebar-link').attr('href');
+        var wasSelected = removed.find('.sidebar-link').hasClass('select');
+        removed.remove();
+        if (!pinned.find('.sidebar-link-wrap').length) pinned.remove();
+        // the active page is highlighted again where it is still listed
+        if (wasSelected) {
+            $('#sidebar .sidebar-link').filter(function() {
+                return $(this).attr('href') === href;
+            }).first().addClass('select');
+        }
+        return;
+    }
+
+    if (pinned.find(selector).length) return;
+
+    var item = wrap.clone();
+    item.attr('data-slug', slug);
+    item.find('.sidebar-link').removeAttr('id');
+    // the highlight moves to the pinned link, as for the ones shown on load
+    wrap.find('.sidebar-link').removeClass('select');
+
+    if (!pinned.length) {
+        pinned = $('<div class="sidebar-section sidebar-recent sidebar-pinned"></div>');
+        pinned.append($('<p class="sidebar-recent-title"></p>').text(shortcuts.data('pinned-title')));
+        shortcuts.prepend(pinned);
+    }
+    pinned.append(item);
+
+    var recent = shortcuts.find('.sidebar-recent').not('.sidebar-pinned');
+    recent.find(selector).remove();
+    if (!recent.find('.sidebar-link-wrap').length) recent.remove();
+}
+
 // Toggle the mobile sidebar visibility and swap the open/close buttons.
 function sidebar_mobile() {
     $('body').toggleClass('is-sidebar-visible');
@@ -423,6 +473,31 @@ function initSidebar() {
             localStorage.setItem('sidebarCollapsed', collapsed ? '1' : '0');
         });
     }
+
+    // pin and unpin sidebar pages
+    $('#sidebar').on('click', '.sidebar-pin', function(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        var sidebar = $('#sidebar');
+        // one change at a time, so a quick second click does not overwrite the first
+        if (sidebar.data('pin-busy')) return;
+        sidebar.data('pin-busy', true);
+        var button = $(this);
+        var shortcuts = button.closest('.sidebar-body').find('.sidebar-shortcuts');
+        var slug = button.data('slug');
+        var pin = String(button.data('pin')) === '1';
+        $.post(shortcuts.data('url'), {scope: button.data('scope'), slug: slug, pin: pin ? 1 : 0}, function(data) {
+            if (data.res !== 'ok') {
+                $.toast({text: data.msg, icon: 'error', position: 'top-center', textAlign: 'center'});
+                return;
+            }
+            sidebar_pin_update(shortcuts, button, slug, pin);
+        }).fail(function() {
+            $.toast({text: shortcuts.data('error-title'), icon: 'error', position: 'top-center', textAlign: 'center'});
+        }).always(function() {
+            sidebar.data('pin-busy', false);
+        });
+    });
 
     // open sidebar mobile
     $('#sidebar-mobile-v22').on('click', function(event) {
@@ -1090,7 +1165,7 @@ function show_sidebar_active() {
     var bestMatch = null;
     var bestLen = -1;
 
-    // on equal match the first link wins, so recent links take precedence over the normal ones
+    // on equal match the first link wins, so pinned and recent links take precedence over the normal ones
     $('.sidebar-link').each(function() {
       var linkHref = $(this).attr('href').replace(/\/$/, '');
       var safeHref = linkHref.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
