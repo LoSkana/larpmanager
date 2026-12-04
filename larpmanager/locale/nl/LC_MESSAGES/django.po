@@ -6516,6 +6516,9 @@ msgstr "Aanvraag voor lidmaatschap ontvangen"
 msgid "Membership registration overdue"
 msgstr "Lidmaatschapsinschrijving is achterstallig"
 
+msgid "Need any help with LarpManager?"
+msgstr "Hulp nodig met LarpManager?"
+
 msgid "Please correct the error below."
 msgstr "Corrigeer de fout hieronder."
 

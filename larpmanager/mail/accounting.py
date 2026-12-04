@@ -24,7 +24,7 @@ from typing import Any
 from django.conf import settings as conf_settings
 from django.core.cache import cache
 from django.utils import translation
-from django.utils.translation import activate, gettext_lazy as _
+from django.utils.translation import gettext_lazy as _, override
 
 from larpmanager.cache.basic import get_run_event_id
 from larpmanager.cache.config import get_association_config
@@ -81,13 +81,12 @@ def send_expense_notification_email(instance: AccountingItemExpense) -> None:
         # Iterate through all organizers for the event
         for organizer in get_event_organizers(instance.run_id):
             # Set the language context for the organizer
-            activate(organizer.language)
+            with override(organizer.language):
+                # Generate email subject and body content
+                subject, body = get_expense_mail(instance)
 
-            # Generate email subject and body content
-            subject, body = get_expense_mail(instance)
-
-            # Send the notification email to the organizer
-            my_send_mail(subject, body, organizer, instance.run)
+                # Send the notification email to the organizer
+                my_send_mail(subject, body, organizer, instance.run)
 
 
 def send_expense_approval_email(expense_item: AccountingItemExpense) -> None:
@@ -190,9 +189,9 @@ def notify_pay_token(instance: AccountingItemPayment, member: Member, run: Run) 
     tokens_name, _credits_name = get_token_credit_name(instance.association_id)
 
     # Send notification to the paying user
-    activate(member.language)
-    subject, body = get_pay_token_email(instance, run, tokens_name)
-    my_send_mail(subject, body, member, run)
+    with override(member.language):
+        subject, body = get_pay_token_email(instance, run, tokens_name)
+        my_send_mail(subject, body, member, run)
 
     # Send notifications to organizers/treasurers
     for organizer in get_event_organizers_by_event(run.event_id):
@@ -224,9 +223,9 @@ def notify_pay_credit(instance: AccountingItemPayment, member: Member, run: Run)
     _tokens_name, credits_name = get_token_credit_name(instance.association_id)
 
     # Send notification to the member who made the payment
-    activate(member.language)
-    email_subject, email_body = get_pay_credit_email(credits_name, instance, run)
-    my_send_mail(email_subject, email_body, member, run)
+    with override(member.language):
+        email_subject, email_body = get_pay_credit_email(credits_name, instance, run)
+        my_send_mail(email_subject, email_body, member, run)
 
     # Send notifications to organizers/treasurers
     for organizer in get_event_organizers_by_event(run.event_id):
@@ -262,9 +261,9 @@ def notify_pay_money(
     currency_symbol = payment_instance.association.get_currency_symbol()
 
     # Send notification email to the member who made the payment
-    activate(paying_member.language)
-    subject, body = get_pay_money_email(currency_symbol, payment_instance, run)
-    my_send_mail(subject, body, paying_member, run, **_receipt_attachment_path(payment_instance))
+    with override(paying_member.language):
+        subject, body = get_pay_money_email(currency_symbol, payment_instance, run)
+        my_send_mail(subject, body, paying_member, run, **_receipt_attachment_path(payment_instance))
 
     # Send notifications to organizers/treasurers
     for organizer in get_event_organizers_by_event(run.event_id):
@@ -318,20 +317,19 @@ def notify_refund(credits_name: str, instance: AccountingItemOther) -> None:
 
     """
     # Activate user's language for localized messages
-    activate(instance.member.language)
+    with override(instance.member.language):
+        # Build email subject with header and refund notice
+        email_subject = hdr(instance) + _("Reimbursement Processed")
 
-    # Build email subject with header and refund notice
-    email_subject = hdr(instance) + _("Reimbursement Processed")
+        # Construct notification body with refund details
+        email_body = _("A reimbursement of %(amount).2f %(elements)s for '%(reason)s' has been processed.") % {
+            "amount": instance.value,
+            "elements": credits_name,
+            "reason": instance.descr,
+        }
 
-    # Construct notification body with refund details
-    email_body = _("A reimbursement of %(amount).2f %(elements)s for '%(reason)s' has been processed.") % {
-        "amount": instance.value,
-        "elements": credits_name,
-        "reason": instance.descr,
-    }
-
-    # Send notification email to the member
-    my_send_mail(email_subject, email_body, instance.member, instance)
+        # Send notification email to the member
+        my_send_mail(email_subject, email_body, instance.member, instance)
 
 
 def notify_credit(credits_name: str, instance: AccountingItemOther) -> None:
@@ -356,47 +354,47 @@ def notify_credit(credits_name: str, instance: AccountingItemOther) -> None:
 
     """
     # Send notification email to the credit recipient
-    activate(instance.member.language)
-    email_subject, email_body = get_assignment_email(credits_name, instance)
+    with override(instance.member.language):
+        email_subject, email_body = get_assignment_email(credits_name, instance)
 
-    # Build URL for user's accounting page and add usage instructions
-    accounting_url = get_url("accounting", instance)
-    additional_body_text = (
-        " <br /><br /><i>"
-        + _("These will be automatically applied when you register for a new event.")
-        + "<br /><br />"
-        + _("Alternatively, you can request a payout on <a href='%(url)s'>your accounting page</a>.</i>")
-        % {"url": accounting_url}
-    )
+        # Build URL for user's accounting page and add usage instructions
+        accounting_url = get_url("accounting", instance)
+        additional_body_text = (
+            " <br /><br /><i>"
+            + _("These will be automatically applied when you register for a new event.")
+            + "<br /><br />"
+            + _("Alternatively, you can request a payout on <a href='%(url)s'>your accounting page</a>.</i>")
+            % {"url": accounting_url}
+        )
 
-    # Send email to the member with additional instructions
-    my_send_mail(email_subject, email_body + additional_body_text, instance.member, instance)
+        # Send email to the member with additional instructions
+        my_send_mail(email_subject, email_body + additional_body_text, instance.member, instance)
 
     # Send notification emails to event organizers if credit is run-specific
     if instance.run:
         for event_organizer in get_event_organizers(instance.run_id):
             # Localize email content for each organizer
-            activate(event_organizer.language)
-            email_subject, email_body = get_assignment_email(credits_name, instance, for_organizer=True)
-            my_send_mail(email_subject, email_body, event_organizer, instance)
+            with override(event_organizer.language):
+                email_subject, email_body = get_assignment_email(credits_name, instance, for_organizer=True)
+                my_send_mail(email_subject, email_body, event_organizer, instance)
 
 
 def notify_token(instance: Any, tokens_name: str) -> None:
     """Send token notification emails to user and event organizers."""
     # Send notification to the token recipient
-    activate(instance.member.language)
-    email_subject, email_body = get_assignment_email(tokens_name, instance)
-    additional_body = (
-        "<br /><br /><i>" + _("These will be automatically applied when you register for a new event.") + "</i>"
-    )
-    my_send_mail(email_subject, email_body + additional_body, instance.member, instance)
+    with override(instance.member.language):
+        email_subject, email_body = get_assignment_email(tokens_name, instance)
+        additional_body = (
+            "<br /><br /><i>" + _("These will be automatically applied when you register for a new event.") + "</i>"
+        )
+        my_send_mail(email_subject, email_body + additional_body, instance.member, instance)
 
     # Send notification to event organizers if run exists
     if instance.run:
         for organizer in get_event_organizers(instance.run_id):
-            activate(organizer.language)
-            email_subject, email_body = get_assignment_email(tokens_name, instance, for_organizer=True)
-            my_send_mail(email_subject, email_body, organizer, instance)
+            with override(organizer.language):
+                email_subject, email_body = get_assignment_email(tokens_name, instance, for_organizer=True)
+                my_send_mail(email_subject, email_body, organizer, instance)
 
 
 def send_donation_confirmation_email(instance: AccountingItemDonation) -> None:
@@ -417,17 +415,16 @@ def send_donation_confirmation_email(instance: AccountingItemDonation) -> None:
         return
 
     # Set language context to member's preferred language
-    activate(instance.member.language)
+    with override(instance.member.language):
+        # Construct email subject with donation header and confirmation text
+        email_subject = hdr(instance) + _("Donation Received")
 
-    # Construct email subject with donation header and confirmation text
-    email_subject = hdr(instance) + _("Donation Received")
-
-    # Build email body with donation amount and currency information
-    email_body = _(
-        "Thank you for your donation of %(amount)d%(currency)s! We really appreciate "
-        "your support and for believing in what we do.",
-    ) % {"amount": instance.value, "currency": instance.association.get_currency_symbol()}
-    my_send_mail(email_subject, email_body, instance.member, instance, **_receipt_attachment_path(instance))
+        # Build email body with donation amount and currency information
+        email_body = _(
+            "Thank you for your donation of %(amount)d%(currency)s! We really appreciate "
+            "your support and for believing in what we do.",
+        ) % {"amount": instance.value, "currency": instance.association.get_currency_symbol()}
+        my_send_mail(email_subject, email_body, instance.member, instance, **_receipt_attachment_path(instance))
 
 
 def send_collection_activation_email(instance: AccountingItemCollection) -> None:
@@ -439,19 +436,18 @@ def send_collection_activation_email(instance: AccountingItemCollection) -> None
     }
 
     # Set language to organizer's preference for localized content
-    activate(instance.organizer.language)
-
-    # Build localized email subject and body
-    email_subject = hdr(instance) + _("Collection Activated for: %(recipient)s") % email_context
-    email_body = (
-        _(
-            "The collection for '%(recipient)s' has been successfully activated. <a href='%(url)s'>Manage it here</a>.",
+    with override(instance.organizer.language):
+        # Build localized email subject and body
+        email_subject = hdr(instance) + _("Collection Activated for: %(recipient)s") % email_context
+        email_body = (
+            _(
+                "The collection for '%(recipient)s' has been successfully activated. <a href='%(url)s'>Manage it here</a>.",
+            )
+            % email_context
         )
-        % email_context
-    )
 
-    # Send the activation email to the organizer
-    my_send_mail(email_subject, email_body, instance.organizer, instance)
+        # Send the activation email to the organizer
+        my_send_mail(email_subject, email_body, instance.organizer, instance)
 
 
 def send_gift_collection_notification_email(instance: AccountingItemCollection) -> None:
@@ -462,20 +458,22 @@ def send_gift_collection_notification_email(instance: AccountingItemCollection) 
 
     """
     if not instance.pk:
-        activate(instance.member.language)
-        subject = hdr(instance.collection) + _("Collection Participation for %(recipient)s") % {
-            "recipient": instance.collection.display_member(),
-        }
-        email_body = _("Thank you for your contribution!")
-        my_send_mail(subject, email_body, instance.member, instance.collection)
+        with override(instance.member.language):
+            subject = hdr(instance.collection) + _("Collection Participation for %(recipient)s") % {
+                "recipient": instance.collection.display_member(),
+            }
+            email_body = _("Thank you for your contribution!")
+            my_send_mail(subject, email_body, instance.member, instance.collection)
 
-        activate(instance.collection.organizer.language)
-        subject = hdr(instance.collection) + _("New contribution to the collection for %(recipient)s by %(user)s") % {
-            "recipient": instance.collection.display_member(),
-            "user": instance.member.display_member(),
-        }
-        email_body = _("The collection is growing!")
-        my_send_mail(subject, email_body, instance.collection.organizer, instance.collection)
+        with override(instance.collection.organizer.language):
+            subject = hdr(instance.collection) + _(
+                "New contribution to the collection for %(recipient)s by %(user)s"
+            ) % {
+                "recipient": instance.collection.display_member(),
+                "user": instance.member.display_member(),
+            }
+            email_body = _("The collection is growing!")
+            my_send_mail(subject, email_body, instance.collection.organizer, instance.collection)
 
 
 def notify_invoice_check(inv: PaymentInvoice, *, reminder: bool = False) -> None:

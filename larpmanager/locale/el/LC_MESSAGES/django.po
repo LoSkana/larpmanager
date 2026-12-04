@@ -6516,6 +6516,9 @@ msgstr "Λήφθηκε αίτηση συνδρομής μέλους"
 msgid "Membership registration overdue"
 msgstr "Η εγγραφή μέλους έχει καθυστερήσει"
 
+msgid "Need any help with LarpManager?"
+msgstr "Χρειάζεσαι βοήθεια με το LarpManager;"
+
 msgid "Please correct the error below."
 msgstr "Διόρθωσε το παρακάτω σφάλμα."
 

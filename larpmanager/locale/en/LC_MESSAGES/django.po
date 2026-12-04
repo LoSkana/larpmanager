@@ -3316,6 +3316,9 @@ msgstr ""
 msgid "Welcome to LarpManager!"
 msgstr ""
 
+msgid "Need any help with LarpManager?"
+msgstr ""
+
 #, python-format
 msgid "Welcome to the staff of %(organization)s!"
 msgstr ""

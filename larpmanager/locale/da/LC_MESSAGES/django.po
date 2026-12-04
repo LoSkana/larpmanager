@@ -6516,6 +6516,9 @@ msgstr "Medlemsansøgning modtaget"
 msgid "Membership registration overdue"
 msgstr "Medlemsregistrering er forsinket"
 
+msgid "Need any help with LarpManager?"
+msgstr "Brug for hjælp med LarpManager?"
+
 msgid "Please correct the error below."
 msgstr "Ret venligst fejlen nedenfor."
 
