@@ -85,6 +85,7 @@ from larpmanager.utils.registrations.questions import (
     get_ranking_names,
     get_registration_answers_by_question,
     get_registration_choices_by_question,
+    ignores_sections,
 )
 from larpmanager.utils.registrations.shared_requests import get_pointing_event_names, get_requests_owner_run
 
@@ -228,6 +229,7 @@ def orga_registration_form(request: HttpRequest, event_slug: str, registration_t
     context["download"] = 1
 
     # Fetch ordered registration questions with their options, scoped to the current form type
+    context["hide_sections"] = ignores_sections(context["registration_typ"], context["features"])
     context["list"] = get_ordered_registration_questions(
         context, applicable=context["registration_typ"]
     ).prefetch_related(Prefetch("options", queryset=RegistrationOption.objects.order_by("order")))
