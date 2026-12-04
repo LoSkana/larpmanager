@@ -31,9 +31,9 @@ from django.forms import Textarea
 from django.utils.translation import gettext_lazy as _, pgettext
 
 from larpmanager.cache.config import (
-    SIGNUP_REQUESTS_OWNER,
     get_association_config,
     get_event_config,
+    is_event_config_own_child,
     is_event_config_set,
     reset_event_configs,
     save_all_element_configs,
@@ -102,7 +102,7 @@ from larpmanager.utils.registrations.context import _get_registration_fields
 from larpmanager.utils.registrations.shared_requests import (
     get_copied_config_ids,
     get_owner_candidates,
-    get_pointing_event_names,
+    get_requests_owner_error,
 )
 
 
@@ -302,9 +302,6 @@ class OrgaConfigForm(ConfigForm):
 
     load_js: ClassVar[list] = ["config-search"]
 
-    # Configs read from and saved to the event itself, even if it has a parent event
-    _own_event_configs: ClassVar[frozenset] = frozenset({SIGNUP_REQUESTS_OWNER})
-
     class Meta:
         model = Event
         fields = ()
@@ -315,43 +312,26 @@ class OrgaConfigForm(ConfigForm):
         self.prevent_canc = True
 
     def clean(self) -> dict:
-        """Check that an event handling the signup requests of others keeps handling its own.
-
-        A newly chosen event to handle the signup requests must have the approval process enabled; the saved one is
-        kept as it is, since the organizers of this event may not be able to change the other.
-        """
+        """Validate the event chosen to handle the signup requests."""
         cleaned_data = super().clean()
-        owner_uuid = cleaned_data.get(SIGNUP_REQUESTS_OWNER)
-        if not owner_uuid:
-            return cleaned_data
-
-        pointing_names = get_pointing_event_names(self.instance, context=self.params)
-        if pointing_names:
-            self.add_error(
-                SIGNUP_REQUESTS_OWNER,
-                _("This event handles the signup requests of %(events)s, so it cannot send its own to another event")
-                % {"events": pointing_names},
+        if "signup_requests_owner" in cleaned_data:
+            error = get_requests_owner_error(
+                self.instance,
+                cleaned_data["signup_requests_owner"],
+                self.initial.get("signup_requests_owner"),
+                context=self.params,
             )
-            return cleaned_data
-
-        if owner_uuid == self.initial.get(SIGNUP_REQUESTS_OWNER):
-            return cleaned_data
-
-        owner = Event.objects.filter(uuid=owner_uuid).first()
-        if owner and not get_event_config(owner.id, "registration_approval_process", context=self.params):
-            self.add_error(
-                SIGNUP_REQUESTS_OWNER,
-                _("Enable the approval process in %(event)s first") % {"event": owner.name},
-            )
+            if error:
+                self.add_error("signup_requests_owner", error)
         return cleaned_data
 
     def save(self, commit: bool = True) -> Event:  # noqa: FBT001, FBT002
-        """Save configs to their target, and the ones of the event itself to it."""
+        """Save configs to their target, and the ones owned by each campaign event to the event itself."""
         instance = super().save(commit=commit)
 
         own_values = {}
         for field_definition in self.config_fields:
-            if field_definition["key"] in self._own_event_configs:
+            if is_event_config_own_child(field_definition["key"]):
                 super()._get_custom_field(field_definition, own_values)
 
         if own_values:
@@ -361,8 +341,8 @@ class OrgaConfigForm(ConfigForm):
         return instance
 
     def _get_custom_field(self, field_definition: dict, result_dict: dict) -> None:
-        """Leave the configs of the event itself out of the ones saved to the config target."""
-        if field_definition["key"] not in self._own_event_configs:
+        """Leave the configs owned by each campaign event out of the ones saved to the config target."""
+        if not is_event_config_own_child(field_definition["key"]):
             super()._get_custom_field(field_definition, result_dict)
 
     def _get_config_save_target(self, instance: Any) -> Any:
@@ -378,10 +358,12 @@ class OrgaConfigForm(ConfigForm):
                 config_mapping[config.name] = config.value
 
         if self.instance.parent_id:
-            for name in self._own_event_configs:
-                config_mapping.pop(name, None)
-            own_configs = self.instance.configs.filter(name__in=self._own_event_configs)
-            config_mapping.update(own_configs.values_list("name", "value"))
+            config_mapping = {
+                name: value for name, value in config_mapping.items() if not is_event_config_own_child(name)
+            }
+            for config in self.instance.configs.all():
+                if is_event_config_own_child(config.name):
+                    config_mapping[config.name] = config.value
 
         return config_mapping
 
@@ -719,18 +701,20 @@ class OrgaConfigForm(ConfigForm):
         self.set_config_requests_owner()
 
     def set_config_requests_owner(self) -> None:
-        """Configure which event handles the signup requests, when there is another event to choose."""
+        """Configure which event handles the signup requests, if the event receives them or already sends them away."""
         choices = [("", _("This event"))]
 
         # Without a saved event the form only lists its options
         if getattr(self.instance, "pk", None):
-            candidates = self._get_requests_owner_candidates()
-            if not candidates:
+            if not self._show_requests_owner():
                 return
-            choices.extend((candidate.uuid, candidate.name) for candidate in candidates)
+            choices.extend(
+                (candidate.uuid, candidate.name)
+                for candidate in get_owner_candidates(self.instance, context=self.params)
+            )
 
         self.add_configs(
-            SIGNUP_REQUESTS_OWNER,
+            "signup_requests_owner",
             ConfigType.CHOICE,
             _("Signup requests handled by"),
             _(
@@ -739,13 +723,14 @@ class OrgaConfigForm(ConfigForm):
             extra_data=choices,
         )
 
-    def _get_requests_owner_candidates(self) -> list[Event]:
-        """Return the events that can handle the signup requests, none if this one does not receive any."""
-        if self.instance.template or not get_event_config(
-            self.instance.id, "registration_approval_process", context=self.params
-        ):
-            return []
-        return get_owner_candidates(self.instance, context=self.params)
+    def _show_requests_owner(self) -> bool:
+        """Return True if the event is not a template, and has the approval process enabled or a saved owner."""
+        if self.instance.template:
+            return False
+        return bool(
+            get_event_config(self.instance.id, "registration_approval_process", context=self.params)
+            or get_event_config(self.instance.id, "signup_requests_owner", context=self.params)
+        )
 
     def set_config_char_form(self) -> None:
         """Configure character form options for events with character feature enabled.

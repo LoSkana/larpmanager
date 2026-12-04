@@ -34,11 +34,14 @@ from larpmanager.utils.larpmanager.versions import LATEST_AVAILABLE_VERSION
 if TYPE_CHECKING:
     from larpmanager.models.base import BaseModel
 
-# Event config holding the uuid of the event that takes its signup requests
-SIGNUP_REQUESTS_OWNER = "signup_requests_owner"
-
 # Configs that must always read from the child event, never from the campaign parent (matched as prefixes)
-EVENT_CONFIGS_OWN_CHILD: frozenset[str] = frozenset({"payment_custom_reason", "theme", "pub_", SIGNUP_REQUESTS_OWNER})
+EVENT_CONFIGS_OWN_CHILD: frozenset[str] = frozenset({"payment_custom_reason", "theme", "pub_", "signup_requests_owner"})
+
+
+def is_event_config_own_child(config_name: str) -> bool:
+    """Return True if the event config is always read from and saved to the child event, never the campaign parent."""
+    return any(config_name.startswith(prefix) for prefix in EVENT_CONFIGS_OWN_CHILD)
+
 
 # Centralized config defaults, used when a caller does not pass an explicit default_value.
 # Exact-name match first, then prefix, then suffix; falls back to False if nowhere matched.
@@ -150,7 +153,7 @@ CONFIG_DEFAULTS: dict[str, Any] = {
     "show_export": False,
     "show_limitations": False,
     "show_shortcuts_mobile": False,
-    SIGNUP_REQUESTS_OWNER: "",
+    "signup_requests_owner": "",
     "sticky": "{}",
     "token_credit_credit_name": None,
     "token_credit_token_name": None,
@@ -417,7 +420,7 @@ def get_element_config(element: Any, config_name: str, *, bypass_cache: bool = F
     """
     # If element is an Event with a parent, use parent's config directly (except own-child configs)
     if (
-        not any(config_name.startswith(p) for p in EVENT_CONFIGS_OWN_CHILD)
+        not is_event_config_own_child(config_name)
         and element._meta.model_name.lower() == "event"  # noqa: SLF001
         and getattr(element, "parent_id", None)
     ):
@@ -494,7 +497,7 @@ def get_event_config(
     if context is None:
         context = {}
 
-    if any(config_name.startswith(p) for p in EVENT_CONFIGS_OWN_CHILD):
+    if is_event_config_own_child(config_name):
         lookup_id = event_id
     else:
         parent_id = _get_event_parent_id(event_id, context)

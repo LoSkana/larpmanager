@@ -26,11 +26,11 @@ from typing import Any
 from django.test import override_settings
 from django.urls import reverse
 
-from larpmanager.cache.config import SIGNUP_REQUESTS_OWNER, save_single_config
+from larpmanager.cache.config import save_single_config
 from larpmanager.models.event import DevelopStatus, Run
 from larpmanager.models.miscellanea import EmailContent
 from larpmanager.models.registration import Registration
-from larpmanager.tests.unit.shared_requests_base import SharedRequestsTestCase
+from larpmanager.tests.unit.base import SharedRequestsTestCase
 
 AWAITING_MESSAGE = "Your signup request is awaiting organizer approval"
 SUBMITTED_MESSAGE = "Your signup request has been submitted!"
@@ -245,8 +245,8 @@ class TestSharedRequestsSignup(SharedRequestsTestCase):
         for other_events in ("linked", "not linked"):
             with self.subTest(other_events=other_events):
                 if other_events == "not linked":
-                    save_single_config(self.second, SIGNUP_REQUESTS_OWNER, "")
-                    save_single_config(self.third, SIGNUP_REQUESTS_OWNER, "")
+                    save_single_config(self.second, "signup_requests_owner", "")
+                    save_single_config(self.third, "signup_requests_owner", "")
                     self.assert_own_form(self.run_a)
 
                 self.assert_own_form(unlinked_run)

@@ -4894,6 +4894,9 @@ msgstr "Verwijder uit XP-toewijzing"
 msgid "Require registration"
 msgstr "Registratie verplichten"
 
+msgid "Select a valid event"
+msgstr "Kies een geldig evenement"
+
 msgid "Select the new event"
 msgstr "Selecteer het nieuwe evenement"
 

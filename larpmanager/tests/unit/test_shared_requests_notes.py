@@ -24,11 +24,11 @@ from http import HTTPStatus
 
 from django.urls import reverse
 
-from larpmanager.cache.config import SIGNUP_REQUESTS_OWNER, get_event_config
+from larpmanager.cache.config import get_event_config
 from larpmanager.models.access import EventPermission
 from larpmanager.models.base import Feature
 from larpmanager.models.event import DevelopStatus, Event, Run
-from larpmanager.tests.unit.shared_requests_base import ApproveRequestsTestCase
+from larpmanager.tests.unit.base import ApproveRequestsTestCase
 from larpmanager.utils.registrations import shared_requests
 
 REQUESTS_VIEW = "orga_registration_requests"
@@ -187,7 +187,7 @@ class TestRequestsNote(ApproveRequestsTestCase):
     def test_no_queries_without_link(self) -> None:
         """Looking for the run to link relies only on cached configs if the event has no link."""
         event = self.create_unlinked_event()
-        get_event_config(event.id, SIGNUP_REQUESTS_OWNER)
+        get_event_config(event.id, "signup_requests_owner")
 
         with self.assertNumQueries(0):
             assert shared_requests.get_requests_owner_run(event) is None

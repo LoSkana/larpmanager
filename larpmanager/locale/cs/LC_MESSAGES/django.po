@@ -4894,6 +4894,9 @@ msgstr "Odstranit z přidělení XP"
 msgid "Require registration"
 msgstr "Vyžadovat registraci"
 
+msgid "Select a valid event"
+msgstr "Vyber platnou událost"
+
 msgid "Select the new event"
 msgstr "Vyber novou událost"
 

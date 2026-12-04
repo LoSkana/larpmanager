@@ -42,7 +42,7 @@ from larpmanager.models.member import Member
 from larpmanager.models.miscellanea import EmailContent, EmailRecipient
 from larpmanager.models.registration import Registration, RegistrationCharacterRel
 from larpmanager.models.writing import Character
-from larpmanager.tests.unit.shared_requests_base import (
+from larpmanager.tests.unit.base import (
     APPROVAL,
     APPROVED_MESSAGE,
     ORGANIZER_MAIL,

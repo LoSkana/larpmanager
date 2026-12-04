@@ -4894,6 +4894,9 @@ msgstr "Fjern fra XP-tildeling"
 msgid "Require registration"
 msgstr "Krev registrering"
 
+msgid "Select a valid event"
+msgstr "Velg et gyldig arrangement"
+
 msgid "Select the new event"
 msgstr "Velg den nye hendelsen"
 

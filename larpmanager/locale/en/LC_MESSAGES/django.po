@@ -1226,16 +1226,6 @@ msgid ""
 "event"
 msgstr ""
 
-#, python-format
-msgid ""
-"This event handles the signup requests of %(events)s, so it cannot send its "
-"own to another event"
-msgstr ""
-
-#, python-format
-msgid "Enable the approval process in %(event)s first"
-msgstr ""
-
 msgid "Display"
 msgstr ""
 
@@ -13515,6 +13505,19 @@ msgid "You have used a friend code."
 msgstr ""
 
 msgid "Your friend code has been used"
+msgstr ""
+
+#, python-format
+msgid ""
+"This event handles the signup requests of %(events)s, so it cannot send its "
+"own to another event"
+msgstr ""
+
+msgid "Select a valid event"
+msgstr ""
+
+#, python-format
+msgid "Enable the approval process in %(event)s first"
 msgstr ""
 
 msgid "Pay membership fee"

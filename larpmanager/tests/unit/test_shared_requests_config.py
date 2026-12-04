@@ -25,11 +25,11 @@ from typing import Any
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
 
-from larpmanager.cache.config import SIGNUP_REQUESTS_OWNER, get_event_config, save_single_config
+from larpmanager.cache.config import get_event_config, save_single_config
 from larpmanager.cache.wwyltd import _extract_config_fields
 from larpmanager.forms.event import ExeEventForm, OrgaConfigForm
 from larpmanager.models.event import DevelopStatus, Event, EventConfig, Run
-from larpmanager.tests.unit.shared_requests_base import APPROVAL, SharedRequestsTestCase
+from larpmanager.tests.unit.base import APPROVAL, SharedRequestsTestCase
 from larpmanager.utils.core.copy import copy_event
 from larpmanager.utils.larpmanager.chat import _config_catalog, _config_fields
 from larpmanager.utils.registrations.shared_requests import get_requests_owner
@@ -54,11 +54,11 @@ class ConfigFormTestCase(SharedRequestsTestCase):
 
     def get_offered_events(self, event: Event) -> list[str]:
         """Get the names of the events offered in the form, without the empty choice."""
-        choices = self.get_form(event).fields[SIGNUP_REQUESTS_OWNER].choices
+        choices = self.get_form(event).fields["signup_requests_owner"].choices
         assert choices[0] == ("", "This event")
         return [label for _value, label in choices[1:]]
 
-    def get_stored(self, event: Event, name: str = SIGNUP_REQUESTS_OWNER) -> list[str]:
+    def get_stored(self, event: Event, name: str = "signup_requests_owner") -> list[str]:
         """Get the values of a config stored on exactly this event."""
         return list(EventConfig.objects.filter(event_id=event.id, name=name).values_list("value", flat=True))
 
@@ -75,14 +75,14 @@ class TestSave(ConfigFormTestCase):
 
     def test_child_saves_on_child(self) -> None:
         """The setting of a campaign child is saved on it and shown back, without touching its parent."""
-        assert get_event_config(self.child.id, SIGNUP_REQUESTS_OWNER) == ""
+        assert get_event_config(self.child.id, "signup_requests_owner") == ""
 
-        self.save_form(self.child, {SIGNUP_REQUESTS_OWNER: self.owner.uuid})
+        self.save_form(self.child, {"signup_requests_owner": self.owner.uuid})
 
         assert self.get_stored(self.child) == [self.owner.uuid]
         assert self.get_stored(self.parent) == []
-        assert self.get_form(self.child)[SIGNUP_REQUESTS_OWNER].value() == self.owner.uuid
-        assert self.get_form(self.parent)[SIGNUP_REQUESTS_OWNER].value() is None
+        assert self.get_form(self.child)["signup_requests_owner"].value() == self.owner.uuid
+        assert self.get_form(self.parent)["signup_requests_owner"].value() is None
         assert get_requests_owner(self.child) == self.owner
         assert get_requests_owner(self.parent) is None
 
@@ -90,19 +90,19 @@ class TestSave(ConfigFormTestCase):
         """Choosing the empty value removes the link."""
         self.link(self.child, self.owner)
 
-        self.save_form(self.child, {SIGNUP_REQUESTS_OWNER: ""})
+        self.save_form(self.child, {"signup_requests_owner": ""})
 
         assert self.get_stored(self.child) == [""]
         assert get_requests_owner(self.child) is None
-        assert not self.get_form(self.child)[SIGNUP_REQUESTS_OWNER].value()
+        assert not self.get_form(self.child)["signup_requests_owner"].value()
 
     def test_parent_value_is_not_shown_on_child(self) -> None:
         """A campaign child neither shows nor changes the setting of its parent."""
         other = self.create_approval_event("Other")
         self.link(self.parent, self.owner)
-        assert not self.get_form(self.child)[SIGNUP_REQUESTS_OWNER].value()
+        assert not self.get_form(self.child)["signup_requests_owner"].value()
 
-        self.save_form(self.child, {SIGNUP_REQUESTS_OWNER: other.uuid})
+        self.save_form(self.child, {"signup_requests_owner": other.uuid})
 
         assert self.get_stored(self.child) == [other.uuid]
         assert self.get_stored(self.parent) == [self.owner.uuid]
@@ -111,35 +111,35 @@ class TestSave(ConfigFormTestCase):
         """An event outside campaigns saves the setting on itself and shows it back."""
         event = self.create_approval_event("Single")
 
-        self.save_form(event, {SIGNUP_REQUESTS_OWNER: self.owner.uuid})
+        self.save_form(event, {"signup_requests_owner": self.owner.uuid})
 
         assert self.get_stored(event) == [self.owner.uuid]
-        assert self.get_form(event)[SIGNUP_REQUESTS_OWNER].value() == self.owner.uuid
+        assert self.get_form(event)["signup_requests_owner"].value() == self.owner.uuid
         assert get_requests_owner(event) == self.owner
 
     def test_other_configs_still_on_parent(self) -> None:
-        """In the same save every other config is written on the parent only, and shown from it."""
+        """In the same save every config not owned by the child is written on the parent only, and shown from it."""
         self.save_form(
-            self.child, {SIGNUP_REQUESTS_OWNER: self.owner.uuid, CUSTOM_REASON: "reason", "show_export": "on"}
+            self.child, {"signup_requests_owner": self.owner.uuid, CUSTOM_REASON: "reason", "show_export": "on"}
         )
 
-        for name, value in {APPROVAL: "True", CUSTOM_REASON: "reason", "show_export": "True"}.items():
+        for name, value in {APPROVAL: "True", "show_export": "True"}.items():
             with self.subTest(name):
                 assert self.get_stored(self.parent, name) == [value]
                 assert self.get_stored(self.child, name) == []
-        assert list(self.child.configs.values_list("name", flat=True)) == [SIGNUP_REQUESTS_OWNER]
-        assert self.get_form(self.child)[CUSTOM_REASON].value() == "reason"
+        assert set(self.child.configs.values_list("name", flat=True)) == {"signup_requests_owner", CUSTOM_REASON}
+        assert self.get_form(self.child)["show_export"].value()
 
-    def test_other_configs_of_child_are_kept(self) -> None:
-        """Configs stored on the child are neither rewritten nor shown instead of those of the parent."""
+    def test_own_child_configs_on_child(self) -> None:
+        """Configs owned by the child are shown from it and saved to it, leaving those of the parent alone."""
         save_single_config(self.child, CUSTOM_REASON, "of child")
         save_single_config(self.parent, CUSTOM_REASON, "of parent")
-        assert self.get_form(self.child)[CUSTOM_REASON].value() == "of parent"
+        assert self.get_form(self.child)[CUSTOM_REASON].value() == "of child"
 
-        self.save_form(self.child, {SIGNUP_REQUESTS_OWNER: self.owner.uuid, CUSTOM_REASON: "new"})
+        self.save_form(self.child, {"signup_requests_owner": self.owner.uuid, CUSTOM_REASON: "new"})
 
-        assert self.get_stored(self.child, CUSTOM_REASON) == ["of child"]
-        assert self.get_stored(self.parent, CUSTOM_REASON) == ["new"]
+        assert self.get_stored(self.child, CUSTOM_REASON) == ["new"]
+        assert self.get_stored(self.parent, CUSTOM_REASON) == ["of parent"]
 
 
 class TestChoices(ConfigFormTestCase):
@@ -155,7 +155,7 @@ class TestChoices(ConfigFormTestCase):
         self.create_approval_event("Weekend d")
         self.create_event(name="Weekend b, without approval")
         pointing_to_nothing = self.create_approval_event("Weekend c, pointing to nothing")
-        save_single_config(pointing_to_nothing, SIGNUP_REQUESTS_OWNER, "garbage")
+        save_single_config(pointing_to_nothing, "signup_requests_owner", "garbage")
 
         template = self.create_approval_event("Template")
         Event.objects.filter(pk=template.pk).update(template=True)
@@ -180,7 +180,7 @@ class TestChoices(ConfigFormTestCase):
         """Events are identified by their uuid."""
         owner = self.create_approval_event("Weekend b")
 
-        assert self.get_form(self.event).fields[SIGNUP_REQUESTS_OWNER].choices == [
+        assert self.get_form(self.event).fields["signup_requests_owner"].choices == [
             ("", "This event"),
             (owner.uuid, "Weekend b"),
         ]
@@ -200,10 +200,10 @@ class TestChoices(ConfigFormTestCase):
         owner = self.create_approval_event("Weekend b")
         unset = self.create_approval_event("Weekend c")
         self.link(unset, owner)
-        save_single_config(unset, SIGNUP_REQUESTS_OWNER, "")
+        save_single_config(unset, "signup_requests_owner", "")
         deleted = self.create_approval_event("Weekend d")
         self.link(deleted, owner)
-        deleted.configs.get(name=SIGNUP_REQUESTS_OWNER).delete()
+        deleted.configs.get(name="signup_requests_owner").delete()
 
         assert self.get_offered_events(self.event) == ["Weekend b", "Weekend c", "Weekend d"]
 
@@ -217,14 +217,10 @@ class TestChoices(ConfigFormTestCase):
     def test_current_selection_is_kept(self) -> None:
         """The selected event stays in the list even when it would not be offered anymore."""
 
-        def make_template(owner: Event) -> None:
-            Event.objects.filter(pk=owner.pk).update(template=True)
-
         cases = {
             "concluded": lambda owner: self.set_development(owner, DevelopStatus.DONE),
             "past": self.set_past,
             "pointing elsewhere": lambda owner: self.link(owner, self.create_approval_event("Weekend y")),
-            "template": make_template,
         }
         self.create_event(name="Weekend z")
 
@@ -234,9 +230,28 @@ class TestChoices(ConfigFormTestCase):
                 self.link(self.event, owner)
                 change(owner)
 
-                assert (owner.uuid, "Weekend b") in self.get_form(self.event).fields[SIGNUP_REQUESTS_OWNER].choices
-                self.save_form(self.event, {SIGNUP_REQUESTS_OWNER: owner.uuid})
+                assert (owner.uuid, "Weekend b") in self.get_form(self.event).fields["signup_requests_owner"].choices
+                self.save_form(self.event, {"signup_requests_owner": owner.uuid})
                 assert self.get_stored(self.event) == [owner.uuid]
+
+    def test_template_selection_is_dropped(self) -> None:
+        """A selected event turned into a template is neither offered nor followed."""
+        owner = self.create_approval_event("Weekend b")
+        self.link(self.event, owner)
+        Event.objects.filter(pk=owner.pk).update(template=True)
+
+        assert (owner.uuid, "Weekend b") not in self.get_form(self.event).fields["signup_requests_owner"].choices
+        assert get_requests_owner(self.event) is None
+
+    def test_new_template_selection_is_refused(self) -> None:
+        """A template cannot be chosen, even if submitted by hand."""
+        owner = self.create_approval_event("Weekend b")
+        Event.objects.filter(pk=owner.pk).update(template=True)
+
+        form = self.get_form(self.event, {APPROVAL: "on", "signup_requests_owner": owner.uuid})
+
+        assert not form.is_valid()
+        assert "signup_requests_owner" in form.errors
 
     def test_current_selection_listed_once(self) -> None:
         """The selected event is offered once when it could still be chosen."""
@@ -287,10 +302,10 @@ class TestValidation(ConfigFormTestCase):
         self.link(self.create_approval_event("Weekend b"), owner)
         other = self.create_approval_event("Weekend c")
 
-        form = self.get_form(owner, {APPROVAL: "on", SIGNUP_REQUESTS_OWNER: other.uuid})
+        form = self.get_form(owner, {APPROVAL: "on", "signup_requests_owner": other.uuid})
 
         assert form.errors == {
-            SIGNUP_REQUESTS_OWNER: [
+            "signup_requests_owner": [
                 "This event handles the signup requests of Weekend b, so it cannot send its own to another event"
             ]
         }
@@ -301,7 +316,7 @@ class TestValidation(ConfigFormTestCase):
         self.link(self.create_approval_event("Weekend b"), owner)
         self.create_approval_event("Weekend c")
 
-        self.save_form(owner, {SIGNUP_REQUESTS_OWNER: ""})
+        self.save_form(owner, {"signup_requests_owner": ""})
 
         assert self.get_stored(owner) == [""]
 
@@ -313,7 +328,7 @@ class TestValidation(ConfigFormTestCase):
         save_single_config(pointing, APPROVAL, False)
         other = self.create_approval_event("Weekend c")
 
-        self.save_form(event, {SIGNUP_REQUESTS_OWNER: other.uuid})
+        self.save_form(event, {"signup_requests_owner": other.uuid})
 
         assert self.get_stored(event) == [other.uuid]
 
@@ -322,16 +337,16 @@ class TestValidation(ConfigFormTestCase):
         event = self.create_approval_event("Weekend a")
         owner = self.create_event(name="Weekend b")
 
-        form = self.get_form(event, {APPROVAL: "on", SIGNUP_REQUESTS_OWNER: owner.uuid})
+        form = self.get_form(event, {APPROVAL: "on", "signup_requests_owner": owner.uuid})
 
-        assert form.errors == {SIGNUP_REQUESTS_OWNER: ["Enable the approval process in Weekend b first"]}
+        assert form.errors == {"signup_requests_owner": ["Enable the approval process in Weekend b first"]}
         assert self.get_stored(event) == []
 
-        self.save_form(event, {SIGNUP_REQUESTS_OWNER: ""})
+        self.save_form(event, {"signup_requests_owner": ""})
         assert self.get_stored(event) == [""]
 
         save_single_config(owner, APPROVAL, True)
-        self.save_form(event, {SIGNUP_REQUESTS_OWNER: owner.uuid})
+        self.save_form(event, {"signup_requests_owner": owner.uuid})
         assert self.get_stored(event) == [owner.uuid]
 
     def test_saved_owner_without_approval_kept(self) -> None:
@@ -341,7 +356,7 @@ class TestValidation(ConfigFormTestCase):
         self.link(event, owner)
         save_single_config(owner, APPROVAL, False)
 
-        self.save_form(event, {SIGNUP_REQUESTS_OWNER: owner.uuid, CUSTOM_REASON: "reason"})
+        self.save_form(event, {"signup_requests_owner": owner.uuid, CUSTOM_REASON: "reason"})
 
         assert self.get_stored(event) == [owner.uuid]
         assert self.get_stored(event, CUSTOM_REASON) == ["reason"]
@@ -355,28 +370,39 @@ class TestValidation(ConfigFormTestCase):
 
         for value in (other.uuid, event.uuid, str(event.pk), "garbage"):
             with self.subTest(value):
-                form = self.get_form(event, {APPROVAL: "on", SIGNUP_REQUESTS_OWNER: value})
-                assert list(form.errors) == [SIGNUP_REQUESTS_OWNER]
+                form = self.get_form(event, {APPROVAL: "on", "signup_requests_owner": value})
+                assert list(form.errors) == ["signup_requests_owner"]
 
 
 class TestHidden(ConfigFormTestCase):
     """The setting is hidden when it has no use, and then its stored value is left alone."""
 
     def test_hidden(self) -> None:
-        """The setting needs approval, another event to choose, and an event that is not a template."""
+        """The setting needs approval or a saved event, and an event that is not a template."""
         event = self.create_approval_event("Weekend a")
-        assert SIGNUP_REQUESTS_OWNER not in self.get_form(event).fields
+        assert "signup_requests_owner" in self.get_form(event).fields
 
         other = self.create_approval_event("Weekend b")
-        assert SIGNUP_REQUESTS_OWNER in self.get_form(event).fields
+        assert "signup_requests_owner" in self.get_form(event).fields
 
         save_single_config(event, APPROVAL, False)
-        assert SIGNUP_REQUESTS_OWNER not in self.get_form(event).fields
-        assert SIGNUP_REQUESTS_OWNER in self.get_form(other).fields
+        assert "signup_requests_owner" not in self.get_form(event).fields
+        assert "signup_requests_owner" in self.get_form(other).fields
 
         save_single_config(event, APPROVAL, True)
         Event.objects.filter(pk=event.pk).update(template=True)
-        assert SIGNUP_REQUESTS_OWNER not in self.get_form(event).fields
+        assert "signup_requests_owner" not in self.get_form(event).fields
+
+    def test_shown_with_saved_value_and_approval_off(self) -> None:
+        """A saved event keeps the setting visible, so it can be cleared once the approval process is off."""
+        event = self.create_approval_event("Weekend a")
+        owner = self.create_approval_event("Weekend b")
+        self.link(event, owner)
+        save_single_config(event, APPROVAL, False)
+
+        assert "signup_requests_owner" in self.get_form(event).fields
+        self.save_form(event, {"signup_requests_owner": ""})
+        assert self.get_stored(event) == [""]
 
     def test_shown_with_current_selection_only(self) -> None:
         """The setting is shown when the only event in the list is the selected one."""
@@ -393,7 +419,7 @@ class TestHidden(ConfigFormTestCase):
         self.create_approval_event("Weekend b")
 
         names = list(self.get_form(event).fields)
-        assert names.index(SIGNUP_REQUESTS_OWNER) == names.index(APPROVAL) + 1
+        assert names.index("signup_requests_owner") == names.index(APPROVAL) + 1
 
     def test_approval_off_searches_no_events(self) -> None:
         """Without the approval process no event is searched."""
@@ -419,14 +445,11 @@ class TestHidden(ConfigFormTestCase):
         cases = {
             "other section": {"frame": True, "jump_section": "visualisation"},
             "demo": {"demo_allowed_config": ["visualisation"]},
-            "approval off": {},
         }
         for name, params in cases.items():
             with self.subTest(name):
-                if name == "approval off":
-                    save_single_config(parent, APPROVAL, False)
-                assert SIGNUP_REQUESTS_OWNER not in self.get_form(child, **params).fields
-                self.save_form(child, {"show_export": "on", SIGNUP_REQUESTS_OWNER: ""}, **params)
+                assert "signup_requests_owner" not in self.get_form(child, **params).fields
+                self.save_form(child, {"show_export": "on", "signup_requests_owner": ""}, **params)
 
                 assert self.get_stored(parent, "show_export") == ["True"]
                 assert self.get_stored(child) == [owner.uuid]
@@ -444,9 +467,9 @@ class TestCatalogs(ConfigFormTestCase):
             names = [config["key"] for config in _extract_config_fields(OrgaConfigForm, set())]
             chat_configs = {config["key"]: config for config in _config_fields(OrgaConfigForm, Event())}
 
-        assert names.index(SIGNUP_REQUESTS_OWNER) == names.index(APPROVAL) + 1
-        assert chat_configs[SIGNUP_REQUESTS_OWNER]["extra"] == [("", "This event")]
-        assert f"- Signup requests handled by [{SIGNUP_REQUESTS_OWNER}]: If set, players send" in _config_catalog()
+        assert names.index("signup_requests_owner") == names.index(APPROVAL) + 1
+        assert chat_configs["signup_requests_owner"]["extra"] == [("", "This event")]
+        assert f"- Signup requests handled by [{"signup_requests_owner"}]: If set, players send" in _config_catalog()
 
 
 class TestCopy(ConfigFormTestCase):

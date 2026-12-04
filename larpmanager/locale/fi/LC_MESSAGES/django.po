@@ -4894,6 +4894,9 @@ msgstr "Poista XP-jaosta"
 msgid "Require registration"
 msgstr "Edellytä ilmoittautumista"
 
+msgid "Select a valid event"
+msgstr "Valitse kelvollinen tapahtuma"
+
 msgid "Select the new event"
 msgstr "Valitse uusi tapahtuma"
 

@@ -27,8 +27,9 @@ from typing import TYPE_CHECKING
 from django.db import IntegrityError, transaction
 from django.db.models import F, Q
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
-from larpmanager.cache.config import SIGNUP_REQUESTS_OWNER, get_event_config
+from larpmanager.cache.config import get_event_config
 from larpmanager.cache.registration_counts import clear_registration_counts_cache
 from larpmanager.cache.widget import reset_widgets
 from larpmanager.models.event import DevelopStatus, Event, EventConfig, Run
@@ -64,7 +65,7 @@ def _get_live_runs_of_events(event_ids: Iterable[int]) -> QuerySet[Run]:
 
 def get_linked_event(event: Event, *, context: dict | None = None) -> Event | None:
     """Return the event this one points to for its signup requests, ignoring where that event points in turn."""
-    owner_uuid = get_event_config(event.id, SIGNUP_REQUESTS_OWNER, context=context)
+    owner_uuid = get_event_config(event.id, "signup_requests_owner", context=context)
     if not owner_uuid:
         return None
 
@@ -75,9 +76,10 @@ def get_linked_event(event: Event, *, context: dict | None = None) -> Event | No
 
 
 def _can_point_to(event: Event, owner: Event, *, context: dict | None = None) -> bool:
-    """Check if the events are different, of the same organization, and both with the approval process enabled."""
+    """Check if the events are different, of the same organization, the owner not a template, both with approval."""
     return (
         event.id != owner.id
+        and not owner.template
         and event.association_id == owner.association_id
         and all(
             get_event_config(event_id, "registration_approval_process", context=context)
@@ -121,11 +123,11 @@ def get_owner_candidates(event: Event, *, context: dict | None = None) -> list[E
 
     other_events = Event.objects.filter(association_id=event.association_id).exclude(pk=event.pk)
     live_event_ids = _get_live_runs_of_events(other_events.values("pk")).values("event_id")
-    candidates = other_events.filter(Q(template=False, pk__in=live_event_ids) | Q(pk=linked_id)).order_by("name", "pk")
+    candidates = other_events.filter(Q(pk__in=live_event_ids) | Q(pk=linked_id), template=False).order_by("name", "pk")
 
     # Only the events with the setting can point elsewhere
     configured_ids = set(
-        EventConfig.objects.filter(event__association_id=event.association_id, name=SIGNUP_REQUESTS_OWNER)
+        EventConfig.objects.filter(event__association_id=event.association_id, name="signup_requests_owner")
         .exclude(value="")
         .values_list("event_id", flat=True)
     )
@@ -141,15 +143,46 @@ def get_owner_candidates(event: Event, *, context: dict | None = None) -> list[E
 def get_copied_config_ids(event_id: int) -> list[int]:
     """Return the configs of the event to copy to another one: all but the event its signup requests go to."""
     return list(
-        EventConfig.objects.filter(event_id=event_id).exclude(name=SIGNUP_REQUESTS_OWNER).values_list("pk", flat=True)
+        EventConfig.objects.filter(event_id=event_id).exclude(name="signup_requests_owner").values_list("pk", flat=True)
     )
+
+
+def get_requests_owner_error(
+    event: Event, owner_uuid: str, previous_uuid: str | None, *, context: dict | None = None
+) -> str | None:
+    """Return why the event cannot send its signup requests to the chosen owner, None if it can.
+
+    An event handling the signup requests of others cannot send its own elsewhere. A newly chosen owner must be another
+    non template event of the same organization with the approval process enabled; the saved one is kept as it is,
+    since the organizers of this event may not be able to change the other.
+    """
+    if not owner_uuid:
+        return None
+
+    pointing_names = get_pointing_event_names(event, context=context)
+    if pointing_names:
+        return _("This event handles the signup requests of %(events)s, so it cannot send its own to another event") % {
+            "events": pointing_names
+        }
+
+    if owner_uuid == previous_uuid:
+        return None
+
+    owner = Event.objects.filter(uuid=owner_uuid, association_id=event.association_id, template=False).first()
+    if not owner or owner.id == event.id:
+        return _("Select a valid event")
+
+    if not get_event_config(owner.id, "registration_approval_process", context=context):
+        return _("Enable the approval process in %(event)s first") % {"event": owner.name}
+
+    return None
 
 
 def get_pointing_events(owner: Event, *, context: dict | None = None) -> list[Event]:
     """Return the events with an active link to the owner."""
     candidates = Event.objects.filter(
         association_id=owner.association_id,
-        configs__name=SIGNUP_REQUESTS_OWNER,
+        configs__name="signup_requests_owner",
         configs__value=owner.uuid,
         configs__deleted__isnull=True,
     ).order_by("pk")

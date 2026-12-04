@@ -27,12 +27,11 @@ from django.utils import timezone
 from larpmanager.cache.config import (
     CONFIG_DEFAULTS,
     EVENT_CONFIGS_OWN_CHILD,
-    SIGNUP_REQUESTS_OWNER,
     get_event_config,
     save_single_config,
 )
 from larpmanager.models.event import DevelopStatus, Event, Run
-from larpmanager.tests.unit.shared_requests_base import APPROVAL, SharedRequestsTestCase
+from larpmanager.tests.unit.base import APPROVAL, SharedRequestsTestCase
 from larpmanager.utils.registrations.shared_requests import (
     find_group_registration,
     get_assignable_runs,
@@ -61,20 +60,20 @@ class TestOwnerSetting(SharedRequestsTestCase):
         child = self.create_event(name="Chapter", parent=parent)
 
         self.link(parent, owner)
-        assert get_event_config(child.id, SIGNUP_REQUESTS_OWNER) == ""
+        assert get_event_config(child.id, "signup_requests_owner") == ""
 
         self.link(child, owner)
-        assert get_event_config(child.id, SIGNUP_REQUESTS_OWNER) == owner.uuid
+        assert get_event_config(child.id, "signup_requests_owner") == owner.uuid
 
     def test_owner_setting_shares_no_prefix(self) -> None:
         """Prefix matching of per-event configs never mixes the owner setting with another config."""
         clashing_names = [
-            name for name in CONFIG_DEFAULTS if name != SIGNUP_REQUESTS_OWNER and name.startswith(SIGNUP_REQUESTS_OWNER)
+            name for name in CONFIG_DEFAULTS if name != "signup_requests_owner" and name.startswith("signup_requests_owner")
         ]
         clashing_prefixes = [
             prefix
             for prefix in EVENT_CONFIGS_OWN_CHILD
-            if prefix != SIGNUP_REQUESTS_OWNER and SIGNUP_REQUESTS_OWNER.startswith(prefix)
+            if prefix != "signup_requests_owner" and "signup_requests_owner".startswith(prefix)
         ]
 
         assert clashing_names == []
@@ -118,9 +117,9 @@ class TestLink(SharedRequestsTestCase):
             event.save()
 
         cases = {
-            "unset": lambda _owner, pointing: save_single_config(pointing, SIGNUP_REQUESTS_OWNER, ""),
-            "deleted setting": lambda _owner, pointing: pointing.configs.get(name=SIGNUP_REQUESTS_OWNER).delete(),
-            "garbage uuid": lambda _owner, pointing: save_single_config(pointing, SIGNUP_REQUESTS_OWNER, "garbage"),
+            "unset": lambda _owner, pointing: save_single_config(pointing, "signup_requests_owner", ""),
+            "deleted setting": lambda _owner, pointing: pointing.configs.get(name="signup_requests_owner").delete(),
+            "garbage uuid": lambda _owner, pointing: save_single_config(pointing, "signup_requests_owner", "garbage"),
             "deleted owner": lambda owner, _pointing: owner.delete(),
             "other organization": lambda owner, _pointing: move_to_other_organization(owner),
             "self": lambda _owner, pointing: self.link(pointing, pointing),
@@ -157,7 +156,7 @@ class TestLink(SharedRequestsTestCase):
     def test_broken_link_of_owner_does_not_make_a_chain(self) -> None:
         """An owner whose own link is not valid still takes the requests of the events pointing to it."""
         owner, pointing = self.create_pair()
-        save_single_config(owner, SIGNUP_REQUESTS_OWNER, "garbage")
+        save_single_config(owner, "signup_requests_owner", "garbage")
 
         assert get_requests_owner(pointing) == owner
         assert get_pointing_events(owner) == [pointing]
@@ -189,7 +188,7 @@ class TestLink(SharedRequestsTestCase):
     def test_no_queries_without_link(self) -> None:
         """Following the link of an event without one relies only on cached configs."""
         event = self.create_approval_event("Weekend a")
-        get_event_config(event.id, SIGNUP_REQUESTS_OWNER)
+        get_event_config(event.id, "signup_requests_owner")
 
         with self.assertNumQueries(0):
             assert get_linked_event(event) is None
@@ -402,7 +401,7 @@ class TestGroupRegistration(SharedRequestsTestCase):
         """Without an active link other events are not searched, at the cost of the link lookup alone."""
         unlinked_run = self.get_first_run(self.create_approval_event("Weekend d"))
         self.create_registration(member=self.member, run=self.run_b)
-        get_event_config(unlinked_run.event_id, SIGNUP_REQUESTS_OWNER)
+        get_event_config(unlinked_run.event_id, "signup_requests_owner")
 
         with self.assertNumQueries(1):
             assert find_group_registration(unlinked_run, self.member) is None

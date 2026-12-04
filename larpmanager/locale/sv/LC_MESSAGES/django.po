@@ -4894,6 +4894,9 @@ msgstr "Ta bort från XP-tilldelning"
 msgid "Require registration"
 msgstr "Kräv registrering"
 
+msgid "Select a valid event"
+msgstr "Välj ett giltigt evenemang"
+
 msgid "Select the new event"
 msgstr "Välj det nya evenemanget"
 

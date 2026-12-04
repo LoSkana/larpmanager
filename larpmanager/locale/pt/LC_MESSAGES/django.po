@@ -4894,6 +4894,9 @@ msgstr "Remover da atribuição de XP"
 msgid "Require registration"
 msgstr "Exigir inscrição"
 
+msgid "Select a valid event"
+msgstr "Selecione um evento válido"
+
 msgid "Select the new event"
 msgstr "Seleciona o novo evento"
 

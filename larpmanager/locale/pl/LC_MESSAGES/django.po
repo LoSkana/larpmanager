@@ -4894,6 +4894,9 @@ msgstr "Usuń z przydziału XP"
 msgid "Require registration"
 msgstr "Wymagaj rejestracji"
 
+msgid "Select a valid event"
+msgstr "Wybierz prawidłowe wydarzenie"
+
 msgid "Select the new event"
 msgstr "Wybierz nowe wydarzenie"
 

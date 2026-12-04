@@ -4894,6 +4894,9 @@ msgstr "Αφαίρεση από ανάθεση XP"
 msgid "Require registration"
 msgstr "Απαιτείται εγγραφή"
 
+msgid "Select a valid event"
+msgstr "Επίλεξε μια έγκυρη εκδήλωση"
+
 msgid "Select the new event"
 msgstr "Επίλεξε τη νέα εκδήλωση"
 
