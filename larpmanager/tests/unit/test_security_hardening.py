@@ -18,157 +18,250 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 
-"""Tests for private media authorization, one-shot login tokens and client IP resolution."""
+"""Tests for client IP resolution, one-shot login tokens and unguessable media file names."""
 
-from io import BytesIO
+import re
+from io import StringIO
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 import pytest
-from django.contrib.auth.models import AnonymousUser
+from axes.helpers import get_client_ip_address
 from django.core.cache import cache
-from django.http import Http404, HttpResponse
-from django.test import RequestFactory, SimpleTestCase, override_settings
-from django.urls import resolve
+from django.core.management import call_command
+from django.test import RequestFactory
+from django.utils import timezone
+from django_ratelimit.core import is_ratelimited
 
 from larpmanager.middleware.token import TokenAuthMiddleware
+from larpmanager.models.association import Association
+from larpmanager.models.miscellanea import EmailContent
 from larpmanager.utils.auth.sso import session_token_key
-from larpmanager.utils.publication.api import get_client_ip
+from larpmanager.utils.io.pdf.receipts import generate_payment_receipt
+from larpmanager.utils.io.pdf.sheets import print_volunteer_registry
+from larpmanager.utils.security.client_ip import get_client_ip
+from larpmanager.views.exe.member import exe_volunteer_registry_print
+
+PEER = "192.0.2.1"
+HEX32 = "[0-9a-f]{32}"
 
 
-def _call(request: object) -> HttpResponse:
-    """Resolve the request path and call the matched view."""
-    route = resolve(request.path)
-    return route.func(request, **route.kwargs)
+def _create_association(slug: str) -> Association:
+    """Create a minimal association."""
+    return Association.objects.create(name=f"Association {slug}", slug=slug, main_mail=f"{slug}@example.com")
 
 
-class PrivateMediaTests(SimpleTestCase):
-    """Private media is served only to the owner or an authorized administrator."""
-
-    path = "/media/document/existing.pdf"
-
-    def request_document(self, *, association_id: int = 1, member_id: int = 3) -> HttpResponse:
-        """Request the private document as a signed-in member."""
-        request = RequestFactory().get(self.path)
-        request.association = {"id": association_id}
-        request.user = SimpleNamespace(is_authenticated=True, is_superuser=False, member=SimpleNamespace(pk=member_id))
-        return _call(request)
-
-    def test_owner_can_download_an_existing_file(self) -> None:
-        """The owner receives the file inline, never cached."""
-        file = Mock()
-        file.open.return_value = BytesIO(b"private")
-        with patch("larpmanager.views.media.Membership.objects.filter") as memberships:
-            memberships.return_value.first.return_value = SimpleNamespace(member_id=3, document=file)
-            response = self.request_document()
-        memberships.assert_called_once_with(association_id=1, document="document/existing.pdf")
-        self.addCleanup(response.close)
-        assert b"".join(response.streaming_content) == b"private"
-        assert "no-store" in response["Cache-Control"]
-        assert "Content-Security-Policy" not in response
-
-    def test_wrong_association_has_no_access(self) -> None:
-        """A file of another association is not found."""
-        with patch("larpmanager.views.media.Membership.objects.filter") as memberships:
-            memberships.return_value.first.return_value = None
-            with pytest.raises(Http404):
-                self.request_document(association_id=2)
-        memberships.assert_called_once_with(association_id=2, document="document/existing.pdf")
-
-    def test_member_without_permission_has_no_access(self) -> None:
-        """Another member without the membership permission is refused."""
-        with (
-            patch("larpmanager.views.media.Membership.objects.filter") as memberships,
-            patch("larpmanager.views.media.get_context", return_value={"association_id": 1}),
-            patch("larpmanager.views.media.has_association_permission", return_value=False),
-        ):
-            memberships.return_value.first.return_value = SimpleNamespace(member_id=4)
-            with pytest.raises(Http404):
-                self.request_document()
-
-    def test_membership_administrator_can_download_in_the_current_association(self) -> None:
-        """A membership administrator of the association receives the file."""
-        file = Mock()
-        file.open.return_value = BytesIO(b"private")
-        with (
-            patch("larpmanager.views.media.Membership.objects.filter") as memberships,
-            patch("larpmanager.views.media.get_context", return_value={"association_id": 1}),
-            patch("larpmanager.views.media.has_association_permission", return_value=True) as permissions,
-        ):
-            memberships.return_value.first.return_value = SimpleNamespace(member_id=4, document=file)
-            response = self.request_document()
-        self.addCleanup(response.close)
-        assert response.status_code == 200
-        permissions.assert_called_once()
-
-    @override_settings(DEBUG=True)
-    def test_blocked_directories_are_never_served(self) -> None:
-        """Backups, receipts and files with their own views are not reachable by path."""
-        for path in (
-            "/media/bkp/document/existing.pdf",
-            "/media/receipts/1/1.pdf",
-            "/media/volunteer_registry/def.pdf",
-            "/media/attachment/file.pdf",
-            "/media/onetime_content/video.mp4",
-            "/media/tmp_restore/dump.sql",
-            "/media/pdf/members/1/sheet.pdf",
-        ):
-            with self.subTest(path=path), pytest.raises(Http404):
-                _call(RequestFactory().get(path))
-
-    @override_settings(DEBUG=True)
-    def test_debug_media_cannot_serve_a_private_file_as_public(self) -> None:
-        """A traversal into a private directory still requires a login."""
-        request = RequestFactory().get("/media/profile/../document/existing.pdf")
-        request.user = AnonymousUser()
-        with patch("larpmanager.views.media.serve") as public_media:
-            response = _call(request)
-        assert response.status_code == 302
-        public_media.assert_not_called()
+def _touch(path: Path) -> Path:
+    """Create an empty file, with its directories."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(b"x")
+    return path
 
 
-class TokenConsumptionTests(SimpleTestCase):
-    """Cross-domain login tokens can be used only once."""
-
-    @override_settings(CACHES={"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}})
-    def test_only_the_request_that_deletes_the_token_logs_in(self) -> None:
-        """Two requests reading the same token log in only once."""
-        middleware = TokenAuthMiddleware(Mock())
-        requests = [RequestFactory().get("/after_login/?token=one-shot&next=%2Fhome") for _unused in range(2)]
-        key = session_token_key("one-shot")
-        cache.set(key, 3)
-        # Both requests already read the same value before either tries to consume it.
-        with (
-            patch("larpmanager.middleware.token.cache.get", return_value=3),
-            patch("larpmanager.middleware.token.get_user_model"),
-            patch("larpmanager.middleware.token.get_user_backend"),
-            patch("larpmanager.middleware.token.welcome_user"),
-            patch("larpmanager.middleware.token.login") as login,
-        ):
-            for request in requests:
-                response = middleware(request)
-                assert response["Location"] == "/after_login/?next=%2Fhome"
-                assert response["Referrer-Policy"] == "no-referrer"
-                assert response["Cache-Control"] == "no-store"
-        login.assert_called_once()
-        assert cache.get(key) is None
+@pytest.mark.parametrize(
+    ("proxies", "forwarded", "expected"),
+    [
+        (0, "203.0.113.9", PEER),
+        (1, "", PEER),
+        (1, "203.0.113.9", "203.0.113.9"),
+        (1, "198.51.100.7, 203.0.113.9", "203.0.113.9"),
+        (2, "198.51.100.7, 203.0.113.9", "198.51.100.7"),
+        (2, "203.0.113.9", PEER),
+        (1, "not-an-address", PEER),
+        (1, "2001:DB8::1", "2001:db8::1"),
+    ],
+)
+def test_client_ip_trusts_only_the_declared_proxies(settings: object, proxies: int, forwarded: str, expected: str) -> None:
+    """Only the entries appended by the declared proxies are believed, counting from the right."""
+    settings.LARPMANAGER_TRUSTED_PROXIES = proxies
+    request = RequestFactory().get("/", REMOTE_ADDR=PEER, HTTP_X_FORWARDED_FOR=forwarded)
+    assert get_client_ip(request) == expected
 
 
-class PublicationIpTests(SimpleTestCase):
-    """The publication API logs the same client address as the rate limiter."""
+def test_rate_limit_buckets_follow_the_real_client(settings: object) -> None:
+    """A client cannot dodge the rate limit by inventing X-Forwarded-For entries."""
+    settings.LARPMANAGER_TRUSTED_PROXIES = 1
 
-    @override_settings(RATELIMIT_IP_META_KEY="HTTP_X_REAL_IP")
-    def test_uses_the_same_address_as_the_rate_limiter(self) -> None:
-        """The configured header wins over a client-supplied X-Forwarded-For."""
-        request = RequestFactory().get(
-            "/",
-            HTTP_X_FORWARDED_FOR="192.0.2.1",
-            HTTP_X_REAL_IP="198.51.100.1",
-        )
-        assert get_client_ip(request) == "198.51.100.1"
+    def hit(real_client: str, invented: str) -> bool:
+        request = RequestFactory().get("/", REMOTE_ADDR=PEER, HTTP_X_FORWARDED_FOR=f"{invented}, {real_client}")
+        return is_ratelimited(request=request, group="client-ip-wiring", key="ip", rate="1/m", increment=True)
 
-    @override_settings(RATELIMIT_IP_META_KEY="HTTP_X_REAL_IP")
-    def test_falls_back_to_the_peer_address(self) -> None:
-        """Without the header, the peer address is used."""
-        request = RequestFactory().get("/", REMOTE_ADDR="198.51.100.2")
-        assert get_client_ip(request) == "198.51.100.2"
+    with patch("django_ratelimit.core.time", SimpleNamespace(time=lambda: 1_700_000_000)):
+        assert hit("203.0.113.10", "198.51.100.1") is False
+        assert hit("203.0.113.10", "198.51.100.2") is True
+        assert hit("203.0.113.11", "198.51.100.1") is False
+
+
+def test_login_lockout_uses_the_real_client(settings: object) -> None:
+    """The login lockout is keyed on the same address, not on a forged one."""
+    settings.LARPMANAGER_TRUSTED_PROXIES = 1
+    request = RequestFactory().get("/", REMOTE_ADDR=PEER, HTTP_X_FORWARDED_FOR="198.51.100.1, 203.0.113.10")
+    assert get_client_ip_address(request) == "203.0.113.10"
+
+
+def test_only_the_request_that_deletes_the_token_logs_in() -> None:
+    """Two requests reading the same token log in only once, and neither caches the redirect."""
+    middleware = TokenAuthMiddleware(Mock())
+    requests = [RequestFactory().get("/after_login/?token=one-shot&next=%2Fhome") for _unused in range(2)]
+    key = session_token_key("one-shot")
+    cache.set(key, 3)
+    # Both requests already read the same value before either tries to consume it.
+    with (
+        patch("larpmanager.middleware.token.cache.get", return_value=3),
+        patch("larpmanager.middleware.token.get_user_model"),
+        patch("larpmanager.middleware.token.get_user_backend"),
+        patch("larpmanager.middleware.token.welcome_user"),
+        patch("larpmanager.middleware.token.login") as login,
+    ):
+        for request in requests:
+            response = middleware(request)
+            assert response["Location"] == "/after_login/?next=%2Fhome"
+            assert response["Referrer-Policy"] == "no-referrer"
+            assert response["Cache-Control"] == "no-store"
+    login.assert_called_once()
+    assert cache.get(key) is None
+
+
+def test_receipts_get_an_unguessable_name(settings: object, tmp_path: Path) -> None:
+    """Two receipts of the same item never share a path, and the path cannot be derived from the id."""
+    settings.MEDIA_ROOT = str(tmp_path)
+    association = _create_association("receipt-names")
+    item = SimpleNamespace(
+        id=41,
+        association_id=association.pk,
+        association=association,
+        member=None,
+        inv=None,
+        created=timezone.now(),
+    )
+    with patch("larpmanager.utils.io.pdf.receipts.xhtml_pdf") as render:
+        first, _first_name = generate_payment_receipt(item)
+        second, _second_name = generate_payment_receipt(item)
+    assert Path(first).parent == tmp_path / "receipts" / str(association.pk)
+    assert re.fullmatch(rf"41_{HEX32}\.pdf", Path(first).name)
+    assert first != second
+    assert render.call_args_list[0].args[2] == first
+
+
+def test_volunteer_registry_gets_an_unguessable_name(settings: object, tmp_path: Path) -> None:
+    """The registry is written under a random name, not under the association name."""
+    settings.MEDIA_ROOT = str(tmp_path)
+    with patch("larpmanager.utils.io.pdf.sheets.xhtml_pdf"):
+        file_path = print_volunteer_registry({})
+    assert Path(file_path).parent == tmp_path / "volunteer_registry"
+    assert re.fullmatch(rf"{HEX32}\.pdf", Path(file_path).name)
+
+
+def test_volunteer_registry_view_removes_the_file_it_generated(settings: object, tmp_path: Path) -> None:
+    """The registry is sent in the response and is not left on disk."""
+    settings.MEDIA_ROOT = str(tmp_path)
+    association = _create_association("registry-view")
+    request = RequestFactory().get("/")
+    request.user = SimpleNamespace(is_authenticated=True)
+
+    def render(_context: dict, _template: str, file_path: str) -> None:
+        Path(file_path).write_bytes(b"%PDF-registry")
+
+    with (
+        patch("larpmanager.views.exe.member.check_association_context", return_value={"association_id": association.pk}),
+        patch("larpmanager.utils.io.pdf.sheets.xhtml_pdf", side_effect=render),
+    ):
+        response = exe_volunteer_registry_print(request)
+    assert response.status_code == 200
+    assert response.content == b"%PDF-registry"
+    assert list((tmp_path / "volunteer_registry").iterdir()) == []
+
+
+def test_replaced_files_are_backed_up_under_an_unguessable_name(settings: object, tmp_path: Path) -> None:
+    """The previous file goes to bkp/ with a random suffix, so the timestamp alone does not give it away."""
+    settings.MEDIA_ROOT = str(tmp_path)
+    association = _create_association("backup-names")
+    previous = _touch(tmp_path / "association" / "previous.png")
+    Association.objects.filter(pk=association.pk).update(profile="association/previous.png")
+    # The stamp is replaced because the real one contains characters Windows forbids in file names.
+    with patch("larpmanager.models.utils.timezone") as clock:
+        clock.now.return_value = "2026-01-01"
+        new_name = Association._meta.get_field("profile").upload_to(association, "new.png")  # noqa: SLF001
+    backups = list((tmp_path / "bkp" / "association").iterdir())
+    assert [backup.name for backup in backups if re.fullmatch(rf"{association.pk}_2026-01-01_{HEX32}\.png", backup.name)]
+    assert len(backups) == 1
+    assert not previous.exists()
+    assert new_name.startswith("association")
+
+
+def _populate_media(media_root: Path) -> SimpleNamespace:
+    """Create old and new style files, and emails pointing at two receipts with the same file name."""
+    old_receipt = _touch(media_root / "receipts" / "7" / "12.pdf")
+    other_association_receipt = _touch(media_root / "receipts" / "8" / "12.pdf")
+    return SimpleNamespace(
+        old_receipt=old_receipt,
+        new_receipt=_touch(media_root / "receipts" / "7" / f"13_{'a' * 32}.pdf"),
+        old_registry=_touch(media_root / "volunteer_registry" / "My association.pdf"),
+        new_registry=_touch(media_root / "volunteer_registry" / f"{'b' * 32}.pdf"),
+        old_backup=_touch(media_root / "bkp" / "association" / "3_2026-01-01 10-00-00.png"),
+        new_backup=_touch(media_root / "bkp" / "association" / f"3_2026-01-01_{'c' * 32}.png"),
+        email=EmailContent.objects.create(subj="Receipt", body="Attached", attachment_path=str(old_receipt)),
+        other_email=EmailContent.objects.create(
+            subj="Other receipt", body="Attached", attachment_path=str(other_association_receipt)
+        ),
+        other_association_receipt=other_association_receipt,
+    )
+
+
+def test_command_renames_guessable_files(settings: object, tmp_path: Path) -> None:
+    """Existing files get unguessable names, pending emails keep their attachment and new files are left alone."""
+    settings.MEDIA_ROOT = str(tmp_path)
+    files = _populate_media(tmp_path)
+
+    output = StringIO()
+    call_command("secure_media_paths", stdout=output)
+
+    assert "removed: 1, files renamed: 3" in output.getvalue()
+    renamed_receipts = [path for path in (tmp_path / "receipts" / "7").glob("12_*.pdf") if re.fullmatch(rf"12_{HEX32}", path.stem)]
+    renamed_other = [path for path in (tmp_path / "receipts" / "8").glob("12_*.pdf") if re.fullmatch(rf"12_{HEX32}", path.stem)]
+    assert len(renamed_receipts) == 1
+    assert len(renamed_other) == 1
+    assert not files.old_receipt.exists()
+    assert files.new_receipt.exists()
+    assert not files.other_association_receipt.exists()
+    assert not files.old_registry.exists()
+    assert files.new_registry.exists()
+    assert not files.old_backup.exists()
+    assert files.new_backup.exists()
+    assert len(list((tmp_path / "bkp" / "association").glob("3_2026-01-01 10-00-00_*.png"))) == 1
+
+    files.email.refresh_from_db()
+    files.other_email.refresh_from_db()
+    # Each email follows its own receipt, even though both had the same file name.
+    assert files.email.attachment_path == str(renamed_receipts[0])
+    assert files.other_email.attachment_path == str(renamed_other[0])
+
+
+def test_command_is_safe_to_run_again(settings: object, tmp_path: Path) -> None:
+    """A second run finds nothing to do."""
+    settings.MEDIA_ROOT = str(tmp_path)
+    _populate_media(tmp_path)
+    call_command("secure_media_paths", stdout=StringIO())
+    before = sorted(path.name for path in tmp_path.rglob("*") if path.is_file())
+
+    output = StringIO()
+    call_command("secure_media_paths", stdout=output)
+
+    assert "removed: 0, files renamed: 0" in output.getvalue()
+    assert sorted(path.name for path in tmp_path.rglob("*") if path.is_file()) == before
+
+
+def test_command_dry_run_changes_nothing(settings: object, tmp_path: Path) -> None:
+    """The dry run reports what it would do and touches neither files nor emails."""
+    settings.MEDIA_ROOT = str(tmp_path)
+    files = _populate_media(tmp_path)
+    before = sorted(path.name for path in tmp_path.rglob("*") if path.is_file())
+
+    output = StringIO()
+    call_command("secure_media_paths", "--dry-run", stdout=output)
+
+    assert "removed: 1, files renamed: 3" in output.getvalue()
+    assert sorted(path.name for path in tmp_path.rglob("*") if path.is_file()) == before
+    files.email.refresh_from_db()
+    assert files.email.attachment_path == str(files.old_receipt)

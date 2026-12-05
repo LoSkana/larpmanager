@@ -35,14 +35,9 @@ from larpmanager.models.miscellanea import Log
 from larpmanager.utils.core.common import parse_multi_config
 from larpmanager.utils.larpmanager.tasks import notify_admins
 from larpmanager.utils.publication.ildb import PromotionMood, PromotionSetting
+from larpmanager.utils.security.client_ip import get_client_ip
 from larpmanager.utils.users.member import get_system_member
 from larpmanager.views.manage import _get_registration_status_code
-
-
-def get_client_ip(request: HttpRequest) -> str:
-    """Extract the client IP address from the HTTP request."""
-    ip_header = getattr(settings, "RATELIMIT_IP_META_KEY", "REMOTE_ADDR")
-    return request.META.get(ip_header) or request.META.get("REMOTE_ADDR", "")
 
 
 def log_api_access(api_key: PublisherApiKey, request: HttpRequest, response_status: int, events_count: int = 0) -> None:

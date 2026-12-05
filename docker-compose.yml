@@ -28,19 +28,18 @@ services:
     environment:
       - DOCKER=true
       - env=prod
-      - LARPMANAGER_PROXY_SCHEME=${LARPMANAGER_PROXY_SCHEME:-https}
+      # The bundled nginx is one proxy hop and serves plain HTTP
+      - LARPMANAGER_TRUSTED_PROXIES=${LARPMANAGER_TRUSTED_PROXIES:-1}
+      - LARPMANAGER_HTTPS=${LARPMANAGER_HTTPS:-false}
 
   nginx:
     image: nginx:alpine
     ports:
-      - "127.0.0.1:8264:80"
-    environment:
-      LARPMANAGER_PROXY_SCHEME: ${LARPMANAGER_PROXY_SCHEME:-https}
-      LARPMANAGER_TRUSTED_PROXY: ${LARPMANAGER_TRUSTED_PROXY:-172.16.0.0/12}
+      - "8264:80"
     volumes:
-      - ./scripts/default.conf.template:/etc/nginx/templates/default.conf.template:ro
-      - media_data:/code/media:ro
-      - static_data:/code/static:ro
+      - ./scripts/default.conf:/etc/nginx/conf.d/default.conf
+      - media_data:/code/media
+      - static_data:/code/static
     depends_on:
       - main
 
