@@ -35,16 +35,9 @@ from larpmanager.models.miscellanea import Log
 from larpmanager.utils.core.common import parse_multi_config
 from larpmanager.utils.larpmanager.tasks import notify_admins
 from larpmanager.utils.publication.ildb import PromotionMood, PromotionSetting
+from larpmanager.utils.security.client_ip import get_client_ip
 from larpmanager.utils.users.member import get_system_member
 from larpmanager.views.manage import _get_registration_status_code
-
-
-def get_client_ip(request: HttpRequest) -> str:
-    """Extract the client IP address from the HTTP request."""
-    x_forwarded_for_header = request.META.get("HTTP_X_FORWARDED_FOR")
-    # X-Forwarded-For may contain multiple IPs (client, proxy1, proxy2...)
-    # The first IP is the original client, otherwise use REMOTE_ADDR for direct connections
-    return x_forwarded_for_header.split(",")[0] if x_forwarded_for_header else request.META.get("REMOTE_ADDR")
 
 
 def log_api_access(api_key: PublisherApiKey, request: HttpRequest, response_status: int, events_count: int = 0) -> None:

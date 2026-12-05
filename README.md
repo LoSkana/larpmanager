@@ -85,7 +85,7 @@ server {
     location / {
         proxy_pass http://localhost:8264;
         proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
     }
 }
 ```
@@ -96,6 +96,16 @@ Now create the symlink:
 ln -s /etc/nginx/sites-available/example.com /etc/nginx/sites-enabled/
 nginx -t && systemctl reload nginx
 ```
+
+With this proxy in front of the bundled nginx, set `LARPMANAGER_TRUSTED_PROXIES=2` in `.env`, so that rate limiting and login lockout see the real client address.
+
+Settings in `.env` that depend on how the app is exposed:
+
+- `LARPMANAGER_ALLOWED_HOSTS`: hostnames the app answers to, comma separated (default `127.0.0.1,localhost`). Add your domain.
+- `LARPMANAGER_TRUSTED_PROXIES`: number of reverse proxies between the clients and the app, each appending the client address to `X-Forwarded-For`. The Compose stack defaults to `1` (its bundled nginx); elsewhere it defaults to `0`, and no proxy header is trusted. A wrong value makes clients share one address, or lets them forge it.
+- `LARPMANAGER_HTTPS`: set to `false` to serve plain HTTP. Otherwise the HTTPS redirect, HSTS and secure cookies are on. The Compose stack defaults to `false`, as its bundled nginx serves plain HTTP.
+
+On existing installations, merge the new settings of `main/settings/prod_example.py` into `main/settings/prod.py`. The container start-up also runs `python manage.py secure_media_paths`, which gives receipts, volunteer registries and backups created earlier unguessable names (add `--dry-run` to preview).
 
 Now you're ready for liftoff!
 
@@ -253,12 +263,12 @@ server {
     location / {
         proxy_pass http://localhost:8264;
         proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
     }
 }
 ```
 
-With this in place, remove the `ports` section from the `nginx` service in the LarpManager stack so it is no longer exposed directly.
+With this in place, remove the `ports` section from the `nginx` service in the LarpManager stack so it is no longer exposed directly, and set `LARPMANAGER_TRUSTED_PROXIES=2` in the stack's environment.
 
 ### Day-to-day operations via Portainer
 

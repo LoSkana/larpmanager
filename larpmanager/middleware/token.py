@@ -66,16 +66,16 @@ class TokenAuthMiddleware:
         # Extract authentication token from query parameters
         token = request.GET.get("token")
         if token:
-            # Retrieve user_id associated with this token from cache
-            user_id = cache.get(session_token_key(token))
-            if user_id:
+            key = session_token_key(token)
+            user_id = cache.get(key)
+            # Authenticate only the request that removes the key. Concurrent
+            # readers may see the same value, but only one deletion succeeds.
+            if user_id is not None and cache.delete(key):
                 try:
                     # Authenticate user if valid user_id found
                     user = get_user_model().objects.get(pk=user_id)
                     welcome_user(request, user)
                     login(request, user, backend=get_user_backend())
-                    # Delete token after use to prevent replay attacks
-                    cache.delete(session_token_key(token))
                 except get_user_model().DoesNotExist:
                     # Token pointed at a user that no longer exists
                     logger.warning("Cross-subdomain login token referenced missing user %s", user_id)
@@ -97,7 +97,10 @@ class TokenAuthMiddleware:
             clean_url = urlunparse(parsed._replace(query=cleaned_query))
 
             # Redirect to clean URL without token exposure
-            return redirect(clean_url)
+            response = redirect(clean_url)
+            response["Referrer-Policy"] = "no-referrer"
+            response["Cache-Control"] = "no-store"
+            return response
 
         # Continue with normal request processing if no token
         return self.get_response(request)

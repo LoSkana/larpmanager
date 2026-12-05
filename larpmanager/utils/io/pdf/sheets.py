@@ -21,6 +21,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import TYPE_CHECKING
+from uuid import uuid4
 
 from django.conf import settings as conf_settings
 from django.utils.translation import gettext_lazy as _
@@ -302,8 +303,9 @@ def print_handout(context: dict, *, force: bool = True) -> HttpResponse:
 
 def print_volunteer_registry(context: dict) -> str:
     """Generate volunteer registry PDF and return file path."""
-    # Build file path for volunteer registry PDF
-    file_path = str(Path(conf_settings.MEDIA_ROOT) / f"volunteer_registry/{context['association'].slug}.pdf")
+    registry_dir = Path(conf_settings.MEDIA_ROOT) / "volunteer_registry"
+    registry_dir.mkdir(mode=0o770, parents=True, exist_ok=True)
+    file_path = str(registry_dir / f"{uuid4().hex}.pdf")
 
     # Generate PDF from template
     xhtml_pdf(context, "pdf/volunteer_registry.html", file_path)
