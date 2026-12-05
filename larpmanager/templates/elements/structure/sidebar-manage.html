@@ -119,6 +119,7 @@
                 {% endif %}
                 {% include "elements/structure/sidebar-header.html" with dashboard_href=dashboard_href %}
                 <div class="sidebar-body">
+                    {% include "elements/structure/sidebar-search.html" %}
                     {% if run %}
                         {% if not lite_mode and not demo %}
                             <div class="sidebar-section">
@@ -157,7 +158,8 @@
                                                         <a id="{{ ap.slug }}"
                                                            class="sidebar-link{% if sidebar_active == ap.slug and ap.slug not in event_shortcut_slugs %} select{% endif %}"
                                                            href="{% url ap.slug run.get_slug %}"
-                                                           title="{% trans ap.name %}">
+                                                           title="{% trans ap.name %}"
+                                                           {% if ap.descr %}data-descr="{% trans ap.descr %}"{% endif %}>
                                                             <i class="fa-solid fa-{{ ap.icon }}"></i>
                                                             <span>{% trans ap.name %}</span>
                                                             {% with badge=sidebar_badges|get:ap.slug %}
@@ -211,7 +213,8 @@
                                                         <a id="{{ ap.slug }}"
                                                            class="sidebar-link{% if sidebar_active == ap.slug and ap.slug not in association_shortcut_slugs %} select{% endif %}"
                                                            href="{% url ap.slug %}"
-                                                           title="{% trans ap.name %}">
+                                                           title="{% trans ap.name %}"
+                                                           {% if ap.descr %}data-descr="{% trans ap.descr %}"{% endif %}>
                                                             <i class="fa-solid fa-{{ ap.icon }}"></i>
                                                             <span>{% trans ap.name %}</span>
                                                             {% with badge=sidebar_badges|get:ap.slug %}

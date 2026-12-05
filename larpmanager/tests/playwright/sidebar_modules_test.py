@@ -44,19 +44,24 @@ def test_sidebar_modules(pw_page: Any) -> None:
     module = page.locator('#sidebar .sidebar-module[data-module="organization"]')
     toggle = module.locator(".sidebar-module-toggle")
 
+    def click_toggle() -> None:
+        # wait for the open state to be saved, so a reload right after keeps it
+        with page.expect_response(lambda response: "/sidebar_module/" in response.url):
+            toggle.click()
+
     # only the header page is shown
     expect(module.locator("a#exe_association")).to_be_visible()
     expect(module.locator("a#exe_roles")).to_be_hidden()
 
     # opened, and still open after a reload
-    toggle.click()
+    click_toggle()
     expect(module.locator("a#exe_roles")).to_be_visible()
     expect(toggle).to_have_attribute("aria-expanded", "true")
     go_to(page, live_server, "/manage/")
     expect(module.locator("a#exe_roles")).to_be_visible()
 
     # closed, and still closed after a reload
-    toggle.click()
+    click_toggle()
     expect(module.locator("a#exe_roles")).to_be_hidden()
     go_to(page, live_server, "/manage/")
     expect(module.locator("a#exe_roles")).to_be_hidden()

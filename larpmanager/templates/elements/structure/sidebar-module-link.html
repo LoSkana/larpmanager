@@ -3,7 +3,8 @@
     <a id="{{ ap.slug }}"
        class="sidebar-link{% if sidebar_active == ap.slug and ap.slug not in shortcut_slugs %} select{% endif %}"
        href="{% if run %}{% url ap.slug run.get_slug %}{% else %}{% url ap.slug %}{% endif %}"
-       title="{% trans ap.name %}">
+       title="{% trans ap.name %}"
+       {% if ap.descr %}data-descr="{% trans ap.descr %}"{% endif %}>
         <i class="fa-solid fa-{{ ap.icon }}"></i>
         <span>{% trans ap.name %}</span>
         {% with badge=sidebar_badges|get:ap.slug %}

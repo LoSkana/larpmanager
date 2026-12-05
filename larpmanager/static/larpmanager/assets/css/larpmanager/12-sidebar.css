@@ -268,12 +268,20 @@ nav#sidebar-nav {
   display: flex;
   align-items: center;
   gap: 0.3em;
-  margin-left: 0.5ch;
+  margin: 0 0.5ch;
 }
 
 #sidebar .new-menu > .sidebar-link-wrap:first-child {
   height: var(--topbar-height);
   flex-shrink: 0;
+}
+
+/* with the search below, the header keeps the height of a link */
+#sidebar
+  .new-menu
+  > .sidebar-link-wrap:first-child:has(~ .sidebar-body > .sidebar-search) {
+  height: auto;
+  margin-top: 0.6em;
 }
 
 .sidebar-link,
@@ -677,6 +685,11 @@ nav#sidebar-nav {
   font-size: 0.75em;
 }
 
+/* with the search below the shorter header, the toggle sits next to the header */
+.new_v22 #sidebar-collapse-btn:has(~ .sidebar-body > .sidebar-search) {
+  top: 1.7em;
+}
+
 .new_v22 #sidebar {
   transition: width 0.25s;
   overflow: visible;
@@ -702,7 +715,7 @@ nav#sidebar-nav {
 
 .new_v22 #sidebar.sidebar-collapsed .sidebar-link-wrap {
   justify-content: center;
-  margin-left: 0;
+  margin: 0;
 }
 
 .new_v22 #sidebar.sidebar-collapsed .sidebar-link-wrap .sidebar-link {
@@ -988,7 +1001,7 @@ body.in-iframe #menu-mobile {
 #sidebar .sidebar-module-toggle {
   position: absolute;
   top: 50%;
-  right: 0.2em;
+  right: 0.65em;
   transform: translateY(-50%);
   display: flex;
   align-items: center;
@@ -1170,4 +1183,87 @@ body.new_v23
   margin-left: auto;
   font-size: 0.72em;
   line-height: 1.5em;
+}
+
+/**** Search of sidebar pages ****/
+
+#sidebar .sidebar-search {
+  position: relative;
+  margin: 0.4em 0.5ch 0.2em;
+}
+
+#sidebar .sidebar-search i {
+  position: absolute;
+  top: 50%;
+  left: 0.6em;
+  transform: translateY(-50%);
+  font-size: 0.8em;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+#sidebar .sidebar-search .sidebar-search-input {
+  width: 100%;
+  max-width: 100% !important;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0.35em 0.5em 0.35em 1.9em;
+  text-align: left;
+  border-radius: 6px;
+  border: 1px solid rgba(var(--pri-rgb), 0.3);
+  background-color: rgba(var(--pri-rgb), 0.06);
+  color: inherit;
+  font-size: 0.85em;
+}
+
+.new_v22 #sidebar.sidebar-collapsed .sidebar-search {
+  display: none;
+}
+
+/* the section right below the search has no divider */
+#sidebar .new-menu .sidebar-search + .sidebar-section {
+  border-top: none;
+}
+
+/* while searching, shortcuts give way to the results and every module shows its matching pages */
+#sidebar.sidebar-searching:not(.sidebar-collapsed) .sidebar-shortcuts,
+#sidebar.sidebar-searching:not(.sidebar-collapsed)
+  .sidebar-body
+  > .sidebar-section:not(.sidebar-footer),
+#sidebar.sidebar-searching:not(.sidebar-collapsed) .sidebar-search-miss,
+#sidebar.sidebar-searching:not(.sidebar-collapsed) .sidebar-module-toggle {
+  display: none;
+}
+
+#sidebar.sidebar-searching:not(.sidebar-collapsed) .sidebar-module-children {
+  display: block;
+}
+
+/* results show their description below the link, aligned with its text */
+#sidebar .sidebar-search-descr {
+  display: none;
+}
+
+#sidebar.sidebar-searching:not(.sidebar-collapsed) .sidebar-search-hit {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+
+#sidebar.sidebar-searching:not(.sidebar-collapsed)
+  .sidebar-search-hit
+  .sidebar-search-descr {
+  display: block;
+  flex-basis: 100%;
+  padding: 0 0.6em 0.3em 2.75em;
+  font-size: 0.75em;
+  line-height: 1.3;
+  white-space: normal;
+  opacity: 0.6;
+}
+
+/* the pin button stays next to the link name, not centered on the description */
+#sidebar.sidebar-searching:not(.sidebar-collapsed)
+  .sidebar-search-hit:has(> .sidebar-search-descr)
+  .sidebar-pin {
+  top: 0.85em;
 }
