@@ -118,12 +118,12 @@ def test_guild_all(pw_page: Any) -> None:
 
     # ========== SECTION 7: Invite "Guild Recruit", characters not playing are not proposed ==========
     page.locator("#select2-guild-invite-select-container").click()
-    page.get_by_role("searchbox").fill("Guild")
+    page.locator(".select2-search__field:visible").fill("Guild")
     page.locator(".select2-results__option").first.wait_for(state="visible")
     expect(page.locator(".select2-results")).to_contain_text("Guild Recruit")
     expect(page.locator(".select2-results")).not_to_contain_text("Guild Outsider")
 
-    _select2_search_and_pick(page.get_by_role("searchbox"), page, "Guild Recruit")
+    _select2_search_and_pick(page.locator(".select2-search__field:visible"), page, "Guild Recruit")
     page.get_by_role("button", name="Invite").click()
 
     # ========== SECTION 8: Accept the pending invite ==========
@@ -283,7 +283,7 @@ def check_campaign_child(page: Any, live_server: Any) -> None:
 
     # Invite a parent-event character
     page.locator("#select2-guild-invite-select-container").click()
-    _select2_search_and_pick(page.get_by_role("searchbox"), page, "Guild Recruit")
+    _select2_search_and_pick(page.locator(".select2-search__field:visible"), page, "Guild Recruit")
     page.get_by_role("button", name="Invite").click()
     expect(page.locator(".jq-toast-single")).to_contain_text("Invite sent")
 

@@ -81,8 +81,8 @@ def test_exe_events_delete(pw_page: Any) -> None:
     # Add a second session to the test event
     go_to(page, live_server, "/manage/runs/new/")
     page.locator("#select2-id_event-container").click()
-    page.get_by_role("searchbox").last.wait_for(state="visible")
-    page.get_by_role("searchbox").last.fill("Test")
+    page.locator(".select2-search__field:visible").last.wait_for(state="visible")
+    page.locator(".select2-search__field:visible").last.fill("Test")
     _wait_select2_results(page)
     page.get_by_role("option", name="Test Larp").click()
     fill_date(page, "#id_start", "2060-01-10")

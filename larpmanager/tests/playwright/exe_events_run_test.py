@@ -46,8 +46,8 @@ def test_exe_runs_new_session(pw_page: Any) -> None:
 
     # Select the existing event using the Select2 widget
     page.locator("#select2-id_event-container").click()
-    page.get_by_role("searchbox").last.wait_for(state="visible")
-    page.get_by_role("searchbox").last.fill("Test")
+    page.locator(".select2-search__field:visible").last.wait_for(state="visible")
+    page.locator(".select2-search__field:visible").last.fill("Test")
     _wait_select2_results(page)
     page.get_by_role("option", name="Test Larp").click()
     expect(page.locator("#select2-id_event-container")).to_contain_text("Test Larp")

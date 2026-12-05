@@ -450,7 +450,7 @@ def player_relationships(page: Any, live_server: Any) -> None:
     # Create new relationship toward Test Character
     page.get_by_role("link", name="New").click()
     page.locator("#select2-id_target-container").click()
-    page.get_by_role("searchbox").fill("te")
+    page.locator(".select2-search__field:visible").fill("te")
     page.get_by_role("option", name="Test Character").click()
     fill_tinymce(page, "id_text", "my relationship text", show=False)
     submit_confirm(page)

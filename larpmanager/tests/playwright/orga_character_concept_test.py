@@ -215,7 +215,7 @@ def create_player_character(page: Any, live_server: Any, name: str, concept: str
 
 def check_player_picker(page: Any) -> None:
     """Check an open select2 character picker neither shows nor searches the concept."""
-    searchbox = page.get_by_role("searchbox")
+    searchbox = page.locator(".select2-search__field:visible")
     searchbox.fill("Guild Recruit")
     page.locator(".select2-results__option").first.wait_for(state="visible")
     expect(page.locator(".select2-results")).to_contain_text("Guild Recruit")

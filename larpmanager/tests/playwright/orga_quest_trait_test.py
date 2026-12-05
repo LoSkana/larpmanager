@@ -148,7 +148,7 @@ def traits(page: Any, live_server: Any) -> None:
     page.get_by_role("cell", name="veronese").dblclick()
     panel = wait_for_inline_edit(page)
     panel.locator("textarea").press("#")
-    _select2_search_and_pick(page.get_by_role("searchbox"), page, "non")
+    _select2_search_and_pick(page.locator(".select2-search__field:visible"), page, "non")
     submit_inline_edit(page)
 
     page.get_by_role("link", name="New").click()
