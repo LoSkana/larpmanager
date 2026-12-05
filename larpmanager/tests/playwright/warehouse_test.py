@@ -108,7 +108,7 @@ def prepare(page: Any) -> None:
     expect_normalized(page, page.locator("#inv_containers tbody"), "box a bibi asdf dsfds dfdsfs boc b dd dsf dfsd dfsd")
 
     # add new tags
-    page.get_by_role("link", name="Tags").click()
+    sidebar(page, "Tags")
     page.get_by_role("link", name="New").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#id_name").click()
@@ -128,7 +128,7 @@ def prepare(page: Any) -> None:
 
 def add_items(page: Any) -> None:
     # add new items
-    page.get_by_role("link", name="Items").click()
+    sidebar(page, "Items")
     page.get_by_role("link", name="New").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#id_name").click()
@@ -207,7 +207,7 @@ def bulk(page: Any) -> None:
 
 
     # add movement
-    page.get_by_role("link", name="Movements").click()
+    sidebar(page, "Movements")
     page.get_by_role("link", name="New").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#select2-id_item-container").click()
@@ -220,7 +220,7 @@ def bulk(page: Any) -> None:
 
 
 def area_assigmenents(page: Any) -> None:
-    page.get_by_role("link", name="Area").click()
+    sidebar(page, "Area")
     page.get_by_role("link", name="New").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#id_name").click()
@@ -260,7 +260,7 @@ def area_assigmenents(page: Any) -> None:
     page.get_by_role("cell", name="ffff").get_by_role("textbox").click()
 
     # check
-    page.get_by_role("link", name="Area").click()
+    sidebar(page, "Area")
     page.locator('[id="u2"]').get_by_role("link", name="Item assignments").click()
 
     row = page.locator("tr#u1")
@@ -273,7 +273,7 @@ def area_assigmenents(page: Any) -> None:
     assert row.locator("textarea").input_value() == "sss"
 
     # add for second
-    page.get_by_role("link", name="Area").click()
+    sidebar(page, "Area")
     page.locator('[id="u1"]').get_by_role("link", name="Item assignments").click()
     page.get_by_role("row", name="item 3sa dsad box a").get_by_role("textbox").click()
     with _expect_assignment_save(page):
@@ -284,7 +284,7 @@ def area_assigmenents(page: Any) -> None:
 
 def checks(page: Any) -> None:
     # check manifest
-    page.get_by_role("link", name="Manifest").click()
+    sidebar(page, "Manifest")
     _wait_lm_ready(page)
     expect_normalized(page, page.locator("#inv_manifest tbody"), "Kitchen - ss Item 1 Boc B - dd")
     expect_normalized(page, page.locator("#inv_manifest tbody"), "Kitchen - ss Item 3sa Box A - bibi b")
@@ -292,7 +292,7 @@ def checks(page: Any) -> None:
     expect_normalized(page, page.locator("#inv_manifest tbody"), "sALOON - SDsad Item 3sa Box A - bibi sss")
 
     # check checks
-    page.get_by_role("link", name="Checks").click()
+    sidebar(page, "Checks")
     _wait_lm_ready(page)
     expect_normalized(page, page.locator("#one"), "Item 1 Description: sadsada Photo")
     expect_normalized(page, page.locator("#one"), "Kitchen sALOON ffff Item 3sa Description: dsad")
@@ -301,7 +301,7 @@ def checks(page: Any) -> None:
 
 def edit_loaded_deployed(page: Any) -> None:
     # navigate to manifest
-    page.get_by_role("link", name="Manifest").click()
+    sidebar(page, "Manifest")
 
     # find first item row in the manifest table
     first_row = page.locator("table.go_datatable tbody tr").first
@@ -410,7 +410,7 @@ def commit_quantities(page: Any) -> None:
     assert WarehouseItemAssignment.objects.filter(item__name="Item 3sa").count() == 2
 
     # preview lists the impact on each item
-    page.get_by_role("link", name="Manifest").click()
+    sidebar(page, "Manifest")
     page.get_by_role("link", name="commit quantities to warehouse").click()
     _wait_lm_ready(page)
     preview_url = page.url
@@ -454,7 +454,7 @@ def manifest_bulk(page: Any) -> None:
     kitchen_assignment = WarehouseItemAssignment.objects.get(item__name="Item 1", area=kitchen)
     saloon_assignment = WarehouseItemAssignment.objects.get(item__name="Item 1", area=saloon)
 
-    page.get_by_role("link", name="Manifest").click()
+    sidebar(page, "Manifest")
     _wait_lm_ready(page)
 
     # moving into an area already holding the item merges the two assignments

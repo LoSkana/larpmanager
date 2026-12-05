@@ -1,0 +1,42 @@
+{% load i18n show_tags %}
+<div class="sidebar-section sidebar-module{% if module.open %} is-open{% endif %}{% if module.active %} has-active{% endif %}"
+     data-module="{{ module.slug }}"
+     data-scope="{{ scope }}"
+     data-url="{% url 'sidebar_module' %}">
+    {% module_badges module as badges %}
+    <div class="sidebar-module-head">
+        {% if module.head %}
+            {% include "elements/structure/sidebar-module-link.html" with ap=module.head %}
+        {% else %}
+            <span class="sidebar-link-wrap">
+                <a id="module_{{ module.slug }}"
+                   class="sidebar-link sidebar-module-recap{% if sidebar_active_module == module.slug %} select{% endif %}"
+                   href="{% if run %}{% url 'orga_module_recap' run.get_slug module.slug %}{% else %}{% url 'exe_module_recap' module.slug %}{% endif %}"
+                   title="{{ module.name }}">
+                    <i class="fa-solid fa-{{ module.icon }}"></i>
+                    <span>{{ module.name }}</span>
+                </a>
+            </span>
+        {% endif %}
+        {% if module.children %}
+            <button type="button"
+                    class="sidebar-module-toggle"
+                    aria-expanded="{% if module.open %}true{% else %}false{% endif %}"
+                    aria-controls="sidebar-module-{{ scope }}-{{ module.slug }}"
+                    title="{% trans "Show all pages" %}">
+                {% if badges.children %}<span class="sidebar-count-badge sidebar-module-badge">{{ badges.children }}</span>{% endif %}
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            {% if badges.total %}<span class="sidebar-count-badge sidebar-module-total">{{ badges.total }}</span>{% endif %}
+        {% endif %}
+    </div>
+    {% if module.children %}
+        <div class="sidebar-module-children"
+             id="sidebar-module-{{ scope }}-{{ module.slug }}">
+            <p class="sidebar-module-title">{{ module.name }}</p>
+            {% for ap in module.children %}
+                {% include "elements/structure/sidebar-module-link.html" %}
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>

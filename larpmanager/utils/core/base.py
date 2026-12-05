@@ -206,12 +206,12 @@ def get_context_member(request: HttpRequest, context: dict) -> None:
     # Get membership info
     context["membership"] = get_user_membership(context["member"], context["association_id"])
 
-    # Get association permissions for the user
-    get_index_association_permissions(request, context, context["association_id"], enforce_check=False)
-
     context["effective_version"] = get_effective_version(
         context["member"], context.get("assoc_version", LATEST_AVAILABLE_VERSION)
     )
+
+    # Get association permissions for the user
+    get_index_association_permissions(request, context, context["association_id"], enforce_check=False)
     context["latest_available_version"] = LATEST_AVAILABLE_VERSION
 
     context["is_staff"] = request.user.is_staff

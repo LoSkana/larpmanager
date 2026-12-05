@@ -1,0 +1,41 @@
+{% extends "utils.html" %}
+{% load i18n %}
+{% block title %}
+    {{ recap_module.name }}
+    {% if run %}
+        - {{ run.search | truncatechars:50 }}
+    {% else %}
+        - {% trans "Organization" %}
+    {% endif %}
+{% endblock title %}
+{% block info %}
+    {% trans "All the pages of this section, with a summary of their content" %}
+{% endblock info %}
+{% block content %}
+    <div class="module-recap">
+        {% for card in recap_cards %}
+            <div class="module-recap-card">
+                <h3>
+                    <a href="{% if run %}{% url card.permission.slug run.get_slug %}{% else %}{% url card.permission.slug %}{% endif %}">
+                        <i class="fa-solid fa-{{ card.permission.icon }}"></i>
+                        {% trans card.permission.name %}
+                    </a>
+                </h3>
+                <p class="module-recap-descr">{% trans card.permission.descr %}</p>
+                {% if card.feature_descr %}
+                    <p class="helptext">{% trans card.feature_descr %}</p>
+                {% endif %}
+                {% if card.status %}
+                    <p class="module-recap-status">
+                        <i class="fa-solid fa-chart-simple"></i> {{ card.status }}
+                    </p>
+                {% endif %}
+                {% if card.tutorial %}
+                    <p>
+                        <a href="#" class="feature_tutorial" tut="{{ card.tutorial }}">{% trans "Tutorial" %}</a>
+                    </p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+{% endblock content %}

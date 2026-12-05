@@ -153,6 +153,8 @@ CONFIG_DEFAULTS: dict[str, Any] = {
     "show_export": False,
     "show_limitations": False,
     "show_shortcuts_mobile": False,
+    "sidebar_open_modules": "",
+    "sidebar_pinned": "",
     "sidebar_usage": "",
     "signup_requests_owner": "",
     "sticky": "{}",

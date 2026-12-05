@@ -1,0 +1,20 @@
+{% load i18n %}
+{% if pinned or slug in pinned_slugs %}
+    <button type="button"
+            class="sidebar-pin"
+            data-slug="{{ slug }}"
+            data-scope="{{ scope }}"
+            data-pin="0"
+            title="{% trans "Unpin" %}">
+        <i class="fa-solid fa-thumbtack-slash"></i>
+    </button>
+{% else %}
+    <button type="button"
+            class="sidebar-pin"
+            data-slug="{{ slug }}"
+            data-scope="{{ scope }}"
+            data-pin="1"
+            title="{% trans "Pin" %}">
+        <i class="fa-solid fa-thumbtack"></i>
+    </button>
+{% endif %}

@@ -344,13 +344,28 @@ class Director:
         self.page.evaluate("() => window.__guideCursor && window.__guideCursor.pulse()")
 
     def click(self, target: Locator, *, settle: float = AFTER_CLICK_SECONDS) -> None:
-        """Move to the target and click it."""
+        """Move to the target and click it, opening first the closed sidebar module holding it."""
+        self._open_sidebar_module(target)
         self._point_at(target)
         self._pulse()
         self._wait(CLICK_LEAD_SECONDS)
         target.click()
         self._ready_page()
         self._wait(settle)
+
+    def _open_sidebar_module(self, target: Locator) -> None:
+        """Click the toggle of the closed sidebar module holding the target, if any."""
+        module = target.locator(
+            "xpath=ancestor::div[contains(concat(' ', normalize-space(@class), ' '), ' sidebar-module ')]"
+        )
+        if not module.count() or target.is_visible():
+            return
+        toggle = module.locator(".sidebar-module-toggle")
+        self._point_at(toggle)
+        self._pulse()
+        self._wait(CLICK_LEAD_SECONDS)
+        toggle.click()
+        self._wait(CLICK_LEAD_SECONDS)
 
     def confirm(self, target: Locator, *, settle: float = AFTER_CLICK_SECONDS) -> None:
         """Highlight a submit button and click it, before the page navigates away."""
@@ -393,7 +408,8 @@ class Director:
         self._wait(AFTER_CLICK_SECONDS)
 
     def spotlight(self, target: Locator, seconds: float) -> None:
-        """Point at an element and highlight it, without clicking."""
+        """Point at an element and highlight it, without clicking; open first the closed sidebar module holding it."""
+        self._open_sidebar_module(target)
         self._point_at(target)
         self.page.evaluate(
             "([box, ms]) => window.__guideCursor.highlight(box, ms)",

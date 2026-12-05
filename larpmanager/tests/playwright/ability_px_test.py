@@ -221,7 +221,7 @@ def award(live_server: Any, page: Any) -> None:
 
 def rules(page: Any) -> None:
     # create first rule - for everyone
-    page.get_by_role("link", name="Rules").click()
+    sidebar(page, "Rules")
 
     page.get_by_role("link", name="New").click()
     edit_iframe = get_modal_iframe(page)
@@ -289,7 +289,7 @@ def player_choice_undo(page: Any, live_server: Any) -> None:
     # choose
     go_to(page, live_server, "/test/gallery/")
     page.get_by_role("link", name="Test Character").nth(1).click()
-    page.get_by_role("link", name="Abilities").click()
+    sidebar(page, "Abilities")
     _wait_lm_ready(page)
     expect(page.locator(".ability-cards-grid")).to_contain_text("double shield")
     expect_normalized(page,
@@ -335,7 +335,7 @@ def player_choice_undo(page: Any, live_server: Any) -> None:
 def modifiers(page: Any, live_server: Any) -> None:
     go_to(page, live_server, "/test/manage/")
     # add modifier on ability
-    page.get_by_role("link", name="Modifiers").click()
+    sidebar(page, "Modifiers")
     page.get_by_role("link", name="New").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#id_abilities_tr").get_by_role("searchbox").click()
@@ -349,7 +349,7 @@ def modifiers(page: Any, live_server: Any) -> None:
     # test out free ability
     go_to(page, live_server, "/test/gallery/")
     page.get_by_role("link", name="Test Character").nth(1).click()
-    page.get_by_role("link", name="Abilities").click()
+    sidebar(page, "Abilities")
 
     # ability is not bought
     expect_normalized(page,
@@ -366,7 +366,7 @@ def modifiers(page: Any, live_server: Any) -> None:
     expand_options(page)
     page.locator('label[for="id_que_u5_1"]').click()
     submit_confirm(page)
-    page.get_by_role("link", name="Abilities").click()
+    sidebar(page, "Abilities")
     # ability is there (i got the correct class)
     expect_normalized(page,
         page.locator("#one"),
@@ -380,7 +380,7 @@ def modifiers(page: Any, live_server: Any) -> None:
     expand_options(page)
     page.locator('label[for="id_que_u5_0"]').click()
     submit_confirm(page)
-    page.get_by_role("link", name="Abilities").click()
+    sidebar(page, "Abilities")
     # ability is not there (changed class)
     expect_normalized(page,
         page.locator("#one"),
@@ -393,7 +393,7 @@ def modifiers(page: Any, live_server: Any) -> None:
 
     # now test increase cost modifiers
     go_to(page, live_server, "/test/manage/")
-    page.get_by_role("link", name="Modifiers").click()
+    sidebar(page, "Modifiers")
     page.get_by_role("link", name="New").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#id_abilities_tr").get_by_role("searchbox").click()
@@ -412,7 +412,7 @@ def modifiers(page: Any, live_server: Any) -> None:
     expand_options(page)
     page.locator('label[for="id_que_u5_0"]').click()
     submit_confirm(page)
-    page.get_by_role("link", name="Abilities").click()
+    sidebar(page, "Abilities")
     page.locator(".ability-card", has_text="double shield").click()
     submit_confirm(page)
     expect_normalized(page,
@@ -461,7 +461,7 @@ def free_invisible_not_auto_assigned(page: Any, live_server: Any) -> None:
     # Verify hidden_zero is NOT in the character's abilities
     go_to(page, live_server, "/test/gallery/")
     page.get_by_role("link", name="Test Character").nth(1).click()
-    page.get_by_role("link", name="Abilities").click()
+    sidebar(page, "Abilities")
     expect(page.locator("#one")).not_to_contain_text("hidden_zero")
 
 
@@ -484,7 +484,7 @@ def hidden_visible_characters(page: Any, live_server: Any) -> None:
     # Hidden ability without characters is not available to the player
     go_to(page, live_server, "/test/gallery/")
     page.get_by_role("link", name="Test Character").nth(1).click()
-    page.get_by_role("link", name="Abilities").click()
+    sidebar(page, "Abilities")
     _wait_lm_ready(page)
     expect(page.locator("#one")).not_to_contain_text("secret art")
 

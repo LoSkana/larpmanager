@@ -80,7 +80,7 @@ LANDING_TEXTS = {
     ),
     "join_title": "Create your organization",
     "join_sub": "Your organization gets its own space on LarpManager, where you and your team manage every event. "
-        "Free, no questions asked.",
+    "Free, no questions asked.",
 }
 LANDING_STATS = {"cnt_run": 210, "cnt_character": 12000, "cnt_registration": 16000, "cnt_paymentinvoice": 25000}
 DEMO_TYPES = {
@@ -284,7 +284,9 @@ def test_first_video(director: Director) -> None:
     director.spotlight(checklist_body(page), 2.0)
     director.confirm(page.get_by_role("button", name="Activate advanced mode"), settle=1.0)
     director.say("The sidebar now shows everything, including Features")
-    director.spotlight(page.locator("#sidebar").get_by_role("link", name="Features", exact=True), 2.0)
+    director.spotlight(
+        page.locator("#sidebar").get_by_role("link", name="Features", exact=True, include_hidden=True).first, 2.0
+    )
     director.say("Over 100 features, activated only when you need them")
     director.click(page.locator("#topbar").get_by_role("link", name=EVENT))
     open_menu(director, "Features")

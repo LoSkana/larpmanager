@@ -47,6 +47,9 @@ msgstr "Ένα"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Pin"
+msgstr "Καρφίτσωμα"
+
 msgid "Tot"
 msgstr "Συν."
 
@@ -502,6 +505,9 @@ msgstr "Κάδος"
 msgid "Type:"
 msgstr "Τύπος:"
 
+msgid "Unpin"
+msgstr "Ξεκαρφίτσωμα"
+
 msgid "Users"
 msgstr "Χρήστες"
 
@@ -712,6 +718,9 @@ msgstr "Άτομα"
 
 msgid "Photo:"
 msgstr "Φωτογραφία:"
+
+msgid "Pinned"
+msgstr "Καρφιτσωμένα"
 
 msgid "Player"
 msgstr "Παίκτης"
@@ -3317,6 +3326,9 @@ msgstr "Ορισμός '%(name)s'"
 msgid "Set quest type"
 msgstr "Ορισμός τύπου Quest"
 
+msgid "Show all pages"
+msgstr "Εμφάνιση όλων των σελίδων"
+
 msgid "Show shortcuts"
 msgstr "Εμφάνιση συντομεύσεων"
 
@@ -3795,6 +3807,10 @@ msgstr "Εξωτερικός ιστότοπος"
 msgid "Field visibility"
 msgstr "Ορατότητα πεδίων"
 
+#, python-format
+msgid "Files: %(count)s"
+msgstr "Αρχεία: %(count)s"
+
 msgid "Forbidden domain"
 msgstr "Απαγορευμένος τομέας"
 
@@ -4250,6 +4266,10 @@ msgstr "Αίτημα εγγραφής"
 msgid "Residence address"
 msgstr "Διεύθυνση κατοικίας"
 
+#, python-format
+msgid "Scenes: %(count)s"
+msgstr "Σκηνές: %(count)s"
+
 msgid "Select a language"
 msgstr "Επίλεξε γλώσσα"
 
@@ -4320,6 +4340,10 @@ msgstr "Επιπλέον εισιτήρια"
 
 msgid "All communications"
 msgstr "Όλες οι επικοινωνίες"
+
+#, python-format
+msgid "Answers: %(count)s"
+msgstr "Απαντήσεις: %(count)s"
 
 msgid "Approved character"
 msgstr "Εγκεκριμένος χαρακτήρας"
@@ -4407,6 +4431,10 @@ msgstr "Έλεγχοι δεδομένων μελών"
 
 msgid "Membership request"
 msgstr "Αίτηση συνδρομής μέλους"
+
+#, python-format
+msgid "Modules: %(count)s"
+msgstr "Ενότητες: %(count)s"
 
 msgid "My pending invites"
 msgstr "Οι εκκρεμείς προσκλήσεις μου"
@@ -4648,6 +4676,9 @@ msgstr "Νέο αίτημα μεταφοράς"
 msgid "No abilities found."
 msgstr "Δεν βρέθηκαν ικανότητες."
 
+msgid "No changes recorded"
+msgstr "Δεν έχουν καταγραφεί αλλαγές"
+
 msgid "No characters found"
 msgstr "Δεν βρέθηκαν χαρακτήρες"
 
@@ -4875,6 +4906,10 @@ msgstr "Η προτίμηση δεν είναι έγκυρη"
 
 msgid "Proceed with payment"
 msgstr "Συνέχισε στην πληρωμή"
+
+#, python-format
+msgid "Questions: %(count)s"
+msgstr "Ερωτήσεις: %(count)s"
 
 msgid "Registration Tickets"
 msgstr "Εισιτήρια εγγραφής"
@@ -5313,6 +5348,10 @@ msgstr "Έγκριση ρόλου %(role)s"
 msgid "Set up payment methods"
 msgstr "Ρύθμισε τους τρόπους πληρωμής"
 
+#, python-format
+msgid "Short links: %(count)s"
+msgstr "Σύντομοι σύνδεσμοι: %(count)s"
+
 msgid "Signup request pending"
 msgstr "Το αίτημα εγγραφής εκκρεμεί"
 
@@ -5339,6 +5378,10 @@ msgstr "Δοκίμασέ το τώρα με ένα demo"
 
 msgid "give them this address"
 msgstr "δώσε τους αυτή τη διεύθυνση"
+
+#, python-format
+msgid "next deadline %(date)s"
+msgstr "επόμενη προθεσμία %(date)s"
 
 msgid "submit your vote here!"
 msgstr "υπέβαλε την ψήφο σου εδώ!"
@@ -6090,6 +6133,10 @@ msgstr "Η χώρα του οργανισμού σου"
 msgid "%(credits_name)s to be used:"
 msgstr "%(credits_name)s προς χρήση:"
 
+#, python-format
+msgid "Active volunteers: %(count)s"
+msgstr "Ενεργοί εθελοντές: %(count)s"
+
 msgid "Allow registration transfers"
 msgstr "Να επιτρέπονται μεταφορές εγγραφών"
 
@@ -6423,6 +6470,10 @@ msgstr "Οι ρυθμίσεις εγγραφής ενημερώθηκαν!"
 
 msgid "Registrations on external link"
 msgstr "Εγγραφές μέσω εξωτερικού συνδέσμου"
+
+#, python-format
+msgid "Restorable elements: %(count)s"
+msgstr "Στοιχεία προς επαναφορά: %(count)s"
 
 msgid "Select at least two abilities."
 msgstr "Επίλεξε τουλάχιστον δύο ικανότητες."
@@ -6889,6 +6940,10 @@ msgid "No activation steps are available."
 msgstr "Δεν υπάρχουν διαθέσιμα βήματα ενεργοποίησης."
 
 #, python-format
+msgid "Open: %(open)s, urgent: %(urgent)s"
+msgstr "Ανοιχτά: %(open)s, επείγοντα: %(urgent)s"
+
+#, python-format
 msgid "Option %(name)s already activated!"
 msgstr "Η επιλογή %(name)s είναι ήδη ενεργοποιημένη!"
 
@@ -7129,6 +7184,10 @@ msgstr "Δεν έχουν απαντηθεί ακόμη ερωτήσεις."
 
 msgid "Only really important communications"
 msgstr "Μόνο πραγματικά σημαντικές επικοινωνίες"
+
+#, python-format
+msgid "Open: %(open)s, overdue: %(overdue)s"
+msgstr "Ανοιχτά: %(open)s, εκπρόθεσμα: %(overdue)s"
 
 #, python-format
 msgid "Option %(name)s already deactivated!"
@@ -8870,6 +8929,9 @@ msgstr ""
 "Τώρα μπορείς να πραγματοποιήσεις τον έλεγχο εγκυρότητας του φορολογικού "
 "κωδικού."
 
+msgid "You have reached the maximum number of pinned pages"
+msgstr "Έφτασες τον μέγιστο αριθμό καρφιτσωμένων σελίδων"
+
 #, python-format
 msgid "Your registration for %(event)s has been cancelled."
 msgstr "Η εγγραφή σου για το %(event)s ακυρώθηκε."
@@ -9755,6 +9817,11 @@ msgid "Would you like to receive updates about our upcoming events?"
 msgstr ""
 "Θα ήθελες να λαμβάνεις ενημερώσεις για τις επερχόμενες εκδηλώσεις μας;"
 
+#, python-format
+msgid "%(count)s changes in the last %(days)s days, last on %(date)s"
+msgstr ""
+"%(count)s αλλαγές τις τελευταίες %(days)s ημέρες, η τελευταία στις %(date)s"
+
 msgid "(Optional) Character names it was awarded to, comma-separated"
 msgstr ""
 "(Προαιρετικό) Ονόματα χαρακτήρων στους οποίους έγινε η ανάθεση, χωρισμένα με"
@@ -9864,6 +9931,10 @@ msgid "Added to the membership page as the paragraph for statute info"
 msgstr ""
 "Προστίθεται στη σελίδα μελών ως παράγραφος για πληροφορίες σχετικά με το "
 "καταστατικό"
+
+msgid "All the pages of this section, with a summary of their content"
+msgstr ""
+"Όλες οι σελίδες αυτής της ενότητας, με μια σύνοψη του περιεχομένου τους"
 
 msgid "Assign crew roles and grant specific access to event functions"
 msgstr ""

@@ -90,6 +90,18 @@ RECOVERABLE_MODELS: dict[str, type] = {
 }
 
 
+def recoverable_has_event(model_class: type) -> bool:
+    """Return True if the recoverable model is bound to an event, False if to the organization."""
+    return any(field.name == "event" for field in model_class._meta.get_fields())  # noqa: SLF001
+
+
+def recoverable_scope(model_class: type, association_id: int) -> dict:
+    """Return the filter restricting a recoverable model to the organization."""
+    if recoverable_has_event(model_class):
+        return {"event__association_id": association_id}
+    return {"association_id": association_id}
+
+
 def _check_delete_role(request: HttpRequest, context: dict) -> bool:
     """Return True if the user has role required to bulk delete (admin or organizer)."""
     if is_lm_admin(request):

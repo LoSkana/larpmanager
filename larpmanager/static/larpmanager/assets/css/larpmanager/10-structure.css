@@ -88,6 +88,10 @@ body.new_v20 #banner h1 span {
 
 .wrapper .inner {
   padding: 0;
+}
+
+/* older interfaces center the page content, v22 keeps it left aligned */
+body:not(.new_v22) .wrapper .inner {
   text-align: center;
 }
 

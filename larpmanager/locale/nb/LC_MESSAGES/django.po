@@ -47,6 +47,9 @@ msgstr "Én"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Pin"
+msgstr "Fest"
+
 msgid "Tot"
 msgstr "Tot"
 
@@ -502,6 +505,9 @@ msgstr "Søppel"
 msgid "Type:"
 msgstr "Type:"
 
+msgid "Unpin"
+msgstr "Løsne"
+
 msgid "Users"
 msgstr "Brukere"
 
@@ -712,6 +718,9 @@ msgstr "Personer"
 
 msgid "Photo:"
 msgstr "Foto:"
+
+msgid "Pinned"
+msgstr "Festet"
 
 msgid "Player"
 msgstr "Spiller"
@@ -3317,6 +3326,9 @@ msgstr "Angi '%(name)s'"
 msgid "Set quest type"
 msgstr "Angi Quest-type"
 
+msgid "Show all pages"
+msgstr "Vis alle sider"
+
 msgid "Show shortcuts"
 msgstr "Vis snarveier"
 
@@ -3795,6 +3807,10 @@ msgstr "Ekstern nettside"
 msgid "Field visibility"
 msgstr "Feltsynlighet"
 
+#, python-format
+msgid "Files: %(count)s"
+msgstr "Filer: %(count)s"
+
 msgid "Forbidden domain"
 msgstr "Forbudt domene"
 
@@ -4250,6 +4266,10 @@ msgstr "Forespørsel om registrering"
 msgid "Residence address"
 msgstr "Bostedsadresse"
 
+#, python-format
+msgid "Scenes: %(count)s"
+msgstr "Scener: %(count)s"
+
 msgid "Select a language"
 msgstr "Velg et språk"
 
@@ -4320,6 +4340,10 @@ msgstr "Ekstra billetter"
 
 msgid "All communications"
 msgstr "All kommunikasjon"
+
+#, python-format
+msgid "Answers: %(count)s"
+msgstr "Svar: %(count)s"
 
 msgid "Approved character"
 msgstr "Godkjent karakter"
@@ -4407,6 +4431,10 @@ msgstr "Kontroll av medlemsdata"
 
 msgid "Membership request"
 msgstr "Anmodning om medlemskap"
+
+#, python-format
+msgid "Modules: %(count)s"
+msgstr "Moduler: %(count)s"
 
 msgid "My pending invites"
 msgstr "Mine ventende invitasjoner"
@@ -4648,6 +4676,9 @@ msgstr "Ny forespørsel om skyttelbuss"
 msgid "No abilities found."
 msgstr "Ingen evner funnet."
 
+msgid "No changes recorded"
+msgstr "Ingen endringer registrert"
+
 msgid "No characters found"
 msgstr "Ingen karakterer funnet"
 
@@ -4875,6 +4906,10 @@ msgstr "Ugyldig preferanse"
 
 msgid "Proceed with payment"
 msgstr "Fortsett med betalingen"
+
+#, python-format
+msgid "Questions: %(count)s"
+msgstr "Spørsmål: %(count)s"
 
 msgid "Registration Tickets"
 msgstr "Påmeldingsbilletter"
@@ -5313,6 +5348,10 @@ msgstr "Godkjenning av rolle %(role)s"
 msgid "Set up payment methods"
 msgstr "Konfigurer betalingsmetoder"
 
+#, python-format
+msgid "Short links: %(count)s"
+msgstr "Korte lenker: %(count)s"
+
 msgid "Signup request pending"
 msgstr "Registreringsforespørselen er under behandling"
 
@@ -5339,6 +5378,10 @@ msgstr "Prøv det nå med en demo"
 
 msgid "give them this address"
 msgstr "gi dem denne adressen"
+
+#, python-format
+msgid "next deadline %(date)s"
+msgstr "neste frist %(date)s"
 
 msgid "submit your vote here!"
 msgstr "send inn din stemme her!"
@@ -6090,6 +6133,10 @@ msgstr "Organisasjonens land"
 msgid "%(credits_name)s to be used:"
 msgstr "%(credits_name)s som skal brukes:"
 
+#, python-format
+msgid "Active volunteers: %(count)s"
+msgstr "Aktive frivillige: %(count)s"
+
 msgid "Allow registration transfers"
 msgstr "Tillat overføring av registreringer"
 
@@ -6423,6 +6470,10 @@ msgstr "Oppdaterte registreringsinnstillinger!"
 
 msgid "Registrations on external link"
 msgstr "Registreringer på ekstern lenke"
+
+#, python-format
+msgid "Restorable elements: %(count)s"
+msgstr "Elementer som kan gjenopprettes: %(count)s"
 
 msgid "Select at least two abilities."
 msgstr "Velg minst to evner."
@@ -6889,6 +6940,10 @@ msgid "No activation steps are available."
 msgstr "Det finnes ingen aktiveringstrinn."
 
 #, python-format
+msgid "Open: %(open)s, urgent: %(urgent)s"
+msgstr "Åpne: %(open)s, haster: %(urgent)s"
+
+#, python-format
 msgid "Option %(name)s already activated!"
 msgstr "Alternativet %(name)s er allerede aktivert!"
 
@@ -7129,6 +7184,10 @@ msgstr "Det er ikke besvart noen spørsmål ennå."
 
 msgid "Only really important communications"
 msgstr "Kun virkelig viktig kommunikasjon"
+
+#, python-format
+msgid "Open: %(open)s, overdue: %(overdue)s"
+msgstr "Åpne: %(open)s, forfalte: %(overdue)s"
 
 #, python-format
 msgid "Option %(name)s already deactivated!"
@@ -8839,6 +8898,9 @@ msgstr "Du kan nå definere egendefinerte oversettelser for organisasjonen"
 msgid "You can now perform the fiscal code validity check."
 msgstr "Du kan nå utføre gyldighetssjekken for skattekoden."
 
+msgid "You have reached the maximum number of pinned pages"
+msgstr "Du har nådd maks antall festede sider"
+
 #, python-format
 msgid "Your registration for %(event)s has been cancelled."
 msgstr "Påmeldingen din til %(event)s er avbrutt."
@@ -9646,6 +9708,10 @@ msgstr "Last opp det signerte medlemssøknadsskjemaet (PDF eller bilde)"
 msgid "Would you like to receive updates about our upcoming events?"
 msgstr "Vil du motta oppdateringer om våre kommende arrangementer?"
 
+#, python-format
+msgid "%(count)s changes in the last %(days)s days, last on %(date)s"
+msgstr "%(count)s endringer de siste %(days)s dagene, sist %(date)s"
+
 msgid "(Optional) Character names it was awarded to, comma-separated"
 msgstr ""
 "(Valgfritt) Navn på karakterene som fikk tildelingen, atskilt med komma"
@@ -9745,6 +9811,9 @@ msgstr ""
 
 msgid "Added to the membership page as the paragraph for statute info"
 msgstr "Lagt til på medlemssiden som avsnitt for vedtektsinformasjon"
+
+msgid "All the pages of this section, with a summary of their content"
+msgstr "Alle sidene i denne delen, med et sammendrag av innholdet"
 
 msgid "Assign crew roles and grant specific access to event functions"
 msgstr "Tildel crewroller og gi spesifikk tilgang til arrangementsfunksjoner"

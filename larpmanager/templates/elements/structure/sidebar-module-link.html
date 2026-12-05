@@ -1,0 +1,14 @@
+{% load i18n show_tags %}
+<span class="sidebar-link-wrap">
+    <a id="{{ ap.slug }}"
+       class="sidebar-link{% if sidebar_active == ap.slug and ap.slug not in shortcut_slugs %} select{% endif %}"
+       href="{% if run %}{% url ap.slug run.get_slug %}{% else %}{% url ap.slug %}{% endif %}"
+       title="{% trans ap.name %}">
+        <i class="fa-solid fa-{{ ap.icon }}"></i>
+        <span>{% trans ap.name %}</span>
+        {% with badge=sidebar_badges|get:ap.slug %}
+            {% if badge %}<span class="sidebar-count-badge only_v22">{{ badge }}</span>{% endif %}
+        {% endwith %}
+    </a>
+    {% include "elements/structure/sidebar-pin.html" with slug=ap.slug scope=scope pinned_slugs=pinned_slugs %}
+</span>

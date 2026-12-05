@@ -47,6 +47,9 @@ msgstr "Um"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Pin"
+msgstr "Fixar"
+
 msgid "Tot"
 msgstr "Tot"
 
@@ -502,6 +505,9 @@ msgstr "Lixo"
 msgid "Type:"
 msgstr "Tipo:"
 
+msgid "Unpin"
+msgstr "Desafixar"
+
 msgid "Users"
 msgstr "Utilizadores"
 
@@ -712,6 +718,9 @@ msgstr "Pessoas"
 
 msgid "Photo:"
 msgstr "Foto:"
+
+msgid "Pinned"
+msgstr "Fixadas"
 
 msgid "Player"
 msgstr "Jogador"
@@ -3317,6 +3326,9 @@ msgstr "Definir '%(name)s'"
 msgid "Set quest type"
 msgstr "Definir tipo de Quest"
 
+msgid "Show all pages"
+msgstr "Mostrar todas as páginas"
+
 msgid "Show shortcuts"
 msgstr "Mostrar atalhos"
 
@@ -3795,6 +3807,10 @@ msgstr "Site externo"
 msgid "Field visibility"
 msgstr "Visibilidade dos campos"
 
+#, python-format
+msgid "Files: %(count)s"
+msgstr "Ficheiros: %(count)s"
+
 msgid "Forbidden domain"
 msgstr "Domínio proibido"
 
@@ -4250,6 +4266,10 @@ msgstr "Pedir inscrição"
 msgid "Residence address"
 msgstr "Morada de residência"
 
+#, python-format
+msgid "Scenes: %(count)s"
+msgstr "Cenas: %(count)s"
+
 msgid "Select a language"
 msgstr "Seleciona um idioma"
 
@@ -4320,6 +4340,10 @@ msgstr "Bilhetes adicionais"
 
 msgid "All communications"
 msgstr "Todas as comunicações"
+
+#, python-format
+msgid "Answers: %(count)s"
+msgstr "Respostas: %(count)s"
 
 msgid "Approved character"
 msgstr "Personagem aprovada"
@@ -4407,6 +4431,10 @@ msgstr "Verificações de dados de membros"
 
 msgid "Membership request"
 msgstr "Pedido de adesão"
+
+#, python-format
+msgid "Modules: %(count)s"
+msgstr "Módulos: %(count)s"
 
 msgid "My pending invites"
 msgstr "Os meus convites pendentes"
@@ -4648,6 +4676,9 @@ msgstr "Novo pedido de shuttle"
 msgid "No abilities found."
 msgstr "Nenhuma habilidade encontrada."
 
+msgid "No changes recorded"
+msgstr "Nenhuma alteração registada"
+
 msgid "No characters found"
 msgstr "Nenhuma personagem encontrada"
 
@@ -4875,6 +4906,10 @@ msgstr "Preferência inválida"
 
 msgid "Proceed with payment"
 msgstr "Prosseguir para o pagamento"
+
+#, python-format
+msgid "Questions: %(count)s"
+msgstr "Perguntas: %(count)s"
 
 msgid "Registration Tickets"
 msgstr "Bilhetes de inscrição"
@@ -5313,6 +5348,10 @@ msgstr "Aprovação do papel %(role)s"
 msgid "Set up payment methods"
 msgstr "Configura os métodos de pagamento"
 
+#, python-format
+msgid "Short links: %(count)s"
+msgstr "Links curtos: %(count)s"
+
 msgid "Signup request pending"
 msgstr "Pedido de inscrição pendente"
 
@@ -5339,6 +5378,10 @@ msgstr "Experimenta agora com uma demonstração"
 
 msgid "give them this address"
 msgstr "dá-lhes este endereço"
+
+#, python-format
+msgid "next deadline %(date)s"
+msgstr "próximo prazo %(date)s"
 
 msgid "submit your vote here!"
 msgstr "envia o teu voto aqui!"
@@ -6090,6 +6133,10 @@ msgstr "O país da tua organização"
 msgid "%(credits_name)s to be used:"
 msgstr "%(credits_name)s a utilizar:"
 
+#, python-format
+msgid "Active volunteers: %(count)s"
+msgstr "Voluntários ativos: %(count)s"
+
 msgid "Allow registration transfers"
 msgstr "Permitir transferências de inscrições"
 
@@ -6423,6 +6470,10 @@ msgstr "Definições de inscrição atualizadas!"
 
 msgid "Registrations on external link"
 msgstr "Inscrições através de ligação externa"
+
+#, python-format
+msgid "Restorable elements: %(count)s"
+msgstr "Elementos restauráveis: %(count)s"
 
 msgid "Select at least two abilities."
 msgstr "Selecione pelo menos duas habilidades."
@@ -6889,6 +6940,10 @@ msgid "No activation steps are available."
 msgstr "Não há passos de ativação disponíveis."
 
 #, python-format
+msgid "Open: %(open)s, urgent: %(urgent)s"
+msgstr "Abertos: %(open)s, urgentes: %(urgent)s"
+
+#, python-format
 msgid "Option %(name)s already activated!"
 msgstr "A opção %(name)s já está ativada!"
 
@@ -7129,6 +7184,10 @@ msgstr "Ainda não foram respondidas perguntas."
 
 msgid "Only really important communications"
 msgstr "Apenas comunicações realmente importantes"
+
+#, python-format
+msgid "Open: %(open)s, overdue: %(overdue)s"
+msgstr "Abertos: %(open)s, em atraso: %(overdue)s"
 
 #, python-format
 msgid "Option %(name)s already deactivated!"
@@ -8845,6 +8904,9 @@ msgstr "Agora podes definir traduções personalizadas para a organização"
 msgid "You can now perform the fiscal code validity check."
 msgstr "Agora podes verificar a validade do código fiscal."
 
+msgid "You have reached the maximum number of pinned pages"
+msgstr "Atingiste o número máximo de páginas fixadas"
+
 #, python-format
 msgid "Your registration for %(event)s has been cancelled."
 msgstr "A tua inscrição em %(event)s foi cancelada."
@@ -9651,6 +9713,10 @@ msgstr "Carrega o formulário de pedido de adesão assinado (PDF ou imagem)"
 msgid "Would you like to receive updates about our upcoming events?"
 msgstr "Gostarias de receber atualizações sobre os nossos próximos eventos?"
 
+#, python-format
+msgid "%(count)s changes in the last %(days)s days, last on %(date)s"
+msgstr "%(count)s alterações nos últimos %(days)s dias, a última em %(date)s"
+
 msgid "(Optional) Character names it was awarded to, comma-separated"
 msgstr ""
 "(Opcional) Nomes das personagens a quem foi atribuída, separados por "
@@ -9746,6 +9812,9 @@ msgid "Added to the membership page as the paragraph for statute info"
 msgstr ""
 "Adicionado à página de membros como parágrafo para informações sobre os "
 "estatutos"
+
+msgid "All the pages of this section, with a summary of their content"
+msgstr "Todas as páginas desta secção, com um resumo do seu conteúdo"
 
 msgid "Assign crew roles and grant specific access to event functions"
 msgstr ""

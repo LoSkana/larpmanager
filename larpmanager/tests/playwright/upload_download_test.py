@@ -89,7 +89,7 @@ def test_upload_download(pw_page: Any) -> None:
 
 def criterions_deliveries(page: Any) -> None:
     # enable criteria
-    page.get_by_role("link", name="Configuration").first.click()
+    sidebar(page, "Configuration")
     page.locator("#main_form").get_by_role("link", name=re.compile(r"^Experience points")).click()
     page.locator("#id_exp_criterions").check()
     submit_confirm(page)
@@ -125,7 +125,7 @@ def criterions_deliveries(page: Any) -> None:
 
 def calls(page: Any) -> None:
     # enable calls
-    page.get_by_role("link", name="Configuration").first.click()
+    sidebar(page, "Configuration")
     page.locator("#main_form").get_by_role("link", name=re.compile(r"^Experience points")).click()
     page.locator("#id_exp_calls").check()
     submit_confirm(page)
@@ -152,7 +152,7 @@ def calls(page: Any) -> None:
 
 def exclusives(page: Any) -> None:
     # enable exclusive groups
-    page.get_by_role("link", name="Configuration").first.click()
+    sidebar(page, "Configuration")
     page.locator("#main_form").get_by_role("link", name=re.compile(r"^Experience points")).click()
     page.locator("#id_exp_exclusives").check()
     submit_confirm(page)
@@ -177,14 +177,14 @@ def exclusives(page: Any) -> None:
 
 def abilities(page: Any) -> None:
     # add type
-    page.get_by_role("link", name="Ability type").click()
+    sidebar(page, "Ability type")
     page.get_by_role("link", name="New").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#id_name").click()
     edit_iframe.locator("#id_name").fill("test")
     save_modal(page, edit_iframe)
 
-    page.get_by_role("link", name="Configuration").first.click()
+    sidebar(page, "Configuration")
     page.locator("#main_form").get_by_role("link", name=re.compile(r"^Experience points")).click()
     page.locator("#id_exp_user").check()
     submit_confirm(page)
@@ -267,7 +267,7 @@ def quest_trait(page: Any) -> None:
     sidebar(page, "Quest")
     page.get_by_role("link", name="Upload").click()
     check_download(page, "Download example template")
-    page.get_by_role("link", name="Quest type").click()
+    sidebar(page, "Quest type")
     page.get_by_role("link", name="New").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#id_name").click()

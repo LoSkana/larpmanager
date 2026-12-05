@@ -225,6 +225,7 @@ def update_index_permission(permission_type: str) -> list[dict]:
         "feature__slug",
         "module__name",
         "module__icon",
+        "module__slug",
     )
 
     # Cache result with 1-day timeout
