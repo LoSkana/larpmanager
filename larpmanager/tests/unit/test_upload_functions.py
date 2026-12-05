@@ -21,10 +21,18 @@
 """Tests for upload utility functions"""
 
 import pytest
+from django.db import DataError, transaction
 
-from larpmanager.models.form import RegistrationQuestion, RegistrationQuestionType, WritingQuestion, WritingQuestionType
+from larpmanager.models.form import (
+    RegistrationOption,
+    RegistrationQuestion,
+    RegistrationQuestionType,
+    WritingQuestion,
+    WritingQuestionType,
+)
 from larpmanager.models.writing import Character
 from larpmanager.tests.unit.base import BaseTestCase
+from larpmanager.utils.core.truncate_guard import truncate_on_save
 from larpmanager.utils.io.upload import element_load
 from larpmanager.utils.io.upload.forms import _questions_load
 
@@ -219,3 +227,23 @@ class TestUploadFunctions(BaseTestCase):
         result = _questions_load(context, row, is_registration=True)
         self.assertIn("ERR", result)
         self.assertFalse(RegistrationQuestion.objects.filter(event=event, name="Strange").exists())
+
+    def test_truncate_on_save_cuts_long_values_and_warns(self) -> None:
+        """Test that values longer than their column are stored up to the limit while the guard is active"""
+        event = self.create_event(name="Truncate Event", slug="truncate")
+        question = RegistrationQuestion.objects.create(event=event, name="Question")
+
+        with truncate_on_save() as warnings:
+            option = RegistrationOption.objects.create(
+                event=event, question=question, name="Option", description="d" * 700
+            )
+
+        option.refresh_from_db()
+        self.assertEqual(len(option.description), 500)
+        self.assertEqual(len(warnings), 1)
+        self.assertIn("description truncated to 500 characters (was 700)", warnings[0])
+
+        # Outside the guard the database still rejects the value
+        option.description = "d" * 700
+        with self.assertRaises(DataError), transaction.atomic():
+            option.save()

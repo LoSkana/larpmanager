@@ -22,6 +22,7 @@ from __future__ import annotations
 from typing import Any
 
 from larpmanager.models.form import RegistrationQuestionApplicable
+from larpmanager.utils.core.truncate_guard import truncate_on_save
 from larpmanager.utils.io.upload.experience import (
     abilities_load,
     ability_types_load,
@@ -76,7 +77,9 @@ def go_upload(context: dict, upload_form_data: Any) -> Any:
         "exp_deliverie": lambda: deliveries_load(context, upload_form_data),
         "registration_ticket": lambda: tickets_load(context, upload_form_data),
     }
-    handler = dispatch.get(upload_type)
-    if handler:
-        return handler()
-    return writing_load(context, upload_form_data)
+    handler = dispatch.get(upload_type) or (lambda: writing_load(context, upload_form_data))
+
+    # Store values longer than their column up to the limit, reporting each truncation
+    with truncate_on_save() as truncation_warnings:
+        logs = handler()
+    return [*logs, *truncation_warnings]
