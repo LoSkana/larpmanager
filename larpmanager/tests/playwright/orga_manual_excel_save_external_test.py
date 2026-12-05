@@ -116,7 +116,7 @@ def excel(page: Any, live_server: Any) -> None:
     panel = wait_for_inline_edit(page)
     panel.locator("#id_text").fill("Test Text ff kinda hate ")
     panel.locator("#id_text").press("#")
-    page.get_by_role("searchbox").fill("an")
+    page.locator(".select2-search__field:visible").fill("an")
     _wait_select2_results(page)
     page.locator(".select2-results__option").first.click()
     expect(panel.locator("#id_text")).to_have_value(re.compile(r".*#\d+"))

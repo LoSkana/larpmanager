@@ -378,6 +378,48 @@ function sidebar_pin_update(shortcuts, button, slug, pin) {
     if (!recent.find('.sidebar-link-wrap').length) recent.remove();
 }
 
+// Show only the sidebar pages whose name or description contains the query; a module matching by name keeps all its pages.
+function sidebar_search(body, query) {
+    var normalize = function(text) {
+        return (text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    };
+    var needle = normalize(query);
+    var links = body.find('.sidebar-links');
+    body.closest('#sidebar').toggleClass('sidebar-searching', needle !== '');
+    links.find('.sidebar-search-miss, .sidebar-search-hit')
+        .removeClass('sidebar-search-miss sidebar-search-hit sidebar-search-weak');
+    if (!needle) return;
+    // 2: the name matches, 1: only the description matches, 0: no match
+    var match = function(wrap) {
+        var link = wrap.children('.sidebar-link');
+        if (normalize(link.attr('title')).indexOf(needle) !== -1) return 2;
+        return normalize(link.data('descr')).indexOf(needle) !== -1 ? 1 : 0;
+    };
+    // results show their description below the link
+    var mark = function(wrap, level) {
+        wrap.toggleClass('sidebar-search-hit', level > 0).toggleClass('sidebar-search-weak', level === 1);
+        var descr = wrap.children('.sidebar-link').data('descr');
+        if (level > 0 && descr && !wrap.children('.sidebar-search-descr').length) {
+            wrap.append($('<span class="sidebar-search-descr"></span>').text(descr));
+        }
+    };
+    links.children('.sidebar-section').each(function() {
+        var section = $(this);
+        var head = section.find('.sidebar-module-head .sidebar-link-wrap');
+        var headLevel = head.length ? match(head) : 0;
+        mark(head, headLevel);
+        var found = headLevel > 0;
+        section.find('.sidebar-link-wrap').not(head).each(function() {
+            // the pages of a module matching by name are all results, ranked as their own match
+            var level = headLevel === 2 ? Math.max(match($(this)), 1) : match($(this));
+            mark($(this), level);
+            $(this).toggleClass('sidebar-search-miss', level === 0);
+            found = found || level > 0;
+        });
+        section.toggleClass('sidebar-search-miss', !found);
+    });
+}
+
 // Toggle the mobile sidebar visibility and swap the open/close buttons.
 function sidebar_mobile() {
     $('body').toggleClass('is-sidebar-visible');
@@ -511,6 +553,25 @@ function initSidebar() {
 
     // collapsed sidebar: the pages of a module open in a flyout next to its header
     var sidebarEl = $('#sidebar');
+
+    // filter the sidebar pages while typing; Enter opens the first result (by name first), Escape clears
+    sidebarEl.on('input', '.sidebar-search-input', function() {
+        sidebar_search($(this).closest('.sidebar-body'), this.value);
+    }).on('keydown', '.sidebar-search-input', function(event) {
+        var body = $(this).closest('.sidebar-body');
+        if (event.key === 'Escape') {
+            this.value = '';
+            sidebar_search(body, '');
+        } else if (event.key === 'Enter') {
+            event.preventDefault();
+            var hits = body.find('.sidebar-links .sidebar-search-hit > .sidebar-link');
+            var first = hits.filter(function() {
+                return !$(this).parent().hasClass('sidebar-search-weak');
+            }).first();
+            if (!first.length) first = hits.first();
+            if (first.length) window.location.href = first.attr('href');
+        }
+    });
     function sidebar_flyout_open(module) {
         if (!sidebarEl.hasClass('sidebar-collapsed') || !module.find('.sidebar-module-children').length) return;
         sidebarEl.find('.sidebar-module.is-flyout').not(module).removeClass('is-flyout');

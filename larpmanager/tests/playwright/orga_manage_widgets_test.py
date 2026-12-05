@@ -51,7 +51,7 @@ pytestmark = pytest.mark.e2e
 
 def _add_user_to_role(page: Any, live_server: Any) -> None:
     go_to(page, live_server, "/test/manage/roles/u1/edit/")
-    page.get_by_role("searchbox").fill("us")
+    page.locator(".select2-search__field:visible").fill("us")
     page.get_by_role("option", name="User Test -").click()
     submit_confirm(page)
 

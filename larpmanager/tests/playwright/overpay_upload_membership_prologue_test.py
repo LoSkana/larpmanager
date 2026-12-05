@@ -235,7 +235,7 @@ def upload_membership(page: Any, live_server: Any) -> None:
     sidebar(page, "Members")
     page.get_by_role("link", name="Upload membership document").click()
     page.locator("#select2-id_member-container").click()
-    _select2_search_and_pick(page.get_by_role("searchbox"), page, "adm")
+    _select2_search_and_pick(page.locator(".select2-search__field:visible"), page, "adm")
     page.locator("#id_date").fill("2024-06-11")
     load_image(page, "#id_request")
     load_image(page, "#id_document")
@@ -282,7 +282,7 @@ def upload_membership_fee(page: Any, live_server: Any) -> None:
     sidebar(page, "Members")
     page.get_by_role("link", name="Upload membership fee").click()
     page.locator("#select2-id_member-container").click()
-    _select2_search_and_pick(page.get_by_role("searchbox"), page, "adm")
+    _select2_search_and_pick(page.locator(".select2-search__field:visible"), page, "adm")
     load_image(page, "#id_invoice")
     submit_confirm(page)
 

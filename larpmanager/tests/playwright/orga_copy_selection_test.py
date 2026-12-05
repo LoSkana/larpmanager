@@ -103,7 +103,7 @@ def copy_selected(live_server: Any, page: Any) -> None:
 
     # choose the source event, and the registration form as only type of elements
     page.locator("#select2-id_parent-container").click()
-    page.get_by_role("searchbox").fill("tes")
+    page.locator(".select2-search__field:visible").fill("tes")
     page.get_by_role("option", name="Test Larp").click()
     page.locator("input[name='target'][value='question']").check(force=True)
     submit_confirm(page)

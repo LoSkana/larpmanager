@@ -201,7 +201,7 @@ def copy_tickets_and_questions(page: Any, live_server: Any) -> None:
 
     # Select Event A as source
     page.locator("#select2-id_parent-container").click()
-    page.get_by_role("searchbox").fill("eve")
+    page.locator(".select2-search__field:visible").fill("eve")
     page.get_by_role("option", name="Event A").click()
 
     # Select tickets and registration form
@@ -267,12 +267,12 @@ def transfer_registration(page: Any, live_server: Any) -> None:
 
     # Select the registration (should be only one)
     page.locator("#select2-id_registration_id-container").click()
-    page.get_by_role("searchbox").fill("user")
+    page.locator(".select2-search__field:visible").fill("user")
     page.get_by_role("option", name="event a - user test").click()
 
     # Select Event B as target
     page.locator("#select2-id_target_run_id-container").click()
-    page.get_by_role("searchbox").fill("eve")
+    page.locator(".select2-search__field:visible").fill("eve")
     page.get_by_role("option", name="Event b").click()
 
     # Submit to preview

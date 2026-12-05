@@ -65,7 +65,7 @@ def template(live_server: Any, page: Any) -> None:
     page.locator("#id_name").click()
     page.locator("#id_name").fill("base role")
     page.locator("#id_name").press("Tab")
-    page.get_by_role("searchbox").fill("user")
+    page.locator(".select2-search__field:visible").fill("user")
     page.get_by_role("option", name="User Test - user@test.it").click()
     check_feature(page, "Texts")
     submit_confirm(page)
@@ -184,7 +184,7 @@ def copy(live_server: Any, page: Any) -> None:
     go_to(page, live_server, "/copy/manage/copy/")
 
     page.locator("#select2-id_parent-container").click()
-    page.get_by_role("searchbox").fill("tes")
+    page.locator(".select2-search__field:visible").fill("tes")
     page.get_by_role("option", name="Test Larp").click()
 
     # copy everything: select all types, then confirm all their elements
