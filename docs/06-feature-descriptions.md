@@ -259,7 +259,7 @@ Generates a special hidden URL that bypasses registration closure restrictions. 
 
 ### Sections Feature
 
-Organizes lengthy registration forms by grouping questions into logical sections. Each section has a name and optional description displayed at the beginning, improving form clarity and user experience. Sections are ordered and displayed sequentially during registration.
+Organizes lengthy registration forms by grouping questions into logical sections. Each section has a name and optional description displayed at the beginning, improving form clarity and user experience. Sections are ordered and displayed sequentially during registration. With the "Sections in signup request" event setting, the questions of the signup request form (approval process) can be grouped into the same sections.
 
 ### Shuttle Feature
 

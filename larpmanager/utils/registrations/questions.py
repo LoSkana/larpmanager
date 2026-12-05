@@ -34,27 +34,48 @@ from typing import Any
 
 from django.db.models import F, QuerySet
 
+from larpmanager.cache.question import get_cached_registration_questions
 from larpmanager.models.form import (
     RegistrationAnswer,
     RegistrationChoice,
     RegistrationOption,
     RegistrationQuestion,
+    RegistrationQuestionApplicable,
     RegistrationQuestionType,
 )
 from larpmanager.models.writing import get_event_elements
 
 
+def ignores_sections(applicable: str | None, features: dict | list) -> bool:
+    """Return whether the questions of a form are shown without their saved sections."""
+    request_sections = "reg_que_sections" in features and "reg_que_request_sections" in features
+    return applicable == RegistrationQuestionApplicable.REQUEST and not request_sections
+
+
+def get_cached_form_questions(event_id: int, applicable: str, features: dict | list) -> list[dict]:
+    """Get the cached questions of a form, without their sections when the form ignores them."""
+    questions = get_cached_registration_questions(event_id, applicable=applicable)
+    if not ignores_sections(applicable, features):
+        return questions
+    no_section = {"section_order": None, "section_name": None, "section_description": None}
+    return sorted(({**question, **no_section} for question in questions), key=lambda question: question["order"])
+
+
 def get_ordered_registration_questions(context: dict, applicable: str | None = None) -> QuerySet[RegistrationQuestion]:
     """Get registration questions ordered by section and question order.
 
+    Signup request questions ignore their sections when request sections are disabled.
+
     Args:
-        context: View context (must contain "event")
+        context: View context (must contain "event" and "features")
         applicable: Optional RegistrationQuestionApplicable value to filter by. Unfiltered when None.
 
     """
     questions = get_event_elements(context["event"].id, RegistrationQuestion, context=context)
     if applicable is not None:
         questions = questions.filter(applicable=applicable)
+    if ignores_sections(applicable, context["features"]):
+        return questions.order_by("order")
     return questions.order_by(F("section__order").asc(nulls_first=True), "order")
 
 
