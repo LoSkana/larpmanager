@@ -927,8 +927,8 @@ function refreshDatatables() {
                 delete window.datatables[tableId];
             }
 
-            let $newTable = tableId ? $newDoc.find('#' + tableId) : $();
-            if (!$newTable.length) $newTable = $newTables.eq(index);
+            // a table whose id is gone from the new page (e.g. an emptied group) is removed below
+            const $newTable = tableId ? $newDoc.find('#' + tableId) : $newTables.eq(index);
 
             // heading (with element count) tied to this table, if present right before it
             const $oldHeading = headingFor($oldTable);

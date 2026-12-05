@@ -74,26 +74,42 @@ def set_request_sections(page: Any, live_server: Any, *, enabled: bool) -> None:
     submit_confirm(page)
 
 
-def create_sectioned_question(page: Any, live_server: Any) -> None:
-    go_to(page, live_server, "/test/manage/sections/")
-    page.get_by_role("link", name="New").click()
-    edit_iframe = get_modal_iframe(page)
-    edit_iframe.locator("#id_name").fill(SECTION)
-    save_modal(page, edit_iframe)
-
-    go_to(page, live_server, "/test/manage/form/request/")
-    page.get_by_role("link", name="New").click()
-    edit_iframe = get_modal_iframe(page)
-    edit_iframe.locator("#id_typ").select_option("t")
-    edit_iframe.locator("#id_name").fill(QUESTION)
-    edit_iframe.locator("#id_status").select_option("m")
+def pick_section(edit_iframe: Any, section: str) -> None:
     edit_iframe.locator("#select2-id_section-container").click()
     _select2_search_and_pick(
-        edit_iframe.locator(".select2-container--open .select2-search__field"), edit_iframe, SECTION
+        edit_iframe.locator(".select2-container--open .select2-search__field"), edit_iframe, section
     )
-    save_modal(page, edit_iframe)
+
+
+def create_sectioned_question(page: Any, live_server: Any) -> None:
+    go_to(page, live_server, "/test/manage/sections/")
+    for section in ("About you", SECTION):
+        page.get_by_role("link", name="New").click()
+        edit_iframe = get_modal_iframe(page)
+        edit_iframe.locator("#id_name").fill(section)
+        save_modal(page, edit_iframe)
+        expect(page.locator("tbody tr", has_text=section)).to_have_count(1)
 
     go_to(page, live_server, "/test/manage/form/request/")
+    for name, status, section in ((QUESTION, "m", None), ("motivation", "o", "About you"), ("arrival", "o", SECTION)):
+        page.get_by_role("link", name="New").click()
+        edit_iframe = get_modal_iframe(page)
+        edit_iframe.locator("#id_typ").select_option("t")
+        edit_iframe.locator("#id_name").fill(name)
+        edit_iframe.locator("#id_status").select_option(status)
+        if section:
+            pick_section(edit_iframe, section)
+        save_modal(page, edit_iframe)
+        expect(page.locator("tbody tr", has_text=name)).to_have_count(1)
+
+    # moving the last unsectioned question into a section refreshes the list in place, without duplicates
+    go_to(page, live_server, "/test/manage/form/request/")
+    page.get_by_role("row", name=re.compile(QUESTION)).locator("a[href*='/edit/']").first.click()
+    edit_iframe = get_modal_iframe(page)
+    pick_section(edit_iframe, SECTION)
+    save_modal(page, edit_iframe)
+    expect(page.locator("#registration_questions_logistics tbody tr", has_text=QUESTION)).to_have_count(1)
+    expect(page.locator("tbody tr", has_text=QUESTION)).to_have_count(1)
     expect(page.locator("h1 a", has_text=SECTION)).to_have_count(1)
 
 
