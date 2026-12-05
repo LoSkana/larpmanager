@@ -499,6 +499,48 @@ function initSidebar() {
         });
     });
 
+    // open and close sidebar modules, storing the choice of the member
+    $('#sidebar').on('click', '.sidebar-module-toggle', function(event) {
+        event.preventDefault();
+        var module = $(this).closest('.sidebar-module');
+        var open = !module.hasClass('is-open');
+        module.toggleClass('is-open', open);
+        $(this).attr('aria-expanded', open ? 'true' : 'false');
+        $.post(module.data('url'), {scope: module.data('scope'), module: module.data('module'), open: open ? 1 : 0});
+    });
+
+    // collapsed sidebar: the pages of a module open in a flyout next to its header
+    var sidebarEl = $('#sidebar');
+    function sidebar_flyout_open(module) {
+        if (!sidebarEl.hasClass('sidebar-collapsed') || !module.find('.sidebar-module-children').length) return;
+        sidebarEl.find('.sidebar-module.is-flyout').not(module).removeClass('is-flyout');
+        var top = module.find('.sidebar-module-head')[0].getBoundingClientRect().top;
+        module[0].style.setProperty('--flyout-top', Math.max(0, top) + 'px');
+        module.addClass('is-flyout');
+    }
+    var noHover = window.matchMedia('(hover: none)');
+    sidebarEl.on('mouseenter', '.sidebar-module', function() {
+        // on touch screens the emulated hover would open the flyout before the tap is handled
+        if (!noHover.matches) sidebar_flyout_open($(this));
+    }).on('mouseleave', '.sidebar-module', function() {
+        $(this).removeClass('is-flyout');
+    }).on('focusin', '.sidebar-module', function() {
+        if (!noHover.matches) sidebar_flyout_open($(this));
+    }).on('focusout', '.sidebar-module', function(event) {
+        if (!$.contains(this, event.relatedTarget)) $(this).removeClass('is-flyout');
+    }).on('click', '.sidebar-module-head .sidebar-link', function(event) {
+        // touch screens have no hover: the first tap on a header opens its flyout
+        var module = $(this).closest('.sidebar-module');
+        if (sidebarEl.hasClass('sidebar-collapsed') && noHover.matches
+            && module.find('.sidebar-module-children').length && !module.hasClass('is-flyout')) {
+            event.preventDefault();
+            sidebar_flyout_open(module);
+        }
+    });
+    $(document).on('keydown', function(event) {
+        if (event.key === 'Escape') sidebarEl.find('.sidebar-module.is-flyout').removeClass('is-flyout');
+    });
+
     // open sidebar mobile
     $('#sidebar-mobile-v22').on('click', function(event) {
         sidebar_mobile_v22();
@@ -1183,7 +1225,12 @@ function show_sidebar_active() {
       }
     });
 
-    if (bestMatch) $(bestMatch).addClass('select');
+    if (bestMatch) {
+        $(bestMatch).addClass('select');
+        // the module holding the active page is shown open
+        $(bestMatch).closest('.sidebar-module').addClass('is-open has-active')
+            .find('.sidebar-module-toggle').attr('aria-expanded', 'true');
+    }
 
     // scroll sidebar to center the active link
     var $active = $('.sidebar-link.select').first();

@@ -44,9 +44,9 @@ from django.views.decorators.http import require_POST
 from django_otp import user_has_device
 
 from larpmanager.cache.config import save_single_config
-from larpmanager.cache.sidebar_usage import SIDEBAR_SCOPES, set_sidebar_pin
+from larpmanager.cache.sidebar import SIDEBAR_SCOPES, set_sidebar_module_open, set_sidebar_pin
 from larpmanager.forms.member import MyAuthForm
-from larpmanager.models.access import AssociationPermission, EventPermission
+from larpmanager.models.access import AssociationPermission, EventPermission, PermissionModule
 from larpmanager.utils.auth.sso import SESSION_TOKEN_TTL, pop_pending_next_url, safe_local_url, session_token_key
 from larpmanager.utils.core.base import get_context
 from larpmanager.utils.core.common import welcome_user
@@ -372,4 +372,23 @@ def sidebar_pin(request: HttpRequest) -> JsonResponse:
 
     if not set_sidebar_pin(request.user.member, association_id, scope, slug, pinned=request.POST.get("pin") == "1"):
         return JsonResponse({"res": "ko", "msg": _("You have reached the maximum number of pinned pages")})
+    return JsonResponse({"res": "ok"})
+
+
+@require_POST
+@login_required
+def sidebar_module(request: HttpRequest) -> JsonResponse:
+    """Store a sidebar module as open (``open=1``) or closed (``open=0``) for the member."""
+    scope = request.POST.get("scope", "")
+    module_slug = request.POST.get("module", "")
+    association_id = request.association["id"]
+    if scope not in SIDEBAR_SCOPES or not association_id:
+        return JsonResponse({"res": "ko", "msg": "invalid scope"})
+
+    if not PermissionModule.objects.filter(slug=module_slug).exists():
+        return JsonResponse({"res": "ko", "msg": "invalid module"})
+
+    set_sidebar_module_open(
+        request.user.member, association_id, scope, module_slug, is_open=request.POST.get("open") == "1"
+    )
     return JsonResponse({"res": "ok"})

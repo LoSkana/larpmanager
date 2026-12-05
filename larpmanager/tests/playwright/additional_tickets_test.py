@@ -82,7 +82,7 @@ def enable_additional_tickets_feature(page: Any, live_server: Any) -> None:
 
     # Configure ticket price
     go_to(page, live_server, "test/manage")
-    page.get_by_role("link", name="Tickets").first.click()
+    sidebar(page, "Tickets")
     page.locator('[id="u1"]').locator(".fa-edit").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#id_price").click()
@@ -193,7 +193,7 @@ def test_additional_tickets_with_other_options(pw_page: Any) -> None:
     submit_confirm(page)
 
     # Set ticket price
-    page.get_by_role("link", name="Tickets").first.click()
+    sidebar(page, "Tickets")
     page.locator('[id="u1"]').locator(".fa-edit").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#id_price").click()

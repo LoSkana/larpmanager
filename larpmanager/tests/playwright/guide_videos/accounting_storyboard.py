@@ -204,7 +204,9 @@ def test_accounting_video(director: Director) -> None:
     director.play_as(STAFF, login_as(director, login_user, "/test/manage/"))
     director.step("Step 2: staff upload their receipts")
     director.say("Staff upload what they paid out of pocket")
-    director.click(sidebar.get_by_role("link", name=re.compile(r"^Upload expenses", re.IGNORECASE)))
+    director.click(
+        sidebar.get_by_role("link", name=re.compile(r"^Upload expenses", re.IGNORECASE), include_hidden=True)
+    )
     modal = open_new(director)
     director.type(modal.locator("#id_value"), EXPENSE_VALUE)
     director.upload(modal.locator("#id_invoice"), receipt)
@@ -228,7 +230,7 @@ def test_accounting_video(director: Director) -> None:
     director.play_as(ORGANIZER, login_as(director, login_orga, "/test/manage/"))
     director.step("Step 3: approve the expenses")
     director.say("Review each receipt before approving it")
-    director.click(sidebar.get_by_role("link", name=re.compile(r"^Expenses")))
+    director.click(sidebar.get_by_role("link", name=re.compile(r"^Expenses"), include_hidden=True))
     for description in (EXPENSE_DESCRIPTION, SECOND_EXPENSE_DESCRIPTION):
         expense_row = page.locator("tr", has_text=description)
         director.click(expense_row.get_by_role("link", name="Approve"), settle=0.8)

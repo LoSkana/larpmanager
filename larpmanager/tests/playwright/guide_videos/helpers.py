@@ -117,8 +117,9 @@ def pick_character(director: Director, modal: Any, name: str) -> None:
 
 
 def open_menu(director: Director, name: str) -> None:
-    """Open a page from the sidebar."""
-    director.click(director.page.locator("#sidebar").get_by_role("link", name=name, exact=True))
+    """Open a page from the sidebar, opening first its module if closed."""
+    sidebar = director.page.locator("#sidebar")
+    director.click(sidebar.get_by_role("link", name=name, exact=True, include_hidden=True).first)
 
 
 def register(director: Director) -> None:

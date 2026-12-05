@@ -3326,6 +3326,9 @@ msgstr "Nastavit '%(name)s'"
 msgid "Set quest type"
 msgstr "Nastavit typ Questu"
 
+msgid "Show all pages"
+msgstr "Zobrazit všechny stránky"
+
 msgid "Show shortcuts"
 msgstr "Zobrazit zkratky"
 
@@ -3804,6 +3807,10 @@ msgstr "Externí webové stránky"
 msgid "Field visibility"
 msgstr "Viditelnost polí"
 
+#, python-format
+msgid "Files: %(count)s"
+msgstr "Soubory: %(count)s"
+
 msgid "Forbidden domain"
 msgstr "Zakázaná doména"
 
@@ -4259,6 +4266,10 @@ msgstr "Žádost o registraci"
 msgid "Residence address"
 msgstr "Adresa bydliště"
 
+#, python-format
+msgid "Scenes: %(count)s"
+msgstr "Scény: %(count)s"
+
 msgid "Select a language"
 msgstr "Vyber jazyk"
 
@@ -4329,6 +4340,10 @@ msgstr "Další vstupenky"
 
 msgid "All communications"
 msgstr "Veškerá komunikace"
+
+#, python-format
+msgid "Answers: %(count)s"
+msgstr "Odpovědi: %(count)s"
 
 msgid "Approved character"
 msgstr "Schválená postava"
@@ -4416,6 +4431,10 @@ msgstr "Kontroly členských údajů"
 
 msgid "Membership request"
 msgstr "Žádost o členství"
+
+#, python-format
+msgid "Modules: %(count)s"
+msgstr "Moduly: %(count)s"
 
 msgid "My pending invites"
 msgstr "Moje nevyřízené pozvánky"
@@ -4657,6 +4676,9 @@ msgstr "Nová žádost o kyvadlovou dopravu"
 msgid "No abilities found."
 msgstr "Nebyly nalezeny žádné schopnosti."
 
+msgid "No changes recorded"
+msgstr "Žádné zaznamenané změny"
+
 msgid "No characters found"
 msgstr "Nebyly nalezeny žádné postavy"
 
@@ -4884,6 +4906,10 @@ msgstr "Neplatná předvolba"
 
 msgid "Proceed with payment"
 msgstr "Pokračuj v platbě"
+
+#, python-format
+msgid "Questions: %(count)s"
+msgstr "Otázky: %(count)s"
 
 msgid "Registration Tickets"
 msgstr "Registrační vstupenky"
@@ -5322,6 +5348,10 @@ msgstr "Schválení role %(role)s"
 msgid "Set up payment methods"
 msgstr "Nastav platební metody"
 
+#, python-format
+msgid "Short links: %(count)s"
+msgstr "Krátké odkazy: %(count)s"
+
 msgid "Signup request pending"
 msgstr "Žádost o registraci čeká na vyřízení"
 
@@ -5348,6 +5378,10 @@ msgstr "Vyzkoušej si to hned v demo verzi"
 
 msgid "give them this address"
 msgstr "předej jim tuto adresu"
+
+#, python-format
+msgid "next deadline %(date)s"
+msgstr "další termín %(date)s"
 
 msgid "submit your vote here!"
 msgstr "hlasuj zde!"
@@ -6099,6 +6133,10 @@ msgstr "Země tvé organizace"
 msgid "%(credits_name)s to be used:"
 msgstr "K použití %(credits_name)s:"
 
+#, python-format
+msgid "Active volunteers: %(count)s"
+msgstr "Aktivní dobrovolníci: %(count)s"
+
 msgid "Allow registration transfers"
 msgstr "Povolit převody registrací"
 
@@ -6432,6 +6470,10 @@ msgstr "Nastavení registrace aktualizováno!"
 
 msgid "Registrations on external link"
 msgstr "Registrace na externím odkazu"
+
+#, python-format
+msgid "Restorable elements: %(count)s"
+msgstr "Obnovitelné prvky: %(count)s"
 
 msgid "Select at least two abilities."
 msgstr "Vyber alespoň dvě schopnosti."
@@ -6898,6 +6940,10 @@ msgid "No activation steps are available."
 msgstr "Nejsou k dispozici žádné kroky k aktivaci."
 
 #, python-format
+msgid "Open: %(open)s, urgent: %(urgent)s"
+msgstr "Otevřené: %(open)s, urgentní: %(urgent)s"
+
+#, python-format
 msgid "Option %(name)s already activated!"
 msgstr "Možnost %(name)s je již aktivována!"
 
@@ -7138,6 +7184,10 @@ msgstr "Zatím nebyla zodpovězena žádná otázka."
 
 msgid "Only really important communications"
 msgstr "Pouze skutečně důležitá sdělení"
+
+#, python-format
+msgid "Open: %(open)s, overdue: %(overdue)s"
+msgstr "Otevřené: %(open)s, po termínu: %(overdue)s"
 
 #, python-format
 msgid "Option %(name)s already deactivated!"
@@ -9637,6 +9687,10 @@ msgstr "Nahraj podepsanou přihlášku k členství (PDF nebo obrázek)"
 msgid "Would you like to receive updates about our upcoming events?"
 msgstr "Chceš dostávat informace o našich nadcházejících akcích?"
 
+#, python-format
+msgid "%(count)s changes in the last %(days)s days, last on %(date)s"
+msgstr "%(count)s změn za posledních %(days)s dní, poslední %(date)s"
+
 msgid "(Optional) Character names it was awarded to, comma-separated"
 msgstr "(Volitelné) Jména postav, kterým byla udělena, oddělená čárkami"
 
@@ -9724,6 +9778,9 @@ msgstr "Pro tuto událost již existuje kvóta s %(quotas)d plateb"
 
 msgid "Added to the membership page as the paragraph for statute info"
 msgstr "Přidáno na stránku členství jako odstavec pro informace o statutu"
+
+msgid "All the pages of this section, with a summary of their content"
+msgstr "Všechny stránky této sekce se shrnutím jejich obsahu"
 
 msgid "Assign crew roles and grant specific access to event functions"
 msgstr "Přiřazovat role týmu a udělovat konkrétní přístup k funkcím události"

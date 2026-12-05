@@ -177,10 +177,10 @@ def test_exe_join(pw_page: Any) -> None:
     # Final activation
     page.get_by_role("button", name="Attiva la modalità avanzata").click()
 
-    # New sidebar items visible after activation
-    expect(page.locator("#exe_features")).to_be_visible()
-    expect(page.locator("#exe_config")).to_be_visible()
-    expect(page.locator("#exe_roles")).to_be_visible()
+    # New sidebar items shown after activation (inside the Organization module)
+    expect(page.locator("#exe_features")).to_be_attached()
+    expect(page.locator("#exe_config")).to_be_attached()
+    expect(page.locator("#exe_roles")).to_be_attached()
     expect(page.locator("#exe_appearance")).to_be_visible()
 
 

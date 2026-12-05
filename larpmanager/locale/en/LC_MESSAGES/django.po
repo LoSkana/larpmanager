@@ -6815,6 +6815,9 @@ msgstr ""
 msgid "Unpin"
 msgstr ""
 
+msgid "Show all pages"
+msgstr ""
+
 msgid "Recent"
 msgstr ""
 
@@ -8781,6 +8784,9 @@ msgid "Feature activated"
 msgstr ""
 
 msgid "You have activated the following features. Here are the relevant links:"
+msgstr ""
+
+msgid "All the pages of this section, with a summary of their content"
 msgstr ""
 
 msgid "Accept role invitation"
@@ -13898,6 +13904,57 @@ msgid ""
 msgstr ""
 
 msgid "Order the factions from your most (top) to least (bottom) preferred"
+msgstr ""
+
+msgid "No changes recorded"
+msgstr ""
+
+#, python-format
+msgid "%(count)s changes in the last %(days)s days, last on %(date)s"
+msgstr ""
+
+#, python-format
+msgid "Scenes: %(count)s"
+msgstr ""
+
+#, python-format
+msgid "Open: %(open)s, overdue: %(overdue)s"
+msgstr ""
+
+#, python-format
+msgid "next deadline %(date)s"
+msgstr ""
+
+#, python-format
+msgid "Files: %(count)s"
+msgstr ""
+
+#, python-format
+msgid "Open: %(open)s, urgent: %(urgent)s"
+msgstr ""
+
+#, python-format
+msgid "Modules: %(count)s"
+msgstr ""
+
+#, python-format
+msgid "Questions: %(count)s"
+msgstr ""
+
+#, python-format
+msgid "Answers: %(count)s"
+msgstr ""
+
+#, python-format
+msgid "Restorable elements: %(count)s"
+msgstr ""
+
+#, python-format
+msgid "Short links: %(count)s"
+msgstr ""
+
+#, python-format
+msgid "Active volunteers: %(count)s"
 msgstr ""
 
 msgid "Characters not participating"

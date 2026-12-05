@@ -28,6 +28,7 @@ from typing import Any
 
 import pytest
 
+from larpmanager.tests.utils import sidebar
 from larpmanager.tests.utils import fill_tinymce, go_to, login_orga, submit_confirm, expect_normalized, \
     get_modal_iframe, save_modal, topbar
 
@@ -41,7 +42,7 @@ def test_translations_text(pw_page: Any) -> None:
 
     # set up texts
     go_to(page, live_server, "/manage")
-    page.get_by_role("link", name="Texts").click()
+    sidebar(page, "Texts")
     page.get_by_role("link", name="New").click()
     edit_iframe = get_modal_iframe(page)
     fill_tinymce(edit_iframe, "id_text", "Hello", show=False)

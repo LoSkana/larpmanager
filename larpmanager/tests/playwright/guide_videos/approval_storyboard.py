@@ -298,7 +298,9 @@ def test_approval_video(director: Director) -> None:
     expect(waiting).to_contain_text(str(len(OTHER_PLAYERS) + 1))
     director.spotlight(waiting, 2.0)
     director.say("Requests lists everyone waiting, with their answers")
-    director.click(page.locator("#sidebar").get_by_role("link", name=re.compile(r"^Requests")), settle=1.0)
+    director.click(
+        page.locator("#sidebar").get_by_role("link", name=re.compile(r"^Requests"), include_hidden=True), settle=1.0
+    )
     table = page.locator("#registration_requests")
     row = table.locator("tbody tr", has_text=PLAYER_NAME)
     expect(row).to_contain_text(MOTIVATION_ANSWER)

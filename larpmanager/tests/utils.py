@@ -780,7 +780,34 @@ def topbar(page, link):
     icon_link("#topbar", page, link)
 
 def sidebar(page, link):
+    open_sidebar_module(page, link)
     icon_link("#sidebar", page, link)
+
+
+def open_sidebar_module(page: Any, link: str) -> None:
+    """Open the closed sidebar module holding a link, so the link can be clicked."""
+    exact_pattern = re.compile(f"^{re.escape(link)}$", re.IGNORECASE)
+    has_link = page.locator("a").filter(has=page.locator("span", has_text=exact_pattern))
+    page.locator("#sidebar").locator("a").filter(has=page.locator("span", has_text=exact_pattern)).first.wait_for(
+        state="attached"
+    )
+    if (
+        page.locator("#sidebar .sidebar-link")
+        .filter(has=page.locator("span", has_text=exact_pattern))
+        .filter(visible=True)
+        .count()
+    ):
+        return
+    closed = page.locator("#sidebar .sidebar-module:not(.is-open)").filter(
+        has=page.locator(".sidebar-module-children").filter(has=has_link)
+    )
+    if page.locator("#sidebar.sidebar-collapsed").count():
+        # collapsed sidebar: the pages of a module are shown in a flyout on hover
+        page.locator("#sidebar .sidebar-module").filter(
+            has=page.locator(".sidebar-module-children").filter(has=has_link)
+        ).first.locator(".sidebar-module-head").hover()
+    elif closed.count():
+        closed.first.locator(".sidebar-module-toggle").click()
 
 
 def icon_link(container, page, link):

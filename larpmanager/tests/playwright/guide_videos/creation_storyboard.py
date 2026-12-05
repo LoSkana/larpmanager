@@ -118,7 +118,9 @@ def test_creation_video(director: Director) -> None:
     director.say("Staff see the character waiting for approval")
     director.spotlight(page.get_by_text("characters to approve"), 2.0)
     director.say("They can request changes or approve")
-    director.click(page.locator("#sidebar").get_by_role("link", name=re.compile(r"^Characters")))
+    director.click(
+        page.locator("#sidebar").get_by_role("link", name=re.compile(r"^Characters"), include_hidden=True).first
+    )
     director.click(page.locator("tr", has_text=CHARACTER).locator(".fa-edit"), settle=0.8)
     modal = get_modal_iframe(page)
     director.select(modal.locator("#id_status"), "a")

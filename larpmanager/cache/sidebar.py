@@ -24,6 +24,11 @@ Usage is kept in cache as ``{"scopes": {"<association_id>_<scope>": {slug: [scor
 where scope is ``event`` (all events of the organization together) or ``association``. Scores decay over
 time, so pages used often and lately are picked first; they are shown in sidebar order. The automate
 command persists dirty usage to MemberConfig.
+
+Below the shortcuts, pages are grouped in collapsible modules: the first page of each module is its header,
+the others are shown when the module is open. Modules listed in ``SIDEBAR_RECAP_MODULES`` have no fitting
+first page, so their header links to a recap page of the module. The modules left open by the member are
+stored in MemberConfig as ``{"<association_id>_<scope>": [module_slug]}``.
 """
 
 from __future__ import annotations
@@ -34,9 +39,11 @@ import time
 from typing import TYPE_CHECKING, Any
 
 from django.core.cache import cache
+from django.db import transaction
 
 from larpmanager.cache.config import get_member_config, save_single_config, save_single_config_by_id
 from larpmanager.models.member import Member, MemberConfig
+from larpmanager.utils.larpmanager.versions import LATEST_AVAILABLE_VERSION, SIDEBAR_MODULES_VERSION
 
 if TYPE_CHECKING:
     from django.http import HttpRequest
@@ -51,6 +58,7 @@ SIDEBAR_RECENT_MIN_VISITS = 3
 SIDEBAR_PINNED_MAX = 15
 SIDEBAR_SCOPES = ("event", "association")
 SIDEBAR_USAGE_FLUSH_BATCH = 500
+SIDEBAR_RECAP_MODULES = ("miscellany", "italy")
 
 
 def get_sidebar_usage_key(member_id: int) -> str:
@@ -140,34 +148,48 @@ def record_sidebar_usage(
     cache.set(get_sidebar_usage_key(context["member"].id), usage, SIDEBAR_USAGE_TIMEOUT)
 
 
+def _load_sidebar_slugs(
+    member_id: int, config_name: str, context: dict | None = None, *, bypass_cache: bool = False
+) -> dict[str, list[str]]:
+    """Load a member config storing slugs by ``<association_id>_<scope>``."""
+    raw_value = get_member_config(member_id, config_name, context=context, bypass_cache=bypass_cache)
+    try:
+        stored = json.loads(raw_value) if raw_value else {}
+    except ValueError:
+        stored = None
+    if not isinstance(stored, dict) or not all(
+        isinstance(slugs, list) and all(isinstance(slug, str) for slug in slugs) for slugs in stored.values()
+    ):
+        logger.warning("Invalid sidebar config %s for member %s, reset", config_name, member_id)
+        return {}
+    return stored
+
+
 def _load_sidebar_pinned(member_id: int, context: dict | None = None) -> dict[str, list[str]]:
     """Load the pinned pages of the member, by ``<association_id>_<scope>``."""
-    raw_value = get_member_config(member_id, "sidebar_pinned", context=context)
-    try:
-        pinned = json.loads(raw_value) if raw_value else {}
-    except ValueError:
-        pinned = None
-    if not isinstance(pinned, dict) or not all(
-        isinstance(slugs, list) and all(isinstance(slug, str) for slug in slugs) for slugs in pinned.values()
-    ):
-        logger.warning("Invalid sidebar pinned pages for member %s, reset", member_id)
-        return {}
-    return pinned
+    return _load_sidebar_slugs(member_id, "sidebar_pinned", context)
+
+
+def _lock_member(member_id: int) -> None:
+    """Lock the member row, so concurrent changes to its sidebar configs are applied one at a time."""
+    list(Member.objects.select_for_update().filter(pk=member_id).values_list("pk", flat=True))
 
 
 def set_sidebar_pin(member: Member, association_id: int, scope: str, slug: str, *, pinned: bool) -> bool:
     """Pin or unpin a page in the sidebar of the member; return False if the pinned pages are full."""
-    all_pinned = _load_sidebar_pinned(member.id)
-    slugs = all_pinned.setdefault(f"{association_id}_{scope}", [])
-    if pinned and slug not in slugs:
-        if len(slugs) >= SIDEBAR_PINNED_MAX:
-            return False
-        slugs.append(slug)
-    elif not pinned and slug in slugs:
-        slugs.remove(slug)
-    else:
-        return True
-    save_single_config(member, "sidebar_pinned", json.dumps(all_pinned))
+    with transaction.atomic():
+        _lock_member(member.id)
+        all_pinned = _load_sidebar_slugs(member.id, "sidebar_pinned", bypass_cache=True)
+        slugs = all_pinned.setdefault(f"{association_id}_{scope}", [])
+        if pinned and slug not in slugs:
+            if len(slugs) >= SIDEBAR_PINNED_MAX:
+                return False
+            slugs.append(slug)
+        elif not pinned and slug in slugs:
+            slugs.remove(slug)
+        else:
+            return True
+        save_single_config(member, "sidebar_pinned", json.dumps(all_pinned))
     return True
 
 
@@ -221,6 +243,65 @@ def set_sidebar_shortcuts(context: dict, scope: str, permissions_by_module: dict
     chosen = set(ranked[:SIDEBAR_RECENT_SIZE])
     context[f"{scope}_recent"] = [permission for slug, permission in visible.items() if slug in chosen]
     context[f"{scope}_shortcut_slugs"] |= chosen
+
+
+def set_sidebar_module_open(
+    member: Member, association_id: int, scope: str, module_slug: str, *, is_open: bool
+) -> None:
+    """Store whether a sidebar module is left open by the member."""
+    with transaction.atomic():
+        _lock_member(member.id)
+        all_open = _load_sidebar_slugs(member.id, "sidebar_open_modules", bypass_cache=True)
+        slugs = all_open.setdefault(f"{association_id}_{scope}", [])
+        if is_open == (module_slug in slugs):
+            return
+        if is_open:
+            slugs.append(module_slug)
+        else:
+            slugs.remove(module_slug)
+        save_single_config(member, "sidebar_open_modules", json.dumps(all_open))
+
+
+def set_sidebar_modules(context: dict, scope: str, permissions_by_module: dict[tuple, list[dict]]) -> None:
+    """Put in context the collapsible sidebar modules, as ``<scope>_modules``.
+
+    Each module has a ``head`` page (None for recap modules, whose header links to the recap page) and the
+    ``children`` pages shown when open. A module is open if the member left it open, or if it holds the
+    current page (``active``) and that page is not among the pinned or recent ones. Interface versions
+    before ``SIDEBAR_MODULES_VERSION`` get no ``<scope>_modules``, so the flat list of pages is shown.
+    """
+    if context.get("effective_version", LATEST_AVAILABLE_VERSION) < SIDEBAR_MODULES_VERSION:
+        return
+    member = context.get("member")
+    open_slugs = set()
+    if member:
+        open_slugs = set(
+            _load_sidebar_slugs(member.id, "sidebar_open_modules", context).get(
+                f"{context['association_id']}_{scope}", []
+            )
+        )
+
+    # A current page listed among the pinned or recent ones is highlighted there, so its module is left as it is
+    active_slug = context.get("sidebar_active")
+    if active_slug in context.get(f"{scope}_shortcut_slugs", set()):
+        active_slug = None
+    modules = []
+    for (name, icon, slug), permissions in permissions_by_module.items():
+        is_recap = slug in SIDEBAR_RECAP_MODULES
+        is_active = any(permission["slug"] == active_slug for permission in permissions)
+        modules.append(
+            {
+                "slug": slug,
+                "name": name,
+                "icon": icon,
+                "recap": is_recap,
+                "head": None if is_recap else permissions[0],
+                "children": permissions if is_recap else permissions[1:],
+                "active": is_active,
+                "open": is_active or slug in open_slugs,
+            }
+        )
+    context[f"{scope}_modules"] = modules
 
 
 def flush_sidebar_usage() -> None:

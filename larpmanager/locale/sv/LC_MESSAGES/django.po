@@ -3326,6 +3326,9 @@ msgstr "Ange '%(name)s'"
 msgid "Set quest type"
 msgstr "Ange Quest-typ"
 
+msgid "Show all pages"
+msgstr "Visa alla sidor"
+
 msgid "Show shortcuts"
 msgstr "Visa genvägar"
 
@@ -3804,6 +3807,10 @@ msgstr "Extern webbplats"
 msgid "Field visibility"
 msgstr "Fältsynlighet"
 
+#, python-format
+msgid "Files: %(count)s"
+msgstr "Filer: %(count)s"
+
 msgid "Forbidden domain"
 msgstr "Förbjuden domän"
 
@@ -4259,6 +4266,10 @@ msgstr "Begäran om registrering"
 msgid "Residence address"
 msgstr "Bostadsadress"
 
+#, python-format
+msgid "Scenes: %(count)s"
+msgstr "Scener: %(count)s"
+
 msgid "Select a language"
 msgstr "Välj ett språk"
 
@@ -4329,6 +4340,10 @@ msgstr "Ytterligare biljetter"
 
 msgid "All communications"
 msgstr "All kommunikation"
+
+#, python-format
+msgid "Answers: %(count)s"
+msgstr "Svar: %(count)s"
 
 msgid "Approved character"
 msgstr "Godkänd karaktär"
@@ -4416,6 +4431,10 @@ msgstr "Kontroll av medlemsuppgifter"
 
 msgid "Membership request"
 msgstr "Ansökan om medlemskap"
+
+#, python-format
+msgid "Modules: %(count)s"
+msgstr "Moduler: %(count)s"
 
 msgid "My pending invites"
 msgstr "Mina väntande inbjudningar"
@@ -4657,6 +4676,9 @@ msgstr "Ny förfrågan om skyttel"
 msgid "No abilities found."
 msgstr "Inga förmågor hittades."
 
+msgid "No changes recorded"
+msgstr "Inga ändringar registrerade"
+
 msgid "No characters found"
 msgstr "Inga karaktärer hittades"
 
@@ -4884,6 +4906,10 @@ msgstr "Ogiltig preferens"
 
 msgid "Proceed with payment"
 msgstr "Fortsätt med betalningen"
+
+#, python-format
+msgid "Questions: %(count)s"
+msgstr "Frågor: %(count)s"
 
 msgid "Registration Tickets"
 msgstr "Anmälningsbiljetter"
@@ -5322,6 +5348,10 @@ msgstr "Godkännande av roll %(role)s"
 msgid "Set up payment methods"
 msgstr "Konfigurera betalningsmetoder"
 
+#, python-format
+msgid "Short links: %(count)s"
+msgstr "Korta länkar: %(count)s"
+
 msgid "Signup request pending"
 msgstr "Registreringsbegäran väntar"
 
@@ -5348,6 +5378,10 @@ msgstr "Prova det nu med en demoversion"
 
 msgid "give them this address"
 msgstr "ge dem denna adress"
+
+#, python-format
+msgid "next deadline %(date)s"
+msgstr "nästa deadline %(date)s"
 
 msgid "submit your vote here!"
 msgstr "lämna din röst här!"
@@ -6099,6 +6133,10 @@ msgstr "Din organisations land"
 msgid "%(credits_name)s to be used:"
 msgstr "Följande %(credits_name)s ska användas:"
 
+#, python-format
+msgid "Active volunteers: %(count)s"
+msgstr "Aktiva volontärer: %(count)s"
+
 msgid "Allow registration transfers"
 msgstr "Tillåt överföring av registreringar"
 
@@ -6432,6 +6470,10 @@ msgstr "Registreringsinställningar uppdaterade!"
 
 msgid "Registrations on external link"
 msgstr "Registreringar på extern länk"
+
+#, python-format
+msgid "Restorable elements: %(count)s"
+msgstr "Återställbara element: %(count)s"
 
 msgid "Select at least two abilities."
 msgstr "Välj minst två förmågor."
@@ -6898,6 +6940,10 @@ msgid "No activation steps are available."
 msgstr "Det finns inga aktiveringssteg."
 
 #, python-format
+msgid "Open: %(open)s, urgent: %(urgent)s"
+msgstr "Öppna: %(open)s, brådskande: %(urgent)s"
+
+#, python-format
 msgid "Option %(name)s already activated!"
 msgstr "Alternativet %(name)s är redan aktiverat!"
 
@@ -7138,6 +7184,10 @@ msgstr "Inga frågor har besvarats ännu."
 
 msgid "Only really important communications"
 msgstr "Endast riktigt viktig kommunikation"
+
+#, python-format
+msgid "Open: %(open)s, overdue: %(overdue)s"
+msgstr "Öppna: %(open)s, försenade: %(overdue)s"
 
 #, python-format
 msgid "Option %(name)s already deactivated!"
@@ -9649,6 +9699,10 @@ msgstr ""
 msgid "Would you like to receive updates about our upcoming events?"
 msgstr "Vill du få information om våra kommande evenemang?"
 
+#, python-format
+msgid "%(count)s changes in the last %(days)s days, last on %(date)s"
+msgstr "%(count)s ändringar de senaste %(days)s dagarna, senast den %(date)s"
+
 msgid "(Optional) Character names it was awarded to, comma-separated"
 msgstr ""
 "(Valfritt) Namn på karaktärer som tilldelningen gavs till, separerade med "
@@ -9746,6 +9800,9 @@ msgstr "En kvot med %(quotas)d betalningar finns redan för detta evenemang"
 
 msgid "Added to the membership page as the paragraph for statute info"
 msgstr "Tillagd på medlemssidan som paragraf för stadgeinformation"
+
+msgid "All the pages of this section, with a summary of their content"
+msgstr "Alla sidor i den här sektionen, med en sammanfattning av innehållet"
 
 msgid "Assign crew roles and grant specific access to event functions"
 msgstr ""

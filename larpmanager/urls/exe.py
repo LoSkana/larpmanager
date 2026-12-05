@@ -43,6 +43,11 @@ urlpatterns = [
         name="exe_reload_cache",
     ),
     path(
+        "manage/module/<slug:module_slug>/",
+        views_mg.exe_module_recap,
+        name="exe_module_recap",
+    ),
+    path(
         "manage/quick/",
         views_eas.exe_quick,
         name="exe_quick",

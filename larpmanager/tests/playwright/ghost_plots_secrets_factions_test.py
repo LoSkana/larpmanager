@@ -62,7 +62,7 @@ def test_ghost_plots_secret_factions(pw_page: Any) -> None:
     submit_confirm(page)
 
     # create ability and give them to player
-    page.get_by_role("link", name="Ability type").click()
+    sidebar(page, "Ability type")
     page.get_by_role("link", name="New").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#id_name").click()

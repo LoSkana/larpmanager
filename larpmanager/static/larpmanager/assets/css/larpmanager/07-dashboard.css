@@ -1046,3 +1046,38 @@ body.floating_iframe .inner {
 .refund-row input[type="number"] {
   width: 8em;
 }
+
+/* ---------------------------------------------------------------------------
+   Sidebar module recap: one card for each page of the module
+   --------------------------------------------------------------------------- */
+
+.module-recap {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18em, 1fr));
+  gap: 1em;
+  margin: 0.5em 0;
+}
+
+.module-recap .module-recap-card {
+  background-color: rgba(var(--pri-rgb), 0.085);
+  border-radius: 8px;
+  padding: 1em;
+  box-shadow: 0 2px 5px rgba(var(--pri-rgb), 0.3);
+}
+
+.module-recap .module-recap-card h3 {
+  margin: 0 0 0.5em;
+  text-align: left;
+}
+
+.module-recap .module-recap-card h3 i {
+  margin-right: 0.3em;
+}
+
+.module-recap .module-recap-card p {
+  margin: 0.4em 0;
+}
+
+.module-recap .module-recap-status {
+  font-weight: 600;
+}

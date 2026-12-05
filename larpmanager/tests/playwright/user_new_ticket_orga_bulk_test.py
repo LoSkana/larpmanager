@@ -139,7 +139,7 @@ def bulk_writing(live_server: Any, page: Any) -> None:
     expect_normalized(page, page.locator("#one"), "Test Character Test Teaser Test Text")
 
     # set quest type
-    page.get_by_role("link", name="Quest type").click()
+    sidebar(page, "Quest type")
     page.get_by_role("link", name="New").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#id_name").click()
@@ -162,7 +162,7 @@ def bulk_questbuilder(live_server: Any, page: Any) -> None:
     save_modal(page, edit_iframe)
 
     # create second quest type
-    page.get_by_role("link", name="Quest type").click()
+    sidebar(page, "Quest type")
     _wait_lm_ready(page)
     expect_normalized(page, page.locator("#one"), "typ q1 q2")
     page.get_by_role("link", name="New").click()
@@ -196,7 +196,7 @@ def bulk_questbuilder(live_server: Any, page: Any) -> None:
 
 def bulk_exp(live_server: Any, page: Any) -> None:
     # create ability type
-    page.get_by_role("link", name="Ability type").click()
+    sidebar(page, "Ability type")
     page.get_by_role("link", name="New").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#id_name").click()
@@ -249,7 +249,7 @@ def bulk_warehouse(live_server: Any, page: Any) -> None:
     save_modal(page, edit_iframe)
 
     # add tag
-    page.get_by_role("link", name="Tags").click()
+    sidebar(page, "Tags")
     page.get_by_role("link", name="New").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#id_name").click()
@@ -257,7 +257,7 @@ def bulk_warehouse(live_server: Any, page: Any) -> None:
     save_modal(page, edit_iframe)
 
     # add items
-    page.get_by_role("link", name="Items").click()
+    sidebar(page, "Items")
     page.get_by_role("link", name="New").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#id_name").click()
@@ -289,7 +289,7 @@ def bulk_warehouse(live_server: Any, page: Any) -> None:
     save_modal(page, edit_iframe)
 
     # add second container
-    page.get_by_role("link", name="Containers").click()
+    sidebar(page, "Containers")
     page.get_by_role("link", name="New").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#id_name").click()
@@ -299,7 +299,7 @@ def bulk_warehouse(live_server: Any, page: Any) -> None:
 
 def bulk_warehouse2(live_server: Any, page: Any) -> None:
     # bulk move to box
-    page.get_by_role("link", name="Items").click()
+    sidebar(page, "Items")
     _wait_lm_ready(page)
     expect_normalized(page, page.locator("#one"), "item1 box")
     expect_normalized(page, page.locator("#one"), "item2 box")
@@ -371,7 +371,7 @@ def new_ticket(live_server: Any, page: Any) -> None:
 
     # create new event
     go_to(page, live_server, "manage/")
-    page.get_by_role("link", name="Events").click()
+    sidebar(page, "Events")
     page.get_by_role("link", name="New event").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#id_form1-name").click()

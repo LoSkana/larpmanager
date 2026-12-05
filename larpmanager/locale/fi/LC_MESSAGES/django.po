@@ -3326,6 +3326,9 @@ msgstr "Aseta '%(name)s'"
 msgid "Set quest type"
 msgstr "Aseta Questin tyyppi"
 
+msgid "Show all pages"
+msgstr "Näytä kaikki sivut"
+
 msgid "Show shortcuts"
 msgstr "Näytä pikanäppäimet"
 
@@ -3804,6 +3807,10 @@ msgstr "Ulkoinen verkkosivusto"
 msgid "Field visibility"
 msgstr "Kentän näkyvyys"
 
+#, python-format
+msgid "Files: %(count)s"
+msgstr "Tiedostot: %(count)s"
+
 msgid "Forbidden domain"
 msgstr "Kielletty verkkotunnus"
 
@@ -4259,6 +4266,10 @@ msgstr "Rekisteröitymispyyntö"
 msgid "Residence address"
 msgstr "Asuinpaikan osoite"
 
+#, python-format
+msgid "Scenes: %(count)s"
+msgstr "Kohtaukset: %(count)s"
+
 msgid "Select a language"
 msgstr "Valitse kieli"
 
@@ -4329,6 +4340,10 @@ msgstr "Lisäliput"
 
 msgid "All communications"
 msgstr "Kaikki viestit"
+
+#, python-format
+msgid "Answers: %(count)s"
+msgstr "Vastaukset: %(count)s"
 
 msgid "Approved character"
 msgstr "Hyväksytty hahmo"
@@ -4416,6 +4431,10 @@ msgstr "Jäsentietojen tarkistukset"
 
 msgid "Membership request"
 msgstr "Jäsenyyspyyntö"
+
+#, python-format
+msgid "Modules: %(count)s"
+msgstr "Moduulit: %(count)s"
 
 msgid "My pending invites"
 msgstr "Odottavat kutsuni"
@@ -4657,6 +4676,9 @@ msgstr "Uusi kuljetuspyyntö"
 msgid "No abilities found."
 msgstr "Kykyjä ei löytynyt."
 
+msgid "No changes recorded"
+msgstr "Ei tallennettuja muutoksia"
+
 msgid "No characters found"
 msgstr "Hahmoja ei löytynyt"
 
@@ -4884,6 +4906,10 @@ msgstr "Mieltymys ei ole voimassa"
 
 msgid "Proceed with payment"
 msgstr "Jatka maksamiseen"
+
+#, python-format
+msgid "Questions: %(count)s"
+msgstr "Kysymykset: %(count)s"
 
 msgid "Registration Tickets"
 msgstr "Ilmoittautumisliput"
@@ -5322,6 +5348,10 @@ msgstr "Roolin hyväksyntä %(role)s"
 msgid "Set up payment methods"
 msgstr "Määritä maksutavat"
 
+#, python-format
+msgid "Short links: %(count)s"
+msgstr "Lyhytlinkit: %(count)s"
+
 msgid "Signup request pending"
 msgstr "Rekisteröintipyyntö odottaa käsittelyä"
 
@@ -5348,6 +5378,10 @@ msgstr "Kokeile sitä nyt demoversion avulla"
 
 msgid "give them this address"
 msgstr "anna heille tämä osoite"
+
+#, python-format
+msgid "next deadline %(date)s"
+msgstr "seuraava määräaika %(date)s"
 
 msgid "submit your vote here!"
 msgstr "lähetä äänesi täällä!"
@@ -6099,6 +6133,10 @@ msgstr "Organisaatiosi maa"
 msgid "%(credits_name)s to be used:"
 msgstr "Käytettävät %(credits_name)s:"
 
+#, python-format
+msgid "Active volunteers: %(count)s"
+msgstr "Aktiiviset vapaaehtoiset: %(count)s"
+
 msgid "Allow registration transfers"
 msgstr "Salli rekisteröintien siirrot"
 
@@ -6432,6 +6470,10 @@ msgstr "Ilmoittautumisasetukset päivitetty!"
 
 msgid "Registrations on external link"
 msgstr "Ilmoittautumiset ulkoisen linkin kautta"
+
+#, python-format
+msgid "Restorable elements: %(count)s"
+msgstr "Palautettavat kohteet: %(count)s"
 
 msgid "Select at least two abilities."
 msgstr "Valitse vähintään kaksi kykyä."
@@ -6898,6 +6940,10 @@ msgid "No activation steps are available."
 msgstr "Aktivointivaiheita ei ole saatavilla."
 
 #, python-format
+msgid "Open: %(open)s, urgent: %(urgent)s"
+msgstr "Avoinna: %(open)s, kiireelliset: %(urgent)s"
+
+#, python-format
 msgid "Option %(name)s already activated!"
 msgstr "Vaihtoehto %(name)s on jo käytössä!"
 
@@ -7138,6 +7184,10 @@ msgstr "Kysymyksiin ei ole vielä vastattu."
 
 msgid "Only really important communications"
 msgstr "Vain todella tärkeä viestintä"
+
+#, python-format
+msgid "Open: %(open)s, overdue: %(overdue)s"
+msgstr "Avoinna: %(open)s, myöhässä: %(overdue)s"
 
 #, python-format
 msgid "Option %(name)s already deactivated!"
@@ -9668,6 +9718,11 @@ msgstr "Lataa allekirjoitettu jäsenhakemuslomake (PDF tai kuva)"
 msgid "Would you like to receive updates about our upcoming events?"
 msgstr "Haluatko saada tietoa tulevista tapahtumistamme?"
 
+#, python-format
+msgid "%(count)s changes in the last %(days)s days, last on %(date)s"
+msgstr ""
+"%(count)s muutosta viimeisen %(days)s päivän aikana, viimeisin %(date)s"
+
 msgid "(Optional) Character names it was awarded to, comma-separated"
 msgstr ""
 "(Valinnainen) Hahmojen nimet, joille se on myönnetty, pilkuilla erotettuina"
@@ -9768,6 +9823,9 @@ msgstr ""
 
 msgid "Added to the membership page as the paragraph for statute info"
 msgstr "Lisätty jäsenyyssivulle perussääntöä koskeva kohta"
+
+msgid "All the pages of this section, with a summary of their content"
+msgstr "Kaikki tämän osion sivut ja yhteenveto niiden sisällöstä"
 
 msgid "Assign crew roles and grant specific access to event functions"
 msgstr ""

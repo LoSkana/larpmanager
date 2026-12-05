@@ -144,29 +144,35 @@
                             {% include "elements/structure/sidebar-recent.html" with shortcuts=event_pinned pinned=True scope="event" %}
                             {% include "elements/structure/sidebar-recent.html" with shortcuts=event_recent pinned=False scope="event" %}
                         </div>
-                        {% for mod, list in event_pms.items %}
-                            {% if list %}
-                                <div class="sidebar-section">
-                                    {% for ap in list %}
-                                        {% if not ap.hidden %}
-                                            <span class="sidebar-link-wrap">
-                                                <a id="{{ ap.slug }}"
-                                                   class="sidebar-link{% if sidebar_active == ap.slug and ap.slug not in event_shortcut_slugs %} select{% endif %}"
-                                                   href="{% url ap.slug run.get_slug %}"
-                                                   title="{% trans ap.name %}">
-                                                    <i class="fa-solid fa-{{ ap.icon }}"></i>
-                                                    <span>{% trans ap.name %}</span>
-                                                    {% with badge=sidebar_badges|get:ap.slug %}
-                                                        {% if badge %}<span class="sidebar-count-badge only_v22">{{ badge }}</span>{% endif %}
-                                                    {% endwith %}
-                                                </a>
-                                                {% include "elements/structure/sidebar-pin.html" with slug=ap.slug scope="event" pinned=False pinned_slugs=event_pinned_slugs %}
-                                            </span>
-                                        {% endif %}
-                                    {% endfor %}
-                                </div>
-                            {% endif %}
-                        {% endfor %}
+                        {% if event_modules is not None %}
+                            {% for module in event_modules %}
+                                {% include "elements/structure/sidebar-module.html" with scope="event" pinned_slugs=event_pinned_slugs shortcut_slugs=event_shortcut_slugs %}
+                            {% endfor %}
+                        {% else %}
+                            {% for mod, list in event_pms.items %}
+                                {% if list %}
+                                    <div class="sidebar-section">
+                                        {% for ap in list %}
+                                            {% if not ap.hidden %}
+                                                <span class="sidebar-link-wrap">
+                                                    <a id="{{ ap.slug }}"
+                                                       class="sidebar-link{% if sidebar_active == ap.slug and ap.slug not in event_shortcut_slugs %} select{% endif %}"
+                                                       href="{% url ap.slug run.get_slug %}"
+                                                       title="{% trans ap.name %}">
+                                                        <i class="fa-solid fa-{{ ap.icon }}"></i>
+                                                        <span>{% trans ap.name %}</span>
+                                                        {% with badge=sidebar_badges|get:ap.slug %}
+                                                            {% if badge %}<span class="sidebar-count-badge only_v22">{{ badge }}</span>{% endif %}
+                                                        {% endwith %}
+                                                    </a>
+                                                    {% include "elements/structure/sidebar-pin.html" with slug=ap.slug scope="event" pinned=False pinned_slugs=event_pinned_slugs %}
+                                                </span>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            {% endfor %}
+                        {% endif %}
                     {% else %}
                         <div class="sidebar-section">
                             <span class="sidebar-link-wrap">
@@ -196,29 +202,35 @@
                             {% include "elements/structure/sidebar-recent.html" with shortcuts=association_pinned pinned=True scope="association" %}
                             {% include "elements/structure/sidebar-recent.html" with shortcuts=association_recent pinned=False scope="association" %}
                         </div>
-                        {% for mod, list in association_pms.items %}
-                            {% if list %}
-                                <div class="sidebar-section">
-                                    {% for ap in list %}
-                                        {% if not ap.hidden %}
-                                            <span class="sidebar-link-wrap">
-                                                <a id="{{ ap.slug }}"
-                                                   class="sidebar-link{% if sidebar_active == ap.slug and ap.slug not in association_shortcut_slugs %} select{% endif %}"
-                                                   href="{% url ap.slug %}"
-                                                   title="{% trans ap.name %}">
-                                                    <i class="fa-solid fa-{{ ap.icon }}"></i>
-                                                    <span>{% trans ap.name %}</span>
-                                                    {% with badge=sidebar_badges|get:ap.slug %}
-                                                        {% if badge %}<span class="sidebar-count-badge only_v22">{{ badge }}</span>{% endif %}
-                                                    {% endwith %}
-                                                </a>
-                                                {% include "elements/structure/sidebar-pin.html" with slug=ap.slug scope="association" pinned=False pinned_slugs=association_pinned_slugs %}
-                                            </span>
-                                        {% endif %}
-                                    {% endfor %}
-                                </div>
-                            {% endif %}
-                        {% endfor %}
+                        {% if association_modules is not None %}
+                            {% for module in association_modules %}
+                                {% include "elements/structure/sidebar-module.html" with scope="association" pinned_slugs=association_pinned_slugs shortcut_slugs=association_shortcut_slugs %}
+                            {% endfor %}
+                        {% else %}
+                            {% for mod, list in association_pms.items %}
+                                {% if list %}
+                                    <div class="sidebar-section">
+                                        {% for ap in list %}
+                                            {% if not ap.hidden %}
+                                                <span class="sidebar-link-wrap">
+                                                    <a id="{{ ap.slug }}"
+                                                       class="sidebar-link{% if sidebar_active == ap.slug and ap.slug not in association_shortcut_slugs %} select{% endif %}"
+                                                       href="{% url ap.slug %}"
+                                                       title="{% trans ap.name %}">
+                                                        <i class="fa-solid fa-{{ ap.icon }}"></i>
+                                                        <span>{% trans ap.name %}</span>
+                                                        {% with badge=sidebar_badges|get:ap.slug %}
+                                                            {% if badge %}<span class="sidebar-count-badge only_v22">{{ badge }}</span>{% endif %}
+                                                        {% endwith %}
+                                                    </a>
+                                                    {% include "elements/structure/sidebar-pin.html" with slug=ap.slug scope="association" pinned=False pinned_slugs=association_pinned_slugs %}
+                                                </span>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            {% endfor %}
+                        {% endif %}
                     {% endif %}
                     {% if not association.demo and eff_ver < 22 %}
                         <hr />

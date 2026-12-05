@@ -78,7 +78,7 @@ def test_orga_section_form(pw_page: Any) -> None:
     expect_normalized(page, page.locator("#one"), "Needs Preferences")
 
     # Add one question for each section
-    page.get_by_role("link", name="Form").click()
+    sidebar(page, "Form")
     page.get_by_role("link", name="New").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#id_typ").select_option("t")
@@ -117,7 +117,7 @@ def test_orga_section_form(pw_page: Any) -> None:
     "Ticket (*) Standard Your registration ticket Needs What you need sleep sleeeep Preferences What you prefer Food fooood")
 
     go_to(page, live_server, "/test/manage/")
-    page.get_by_role("link", name="Form").click()
+    sidebar(page, "Form")
 
     # check section is still available
     page.locator("#registration_questions_needs").locator(".fa-edit").click()
@@ -154,7 +154,7 @@ def test_orga_section_form(pw_page: Any) -> None:
     save_modal(page, edit_iframe)
 
     # Select ticket as dependent
-    page.get_by_role("link", name="Form").click()
+    sidebar(page, "Form")
     page.locator("#registration_questions_preferences").locator(".fa-edit").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.get_by_role("row", name="Ticket list If you select one").get_by_role("searchbox").click()

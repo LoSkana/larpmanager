@@ -38,7 +38,13 @@ from larpmanager.utils.core.checks import check_association_context
 from larpmanager.utils.core.paginate import exe_paginate
 from larpmanager.utils.edit.backend import save_log
 from larpmanager.utils.edit.exe import ExeAction, exe_delete, exe_edit, exe_new
-from larpmanager.utils.services.bulk import RECOVERABLE_MODELS, handle_bulk_items, restore_object
+from larpmanager.utils.services.bulk import (
+    RECOVERABLE_MODELS,
+    handle_bulk_items,
+    recoverable_has_event,
+    recoverable_scope,
+    restore_object,
+)
 from larpmanager.utils.services.miscellanea import get_warehouse_optionals
 
 
@@ -257,11 +263,7 @@ def exe_trash(request: HttpRequest) -> HttpResponse:
         if model_type in RECOVERABLE_MODELS and uuid:
             model_class = RECOVERABLE_MODELS[model_type]
             # Scope the restore to the current association
-            has_event = any(f.name == "event" for f in model_class._meta.get_fields())  # noqa: SLF001
-            if has_event:
-                scope = {"event__association_id": context["association_id"]}
-            else:
-                scope = {"association_id": context["association_id"]}
+            scope = recoverable_scope(model_class, context["association_id"])
             if model_class.all_objects.filter(uuid=uuid, deleted__isnull=False, **scope).exists():
                 restore_object(model_class, uuid)
                 obj = model_class.objects.get(uuid=uuid)
@@ -271,11 +273,8 @@ def exe_trash(request: HttpRequest) -> HttpResponse:
     association_id = context["association_id"]
     deleted_items = {}
     for model_name, model_class in RECOVERABLE_MODELS.items():
-        has_event = any(f.name == "event" for f in model_class._meta.get_fields())  # noqa: SLF001
-        if has_event:
-            qs = model_class.all_objects.filter(event__association_id=association_id, deleted__isnull=False)
-        else:
-            qs = model_class.all_objects.filter(association_id=association_id, deleted__isnull=False)
+        has_event = recoverable_has_event(model_class)
+        qs = model_class.all_objects.filter(deleted__isnull=False, **recoverable_scope(model_class, association_id))
         qs = qs.order_by("-deleted")
         if qs.exists():
             deleted_items[model_name] = {

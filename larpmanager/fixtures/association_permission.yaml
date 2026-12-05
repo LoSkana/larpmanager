@@ -135,7 +135,7 @@
     name: Refunds
     descr: Manage refund requests
     slug: exe_refunds
-    number: 9
+    number: 10
     config: null
     active_if: null
     hidden: false
@@ -147,7 +147,7 @@
     name: Collections
     descr: Manage collections participated by users
     slug: exe_collections
-    number: 10
+    number: 11
     config: null
     active_if: null
     hidden: false
@@ -159,7 +159,7 @@
     name: Verification
     descr: Verify manually approved payments
     slug: exe_verification
-    number: 11
+    number: 12
     config: null
     active_if: null
     hidden: false
@@ -279,7 +279,7 @@
     name: E-mail
     descr: Send e-mail
     slug: exe_send_mail
-    number: 11
+    number: 0
     config: email
     active_if: null
     hidden: false
@@ -291,7 +291,7 @@
     name: Members
     descr: Review all members
     slug: exe_membership
-    number: 15
+    number: 0
     config: membership
     active_if: null
     hidden: false
@@ -423,7 +423,7 @@
     name: Tokens
     descr: Manages tokens used by participants to cover the event registration fees
     slug: exe_tokens
-    number: 8
+    number: 9
     config: tokens
     active_if: null
     hidden: false
@@ -495,7 +495,7 @@
     name: Items
     descr: Manage warehouse items
     slug: exe_warehouse_items
-    number: 46
+    number: 11
     config: warehouse
     active_if: null
     hidden: false

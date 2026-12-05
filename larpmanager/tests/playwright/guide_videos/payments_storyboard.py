@@ -149,7 +149,7 @@ def test_payments_video(director: Director) -> None:
 
     director.play_as(ORGANIZER, login_as(director, login_orga, f"/{slug}/manage/"))
     director.say("Confirm the transfer once received")
-    director.click(page.locator("#sidebar").get_by_role("link", name=re.compile(r"^Payments")))
+    director.click(page.locator("#sidebar").get_by_role("link", name=re.compile(r"^Payments"), include_hidden=True))
     director.click(page.get_by_role("link", name="Confirm").first, settle=0.8)
     save_modal(director, get_modal_iframe(page))
     confirmed = page.locator("tr", has_text="Alice Stone").filter(has_text="Confirmed")

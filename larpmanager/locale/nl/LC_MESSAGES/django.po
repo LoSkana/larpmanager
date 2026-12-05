@@ -3326,6 +3326,9 @@ msgstr "'%(name)s' instellen"
 msgid "Set quest type"
 msgstr "Questtype instellen"
 
+msgid "Show all pages"
+msgstr "Toon alle pagina's"
+
 msgid "Show shortcuts"
 msgstr "Snelkoppelingen weergeven"
 
@@ -3804,6 +3807,10 @@ msgstr "Externe website"
 msgid "Field visibility"
 msgstr "Zichtbaarheid velden"
 
+#, python-format
+msgid "Files: %(count)s"
+msgstr "Bestanden: %(count)s"
+
 msgid "Forbidden domain"
 msgstr "Verboden domein"
 
@@ -4259,6 +4266,10 @@ msgstr "Aanvraag om je aan te melden"
 msgid "Residence address"
 msgstr "Woonadres"
 
+#, python-format
+msgid "Scenes: %(count)s"
+msgstr "Scènes: %(count)s"
+
 msgid "Select a language"
 msgstr "Selecteer een taal"
 
@@ -4329,6 +4340,10 @@ msgstr "Extra tickets"
 
 msgid "All communications"
 msgstr "Alle communicatie"
+
+#, python-format
+msgid "Answers: %(count)s"
+msgstr "Antwoorden: %(count)s"
 
 msgid "Approved character"
 msgstr "Goedgekeurd karakter"
@@ -4416,6 +4431,10 @@ msgstr "Controles van ledengegevens"
 
 msgid "Membership request"
 msgstr "Lidmaatschapsaanvraag"
+
+#, python-format
+msgid "Modules: %(count)s"
+msgstr "Modules: %(count)s"
 
 msgid "My pending invites"
 msgstr "Mijn uitstaande uitnodigingen"
@@ -4657,6 +4676,9 @@ msgstr "Nieuw shuttleverzoek"
 msgid "No abilities found."
 msgstr "Er zijn geen vaardigheden gevonden."
 
+msgid "No changes recorded"
+msgstr "Geen wijzigingen geregistreerd"
+
 msgid "No characters found"
 msgstr "Er zijn geen personages gevonden"
 
@@ -4884,6 +4906,10 @@ msgstr "Ongeldige voorkeur"
 
 msgid "Proceed with payment"
 msgstr "Ga verder met betalen"
+
+#, python-format
+msgid "Questions: %(count)s"
+msgstr "Vragen: %(count)s"
 
 msgid "Registration Tickets"
 msgstr "Registratietickets"
@@ -5322,6 +5348,10 @@ msgstr "Rolgoedkeuring %(role)s"
 msgid "Set up payment methods"
 msgstr "Betaalmethoden instellen"
 
+#, python-format
+msgid "Short links: %(count)s"
+msgstr "Korte links: %(count)s"
+
 msgid "Signup request pending"
 msgstr "Aanmeldingsverzoek in behandeling"
 
@@ -5348,6 +5378,10 @@ msgstr "Probeer het nu met een demo"
 
 msgid "give them this address"
 msgstr "geef ze dit adres"
+
+#, python-format
+msgid "next deadline %(date)s"
+msgstr "volgende deadline %(date)s"
 
 msgid "submit your vote here!"
 msgstr "breng hier je stem uit!"
@@ -6099,6 +6133,10 @@ msgstr "Het land van je organisatie"
 msgid "%(credits_name)s to be used:"
 msgstr "Te gebruiken %(credits_name)s:"
 
+#, python-format
+msgid "Active volunteers: %(count)s"
+msgstr "Actieve vrijwilligers: %(count)s"
+
 msgid "Allow registration transfers"
 msgstr "Registratieoverdrachten toestaan"
 
@@ -6432,6 +6470,10 @@ msgstr "Registratie-instellingen bijgewerkt!"
 
 msgid "Registrations on external link"
 msgstr "Registraties op externe link"
+
+#, python-format
+msgid "Restorable elements: %(count)s"
+msgstr "Herstelbare elementen: %(count)s"
 
 msgid "Select at least two abilities."
 msgstr "Selecteer minstens twee vaardigheden."
@@ -6898,6 +6940,10 @@ msgid "No activation steps are available."
 msgstr "Er zijn geen activeringsstappen beschikbaar."
 
 #, python-format
+msgid "Open: %(open)s, urgent: %(urgent)s"
+msgstr "Open: %(open)s, urgent: %(urgent)s"
+
+#, python-format
 msgid "Option %(name)s already activated!"
 msgstr "Optie %(name)s is al ingeschakeld!"
 
@@ -7138,6 +7184,10 @@ msgstr "Er zijn nog geen vragen beantwoord."
 
 msgid "Only really important communications"
 msgstr "Alleen echt belangrijke communicatie"
+
+#, python-format
+msgid "Open: %(open)s, overdue: %(overdue)s"
+msgstr "Open: %(open)s, te laat: %(overdue)s"
 
 #, python-format
 msgid "Option %(name)s already deactivated!"
@@ -9712,6 +9762,11 @@ msgstr ""
 msgid "Would you like to receive updates about our upcoming events?"
 msgstr "Wil je op de hoogte blijven van onze komende evenementen?"
 
+#, python-format
+msgid "%(count)s changes in the last %(days)s days, last on %(date)s"
+msgstr ""
+"%(count)s wijzigingen in de afgelopen %(days)s dagen, laatste op %(date)s"
+
 msgid "(Optional) Character names it was awarded to, comma-separated"
 msgstr ""
 "(Optioneel) De namen van de personages waaraan het is toegekend, gescheiden "
@@ -9816,6 +9871,9 @@ msgstr ""
 
 msgid "Added to the membership page as the paragraph for statute info"
 msgstr "Toegevoegd aan de lidmaatschapspagina als paragraaf voor statuutinfo"
+
+msgid "All the pages of this section, with a summary of their content"
+msgstr "Alle pagina's van deze sectie, met een samenvatting van hun inhoud"
 
 msgid "Assign crew roles and grant specific access to event functions"
 msgstr "Wijs crewrollen toe en geef specifieke toegang tot evenementfuncties"
