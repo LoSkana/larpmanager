@@ -33,6 +33,7 @@ from larpmanager.tests.playwright.guide_videos.helpers import (
     CONFIRM,
     create_event,
     feature_checkbox,
+    open_home,
     open_menu,
     prepare_data,
     save_modal,
@@ -96,9 +97,9 @@ def test_manage_video(director: Director) -> None:
     director.confirm(page.get_by_role("button", name=CONFIRM), settle=1.0)
 
     director.step("Step 2: publish it from the dashboard")
-    director.say("Home opens your public calendar")
+    director.say("The User side opens your public calendar")
     director.hold(0.8)
-    open_menu(director, "Home")
+    open_home(director)
     director.say("Hidden: the event is gone from the calendar")
     expect(page.locator(RUN_CARD)).to_have_count(0)
     director.hold(2.0)
@@ -187,7 +188,7 @@ def test_manage_video(director: Director) -> None:
     director.type(page.locator('input[name$="website"]'), WEBSITE)
     director.confirm(page.get_by_role("button", name=CONFIRM), settle=1.0)
     director.say("Both sessions now link your website")
-    open_menu(director, "Home")
+    open_home(director)
     link = page.locator(RUN_CARD).first.get_by_role("link", name="Website")
     expect(link).to_be_visible()
     director.spotlight(page.locator(RUN_CARD).first, 1.8)

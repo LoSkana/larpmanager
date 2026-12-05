@@ -326,12 +326,24 @@ nav#sidebar-nav {
 }
 
 /* keep the footer apart from the last section when the sidebar is full */
-#sidebar .new-menu .sidebar-section:has(+ .sidebar-footer) {
+#sidebar .new-menu .sidebar-section:has(+ .sidebar-footer),
+#sidebar
+  .new-menu
+  .sidebar-links:has(+ .sidebar-footer)
+  > .sidebar-section:last-child {
   padding-bottom: 0.8em;
 }
 
-#sidebar .new-menu .sidebar-body {
+#sidebar .new-menu .sidebar-body,
+#sidebar .new-menu .sidebar-links {
   display: contents;
+}
+
+/* separate preferences, pinned and recent shortcuts from the page links */
+#sidebar .new-menu .sidebar-links > .sidebar-section:first-child {
+  border-top: 2px solid rgba(var(--pri-rgb), 0.35);
+  margin-top: 0.4em;
+  padding-top: 0.6em;
 }
 
 /* Mobile sidebar overlay */

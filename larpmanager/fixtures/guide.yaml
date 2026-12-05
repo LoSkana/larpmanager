@@ -62,7 +62,7 @@
       <h4>Step 1 &ndash; Choose Who Sees Your Event</h4>
       <p>Open <a href="/redirect/event/manage/event/" target="_blank" rel="noopener"><strong>Event &gt; Event</strong></a> and click Show other options next to <a href="/tutorials/manage-events/#event-settings">Status</a>. Hidden keeps the event in preparation, open only to staff and already registered participants. Visible publishes it on the homepage and calendar. Cancelled hides it from users and excludes it from accounting. Concluded archives it among past events and freezes registrations.</p>
       <h4>Step 2 &ndash; Publish It from the Dashboard</h4>
-      <p>Home opens your public calendar, where a Hidden event does not appear. Back on the event dashboard, the pencil next to Status, Registrations and Dates changes each value without opening the full form. Choose Visible to publish the event.</p>
+      <p>Switching to User and clicking the organization name opens your public calendar, where a Hidden event does not appear. Back on the event dashboard, the pencil next to Status, Registrations and Dates changes each value without opening the full form. Choose Visible to publish the event.</p>
       <h4>Step 3 &ndash; Choose When People Register</h4>
       <p>Registrations have their own status, on the dashboard and in <a href="/redirect/event/manage/event/" target="_blank" rel="noopener"><strong>Event &gt; Event</strong></a>. Closed stops signups, and Open accepts them right away. <a href="/tutorials/registrations/#pre-registration">Pre-registration</a> collects interest before you open, once its feature is active. External site sends new participants to your link. Open on date and Close on date switch by themselves at the date you set.</p>
       <h4>Step 4 &ndash; Add a New Session</h4>
@@ -143,7 +143,7 @@
       <h4>Step 6 &ndash; Add a Navigation Button</h4>
       <p><a href="/redirect/event/manage/buttons/" target="_blank" rel="noopener"><strong>Event &gt; Navigation</strong></a> adds your own links for participants. Click New and enter a name, a tooltip shown on hover, the link (starting with https://) and an icon.</p>
       <h4>Step 7 &ndash; See Your Public Pages</h4>
-      <p>Home shows the event card with its cover. The event page has the cover, the colors and the title font, and your button joins its sidebar. Your text welcomes people as they register.</p>
+      <p>The public calendar shows the event card with its cover. The event page has the cover, the colors and the title font, and your button joins its sidebar. Your text welcomes people as they register.</p>
       <hr>
       <p><strong>Related resources</strong></p>
       <ul>

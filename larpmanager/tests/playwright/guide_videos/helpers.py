@@ -122,6 +122,13 @@ def open_menu(director: Director, name: str) -> None:
     director.click(sidebar.get_by_role("link", name=name, exact=True, include_hidden=True).first)
 
 
+def open_home(director: Director) -> None:
+    """Open the public calendar from an admin page: switch to User, then the organization pill."""
+    topbar = director.page.locator("#topbar")
+    director.click(topbar.get_by_role("link", name="User", exact=True), settle=0.8)
+    director.click(topbar.locator(".tv22-pill").first, settle=0.8)
+
+
 def register(director: Director) -> None:
     """Complete the registration form, ending on the event page."""
     page = director.page
