@@ -63,6 +63,7 @@ from larpmanager.accounting.member import (
     is_membership_fee_reserved,
 )
 from larpmanager.accounting.payment import auto_process_single_method, get_payment_form
+from larpmanager.accounting.registration import get_installment_schedule, get_quota_schedule
 from larpmanager.cache.association_text import get_association_text
 from larpmanager.cache.config import get_association_config
 from larpmanager.cache.event_text import get_event_text
@@ -462,6 +463,9 @@ def event_payments_registration(
     else:
         context["quota"] = registration.tot_iscr - registration.tot_payed
 
+    # Show the installments or quotas, so the player knows what is due and when
+    context["payment_schedule"] = _get_payment_schedule(registration, context)
+
     # Explain the amount of the first installment
     context["installment_extras_note"] = get_installment_extras_note(
         registration, context["features"], context["currency_symbol"], context
@@ -506,6 +510,15 @@ def event_payments_registration(
         context["form"] = PaymentForm(registration=registration, context=context)
 
     return render(request, "larpmanager/member/accounting_registration.html", context)
+
+
+def _get_payment_schedule(registration: Registration, context: dict) -> list[dict]:
+    """Return the fixed installments or dynamic quotas of the registration, empty if neither is active."""
+    if "reg_installments" in context["features"]:
+        return get_installment_schedule(registration, context["association_id"], context)
+    if "reg_quotas" in context["features"]:
+        return get_quota_schedule(registration, context["association_id"])
+    return []
 
 
 def _check_registration_payment_preconditions(
