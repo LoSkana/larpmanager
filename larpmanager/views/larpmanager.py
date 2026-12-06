@@ -129,7 +129,7 @@ from larpmanager.utils.larpmanager.tasks import (
     release_suppressed_emails,
     send_mail_exec,
 )
-from larpmanager.utils.publication.api import get_client_ip
+from larpmanager.utils.security.client_ip import get_client_ip
 from larpmanager.utils.services.association import _reset_all_association
 from larpmanager.utils.services.demo import clone_association, schedule_demo_cleanup
 from larpmanager.utils.users.accessibility import accessibility_from_post, save_accessibility

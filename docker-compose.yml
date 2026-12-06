@@ -28,6 +28,9 @@ services:
     environment:
       - DOCKER=true
       - env=prod
+      # The bundled nginx is one proxy hop and serves plain HTTP
+      - LARPMANAGER_TRUSTED_PROXIES=${LARPMANAGER_TRUSTED_PROXIES:-1}
+      - LARPMANAGER_HTTPS=${LARPMANAGER_HTTPS:-false}
 
   nginx:
     image: nginx:alpine

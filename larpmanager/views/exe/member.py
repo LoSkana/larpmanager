@@ -22,6 +22,7 @@ import csv
 import logging
 from collections import defaultdict
 from datetime import date
+from pathlib import Path
 from typing import Any
 
 from django.contrib import messages
@@ -939,8 +940,11 @@ def exe_volunteer_registry_print(request: HttpRequest) -> HttpResponse:
     # Generate the PDF file using the context data
     fp = print_volunteer_registry(context)
 
-    # Return the PDF as an HTTP response with descriptive filename
-    return return_pdf(fp, f"Registro_Volontari_{context['association'].name}_{context['date']}")
+    # Return the PDF as an HTTP response with descriptive filename, then drop the copy on disk
+    try:
+        return return_pdf(fp, f"Registro_Volontari_{context['association'].name}_{context['date']}")
+    finally:
+        Path(fp).unlink(missing_ok=True)
 
 
 @login_required
