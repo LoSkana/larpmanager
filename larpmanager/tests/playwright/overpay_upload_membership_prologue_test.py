@@ -232,7 +232,7 @@ def upload_membership(page: Any, live_server: Any) -> None:
     go_to(page, live_server, "/manage/config/membership_fee_separated/on/")
 
     # Upload membership
-    sidebar(page, "Members")
+    sidebar(page, "Users")
     page.get_by_role("link", name="Upload membership document").click()
     page.locator("#select2-id_member-container").click()
     _select2_search_and_pick(page.locator(".select2-search__field:visible"), page, "adm")
@@ -243,9 +243,10 @@ def upload_membership(page: Any, live_server: Any) -> None:
     page.locator("#id_date").click()
     submit_confirm(page)
 
-    # Try accessing member form
+    # Open the read-only member profile
     expect_normalized(page, page.locator("#one"), "Test Admin orga@test.it Accepted 1")
-    page.locator(".fa-edit").click()
+    page.locator(".fa-eye").click()
+    expect_normalized(page, page.locator("#one"), "Personal data")
 
     # Check result
     go_to(page, live_server, "/membership")
@@ -279,7 +280,7 @@ def upload_membership_fee(page: Any, live_server: Any) -> None:
     page.locator("#id_wire_bic").fill("test iban")
     submit_confirm(page)
 
-    sidebar(page, "Members")
+    sidebar(page, "Users")
     page.get_by_role("link", name="Upload membership fee").click()
     page.locator("#select2-id_member-container").click()
     _select2_search_and_pick(page.locator(".select2-search__field:visible"), page, "adm")

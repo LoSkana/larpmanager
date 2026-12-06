@@ -1718,3 +1718,16 @@
     hidden: true
     module: miscellany
     dependencies: []
+- model: larpmanager.feature
+  fields:
+    name: Exe Membership
+    descr: ''
+    slug: exe_membership
+    overall: true
+    placeholder: true
+    order: 9999
+    after_text: null
+    after_link: null
+    hidden: false
+    module: users
+    dependencies: []

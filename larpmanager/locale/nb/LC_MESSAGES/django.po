@@ -2629,9 +2629,6 @@ msgstr "Juridisk merknad"
 msgid "Likert scale"
 msgstr "Likert-skala"
 
-msgid "Members list"
-msgstr "Medlemsliste"
-
 msgid "Move to area"
 msgstr "Flytt til område"
 
@@ -2755,6 +2752,9 @@ msgstr "Totalt utstedt"
 msgid "Total number"
 msgstr "Totalt antall"
 
+msgid "Total users:"
+msgstr "Totalt antall brukere:"
+
 msgid "Transactions"
 msgstr "Transaksjoner"
 
@@ -2778,6 +2778,9 @@ msgstr "Verifisering"
 
 msgid "View Details"
 msgstr "Vis detaljer"
+
+msgid "View profile"
+msgstr "Se profil"
 
 msgid "Waiting list"
 msgstr "Venteliste"
@@ -3337,9 +3340,6 @@ msgstr "Kontroll av skattekode"
 
 msgid "Token balance:"
 msgstr "Tokensaldo:"
-
-msgid "Total members:"
-msgstr "Totalt antall medlemmer:"
 
 msgid "Total payment:"
 msgstr "Total betaling:"
@@ -4492,9 +4492,6 @@ msgstr "Registreringene er åpne"
 
 msgid "Request submitted:"
 msgstr "Innsendt forespørsel:"
-
-msgid "Review all members"
-msgstr "Gå gjennom alle medlemmer"
 
 msgid "Set up quest types"
 msgstr "Sett opp Quest-typer"
@@ -9791,6 +9788,10 @@ msgstr "Last opp en zip-fil med bilder og videoer for å fylle dette albumet"
 msgid "View the full content of an archived email sent by the system"
 msgstr "Vis hele innholdet i en arkivert e-post som er sendt av systemet"
 
+msgid "View the personal data the user shared with the organization."
+msgstr ""
+"Vis loggoppføringer for alle handlinger som er utført i organisasjonen"
+
 msgid "You are the last admin: promote another member before leaving"
 msgstr ""
 "Du er den siste administratoren: utnevn et annet medlem før du forlater "
@@ -10263,9 +10264,6 @@ msgstr ""
 msgid "Manages credits used by participants to cover the registration fee"
 msgstr ""
 "Administrerer kreditter brukt av deltakere til å dekke påmeldingsavgiften"
-
-msgid "Members appear here once they have submitted a membership request."
-msgstr "Medlemmer vises her når de har sendt inn en medlemskapsforespørsel."
 
 #, python-format
 msgid "Next payment: %(quota)s%(currency)s, expected within %(days)s days"
@@ -11653,13 +11651,6 @@ msgstr ""
 "(bilde eller PDF)."
 
 msgid ""
-"View and edit member profiles, documents, registrations, and payment "
-"history."
-msgstr ""
-"Se og rediger medlemsprofiler, dokumenter, påmeldinger og "
-"betalingshistorikk."
-
-msgid ""
 "We could not find the event indicated in the url; perhaps it is one of "
 "these?"
 msgstr ""
@@ -12604,6 +12595,13 @@ msgstr ""
 "før"
 
 msgid ""
+"Review the users of the organization, their registrations, accounting and "
+"membership"
+msgstr ""
+"Se gjennom brukerne i organisasjonen, påmeldingene deres, regnskapet og "
+"medlemskapet"
+
+msgid ""
 "Review which characters and traits have been assigned to players, grouped by"
 " faction"
 msgstr ""
@@ -12727,6 +12725,13 @@ msgid ""
 msgstr ""
 "Brukeren startet en tilbakestilling av passordet, men fullførte ikke "
 "prosessen. Gi vedkommende denne lenken: %(url)s"
+
+msgid ""
+"Users appear here once they register to an event, have an accounting entry "
+"or a role."
+msgstr ""
+"Brukere vises her når de melder seg på et arrangement, har en regnskapspost "
+"eller en rolle."
 
 msgid ""
 "An option participants choose when they register, with its own price and "
@@ -14704,6 +14709,13 @@ msgid ""
 msgstr ""
 "Fyll dem ut i <a href='%(url)s'>innstillingene for betalingsmåter</a>, eller"
 " deaktiver betalingsmåten."
+
+msgid ""
+"Review the users who shared their data with the organization: their profile,"
+" registrations and accounting."
+msgstr ""
+"Se gjennom brukerne som har delt dataene sine med organisasjonen: profilen, "
+"påmeldingene og regnskapet deres."
 
 msgid ""
 "View the full list of competences self-assessed by this contributor, "

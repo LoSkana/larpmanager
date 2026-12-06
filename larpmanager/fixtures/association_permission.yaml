@@ -288,15 +288,15 @@
     module: communications
 - model: larpmanager.associationpermission
   fields:
-    name: Members
-    descr: Review all members
+    name: Users
+    descr: Review the users of the organization, their registrations, accounting and membership
     slug: exe_membership
     number: 0
     config: membership
     active_if: null
     hidden: false
     icon: id-badge
-    feature: membership
+    feature: exe_membership
     module: users
 - model: larpmanager.associationpermission
   fields:

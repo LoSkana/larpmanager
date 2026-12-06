@@ -222,6 +222,19 @@ def test_users(browser_type, live_server) -> None:
     sh.shot(7, [banner(page), content(page)], "Public profile with the chat link", max_height=420)
     page = sh.goto(sh.page(ORGA), "manage/newsletter/")
     sh.shot(8, [banner(page), content(page)], "Newsletter lists")
+    association = base["association"]
+    association.optional_fields = ",".join(
+        field for field in [association.optional_fields, "phone_contact,birth_date,birth_place,diet,safety"] if field
+    )
+    association.save()
+    Member.objects.filter(pk=registrations[0].member.pk).update(
+        phone_contact="+39 333 123 4567", birth_date=date(1994, 5, 12), birth_place="Bologna"
+    )
+    refresh()
+    page = sh.goto(sh.page(ORGA), "manage/membership/")
+    sh.shot(11, [banner(page), content(page)], "Users of the organization", max_height=520)
+    page = sh.goto(sh.page(ORGA), f"manage/membership/{registrations[0].member.uuid}/")
+    sh.shot(12, [banner(page), content(page)], "User profile", max_height=620)
 
     delegated_user = User.objects.create(username="tommaso.ricci.delegated", email="")
     Member.objects.filter(user=delegated_user).update(name="Tommaso", surname="Ricci", parent=registrations[0].member)
@@ -251,8 +264,8 @@ def test_membership(browser_type, live_server) -> None:
 
     page = sh.goto(sh.page(ORGA), "manage/membership/")
     sh.shot(5, [banner(page), content(page)], "Membership requests to review", max_height=520)
-    page = sh.goto(sh.page(ORGA), f"manage/membership/{registrations[4].member.uuid}/")
-    sh.shot(6, [banner(page), content(page)], "Review a membership request", max_height=520)
+    page = sh.goto(sh.page(ORGA), f"manage/membership/{registrations[4].member.uuid}/evaluation/")
+    sh.shot(6, [banner(page), content(page)], "Review a membership request", max_height=475)
 
     page = sh.goto(sh.page(ORGA), "test/manage/registrations/")
     page.locator("a", has_text="member").first.click()

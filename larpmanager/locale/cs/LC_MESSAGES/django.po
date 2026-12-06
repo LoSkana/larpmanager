@@ -2629,9 +2629,6 @@ msgstr "Právní upozornění"
 msgid "Likert scale"
 msgstr "Likertova škála"
 
-msgid "Members list"
-msgstr "Seznam členů"
-
 msgid "Move to area"
 msgstr "Přesunout do oblasti"
 
@@ -2755,6 +2752,9 @@ msgstr "Vydáno celkem"
 msgid "Total number"
 msgstr "Celkový počet"
 
+msgid "Total users:"
+msgstr "Celkem uživatelů:"
+
 msgid "Transactions"
 msgstr "Transakce"
 
@@ -2778,6 +2778,9 @@ msgstr "Ověřování"
 
 msgid "View Details"
 msgstr "Zobrazit podrobnosti"
+
+msgid "View profile"
+msgstr "Zobrazit profil"
 
 msgid "Waiting list"
 msgstr "Seznam čekajících"
@@ -3337,9 +3340,6 @@ msgstr "Kontrola daňového kódu"
 
 msgid "Token balance:"
 msgstr "Zůstatek žetonů:"
-
-msgid "Total members:"
-msgstr "Celkový počet členů:"
 
 msgid "Total payment:"
 msgstr "Celková platba:"
@@ -4492,9 +4492,6 @@ msgstr "Registrace jsou otevřeny"
 
 msgid "Request submitted:"
 msgstr "Odeslana žádost:"
-
-msgid "Review all members"
-msgstr "Zkontrolovat všechny členy"
 
 msgid "Set up quest types"
 msgstr "Nastavit typy Quest"
@@ -9762,6 +9759,9 @@ msgstr ""
 msgid "View the full content of an archived email sent by the system"
 msgstr "Zobrazit celý obsah archivovaného e-mailu odeslaného systémem"
 
+msgid "View the personal data the user shared with the organization."
+msgstr "Zobrazit záznamy o všech akcích provedených v rámci organizace"
+
 msgid "You are the last admin: promote another member before leaving"
 msgstr "Jsi posledním správcem: před odchodem povyš jiného člena"
 
@@ -10203,9 +10203,6 @@ msgstr "Spravuj všechny skladové položky, jejich obaly, štítky a množství
 
 msgid "Manages credits used by participants to cover the registration fee"
 msgstr "Spravovat kredity používané účastníky k úhradě registračního poplatku"
-
-msgid "Members appear here once they have submitted a membership request."
-msgstr "Členové se tu objeví, jakmile podají žádost o členství."
 
 #, python-format
 msgid "Next payment: %(quota)s%(currency)s, expected within %(days)s days"
@@ -11501,12 +11498,6 @@ msgstr ""
 "Nahraj fotografii dokladu totožnosti uvedeného v žádosti (obrázek nebo PDF)."
 
 msgid ""
-"View and edit member profiles, documents, registrations, and payment "
-"history."
-msgstr ""
-"Prohlížej a upravuj profily členů, dokumenty, registrace a historii plateb."
-
-msgid ""
 "We could not find the event indicated in the url; perhaps it is one of "
 "these?"
 msgstr ""
@@ -12418,6 +12409,12 @@ msgstr ""
 "organizace"
 
 msgid ""
+"Review the users of the organization, their registrations, accounting and "
+"membership"
+msgstr ""
+"Projdi si uživatele organizace, jejich registrace, účetnictví a členství"
+
+msgid ""
 "Review which characters and traits have been assigned to players, grouped by"
 " faction"
 msgstr ""
@@ -12540,6 +12537,13 @@ msgid ""
 msgstr ""
 "Uživatel zahájil proces obnovení hesla, ale nedokončil jej. Poskytni mu "
 "tento odkaz: %(url)s"
+
+msgid ""
+"Users appear here once they register to an event, have an accounting entry "
+"or a role."
+msgstr ""
+"Uživatelé se tu objeví, jakmile se zaregistrují na akci, mají účetní záznam "
+"nebo roli."
 
 msgid ""
 "An option participants choose when they register, with its own price and "
@@ -14497,6 +14501,13 @@ msgid ""
 msgstr ""
 "Doplň je v <a href='%(url)s'>nastavení platebních metod</a>, nebo platební "
 "metodu vypni."
+
+msgid ""
+"Review the users who shared their data with the organization: their profile,"
+" registrations and accounting."
+msgstr ""
+"Projdi si uživatele, kteří s organizací sdíleli svá data: jejich profil, "
+"registrace a účetnictví."
 
 msgid ""
 "View the full list of competences self-assessed by this contributor, "
