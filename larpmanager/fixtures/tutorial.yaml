@@ -1843,7 +1843,7 @@
       <h2>Activating user flags</h2>
       <p>In <a href="/redirect/manage/config/users/" target="_blank" rel="noopener"><strong>Organization &gt; Configuration &gt; Users</strong></a>, enable <strong>User flags</strong>:</p>
       <p><img src="/static/tutorials/265_user-flags_01.webp" alt="User flags configuration" width="983" height="292"></p>
-      <p>Two new pages become available in the organization dashboard: <a href="/redirect/manage/member_flags/" target="_blank" rel="noopener"><strong>Organization &gt; Flags types</strong></a> and <a href="/redirect/manage/members_flags/" target="_blank" rel="noopener"><strong>Organization &gt; User flags</strong></a>.</p>
+      <p>A new page becomes available in the organization dashboard: <a href="/redirect/manage/member_flags/" target="_blank" rel="noopener"><strong>Organization &gt; Flags types</strong></a>.</p>
       <hr>
       <h2>Flag types</h2>
       <p>Go to <a href="/redirect/manage/member_flags/" target="_blank" rel="noopener"><strong>Organization &gt; Flags types</strong></a> and click "New" to define a flag:</p>
@@ -1856,10 +1856,10 @@
       <p><img src="/static/tutorials/265_user-flags_03.webp" alt="Flag types" width="992" height="430"></p>
       <hr>
       <h2>Setting the flags</h2>
-      <p>Go to <a href="/redirect/manage/members_flags/" target="_blank" rel="noopener"><strong>Organization &gt; User flags</strong></a>. The table shows every user of the organization, with a column for each flag; use the column filters to find, for example, the users missing a flag.</p>
-      <p><img src="/static/tutorials/265_user-flags_04.webp" alt="User flags of each user" width="992" height="483"></p>
-      <p>Click the edit icon on a row to change the flags of that user, then click "Save":</p>
-      <p><img src="/static/tutorials/265_user-flags_05.webp" alt="Edit the flags of a user" width="916" height="556"></p>
+      <p>Go to <a href="/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Organization &gt; Users</strong></a>. The table shows every user of the organization, with a column for each flag; use the column filters to find, for example, the users missing a flag.</p>
+      <p><img src="/static/tutorials/265_user-flags_04b.webp" alt="User flags of each user" width="1412" height="511"></p>
+      <p>Click the flag icon on a row to change the flags of that user, then click "Save":</p>
+      <p><img src="/static/tutorials/265_user-flags_05b.webp" alt="Edit the flags of a user" width="916" height="556"></p>
       <hr>
       <h2>Where flags are shown</h2>
       <p>The flags of a user are shown to organizers when they open the participant details from the eye icon in <a href="/redirect/event/manage/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Registrations</strong></a>, and in the pending payments to approve:</p>

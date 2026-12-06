@@ -119,7 +119,7 @@
         {% if writing_number %}#{{ el.number }}{% endif %}
         {{ el.name }}
     </td>
-    <td>
+    <td class="row-actions">
         <a href="{% url 'orga_characters_view' run.get_slug el.uuid %}"
            qtip="{% trans "Read" %}"><i class="fa-solid fa-book-open"></i></a>
         <a href="{% url 'orga_characters_versions' run.get_slug el.uuid %}"

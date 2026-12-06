@@ -104,7 +104,6 @@ from larpmanager.utils.users.member import get_mail
 from larpmanager.utils.users.member_flags import (
     get_association_flag_defs,
     get_member_flag_values,
-    get_member_in_association,
     member_flags_active,
     set_member_flags,
 )
@@ -260,6 +259,13 @@ def exe_membership(request: HttpRequest) -> HttpResponse:
                 [next_runs[run_id] for run_id in next_regs[el["member__id"]] if run_id in next_runs],
             )
         context["list"].append(el)
+
+    # Add the status flags of each user
+    if member_flags_active(context["association_id"], context):
+        context["flag_defs"] = list(get_association_flag_defs(context["association_id"]))
+        flags = _members_flags([el["member__id"] for el in context["list"]], context["flag_defs"])
+        for el in context["list"]:
+            el["flags"] = flags[el["member__id"]]
 
     return render(request, "larpmanager/exe/users/membership.html", context)
 
@@ -1125,39 +1131,9 @@ def exe_member_flags_delete(request: HttpRequest, memberflagdef_uuid: str) -> Ht
     return exe_delete(request, ExeAction.MEMBER_FLAGS, memberflagdef_uuid)
 
 
-@login_required
-def exe_members_flags(request: HttpRequest) -> HttpResponse:
-    """Display a datatable of association members with their status flag values.
-
-    Loads the value of every active flag for every eligible member with a single
-    query on MemberConfig, instead of one query per member.
-    """
-    context = check_association_context(request, "exe_members_flags")
-    if not member_flags_active(context["association_id"], context):
-        raise Http404
-    context["page_info"] = _(
-        "Datatable of users and their status flag values; click the edit icon to update a user's flags."
-    )
-    association_id = context["association_id"]
-
-    flag_defs = list(get_association_flag_defs(association_id))
-    context["flag_defs"] = flag_defs
-
-    allowed_statuses = [
-        MembershipStatus.JOINED,
-        MembershipStatus.UPLOADED,
-        MembershipStatus.SUBMITTED,
-        MembershipStatus.ACCEPTED,
-    ]
-    memberships = (
-        Membership.objects.filter(association_id=association_id, status__in=allowed_statuses)
-        .select_related("member")
-        .order_by("member__surname", "member__name")
-    )
-    members = [membership.member for membership in memberships]
-
+def _members_flags(member_ids: list[int], flag_defs: list) -> dict[int, list[bool]]:
+    """Return {member_id: [is_set per flag def]} for the given members, in one query."""
     config_names = {flag_def.config_name(): flag_def.id for flag_def in flag_defs}
-    member_ids = [member.id for member in members]
     set_pairs = MemberConfig.objects.filter(
         member_id__in=member_ids,
         name__in=config_names,
@@ -1168,50 +1144,42 @@ def exe_members_flags(request: HttpRequest) -> HttpResponse:
     for member_id, name in set_pairs:
         flags_by_member[member_id].add(config_names[name])
 
-    context["rows"] = [
-        {
-            "member": member,
-            "flags": [flag_def.id in flags_by_member[member.id] for flag_def in flag_defs],
-        }
-        for member in members
-    ]
-
-    return render(request, "larpmanager/exe/users/members_flags.html", context)
+    return {
+        member_id: [flag_def.id in flags_by_member[member_id] for flag_def in flag_defs] for member_id in member_ids
+    }
 
 
 @login_required
-def exe_members_flags_get(request: HttpRequest) -> JsonResponse:
-    """Return a member's current flag values as HTML for the edit modal (AJAX POST)."""
-    context = check_association_context(request, "exe_members_flags")
+def exe_membership_flags_get(request: HttpRequest) -> JsonResponse:
+    """Return a user's current flag values as HTML for the edit modal (AJAX POST)."""
+    context = _check_users_context(request)
     if not member_flags_active(context["association_id"], context):
         return JsonResponse({"k": 0})
 
     try:
-        member = get_member_in_association(context["association_id"], request.POST["mid"])
-    except (ObjectDoesNotExist, KeyError):
+        member = _get_association_user(request.POST["mid"], context["association_id"])
+    except (Http404, KeyError):
         return JsonResponse({"k": 0})
 
     flag_defs = list(get_association_flag_defs(context["association_id"]))
-    values = get_member_flag_values(member, flag_defs)
-
     context["member"] = member
     context["flag_defs"] = flag_defs
-    context["values"] = values
+    context["values"] = get_member_flag_values(member, flag_defs)
 
     html = render(request, "larpmanager/exe/users/members_flags_form.html", context).content.decode()
     return JsonResponse({"k": 1, "v": html})
 
 
 @login_required
-def exe_members_flags_save(request: HttpRequest) -> JsonResponse:
-    """Save a member's flag values from the edit modal (AJAX POST)."""
-    context = check_association_context(request, "exe_members_flags")
+def exe_membership_flags_save(request: HttpRequest) -> JsonResponse:
+    """Save a user's flag values from the edit modal (AJAX POST)."""
+    context = _check_users_context(request)
     if not member_flags_active(context["association_id"], context):
         return JsonResponse({"k": 0})
 
     try:
-        member = get_member_in_association(context["association_id"], request.POST["mid"])
-    except (ObjectDoesNotExist, KeyError):
+        member = _get_association_user(request.POST["mid"], context["association_id"])
+    except (Http404, KeyError):
         return JsonResponse({"k": 0})
 
     flag_defs = list(get_association_flag_defs(context["association_id"]))

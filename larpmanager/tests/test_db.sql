@@ -5241,6 +5241,7 @@ INSERT INTO public.django_migrations VALUES (273, 'larpmanager', '0204_larpmanag
 INSERT INTO public.django_migrations VALUES (274, 'larpmanager', '0205_remove_accounting_hide', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (275, 'larpmanager', '0206_handout_template_config', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (276, 'larpmanager', '0207_alter_registrationticket_tier', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (277, 'larpmanager', '0207_alter_associationtext_typ_alter_eventtext_typ', '2025-01-01 00:00:00.000000+01');
 
 INSERT INTO public.larpmanager_association VALUES (1, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Test Orga', 'def', '2025-01-01 00:00:00.000000+01', 'association/d3f86006e94d41849dfd79d1172b9074.jpg', '', '', 'test@test.it', 'e', '', '', '', '', NULL, NULL, NULL, 'f', '', false, false, '\x5049644e665a4348497a436f4934724659396a76514c744f7254724c31564232717746464351364c566e343d', '', 1, false, 'u1', NULL, 'Europe/Rome');
 
@@ -5270,31 +5271,30 @@ INSERT INTO public.larpmanager_associationpermission VALUES (21, NULL, false, '2
 INSERT INTO public.larpmanager_associationpermission VALUES (22, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Pre-Registrations', 'exe_pre_registrations', 31, 18, 'Manage the pre-registration of all events', false, NULL, 13, NULL, 'user-clock');
 INSERT INTO public.larpmanager_associationpermission VALUES (23, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Deadlines', 'exe_deadlines', 41, 45, 'Displays participants overdue for payment or other deadlines for all events', false, 'deadlines', 13, NULL, 'hourglass-half');
 INSERT INTO public.larpmanager_associationpermission VALUES (24, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'E-mail', 'exe_send_mail', 11, 80, 'Send e-mail', false, 'email', 15, NULL, 'paper-plane');
-INSERT INTO public.larpmanager_associationpermission VALUES (25, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Users', 'exe_membership', 21, 127, 'Review the users of the organization, their registrations, accounting and membership', false, 'membership', 9, NULL, 'id-badge');
+INSERT INTO public.larpmanager_associationpermission VALUES (25, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Users', 'exe_membership', 1, 127, 'Review the users of the organization, their registrations, accounting and membership', false, 'membership', 9, NULL, 'id-badge');
 INSERT INTO public.larpmanager_associationpermission VALUES (26, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Vote', 'exe_vote', 21, 33, 'Manage votes for the assignment of roles in the organization', false, 'vote', 9, NULL, 'square-check');
 INSERT INTO public.larpmanager_associationpermission VALUES (27, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Badges', 'exe_badges', 31, 34, 'Manage badges and assign them to participants', false, NULL, 9, NULL, 'certificate');
 INSERT INTO public.larpmanager_associationpermission VALUES (28, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Flags types', 'exe_member_flags', 41, 122, 'Define custom status flags for users', false, NULL, 9, 'member_flags_active', 'flag');
-INSERT INTO public.larpmanager_associationpermission VALUES (29, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'User flags', 'exe_members_flags', 42, 122, 'View and edit each user''s status flags', false, NULL, 9, 'member_flags_active', 'users');
-INSERT INTO public.larpmanager_associationpermission VALUES (30, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Questions', 'exe_questions', 1, 16, 'Manage participant questions and answer them', false, NULL, 15, NULL, 'circle-question');
-INSERT INTO public.larpmanager_associationpermission VALUES (31, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Newsletter', 'exe_newsletter', 51, 20, 'Displays a list of email addresses for newsletters', false, NULL, 15, NULL, 'envelope');
-INSERT INTO public.larpmanager_associationpermission VALUES (32, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Volunteers', 'exe_volunteer_registry', 71, 70, 'Manage volunteer registry', false, NULL, 11, NULL, 'handshake');
-INSERT INTO public.larpmanager_associationpermission VALUES (33, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Insurance Data', 'exe_enrolment', 81, 23, 'Display all users data for insurance', false, NULL, 9, NULL, 'user-check');
-INSERT INTO public.larpmanager_associationpermission VALUES (34, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Methods', 'exe_methods', 1000, 55, 'Configure payment methods available for participants', false, 'payment', 2, NULL, 'money-bill-wave');
-INSERT INTO public.larpmanager_associationpermission VALUES (35, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Check data', 'exe_membership_check', 99, 77, 'Check consistency of the participants'' personal data', false, NULL, 11, NULL, 'user-check');
-INSERT INTO public.larpmanager_associationpermission VALUES (36, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Tokens', 'exe_tokens', 9, 50, 'Manages tokens used by participants to cover the event registration fees', false, 'tokens', 2, NULL, 'circle-dollar-to-slot');
-INSERT INTO public.larpmanager_associationpermission VALUES (37, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Registry', 'exe_membership_registry', 99, 23, 'Display all participants data as registry', false, NULL, 9, NULL, 'address-book');
-INSERT INTO public.larpmanager_associationpermission VALUES (38, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Profile', 'exe_profile', 1, 79, 'Manage fields that track participants'' data', false, 'users', 9, NULL, 'user-pen');
-INSERT INTO public.larpmanager_associationpermission VALUES (39, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Template', 'exe_templates', 51, 76, 'Manage event templates used as starting points for new events', false, NULL, 13, NULL, 'clone');
-INSERT INTO public.larpmanager_associationpermission VALUES (40, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Archive', 'exe_archive_email', 91, 78, 'Display all sent e-mails', false, 'email', 15, NULL, 'box-archive');
-INSERT INTO public.larpmanager_associationpermission VALUES (41, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Quick Setup', 'exe_quick', 9999, 106, 'quick', true, NULL, 8, NULL, 'rocket');
-INSERT INTO public.larpmanager_associationpermission VALUES (42, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Items', 'exe_warehouse_items', 11, 35, 'Manage warehouse items', false, 'warehouse', 16, NULL, 'box');
-INSERT INTO public.larpmanager_associationpermission VALUES (43, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Movements', 'exe_warehouse_movements', 66, 35, 'Manage warehouse movements', false, 'warehouse', 16, NULL, 'dolly');
-INSERT INTO public.larpmanager_associationpermission VALUES (44, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Tags', 'exe_warehouse_tags', 36, 35, 'Manage warehouse tags', false, 'warehouse', 16, NULL, 'tags');
-INSERT INTO public.larpmanager_associationpermission VALUES (45, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Translations', 'exe_translations', 31, 110, 'Customize translations of words and phrases in the organization interface', false, NULL, 7, NULL, 'language');
-INSERT INTO public.larpmanager_associationpermission VALUES (46, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Activity Log', 'exe_log', 1, 116, 'View detailed activity log of all changes made for this organization', false, NULL, 3, NULL, 'clock-rotate-left');
-INSERT INTO public.larpmanager_associationpermission VALUES (47, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Activation', 'exe_activation', 9999, 118, 'Request activation of advanced mode for the organization', true, NULL, 10, NULL, '');
-INSERT INTO public.larpmanager_associationpermission VALUES (48, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Trash', 'exe_trash', 2, 121, 'Recover deleted objects', false, NULL, 3, 'allow_bulk_delete', 'trash-can-arrow-up');
-INSERT INTO public.larpmanager_associationpermission VALUES (49, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Version Upgrade', 'exe_version_upgrade', 10009, 123, 'Platform version upgrade page', true, NULL, 10, NULL, 'circle-up');
+INSERT INTO public.larpmanager_associationpermission VALUES (29, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Questions', 'exe_questions', 1, 16, 'Manage participant questions and answer them', false, NULL, 15, NULL, 'circle-question');
+INSERT INTO public.larpmanager_associationpermission VALUES (30, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Newsletter', 'exe_newsletter', 51, 20, 'Displays a list of email addresses for newsletters', false, NULL, 15, NULL, 'envelope');
+INSERT INTO public.larpmanager_associationpermission VALUES (31, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Volunteers', 'exe_volunteer_registry', 71, 70, 'Manage volunteer registry', false, NULL, 11, NULL, 'handshake');
+INSERT INTO public.larpmanager_associationpermission VALUES (32, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Insurance Data', 'exe_enrolment', 81, 23, 'Display all users data for insurance', false, NULL, 9, NULL, 'user-check');
+INSERT INTO public.larpmanager_associationpermission VALUES (33, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Methods', 'exe_methods', 1000, 55, 'Configure payment methods available for participants', false, 'payment', 2, NULL, 'money-bill-wave');
+INSERT INTO public.larpmanager_associationpermission VALUES (34, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Check data', 'exe_membership_check', 99, 77, 'Check consistency of the participants'' personal data', false, NULL, 11, NULL, 'user-check');
+INSERT INTO public.larpmanager_associationpermission VALUES (35, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Tokens', 'exe_tokens', 9, 50, 'Manages tokens used by participants to cover the event registration fees', false, 'tokens', 2, NULL, 'circle-dollar-to-slot');
+INSERT INTO public.larpmanager_associationpermission VALUES (36, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Registry', 'exe_membership_registry', 99, 23, 'Display all participants data as registry', false, NULL, 9, NULL, 'address-book');
+INSERT INTO public.larpmanager_associationpermission VALUES (37, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Profile', 'exe_profile', 11, 79, 'Manage fields that track participants'' data', false, 'users', 9, NULL, 'user-pen');
+INSERT INTO public.larpmanager_associationpermission VALUES (38, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Template', 'exe_templates', 51, 76, 'Manage event templates used as starting points for new events', false, NULL, 13, NULL, 'clone');
+INSERT INTO public.larpmanager_associationpermission VALUES (39, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Archive', 'exe_archive_email', 91, 78, 'Display all sent e-mails', false, 'email', 15, NULL, 'box-archive');
+INSERT INTO public.larpmanager_associationpermission VALUES (40, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Quick Setup', 'exe_quick', 9999, 106, 'quick', true, NULL, 8, NULL, 'rocket');
+INSERT INTO public.larpmanager_associationpermission VALUES (41, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Items', 'exe_warehouse_items', 11, 35, 'Manage warehouse items', false, 'warehouse', 16, NULL, 'box');
+INSERT INTO public.larpmanager_associationpermission VALUES (42, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Movements', 'exe_warehouse_movements', 66, 35, 'Manage warehouse movements', false, 'warehouse', 16, NULL, 'dolly');
+INSERT INTO public.larpmanager_associationpermission VALUES (43, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Tags', 'exe_warehouse_tags', 36, 35, 'Manage warehouse tags', false, 'warehouse', 16, NULL, 'tags');
+INSERT INTO public.larpmanager_associationpermission VALUES (44, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Translations', 'exe_translations', 31, 110, 'Customize translations of words and phrases in the organization interface', false, NULL, 7, NULL, 'language');
+INSERT INTO public.larpmanager_associationpermission VALUES (45, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Activity Log', 'exe_log', 1, 116, 'View detailed activity log of all changes made for this organization', false, NULL, 3, NULL, 'clock-rotate-left');
+INSERT INTO public.larpmanager_associationpermission VALUES (46, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Activation', 'exe_activation', 9999, 118, 'Request activation of advanced mode for the organization', true, NULL, 10, NULL, '');
+INSERT INTO public.larpmanager_associationpermission VALUES (47, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Trash', 'exe_trash', 2, 121, 'Recover deleted objects', false, NULL, 3, 'allow_bulk_delete', 'trash-can-arrow-up');
+INSERT INTO public.larpmanager_associationpermission VALUES (48, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Version Upgrade', 'exe_version_upgrade', 10009, 123, 'Platform version upgrade page', true, NULL, 10, NULL, 'circle-up');
 
 INSERT INTO public.larpmanager_associationrole VALUES (1, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Admin', 1, 1, 'u1');
 
@@ -6758,6 +6758,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (13, NULL, false, '202
 <p>Note: Wire payment requires participants to upload a proof of payment, which must then be manually approved by the event staff from the pending payments list at the top of <a href="/redirect/event/manage/payments/" target="_blank" rel="noopener"><strong>Event &gt; Payments</strong></a>.</p>
 <hr>
 <p>It will then be possible to review all received payments either in <a href="/redirect/manage/payments/" target="_blank" rel="noopener"><strong>Organization &gt; Payments</strong></a>, or in <a href="/redirect/event/manage/payments/" target="_blank" rel="noopener"><strong>Event &gt; Payments</strong></a>.</p>
+<p>To add a text at the top of the participants'' Payments page (for example, payment windows or how to ask for an alternate payment plan), create a text of type "Payments" in <a href="/redirect/manage/texts/" target="_blank" rel="noopener"><strong>Organization &gt; Texts</strong></a>. To show a different text on the payment pages of a single event, create a text of type "Payments" in <a href="/redirect/event/manage/texts/" target="_blank" rel="noopener"><strong>Event &gt; Texts</strong></a>.</p>
 <hr>
 <h2>Additional configuration</h2>
 <p>As an additional configuration, in <a href="/redirect/manage/config/payment/" target="_blank" rel="noopener"><strong>Organization &gt; Configuration &gt; Payments</strong></a> you find:</p>
@@ -7769,7 +7770,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (31, NULL, false, '202
 <h2>Activating user flags</h2>
 <p>In <a href="/redirect/manage/config/users/" target="_blank" rel="noopener"><strong>Organization &gt; Configuration &gt; Users</strong></a>, enable <strong>User flags</strong>:</p>
 <p><img src="/static/tutorials/265_user-flags_01.webp" alt="User flags configuration" width="983" height="292"></p>
-<p>Two new pages become available in the organization dashboard: <a href="/redirect/manage/member_flags/" target="_blank" rel="noopener"><strong>Organization &gt; Flags types</strong></a> and <a href="/redirect/manage/members_flags/" target="_blank" rel="noopener"><strong>Organization &gt; User flags</strong></a>.</p>
+<p>A new page becomes available in the organization dashboard: <a href="/redirect/manage/member_flags/" target="_blank" rel="noopener"><strong>Organization &gt; Flags types</strong></a>.</p>
 <hr>
 <h2>Flag types</h2>
 <p>Go to <a href="/redirect/manage/member_flags/" target="_blank" rel="noopener"><strong>Organization &gt; Flags types</strong></a> and click "New" to define a flag:</p>
@@ -7782,10 +7783,10 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (31, NULL, false, '202
 <p><img src="/static/tutorials/265_user-flags_03.webp" alt="Flag types" width="992" height="430"></p>
 <hr>
 <h2>Setting the flags</h2>
-<p>Go to <a href="/redirect/manage/members_flags/" target="_blank" rel="noopener"><strong>Organization &gt; User flags</strong></a>. The table shows every user of the organization, with a column for each flag; use the column filters to find, for example, the users missing a flag.</p>
-<p><img src="/static/tutorials/265_user-flags_04.webp" alt="User flags of each user" width="992" height="483"></p>
-<p>Click the edit icon on a row to change the flags of that user, then click "Save":</p>
-<p><img src="/static/tutorials/265_user-flags_05.webp" alt="Edit the flags of a user" width="916" height="556"></p>
+<p>Go to <a href="/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Organization &gt; Users</strong></a>. The table shows every user of the organization, with a column for each flag; use the column filters to find, for example, the users missing a flag.</p>
+<p><img src="/static/tutorials/265_user-flags_04b.webp" alt="User flags of each user" width="1412" height="511"></p>
+<p>Click the flag icon on a row to change the flags of that user, then click "Save":</p>
+<p><img src="/static/tutorials/265_user-flags_05b.webp" alt="Edit the flags of a user" width="916" height="556"></p>
 <hr>
 <h2>Where flags are shown</h2>
 <p>The flags of a user are shown to organizers when they open the participant details from the eye icon in <a href="/redirect/event/manage/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Registrations</strong></a>, and in the pending payments to approve:</p>
@@ -8368,7 +8369,7 @@ SELECT pg_catalog.setval('public.django_admin_log_id_seq', 1, false);
 
 SELECT pg_catalog.setval('public.django_content_type_id_seq', 1, false);
 
-SELECT pg_catalog.setval('public.django_migrations_id_seq', 276, true);
+SELECT pg_catalog.setval('public.django_migrations_id_seq', 277, true);
 
 SELECT pg_catalog.setval('public.larpmanager_abilityexp_visible_characters_id_seq', 1, false);
 
@@ -8428,7 +8429,7 @@ SELECT pg_catalog.setval('public.larpmanager_associationskin_id_seq', 1, true);
 
 SELECT pg_catalog.setval('public.larpmanager_associationtranslation_id_seq', 1, false);
 
-SELECT pg_catalog.setval('public.larpmanager_assocpermission_id_seq', 49, true);
+SELECT pg_catalog.setval('public.larpmanager_assocpermission_id_seq', 48, true);
 
 SELECT pg_catalog.setval('public.larpmanager_assocrole_id_seq', 1, true);
 

@@ -1929,6 +1929,9 @@ msgstr "Easter egg"
 msgid "Edit dates"
 msgstr "Επεξεργασία ημερομηνιών"
 
+msgid "Edit flags"
+msgstr "Επεξεργασία σημαιών"
+
 msgid "Edit guild"
 msgstr "Επεξεργασία συντεχνίας"
 
@@ -3554,9 +3557,6 @@ msgstr "Κείμενο πολλών γραμμών"
 
 msgid "Multiple choice"
 msgstr "Πολλαπλές επιλογές"
-
-msgid "No users found."
-msgstr "Δεν βρέθηκαν χρήστες."
 
 msgid "Non-residential"
 msgstr "Χωρίς διαμονή"
@@ -7440,9 +7440,6 @@ msgstr "Εγγραφή για %(event)s από %(user)s"
 
 msgid "Transportation: fuel and highway tolls"
 msgstr "Μεταφορές: καύσιμα και διόδια"
-
-msgid "View and edit each user's status flags"
-msgstr "Δες και επεξεργάσου τις σημαίες κατάστασης κάθε χρήστη"
 
 msgid "You are exploring a demo organization."
 msgstr "Εξερευνάς έναν δοκιμαστικό οργανισμό."
@@ -13950,14 +13947,6 @@ msgid ""
 msgstr ""
 "Ρύθμισε τροποποιητές κόστους που προσαρμόζουν τις τιμές ικανοτήτων βάσει "
 "προαπαιτούμενων ή πεδίων χαρακτήρα"
-
-msgid ""
-"Datatable of users and their status flag values; click the edit icon to "
-"update a user's flags."
-msgstr ""
-"Πίνακας δεδομένων με τους χρήστες και τις τιμές των σημαιών κατάστασής τους·"
-" κάνε κλικ στο εικονίδιο επεξεργασίας για να ενημερώσεις τις σημαίες ενός "
-"χρήστη."
 
 msgid ""
 "Disable the system that finds the character number when a special reference "

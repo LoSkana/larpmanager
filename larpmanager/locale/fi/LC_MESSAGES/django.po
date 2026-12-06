@@ -1929,6 +1929,9 @@ msgstr "Pääsiäismuna"
 msgid "Edit dates"
 msgstr "Muokkaa päivämääriä"
 
+msgid "Edit flags"
+msgstr "Muokkaa merkintöjä"
+
 msgid "Edit guild"
 msgstr "Muokkaa kiltaa"
 
@@ -3554,9 +3557,6 @@ msgstr "Monirivinen teksti"
 
 msgid "Multiple choice"
 msgstr "Monivalinta"
-
-msgid "No users found."
-msgstr "Käyttäjiä ei löytynyt."
 
 msgid "Non-residential"
 msgstr "Ei-majoituksellinen"
@@ -7439,9 +7439,6 @@ msgstr "%(event)s-tapahtumaan %(user)s:n ilmoittautuminen"
 
 msgid "Transportation: fuel and highway tolls"
 msgstr "Kuljetus: polttoaine ja tienkäyttömaksut"
-
-msgid "View and edit each user's status flags"
-msgstr "Näytä ja muokkaa jokaisen käyttäjän tilamerkintöjä"
 
 msgid "You are exploring a demo organization."
 msgstr "Tutustut esittelyorganisaatioon."
@@ -13580,13 +13577,6 @@ msgid ""
 msgstr ""
 "Määritä kustannusmuunnokset, jotka säätävät kykyjen hintoja "
 "ennakkoedellytysten tai hahmon ominaisuuksien perusteella"
-
-msgid ""
-"Datatable of users and their status flag values; click the edit icon to "
-"update a user's flags."
-msgstr ""
-"Käyttäjien ja heidän tilalippujensa arvojen tietotaulukko; päivitä käyttäjän"
-" liput napsauttamalla muokkauskuvaketta."
 
 msgid ""
 "Disable the system that finds the character number when a special reference "

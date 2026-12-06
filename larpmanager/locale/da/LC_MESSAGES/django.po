@@ -1929,6 +1929,9 @@ msgstr "Easter egg"
 msgid "Edit dates"
 msgstr "Rediger datoer"
 
+msgid "Edit flags"
+msgstr "Rediger flag"
+
 msgid "Edit guild"
 msgstr "Rediger guild"
 
@@ -3554,9 +3557,6 @@ msgstr "Tekst på flere linjer"
 
 msgid "Multiple choice"
 msgstr "Flere valg"
-
-msgid "No users found."
-msgstr "Ingen brugere fundet."
 
 msgid "Non-residential"
 msgstr "Uden overnatning"
@@ -7439,9 +7439,6 @@ msgstr "Tilmelding til %(event)s af %(user)s"
 
 msgid "Transportation: fuel and highway tolls"
 msgstr "Transport: brændstof og motorvejsafgifter"
-
-msgid "View and edit each user's status flags"
-msgstr "Se og redigér hver brugers statusflag"
 
 msgid "You are exploring a demo organization."
 msgstr "Du udforsker en demoorganisation."
@@ -13511,13 +13508,6 @@ msgid ""
 msgstr ""
 "Konfigurér omkostningsmodifikatorer, der justerer evnepriser baseret på "
 "forudsætninger eller karakterfelter"
-
-msgid ""
-"Datatable of users and their status flag values; click the edit icon to "
-"update a user's flags."
-msgstr ""
-"Datatabel over brugere og deres statusflagværdier; klik på redigeringsikonet"
-" for at opdatere en brugers flag."
 
 msgid ""
 "Disable the system that finds the character number when a special reference "

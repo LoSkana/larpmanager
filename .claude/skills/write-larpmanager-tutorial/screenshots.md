@@ -401,8 +401,8 @@ editor screenshots (hover popup, character finder, highlighted reference; former
 | 1 | `manage/config/users/` | Users section with the User flags option |
 | 2 | `manage/member_flags/` > New | Flag type form: Name, Description, Annual |
 | 3 | `manage/member_flags/` | Flag types list |
-| 4 | `manage/members_flags/` | Users with their flags |
-| 5 | `manage/members_flags/` > edit | Edit flags popup |
+| 4 | `manage/membership/` | Users with their flag columns (1700px viewport, so every flag column fits) |
+| 5 | `manage/membership/` > flag icon | Edit flags popup |
 | 6 | `event/manage/registrations/` > eye | Participant details with flags |
 
 ## 270 membership

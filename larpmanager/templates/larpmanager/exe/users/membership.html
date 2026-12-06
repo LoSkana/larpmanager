@@ -44,6 +44,7 @@
                     <th>{% trans "Number" %}</th>
                 {% endif %}
                 <th>{% trans "Registrations" %}</th>
+                {% for flag_def in flag_defs %}<th title="{{ flag_def.descr }}">{{ flag_def.name }}</th>{% endfor %}
                 {% if membership %}<th></th>{% endif %}
             </tr>
         </thead>
@@ -51,7 +52,7 @@
             {% for el in list %}
                 <tr class="member">
                     <td></td>
-                    <td>
+                    <td class="row-actions">
                         <a href="{% url 'exe_member' el.member__uuid %}"
                            qtip="{% trans "View profile" %}"><i class="fas fa-eye"></i></a>
                         {% if membership %}
@@ -62,6 +63,12 @@
                            qtip="{% trans "View accounting" %}"><i class="fas fa-money-bill"></i></a>
                         <a href="{% url 'exe_member_registrations' el.member__uuid %}"
                            qtip="{% trans "View registrations" %}"><i class="fas fa-calendar-check"></i></a>
+                        {% if flag_defs %}
+                            <a href="#"
+                               class="edit_member_flags"
+                               mid="{{ el.member__uuid }}"
+                               qtip="{% trans "Edit flags" %}"><i class="fas fa-flag"></i></a>
+                        {% endif %}
                     </td>
                     <td>{{ el.member__surname | title }}</td>
                     <td>{{ el.member__name | title }}</td>
@@ -71,6 +78,11 @@
                         <td>{% if el.status != "s" %}{{ el.card_number|default_if_none:"" }}{% endif %}</td>
                     {% endif %}
                     <td>{{ el.run_names }}</td>
+                    {% for is_set in el.flags %}
+                        <td>
+                            {% if is_set %}<i class="fa-solid fa-check"></i>{% endif %}
+                        </td>
+                    {% endfor %}
                     {% if membership %}
                         <td>
                             {% if el.status == "s" %}
@@ -142,3 +154,40 @@
         </div>
     {% endif %}
 {% endblock content %}
+{% block js %}
+    {{ block.super }}
+    {% if flag_defs %}
+        <script nonce="{{ csp_nonce }}">
+        $(function() {
+            $(document).on('click', '.edit_member_flags', function (e) {
+                e.preventDefault();
+                const mid = $(this).attr('mid');
+
+                $.ajax({
+                    url: "{% url 'exe_membership_flags_get' %}",
+                    method: "POST",
+                    data: { mid: mid },
+                }).done(function(res) {
+                    if (res.k == 0) return;
+                    window.openLmModal(res.v, 'popup');
+                });
+            });
+
+            $(document).on('submit', '#member_flags_form', function (e) {
+                e.preventDefault();
+                const form = $(this);
+
+                $.ajax({
+                    url: "{% url 'exe_membership_flags_save' %}",
+                    method: "POST",
+                    data: form.serialize(),
+                }).done(function(res) {
+                    if (res.k == 1) {
+                        location.reload();
+                    }
+                });
+            });
+        });
+        </script>
+    {% endif %}
+{% endblock js %}

@@ -4,11 +4,11 @@
     {% if frame %}floating_iframe{% endif %}
 {% endblock body_class %}
 {% block title %}
-    {{ member_edit }} - {% trans "Participant" %}
+    {{ member_edit }} - {% trans "User" %}
 {% endblock title %}
 {% block content %}
     <p>Email: {{ member_edit.email }}</p>
-    {% include "elements/membership_cf.html" %}
+    {% include "elements/membership_cf.html" with member=member_edit %}
     <h2>{% trans "Personal data" %}</h2>
     <table class="mob">
         {% for label, value in profile_rows %}
