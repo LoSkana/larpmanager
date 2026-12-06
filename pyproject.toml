@@ -20,7 +20,7 @@ dependencies = [
   "asgiref==3.13.0",
   "babel==2.19.0",
   "beautifulsoup4==4.15.0",
-  "cryptography==50.0.2",
+  "cryptography==51.0.0",
   "deepl==2.0.0",
   "diff-match-patch==20241021",
   "django==6.1.3",
