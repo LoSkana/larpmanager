@@ -5,6 +5,10 @@
 {% endblock title %}
 {% block content %}
     <div class="user_resize platform form_container">
+        {% if payments_text %}
+            {{ payments_text | safe }}
+            <hr />
+        {% endif %}
         {% if invoice %}
             {% if membership_fee_bundled %}
                 <p>

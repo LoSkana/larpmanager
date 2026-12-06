@@ -7869,6 +7869,9 @@ msgstr "Er is een nieuwe versie van het platform beschikbaar"
 msgid "Added at the top of the main calendar page"
 msgstr "Bovenaan de hoofdkalenderpagina toegevoegd"
 
+msgid "Added at the top of the user payments page"
+msgstr "Toegevoegd bovenaan de betalingspagina van de gebruiker"
+
 msgid "An event cannot be its own campaign parent"
 msgstr "Een evenement kan niet zijn eigen campagne-ouder zijn"
 
@@ -7970,6 +7973,9 @@ msgstr "%(amount)s%(currency)s binnen %(days)s dagen"
 
 msgid "(Optional) The amount of voluntary donation"
 msgstr "(Optioneel) Het bedrag van de vrijwillige donatie"
+
+msgid "Added at the top of the event payment pages"
+msgstr "Toegevoegd bovenaan de betaalpagina's van het evenement"
 
 msgid "An error occurred while reordering elements"
 msgstr "Er is een fout opgetreden bij het herschikken van elementen"
