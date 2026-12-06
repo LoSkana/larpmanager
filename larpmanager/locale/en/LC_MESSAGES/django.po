@@ -8109,9 +8109,6 @@ msgstr ""
 msgid "This member has not registered for any events yet."
 msgstr ""
 
-msgid "No users found."
-msgstr ""
-
 msgid "Total users:"
 msgstr ""
 
@@ -8134,6 +8131,9 @@ msgid "View accounting"
 msgstr ""
 
 msgid "View registrations"
+msgstr ""
+
+msgid "Edit flags"
 msgstr ""
 
 msgid ""
@@ -12287,9 +12287,6 @@ msgstr ""
 msgid "Define custom status flags for users"
 msgstr ""
 
-msgid "View and edit each user's status flags"
-msgstr ""
-
 msgid "Manage participant questions and answer them"
 msgstr ""
 
@@ -14128,11 +14125,6 @@ msgid "Profile updated"
 msgstr ""
 
 msgid "Membership fee of"
-msgstr ""
-
-msgid ""
-"Datatable of users and their status flag values; click the edit icon to "
-"update a user's flags."
 msgstr ""
 
 msgid "Answer submitted!"

@@ -3,6 +3,7 @@
 import pytest
 from lm_shots import (
     ORGA,
+    VIEWPORT,
     PLAYER,
     Shooter,
     activate,
@@ -165,8 +166,12 @@ def test_user_flags(browser_type, live_server) -> None:
     page = sh.goto(sh.page(ORGA), "manage/member_flags/")
     sh.shot(3, [banner(page), content(page).locator(".dt-container").first], "Flag types")
 
-    page = sh.goto(sh.page(ORGA), "manage/members_flags/")
+    # Wider viewport so every flag column fits next to the user columns
+    page = sh.page(ORGA)
+    page.set_viewport_size({"width": 1700, "height": 800})
+    page = sh.goto(page, "manage/membership/")
     sh.shot(4, [banner(page), content(page).locator(".dt-container").first], "User flags of each user")
+    page.set_viewport_size(VIEWPORT)
     page.locator(".edit_member_flags").first.click()
     page.wait_for_timeout(1500)
     popup = page.locator("dialog[open], .popup:visible, #popup:visible").first

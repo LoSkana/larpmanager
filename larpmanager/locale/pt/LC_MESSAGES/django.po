@@ -1929,6 +1929,9 @@ msgstr "Easter egg"
 msgid "Edit dates"
 msgstr "Editar datas"
 
+msgid "Edit flags"
+msgstr "Editar flags"
+
 msgid "Edit guild"
 msgstr "Editar guilda"
 
@@ -3554,9 +3557,6 @@ msgstr "Texto em várias linhas"
 
 msgid "Multiple choice"
 msgstr "Escolha múltipla"
-
-msgid "No users found."
-msgstr "Nenhum utilizador encontrado."
 
 msgid "Non-residential"
 msgstr "Não residencial"
@@ -7439,9 +7439,6 @@ msgstr "Inscrição em %(event)s por %(user)s"
 
 msgid "Transportation: fuel and highway tolls"
 msgstr "Transporte: combustível e portagens"
-
-msgid "View and edit each user's status flags"
-msgstr "Ver e editar os sinalizadores de estado de cada utilizador"
 
 msgid "You are exploring a demo organization."
 msgstr "Estás a explorar uma organização de demonstração."
@@ -13693,13 +13690,6 @@ msgid ""
 msgstr ""
 "Configura modificadores de custo que ajustam os preços das habilidades com "
 "base em pré-requisitos ou campos da personagem"
-
-msgid ""
-"Datatable of users and their status flag values; click the edit icon to "
-"update a user's flags."
-msgstr ""
-"Tabela de utilizadores e os valores dos seus indicadores de estado; clica no"
-" ícone de edição para atualizar os indicadores de um utilizador."
 
 msgid ""
 "Disable the system that finds the character number when a special reference "

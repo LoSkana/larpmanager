@@ -223,19 +223,14 @@ urlpatterns = [
         name="exe_member_flags_delete",
     ),
     path(
-        "manage/members_flags/",
-        views_em.exe_members_flags,
-        name="exe_members_flags",
+        "manage/membership/flags/get/",
+        views_em.exe_membership_flags_get,
+        name="exe_membership_flags_get",
     ),
     path(
-        "manage/members_flags/get/",
-        views_em.exe_members_flags_get,
-        name="exe_members_flags_get",
-    ),
-    path(
-        "manage/members_flags/save/",
-        views_em.exe_members_flags_save,
-        name="exe_members_flags_save",
+        "manage/membership/flags/save/",
+        views_em.exe_membership_flags_save,
+        name="exe_membership_flags_save",
     ),
     path(
         "manage/mail/send",

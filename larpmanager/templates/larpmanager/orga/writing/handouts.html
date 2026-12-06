@@ -42,7 +42,7 @@
                            qtip="{% trans "Edit" %}"><i class="fas fa-edit"></i></a>
                     </td>
                     <td>{{ el }}</td>
-                    <td>
+                    <td class="row-actions">
                         <a href="{% url 'orga_handouts_view' run.get_slug el.uuid %}"
                            qtip="{% trans "View" %}"><i class="fa-solid fa-book-open"></i></a>
                         <a href="{% url 'orga_handouts_versions' run.get_slug el.uuid %}"

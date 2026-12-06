@@ -1929,6 +1929,9 @@ msgstr "Easter egg"
 msgid "Edit dates"
 msgstr "Upravit data"
 
+msgid "Edit flags"
+msgstr "Upravit příznaky"
+
 msgid "Edit guild"
 msgstr "Upravit cech"
 
@@ -3554,9 +3557,6 @@ msgstr "Víceřádkový text"
 
 msgid "Multiple choice"
 msgstr "Vícenásobná volba"
-
-msgid "No users found."
-msgstr "Nenalezeni žádní uživatelé."
 
 msgid "Non-residential"
 msgstr "Bez ubytování"
@@ -7439,9 +7439,6 @@ msgstr "Registrace na %(event)s provedená %(user)s"
 
 msgid "Transportation: fuel and highway tolls"
 msgstr "Doprava: palivo a dálniční poplatky"
-
-msgid "View and edit each user's status flags"
-msgstr "Zobrazit a upravit příznaky stavu každého uživatele"
 
 msgid "You are exploring a demo organization."
 msgstr "Prohlížíš si ukázkovou organizaci."
@@ -13380,13 +13377,6 @@ msgid ""
 msgstr ""
 "Nastav modifikátory nákladů, které upravují ceny schopností na základě "
 "předpokladů nebo vlastností postavy"
-
-msgid ""
-"Datatable of users and their status flag values; click the edit icon to "
-"update a user's flags."
-msgstr ""
-"Tabulka uživatelů a hodnot jejich stavových příznaků; klikni na ikonu úprav "
-"pro aktualizaci příznaků uživatele."
 
 msgid ""
 "Disable the system that finds the character number when a special reference "

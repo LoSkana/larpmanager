@@ -1929,6 +1929,9 @@ msgstr "Påskägg"
 msgid "Edit dates"
 msgstr "Ändra datum"
 
+msgid "Edit flags"
+msgstr "Redigera flaggor"
+
 msgid "Edit guild"
 msgstr "Redigera gillet"
 
@@ -3554,9 +3557,6 @@ msgstr "Text på flera rader"
 
 msgid "Multiple choice"
 msgstr "Flera valmöjligheter"
-
-msgid "No users found."
-msgstr "Inga användare hittades."
 
 msgid "Non-residential"
 msgstr "Icke-residentiell"
@@ -7439,9 +7439,6 @@ msgstr "Anmälan till %(event)s av %(user)s"
 
 msgid "Transportation: fuel and highway tolls"
 msgstr "Transport: bränsle och motorvägsavgifter"
-
-msgid "View and edit each user's status flags"
-msgstr "Visa och redigera varje användares statusflaggor"
 
 msgid "You are exploring a demo organization."
 msgstr "Du utforskar en demoorganisation."
@@ -13569,13 +13566,6 @@ msgid ""
 msgstr ""
 "Konfigurera kostnadsmodifikatorer som justerar förmågornas priser utifrån "
 "förutsättningar eller karaktärsfält"
-
-msgid ""
-"Datatable of users and their status flag values; click the edit icon to "
-"update a user's flags."
-msgstr ""
-"Datatabell över användare och deras statusflaggvärden; klicka på "
-"redigeringsikonen för att uppdatera en användares flaggor."
 
 msgid ""
 "Disable the system that finds the character number when a special reference "

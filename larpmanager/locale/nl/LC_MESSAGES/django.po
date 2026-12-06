@@ -1929,6 +1929,9 @@ msgstr "Paasei"
 msgid "Edit dates"
 msgstr "Datums bewerken"
 
+msgid "Edit flags"
+msgstr "Vlaggen bewerken"
+
 msgid "Edit guild"
 msgstr "Gilde bewerken"
 
@@ -3554,9 +3557,6 @@ msgstr "Meerregelige tekst"
 
 msgid "Multiple choice"
 msgstr "Meerkeuze"
-
-msgid "No users found."
-msgstr "Geen gebruikers gevonden."
 
 msgid "Non-residential"
 msgstr "Niet-residentieel"
@@ -7439,9 +7439,6 @@ msgstr "Aanmelding voor %(event)s door %(user)s"
 
 msgid "Transportation: fuel and highway tolls"
 msgstr "Vervoer: brandstof en snelwegtol"
-
-msgid "View and edit each user's status flags"
-msgstr "Bekijk en bewerk de statusmarkeringen van elke gebruiker"
 
 msgid "You are exploring a demo organization."
 msgstr "Je bekijkt een demo-organisatie."
@@ -13839,13 +13836,6 @@ msgid ""
 msgstr ""
 "Stel kostenmodificatoren in die de prijzen van vaardigheden aanpassen op "
 "basis van vereisten of karaktervelden"
-
-msgid ""
-"Datatable of users and their status flag values; click the edit icon to "
-"update a user's flags."
-msgstr ""
-"Datatabel met gebruikers en hun statusvlagwaarden; klik op het "
-"bewerkingspictogram om de vlaggen van een gebruiker bij te werken."
 
 msgid ""
 "Disable the system that finds the character number when a special reference "

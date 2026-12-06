@@ -291,7 +291,7 @@
     name: Users
     descr: Review the users of the organization, their registrations, accounting and membership
     slug: exe_membership
-    number: 0
+    number: 1
     config: membership
     active_if: null
     hidden: false
@@ -332,18 +332,6 @@
     active_if: member_flags_active
     hidden: false
     icon: flag
-    feature: member_status_flags
-    module: users
-- model: larpmanager.associationpermission
-  fields:
-    name: User flags
-    descr: View and edit each user's status flags
-    slug: exe_members_flags
-    number: 42
-    config: null
-    active_if: member_flags_active
-    hidden: false
-    icon: users
     feature: member_status_flags
     module: users
 - model: larpmanager.associationpermission
@@ -447,7 +435,7 @@
     name: Profile
     descr: Manage fields that track participants' data
     slug: exe_profile
-    number: 1
+    number: 11
     config: users
     active_if: null
     hidden: false
