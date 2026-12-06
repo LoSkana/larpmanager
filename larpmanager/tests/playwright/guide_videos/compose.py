@@ -57,31 +57,50 @@ MUSIC_CREDIT = (
     "Trimmed and faded for this video."
 )
 
-ASS_HEADER = f"""[Script Info]
+# Vertical videos: wider text in narrower margins, and the role badge at the top, clear of the captions
+CAPTION_STYLES = {
+    False: f"""\
+Style: caption,{FONT},40,&H00FFFFFF,&H00FFFFFF,&H28302012,&H00000000,-1,0,0,0,100,100,0,0,3,18,0,2,160,160,56,1
+Style: step,{FONT},54,&H00FFFFFF,&H00FFFFFF,&H10806000,&H00000000,-1,0,0,0,100,100,0,0,3,24,0,2,160,160,56,1
+Style: role_organizer,{FONT},30,&H00FFFFFF,&H00FFFFFF,&H103C3012,&H00000000,-1,0,0,0,100,100,0,0,3,12,0,3,40,40,44,1
+Style: role_player,{FONT},30,&H00FFFFFF,&H00FFFFFF,&H10005AA8,&H00000000,-1,0,0,0,100,100,0,0,3,12,0,3,40,40,44,1
+Style: role_collaborator,{FONT},30,&H00FFFFFF,&H00FFFFFF,&H103A6B2F,&H00000000,-1,0,0,0,100,100,0,0,3,12,0,3,40,40,44,1
+Style: hook,{FONT},72,&H00FFFFFF,&H00FFFFFF,&H10806000,&H00000000,-1,0,0,0,100,100,0,0,3,28,0,8,160,160,90,1""",
+    True: f"""\
+Style: caption,{FONT},60,&H00FFFFFF,&H00FFFFFF,&H28302012,&H00000000,-1,0,0,0,100,100,0,0,3,20,0,2,60,60,290,1
+Style: step,{FONT},70,&H00FFFFFF,&H00FFFFFF,&H10806000,&H00000000,-1,0,0,0,100,100,0,0,3,26,0,2,60,60,290,1
+Style: role_organizer,{FONT},34,&H00FFFFFF,&H00FFFFFF,&H103C3012,&H00000000,-1,0,0,0,100,100,0,0,3,12,0,9,40,40,40,1
+Style: role_player,{FONT},34,&H00FFFFFF,&H00FFFFFF,&H10005AA8,&H00000000,-1,0,0,0,100,100,0,0,3,12,0,9,40,40,40,1
+Style: role_collaborator,{FONT},34,&H00FFFFFF,&H00FFFFFF,&H103A6B2F,&H00000000,-1,0,0,0,100,100,0,0,3,12,0,9,40,40,40,1
+Style: hook,{FONT},84,&H00FFFFFF,&H00FFFFFF,&H10806000,&H00000000,-1,0,0,0,100,100,0,0,3,30,0,8,60,60,140,1""",
+}
+
+ASS_HEADER = """[Script Info]
 ScriptType: v4.00+
-PlayResX: {WIDTH}
-PlayResY: {HEIGHT}
+PlayResX: {width}
+PlayResY: {height}
 WrapStyle: 0
 ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, \
 StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: caption,{FONT},40,&H00FFFFFF,&H00FFFFFF,&H28302012,&H00000000,-1,0,0,0,100,100,0,0,3,18,0,2,160,160,56,1
-Style: step,{FONT},54,&H00FFFFFF,&H00FFFFFF,&H10806000,&H00000000,-1,0,0,0,100,100,0,0,3,24,0,2,160,160,56,1
-Style: role_organizer,{FONT},30,&H00FFFFFF,&H00FFFFFF,&H103C3012,&H00000000,-1,0,0,0,100,100,0,0,3,12,0,3,40,40,44,1
-Style: role_player,{FONT},30,&H00FFFFFF,&H00FFFFFF,&H10005AA8,&H00000000,-1,0,0,0,100,100,0,0,3,12,0,3,40,40,44,1
-Style: role_collaborator,{FONT},30,&H00FFFFFF,&H00FFFFFF,&H103A6B2F,&H00000000,-1,0,0,0,100,100,0,0,3,12,0,3,40,40,44,1
-Style: title,{FONT},112,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,5,120,120,0,1
-Style: subtitle,{FONT},56,&H00D8E8EE,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,120,120,0,1
-Style: intro_title,{FONT},146,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,5,120,120,0,1
-Style: intro_subtitle,{FONT},73,&H00D8E8EE,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,120,120,0,1
-Style: recap_title,{FONT},64,&H00D8E8EE,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,4,120,120,0,1
-Style: recap,{FONT},54,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,4,120,120,0,1
+{caption_styles}
+Style: title,{font},112,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,5,120,120,0,1
+Style: subtitle,{font},56,&H00D8E8EE,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,120,120,0,1
+Style: intro_title,{font},146,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,5,120,120,0,1
+Style: intro_subtitle,{font},73,&H00D8E8EE,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,120,120,0,1
+Style: recap_title,{font},64,&H00D8E8EE,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,0,0,1,0,0,4,120,120,0,1
+Style: recap,{font},54,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,4,120,120,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
+
+
+def frame_size(timeline: dict) -> tuple[int, int]:
+    """Return the size of the video: the recorded screen, landscape by default."""
+    return timeline.get("width", WIDTH), timeline.get("height", HEIGHT)
 
 
 def run_ffmpeg(arguments: list[str], cwd: Path) -> None:
@@ -115,7 +134,9 @@ def step_title(text: str) -> str:
 
 
 def lead_seconds(timeline: dict) -> float:
-    """Return the length of the title and recap cards before the capture."""
+    """Return the length of the title and recap cards before the capture; vertical videos open on the capture."""
+    if timeline.get("vertical"):
+        return 0.0
     steps = [caption for caption in timeline["captions"] if caption["kind"] == "step"]
     return INTRO_SECONDS + RECAP_BASE_SECONDS + RECAP_STEP_SECONDS * len(steps)
 
@@ -167,6 +188,8 @@ def final_captions(timeline: dict) -> list[dict]:
 
 def recap_events(captions: list[dict], lead: float) -> list[str]:
     """Return the ASS events of the card listing the steps, shown one after the other."""
+    if not lead:
+        return []
     steps = [step_title(caption["text"]) for caption in captions if caption["kind"] == "step"]
     left = WIDTH * RECAP_LEFT
     top = (HEIGHT - RECAP_LINE_HEIGHT * (len(steps) + 1)) / 2
@@ -205,15 +228,20 @@ def write_captions(output_dir: Path, timeline: dict, captions: list[dict]) -> No
     """Write the burned-in ASS captions and the SRT file for the video platform."""
     lead = lead_seconds(timeline)
     total = lead + body_duration(timeline) + OUTRO_SECONDS
-    events = [
-        f"Dialogue: 0,{ass_time(0.2)},{ass_time(INTRO_SECONDS)},intro_title,,0,0,0,,"
-        f"{{\\fad(300,300)\\pos({WIDTH / 2},{HEIGHT * TITLE_TOP})}}{timeline['title']}",
-        f"Dialogue: 0,{ass_time(0.6)},{ass_time(INTRO_SECONDS)},intro_subtitle,,0,0,0,,"
-        f"{{\\fad(300,300)\\pos({WIDTH / 2},{HEIGHT * INTRO_SUBTITLE_TOP})}}LarpManager Guide",
+    width, height = frame_size(timeline)
+    events = []
+    if lead:
+        events += [
+            f"Dialogue: 0,{ass_time(0.2)},{ass_time(INTRO_SECONDS)},intro_title,,0,0,0,,"
+            f"{{\\fad(300,300)\\pos({width / 2},{height * TITLE_TOP})}}{timeline['title']}",
+            f"Dialogue: 0,{ass_time(0.6)},{ass_time(INTRO_SECONDS)},intro_subtitle,,0,0,0,,"
+            f"{{\\fad(300,300)\\pos({width / 2},{height * INTRO_SUBTITLE_TOP})}}LarpManager Guide",
+        ]
+    events += [
         f"Dialogue: 0,{ass_time(total - OUTRO_SECONDS + 0.2)},{ass_time(total)},title,,0,0,0,,"
-        f"{{\\fad(300,0)\\pos({WIDTH / 2},{HEIGHT * TITLE_TOP})}}larpmanager.com",
+        f"{{\\fad(300,0)\\pos({width / 2},{height * TITLE_TOP})}}larpmanager.com",
         f"Dialogue: 0,{ass_time(total - OUTRO_SECONDS + 0.6)},{ass_time(total)},subtitle,,0,0,0,,"
-        f"{{\\fad(300,0)\\pos({WIDTH / 2},{HEIGHT * SUBTITLE_TOP})}}Manage your LARP events",
+        f"{{\\fad(300,0)\\pos({width / 2},{height * SUBTITLE_TOP})}}Manage your LARP events",
         *recap_events(captions, lead),
     ]
     srt_entries = []
@@ -225,7 +253,10 @@ def write_captions(output_dir: Path, timeline: dict, captions: list[dict]) -> No
         if not caption["kind"].startswith("role_"):
             entry = f"{srt_time(caption['start'])} --> {srt_time(caption['end'])}\n{caption['text']}\n"
             srt_entries.append(f"{len(srt_entries) + 1}\n{entry}")
-    (output_dir / "captions.ass").write_text(ASS_HEADER + "\n".join(events) + "\n")
+    header = ASS_HEADER.format(
+        width=width, height=height, font=FONT, caption_styles=CAPTION_STYLES[bool(timeline.get("vertical"))]
+    )
+    (output_dir / "captions.ass").write_text(header + "\n".join(events) + "\n")
     (output_dir / "captions.srt").write_text("\n".join(srt_entries))
 
 
@@ -234,19 +265,29 @@ def render(output_dir: Path, timeline: dict, music: Path, logo: Path) -> None:
     body = body_duration(timeline)
     lead = lead_seconds(timeline)
     total = lead + body + OUTRO_SECONDS
+    width, height = frame_size(timeline)
 
     keep = "+".join(f"between(t,{cut_start:.3f},{cut_end:.3f})" for cut_start, cut_end in timeline["cuts"])
     select = f"select='not({keep})'," if keep else ""
-    logo_position = f"(W-w)/2:{int(HEIGHT * LOGO_TOP)}"
+    logo_position = f"(W-w)/2:{int(height * LOGO_TOP)}"
+    if lead:
+        intro = (
+            f"[1:v]scale={LOGO_WIDTH}:-1,split[logo_intro][logo_outro];"
+            f"color=c={CARD_COLOR}:s={width}x{height}:r={FRAME_RATE}:d={lead}[intro_bg];"
+            f"[intro_bg][logo_intro]overlay={logo_position}:enable='lt(t,{INTRO_SECONDS})',"
+            f"format=yuv420p,setsar=1[intro];"
+        )
+        parts = "[intro][body][outro]concat=n=3"
+    else:
+        intro = f"[1:v]scale={LOGO_WIDTH}:-1[logo_outro];"
+        parts = "[body][outro]concat=n=2"
     video_filter = (
         f"[0:v]{select}setpts=N/{FRAME_RATE}/TB,format=yuv420p,trim=duration={body:.3f}[main];"
-        f"[1:v]scale={LOGO_WIDTH}:-1,split[logo_intro][logo_outro];"
-        f"color=c={CARD_COLOR}:s={WIDTH}x{HEIGHT}:r={FRAME_RATE}:d={lead}[intro_bg];"
-        f"color=c={CARD_COLOR}:s={WIDTH}x{HEIGHT}:r={FRAME_RATE}:d={OUTRO_SECONDS}[outro_bg];"
-        f"[intro_bg][logo_intro]overlay={logo_position}:enable='lt(t,{INTRO_SECONDS})',format=yuv420p,setsar=1[intro];"
+        f"{intro}"
+        f"color=c={CARD_COLOR}:s={width}x{height}:r={FRAME_RATE}:d={OUTRO_SECONDS}[outro_bg];"
         f"[outro_bg][logo_outro]overlay={logo_position},format=yuv420p,setsar=1[outro];"
         f"[main]setsar=1[body];"
-        f"[intro][body][outro]concat=n=3:v=1:a=0,ass=captions.ass[video];"
+        f"{parts}:v=1:a=0,ass=captions.ass[video];"
         f"[2:a]atrim=duration={total:.3f},asetpts=PTS-STARTPTS,"
         f"afade=t=in:d={MUSIC_FADE_IN},afade=t=out:st={total - MUSIC_FADE_OUT:.3f}:d={MUSIC_FADE_OUT},"
         f"loudnorm=I={MUSIC_LOUDNESS}:TP=-1.5:LRA=11,aresample=48000[audio]"
@@ -265,7 +306,8 @@ def render(output_dir: Path, timeline: dict, music: Path, logo: Path) -> None:
         ],  # fmt: skip
         output_dir,
     )
-    run_ffmpeg(["-ss", str(INTRO_SECONDS / 2), "-i", "guide.mp4", "-frames:v", "1", "thumbnail.png"], output_dir)
+    thumbnail_time = INTRO_SECONDS / 2 if lead else body / 2
+    run_ffmpeg(["-ss", str(thumbnail_time), "-i", "guide.mp4", "-frames:v", "1", "thumbnail.png"], output_dir)
 
 
 def main() -> None:
@@ -276,8 +318,10 @@ def main() -> None:
     captions = final_captions(timeline)
     write_captions(output_dir, timeline, captions)
     render(output_dir, timeline, music, logo)
-    chapters = "\n".join(chapter_lines(captions))
-    description = f"{timeline['title']} - LarpManager\n\nChapters:\n{chapters}\n\nMusic:\n{MUSIC_CREDIT}\n"
+    description = f"{timeline['title']} - LarpManager\n\n"
+    if not timeline.get("vertical"):
+        description += "Chapters:\n" + "\n".join(chapter_lines(captions)) + "\n\n"
+    description += f"Music:\n{MUSIC_CREDIT}\n"
     (output_dir / "description.txt").write_text(description)
 
 

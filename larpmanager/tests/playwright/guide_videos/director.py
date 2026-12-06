@@ -37,6 +37,9 @@ if TYPE_CHECKING:
 
 SCREEN_WIDTH = 1920
 SCREEN_HEIGHT = 1080
+VERTICAL_WIDTH = 1080
+# 4:5, the tallest shape the Reddit and Instagram feeds show uncropped
+VERTICAL_HEIGHT = 1350
 FRAME_RATE = 30
 
 CURSOR_TRAVEL_SECONDS = 0.6
@@ -50,11 +53,20 @@ DRAG_STEP_MS = 50
 DRAG_THRESHOLD_PIXELS = 8
 CLICK_LEAD_SECONDS = 0.3
 CAPTION_SAFE_AREA = 0.8
+# Vertical captions sit higher, above the bottom bar of the phone layout
+VERTICAL_CAPTION_SAFE_AREA = 0.68
 CUT_MARGIN_SECONDS = 0.4
 CONFIRM_LEAD_SECONDS = 0.9
 ROLE_CARD_SECONDS = 2.2
 ROLE_SWITCH_HOLD_SECONDS = 2.0
 ROLE_CARD_FADE_SECONDS = 0.4
+
+
+
+def screen_size(*, vertical: bool) -> tuple[int, int]:
+    """Return the captured screen size: phone-shaped for vertical videos."""
+    return (VERTICAL_WIDTH, VERTICAL_HEIGHT) if vertical else (SCREEN_WIDTH, SCREEN_HEIGHT)
+
 
 ORGANIZER = "organizer"
 PLAYER = "player"
@@ -154,8 +166,8 @@ CURSOR_SCRIPT = """
       card(title, subtitle, color) {
         const card = float(document.createElement('div'));
         card.id = 'guideRoleCard';
-        card.innerHTML = '<div style="font-size:64px;font-weight:700"></div>'
-          + '<div style="font-size:30px;margin-top:18px;opacity:.9"></div>';
+        card.innerHTML = '<div style="font-size:min(64px,9vw);font-weight:700;text-align:center"></div>'
+          + '<div style="font-size:min(30px,5vw);margin-top:18px;opacity:.9;text-align:center"></div>';
         card.children[0].textContent = title;
         card.children[1].textContent = subtitle;
         Object.assign(card.style, {
@@ -182,13 +194,21 @@ CURSOR_SCRIPT = """
 class Director:
     """Runs one storyboard: moves a visible cursor, records the screen, logs caption timings."""
 
-    def __init__(self, page: Page, base_url: str, output_dir: Path, title: str, pace: float = 1.0) -> None:
-        """Bind to a browser page and prepare the output directory; a lower pace means quicker actions."""
+    def __init__(
+        self, page: Page, base_url: str, output_dir: Path, title: str, pace: float = 1.0, *, vertical: bool = False
+    ) -> None:
+        """Bind to a browser page and prepare the output directory; a lower pace means quicker actions.
+
+        A vertical director records a phone-sized screen for short social videos, opened by a hook instead of cards.
+        """
         self.page = page
         self.base_url = base_url
         self.output_dir = output_dir
         self.title = title
         self.pace = pace
+        self.vertical = vertical
+        self.caption_safe_area = VERTICAL_CAPTION_SAFE_AREA if vertical else CAPTION_SAFE_AREA
+        self.width, self.height = screen_size(vertical=vertical)
         self.captions: list[dict[str, Any]] = []
         self.cuts: list[list[float]] = []
         self._recorder: subprocess.Popen | None = None
@@ -213,7 +233,7 @@ class Director:
             "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
             "-f", "x11grab", "-draw_mouse", "0",
             "-framerate", str(FRAME_RATE),
-            "-video_size", f"{SCREEN_WIDTH}x{SCREEN_HEIGHT}",
+            "-video_size", f"{self.width}x{self.height}",
             "-i", os.environ["DISPLAY"],
             "-c:v", "libx264", "-preset", "ultrafast", "-crf", "14", "-pix_fmt", "yuv420p",
             str(raw_path),
@@ -235,7 +255,15 @@ class Director:
         if self._recorder:
             self._recorder.communicate(input=b"q", timeout=30)
             self._recorder = None
-        timeline ={"title": self.title, "duration": duration, "captions": self.captions, "cuts": self.cuts}
+        timeline = {
+            "title": self.title,
+            "duration": duration,
+            "captions": self.captions,
+            "cuts": self.cuts,
+            "width": self.width,
+            "height": self.height,
+            "vertical": self.vertical,
+        }
         (self.output_dir / "timeline.json").write_text(json.dumps(timeline, indent=2))
 
     def abort(self) -> None:
@@ -290,6 +318,10 @@ class Director:
         self._wait(seconds)
         self._close_caption()
 
+    def hook(self, text: str) -> None:
+        """Show a large headline at the top of the screen, kept until the next caption."""
+        self._open(text, "hook")
+
     def say(self, text: str) -> None:
         """Show a caption, kept until the next one."""
         self._open(text, "caption")
@@ -328,7 +360,7 @@ class Director:
         if not box:
             msg = f"Target has no visible box: {target}"
             raise RuntimeError(msg)
-        if box["y"] + box["height"] > self.page.evaluate("() => innerHeight") * CAPTION_SAFE_AREA:
+        if box["y"] + box["height"] > self.page.evaluate("() => innerHeight") * self.caption_safe_area:
             target.evaluate("(element) => element.scrollIntoView({block: 'center'})")
             box = target.bounding_box()
         horizontal = box["x"] + min(box["width"] / 2, 60)

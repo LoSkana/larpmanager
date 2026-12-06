@@ -15,7 +15,13 @@ if [[ ! -f "$MUSIC" ]]; then
   curl -sSLf -o "$MUSIC" "$MUSIC_URL"
 fi
 
-POSTGRES_DB=guide_videos PYTEST_XDIST_WORKER=vid xvfb-run -a -s "-screen 0 1920x1080x24" \
+# Storyboards setting VERTICAL record a phone-shaped screen
+SCREEN="1920x1080"
+if grep -q "^VERTICAL = True" "$STORYBOARD_DIR/${SLUG}_storyboard.py"; then
+  SCREEN="1080x1350"
+fi
+
+POSTGRES_DB=guide_videos PYTEST_XDIST_WORKER=vid xvfb-run -a -s "-screen 0 ${SCREEN}x24" \
   "$PYTHON_BIN" -m pytest "$STORYBOARD_DIR/${SLUG}_storyboard.py" -x -q -p no:cacheprovider
 
 "$PYTHON_BIN" "$STORYBOARD_DIR/compose.py" ".guide_videos/output/$SLUG" "$MUSIC" larpmanager/static/lm_logo.png
