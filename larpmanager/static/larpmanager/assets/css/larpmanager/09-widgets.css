@@ -447,6 +447,36 @@ body.association.new_v20 .user_resize {
   .ability-search-bar {
     flex: 0;
   }
+
+  /* Confirm pinned to the bottom, within thumb reach, shown once a card is selected */
+  .ability-top-row input[type="submit"] {
+    position: fixed;
+    left: 5vw;
+    bottom: 1em;
+    /* Inputs do not stretch between left and right, and mobile inputs force their size: both are overridden */
+    width: 90vw !important;
+    max-width: none !important;
+    z-index: 250;
+    font-weight: bold;
+    border: 3px solid var(--ter-clr) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    /* Same tint as other buttons, over a solid fill so the cards below do not show through */
+    background:
+      linear-gradient(rgba(var(--ter-rgb), 0.35), rgba(var(--ter-rgb), 0.35)),
+      var(--sec-clr);
+  }
+
+  .new_v22 .ability-top-row input[type="submit"] {
+    bottom: calc(3vw + 7dvh + 0.75em);
+  }
+
+  .ability-top-row input[type="submit"]:disabled {
+    display: none;
+  }
+
+  .ability-selector {
+    padding-bottom: 5em;
+  }
 }
 
 @media (min-width: 841px) {

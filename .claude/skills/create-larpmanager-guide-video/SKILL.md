@@ -167,6 +167,10 @@ Writing lists offer more than edit: row icons `.fa-book-open` (View) and `.fa-fi
 
 Selectors and helpers can usually be taken from `larpmanager/tests/playwright/*_test.py`. Look for a test of the same feature first.
 
+## Vertical Short Videos
+
+Short vertical videos for social feeds (`VERTICAL = True`) use this same tooling: see the `create-larpmanager-short-video` skill.
+
 ## Music
 
 Use "Inspired" by Kevin MacLeod, downloaded by the script at build time. It is free under CC BY 4.0 with credit in the video description, including for monetized videos. The credit in `description.txt` declares the trim and fade.

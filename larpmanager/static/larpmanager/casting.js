@@ -192,8 +192,14 @@ function load_grid() {
         return kv2[1] - kv1[1]
     })
 
+    // Show the priority column only when players have different ticket priorities
+    var priorities = new Set(Object.keys(preferences).map(function(key) { return players[key]['prior']; }));
+    var show_priority = priorities.size > 1;
+
     // Build table header row
-    var aux = '<tr><th></th><th>{0}</th><th>{1}</th>'.format(trads['g'], trads['p']);
+    var aux = '<tr><th></th><th>{0}</th>'.format(trads['g']);
+    if (show_priority)
+        aux += '<th>{0}</th>'.format(trads['p']);
     if (casting_avoid)
         aux += '<th>{0}</th>'.format(trads['e'])  // Add "Avoid" column if enabled
     for (var ix = 0; ix < num_pref; ix++) {
@@ -219,7 +225,9 @@ function load_grid() {
         if (key in avoids) av = avoids[key];
 
         // Start building row: checkbox, player name, priority
-        aux = '<tr class="p_{1}"><td class="include"><input type=checkbox></td><td>{0}{3}</td><td>{2}</td>'.format(esc_html(players[key]['name']), key, players[key]['prior'], edit_pref_icon(key));
+        aux = '<tr class="p_{1}"><td class="include"><input type=checkbox></td><td>{0}{2}</td>'.format(esc_html(players[key]['name']), key, edit_pref_icon(key));
+        if (show_priority)
+            aux += '<td>{0}</td>'.format(players[key]['prior']);
         if (casting_avoid)
             aux += '<td>{0}</td>'.format(esc_html(av))  // Add avoid column if enabled
 
@@ -408,11 +416,13 @@ function exec_assigner() {
                     // Base disappointment from preference order (exponential: 1, 2, 4, 8, 16...)
                     dis = disappoint[iy];
 
-                    // Multiply by registration date factor (earlier = higher disappointment)
-                    dis *= (players[key]['reg_days'] * reg_priority / 30.0);
+                    // Multiply by registration date factor, if enabled (earlier = higher disappointment)
+                    if (reg_priority)
+                        dis *= 1 + players[key]['reg_days'] * reg_priority / 30.0;
 
-                    // Multiply by payment date factor (earlier = higher disappointment)
-                    dis *= (players[key]['pay_days'] * pay_priority / 30.0);
+                    // Multiply by payment date factor, if enabled (earlier = higher disappointment)
+                    if (pay_priority)
+                        dis *= 1 + players[key]['pay_days'] * pay_priority / 30.0;
 
                     // Multiply by player priority setting
                     var prior = players[key]['prior'];
@@ -421,7 +431,7 @@ function exec_assigner() {
 
                 // Build variable object for this player-character pairing
                 v = {}
-                v['disappoint'] = Math.floor(dis);  // Objective function: minimize this
+                v['disappoint'] = dis;  // Objective function: minimize this
                 v['p' + key] = '1';  // Constraint: this uses 1 slot for player
                 v['c' + ch] = '1';   // Constraint: this uses 1 slot for character
                 if (iy != null) v['o' + key] = '0'; else v['o' + key] = '1';  // Constraint: valid vs invalid choice

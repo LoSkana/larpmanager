@@ -31,9 +31,8 @@ import pytest
 
 from larpmanager.tests.playwright.guide_videos.director import (
     CURSOR_SCRIPT,
-    SCREEN_HEIGHT,
-    SCREEN_WIDTH,
     Director,
+    screen_size,
 )
 
 if TYPE_CHECKING:
@@ -42,6 +41,8 @@ if TYPE_CHECKING:
     from playwright.sync_api import BrowserType
 
 UI_SCALE = 1.25
+# Phone-sized page: 540 CSS pixels wide, under the mobile breakpoint of the app; Chrome windows are at least 500 wide
+VERTICAL_UI_SCALE = 2.0
 ACTION_TIMEOUT_MS = 30_000
 BROWSER_PREFERENCES = {
     "credentials_enable_service": False,
@@ -65,6 +66,9 @@ def director(
     output_root = Path(os.environ.get("GUIDE_VIDEO_OUTPUT", ".guide_videos/output"))
     slug = request.node.path.stem.removesuffix("_storyboard")
     title = getattr(request.module, "TITLE", slug)
+    vertical = getattr(request.module, "VERTICAL", False)
+    width, height = screen_size(vertical=vertical)
+    scale = VERTICAL_UI_SCALE if vertical else UI_SCALE
 
     profile_dir = tmp_path / "profile"
     (profile_dir / "Default").mkdir(parents=True)
@@ -82,16 +86,16 @@ def director(
             "--no-first-run",
             "--disable-infobars",
             "--hide-scrollbars",
-            f"--force-device-scale-factor={UI_SCALE}",
-            f"--window-size={int(SCREEN_WIDTH / UI_SCALE)},{int(SCREEN_HEIGHT / UI_SCALE)}",
+            f"--force-device-scale-factor={scale}",
+            f"--window-size={int(width / scale)},{int(height / scale)}",
             "--window-position=0,0",
         ],
     )
     context.add_init_script(CURSOR_SCRIPT)
     page = context.pages[0]
     page.set_default_timeout(ACTION_TIMEOUT_MS)
-
-    guide = Director(page, live_server.url, output_root / slug, title, getattr(request.module, "PACE", 1.0))
+    pace = getattr(request.module, "PACE", 1.0)
+    guide = Director(page, live_server.url, output_root / slug, title, pace, vertical=vertical)
     yield guide
 
     guide.abort()

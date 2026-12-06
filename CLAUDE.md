@@ -209,6 +209,16 @@ The public guides (`/guides/`) are defined in `larpmanager/fixtures/guide.yaml` 
 | `membership` | `membership_storyboard.py` | Membership request document, upload, approval, annual fee payment and confirmation |
 | `inventory` | `warehouse_storyboard.py` | Warehouse containers, items with photos and quantities, event areas, assignments, manifest loading and on-site check |
 
+### Short Videos
+Short vertical videos for social feeds are recorded by `larpmanager/tests/playwright/guide_videos/<name>_short_storyboard.py` (`VERTICAL = True`, phone layout); they have no guide page.
+- **If a branch changes a behaviour shown in a short** (listed below), in the same branch: update the storyboard so it still runs, and state in the PR which shorts need re-recording (with the `create-larpmanager-short-video` skill).
+
+| Short | Storyboard | Documented behaviour |
+|---|---|---|
+| `abilities_short` | `abilities_short_storyboard.py` | Player ability page (phone layout, pinned Confirm), prerequisites and requirements, computed sheet fields, organizer ability form |
+| `assign_short` | `assign_short_storyboard.py` | Player casting preferences, organizer casting grid and algorithm, blocking a pairing, upload, assigned character on the event page |
+| `creation_short` | `creation_short_storyboard.py` | Player character form and proposal, approval from the character list, new character fields, fields locked after approval |
+
 ### Permission System
 - **Feature-based**: Features control availability of functionality (see [Features Guide](docs/01-features-and-permissions.md))
 - **Role-based**: Organization and event-level roles with assigned permissions
