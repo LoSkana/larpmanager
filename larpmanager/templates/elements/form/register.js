@@ -258,18 +258,6 @@ $(document).ready(function(){
 
 });
 
-function slugify(text) {
-  return text
-    .toString()
-    .normalize('NFKD')             // normalizza caratteri Unicode
-    .replace(/[\u0300-\u036f]/g, '') // rimuove segni diacritici
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9 -]/g, '')    // rimuove caratteri non validi
-    .replace(/\s+/g, '-')           // sostituisce spazi con -
-    .replace(/-+/g, '-');           // rimuove ripetizioni di -
-}
-
 {% include "elements/form/mandatory.js" %}
 
 function check_mandatory() {

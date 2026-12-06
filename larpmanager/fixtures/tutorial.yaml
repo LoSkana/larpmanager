@@ -574,6 +574,7 @@
       <p>Then, in the edit form of each question, choose its section in the <strong>Section</strong> field.</p>
       <p>In the participant's registration form, the sections are shown as collapsible parts (by clicking on the header, the section questions are shown or hidden).</p>
       <p><img src="/static/tutorials/110_registration-form_10.webp" alt="Registration form section" width="947" height="616"></p>
+      <p>Signup request questions (see <a href="/tutorials/registration-form/#approval-process" target="_blank" rel="noopener"><em><strong>Approval process</strong></em></a> below) can be grouped in sections too. Enable <strong>Sections in signup request</strong> in <a href="/redirect/event/manage/config/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Configuration &gt; Registrations</strong></a>: the <strong>Section</strong> field then appears in the edit form of each request question.</p>
       <hr>
       <h2>Additional configurations</h2>
       <p>In <a href="/redirect/event/manage/config/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Configuration &gt; Registrations</strong></a>, you can find the following configurations:</p>
@@ -588,6 +589,7 @@
       <li><strong>Age Selection:</strong> Adds a "Minimum Age" field to each registration question. If set, the question is shown only to participants who meet or exceed the specified age.</li>
       <li><strong>Disable cancellation</strong>: If enabled, participants cannot directly cancel their own registration; if they press than button, a request will instead be sent to the organizers, that can manually cancel it.</li>
       <li><strong>Approval process:</strong> see next paragraph.</li>
+      <li><strong>Sections in signup request:</strong> Shown only if the <strong>Sections</strong> feature is active. If enabled, signup request questions can be grouped in sections too, like registration questions. If disabled, their sections are ignored but not removed.</li>
       </ul>
       <h2>Approval process</h2>
       <p>If the configuration is enabled in <a href="/redirect/event/manage/config/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Configuration &gt; Registrations</strong></a>, then participants cannot directly sign up to the event.</p>

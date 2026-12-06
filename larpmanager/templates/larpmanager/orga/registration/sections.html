@@ -1,7 +1,7 @@
 {% extends "utils.html" %}
 {% load i18n %}
 {% block title %}
-    {% trans "Registration sections" %} - {{ run.search }}
+    {% trans "Form sections" %} - {{ run.search }}
 {% endblock title %}
 {% block content %}
     {% include "elements/table/header.html" %}
@@ -35,7 +35,10 @@
                     <td>
                         {% for ch in el.questions.all %}
                             {% include "elements/comma.html" %}
-                            <a href="{% url 'orga_registration_form_edit' run.get_slug "registration" ch.uuid %}">{{ ch.name }}</a>
+                            <a href="{% url 'orga_registration_form_edit' run.get_slug ch.registration_type ch.uuid %}">{{ ch.name }}</a>
+                            {% if ch.registration_type == "request" %}
+                                ({% trans "Request" %})
+                            {% endif %}
                         {% endfor %}
                     </td>
                     <td>
@@ -49,7 +52,7 @@
     </table>
     {% if not list %}
         <p class="no-elements-available">
-            {% trans "No registration form sections have been created yet. Use the button above to add a section to organize your registration questions." %}
+            {% trans "No form sections have been created yet. Use the button above to add a section to organize the questions of the registration form (and of the signup request form, if enabled in the configuration)." %}
         </p>
     {% endif %}
     {% include "elements/table/footer.html" %}

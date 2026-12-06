@@ -1,4 +1,10 @@
 {% load i18n %}
+// Slug of a section name, matching the sec_<slug> classes of the form sections
+function slugify(text) {
+    return String(text).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
+        .replace(/[^a-z0-9 -]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
+}
+
 function is_mandatory_empty(el) {
     if (el.is('div')) return !el.find('input:checked').length;
     if (el.is('input:checkbox, input:radio')) return !el.is(':checked');

@@ -679,6 +679,11 @@ class RegistrationQuestion(UuidMixin, OrderMixin, BaseModel):
         """Return string representation."""
         return f"{self.event} - {self.name[:30]}"
 
+    @property
+    def registration_type(self) -> str:
+        """Return the url slug of the form the question belongs to (e.g. "registration", "request")."""
+        return REGISTRATION_APPLICABLE_TO_TYPE[self.applicable]
+
     def show(self) -> dict[str, Any]:
         """Return JSON-serializable dict with description and name attributes."""
         js = {}

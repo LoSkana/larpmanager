@@ -20,13 +20,18 @@
 
 """Tests for registration question form section field handling"""
 
+from unittest.mock import patch
+
 import pytest
 from django import forms
 
-from larpmanager.forms.registration import OrgaRegistrationQuestionForm
-from larpmanager.models.form import BaseQuestionType, RegistrationQuestion
-from larpmanager.models.registration import RegistrationSection
+from larpmanager.forms.event import OrgaConfigForm
+from larpmanager.forms.registration import OrgaRegistrationQuestionForm, RequestApprovalForm
+from larpmanager.models.form import BaseQuestionType, RegistrationQuestion, RegistrationQuestionApplicable
+from larpmanager.models.registration import Registration, RegistrationSection
 from larpmanager.tests.unit.base import BaseTestCase
+from larpmanager.utils.io.download.forms import export_registration_form
+from larpmanager.utils.registrations.questions import get_cached_form_questions, get_ordered_registration_questions
 
 
 @pytest.mark.django_db
@@ -279,3 +284,105 @@ class TestRegistrationQuestionForm(BaseTestCase):
 
         # Verify section field is not present
         self.assertNotIn("section", form.fields)
+
+
+SECTIONS = "reg_que_sections"
+REQUEST_SECTIONS = "reg_que_request_sections"
+BOTH = [SECTIONS, REQUEST_SECTIONS]
+REQUEST = RegistrationQuestionApplicable.REQUEST
+
+
+@pytest.mark.django_db
+class TestRequestQuestionSections(BaseTestCase):
+    """Test the sections of the signup request questions, gated by the request sections setting."""
+
+    def get_request_form(self, features: list[str]) -> RequestApprovalForm:
+        """Build the player signup request form."""
+        run = self.get_run()
+        context = {"event": run.event, "run": run, "features": features, "member": self.get_member()}
+        return RequestApprovalForm(instance=Registration(run=run, member=self.get_member()), context=context)
+
+    def create_request_question(self, name: str, order: int, section: RegistrationSection | None = None) -> None:
+        """Create a text question of the signup request form."""
+        RegistrationQuestion.objects.create(
+            event=self.get_event(),
+            name=name,
+            typ=BaseQuestionType.TEXT,
+            applicable=REQUEST,
+            section=section,
+            order=order,
+        )
+
+    def test_section_field_by_form_and_flags(self) -> None:
+        """Test that registration questions, and request ones with both flags on, get the section field."""
+        registration = RegistrationQuestionApplicable.REGISTRATION
+        cases = [
+            (REQUEST, BOTH, True),
+            (REQUEST, [SECTIONS], False),
+            (REQUEST, [REQUEST_SECTIONS], False),
+            (REQUEST, [], False),
+            (registration, [SECTIONS], True),
+            (registration, BOTH, True),
+            (registration, [REQUEST_SECTIONS], False),
+            (RegistrationQuestionApplicable.MATCHMAKER, BOTH, False),
+            (RegistrationQuestionApplicable.DEBRIEF, BOTH, False),
+        ]
+        for typ, features, expected in cases:
+            with self.subTest(typ=typ, features=features):
+                context = {"event": self.get_event(), "run": self.get_run(), "features": features}
+                form = OrgaRegistrationQuestionForm(context={**context, "registration_typ": typ})
+                self.assertEqual("section" in form.fields, expected)
+
+    def test_request_form_sections_need_both_flags(self) -> None:
+        """Test that the player request form groups questions into sections only with both flags on."""
+        section = RegistrationSection.objects.create(event=self.get_event(), name="About", description="Intro", order=1)
+        self.create_request_question("Experience", order=1, section=section)
+
+        form = self.get_request_form(BOTH)
+        self.assertEqual((list(form.sections.values()), form.section_descriptions), (["About"], {"About": "Intro"}))
+        for features in ([SECTIONS], [REQUEST_SECTIONS], []):
+            with self.subTest(features=features):
+                form = self.get_request_form(features)
+                self.assertEqual((form.sections, form.section_descriptions), ({}, {}))
+
+    def test_request_order_ignores_sections_when_off(self) -> None:
+        """Test that the player form, organizer list and download follow sections only with both flags on."""
+        section = RegistrationSection.objects.create(event=self.get_event(), name="Later", order=2)
+        self.create_request_question("First", order=1, section=section)
+        self.create_request_question("Second", order=2)
+
+        def orders(features: list[str]) -> list[list[str]]:
+            context = {"event": self.get_event(), "features": features}
+            _sheet, headers, rows = export_registration_form(context, REQUEST)[0]
+            return [
+                [question["name"] for question in self.get_request_form(features).questions],
+                [question.name for question in get_ordered_registration_questions(context, applicable=REQUEST)],
+                [row[list(headers).index("name")] for row in rows],
+            ]
+
+        self.assertEqual(orders(BOTH), [["Second", "First"]] * 3)
+        self.assertEqual(orders([SECTIONS]), [["First", "Second"]] * 3)
+
+    def test_setting_shown_only_with_sections_feature(self) -> None:
+        """Test that the request sections setting is offered only when the sections feature is on."""
+        event = self.get_event()
+        for features, expected in (([SECTIONS], True), ([], False)):
+            context = {"features": features, "association_id": event.association_id}
+            form = OrgaConfigForm(instance=event, context=context)
+            self.assertEqual("registration_reg_que_request_sections" in form.fields, expected)
+
+    def test_request_form_shows_question_images(self) -> None:
+        """Test that the request form shows the question images, with the confirmation checkbox first."""
+        self.create_request_question("Costume", order=1)
+        questions = get_cached_form_questions(self.get_event().id, REQUEST, [])
+        questions[0]["profile_thumb_url"] = "/media/costume.jpg"
+
+        with patch("larpmanager.forms.registration.get_cached_form_questions", return_value=questions):
+            form = self.get_request_form([])
+
+        self.assertEqual(list(form.profiles.values()), ["/media/costume.jpg"])
+        self.assertEqual(next(iter(form.fields)), "confirm")
+
+    def test_registration_type_of_question(self) -> None:
+        """Test the form type used by the edit links of the Sections page."""
+        self.assertEqual(RegistrationQuestion(applicable=REQUEST).registration_type, "request")

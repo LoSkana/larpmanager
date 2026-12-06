@@ -1475,6 +1475,15 @@ msgid ""
 "that an organizer must approve before they can complete registration."
 msgstr ""
 
+msgid "Sections in signup request"
+msgstr ""
+
+msgid ""
+"If enabled, the questions of the signup request form can also be grouped "
+"into sections, as in the registration form. If disabled, the sections chosen "
+"for them are ignored but not removed."
+msgstr ""
+
 msgid "This event"
 msgstr ""
 
@@ -2938,7 +2947,8 @@ msgid ""
 msgstr ""
 
 msgid ""
-"Organize registration form questions into named sections to group related "
+"Organize the questions of the registration form (and of the signup request "
+"form, if enabled in the configuration) into named sections, to group related "
 "fields together"
 msgstr ""
 
@@ -10517,12 +10527,13 @@ msgstr ""
 msgid "Recompute"
 msgstr ""
 
-msgid "Registration sections"
+msgid "Form sections"
 msgstr ""
 
 msgid ""
-"No registration form sections have been created yet. Use the button above to "
-"add a section to organize your registration questions."
+"No form sections have been created yet. Use the button above to add a "
+"section to organize the questions of the registration form (and of the "
+"signup request form, if enabled in the configuration)."
 msgstr ""
 
 msgid "Surcharges"
@@ -11810,10 +11821,13 @@ msgstr ""
 
 msgid ""
 "Lets you define sections in the registration form, grouping questions to "
-"make lengthy forms clearer"
+"make lengthy forms clearer. With the 'Sections in signup request' setting, "
+"the signup request form can use them too"
 msgstr ""
 
-msgid "You can now define registration form sections"
+msgid ""
+"You can now define the sections of the registration form (and of the signup "
+"request form, if enabled in the configuration)"
 msgstr ""
 
 msgid ""
@@ -12475,7 +12489,9 @@ msgstr ""
 msgid "Scan participant QR codes on-site to mark them present"
 msgstr ""
 
-msgid "Manage the registration sections"
+msgid ""
+"Manage the sections of the registration form (and of the signup request "
+"form, if enabled in the configuration)"
 msgstr ""
 
 msgid "Form"
