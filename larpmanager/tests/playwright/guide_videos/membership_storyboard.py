@@ -216,7 +216,7 @@ def test_membership_video(director: Director) -> None:
     director.play_as(ORGANIZER, login_as(director, login_orga, "/manage/"))
     director.step("Step 5: approve the request")
     director.say("New requests are at the top of the members list")
-    director.click(page.locator("#sidebar").get_by_role("link", name=re.compile(r"^Members"), include_hidden=True))
+    director.click(page.locator("#sidebar").get_by_role("link", name=re.compile(r"^Users"), include_hidden=True))
     member_row = page.locator("tr", has_text=PLAYER_SURNAME)
     expect(member_row).to_contain_text("Review")
     director.spotlight(member_row, 1.5)

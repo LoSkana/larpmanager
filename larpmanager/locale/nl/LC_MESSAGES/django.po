@@ -2629,9 +2629,6 @@ msgstr "Wettelijke kennisgeving"
 msgid "Likert scale"
 msgstr "Likert-schaal"
 
-msgid "Members list"
-msgstr "Ledenlijst"
-
 msgid "Move to area"
 msgstr "Verplaatsen naar zone"
 
@@ -2755,6 +2752,9 @@ msgstr "Totaal uitgegeven"
 msgid "Total number"
 msgstr "Totaal aantal"
 
+msgid "Total users:"
+msgstr "Totaal aantal gebruikers:"
+
 msgid "Transactions"
 msgstr "Transacties"
 
@@ -2778,6 +2778,9 @@ msgstr "Verificatie"
 
 msgid "View Details"
 msgstr "Details bekijken"
+
+msgid "View profile"
+msgstr "Bekijk profiel"
 
 msgid "Waiting list"
 msgstr "Wachtlijst"
@@ -3337,9 +3340,6 @@ msgstr "Belastingcode controleren"
 
 msgid "Token balance:"
 msgstr "Token saldo:"
-
-msgid "Total members:"
-msgstr "Totaal aantal leden:"
 
 msgid "Total payment:"
 msgstr "Totale betaling:"
@@ -4492,9 +4492,6 @@ msgstr "Registraties geopend"
 
 msgid "Request submitted:"
 msgstr "Ingediend verzoek:"
-
-msgid "Review all members"
-msgstr "Bekijk alle leden"
 
 msgid "Set up quest types"
 msgstr "Questtypes instellen"
@@ -9857,6 +9854,11 @@ msgstr ""
 "Bekijk de volledige inhoud van een gearchiveerde e-mail die door het systeem"
 " is verzonden"
 
+msgid "View the personal data the user shared with the organization."
+msgstr ""
+"Bekijk de logboekvermeldingen van alle acties die binnen de organisatie zijn"
+" uitgevoerd"
+
 msgid "You are the last admin: promote another member before leaving"
 msgstr "Jij bent de laatste beheerder: benoem nog een lid voordat je vertrekt"
 
@@ -10382,10 +10384,6 @@ msgid "Manages credits used by participants to cover the registration fee"
 msgstr ""
 "Beheert tegoeden die deelnemers gebruiken om de inschrijvingskosten te "
 "betalen"
-
-msgid "Members appear here once they have submitted a membership request."
-msgstr ""
-"Leden verschijnen hier zodra ze een lidmaatschapsaanvraag hebben ingediend."
 
 #, python-format
 msgid "Next payment: %(quota)s%(currency)s, expected within %(days)s days"
@@ -11890,13 +11888,6 @@ msgstr ""
 " (afbeelding of PDF)."
 
 msgid ""
-"View and edit member profiles, documents, registrations, and payment "
-"history."
-msgstr ""
-"Bekijk en bewerk ledenprofielen, documenten, inschrijvingen en "
-"betalingsgeschiedenis."
-
-msgid ""
 "We could not find the event indicated in the url; perhaps it is one of "
 "these?"
 msgstr ""
@@ -12858,6 +12849,13 @@ msgstr ""
 "hebben deelgenomen"
 
 msgid ""
+"Review the users of the organization, their registrations, accounting and "
+"membership"
+msgstr ""
+"Bekijk de gebruikers van de organisatie, hun inschrijvingen, boekhouding en "
+"lidmaatschap"
+
+msgid ""
 "Review which characters and traits have been assigned to players, grouped by"
 " faction"
 msgstr ""
@@ -12984,6 +12982,13 @@ msgid ""
 msgstr ""
 "De gebruiker is begonnen met het opnieuw instellen van het wachtwoord, maar "
 "heeft dit niet afgerond. Geef hem of haar deze link: %(url)s"
+
+msgid ""
+"Users appear here once they register to an event, have an accounting entry "
+"or a role."
+msgstr ""
+"Gebruikers verschijnen hier zodra ze zich inschrijven voor een evenement, "
+"een boekhoudpost hebben of een rol hebben."
 
 msgid ""
 "An option participants choose when they register, with its own price and "
@@ -14968,6 +14973,13 @@ msgid ""
 msgstr ""
 "Vul ze in bij de <a href='%(url)s'>instellingen voor betaalmethoden</a>, of "
 "schakel de betaalmethode uit."
+
+msgid ""
+"Review the users who shared their data with the organization: their profile,"
+" registrations and accounting."
+msgstr ""
+"Bekijk de gebruikers die hun gegevens met de organisatie hebben gedeeld: hun"
+" profiel, inschrijvingen en boekhouding."
 
 msgid ""
 "View the full list of competences self-assessed by this contributor, "

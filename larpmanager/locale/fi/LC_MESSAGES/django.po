@@ -2629,9 +2629,6 @@ msgstr "Oikeudellinen ilmoitus"
 msgid "Likert scale"
 msgstr "Likert-asteikko"
 
-msgid "Members list"
-msgstr "Jäsenluettelo"
-
 msgid "Move to area"
 msgstr "Siirrä alueelle"
 
@@ -2755,6 +2752,9 @@ msgstr "Myönnetty yhteensä"
 msgid "Total number"
 msgstr "Kokonaismäärä"
 
+msgid "Total users:"
+msgstr "Käyttäjiä yhteensä:"
+
 msgid "Transactions"
 msgstr "Transaktiot"
 
@@ -2778,6 +2778,9 @@ msgstr "Tarkastus"
 
 msgid "View Details"
 msgstr "Näytä yksityiskohdat"
+
+msgid "View profile"
+msgstr "Näytä profiili"
 
 msgid "Waiting list"
 msgstr "Odotuslista"
@@ -3337,9 +3340,6 @@ msgstr "Verotunnuksen tarkistus"
 
 msgid "Token balance:"
 msgstr "Tokenin saldo:"
-
-msgid "Total members:"
-msgstr "Jäseniä yhteensä:"
 
 msgid "Total payment:"
 msgstr "Kokonaismaksu:"
@@ -4492,9 +4492,6 @@ msgstr "Ilmoittautuminen avoinna"
 
 msgid "Request submitted:"
 msgstr "Jätetty pyyntö:"
-
-msgid "Review all members"
-msgstr "Tarkista kaikki jäsenet"
 
 msgid "Set up quest types"
 msgstr "Määritä Quest-tyypit"
@@ -9810,6 +9807,10 @@ msgstr ""
 "Tarkastele järjestelmän lähettämän arkistoidun sähköpostiviestin koko "
 "sisältöä"
 
+msgid "View the personal data the user shared with the organization."
+msgstr ""
+"Tarkastele lokimerkintöjä kaikista organisaatiossa suoritetuista toimista"
+
 msgid "You are the last admin: promote another member before leaving"
 msgstr ""
 "Olet viimeinen järjestelmänvalvoja: nimeä toinen jäsen "
@@ -10289,9 +10290,6 @@ msgid "Manages credits used by participants to cover the registration fee"
 msgstr ""
 "Hallitsee krediittejä, joita osallistujat käyttävät ilmoittautumismaksun "
 "kattamiseen"
-
-msgid "Members appear here once they have submitted a membership request."
-msgstr "Jäsenet näkyvät täällä, kun he ovat lähettäneet jäsenhakemuksen."
 
 #, python-format
 msgid "Next payment: %(quota)s%(currency)s, expected within %(days)s days"
@@ -11680,13 +11678,6 @@ msgstr ""
 "Lataa kuva pyynnössä mainitusta henkilöllisyystodistuksesta (kuva tai PDF)."
 
 msgid ""
-"View and edit member profiles, documents, registrations, and payment "
-"history."
-msgstr ""
-"Tarkastele ja muokkaa jäsenten profiileja, asiakirjoja, ilmoittautumisia ja "
-"maksuhistoriaa."
-
-msgid ""
 "We could not find the event indicated in the url; perhaps it is one of "
 "these?"
 msgstr ""
@@ -12616,6 +12607,13 @@ msgstr ""
 "organisaation tapahtumaan"
 
 msgid ""
+"Review the users of the organization, their registrations, accounting and "
+"membership"
+msgstr ""
+"Tarkastele organisaation käyttäjiä, heidän ilmoittautumisiaan, kirjanpitoaan"
+" ja jäsenyyttään"
+
+msgid ""
 "Review which characters and traits have been assigned to players, grouped by"
 " faction"
 msgstr ""
@@ -12741,6 +12739,13 @@ msgid ""
 msgstr ""
 "Käyttäjä aloitti salasanan nollauksen, mutta ei saanut sitä päätökseen. Anna"
 " hänelle tämä linkki: %(url)s"
+
+msgid ""
+"Users appear here once they register to an event, have an accounting entry "
+"or a role."
+msgstr ""
+"Käyttäjät näkyvät täällä, kun he ilmoittautuvat tapahtumaan tai heillä on "
+"kirjanpitomerkintä tai rooli."
 
 msgid ""
 "An option participants choose when they register, with its own price and "
@@ -14704,6 +14709,13 @@ msgid ""
 msgstr ""
 "Täydennä ne <a href='%(url)s'>maksutapojen asetuksissa</a> tai poista "
 "maksutapa käytöstä."
+
+msgid ""
+"Review the users who shared their data with the organization: their profile,"
+" registrations and accounting."
+msgstr ""
+"Tarkastele käyttäjiä, jotka ovat jakaneet tietonsa organisaation kanssa: "
+"heidän profiilinsa, ilmoittautumisensa ja kirjanpitonsa."
 
 msgid ""
 "View the full list of competences self-assessed by this contributor, "

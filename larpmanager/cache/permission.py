@@ -56,7 +56,7 @@ def update_association_permission_feature(slug: str) -> tuple[str, str, str]:
     feature = perm.feature
 
     # Use default slug for placeholder features, otherwise use actual feature slug
-    slug = "def" if feature.placeholder else feature.slug
+    feature_slug = "def" if feature.placeholder else feature.slug
 
     # Extract tutorial and config data with fallback to empty strings
     tutorial = feature.tutorial or ""
@@ -65,10 +65,10 @@ def update_association_permission_feature(slug: str) -> tuple[str, str, str]:
     # Cache the processed data for future requests
     cache.set(
         association_permission_feature_key(slug),
-        (slug, tutorial, config),
+        (feature_slug, tutorial, config),
         timeout=conf_settings.CACHE_TIMEOUT_1_DAY,
     )
-    return slug, tutorial, config
+    return feature_slug, tutorial, config
 
 
 def get_association_permission_feature(slug: str | list[str]) -> tuple[str, str | None, dict | None]:

@@ -760,26 +760,6 @@ class MembershipForm(BaseAccForm):
     amount = forms.DecimalField(min_value=0.01, max_value=1000, decimal_places=2)
 
 
-class ExeMemberForm(BaseProfileForm):
-    """Form for ExeMember."""
-
-    page_info = _("View and edit member profiles, documents, registrations, and payment history.")
-
-    class Meta:
-        model = Member
-        # Exclude the linking FKs from this admin form
-        exclude = ("user", "parent")
-        widgets: ClassVar[dict] = {
-            "birth_date": DatePickerInput,
-        }
-
-    def __init__(self, *args: Any, **kwargs: Any) -> None:
-        """Initialize form and make profile field optional if present."""
-        super().__init__(*args, **kwargs)
-        if "profile" in self.fields:
-            self.fields["profile"].required = False
-
-
 class ExeMembershipForm(BaseModelForm):
     """Form for ExeMembership."""
 

@@ -2629,9 +2629,6 @@ msgstr "Νομική ειδοποίηση"
 msgid "Likert scale"
 msgstr "Κλίμακα Likert"
 
-msgid "Members list"
-msgstr "Λίστα μελών"
-
 msgid "Move to area"
 msgstr "Μετακίνηση σε περιοχή"
 
@@ -2755,6 +2752,9 @@ msgstr "Συνολικά εκδόθηκαν"
 msgid "Total number"
 msgstr "Συνολικός αριθμός"
 
+msgid "Total users:"
+msgstr "Σύνολο χρηστών:"
+
 msgid "Transactions"
 msgstr "Συναλλαγές"
 
@@ -2778,6 +2778,9 @@ msgstr "Επαλήθευση"
 
 msgid "View Details"
 msgstr "Προβολή λεπτομερειών"
+
+msgid "View profile"
+msgstr "Δες το προφίλ"
 
 msgid "Waiting list"
 msgstr "Λίστα αναμονής"
@@ -3337,9 +3340,6 @@ msgstr "Έλεγχος φορολογικού κωδικού"
 
 msgid "Token balance:"
 msgstr "Υπόλοιπο Token:"
-
-msgid "Total members:"
-msgstr "Σύνολο μελών:"
 
 msgid "Total payment:"
 msgstr "Συνολική πληρωμή:"
@@ -4492,9 +4492,6 @@ msgstr "Οι εγγραφές είναι ανοιχτές"
 
 msgid "Request submitted:"
 msgstr "Υποβλήθηκε αίτημα:"
-
-msgid "Review all members"
-msgstr "Έλεγχος όλων των μελών"
 
 msgid "Set up quest types"
 msgstr "Ρύθμισε τους τύπους Quest"
@@ -9918,6 +9915,10 @@ msgid "View the full content of an archived email sent by the system"
 msgstr ""
 "Δες το πλήρες περιεχόμενο ενός αρχειοθετημένου email που έστειλε το σύστημα"
 
+msgid "View the personal data the user shared with the organization."
+msgstr ""
+"Δες εγγραφές καταγραφής όλων των ενεργειών που εκτελέστηκαν στην οργάνωση"
+
 msgid "You are the last admin: promote another member before leaving"
 msgstr "Είσαι ο τελευταίος διαχειριστής: προήγαγε ένα άλλο μέλος πριν φύγεις"
 
@@ -10460,9 +10461,6 @@ msgid "Manages credits used by participants to cover the registration fee"
 msgstr ""
 "Διαχειρίζεται πιστώσεις που χρησιμοποιούν οι συμμετέχοντες για την κάλυψη "
 "του τέλους εγγραφής"
-
-msgid "Members appear here once they have submitted a membership request."
-msgstr "Τα μέλη εμφανίζονται εδώ μόλις υποβάλουν αίτηση συμμετοχής."
 
 #, python-format
 msgid "Next payment: %(quota)s%(currency)s, expected within %(days)s days"
@@ -11993,12 +11991,6 @@ msgstr ""
 "(εικόνα ή PDF)."
 
 msgid ""
-"View and edit member profiles, documents, registrations, and payment "
-"history."
-msgstr ""
-"Δες και επεξεργάσου προφίλ μελών, έγγραφα, εγγραφές και ιστορικό πληρωμών."
-
-msgid ""
 "We could not find the event indicated in the url; perhaps it is one of "
 "these?"
 msgstr ""
@@ -12972,6 +12964,13 @@ msgstr ""
 "οργάνωσης"
 
 msgid ""
+"Review the users of the organization, their registrations, accounting and "
+"membership"
+msgstr ""
+"Δες τους χρήστες του οργανισμού, τις εγγραφές τους, τα λογιστικά και τη "
+"συνδρομή τους"
+
+msgid ""
 "Review which characters and traits have been assigned to players, grouped by"
 " faction"
 msgstr ""
@@ -13096,6 +13095,13 @@ msgid ""
 msgstr ""
 "Ο χρήστης ξεκίνησε επαναφορά κωδικού πρόσβασης αλλά δεν την ολοκλήρωσε. Δώσε"
 " του αυτόν τον σύνδεσμο: %(url)s"
+
+msgid ""
+"Users appear here once they register to an event, have an accounting entry "
+"or a role."
+msgstr ""
+"Οι χρήστες εμφανίζονται εδώ μόλις εγγραφούν σε μια εκδήλωση, έχουν μια "
+"λογιστική εγγραφή ή έναν ρόλο."
 
 msgid ""
 "An option participants choose when they register, with its own price and "
@@ -15078,6 +15084,13 @@ msgid ""
 msgstr ""
 "Συμπλήρωσέ τες στις <a href='%(url)s'>ρυθμίσεις μεθόδων πληρωμής</a> ή "
 "απενεργοποίησε τη μέθοδο πληρωμής."
+
+msgid ""
+"Review the users who shared their data with the organization: their profile,"
+" registrations and accounting."
+msgstr ""
+"Έλεγξε τους χρήστες που μοιράστηκαν τα δεδομένα τους με τον οργανισμό: το "
+"προφίλ τους, τις εγγραφές και τη λογιστική τους."
 
 msgid ""
 "View the full list of competences self-assessed by this contributor, "

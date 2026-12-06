@@ -391,6 +391,8 @@ editor screenshots (hover popup, character finder, highlighted reference; former
 | 8 | `manage/newsletter/` | Newsletter lists grouped by language and preference |
 | 9 | Player, user menu | Menu with "Delegated users" entry |
 | 10 | Player, delegated users page | Delegated accounts table with Login + Add new |
+| 11 | `manage/membership/` (Membership off) | Users list: view / accounting / registrations icons, no membership columns |
+| 12 | `manage/membership/<uuid>/` | Read-only user profile with the organization profile fields |
 
 ## 265 user-flags
 
@@ -411,8 +413,8 @@ editor screenshots (hover popup, character finder, highlighted reference; former
 | 2 | `manage/texts/` > New | Text form with Type select opened on "Membership" |
 | 3 | Player, membership page | "You are not yet a member" upload form (Request signed, Photo of an ID) |
 | 4 | Player, membership confirmation | Confirmation checklist with uploaded documents |
-| 5 | `manage/membership/` | Members list with one pending request (Details / Member / Request) |
-| 6 | `manage/membership/` > Request | Request review: Is approved, Response, Confirm |
+| 5 | `manage/membership/` | Users list with one pending request first (view / membership / accounting / registrations icons) |
+| 6 | `manage/membership/<uuid>/evaluation/` | Request review: Is approved, Response, Confirm |
 | 7 | `manage/membership/` | Header with "Upload membership document" / "Upload membership fee" buttons |
 | 8 | `event/manage/registrations/` | Registrations list with "member" column active showing status |
 | 9 | `manage/deadlines/` | Deadlines table: "Delay in organization registration" row |

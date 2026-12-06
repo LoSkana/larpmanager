@@ -106,7 +106,7 @@
       <h4>Step 4 &ndash; The Collaborator Accepts</h4>
       <p>The collaborator opens the link in the email and logs in, or creates an account, with that same email address. They agree to share their profile with your organization and accept the invitation. From then on they see only the management pages of their role. An invitation works once, only for the address it was sent to, and expires after a few days.</p>
       <h4>Step 5 &ndash; Give Organization Wide Access</h4>
-      <p>For work that spans every event, such as accounting, open <a href="/redirect/manage/roles/" target="_blank" rel="noopener"><strong>Organization &gt; Roles</strong></a> and create a role the same way. Anyone who already shares their data can be added directly in <a href="/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Organization &gt; Members</strong></a>, without a new invite.</p>
+      <p>For work that spans every event, such as accounting, open <a href="/redirect/manage/roles/" target="_blank" rel="noopener"><strong>Organization &gt; Roles</strong></a> and create a role the same way. Anyone who already shares their data can be added directly in <a href="/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Organization &gt; Users</strong></a>, without a new invite.</p>
       <hr>
       <p><strong>Related resources</strong></p>
       <ul>
@@ -672,7 +672,7 @@
       <h4>Step 4 &ndash; Upload the Signed Request</h4>
       <p>The player downloads the request pre-filled with their data, signs it, and uploads the scan together with a photo of an identity document. After checking both documents, they send the request to the staff.</p>
       <h4>Step 5 &ndash; Approve the Request</h4>
-      <p>New requests appear at the top of <a href="/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Organization &gt; Members</strong></a>. Open the request, review the documents and approve it: the player becomes a member. You can also reject it, and the player can submit a new one.</p>
+      <p>New requests appear at the top of <a href="/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Organization &gt; Users</strong></a>. Open the request, review the documents and approve it: the player becomes a member. You can also reject it, and the player can submit a new one.</p>
       <h4>Step 6 &ndash; Pay Registration and Fee</h4>
       <p>Once approved, the member can pay. The payment page lists the registration fee and the membership fee together, and the member notifies the organizer after the transfer.</p>
       <h4>Step 7 &ndash; Confirm the Payment</h4>

@@ -2629,9 +2629,6 @@ msgstr "Aviso legal"
 msgid "Likert scale"
 msgstr "Escala Likert"
 
-msgid "Members list"
-msgstr "Lista de miembros"
-
 msgid "Move to area"
 msgstr "Mover al área"
 
@@ -2755,6 +2752,9 @@ msgstr "Total emitido"
 msgid "Total number"
 msgstr "Número total"
 
+msgid "Total users:"
+msgstr "Usuarios totales:"
+
 msgid "Transactions"
 msgstr "Transacciones"
 
@@ -2778,6 +2778,9 @@ msgstr "Verificación"
 
 msgid "View Details"
 msgstr "Ver detalles"
+
+msgid "View profile"
+msgstr "Ver perfil"
 
 msgid "Waiting list"
 msgstr "Lista de espera"
@@ -3337,9 +3340,6 @@ msgstr "Comprobación del NIF"
 
 msgid "Token balance:"
 msgstr "Saldo de tokens:"
-
-msgid "Total members:"
-msgstr "Total de miembros:"
 
 msgid "Total payment:"
 msgstr "Pago total:"
@@ -4492,9 +4492,6 @@ msgstr "Inscripciones abiertas"
 
 msgid "Request submitted:"
 msgstr "Petición enviada:"
-
-msgid "Review all members"
-msgstr "Revisa todos los miembros"
 
 msgid "Set up quest types"
 msgstr "Configurar tipos de Quest"
@@ -9871,6 +9868,11 @@ msgstr ""
 "Ver el contenido completo de un correo electrónico archivado enviado por el "
 "sistema"
 
+msgid "View the personal data the user shared with the organization."
+msgstr ""
+"Ver las entradas del registro de todas las acciones realizadas dentro de la "
+"organización"
+
 msgid "You are the last admin: promote another member before leaving"
 msgstr "Eres el último administrador: promueve a otro miembro antes de irte"
 
@@ -10382,10 +10384,6 @@ msgid "Manages credits used by participants to cover the registration fee"
 msgstr ""
 "Gestiona los créditos usados por los participantes para cubrir la cuota de "
 "inscripción"
-
-msgid "Members appear here once they have submitted a membership request."
-msgstr ""
-"Los miembros aparecen aquí cuando han enviado una solicitud de membresía."
 
 #, python-format
 msgid "Next payment: %(quota)s%(currency)s, expected within %(days)s days"
@@ -11874,13 +11872,6 @@ msgstr ""
 "PDF)."
 
 msgid ""
-"View and edit member profiles, documents, registrations, and payment "
-"history."
-msgstr ""
-"Consulta y edita los perfiles de los socios, los documentos, las "
-"inscripciones y el historial de pagos."
-
-msgid ""
 "We could not find the event indicated in the url; perhaps it is one of "
 "these?"
 msgstr ""
@@ -12844,6 +12835,13 @@ msgstr ""
 "organización"
 
 msgid ""
+"Review the users of the organization, their registrations, accounting and "
+"membership"
+msgstr ""
+"Revisa los usuarios de la organización, sus inscripciones, su contabilidad y"
+" su membresía"
+
+msgid ""
 "Review which characters and traits have been assigned to players, grouped by"
 " faction"
 msgstr ""
@@ -12970,6 +12968,13 @@ msgid ""
 msgstr ""
 "El usuario ha iniciado el proceso de restablecimiento de la contraseña, pero"
 " no lo ha completado. Envíale este enlace: %(url)s"
+
+msgid ""
+"Users appear here once they register to an event, have an accounting entry "
+"or a role."
+msgstr ""
+"Los usuarios aparecen aquí cuando se inscriben en un evento, tienen un "
+"movimiento contable o un rol."
 
 msgid ""
 "An option participants choose when they register, with its own price and "
@@ -14952,6 +14957,13 @@ msgid ""
 msgstr ""
 "Complétalos en los <a href='%(url)s'>ajustes de métodos de pago</a>, o "
 "desactiva el método de pago."
+
+msgid ""
+"Review the users who shared their data with the organization: their profile,"
+" registrations and accounting."
+msgstr ""
+"Revisa los usuarios que han compartido sus datos con la organización: su "
+"perfil, sus inscripciones y su contabilidad."
 
 msgid ""
 "View the full list of competences self-assessed by this contributor, "

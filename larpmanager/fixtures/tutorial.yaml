@@ -1748,7 +1748,19 @@
     order: 260
     name: Users
     descr: |-
-      <p>This tutorial covers the features for managing participants and users. It explains how to handle in-platform help requests from participants, give the safety and diet teams access to sensitive participant data, enable private messaging between users, manage your newsletter contacts, and allow users to create and operate delegated accounts on behalf of others.</p>
+      <p>This tutorial covers the features for managing participants and users. It explains how to review the users of your organization, handle in-platform help requests from participants, give the safety and diet teams access to sensitive participant data, enable private messaging between users, manage your newsletter contacts, and allow users to create and operate delegated accounts on behalf of others.</p>
+      <h2>Users list</h2>
+      <p>Go to <a href="/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Organization &gt; Users</strong></a> to see the users who shared their data with your organization: everyone with a registration, an accounting entry or a role in it.</p>
+      <p><img src="/static/tutorials/260_users_11.webp" alt="Users of the organization" width="992" height="511"></p>
+      <p>The icons next to each user open:</p>
+      <ul>
+      <li><strong>Profile</strong>: the personal data collected by your organization, read-only.</li>
+      <li><strong>Accounting</strong>: payments, credits, tokens and discounts of the user in your organization.</li>
+      <li><strong>Registrations</strong>: every registration of the user to your events.</li>
+      </ul>
+      <p><img src="/static/tutorials/260_users_12.webp" alt="User profile" width="992" height="636"></p>
+      <p><em>Note: with the <a href="/tutorials/membership/" target="_blank" rel="noopener"><em><strong>Membership</strong></em></a> feature active, the same page also shows the membership status of each user and the pending requests.</em></p>
+      <hr>
       <h2>Help</h2>
       <p>To manage participant help requests directly in the platform, activate the <a href="/redirect/manage/features/help/on/" target="_blank" rel="noopener"><strong>Help</strong></a> feature.</p>
       <p>Participants will now see a "Need help?" link at the bottom of every page in the interface.</p>
@@ -1886,14 +1898,14 @@
       <p>After a confirmation page, the request is then sent to the Board.</p>
 
       <hr>
-      <p>To review members, go to <a href="/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Organization &gt; Members</strong></a>. The new requests are at the top of the list:</p>
-      <p><img src="/static/tutorials/270_membership_05.webp" alt="Membership requests to review" width="992" height="536"></p>
+      <p>To review members, go to <a href="/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Organization &gt; Users</strong></a>. The new requests are at the top of the list:</p>
+      <p><img src="/static/tutorials/270_membership_05b.webp" alt="Membership requests to review" width="992" height="536"></p>
       <p>Clicking on "Request", you open a page where you can either <strong>Approve</strong> the request, and the user is accepted as new member. At the bottom, you can also <strong>Reject</strong> it (if for example the documentation is not correct). The user will then be able to submit a new request.</p>
-      <p><img src="/static/tutorials/270_membership_06.webp" alt="Review a membership request" width="992" height="536"></p>
+      <p><img src="/static/tutorials/270_membership_06b.webp" alt="Review a membership request" width="992" height="491"></p>
       <hr>
       <h2>Membership fee</h2>
       <p>If you've selected a value for the yearly membership fee, each participant of event in the current year is prompted to pay it. Signups on a waiting list or <strong>Audience</strong> ticket are not asked to pay it.</p>
-      <p>In <a href="/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Organization &gt; Members</strong></a> you can review the users that have already paid it, or you can approve the payments done by wire / freeform.</p>
+      <p>In <a href="/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Organization &gt; Users</strong></a> you can review the users that have already paid it, or you can approve the payments done by wire / freeform.</p>
       <p>You can also upload the membership documents for a member, or the receipt of the payment of their membership fee, with the "Upload membership document" and "Upload membership fee" buttons at the top of the list. The accounting page of each member lists the membership fees received, above the event payments.</p>
 
       <hr>
@@ -1921,8 +1933,9 @@
       </ul><p><em>Note: the reminder emails are sent automatically by the daily automation task. To configure when they are triggered, see the <a href="/tutorials/deadlines/" target="_blank" rel="noopener"><em><strong>Deadlines</strong></em></a> tutorial.</em></p>
       <hr>
       <h2>Member detail</h2>
-      <p>From <a href="/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Organization &gt; Members</strong></a>, clicking on a member's name opens their detail page. From there you can access two sub-sections:</p>
+      <p>From <a href="/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Organization &gt; Users</strong></a> (available even without the Membership feature), the icons next to each user open the read-only profile, the registrations and the accounting of that user:</p>
       <ul>
+      <li><strong>Profile:</strong> The personal data collected by the organization, with the uploaded membership request and document.</li>
       <li><strong>Registrations:</strong> List of all event registrations for that member within the association, with costs and payment status.</li>
       <li><strong>Accounting</strong>: Full payment and accounting history for that member within the association (payments, tokens, credits, discounts).</li>
       <li><strong>Membership</strong>: Membership status, uploaded request and document, card number and newsletter preference.</li>

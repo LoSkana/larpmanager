@@ -2629,9 +2629,6 @@ msgstr "Nota prawna"
 msgid "Likert scale"
 msgstr "Skala Likerta"
 
-msgid "Members list"
-msgstr "Lista członków"
-
 msgid "Move to area"
 msgstr "Przenieś do obszaru"
 
@@ -2755,6 +2752,9 @@ msgstr "Łącznie wyemitowano"
 msgid "Total number"
 msgstr "Całkowita liczba"
 
+msgid "Total users:"
+msgstr "Łączna liczba użytkowników:"
+
 msgid "Transactions"
 msgstr "Transakcje"
 
@@ -2778,6 +2778,9 @@ msgstr "Weryfikacja"
 
 msgid "View Details"
 msgstr "Wyświetl szczegóły"
+
+msgid "View profile"
+msgstr "Zobacz profil"
 
 msgid "Waiting list"
 msgstr "Lista oczekujących"
@@ -3337,9 +3340,6 @@ msgstr "Sprawdzenie kodu podatkowego"
 
 msgid "Token balance:"
 msgstr "Saldo tokenów:"
-
-msgid "Total members:"
-msgstr "Łączna liczba członków:"
 
 msgid "Total payment:"
 msgstr "Całkowita płatność:"
@@ -4492,9 +4492,6 @@ msgstr "Rejestracja otwarta"
 
 msgid "Request submitted:"
 msgstr "Wniosek przesłany:"
-
-msgid "Review all members"
-msgstr "Przeglądaj wszystkich członków"
 
 msgid "Set up quest types"
 msgstr "Skonfiguruj typy Quest"
@@ -9830,6 +9827,9 @@ msgid "View the full content of an archived email sent by the system"
 msgstr ""
 "Wyświetl pełną treść zarchiwizowanej wiadomości e-mail wysłanej przez system"
 
+msgid "View the personal data the user shared with the organization."
+msgstr "Wyświetl wpisy dziennika wszystkich działań wykonanych w organizacji"
+
 msgid "You are the last admin: promote another member before leaving"
 msgstr ""
 "Jesteś ostatnim administratorem: przed odejściem wyznacz innego członka na "
@@ -10319,9 +10319,6 @@ msgid "Manages credits used by participants to cover the registration fee"
 msgstr ""
 "Zarządza kredytami wykorzystanymi przez uczestników do pokrycia opłaty "
 "rejestracyjnej"
-
-msgid "Members appear here once they have submitted a membership request."
-msgstr "Członkowie pojawią się tutaj, gdy tylko złożą wniosek o członkostwo."
 
 #, python-format
 msgid "Next payment: %(quota)s%(currency)s, expected within %(days)s days"
@@ -11725,13 +11722,6 @@ msgstr ""
 "PDF)."
 
 msgid ""
-"View and edit member profiles, documents, registrations, and payment "
-"history."
-msgstr ""
-"Przeglądaj i edytuj profile członków, dokumenty, rejestracje oraz historię "
-"płatności."
-
-msgid ""
 "We could not find the event indicated in the url; perhaps it is one of "
 "these?"
 msgstr ""
@@ -12682,6 +12672,13 @@ msgstr ""
 " organizacji"
 
 msgid ""
+"Review the users of the organization, their registrations, accounting and "
+"membership"
+msgstr ""
+"Przeglądaj użytkowników organizacji, ich rejestracje, księgowość i "
+"członkostwo"
+
+msgid ""
 "Review which characters and traits have been assigned to players, grouped by"
 " faction"
 msgstr ""
@@ -12806,6 +12803,13 @@ msgid ""
 msgstr ""
 "Użytkownik zaczął resetować hasło, ale nie dokończył tego. Podaj mu ten "
 "link: %(url)s"
+
+msgid ""
+"Users appear here once they register to an event, have an accounting entry "
+"or a role."
+msgstr ""
+"Użytkownicy pojawiają się tutaj, gdy zapiszą się na wydarzenie, mają wpis "
+"księgowy lub rolę."
 
 msgid ""
 "An option participants choose when they register, with its own price and "
@@ -14785,6 +14789,13 @@ msgid ""
 msgstr ""
 "Uzupełnij je w <a href='%(url)s'>ustawieniach metod płatności</a> albo "
 "wyłącz tę metodę płatności."
+
+msgid ""
+"Review the users who shared their data with the organization: their profile,"
+" registrations and accounting."
+msgstr ""
+"Przejrzyj użytkowników, którzy udostępnili swoje dane organizacji: ich "
+"profil, rejestracje i księgowość."
 
 msgid ""
 "View the full list of competences self-assessed by this contributor, "
