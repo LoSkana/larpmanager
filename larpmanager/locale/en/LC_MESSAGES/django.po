@@ -320,6 +320,9 @@ msgstr ""
 msgid "Content of privacy page linked at the bottom of all pages"
 msgstr ""
 
+msgid "Added at the top of the user payments page"
+msgstr ""
+
 msgid ""
 "Content of mail reminding participants to fill their membership request."
 msgstr ""
@@ -2092,6 +2095,9 @@ msgid "Added to the registration page, before the form"
 msgstr ""
 
 msgid "Added at the top of the search page of characters"
+msgstr ""
+
+msgid "Added at the top of the event payment pages"
 msgstr ""
 
 msgid "Added at the bottom of mail confirming signup to participants"

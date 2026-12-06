@@ -7870,6 +7870,9 @@ msgstr "En ny versjon av plattformen er tilgjengelig"
 msgid "Added at the top of the main calendar page"
 msgstr "Lagt til øverst på hovedkalendersiden"
 
+msgid "Added at the top of the user payments page"
+msgstr "Lagt til øverst på betalingssiden til brukeren"
+
 msgid "An event cannot be its own campaign parent"
 msgstr ""
 "Et arrangement kan ikke være sitt eget overordnede arrangement i kampanjen"
@@ -7972,6 +7975,9 @@ msgstr "%(amount)s%(currency)s innen %(days)s dager"
 
 msgid "(Optional) The amount of voluntary donation"
 msgstr "(Valgfritt) Beløpet for den frivillige donasjonen"
+
+msgid "Added at the top of the event payment pages"
+msgstr "Legges til øverst på betalingssidene for arrangementet"
 
 msgid "An error occurred while reordering elements"
 msgstr "Det oppstod en feil under omorganisering av elementer"

@@ -8,6 +8,10 @@
 {% endblock info %}
 {% block content %}
     <div class="user_resize platform">
+        {% if payments_text %}
+            {{ payments_text | safe }}
+            <hr />
+        {% endif %}
         <h2>{% trans "Payment summary" %}</h2>
         <div class="payment-summary-cards">
             <div class="payment-summary-card">

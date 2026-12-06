@@ -468,6 +468,7 @@ class EventTextType(models.TextChoices):
     SIGNUP = "g", _("Registration email")
     ASSIGNMENT = "a", _("Character assignment email")
     USER_CHARACTER = "c", _("Player's character form")
+    PAYMENTS = "pa", _("Payments")
 
     CHARACTER_PROPOSED = "cs", _("Proposed character")
     CHARACTER_APPROVED = "ca", _("Approved character")

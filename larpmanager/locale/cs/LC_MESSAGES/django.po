@@ -7870,6 +7870,9 @@ msgstr "K dispozici je nová verze platformy"
 msgid "Added at the top of the main calendar page"
 msgstr "Přidáno v horní části hlavní stránky kalendáře"
 
+msgid "Added at the top of the user payments page"
+msgstr "Přidáno na začátek stránky s platbami uživatele"
+
 msgid "An event cannot be its own campaign parent"
 msgstr "Událost nemůže být sama sobě nadřazenou událostí kampaně"
 
@@ -7971,6 +7974,9 @@ msgstr "%(amount)s%(currency)s do %(days)s dnů"
 
 msgid "(Optional) The amount of voluntary donation"
 msgstr "(Nepovinné) Výše dobrovolného příspěvku"
+
+msgid "Added at the top of the event payment pages"
+msgstr "Přidá se na začátek stránek s platbami události"
 
 msgid "An error occurred while reordering elements"
 msgstr "Při změně pořadí prvků došlo k chybě"

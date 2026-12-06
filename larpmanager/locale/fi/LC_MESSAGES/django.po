@@ -7869,6 +7869,9 @@ msgstr "Alustan uusi versio on saatavilla"
 msgid "Added at the top of the main calendar page"
 msgstr "Lisätty kalenterin pääsivun yläosaan"
 
+msgid "Added at the top of the user payments page"
+msgstr "Lisätään käyttäjän maksusivun yläosaan"
+
 msgid "An event cannot be its own campaign parent"
 msgstr "Tapahtuma ei voi olla oman kampanjansa emotapahtuma"
 
@@ -7970,6 +7973,9 @@ msgstr "%(amount)s%(currency)s %(days)s päivän kuluessa"
 
 msgid "(Optional) The amount of voluntary donation"
 msgstr "(Valinnainen) Vapaaehtoisen lahjoituksen määrä"
+
+msgid "Added at the top of the event payment pages"
+msgstr "Lisätään tapahtuman maksusivujen yläosaan"
 
 msgid "An error occurred while reordering elements"
 msgstr "Elementtien uudelleenjärjestämisessä tapahtui virhe"

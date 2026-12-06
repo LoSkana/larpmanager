@@ -10,6 +10,10 @@
     {% include "larpmanager/member/profile_nav.html" %}
     <div class="user_resize platform">
         <hr class="no_v20" />
+        {% if custom_text %}
+            {{ custom_text | safe }}
+            <hr />
+        {% endif %}
         {% if association_terms_conditions %}
             <p>
                 {% url 'register_conditions' as conditions_url %}

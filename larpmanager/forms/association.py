@@ -190,6 +190,7 @@ class ExeAssociationTextForm(BaseModelForm):
             ),
             AssociationTextType.SIGNATURE: _("Added to the bottom of all mails sent"),
             AssociationTextType.PRIVACY: _("Content of privacy page linked at the bottom of all pages"),
+            AssociationTextType.PAYMENTS: _("Added at the top of the user payments page"),
             AssociationTextType.REMINDER_MEMBERSHIP: _(
                 "Content of mail reminding participants to fill their membership request.",
             ),

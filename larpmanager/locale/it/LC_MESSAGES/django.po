@@ -7869,6 +7869,9 @@ msgstr "È disponibile una nuova versione della piattaforma"
 msgid "Added at the top of the main calendar page"
 msgstr "Aggiunto all'inizio della pagina principale del calendario"
 
+msgid "Added at the top of the user payments page"
+msgstr "Aggiunto in cima alla pagina dei pagamenti dell'utente"
+
 msgid "An event cannot be its own campaign parent"
 msgstr "Un evento non può essere il genitore della propria campagna"
 
@@ -7972,6 +7975,9 @@ msgstr "%(amount)s%(currency)s entro %(days)s giorni"
 
 msgid "(Optional) The amount of voluntary donation"
 msgstr "(Facoltativo) L'importo della donazione volontaria"
+
+msgid "Added at the top of the event payment pages"
+msgstr "Aggiunto in cima alle pagine di pagamento dell'evento"
 
 msgid "An error occurred while reordering elements"
 msgstr "Si è verificato un errore durante il riordinamento degli elementi"

@@ -723,6 +723,7 @@
       <p>Note: Wire payment requires participants to upload a proof of payment, which must then be manually approved by the event staff from the pending payments list at the top of <a href="/redirect/event/manage/payments/" target="_blank" rel="noopener"><strong>Event &gt; Payments</strong></a>.</p>
       <hr>
       <p>It will then be possible to review all received payments either in <a href="/redirect/manage/payments/" target="_blank" rel="noopener"><strong>Organization &gt; Payments</strong></a>, or in <a href="/redirect/event/manage/payments/" target="_blank" rel="noopener"><strong>Event &gt; Payments</strong></a>.</p>
+      <p>To add a text at the top of the participants' Payments page (for example, payment windows or how to ask for an alternate payment plan), create a text of type "Payments" in <a href="/redirect/manage/texts/" target="_blank" rel="noopener"><strong>Organization &gt; Texts</strong></a>. To show a different text on the payment pages of a single event, create a text of type "Payments" in <a href="/redirect/event/manage/texts/" target="_blank" rel="noopener"><strong>Event &gt; Texts</strong></a>.</p>
       <hr>
       <h2>Additional configuration</h2>
       <p>As an additional configuration, in <a href="/redirect/manage/config/payment/" target="_blank" rel="noopener"><strong>Organization &gt; Configuration &gt; Payments</strong></a> you find:</p>
