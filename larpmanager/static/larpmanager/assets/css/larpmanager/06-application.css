@@ -204,27 +204,38 @@ details summary {
   background-size: cover;
 }
 
+/* Relationship card: header row (photo + info), text full width below */
 .relationships {
   display: flex;
+  flex-direction: column;
 }
 
 .relationships .el {
-  text-align: right;
-  align-self: center;
-  width: 10em !important;
-  margin: 0 0 0 1em;
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  float: none;
+  width: 100% !important;
+  margin: 0 0 1em;
+  text-align: left;
 }
 
 .relationships .icon {
-  width: 10em;
-  height: 10em;
-  padding: 0em;
+  flex: 0 0 6em;
+  width: 6em;
+  height: 6em;
+  margin: 0;
+  padding: 0;
 }
 
 .relationships .el .info {
-  width: 10em;
-  text-align: left;
+  flex: 1 1 auto;
+  min-width: 0;
   white-space: normal;
+}
+
+.relationships .el .info p {
+  margin: 0 0 0.2em;
 }
 
 .list .el {
@@ -511,6 +522,21 @@ form .plot {
 
   .relationships {
     display: block;
+  }
+
+  .relationships .el {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5em;
+    padding: 0.5em;
+    box-sizing: border-box;
+  }
+
+  .relationships .icon {
+    flex: none;
+    width: 100%;
+    height: auto;
+    box-sizing: border-box;
   }
 
   .workshop .option {
