@@ -17,6 +17,9 @@
     </div>
 {% endblock content %}
 {% block js %}
+    {% if form.questions %}
+        {% include "elements/form/mandatory_check.js" with submit_id="debrief_go" %}
+    {% endif %}
     {% if auto_save %}
         {% include "elements/form/user-auto-save.js" %}
     {% endif %}

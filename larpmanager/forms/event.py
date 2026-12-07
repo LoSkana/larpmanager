@@ -698,14 +698,6 @@ class OrgaConfigForm(ConfigForm):
             approval_process_help_text,
         )
 
-        # Sections in the signup request form, only relevant if the sections feature is active
-        if "reg_que_sections" in self.params["features"]:
-            label = _("Sections in signup request")
-            help_text = _(
-                "If enabled, the questions of the signup request form can also be grouped into sections, as in the registration form. If disabled, the sections chosen for them are ignored but not removed.",
-            )
-            self.add_configs("registration_reg_que_request_sections", ConfigType.BOOL, label, help_text)
-
         self.set_config_requests_owner()
 
     def set_config_requests_owner(self) -> None:

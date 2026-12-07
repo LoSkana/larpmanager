@@ -448,9 +448,11 @@ def _copy_registration_questions(
     if not selected_ids:
         return
 
-    # Copy only the sections holding the selected questions
+    # Copy only the sections holding the selected questions, matched by name within the same form
     section_ids = [value for value in questions.values_list("section_id", flat=True) if value]
-    section_map = copy_class(target_event_id, source_event_id, RegistrationSection, source_ids=section_ids)
+    section_map = copy_class(
+        target_event_id, source_event_id, RegistrationSection, extra_filter=question_filter, source_ids=section_ids
+    )
 
     question_map = copy_class(
         target_event_id,

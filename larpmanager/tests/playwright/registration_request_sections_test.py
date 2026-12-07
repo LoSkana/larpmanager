@@ -19,10 +19,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 
 """
-Test: Sections in the signup request form.
-With the Sections feature and the "Sections in signup request" setting, request questions are
-grouped by section, and a missing mandatory answer opens its section. Without the setting,
-sections are ignored.
+Test: Sections of the signup request and matchmaker forms.
+With the Sections feature, every form has its own sections, reached from its form page (the old Sections
+address leads to the registration ones); questions can only be placed in the sections of their own form,
+a missing mandatory answer opens its section, and deleting a section removes its questions only.
 """
 
 import re
@@ -33,6 +33,7 @@ from playwright.sync_api import expect
 
 from larpmanager.tests.utils import (
     _select2_search_and_pick,
+    delete_modal,
     get_modal_iframe,
     go_to,
     login_orga,
@@ -40,12 +41,16 @@ from larpmanager.tests.utils import (
     logout,
     save_modal,
     submit_confirm,
+    submit_register,
 )
 
 pytestmark = pytest.mark.e2e
 
+REGISTRATION_SECTION = "Registration only"
 SECTION = "Logistics"
 QUESTION = "dietary needs"
+MATCHMAKER_SECTION = "Gear"
+MATCHMAKER_QUESTION = "gear needs"
 
 
 def test_registration_request_sections(pw_page: Any) -> None:
@@ -53,8 +58,15 @@ def test_registration_request_sections(pw_page: Any) -> None:
 
     login_orga(page, live_server)
     go_to(page, live_server, "/test/manage/features/reg_que_sections/on/")
-    set_request_sections(page, live_server, enabled=True)
-    create_sectioned_question(page, live_server)
+
+    go_to(page, live_server, "/test/manage/features/matchmaker/on/")
+    create_matchmaker_sections(page, live_server)
+    check_matchmaker_missing_answer(page, live_server)
+
+    enable_approval_process(page, live_server)
+    create_registration_section(page, live_server)
+    create_request_sections(page, live_server)
+    create_sectioned_questions(page, live_server)
 
     logout(page)
     login_user(page, live_server)
@@ -62,16 +74,22 @@ def test_registration_request_sections(pw_page: Any) -> None:
 
     logout(page)
     login_orga(page, live_server)
-    set_request_sections(page, live_server, enabled=False)
-    check_sections_ignored(page, live_server)
+    delete_request_section(page, live_server)
 
 
-def set_request_sections(page: Any, live_server: Any, *, enabled: bool) -> None:
+def enable_approval_process(page: Any, live_server: Any) -> None:
     go_to(page, live_server, "/test/manage/config")
     page.locator("#main_form").get_by_role("link", name=re.compile(r"^Registrations")).click()
     page.locator("#id_registration_approval_process").check()
-    page.locator("#id_registration_reg_que_request_sections").set_checked(enabled)
     submit_confirm(page)
+
+
+def new_section(page: Any, name: str) -> None:
+    page.get_by_role("link", name="New").click()
+    edit_iframe = get_modal_iframe(page)
+    edit_iframe.locator("#id_name").fill(name)
+    save_modal(page, edit_iframe)
+    expect(page.locator("tbody tr", has_text=name)).to_have_count(1)
 
 
 def pick_section(edit_iframe: Any, section: str) -> None:
@@ -81,24 +99,88 @@ def pick_section(edit_iframe: Any, section: str) -> None:
     )
 
 
-def create_sectioned_question(page: Any, live_server: Any) -> None:
-    go_to(page, live_server, "/test/manage/sections/")
-    for section in ("About you", SECTION):
-        page.get_by_role("link", name="New").click()
-        edit_iframe = get_modal_iframe(page)
-        edit_iframe.locator("#id_name").fill(section)
-        save_modal(page, edit_iframe)
-        expect(page.locator("tbody tr", has_text=section)).to_have_count(1)
+def create_matchmaker_sections(page: Any, live_server: Any) -> None:
+    go_to(page, live_server, "/test/manage/sections/matchmaker/")
+    new_section(page, MATCHMAKER_SECTION)
 
+    go_to(page, live_server, "/test/manage/form/matchmaker/")
+    page.get_by_role("link", name="New").click()
+    edit_iframe = get_modal_iframe(page)
+    edit_iframe.locator("#id_typ").select_option("t")
+    edit_iframe.locator("#id_name").fill(MATCHMAKER_QUESTION)
+    edit_iframe.locator("#id_status").select_option("m")
+    pick_section(edit_iframe, MATCHMAKER_SECTION)
+    save_modal(page, edit_iframe)
+    expect(page.locator("#registration_questions_gear tbody tr", has_text=MATCHMAKER_QUESTION)).to_have_count(1)
+
+
+def check_matchmaker_missing_answer(page: Any, live_server: Any) -> None:
+    go_to(page, live_server, "/test/register")
+    submit_register(page)
+
+    go_to(page, live_server, "/test/matchmaker/")
+    expect(page.locator("a.section-link", has_text=re.compile(MATCHMAKER_SECTION, re.IGNORECASE))).to_have_count(1)
+
+    # the empty mandatory answer blocks the save and opens its section
+    question = page.get_by_role("textbox", name=MATCHMAKER_QUESTION)
+    expect(question).to_be_hidden()
+    page.locator("#matchmaker_go").click()
+    expect(page.locator("#mandatory-summary")).to_contain_text(MATCHMAKER_QUESTION)
+    expect(question).to_be_visible()
+
+    question.fill("a lot of gear")
+    page.locator("#matchmaker_go").click()
+    expect(page.locator(".jq-toast-single")).to_contain_text("Answers saved")
+
+
+def create_registration_section(page: Any, live_server: Any) -> None:
+    # the old Sections address leads to the sections of the registration form
+    go_to(page, live_server, "/test/manage/sections/")
+    expect(page).to_have_url(re.compile(r"/test/manage/sections/registration/$"))
+    new_section(page, REGISTRATION_SECTION)
+
+
+def create_request_sections(page: Any, live_server: Any) -> None:
+    # each form page links to its own sections
     go_to(page, live_server, "/test/manage/form/request/")
-    for name, status, section in ((QUESTION, "m", None), ("motivation", "o", "About you"), ("arrival", "o", SECTION)):
+    page.locator(".orga-buttons").get_by_role("link", name="Sections").click()
+    expect(page).to_have_url(re.compile(r"/test/manage/sections/request/$"))
+    expect(page.locator("tbody tr", has_text=REGISTRATION_SECTION)).to_have_count(0)
+
+    for section in ("About you", SECTION):
+        new_section(page, section)
+
+    # the sections page switches form like the form page, each list shows the sections of its form only
+    page.locator("#one").get_by_role("link", name="Registration", exact=True).click()
+    expect(page).to_have_url(re.compile(r"/test/manage/sections/registration/$"))
+    expect(page.locator("tbody tr", has_text=REGISTRATION_SECTION)).to_have_count(1)
+    expect(page.locator("tbody tr", has_text=SECTION)).to_have_count(0)
+
+
+def create_sectioned_questions(page: Any, live_server: Any) -> None:
+    go_to(page, live_server, "/test/manage/form/request/")
+
+    # a request question is offered the request sections only
+    page.get_by_role("link", name="New").click()
+    edit_iframe = get_modal_iframe(page)
+    edit_iframe.locator("#select2-id_section-container").click()
+    expect(edit_iframe.locator(".select2-results__option", has_text=SECTION)).to_have_count(1)
+    expect(edit_iframe.locator(".select2-results__option", has_text=REGISTRATION_SECTION)).to_have_count(0)
+    expect(edit_iframe.locator(".select2-results__option", has_text=MATCHMAKER_SECTION)).to_have_count(0)
+    edit_iframe.locator("#select2-id_section-container").press("Escape")
+    edit_iframe.locator("#id_typ").select_option("t")
+    edit_iframe.locator("#id_name").fill(QUESTION)
+    edit_iframe.locator("#id_status").select_option("m")
+    save_modal(page, edit_iframe)
+    expect(page.locator("tbody tr", has_text=QUESTION)).to_have_count(1)
+
+    for name, section in (("motivation", "About you"), ("arrival", SECTION)):
         page.get_by_role("link", name="New").click()
         edit_iframe = get_modal_iframe(page)
         edit_iframe.locator("#id_typ").select_option("t")
         edit_iframe.locator("#id_name").fill(name)
-        edit_iframe.locator("#id_status").select_option(status)
-        if section:
-            pick_section(edit_iframe, section)
+        edit_iframe.locator("#id_status").select_option("o")
+        pick_section(edit_iframe, section)
         save_modal(page, edit_iframe)
         expect(page.locator("tbody tr", has_text=name)).to_have_count(1)
 
@@ -130,10 +212,18 @@ def submit_request(page: Any, live_server: Any) -> None:
     expect(page.locator(".jq-toast-single")).to_contain_text("Your signup request has been submitted")
 
 
-def check_sections_ignored(page: Any, live_server: Any) -> None:
+def delete_request_section(page: Any, live_server: Any) -> None:
+    # deleting a section removes its questions, only in its own form
+    go_to(page, live_server, "/test/manage/sections/request/")
+    row = page.locator("tbody tr", has_text="About you")
+    delete_modal(page, row.locator("a:has(i.fa-trash)"), name="About you")
+    expect(page.locator("tbody tr", has_text="About you")).to_have_count(0)
+
     go_to(page, live_server, "/test/manage/form/request/")
-    expect(page.locator("h1 a", has_text=SECTION)).to_have_count(0)
-    page.get_by_role("row", name=re.compile(QUESTION)).locator("a[href*='/edit/']").first.click()
-    edit_iframe = get_modal_iframe(page)
-    expect(edit_iframe.locator("#id_name")).to_have_value(QUESTION)
-    expect(edit_iframe.locator("#id_section")).to_have_count(0)
+    expect(page.locator("tbody tr", has_text="motivation")).to_have_count(0)
+    expect(page.locator("tbody tr", has_text=QUESTION)).to_have_count(1)
+
+    go_to(page, live_server, "/test/manage/sections/registration/")
+    expect(page.locator("tbody tr", has_text=REGISTRATION_SECTION)).to_have_count(1)
+    go_to(page, live_server, "/test/manage/form/matchmaker/")
+    expect(page.locator("tbody tr", has_text=MATCHMAKER_QUESTION)).to_have_count(1)

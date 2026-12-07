@@ -23,6 +23,7 @@ from typing import TYPE_CHECKING
 
 from django.db.models import F
 
+from larpmanager.cache.question import get_cached_registration_questions
 from larpmanager.models.form import (
     BaseQuestionType,
     QuestionApplicable,
@@ -37,7 +38,6 @@ from larpmanager.models.registration import RegistrationTicket, TicketTier
 from larpmanager.models.writing import get_event_elements
 from larpmanager.utils.io.download.columns import _get_column_names
 from larpmanager.utils.io.download.core import zip_exports
-from larpmanager.utils.registrations.questions import get_cached_form_questions
 
 if TYPE_CHECKING:
     from django.http import HttpResponse
@@ -82,7 +82,7 @@ def export_registration_form(
 
     # Extract registration questions data
     column_headers = context["columns"][0].keys()
-    questions = get_cached_form_questions(context["event"].id, applicable, context["features"])
+    questions = get_cached_registration_questions(context["event"].id, applicable=applicable)
     question_values = _extract_values(column_headers, questions, mappings)
 
     # Initialize exports list with registration questions sheet

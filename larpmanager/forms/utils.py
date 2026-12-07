@@ -1471,9 +1471,16 @@ class RegistrationSectionS2Widget(S2Widget):
         """Set the event for this instance."""
         self.event = event
 
+    def set_applicable(self, applicable: str) -> None:
+        """Limit the sections to the ones of a single form."""
+        self.applicable = applicable
+
     def get_queryset(self) -> QuerySet:
-        """Return registration sections for the event."""
-        return RegistrationSection.objects.filter(event=self.event).order_by("order")
+        """Return registration sections for the event, of a single form if set."""
+        queryset = RegistrationSection.objects.filter(event=self.event)
+        if hasattr(self, "applicable"):
+            queryset = queryset.filter(applicable=self.applicable)
+        return queryset.order_by("order")
 
     def label_from_instance(self, obj: Any) -> str:
         """Return formatted label for section instance."""

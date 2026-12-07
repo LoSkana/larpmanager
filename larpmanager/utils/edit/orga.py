@@ -151,7 +151,7 @@ def _evaluate_action_result(
             redirect_view += "_new"
 
         # Redirect to success page with event slug
-        return redirect(redirect_view, context["run"].get_slug())
+        return redirect(redirect_view, context["run"].get_slug(), *context.get("redirect_args", ()))
 
     # Edit operation failed or is initial load - render appropriate template
     context["frame"] = is_frame
@@ -211,7 +211,7 @@ def _action_redirect(
         backend_delete(request, context, model_type, element_uuid, action_data.get("can_delete"))
 
     # Redirect to success page with event slug
-    return redirect(permission, context["run"].get_slug())
+    return redirect(permission, context["run"].get_slug(), *context.get("redirect_args", ()))
 
 
 def _action_show(
@@ -305,6 +305,7 @@ def _orga_actions(
     action_type: Action,
     element_uuid: str | None = None,
     additional: Any = None,
+    registration_type: str | None = None,
 ) -> HttpResponse | None:
     """Unified entry point for all operations on organization elements.
 
@@ -319,6 +320,7 @@ def _orga_actions(
         action_type: Action type (EDIT, NEW, DELETE, or ORDER)
         element_uuid: UUID of element to operate on (None for new elements)
         additional: Additional parameter for ORDER action (position offset)
+        registration_type: Registration form type the elements belong to, for elements kept per form
 
     Returns:
         HttpResponse: Redirect to success page or result from action handler
@@ -342,6 +344,9 @@ def _orga_actions(
         permission = ["orga_reading", permission]
     context = check_event_context(request, event_slug, permission)
 
+    if registration_type is not None:
+        _check_registration_type_element(context, action_data, registration_type, element_uuid)
+
     if action_type in [Action.EDIT, Action.NEW]:
         return _action_change(request, context, event_slug, permission, action_data, element_uuid)
 
@@ -351,9 +356,28 @@ def _orga_actions(
     return _action_show(request, context, action_type, action_data, element_uuid)
 
 
-def orga_new(request: HttpRequest, event_slug: str, permission: str) -> HttpResponse:
+def _check_registration_type_element(
+    context: dict, action_data: dict, registration_type: str, element_uuid: str | None
+) -> None:
+    """Bind the action to a registration form type, returning to its page, and check the element belongs to it."""
+    check_registration_form_type(context, registration_type)
+    context["redirect_args"] = (context["typ"],)
+
+    if not element_uuid:
+        return
+
+    model_type = action_data["form"].Meta.model
+    element = model_type.objects.filter(uuid=element_uuid).only("applicable").first()
+    if element and element.applicable != context["registration_typ"]:
+        msg = f"element not in the {context['typ']} form"
+        raise Http404(msg)
+
+
+def orga_new(
+    request: HttpRequest, event_slug: str, permission: str, registration_type: str | None = None
+) -> HttpResponse:
     """Create organization event objects through a unified interface."""
-    return _orga_actions(request, event_slug, permission, Action.EDIT)
+    return _orga_actions(request, event_slug, permission, Action.EDIT, registration_type=registration_type)
 
 
 def orga_edit(
@@ -361,9 +385,12 @@ def orga_edit(
     event_slug: str,
     permission: str,
     element_uuid: str | None = None,
+    registration_type: str | None = None,
 ) -> HttpResponse:
     """Edit organization event objects through a unified interface."""
-    return _orga_actions(request, event_slug, permission, Action.EDIT, element_uuid)
+    return _orga_actions(
+        request, event_slug, permission, Action.EDIT, element_uuid, registration_type=registration_type
+    )
 
 
 def orga_versions(
@@ -386,9 +413,13 @@ def orga_view(
     return _orga_actions(request, event_slug, permission, Action.VIEW, element_uuid)
 
 
-def orga_delete(request: HttpRequest, event_slug: str, permission: str, element_uuid: str) -> HttpResponse:
+def orga_delete(
+    request: HttpRequest, event_slug: str, permission: str, element_uuid: str, registration_type: str | None = None
+) -> HttpResponse:
     """Delete an element from an orga view."""
-    return _orga_actions(request, event_slug, permission, Action.DELETE, element_uuid)
+    return _orga_actions(
+        request, event_slug, permission, Action.DELETE, element_uuid, registration_type=registration_type
+    )
 
 
 def orga_order(

@@ -34,6 +34,7 @@ from larpmanager.models.event import Event
 from larpmanager.models.member import Member
 from larpmanager.models.registration import (
     Registration,
+    RegistrationQuestionApplicable,
     RegistrationSection,
     RegistrationTicket,
 )
@@ -216,15 +217,6 @@ class QuestionApplicable(models.TextChoices):
     def get_mapping(cls) -> Any:
         """Return mapping of type values to labels."""
         return dict(cls.choices)
-
-
-class RegistrationQuestionApplicable(models.TextChoices):
-    """Defines which form a registration question belongs to."""
-
-    REGISTRATION = "r", "registration"
-    MATCHMAKER = "m", "matchmaker"
-    REQUEST = "q", "request"
-    DEBRIEF = "b", "debrief"
 
 
 def _get_registration_mapping() -> dict[str, str | None]:
