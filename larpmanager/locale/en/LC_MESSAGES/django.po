@@ -1475,15 +1475,6 @@ msgid ""
 "that an organizer must approve before they can complete registration."
 msgstr ""
 
-msgid "Sections in signup request"
-msgstr ""
-
-msgid ""
-"If enabled, the questions of the signup request form can also be grouped "
-"into sections, as in the registration form. If disabled, the sections chosen "
-"for them are ignored but not removed."
-msgstr ""
-
 msgid "This event"
 msgstr ""
 
@@ -2943,8 +2934,7 @@ msgid ""
 msgstr ""
 
 msgid ""
-"Organize the questions of the registration form (and of the signup request "
-"form, if enabled in the configuration) into named sections, to group related "
+"Organize the questions of the form into named sections to group related "
 "fields together"
 msgstr ""
 
@@ -5668,6 +5658,9 @@ msgid ""
 "ticket have been sold"
 msgstr ""
 
+msgid "Select which form this section belongs to"
+msgstr ""
+
 msgid "Description - will be displayed at the beginning of the section"
 msgstr ""
 
@@ -6311,6 +6304,9 @@ msgid "Includes membership fee"
 msgstr ""
 
 msgid "(click the image to enlarge it)"
+msgstr ""
+
+msgid "Configure form:"
 msgstr ""
 
 msgid "Select year"
@@ -9944,9 +9940,6 @@ msgstr ""
 msgid "Elements to avoid in the assignment:"
 msgstr ""
 
-msgid "Configure form:"
-msgstr ""
-
 msgid "Modifiable"
 msgstr ""
 
@@ -10380,6 +10373,9 @@ msgstr ""
 msgid "%(name)s form"
 msgstr ""
 
+msgid "Sections"
+msgstr ""
+
 msgid "Installments"
 msgstr ""
 
@@ -10539,9 +10535,8 @@ msgid "Form sections"
 msgstr ""
 
 msgid ""
-"No form sections have been created yet. Use the button above to add a "
-"section to organize the questions of the registration form (and of the "
-"signup request form, if enabled in the configuration)."
+"No sections have been created yet for this form. Use the button above to add "
+"a section to organize its questions."
 msgstr ""
 
 msgid "Surcharges"
@@ -11824,18 +11819,12 @@ msgstr ""
 msgid "You can now add relationships when editing a character"
 msgstr ""
 
-msgid "Sections"
+msgid ""
+"Lets you define sections in the registration, signup request, matchmaker and "
+"debrief forms, grouping questions to make lengthy forms clearer"
 msgstr ""
 
-msgid ""
-"Lets you define sections in the registration form, grouping questions to "
-"make lengthy forms clearer. With the 'Sections in signup request' setting, "
-"the signup request form can use them too"
-msgstr ""
-
-msgid ""
-"You can now define the sections of the registration form (and of the signup "
-"request form, if enabled in the configuration)"
+msgid "You can now define the sections of each form"
 msgstr ""
 
 msgid ""
@@ -12496,9 +12485,7 @@ msgstr ""
 msgid "Scan participant QR codes on-site to mark them present"
 msgstr ""
 
-msgid ""
-"Manage the sections of the registration form (and of the signup request "
-"form, if enabled in the configuration)"
+msgid "Manage the sections of each form"
 msgstr ""
 
 msgid "Form"
