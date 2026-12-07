@@ -1,8 +1,8 @@
 {% load i18n %}
-// Slug of a section name, matching the sec_<slug> classes of the form sections
+// Slug of a section name, as Django's slugify filter builds the sec_<slug> classes of the form sections
 function slugify(text) {
-    return String(text).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
-        .replace(/[^a-z0-9 -]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
+    return String(text).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+        .replace(/[^\w\s-]/g, '').replace(/[-\s]+/g, '-').replace(/^[-_]+|[-_]+$/g, '');
 }
 
 function is_mandatory_empty(el) {

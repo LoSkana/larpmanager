@@ -49,7 +49,7 @@ pytestmark = pytest.mark.e2e
 REGISTRATION_SECTION = "Registration only"
 SECTION = "Logistics"
 QUESTION = "dietary needs"
-MATCHMAKER_SECTION = "Gear"
+MATCHMAKER_SECTION = "Gear_list"
 MATCHMAKER_QUESTION = "gear needs"
 
 
@@ -111,7 +111,7 @@ def create_matchmaker_sections(page: Any, live_server: Any) -> None:
     edit_iframe.locator("#id_status").select_option("m")
     pick_section(edit_iframe, MATCHMAKER_SECTION)
     save_modal(page, edit_iframe)
-    expect(page.locator("#registration_questions_gear tbody tr", has_text=MATCHMAKER_QUESTION)).to_have_count(1)
+    expect(page.locator("#registration_questions_gear_list tbody tr", has_text=MATCHMAKER_QUESTION)).to_have_count(1)
 
 
 def check_matchmaker_missing_answer(page: Any, live_server: Any) -> None:
