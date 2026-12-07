@@ -47,6 +47,7 @@ from larpmanager.cache.basic import (
 from larpmanager.cache.config import get_association_config, get_event_config, save_single_config_by_id
 from larpmanager.cache.feature import get_association_features, get_event_features
 from larpmanager.cache.registration_lookup import get_active_registrations
+from larpmanager.cache.sidebar import flush_sidebar_usage
 from larpmanager.mail.accounting import notify_invoice_check
 from larpmanager.mail.base import check_holiday
 from larpmanager.mail.digest import send_daily_organizer_summaries
@@ -181,6 +182,9 @@ class Command(BaseCommand):
 
         # Send admins the Content-Security-Policy violations collected since yesterday
         send_csp_digest()
+
+        # Persist to the database the sidebar usage collected in cache
+        flush_sidebar_usage()
 
         # Remind admins about paid-plan runs still unpaid
         self.check_lm_payment_reminders()

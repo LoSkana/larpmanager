@@ -26,8 +26,8 @@ from typing import Any
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.core.exceptions import ObjectDoesNotExist
-from django.db.models import Case, Count, IntegerField, Value, When
+from django.core.exceptions import FieldDoesNotExist, ObjectDoesNotExist
+from django.db.models import Case, Count, IntegerField, Q, Value, When
 from django.http import Http404, HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
@@ -37,7 +37,6 @@ from larpmanager.accounting.payment import unique_invoice_cod
 from larpmanager.accounting.registration import update_member_registrations
 from larpmanager.cache.config import get_association_config, get_member_config, save_single_config
 from larpmanager.forms.member import (
-    ExeMemberForm,
     ExeMembershipDocumentForm,
     ExeMembershipFeeForm,
     ExeMembershipForm,
@@ -45,11 +44,16 @@ from larpmanager.forms.member import (
 )
 from larpmanager.forms.miscellanea import OrgaHelpQuestionForm, SendMailForm
 from larpmanager.mail.member import notify_membership_approved, notify_membership_reject
+from larpmanager.models.access import AssociationRole, EventRole
 from larpmanager.models.accounting import (
+    AccountingItemCollection,
     AccountingItemDiscount,
+    AccountingItemDonation,
+    AccountingItemExpense,
     AccountingItemMembership,
     AccountingItemOther,
     AccountingItemPayment,
+    AccountingItemTransaction,
     OtherChoices,
     PaymentChoices,
     PaymentInvoice,
@@ -84,6 +88,7 @@ from larpmanager.utils.core.common import (
     local_day_start,
     normalize_string,
 )
+from larpmanager.utils.core.exceptions import FeatureError
 from larpmanager.utils.core.paginate import exe_paginate
 from larpmanager.utils.edit.backend import save_log
 from larpmanager.utils.edit.exe import ExeAction, exe_delete, exe_edit, exe_new
@@ -99,52 +104,101 @@ from larpmanager.utils.users.member import get_mail
 from larpmanager.utils.users.member_flags import (
     get_association_flag_defs,
     get_member_flag_values,
-    get_member_in_association,
     member_flags_active,
     set_member_flags,
 )
-from larpmanager.views.orga.member import send_mail_batch
+from larpmanager.views.orga.member import member_field_correct, send_mail_batch
 
 logger = logging.getLogger(__name__)
 
 
+def _check_users_context(request: HttpRequest) -> dict:
+    """Return the association context for the users pages, flagging the membership feature."""
+    context = check_association_context(request, "exe_membership")
+    context["membership"] = "membership" in context["features"]
+    if not context["membership"]:
+        # The configuration link points to the membership settings
+        context.pop("config", None)
+    return context
+
+
+def _check_membership_context(request: HttpRequest) -> dict:
+    """Return the association context, requiring the membership feature."""
+    context = check_association_context(request, "exe_membership")
+    if "membership" not in context["features"]:
+        raise FeatureError(path=request.path, feature="membership", run=0)
+    return context
+
+
+def _association_users_filter(association_id: int) -> Q:
+    """Return the filter on Membership for users who shared their data with the association.
+
+    A user is listed if they have a registration, an accounting item or a role in the
+    association, or if they are in the membership workflow.
+    """
+    users_filter = Q(
+        member_id__in=Registration.objects.filter(run__event__association_id=association_id).values("member_id")
+    )
+    for accounting_model in (
+        AccountingItemPayment,
+        AccountingItemOther,
+        AccountingItemMembership,
+        AccountingItemDonation,
+        AccountingItemExpense,
+        AccountingItemTransaction,
+        AccountingItemCollection,
+    ):
+        users_filter |= Q(
+            member_id__in=accounting_model.objects.filter(association_id=association_id).values("member_id")
+        )
+    users_filter |= Q(member_id__in=AssociationRole.objects.filter(association_id=association_id).values("members"))
+    users_filter |= Q(member_id__in=EventRole.objects.filter(event__association_id=association_id).values("members"))
+    users_filter |= Q(status__in=[MembershipStatus.SUBMITTED, MembershipStatus.ACCEPTED, MembershipStatus.REWOKED])
+    return users_filter
+
+
 @login_required
 def exe_membership(request: HttpRequest) -> HttpResponse:
-    """Manage association memberships.
+    """List the users of the association.
 
-    Displays membership statistics, fee collection status, and membership
-    administration tools for association executives. Shows pending memberships
-    with priority sorting and includes upcoming event registrations.
+    Users are those who shared their data with the association (registrations, accounting,
+    roles, membership requests). With the membership feature, also shows membership status,
+    fee payments and pending requests.
 
     Args:
         request: The HTTP request object containing user and session data.
 
     Returns:
-        HttpResponse: Rendered template with membership data and statistics.
+        HttpResponse: Rendered template with users data and statistics.
 
     """
-    # Check user permissions and get association context
-    context = check_association_context(request, "exe_membership")
-    context["page_info"] = ExeMembershipForm.page_info
-
-    # Pending membership invoice approvals requiring confirmation
-    context["pending_invoices"] = (
-        PaymentInvoice.objects.filter(
-            association_id=context["association_id"],
-            status=PaymentStatus.SUBMITTED,
-            typ=PaymentType.MEMBERSHIP,
-        )
-        .select_related("member", "method")
-        .order_by("-created")
+    context = _check_users_context(request)
+    context["page_info"] = _(
+        "Review the users who shared their data with the organization: their profile, registrations and accounting."
     )
+    if context["membership"]:
+        context["page_info"] = ExeMembershipForm.page_info
+
+        # Pending membership invoice approvals requiring confirmation
+        context["pending_invoices"] = (
+            PaymentInvoice.objects.filter(
+                association_id=context["association_id"],
+                status=PaymentStatus.SUBMITTED,
+                typ=PaymentType.MEMBERSHIP,
+            )
+            .select_related("member", "method")
+            .order_by("-created")
+        )
 
     # Get set of member IDs who have paid membership fees for current year
-    fees = set(
-        AccountingItemMembership.objects.filter(
-            association_id=context["association_id"],
-            year=timezone.localdate().year,
-        ).values_list("member_id", flat=True),
-    )
+    fees = set()
+    if context["membership"]:
+        fees = set(
+            AccountingItemMembership.objects.filter(
+                association_id=context["association_id"],
+                year=timezone.localdate().year,
+            ).values_list("member_id", flat=True),
+        )
 
     # Build dictionary of upcoming runs (events that haven't ended yet)
     next_runs = dict(
@@ -164,11 +218,10 @@ def exe_membership(request: HttpRequest) -> HttpResponse:
     for run_id, member_id in next_regs_qs:
         next_regs[member_id].append(run_id)
 
-    # Query memberships excluding certain statuses, with priority sorting
+    # Query users, with pending membership requests first
     que = (
         Membership.objects.filter(association_id=context["association_id"])
-        .select_related("member")
-        .exclude(status__in=[MembershipStatus.EMPTY, MembershipStatus.JOINED, MembershipStatus.UPLOADED])
+        .filter(_association_users_filter(context["association_id"]))
         .annotate(
             sort_priority=Case(
                 When(status=MembershipStatus.SUBMITTED, then=Value(0)),
@@ -207,6 +260,13 @@ def exe_membership(request: HttpRequest) -> HttpResponse:
             )
         context["list"].append(el)
 
+    # Add the status flags of each user
+    if member_flags_active(context["association_id"], context):
+        context["flag_defs"] = list(get_association_flag_defs(context["association_id"]))
+        flags = _members_flags([el["member__id"] for el in context["list"]], context["flag_defs"])
+        for el in context["list"]:
+            el["flags"] = flags[el["member__id"]]
+
     return render(request, "larpmanager/exe/users/membership.html", context)
 
 
@@ -227,7 +287,7 @@ def exe_membership_evaluation(request: HttpRequest, member_uuid: str) -> HttpRes
 
     """
     # Check user permissions and get association context
-    context = check_association_context(request, "exe_membership")
+    context = _check_membership_context(request)
 
     # Get member and their membership status
     member = get_object_uuid(Member, member_uuid)
@@ -297,7 +357,7 @@ def exe_membership_evaluation(request: HttpRequest, member_uuid: str) -> HttpRes
 @login_required
 def exe_membership_request(request: HttpRequest, member_uuid: str) -> HttpResponse:
     """Handle membership request display for organization executives."""
-    context = check_association_context(request, "exe_membership")
+    context = _check_membership_context(request)
     member_request = get_assoc_member(member_uuid, context["association_id"])
     return get_membership_request(context, member_request)
 
@@ -392,52 +452,64 @@ def exe_membership_check_valid(request: HttpRequest, member_uuid: str) -> HttpRe
     return redirect("exe_membership_check")
 
 
+def _get_association_user(member_uuid: str, association_id: int) -> Member:
+    """Get a member by UUID, scoped to the users listed for the association."""
+    users = Membership.objects.filter(association_id=association_id).filter(_association_users_filter(association_id))
+    queryset = Member.objects.filter(id__in=users.values("member_id"))
+    return get_object_uuid(Member, member_uuid, queryset_base=queryset)
+
+
+def _member_profile_rows(context: dict, member: Member) -> list[tuple[str, Any]]:
+    """Return (label, value) pairs of the profile fields collected by the association."""
+    member_fields = ["name", "surname", *sorted(field for field in context["members_fields"] if field)]
+    member_field_correct(member, member_fields)
+
+    rows = []
+    for field_name in member_fields:
+        if field_name == "profile":
+            continue
+        try:
+            # noinspection PyUnresolvedReferences, PyProtectedMember
+            model_field = Member._meta.get_field(field_name)  # noqa: SLF001  # Django model metadata
+        except FieldDoesNotExist:
+            continue
+        value = getattr(member, field_name)
+        if model_field.choices:
+            value = dict(model_field.flatchoices).get(value, value)
+        rows.append((model_field.verbose_name, value))
+    return rows
+
+
 @login_required
 def exe_member(request: HttpRequest, member_uuid: str) -> HttpResponse:
-    """Display and edit member profile with accounting and membership data.
-
-    This view handles both GET requests for displaying member information and POST
-    requests for updating member profiles. It includes accounting data, registrations,
-    discounts, and membership documents.
+    """Display the profile of a user of the association, with membership documents if enabled.
 
     Args:
-        request: The HTTP request object containing user session and form data
-        member_uuid: The unique identifier (UUID) of the member to display/edit
+        request: The HTTP request object containing user session data
+        member_uuid: The unique identifier (UUID) of the member to display
 
     Returns:
-        HttpResponse: Rendered template with member edit form and associated data
+        HttpResponse: Rendered template with member profile data
 
     Raises:
-        Http404: If member with given ID doesn't exist or user lacks permissions
+        Http404: If member with given ID doesn't exist or is not a user of the association
 
     """
-    # Check user permissions and get association context
-    context = check_association_context(request, "exe_membership")
-    context["member_edit"] = get_assoc_member(member_uuid, context["association_id"])
-    context["frame"] = request.GET.get("frame") == "1" or request.POST.get("frame") == "1"
+    context = _check_users_context(request)
+    context["member_edit"] = _get_association_user(member_uuid, context["association_id"])
+    context["frame"] = request.GET.get("frame") == "1"
+    context["page_info"] = _("View the personal data the user shared with the organization.")
+    context["profile_rows"] = _member_profile_rows(context, context["member_edit"])
 
-    # Handle form submission for member profile updates
-    if request.method == "POST":
-        form = ExeMemberForm(request.POST, request.FILES, instance=context["member_edit"], context=context)
-        if form.is_valid():
-            form.save()
-            save_log(context, Member, context["member_edit"], context["member_edit"].uuid)
-            messages.success(request, _("Profile updated"))
-            return redirect(request.path)
-    else:
-        # Initialize empty form for GET requests
-        form = ExeMemberForm(instance=context["member_edit"], context=context)
-    context["form"] = form
+    if context["membership"]:
+        # Process membership data and document paths
+        get_user_membership(context["member_edit"], context["association_id"])
 
-    # Process membership data and document paths
-    get_user_membership(context["member_edit"], context["association_id"])
+        if context["member_edit"].membership.document:
+            context["doc_path"] = context["member_edit"].membership.get_document_filepath().lower()
 
-    # Set document file paths if they exist
-    if context["member_edit"].membership.document:
-        context["doc_path"] = context["member_edit"].membership.get_document_filepath().lower()
-
-    if context["member_edit"].membership.request:
-        context["req_path"] = context["member_edit"].membership.get_request_filepath().lower()
+        if context["member_edit"].membership.request:
+            context["req_path"] = context["member_edit"].membership.get_request_filepath().lower()
 
     # Add fiscal code validation if feature is enabled
     if "fiscal_code_check" in context["features"]:
@@ -465,8 +537,8 @@ def exe_member_accounting(request: HttpRequest, member_uuid: str) -> HttpRespons
 
     """
     # Check user permissions and get association context
-    context = check_association_context(request, "exe_membership")
-    context["member_edit"] = get_assoc_member(member_uuid, context["association_id"])
+    context = _check_users_context(request)
+    context["member_edit"] = _get_association_user(member_uuid, context["association_id"])
 
     # Add accounting payment items to context
     member_add_accountingitempayment(context, context["member_edit"])
@@ -511,8 +583,8 @@ def exe_member_registrations(request: HttpRequest, member_uuid: str) -> HttpResp
 
     """
     # Check user permissions and get association context
-    context = check_association_context(request, "exe_membership")
-    context["member_edit"] = get_assoc_member(member_uuid, context["association_id"])
+    context = _check_users_context(request)
+    context["member_edit"] = _get_association_user(member_uuid, context["association_id"])
 
     # Get member registrations for current association events
     context["regs"] = Registration.objects.filter(
@@ -574,7 +646,7 @@ def exe_membership_status(request: HttpRequest, member_uuid: str) -> HttpRespons
         Rendered membership editing form or redirect after successful update
 
     """
-    context = check_association_context(request, "exe_membership")
+    context = _check_membership_context(request)
     context["member_edit"] = get_assoc_member(member_uuid, context["association_id"])
     context["membership_edit"] = get_object_or_404(
         Membership,
@@ -659,7 +731,7 @@ def exe_membership_fee(request: HttpRequest) -> HttpResponse:
 
     """
     # Check user permissions and get association context
-    context = check_association_context(request, "exe_membership")
+    context = _check_membership_context(request)
 
     if request.method == "POST":
         # Initialize form with POST data and context
@@ -714,7 +786,7 @@ def exe_membership_document(request: HttpRequest) -> Any:
         Rendered form for document upload or redirect to membership list
 
     """
-    context = check_association_context(request, "exe_membership")
+    context = _check_membership_context(request)
 
     if request.method == "POST":
         form = ExeMembershipDocumentForm(request.POST, request.FILES, context=context)
@@ -1059,39 +1131,9 @@ def exe_member_flags_delete(request: HttpRequest, memberflagdef_uuid: str) -> Ht
     return exe_delete(request, ExeAction.MEMBER_FLAGS, memberflagdef_uuid)
 
 
-@login_required
-def exe_members_flags(request: HttpRequest) -> HttpResponse:
-    """Display a datatable of association members with their status flag values.
-
-    Loads the value of every active flag for every eligible member with a single
-    query on MemberConfig, instead of one query per member.
-    """
-    context = check_association_context(request, "exe_members_flags")
-    if not member_flags_active(context["association_id"], context):
-        raise Http404
-    context["page_info"] = _(
-        "Datatable of users and their status flag values; click the edit icon to update a user's flags."
-    )
-    association_id = context["association_id"]
-
-    flag_defs = list(get_association_flag_defs(association_id))
-    context["flag_defs"] = flag_defs
-
-    allowed_statuses = [
-        MembershipStatus.JOINED,
-        MembershipStatus.UPLOADED,
-        MembershipStatus.SUBMITTED,
-        MembershipStatus.ACCEPTED,
-    ]
-    memberships = (
-        Membership.objects.filter(association_id=association_id, status__in=allowed_statuses)
-        .select_related("member")
-        .order_by("member__surname", "member__name")
-    )
-    members = [membership.member for membership in memberships]
-
+def _members_flags(member_ids: list[int], flag_defs: list) -> dict[int, list[bool]]:
+    """Return {member_id: [is_set per flag def]} for the given members, in one query."""
     config_names = {flag_def.config_name(): flag_def.id for flag_def in flag_defs}
-    member_ids = [member.id for member in members]
     set_pairs = MemberConfig.objects.filter(
         member_id__in=member_ids,
         name__in=config_names,
@@ -1102,50 +1144,42 @@ def exe_members_flags(request: HttpRequest) -> HttpResponse:
     for member_id, name in set_pairs:
         flags_by_member[member_id].add(config_names[name])
 
-    context["rows"] = [
-        {
-            "member": member,
-            "flags": [flag_def.id in flags_by_member[member.id] for flag_def in flag_defs],
-        }
-        for member in members
-    ]
-
-    return render(request, "larpmanager/exe/users/members_flags.html", context)
+    return {
+        member_id: [flag_def.id in flags_by_member[member_id] for flag_def in flag_defs] for member_id in member_ids
+    }
 
 
 @login_required
-def exe_members_flags_get(request: HttpRequest) -> JsonResponse:
-    """Return a member's current flag values as HTML for the edit modal (AJAX POST)."""
-    context = check_association_context(request, "exe_members_flags")
+def exe_membership_flags_get(request: HttpRequest) -> JsonResponse:
+    """Return a user's current flag values as HTML for the edit modal (AJAX POST)."""
+    context = _check_users_context(request)
     if not member_flags_active(context["association_id"], context):
         return JsonResponse({"k": 0})
 
     try:
-        member = get_member_in_association(context["association_id"], request.POST["mid"])
-    except (ObjectDoesNotExist, KeyError):
+        member = _get_association_user(request.POST["mid"], context["association_id"])
+    except (Http404, KeyError):
         return JsonResponse({"k": 0})
 
     flag_defs = list(get_association_flag_defs(context["association_id"]))
-    values = get_member_flag_values(member, flag_defs)
-
     context["member"] = member
     context["flag_defs"] = flag_defs
-    context["values"] = values
+    context["values"] = get_member_flag_values(member, flag_defs)
 
     html = render(request, "larpmanager/exe/users/members_flags_form.html", context).content.decode()
     return JsonResponse({"k": 1, "v": html})
 
 
 @login_required
-def exe_members_flags_save(request: HttpRequest) -> JsonResponse:
-    """Save a member's flag values from the edit modal (AJAX POST)."""
-    context = check_association_context(request, "exe_members_flags")
+def exe_membership_flags_save(request: HttpRequest) -> JsonResponse:
+    """Save a user's flag values from the edit modal (AJAX POST)."""
+    context = _check_users_context(request)
     if not member_flags_active(context["association_id"], context):
         return JsonResponse({"k": 0})
 
     try:
-        member = get_member_in_association(context["association_id"], request.POST["mid"])
-    except (ObjectDoesNotExist, KeyError):
+        member = _get_association_user(request.POST["mid"], context["association_id"])
+    except (Http404, KeyError):
         return JsonResponse({"k": 0})
 
     flag_defs = list(get_association_flag_defs(context["association_id"]))

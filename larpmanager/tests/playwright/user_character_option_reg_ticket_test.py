@@ -62,7 +62,7 @@ def prepare(page: Any) -> None:
     page.get_by_role("checkbox", name="Characters").check()
     submit_confirm(page)
 
-    page.get_by_role("link", name="Configuration").first.click()
+    sidebar(page, "Configuration")
     page.locator("#main_form").get_by_role("link", name=re.compile(r"^Character creation")).click()
     page.locator("#id_user_character_max").click()
     page.locator("#id_user_character_max").fill("1")
@@ -71,7 +71,7 @@ def prepare(page: Any) -> None:
     submit_confirm(page)
 
     # create ticket
-    page.get_by_role("link", name="Tickets").first.click()
+    sidebar(page, "Tickets")
     page.get_by_role("link", name="New").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#id_name").click()

@@ -47,6 +47,9 @@ msgstr "Ένα"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Pin"
+msgstr "Καρφίτσωμα"
+
 msgid "Tot"
 msgstr "Συν."
 
@@ -502,6 +505,9 @@ msgstr "Κάδος"
 msgid "Type:"
 msgstr "Τύπος:"
 
+msgid "Unpin"
+msgstr "Ξεκαρφίτσωμα"
+
 msgid "Users"
 msgstr "Χρήστες"
 
@@ -713,6 +719,9 @@ msgstr "Άτομα"
 msgid "Photo:"
 msgstr "Φωτογραφία:"
 
+msgid "Pinned"
+msgstr "Καρφιτσωμένα"
+
 msgid "Player"
 msgstr "Παίκτης"
 
@@ -727,6 +736,9 @@ msgstr "Δόσεις"
 
 msgid "Reason"
 msgstr "Αιτία"
+
+msgid "Recent"
+msgstr "Πρόσφατα"
 
 msgid "Refund"
 msgstr "Επιστροφή χρημάτων"
@@ -1533,6 +1545,9 @@ msgstr "Αλγόριθμος"
 msgid "Assigned:"
 msgstr "Ανατέθηκε:"
 
+msgid "Assistant"
+msgstr "Βοηθός"
+
 msgid "Attending"
 msgstr "Συμμετέχων"
 
@@ -1913,6 +1928,9 @@ msgstr "Easter egg"
 
 msgid "Edit dates"
 msgstr "Επεξεργασία ημερομηνιών"
+
+msgid "Edit flags"
+msgstr "Επεξεργασία σημαιών"
 
 msgid "Edit guild"
 msgstr "Επεξεργασία συντεχνίας"
@@ -2614,9 +2632,6 @@ msgstr "Νομική ειδοποίηση"
 msgid "Likert scale"
 msgstr "Κλίμακα Likert"
 
-msgid "Members list"
-msgstr "Λίστα μελών"
-
 msgid "Move to area"
 msgstr "Μετακίνηση σε περιοχή"
 
@@ -2658,6 +2673,9 @@ msgstr "Παρουσίαση"
 
 msgid "Questions WS"
 msgstr "Ερωτήσεις WS"
+
+msgid "Recent pages"
+msgstr "Πρόσφατες σελίδες"
 
 msgid "Redirect URL"
 msgstr "URL ανακατεύθυνσης"
@@ -2737,6 +2755,9 @@ msgstr "Συνολικά εκδόθηκαν"
 msgid "Total number"
 msgstr "Συνολικός αριθμός"
 
+msgid "Total users:"
+msgstr "Σύνολο χρηστών:"
+
 msgid "Transactions"
 msgstr "Συναλλαγές"
 
@@ -2760,6 +2781,9 @@ msgstr "Επαλήθευση"
 
 msgid "View Details"
 msgstr "Προβολή λεπτομερειών"
+
+msgid "View profile"
+msgstr "Δες το προφίλ"
 
 msgid "Waiting list"
 msgstr "Λίστα αναμονής"
@@ -2802,9 +2826,6 @@ msgstr "Προηγμένη λειτουργία"
 
 msgid "Age selection"
 msgstr "Επιλογή ηλικίας"
-
-msgid "All tutorials"
-msgstr "Όλοι οι οδηγοί"
 
 msgid "Apply Upgrade"
 msgstr "Εφαρμογή αναβάθμισης"
@@ -3314,6 +3335,9 @@ msgstr "Ορισμός '%(name)s'"
 msgid "Set quest type"
 msgstr "Ορισμός τύπου Quest"
 
+msgid "Show all pages"
+msgstr "Εμφάνιση όλων των σελίδων"
+
 msgid "Show shortcuts"
 msgstr "Εμφάνιση συντομεύσεων"
 
@@ -3322,9 +3346,6 @@ msgstr "Έλεγχος φορολογικού κωδικού"
 
 msgid "Token balance:"
 msgstr "Υπόλοιπο Token:"
-
-msgid "Total members:"
-msgstr "Σύνολο μελών:"
 
 msgid "Total payment:"
 msgstr "Συνολική πληρωμή:"
@@ -3539,9 +3560,6 @@ msgstr "Κείμενο πολλών γραμμών"
 
 msgid "Multiple choice"
 msgstr "Πολλαπλές επιλογές"
-
-msgid "No users found."
-msgstr "Δεν βρέθηκαν χρήστες."
 
 msgid "Non-residential"
 msgstr "Χωρίς διαμονή"
@@ -3791,6 +3809,10 @@ msgstr "Εξωτερικός ιστότοπος"
 
 msgid "Field visibility"
 msgstr "Ορατότητα πεδίων"
+
+#, python-format
+msgid "Files: %(count)s"
+msgstr "Αρχεία: %(count)s"
 
 msgid "Forbidden domain"
 msgstr "Απαγορευμένος τομέας"
@@ -4235,6 +4257,9 @@ msgstr "Στοιχεία εγγραφής"
 msgid "Relationship tags"
 msgstr "Ετικέτες σχέσεων"
 
+msgid "Remaining amount:"
+msgstr "Υπόλοιπο ποσό:"
+
 msgid "Remaining credits"
 msgstr "Υπόλοιπα credits"
 
@@ -4246,6 +4271,10 @@ msgstr "Αίτημα εγγραφής"
 
 msgid "Residence address"
 msgstr "Διεύθυνση κατοικίας"
+
+#, python-format
+msgid "Scenes: %(count)s"
+msgstr "Σκηνές: %(count)s"
 
 msgid "Select a language"
 msgstr "Επίλεξε γλώσσα"
@@ -4317,6 +4346,10 @@ msgstr "Επιπλέον εισιτήρια"
 
 msgid "All communications"
 msgstr "Όλες οι επικοινωνίες"
+
+#, python-format
+msgid "Answers: %(count)s"
+msgstr "Απαντήσεις: %(count)s"
 
 msgid "Approved character"
 msgstr "Εγκεκριμένος χαρακτήρας"
@@ -4405,6 +4438,10 @@ msgstr "Έλεγχοι δεδομένων μελών"
 msgid "Membership request"
 msgstr "Αίτηση συνδρομής μέλους"
 
+#, python-format
+msgid "Modules: %(count)s"
+msgstr "Ενότητες: %(count)s"
+
 msgid "My pending invites"
 msgstr "Οι εκκρεμείς προσκλήσεις μου"
 
@@ -4461,9 +4498,6 @@ msgstr "Οι εγγραφές είναι ανοιχτές"
 
 msgid "Request submitted:"
 msgstr "Υποβλήθηκε αίτημα:"
-
-msgid "Review all members"
-msgstr "Έλεγχος όλων των μελών"
 
 msgid "Set up quest types"
 msgstr "Ρύθμισε τους τύπους Quest"
@@ -4644,6 +4678,9 @@ msgstr "Νέο αίτημα μεταφοράς"
 
 msgid "No abilities found."
 msgstr "Δεν βρέθηκαν ικανότητες."
+
+msgid "No changes recorded"
+msgstr "Δεν έχουν καταγραφεί αλλαγές"
 
 msgid "No characters found"
 msgstr "Δεν βρέθηκαν χαρακτήρες"
@@ -4872,6 +4909,10 @@ msgstr "Η προτίμηση δεν είναι έγκυρη"
 
 msgid "Proceed with payment"
 msgstr "Συνέχισε στην πληρωμή"
+
+#, python-format
+msgid "Questions: %(count)s"
+msgstr "Ερωτήσεις: %(count)s"
 
 msgid "Registration Tickets"
 msgstr "Εισιτήρια εγγραφής"
@@ -5307,6 +5348,10 @@ msgstr "Έγκριση ρόλου %(role)s"
 msgid "Set up payment methods"
 msgstr "Ρύθμισε τους τρόπους πληρωμής"
 
+#, python-format
+msgid "Short links: %(count)s"
+msgstr "Σύντομοι σύνδεσμοι: %(count)s"
+
 msgid "Signup request pending"
 msgstr "Το αίτημα εγγραφής εκκρεμεί"
 
@@ -5333,6 +5378,10 @@ msgstr "Δοκίμασέ το τώρα με ένα demo"
 
 msgid "give them this address"
 msgstr "δώσε τους αυτή τη διεύθυνση"
+
+#, python-format
+msgid "next deadline %(date)s"
+msgstr "επόμενη προθεσμία %(date)s"
 
 msgid "submit your vote here!"
 msgstr "υπέβαλε την ψήφο σου εδώ!"
@@ -6087,6 +6136,10 @@ msgstr "Η χώρα του οργανισμού σου"
 msgid "%(credits_name)s to be used:"
 msgstr "%(credits_name)s προς χρήση:"
 
+#, python-format
+msgid "Active volunteers: %(count)s"
+msgstr "Ενεργοί εθελοντές: %(count)s"
+
 msgid "Allow registration transfers"
 msgstr "Να επιτρέπονται μεταφορές εγγραφών"
 
@@ -6420,6 +6473,10 @@ msgstr "Οι ρυθμίσεις εγγραφής ενημερώθηκαν!"
 
 msgid "Registrations on external link"
 msgstr "Εγγραφές μέσω εξωτερικού συνδέσμου"
+
+#, python-format
+msgid "Restorable elements: %(count)s"
+msgstr "Στοιχεία προς επαναφορά: %(count)s"
 
 msgid "Select at least two abilities."
 msgstr "Επίλεξε τουλάχιστον δύο ικανότητες."
@@ -6883,6 +6940,10 @@ msgid "No activation steps are available."
 msgstr "Δεν υπάρχουν διαθέσιμα βήματα ενεργοποίησης."
 
 #, python-format
+msgid "Open: %(open)s, urgent: %(urgent)s"
+msgstr "Ανοιχτά: %(open)s, επείγοντα: %(urgent)s"
+
+#, python-format
 msgid "Option %(name)s already activated!"
 msgstr "Η επιλογή %(name)s είναι ήδη ενεργοποιημένη!"
 
@@ -7123,6 +7184,10 @@ msgstr "Δεν έχουν απαντηθεί ακόμη ερωτήσεις."
 
 msgid "Only really important communications"
 msgstr "Μόνο πραγματικά σημαντικές επικοινωνίες"
+
+#, python-format
+msgid "Open: %(open)s, overdue: %(overdue)s"
+msgstr "Ανοιχτά: %(open)s, εκπρόθεσμα: %(overdue)s"
 
 #, python-format
 msgid "Option %(name)s already deactivated!"
@@ -7378,9 +7443,6 @@ msgstr "Εγγραφή για %(event)s από %(user)s"
 
 msgid "Transportation: fuel and highway tolls"
 msgstr "Μεταφορές: καύσιμα και διόδια"
-
-msgid "View and edit each user's status flags"
-msgstr "Δες και επεξεργάσου τις σημαίες κατάστασης κάθε χρήστη"
 
 msgid "You are exploring a demo organization."
 msgstr "Εξερευνάς έναν δοκιμαστικό οργανισμό."
@@ -7805,6 +7867,9 @@ msgstr "Είναι διαθέσιμη νέα έκδοση της πλατφόρ�
 msgid "Added at the top of the main calendar page"
 msgstr "Προστέθηκε στην κορυφή της κύριας σελίδας ημερολογίου"
 
+msgid "Added at the top of the user payments page"
+msgstr "Προστίθεται στην κορυφή της σελίδας πληρωμών του χρήστη"
+
 msgid "An event cannot be its own campaign parent"
 msgstr "Ένα event δεν μπορεί να είναι γονικό campaign του εαυτού του"
 
@@ -7907,6 +7972,9 @@ msgstr "%(amount)s%(currency)s εντός %(days)s ημερών"
 
 msgid "(Optional) The amount of voluntary donation"
 msgstr "(Προαιρετικό) Το ποσό της εθελοντικής δωρεάς"
+
+msgid "Added at the top of the event payment pages"
+msgstr "Προστίθεται στην κορυφή των σελίδων πληρωμής της εκδήλωσης"
 
 msgid "An error occurred while reordering elements"
 msgstr "Παρουσιάστηκε σφάλμα κατά την αναδιάταξη των στοιχείων"
@@ -8861,6 +8929,9 @@ msgstr ""
 "Τώρα μπορείς να πραγματοποιήσεις τον έλεγχο εγκυρότητας του φορολογικού "
 "κωδικού."
 
+msgid "You have reached the maximum number of pinned pages"
+msgstr "Έφτασες τον μέγιστο αριθμό καρφιτσωμένων σελίδων"
+
 #, python-format
 msgid "Your registration for %(event)s has been cancelled."
 msgstr "Η εγγραφή σου για το %(event)s ακυρώθηκε."
@@ -9746,6 +9817,11 @@ msgid "Would you like to receive updates about our upcoming events?"
 msgstr ""
 "Θα ήθελες να λαμβάνεις ενημερώσεις για τις επερχόμενες εκδηλώσεις μας;"
 
+#, python-format
+msgid "%(count)s changes in the last %(days)s days, last on %(date)s"
+msgstr ""
+"%(count)s αλλαγές τις τελευταίες %(days)s ημέρες, η τελευταία στις %(date)s"
+
 msgid "(Optional) Character names it was awarded to, comma-separated"
 msgstr ""
 "(Προαιρετικό) Ονόματα χαρακτήρων στους οποίους έγινε η ανάθεση, χωρισμένα με"
@@ -9816,9 +9892,6 @@ msgstr "Δεν έχουν οριστεί ακόμη ικανότητες. Πρό
 msgid "No pending questions have been answered in the last 3 months."
 msgstr "Δεν έχουν απαντηθεί εκκρεμείς ερωτήσεις τους τελευταίους 3 μήνες."
 
-msgid "Note that if the cost is 0, it will be automatically assigned"
-msgstr "Σημείωσε ότι αν το κόστος είναι 0, θα ανατεθεί αυτόματα"
-
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr ""
 "Εναλλαγή μεταξύ του διαχειριστικού περιβάλλοντος και των δημόσιων σελίδων"
@@ -9835,6 +9908,10 @@ msgstr ""
 msgid "View the full content of an archived email sent by the system"
 msgstr ""
 "Δες το πλήρες περιεχόμενο ενός αρχειοθετημένου email που έστειλε το σύστημα"
+
+msgid "View the personal data the user shared with the organization."
+msgstr ""
+"Δες εγγραφές καταγραφής όλων των ενεργειών που εκτελέστηκαν στην οργάνωση"
 
 msgid "You are the last admin: promote another member before leaving"
 msgstr "Είσαι ο τελευταίος διαχειριστής: προήγαγε ένα άλλο μέλος πριν φύγεις"
@@ -9855,6 +9932,10 @@ msgid "Added to the membership page as the paragraph for statute info"
 msgstr ""
 "Προστίθεται στη σελίδα μελών ως παράγραφος για πληροφορίες σχετικά με το "
 "καταστατικό"
+
+msgid "All the pages of this section, with a summary of their content"
+msgstr ""
+"Όλες οι σελίδες αυτής της ενότητας, με μια σύνοψη του περιεχομένου τους"
 
 msgid "Assign crew roles and grant specific access to event functions"
 msgstr ""
@@ -10374,9 +10455,6 @@ msgid "Manages credits used by participants to cover the registration fee"
 msgstr ""
 "Διαχειρίζεται πιστώσεις που χρησιμοποιούν οι συμμετέχοντες για την κάλυψη "
 "του τέλους εγγραφής"
-
-msgid "Members appear here once they have submitted a membership request."
-msgstr "Τα μέλη εμφανίζονται εδώ μόλις υποβάλουν αίτηση συμμετοχής."
 
 #, python-format
 msgid "Next payment: %(quota)s%(currency)s, expected within %(days)s days"
@@ -11618,6 +11696,12 @@ msgstr ""
 "παραμένει μόνιμη"
 
 msgid ""
+"If enabled, the pages you use most are also shown at the top of the sidebar."
+msgstr ""
+"Αν είναι ενεργό, οι σελίδες που χρησιμοποιείς πιο συχνά εμφανίζονται και "
+"στην κορυφή της πλαϊνής μπάρας."
+
+msgid ""
 "If selected, the sidebar shows a link to view all of a user's registrations."
 msgstr ""
 "Αν επιλεγεί, η πλευρική γραμμή εμφανίζει σύνδεσμο για την προβολή όλων των "
@@ -11899,12 +11983,6 @@ msgid ""
 msgstr ""
 "Ανέβασε μια φωτογραφία του εγγράφου ταυτότητας που αναφέρεται στο αίτημα "
 "(εικόνα ή PDF)."
-
-msgid ""
-"View and edit member profiles, documents, registrations, and payment "
-"history."
-msgstr ""
-"Δες και επεξεργάσου προφίλ μελών, έγγραφα, εγγραφές και ιστορικό πληρωμών."
 
 msgid ""
 "We could not find the event indicated in the url; perhaps it is one of "
@@ -12880,6 +12958,13 @@ msgstr ""
 "οργάνωσης"
 
 msgid ""
+"Review the users of the organization, their registrations, accounting and "
+"membership"
+msgstr ""
+"Δες τους χρήστες του οργανισμού, τις εγγραφές τους, τα λογιστικά και τη "
+"συνδρομή τους"
+
+msgid ""
 "Review which characters and traits have been assigned to players, grouped by"
 " faction"
 msgstr ""
@@ -13004,6 +13089,13 @@ msgid ""
 msgstr ""
 "Ο χρήστης ξεκίνησε επαναφορά κωδικού πρόσβασης αλλά δεν την ολοκλήρωσε. Δώσε"
 " του αυτόν τον σύνδεσμο: %(url)s"
+
+msgid ""
+"Users appear here once they register to an event, have an accounting entry "
+"or a role."
+msgstr ""
+"Οι χρήστες εμφανίζονται εδώ μόλις εγγραφούν σε μια εκδήλωση, έχουν μια "
+"λογιστική εγγραφή ή έναν ρόλο."
 
 msgid ""
 "An option participants choose when they register, with its own price and "
@@ -13186,6 +13278,13 @@ msgid ""
 msgstr ""
 "Η πληρωμή δεν ολοκληρώθηκε. Δοκίμασε ξανά αργότερα ή επίλεξε άλλον τρόπο "
 "πληρωμής."
+
+msgid ""
+"This ability cannot be removed: the experience points it grants have already"
+" been spent"
+msgstr ""
+"Αυτή η ικανότητα δεν μπορεί να αφαιρεθεί: οι πόντοι εμπειρίας που δίνει "
+"έχουν ήδη ξοδευτεί"
 
 msgid ""
 "View a full financial overview of the event, broken down by revenue, costs, "
@@ -13557,6 +13656,13 @@ msgstr ""
 "τα ανεβασμένα δεδομένα."
 
 msgid ""
+"Only abilities with a cost of exactly 0 are assigned automatically (negative"
+" costs are not)"
+msgstr ""
+"Μόνο οι ικανότητες με κόστος ακριβώς 0 ανατίθενται αυτόματα (όχι αυτές με "
+"αρνητικό κόστος)"
+
+msgid ""
 "Review and approve expense reimbursement requests submitted by collaborators"
 " for this event"
 msgstr ""
@@ -13845,14 +13951,6 @@ msgid ""
 msgstr ""
 "Ρύθμισε τροποποιητές κόστους που προσαρμόζουν τις τιμές ικανοτήτων βάσει "
 "προαπαιτούμενων ή πεδίων χαρακτήρα"
-
-msgid ""
-"Datatable of users and their status flag values; click the edit icon to "
-"update a user's flags."
-msgstr ""
-"Πίνακας δεδομένων με τους χρήστες και τις τιμές των σημαιών κατάστασής τους·"
-" κάνε κλικ στο εικονίδιο επεξεργασίας για να ενημερώσεις τις σημαίες ενός "
-"χρήστη."
 
 msgid ""
 "Disable the system that finds the character number when a special reference "
@@ -14874,6 +14972,13 @@ msgstr ""
 "προσαρμόσεις τα email και τις σελίδες εγγραφής του οργανισμού σου."
 
 msgid ""
+"No installment is due yet: you can pay the remaining amount now, or pay each"
+" installment by its deadline."
+msgstr ""
+"Καμία δόση δεν είναι ακόμα πληρωτέα: μπορείς να πληρώσεις το υπόλοιπο ποσό "
+"τώρα ή να πληρώσεις κάθε δόση μέχρι την προθεσμία της."
+
+msgid ""
 "No installment plans have been configured for this event yet. Use the button"
 " above to add an installment."
 msgstr ""
@@ -14972,6 +15077,13 @@ msgid ""
 msgstr ""
 "Συμπλήρωσέ τες στις <a href='%(url)s'>ρυθμίσεις μεθόδων πληρωμής</a> ή "
 "απενεργοποίησε τη μέθοδο πληρωμής."
+
+msgid ""
+"Review the users who shared their data with the organization: their profile,"
+" registrations and accounting."
+msgstr ""
+"Έλεγξε τους χρήστες που μοιράστηκαν τα δεδομένα τους με τον οργανισμό: το "
+"προφίλ τους, τις εγγραφές και τη λογιστική τους."
 
 msgid ""
 "View the full list of competences self-assessed by this contributor, "

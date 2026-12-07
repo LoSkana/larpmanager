@@ -141,8 +141,8 @@ def test_roles_video(director: Director) -> None:
     director.say("They see only the pages of their role")
     expect(sidebar.get_by_role("link", name="Accounting", exact=True)).to_have_count(0)
     for name in EVENT_PERMISSIONS:
-        link = sidebar.get_by_role("link", name=name, exact=True)
-        expect(link).to_be_visible()
+        link = sidebar.get_by_role("link", name=name, exact=True, include_hidden=True).first
+        expect(link).to_be_attached()
         director.spotlight(link, 1.1)
 
     director.play_as(ORGANIZER, login_as(director, login_orga, "/test/manage/roles/"))

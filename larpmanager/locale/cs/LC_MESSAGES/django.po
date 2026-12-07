@@ -47,6 +47,9 @@ msgstr "Jedna"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Pin"
+msgstr "Připnout"
+
 msgid "Tot"
 msgstr "Celkem"
 
@@ -502,6 +505,9 @@ msgstr "Odpadkový koš"
 msgid "Type:"
 msgstr "Typ:"
 
+msgid "Unpin"
+msgstr "Odepnout"
+
 msgid "Users"
 msgstr "Uživatelé"
 
@@ -713,6 +719,9 @@ msgstr "Lidé"
 msgid "Photo:"
 msgstr "Fotografie:"
 
+msgid "Pinned"
+msgstr "Připnuté"
+
 msgid "Player"
 msgstr "Hráč"
 
@@ -727,6 +736,9 @@ msgstr "Kvóty"
 
 msgid "Reason"
 msgstr "Důvod"
+
+msgid "Recent"
+msgstr "Nedávné"
 
 msgid "Refund"
 msgstr "Vrácení"
@@ -1533,6 +1545,9 @@ msgstr "Algoritmus"
 msgid "Assigned:"
 msgstr "Přiřazeno:"
 
+msgid "Assistant"
+msgstr "Asistent"
+
 msgid "Attending"
 msgstr "Účast"
 
@@ -1913,6 +1928,9 @@ msgstr "Easter egg"
 
 msgid "Edit dates"
 msgstr "Upravit data"
+
+msgid "Edit flags"
+msgstr "Upravit příznaky"
 
 msgid "Edit guild"
 msgstr "Upravit cech"
@@ -2614,9 +2632,6 @@ msgstr "Právní upozornění"
 msgid "Likert scale"
 msgstr "Likertova škála"
 
-msgid "Members list"
-msgstr "Seznam členů"
-
 msgid "Move to area"
 msgstr "Přesunout do oblasti"
 
@@ -2658,6 +2673,9 @@ msgstr "Prezentace"
 
 msgid "Questions WS"
 msgstr "Otázky WS"
+
+msgid "Recent pages"
+msgstr "Nedávné stránky"
 
 msgid "Redirect URL"
 msgstr "Adresa URL přesměrování"
@@ -2737,6 +2755,9 @@ msgstr "Vydáno celkem"
 msgid "Total number"
 msgstr "Celkový počet"
 
+msgid "Total users:"
+msgstr "Celkem uživatelů:"
+
 msgid "Transactions"
 msgstr "Transakce"
 
@@ -2760,6 +2781,9 @@ msgstr "Ověřování"
 
 msgid "View Details"
 msgstr "Zobrazit podrobnosti"
+
+msgid "View profile"
+msgstr "Zobrazit profil"
 
 msgid "Waiting list"
 msgstr "Seznam čekajících"
@@ -2802,9 +2826,6 @@ msgstr "Pokročilý režim"
 
 msgid "Age selection"
 msgstr "Výběr věku"
-
-msgid "All tutorials"
-msgstr "Všechny návody"
 
 msgid "Apply Upgrade"
 msgstr "Použít upgrade"
@@ -3314,6 +3335,9 @@ msgstr "Nastavit '%(name)s'"
 msgid "Set quest type"
 msgstr "Nastavit typ Questu"
 
+msgid "Show all pages"
+msgstr "Zobrazit všechny stránky"
+
 msgid "Show shortcuts"
 msgstr "Zobrazit zkratky"
 
@@ -3322,9 +3346,6 @@ msgstr "Kontrola daňového kódu"
 
 msgid "Token balance:"
 msgstr "Zůstatek žetonů:"
-
-msgid "Total members:"
-msgstr "Celkový počet členů:"
 
 msgid "Total payment:"
 msgstr "Celková platba:"
@@ -3539,9 +3560,6 @@ msgstr "Víceřádkový text"
 
 msgid "Multiple choice"
 msgstr "Vícenásobná volba"
-
-msgid "No users found."
-msgstr "Nenalezeni žádní uživatelé."
 
 msgid "Non-residential"
 msgstr "Bez ubytování"
@@ -3791,6 +3809,10 @@ msgstr "Externí webové stránky"
 
 msgid "Field visibility"
 msgstr "Viditelnost polí"
+
+#, python-format
+msgid "Files: %(count)s"
+msgstr "Soubory: %(count)s"
 
 msgid "Forbidden domain"
 msgstr "Zakázaná doména"
@@ -4235,6 +4257,9 @@ msgstr "Informace o registraci"
 msgid "Relationship tags"
 msgstr "Štítky vztahů"
 
+msgid "Remaining amount:"
+msgstr "Zbývající částka:"
+
 msgid "Remaining credits"
 msgstr "Zbývající kredity"
 
@@ -4246,6 +4271,10 @@ msgstr "Žádost o registraci"
 
 msgid "Residence address"
 msgstr "Adresa bydliště"
+
+#, python-format
+msgid "Scenes: %(count)s"
+msgstr "Scény: %(count)s"
 
 msgid "Select a language"
 msgstr "Vyber jazyk"
@@ -4317,6 +4346,10 @@ msgstr "Další vstupenky"
 
 msgid "All communications"
 msgstr "Veškerá komunikace"
+
+#, python-format
+msgid "Answers: %(count)s"
+msgstr "Odpovědi: %(count)s"
 
 msgid "Approved character"
 msgstr "Schválená postava"
@@ -4405,6 +4438,10 @@ msgstr "Kontroly členských údajů"
 msgid "Membership request"
 msgstr "Žádost o členství"
 
+#, python-format
+msgid "Modules: %(count)s"
+msgstr "Moduly: %(count)s"
+
 msgid "My pending invites"
 msgstr "Moje nevyřízené pozvánky"
 
@@ -4461,9 +4498,6 @@ msgstr "Registrace jsou otevřeny"
 
 msgid "Request submitted:"
 msgstr "Odeslana žádost:"
-
-msgid "Review all members"
-msgstr "Zkontrolovat všechny členy"
 
 msgid "Set up quest types"
 msgstr "Nastavit typy Quest"
@@ -4644,6 +4678,9 @@ msgstr "Nová žádost o kyvadlovou dopravu"
 
 msgid "No abilities found."
 msgstr "Nebyly nalezeny žádné schopnosti."
+
+msgid "No changes recorded"
+msgstr "Žádné zaznamenané změny"
 
 msgid "No characters found"
 msgstr "Nebyly nalezeny žádné postavy"
@@ -4872,6 +4909,10 @@ msgstr "Neplatná předvolba"
 
 msgid "Proceed with payment"
 msgstr "Pokračuj v platbě"
+
+#, python-format
+msgid "Questions: %(count)s"
+msgstr "Otázky: %(count)s"
 
 msgid "Registration Tickets"
 msgstr "Registrační vstupenky"
@@ -5307,6 +5348,10 @@ msgstr "Schválení role %(role)s"
 msgid "Set up payment methods"
 msgstr "Nastav platební metody"
 
+#, python-format
+msgid "Short links: %(count)s"
+msgstr "Krátké odkazy: %(count)s"
+
 msgid "Signup request pending"
 msgstr "Žádost o registraci čeká na vyřízení"
 
@@ -5333,6 +5378,10 @@ msgstr "Vyzkoušej si to hned v demo verzi"
 
 msgid "give them this address"
 msgstr "předej jim tuto adresu"
+
+#, python-format
+msgid "next deadline %(date)s"
+msgstr "další termín %(date)s"
 
 msgid "submit your vote here!"
 msgstr "hlasuj zde!"
@@ -6087,6 +6136,10 @@ msgstr "Země tvé organizace"
 msgid "%(credits_name)s to be used:"
 msgstr "K použití %(credits_name)s:"
 
+#, python-format
+msgid "Active volunteers: %(count)s"
+msgstr "Aktivní dobrovolníci: %(count)s"
+
 msgid "Allow registration transfers"
 msgstr "Povolit převody registrací"
 
@@ -6420,6 +6473,10 @@ msgstr "Nastavení registrace aktualizováno!"
 
 msgid "Registrations on external link"
 msgstr "Registrace na externím odkazu"
+
+#, python-format
+msgid "Restorable elements: %(count)s"
+msgstr "Obnovitelné prvky: %(count)s"
 
 msgid "Select at least two abilities."
 msgstr "Vyber alespoň dvě schopnosti."
@@ -6883,6 +6940,10 @@ msgid "No activation steps are available."
 msgstr "Nejsou k dispozici žádné kroky k aktivaci."
 
 #, python-format
+msgid "Open: %(open)s, urgent: %(urgent)s"
+msgstr "Otevřené: %(open)s, urgentní: %(urgent)s"
+
+#, python-format
 msgid "Option %(name)s already activated!"
 msgstr "Možnost %(name)s je již aktivována!"
 
@@ -7123,6 +7184,10 @@ msgstr "Zatím nebyla zodpovězena žádná otázka."
 
 msgid "Only really important communications"
 msgstr "Pouze skutečně důležitá sdělení"
+
+#, python-format
+msgid "Open: %(open)s, overdue: %(overdue)s"
+msgstr "Otevřené: %(open)s, po termínu: %(overdue)s"
 
 #, python-format
 msgid "Option %(name)s already deactivated!"
@@ -7377,9 +7442,6 @@ msgstr "Registrace na %(event)s provedená %(user)s"
 
 msgid "Transportation: fuel and highway tolls"
 msgstr "Doprava: palivo a dálniční poplatky"
-
-msgid "View and edit each user's status flags"
-msgstr "Zobrazit a upravit příznaky stavu každého uživatele"
 
 msgid "You are exploring a demo organization."
 msgstr "Prohlížíš si ukázkovou organizaci."
@@ -7805,6 +7867,9 @@ msgstr "K dispozici je nová verze platformy"
 msgid "Added at the top of the main calendar page"
 msgstr "Přidáno v horní části hlavní stránky kalendáře"
 
+msgid "Added at the top of the user payments page"
+msgstr "Přidáno na začátek stránky s platbami uživatele"
+
 msgid "An event cannot be its own campaign parent"
 msgstr "Událost nemůže být sama sobě nadřazenou událostí kampaně"
 
@@ -7906,6 +7971,9 @@ msgstr "%(amount)s%(currency)s do %(days)s dnů"
 
 msgid "(Optional) The amount of voluntary donation"
 msgstr "(Nepovinné) Výše dobrovolného příspěvku"
+
+msgid "Added at the top of the event payment pages"
+msgstr "Přidá se na začátek stránek s platbami události"
 
 msgid "An error occurred while reordering elements"
 msgstr "Při změně pořadí prvků došlo k chybě"
@@ -8829,6 +8897,9 @@ msgstr "Nyní můžeš definovat vlastní překlady organizace"
 msgid "You can now perform the fiscal code validity check."
 msgstr "Nyní můžeš provést kontrolu platnosti daňového kódu."
 
+msgid "You have reached the maximum number of pinned pages"
+msgstr "Už máš maximální počet připnutých stránek"
+
 #, python-format
 msgid "Your registration for %(event)s has been cancelled."
 msgstr "Tvoje registrace na %(event)s byla zrušena."
@@ -9616,6 +9687,10 @@ msgstr "Nahraj podepsanou přihlášku k členství (PDF nebo obrázek)"
 msgid "Would you like to receive updates about our upcoming events?"
 msgstr "Chceš dostávat informace o našich nadcházejících akcích?"
 
+#, python-format
+msgid "%(count)s changes in the last %(days)s days, last on %(date)s"
+msgstr "%(count)s změn za posledních %(days)s dní, poslední %(date)s"
+
 msgid "(Optional) Character names it was awarded to, comma-separated"
 msgstr "(Volitelné) Jména postav, kterým byla udělena, oddělená čárkami"
 
@@ -9671,9 +9746,6 @@ msgstr ""
 msgid "No pending questions have been answered in the last 3 months."
 msgstr "Za poslední 3 měsíce nebyla zodpovězena žádná z otevřených otázek."
 
-msgid "Note that if the cost is 0, it will be automatically assigned"
-msgstr "Všimni si, že pokud je cena 0, položka bude automaticky přiřazena."
-
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr "Přepínání mezi správou backendu a veřejnými stránkami"
 
@@ -9686,6 +9758,9 @@ msgstr ""
 
 msgid "View the full content of an archived email sent by the system"
 msgstr "Zobrazit celý obsah archivovaného e-mailu odeslaného systémem"
+
+msgid "View the personal data the user shared with the organization."
+msgstr "Zobrazit záznamy o všech akcích provedených v rámci organizace"
 
 msgid "You are the last admin: promote another member before leaving"
 msgstr "Jsi posledním správcem: před odchodem povyš jiného člena"
@@ -9703,6 +9778,9 @@ msgstr "Pro tuto událost již existuje kvóta s %(quotas)d plateb"
 
 msgid "Added to the membership page as the paragraph for statute info"
 msgstr "Přidáno na stránku členství jako odstavec pro informace o statutu"
+
+msgid "All the pages of this section, with a summary of their content"
+msgstr "Všechny stránky této sekce se shrnutím jejich obsahu"
 
 msgid "Assign crew roles and grant specific access to event functions"
 msgstr "Přiřazovat role týmu a udělovat konkrétní přístup k funkcím události"
@@ -10125,9 +10203,6 @@ msgstr "Spravuj všechny skladové položky, jejich obaly, štítky a množství
 
 msgid "Manages credits used by participants to cover the registration fee"
 msgstr "Spravovat kredity používané účastníky k úhradě registračního poplatku"
-
-msgid "Members appear here once they have submitted a membership request."
-msgstr "Členové se tu objeví, jakmile podají žádost o členství."
 
 #, python-format
 msgid "Next payment: %(quota)s%(currency)s, expected within %(days)s days"
@@ -11161,6 +11236,12 @@ msgstr ""
 "zůstal trvalý"
 
 msgid ""
+"If enabled, the pages you use most are also shown at the top of the sidebar."
+msgstr ""
+"Pokud je zapnuto, stránky, které používáš nejčastěji, se zobrazí také v "
+"horní části postranního panelu."
+
+msgid ""
 "If selected, the sidebar shows a link to view all of a user's registrations."
 msgstr ""
 "Je-li vybráno, postranní panel zobrazí odkaz pro zobrazení všech registrací "
@@ -11415,12 +11496,6 @@ msgid ""
 "PDF)."
 msgstr ""
 "Nahraj fotografii dokladu totožnosti uvedeného v žádosti (obrázek nebo PDF)."
-
-msgid ""
-"View and edit member profiles, documents, registrations, and payment "
-"history."
-msgstr ""
-"Prohlížej a upravuj profily členů, dokumenty, registrace a historii plateb."
 
 msgid ""
 "We could not find the event indicated in the url; perhaps it is one of "
@@ -12334,6 +12409,12 @@ msgstr ""
 "organizace"
 
 msgid ""
+"Review the users of the organization, their registrations, accounting and "
+"membership"
+msgstr ""
+"Projdi si uživatele organizace, jejich registrace, účetnictví a členství"
+
+msgid ""
 "Review which characters and traits have been assigned to players, grouped by"
 " faction"
 msgstr ""
@@ -12456,6 +12537,13 @@ msgid ""
 msgstr ""
 "Uživatel zahájil proces obnovení hesla, ale nedokončil jej. Poskytni mu "
 "tento odkaz: %(url)s"
+
+msgid ""
+"Users appear here once they register to an event, have an accounting entry "
+"or a role."
+msgstr ""
+"Uživatelé se tu objeví, jakmile se zaregistrují na akci, mají účetní záznam "
+"nebo roli."
 
 msgid ""
 "An option participants choose when they register, with its own price and "
@@ -12629,6 +12717,13 @@ msgid ""
 msgstr ""
 "Platba nebyla dokončena. Zkus to prosím později nebo si vyber jiný způsob "
 "platby."
+
+msgid ""
+"This ability cannot be removed: the experience points it grants have already"
+" been spent"
+msgstr ""
+"Tuto schopnost nemůžeš odebrat: zkušenostní body, které poskytuje, už byly "
+"utraceny"
 
 msgid ""
 "View a full financial overview of the event, broken down by revenue, costs, "
@@ -12996,6 +13091,13 @@ msgstr ""
 "daty."
 
 msgid ""
+"Only abilities with a cost of exactly 0 are assigned automatically (negative"
+" costs are not)"
+msgstr ""
+"Automaticky se přiřazují jen schopnosti s cenou přesně 0 (se zápornou cenou "
+"ne)"
+
+msgid ""
 "Review and approve expense reimbursement requests submitted by collaborators"
 " for this event"
 msgstr ""
@@ -13279,13 +13381,6 @@ msgid ""
 msgstr ""
 "Nastav modifikátory nákladů, které upravují ceny schopností na základě "
 "předpokladů nebo vlastností postavy"
-
-msgid ""
-"Datatable of users and their status flag values; click the edit icon to "
-"update a user's flags."
-msgstr ""
-"Tabulka uživatelů a hodnot jejich stavových příznaků; klikni na ikonu úprav "
-"pro aktualizaci příznaků uživatele."
 
 msgid ""
 "Disable the system that finds the character number when a special reference "
@@ -14301,6 +14396,13 @@ msgstr ""
 "e-maily a registrační stránky pro svou organizaci."
 
 msgid ""
+"No installment is due yet: you can pay the remaining amount now, or pay each"
+" installment by its deadline."
+msgstr ""
+"Zatím není splatná žádná splátka: zbývající částku můžeš zaplatit hned, nebo"
+" zaplatit každou splátku do jejího termínu."
+
+msgid ""
 "No installment plans have been configured for this event yet. Use the button"
 " above to add an installment."
 msgstr ""
@@ -14399,6 +14501,13 @@ msgid ""
 msgstr ""
 "Doplň je v <a href='%(url)s'>nastavení platebních metod</a>, nebo platební "
 "metodu vypni."
+
+msgid ""
+"Review the users who shared their data with the organization: their profile,"
+" registrations and accounting."
+msgstr ""
+"Projdi si uživatele, kteří s organizací sdíleli svá data: jejich profil, "
+"registrace a účetnictví."
 
 msgid ""
 "View the full list of competences self-assessed by this contributor, "

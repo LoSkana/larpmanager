@@ -1,29 +1,35 @@
 {% extends "utils.html" %}
 {% load i18n %}
 {% block title %}
-    {% trans "Members list" %} - {% trans "Organization" %}
+    {% trans "Users" %} - {% trans "Organization" %}
 {% endblock title %}
 {% block content %}
-    {% include "elements/pending_invoices_exe.html" %}
+    {% if membership %}
+        {% include "elements/pending_invoices_exe.html" %}
+    {% endif %}
     <p>
-        {% trans "Total members:" %} {{ list | length }}
-        {% if sum.s %}
-            - {% trans "Request:" %} {{ sum.s }}
-        {% endif %}
-        {% if sum.p %}
-            - {% trans "Paid for the current year:" %} {{ sum.p }}
-        {% endif %}
-        {% if sum.a %}
-            - {% trans "Accepted:" %} {{ sum.a }}
+        {% trans "Total users:" %} {{ list | length }}
+        {% if membership %}
+            {% if sum.s %}
+                - {% trans "Request:" %} {{ sum.s }}
+            {% endif %}
+            {% if sum.p %}
+                - {% trans "Paid for the current year:" %} {{ sum.p }}
+            {% endif %}
+            {% if sum.a %}
+                - {% trans "Accepted:" %} {{ sum.a }}
+            {% endif %}
         {% endif %}
     </p>
-    <div class="staff-list">
-        <div class="orga-buttons">
-            <a class="new button"
-               href="{% url 'exe_membership_document' %}">{% trans "Upload membership document" %}</a>
-            <a class="new button" href="{% url 'exe_membership_fee' %}">{% trans "Upload membership fee" %}</a>
+    {% if membership %}
+        <div class="staff-list">
+            <div class="orga-buttons">
+                <a class="new button"
+                   href="{% url 'exe_membership_document' %}">{% trans "Upload membership document" %}</a>
+                <a class="new button" href="{% url 'exe_membership_fee' %}">{% trans "Upload membership fee" %}</a>
+            </div>
         </div>
-    </div>
+    {% endif %}
     <hr />
     <table id="memberships" class="go_datatable">
         <thead>
@@ -33,96 +39,155 @@
                 <th>{% trans "Surname" %}</th>
                 <th>{% trans "Name" %}</th>
                 <th>{% trans "Email" %}</th>
-                <th>{% trans "Status" %}</th>
-                <th>{% trans "Number" %}</th>
+                {% if membership %}
+                    <th>{% trans "Status" %}</th>
+                    <th>{% trans "Number" %}</th>
+                {% endif %}
                 <th>{% trans "Registrations" %}</th>
-                <th></th>
+                {% for flag_def in flag_defs %}<th title="{{ flag_def.descr }}">{{ flag_def.name }}</th>{% endfor %}
+                {% if membership %}<th></th>{% endif %}
             </tr>
         </thead>
         <tbody>
             {% for el in list %}
                 <tr class="member">
                     <td></td>
-                    <td>
+                    <td class="row-actions">
                         <a href="{% url 'exe_member' el.member__uuid %}"
-                           qtip="{% trans "Edit" %}"><i class="fas fa-edit"></i></a>
-                        <a href="{% url 'exe_membership_status' el.member__uuid %}"
-                           qtip="{% trans "Edit membership" %}"><i class="fas fa-id-card"></i></a>
+                           qtip="{% trans "View profile" %}"><i class="fas fa-eye"></i></a>
+                        {% if membership %}
+                            <a href="{% url 'exe_membership_status' el.member__uuid %}"
+                               qtip="{% trans "Edit membership" %}"><i class="fas fa-id-card"></i></a>
+                        {% endif %}
                         <a href="{% url 'exe_member_accounting' el.member__uuid %}"
                            qtip="{% trans "View accounting" %}"><i class="fas fa-money-bill"></i></a>
                         <a href="{% url 'exe_member_registrations' el.member__uuid %}"
                            qtip="{% trans "View registrations" %}"><i class="fas fa-calendar-check"></i></a>
+                        {% if flag_defs %}
+                            <a href="#"
+                               class="edit_member_flags"
+                               mid="{{ el.member__uuid }}"
+                               qtip="{% trans "Edit flags" %}"><i class="fas fa-flag"></i></a>
+                        {% endif %}
                     </td>
                     <td>{{ el.member__surname | title }}</td>
                     <td>{{ el.member__name | title }}</td>
                     <td>{{ el.member__email }}</td>
-                    <td>{{ el.status_display }}</td>
-                    <td>{% if el.status != "s" %}{{ el.card_number }}{% endif %}</td>
+                    {% if membership %}
+                        <td>{{ el.status_display }}</td>
+                        <td>{% if el.status != "s" %}{{ el.card_number|default_if_none:"" }}{% endif %}</td>
+                    {% endif %}
                     <td>{{ el.run_names }}</td>
-                    <td>
-                        {% if el.status == "s" %}
-                            <a href="{% url 'exe_membership_evaluation' el.member__uuid %}">{% trans "Request" %}</a>
-                        {% endif %}
-                    </td>
+                    {% for is_set in el.flags %}
+                        <td>
+                            {% if is_set %}<i class="fa-solid fa-check"></i>{% endif %}
+                        </td>
+                    {% endfor %}
+                    {% if membership %}
+                        <td>
+                            {% if el.status == "s" %}
+                                <a href="{% url 'exe_membership_evaluation' el.member__uuid %}">{% trans "Request" %}</a>
+                            {% endif %}
+                        </td>
+                    {% endif %}
                 </tr>
             {% endfor %}
         </tbody>
     </table>
     {% if not list %}
-        {% trans "Members appear here once they have submitted a membership request." as empty_text %}
+        {% trans "Users appear here once they register to an event, have an accounting entry or a role." as empty_text %}
         {% include "elements/table/empty_state.html" with text=empty_text %}
     {% endif %}
-    <hr />
-    <h2>
-        <a href="#" class="my_toggle" tog="emails">{% trans "Emails" %}</a>
-    </h2>
-    <div class="hide emails">
-        <table>
-            <tr>
-                <th>{% trans "Request" %}</th>
-                <td>
-                    {% for el in s %}
-                        {% include "elements/comma.html" with separator="," %}
-                        {{ el.3 }}
-                    {% endfor %}
-                </td>
-            </tr>
-            <tr>
-                <th>{% trans "Accepted" %}</th>
-                <td>
-                    {% for el in a %}
-                        {% include "elements/comma.html" with separator="," %}
-                        {{ el.3 }}
-                    {% endfor %}
-                </td>
-            </tr>
-            <tr>
-                <th>{% trans "Paid for the current year" %}</th>
-                <td>
-                    {% for el in p %}
-                        {% include "elements/comma.html" with separator="," %}
-                        {{ el.3 }}
-                    {% endfor %}
-                </td>
-            </tr>
-            <tr>
-                <th>{% trans "Removed" %}</th>
-                <td>
-                    {% for el in r %}
-                        {% include "elements/comma.html" with separator="," %}
-                        {{ el.3 }}
-                    {% endfor %}
-                </td>
-            </tr>
-            <tr>
-                <th>{% trans "Absent" %}</th>
-                <td>
-                    {% for el in e %}
-                        {% include "elements/comma.html" with separator="," %}
-                        {{ el.3 }}
-                    {% endfor %}
-                </td>
-            </tr>
-        </table>
-    </div>
+    {% if membership %}
+        <hr />
+        <h2>
+            <a href="#" class="my_toggle" tog="emails">{% trans "Emails" %}</a>
+        </h2>
+        <div class="hide emails">
+            <table>
+                <tr>
+                    <th>{% trans "Request" %}</th>
+                    <td>
+                        {% for el in s %}
+                            {% include "elements/comma.html" with separator="," %}
+                            {{ el.3 }}
+                        {% endfor %}
+                    </td>
+                </tr>
+                <tr>
+                    <th>{% trans "Accepted" %}</th>
+                    <td>
+                        {% for el in a %}
+                            {% include "elements/comma.html" with separator="," %}
+                            {{ el.3 }}
+                        {% endfor %}
+                    </td>
+                </tr>
+                <tr>
+                    <th>{% trans "Paid for the current year" %}</th>
+                    <td>
+                        {% for el in p %}
+                            {% include "elements/comma.html" with separator="," %}
+                            {{ el.3 }}
+                        {% endfor %}
+                    </td>
+                </tr>
+                <tr>
+                    <th>{% trans "Removed" %}</th>
+                    <td>
+                        {% for el in r %}
+                            {% include "elements/comma.html" with separator="," %}
+                            {{ el.3 }}
+                        {% endfor %}
+                    </td>
+                </tr>
+                <tr>
+                    <th>{% trans "Absent" %}</th>
+                    <td>
+                        {% for el in e %}
+                            {% include "elements/comma.html" with separator="," %}
+                            {{ el.3 }}
+                        {% endfor %}
+                    </td>
+                </tr>
+            </table>
+        </div>
+    {% endif %}
 {% endblock content %}
+{% block js %}
+    {{ block.super }}
+    {% if flag_defs %}
+        <script nonce="{{ csp_nonce }}">
+        $(function() {
+            $(document).on('click', '.edit_member_flags', function (e) {
+                e.preventDefault();
+                const mid = $(this).attr('mid');
+
+                $.ajax({
+                    url: "{% url 'exe_membership_flags_get' %}",
+                    method: "POST",
+                    data: { mid: mid },
+                }).done(function(res) {
+                    if (res.k == 0) return;
+                    window.openLmModal(res.v, 'popup');
+                });
+            });
+
+            $(document).on('submit', '#member_flags_form', function (e) {
+                e.preventDefault();
+                const form = $(this);
+
+                $.ajax({
+                    url: "{% url 'exe_membership_flags_save' %}",
+                    method: "POST",
+                    data: form.serialize(),
+                }).done(function(res) {
+                    if (res.k == 1) {
+                        location.reload();
+                    }
+                });
+            });
+        });
+        </script>
+    {% endif %}
+{% endblock js %}

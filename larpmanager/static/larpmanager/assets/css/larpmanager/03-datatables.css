@@ -130,6 +130,10 @@ table.dataTable td.dt-type-date div.dt-column-footer {
   white-space: normal !important;
 }
 
+.dataTable tbody td.row-actions {
+  white-space: nowrap !important;
+}
+
 .dtcc-button {
   border: 0px !important;
   padding: 0.5em;

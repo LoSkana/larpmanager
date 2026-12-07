@@ -117,8 +117,25 @@ def pick_character(director: Director, modal: Any, name: str) -> None:
 
 
 def open_menu(director: Director, name: str) -> None:
-    """Open a page from the sidebar."""
-    director.click(director.page.locator("#sidebar").get_by_role("link", name=name, exact=True))
+    """Open a page from the sidebar, opening first the mobile menu or its module if closed."""
+    sidebar = director.page.locator("#sidebar")
+    open_mobile_menu(director)
+    director.click(sidebar.get_by_role("link", name=name, exact=True, include_hidden=True).first)
+
+
+def open_mobile_menu(director: Director) -> None:
+    """On a phone-sized page, open the sidebar from the menu button of the top bar."""
+    page = director.page
+    button = page.locator("#sidebar-mobile-v22:visible")
+    if button.count() and not page.locator("#sidebar.mobile-visible").count():
+        director.click(button, settle=0.6)
+
+
+def open_home(director: Director) -> None:
+    """Open the public calendar from an admin page: switch to User, then the organization pill."""
+    topbar = director.page.locator("#topbar")
+    director.click(topbar.get_by_role("link", name="User", exact=True), settle=0.8)
+    director.click(topbar.locator(".tv22-pill").first, settle=0.8)
 
 
 def register(director: Director) -> None:
@@ -156,6 +173,7 @@ def login_as(director: Director, login: Callable[[Any, str], None], path: str) -
     """Return the off-camera steps that change the logged user."""
 
     def switch() -> None:
+        open_mobile_menu(director)
         logout(director.page)
         login(director.page, director.base_url)
         director.goto(path)

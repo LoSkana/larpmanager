@@ -1,9 +1,18 @@
 {% load static i18n %}
 <span class="sidebar-link-wrap">
-    <a class="sidebar-link sidebar-start" href="{% url 'home' %}">
-        <i class="fa-solid fa-home"></i>
-        <span>Home</span>
-    </a>
+    {% if dashboard_href %}
+        <a class="sidebar-link sidebar-start"
+           href="{{ dashboard_href }}"
+           title="Dashboard">
+            <i class="fa-solid fa-gauge"></i>
+            <span>Dashboard</span>
+        </a>
+    {% else %}
+        <a class="sidebar-link sidebar-start" href="{% url 'home' %}">
+            <i class="fa-solid fa-home"></i>
+            <span>Home</span>
+        </a>
+    {% endif %}
 </span>
 <button type="button" id="sidebar-collapse-btn" aria-label="Toggle sidebar">
     <i class="fas fa-chevron-left"></i>

@@ -43,7 +43,7 @@ def test_help_menu(pw_page: Any) -> None:
     entries = menu.locator("ul")
     expect(entries).to_be_hidden()
     menu.locator("summary").click()
-    expect_normalized(page, entries, "All tutorials Key concepts Replay the tour")
+    expect_normalized(page, entries, "Role: Admin Search Tutorials Guides Key concepts Replay the tour Discord")
     page.locator("#one").click(position={"x": 5, "y": 5})
     expect(entries).to_be_hidden()
 

@@ -46,7 +46,7 @@ before them names the field instead):
 | 3 | Manage, topbar | User / Admin switch |
 | 4 | `manage/` | Sidebar: Home, Dashboard, Preferences, Organization, Roles, Configuration, Features, Events |
 | 5 | `manage/`, mobile viewport | Mobile bar: menu button, org name, context button |
-| 6 | `manage/` | Sidebar bottom links: Discord, Guides, Tutorials |
+| 6 | `manage/`, topbar | Help menu open: role, search, tutorials, guides, key concepts, tour, Discord |
 
 ## 10 player-information
 
@@ -391,6 +391,8 @@ editor screenshots (hover popup, character finder, highlighted reference; former
 | 8 | `manage/newsletter/` | Newsletter lists grouped by language and preference |
 | 9 | Player, user menu | Menu with "Delegated users" entry |
 | 10 | Player, delegated users page | Delegated accounts table with Login + Add new |
+| 11 | `manage/membership/` (Membership off) | Users list: view / accounting / registrations icons, no membership columns |
+| 12 | `manage/membership/<uuid>/` | Read-only user profile with the organization profile fields |
 
 ## 265 user-flags
 
@@ -399,8 +401,8 @@ editor screenshots (hover popup, character finder, highlighted reference; former
 | 1 | `manage/config/users/` | Users section with the User flags option |
 | 2 | `manage/member_flags/` > New | Flag type form: Name, Description, Annual |
 | 3 | `manage/member_flags/` | Flag types list |
-| 4 | `manage/members_flags/` | Users with their flags |
-| 5 | `manage/members_flags/` > edit | Edit flags popup |
+| 4 | `manage/membership/` | Users with their flag columns (1700px viewport, so every flag column fits) |
+| 5 | `manage/membership/` > flag icon | Edit flags popup |
 | 6 | `event/manage/registrations/` > eye | Participant details with flags |
 
 ## 270 membership
@@ -411,8 +413,8 @@ editor screenshots (hover popup, character finder, highlighted reference; former
 | 2 | `manage/texts/` > New | Text form with Type select opened on "Membership" |
 | 3 | Player, membership page | "You are not yet a member" upload form (Request signed, Photo of an ID) |
 | 4 | Player, membership confirmation | Confirmation checklist with uploaded documents |
-| 5 | `manage/membership/` | Members list with one pending request (Details / Member / Request) |
-| 6 | `manage/membership/` > Request | Request review: Is approved, Response, Confirm |
+| 5 | `manage/membership/` | Users list with one pending request first (view / membership / accounting / registrations icons) |
+| 6 | `manage/membership/<uuid>/evaluation/` | Request review: Is approved, Response, Confirm |
 | 7 | `manage/membership/` | Header with "Upload membership document" / "Upload membership fee" buttons |
 | 8 | `event/manage/registrations/` | Registrations list with "member" column active showing status |
 | 9 | `manage/deadlines/` | Deadlines table: "Delay in organization registration" row |

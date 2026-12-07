@@ -51,6 +51,11 @@ urlpatterns = [
         name="orga_reorder_items",
     ),
     path(
+        "<slug:event_slug>/manage/module/<slug:module_slug>/",
+        views_mg.orga_module_recap,
+        name="orga_module_recap",
+    ),
+    path(
         "<slug:event_slug>/manage/quick/",
         views_oe.orga_quick,
         name="orga_quick",

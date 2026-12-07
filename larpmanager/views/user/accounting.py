@@ -63,8 +63,10 @@ from larpmanager.accounting.member import (
     is_membership_fee_reserved,
 )
 from larpmanager.accounting.payment import auto_process_single_method, get_payment_form
+from larpmanager.accounting.registration import get_installment_schedule, get_quota_schedule
 from larpmanager.cache.association_text import get_association_text
 from larpmanager.cache.config import get_association_config
+from larpmanager.cache.event_text import get_event_text
 from larpmanager.cache.feature import get_association_features
 from larpmanager.cache.run import get_event_runs
 from larpmanager.forms.accounting import (
@@ -95,6 +97,7 @@ from larpmanager.models.accounting import (
     RefundRequest,
 )
 from larpmanager.models.association import Association, AssociationTextType
+from larpmanager.models.event import EventTextType
 from larpmanager.models.member import Member, MembershipStatus, NotificationType, get_user_membership
 from larpmanager.models.registration import Registration
 from larpmanager.utils.core.base import (
@@ -174,6 +177,7 @@ def accounting(request: HttpRequest) -> HttpResponse:
 
     # Load organization terms and conditions for display
     context["association_terms_conditions"] = get_association_text(context["association_id"], AssociationTextType.TOC)
+    context["custom_text"] = get_association_text(context["association_id"], AssociationTextType.PAYMENTS)
 
     return render(request, "larpmanager/member/accounting.html", context)
 
@@ -392,6 +396,13 @@ def accounting_registration(request: HttpRequest, registration_uuid: str, method
     return _redirect_registration_payment(registration.run.get_slug(), registration_uuid, method)
 
 
+def _get_payments_text(context: dict) -> str:
+    """Return the event Payments text, falling back to the organization one."""
+    return get_event_text(context["event"].id, EventTextType.PAYMENTS) or get_association_text(
+        context["association_id"], AssociationTextType.PAYMENTS
+    )
+
+
 def _redirect_registration_payment(event_slug: str, registration_uuid: str, method: str | None) -> HttpResponse:
     """Redirect to the event-scoped registration payment page."""
     if method:
@@ -436,6 +447,7 @@ def event_payments_registration(
     context["show_accounting"] = True
     context["registration"] = registration
     context["run_status"] = registration_status(context, registration.run, registration.member)
+    context["payments_text"] = _get_payments_text(context)
 
     # Load membership status for permission checks
     registration.membership = get_user_membership(registration.member, context["association_id"])
@@ -450,6 +462,9 @@ def event_payments_registration(
         context["quota"] = registration.quota
     else:
         context["quota"] = registration.tot_iscr - registration.tot_payed
+
+    # Show the installments or quotas, so the player knows what is due and when
+    context["payment_schedule"] = _get_payment_schedule(registration, context)
 
     # Explain the amount of the first installment
     context["installment_extras_note"] = get_installment_extras_note(
@@ -495,6 +510,15 @@ def event_payments_registration(
         context["form"] = PaymentForm(registration=registration, context=context)
 
     return render(request, "larpmanager/member/accounting_registration.html", context)
+
+
+def _get_payment_schedule(registration: Registration, context: dict) -> list[dict]:
+    """Return the fixed installments or dynamic quotas of the registration, empty if neither is active."""
+    if "reg_installments" in context["features"]:
+        return get_installment_schedule(registration, context["association_id"], context)
+    if "reg_quotas" in context["features"]:
+        return get_quota_schedule(registration, context["association_id"])
+    return []
 
 
 def _check_registration_payment_preconditions(
@@ -1482,6 +1506,7 @@ def event_payments(request: HttpRequest, event_slug: str) -> HttpResponse:
     context["other_items"] = other_items
     context["remaining"] = remaining
     context["payment_run_status"] = run_status
+    context["payments_text"] = _get_payments_text(context)
 
     return render(request, "larpmanager/member/event_payments.html", context)
 

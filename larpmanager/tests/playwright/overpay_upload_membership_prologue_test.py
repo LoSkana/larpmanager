@@ -80,7 +80,7 @@ def check_overpay(page: Any, live_server: Any) -> None:
 
     # Set ticket price
     go_to(page, live_server, "/test/manage/")
-    page.get_by_role("link", name="Tickets").first.click()
+    sidebar(page, "Tickets")
     page.locator(".fa-edit").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#id_price").click()
@@ -95,7 +95,7 @@ def check_overpay(page: Any, live_server: Any) -> None:
 
     # Add credits
     go_to(page, live_server, "/test/manage/")
-    page.get_by_role("link", name="Credits").click()
+    sidebar(page, "Credits")
     page.get_by_role("link", name="New").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#select2-id_member-container").click()
@@ -112,7 +112,7 @@ def check_overpay(page: Any, live_server: Any) -> None:
 
 def check_overpay_2(page: Any, live_server: Any) -> None:
     # Add tokens
-    page.get_by_role("link", name="Tokens").click()
+    sidebar(page, "Tokens")
     page.get_by_role("link", name="New").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#select2-id_member-container").click()
@@ -133,7 +133,7 @@ def check_overpay_2(page: Any, live_server: Any) -> None:
 
     # Change ticket price
     go_to(page, live_server, "/test/manage/")
-    page.get_by_role("link", name="Tickets").first.click()
+    sidebar(page, "Tickets")
     page.locator(".fa-edit").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#id_price").click()
@@ -171,7 +171,7 @@ def check_overpay_2(page: Any, live_server: Any) -> None:
 
 def check_special_cod(page: Any, live_server: Any) -> None:
     go_to(page, live_server, "/test/manage/")
-    page.get_by_role("link", name="Configuration").first.click()
+    sidebar(page, "Configuration")
     page.locator("#main_form").get_by_role("link", name=re.compile(r"^Registrations")).click()
     page.locator("#id_registration_no_grouping").check()
     page.locator("#id_registration_reg_que_allowed").check()
@@ -232,10 +232,10 @@ def upload_membership(page: Any, live_server: Any) -> None:
     go_to(page, live_server, "/manage/config/membership_fee_separated/on/")
 
     # Upload membership
-    sidebar(page, "Members")
+    sidebar(page, "Users")
     page.get_by_role("link", name="Upload membership document").click()
     page.locator("#select2-id_member-container").click()
-    _select2_search_and_pick(page.get_by_role("searchbox"), page, "adm")
+    _select2_search_and_pick(page.locator(".select2-search__field:visible"), page, "adm")
     page.locator("#id_date").fill("2024-06-11")
     load_image(page, "#id_request")
     load_image(page, "#id_document")
@@ -243,9 +243,10 @@ def upload_membership(page: Any, live_server: Any) -> None:
     page.locator("#id_date").click()
     submit_confirm(page)
 
-    # Try accessing member form
+    # Open the read-only member profile
     expect_normalized(page, page.locator("#one"), "Test Admin orga@test.it Accepted 1")
-    page.locator(".fa-edit").click()
+    page.locator(".fa-eye").click()
+    expect_normalized(page, page.locator("#one"), "Personal data")
 
     # Check result
     go_to(page, live_server, "/membership")
@@ -279,10 +280,10 @@ def upload_membership_fee(page: Any, live_server: Any) -> None:
     page.locator("#id_wire_bic").fill("test iban")
     submit_confirm(page)
 
-    page.get_by_role("link", name="Members").click()
+    sidebar(page, "Users")
     page.get_by_role("link", name="Upload membership fee").click()
     page.locator("#select2-id_member-container").click()
-    _select2_search_and_pick(page.get_by_role("searchbox"), page, "adm")
+    _select2_search_and_pick(page.locator(".select2-search__field:visible"), page, "adm")
     load_image(page, "#id_invoice")
     submit_confirm(page)
 

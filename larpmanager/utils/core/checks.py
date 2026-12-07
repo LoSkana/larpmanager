@@ -24,6 +24,7 @@ from typing import TYPE_CHECKING
 from django.urls import reverse
 
 from larpmanager.cache.permission import get_association_permission_feature, get_event_permission_feature
+from larpmanager.cache.sidebar import record_sidebar_usage
 from larpmanager.utils.auth.permission import (
     get_index_association_permissions,
     get_index_event_permissions,
@@ -80,6 +81,13 @@ def check_association_context(request: HttpRequest, permission_slug: str | list[
     # Set management context flags
     context["manage"] = 1
     context["exe_page"] = 1
+
+    # Mark active sidebar entry, to open its module
+    if permission_slug:
+        context["sidebar_active"] = permission_slug[0] if isinstance(permission_slug, list) else permission_slug
+
+    # Count the visit for the recent section of the sidebar
+    record_sidebar_usage(request, context, "association", permission_slug)
 
     # Load association permissions
     get_index_association_permissions(request, context, context["association_id"])
@@ -158,6 +166,9 @@ def check_event_context(request: HttpRequest, event_slug: str, permission_slug: 
 
         # Mark active sidebar entry for redirect-style views
         context["sidebar_active"] = permission_slug
+
+        # Count the visit for the recent section of the sidebar
+        record_sidebar_usage(request, context, "event", permission_slug)
 
         # Inject page_info from the corresponding form class if available.
         action = OrgaAction.from_string(permission_slug)

@@ -156,7 +156,7 @@ def player_relationship_pdf_test(page: Any, live_server: Any) -> None:
 
     page.get_by_role("link", name="New").click()
     page.locator("#select2-id_target-container").click()
-    page.get_by_role("searchbox").fill("player")
+    page.locator(".select2-search__field:visible").fill("player")
     page.get_by_role("option", name="Player Rel Target").click()
     fill_tinymce(page, "id_text", "player relationship text", show=False)
     submit_confirm(page)

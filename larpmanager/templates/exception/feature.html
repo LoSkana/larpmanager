@@ -9,8 +9,7 @@
 {% block nav %}
 {% endblock nav %}
 {% block content %}
-    {% trans "To use the feature you requested, you need to activate the following feature:" %} {{ feature.name }}
-    <div class="spacer-double"></div>
+    <p>{% trans "To use the feature you requested, you need to activate the following feature:" %} {{ feature.name }}</p>
     {% if feature.descr %}
         <p>{% trans feature.descr %}</p>
     {% endif %}
@@ -24,14 +23,16 @@
             </a>
         </p>
     {% endif %}
-    {% if permission %}
-        {% trans "Do you want to proceed?" %}
-        {% if run %}
-            <a href="{% url 'activate_feature_event' run.get_slug exe.feature exe.path %}">{% trans "Activate" %}</a>
+    <p>
+        {% if permission %}
+            {% trans "Do you want to proceed?" %}
+            {% if run %}
+                <a href="{% url 'activate_feature_event' run.get_slug exe.feature exe.path %}">{% trans "Activate" %}</a>
+            {% else %}
+                <a href="{% url 'activate_feature_assoc' exe.feature exe.path %}">{% trans "Activate" %}</a>
+            {% endif %}
         {% else %}
-            <a href="{% url 'activate_feature_assoc' exe.feature exe.path %}">{% trans "Activate" %}</a>
+            {% trans "Ask the organisers to activate it." %}
         {% endif %}
-    {% else %}
-        {% trans "Ask the organisers to activate it." %}
-    {% endif %}
+    </p>
 {% endblock content %}

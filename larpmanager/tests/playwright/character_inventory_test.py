@@ -64,7 +64,7 @@ def test_character_inventory(pw_page: Any) -> None:
 def setup(live_server: Any, page: Any) -> None:
     # activate features
     go_to(page, live_server, "/test/manage/")
-    page.get_by_role("link", name="Features").first.click()
+    sidebar(page, "Features")
     # Event
     page.get_by_role("checkbox", name="Character creation").check()
     page.get_by_role("checkbox", name="Character inventory").check()
@@ -85,7 +85,7 @@ def setup(live_server: Any, page: Any) -> None:
 
 
 def character_inventory_pool_types(live_server: Any, page: Any) -> None:
-    page.get_by_role("link", name="Pool Types").click()
+    sidebar(page, "Pool Types")
 
     page.get_by_role("link", name="New").click()
     edit_iframe = get_modal_iframe(page)
@@ -113,7 +113,7 @@ def character_inventory_pool_types(live_server: Any, page: Any) -> None:
 
 
 def character_inventory_pool_labels(live_server: Any, page: Any) -> None:
-    page.get_by_role("link", name="Pool Labels").click()
+    sidebar(page, "Pool Labels")
 
     page.get_by_role("link", name="New").click()
     edit_iframe = get_modal_iframe(page)
@@ -157,7 +157,7 @@ def character_inventory_types(live_server: Any, page: Any) -> None:
 
 
 def character_inventory_pools(live_server: Any, page: Any) -> None:
-    page.get_by_role("link", name="Character Inventory").click()
+    sidebar(page, "Character Inventory")
 
     page.get_by_role("link", name="New").click()
     edit_iframe = get_modal_iframe(page)
@@ -200,7 +200,9 @@ def character_inventory_dropdown_order_and_visibility(live_server: Any, page: An
     go_to(page, live_server, "/test/manage/ci/inventory/")
     page.get_by_role("row", name="Test Character's Bank").locator(".fa-solid.fa-book-open").click()
 
-    options = page.locator("select[name='target_inventory']").first.locator("option").all_text_contents()
+    target_select = page.locator("select[name='target_inventory']").first
+    expect(target_select.locator("option").first).to_be_attached()
+    options = target_select.locator("option").all_text_contents()
 
     assert options[0] == "NPC", f"Expected placeholder NPC option first, got {options}"
     assert options[1] == "AAA Vault", f"Transfer list is not alphabetically sorted: {options}"
@@ -253,7 +255,7 @@ def character_inventory_transfer(live_server: Any, page: Any) -> None:
 
     # give ownership of a character to the test user account (and thus the inventory)
     go_to(page, live_server, "/test/manage/quick/")
-    page.get_by_role("link", name="Characters").click()
+    sidebar(page, "Characters")
     page.locator(".fa-edit").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.get_by_text("- Select an option -").click()

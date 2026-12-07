@@ -47,6 +47,9 @@ msgstr "Én"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Pin"
+msgstr "Fest"
+
 msgid "Tot"
 msgstr "Tot"
 
@@ -502,6 +505,9 @@ msgstr "Søppel"
 msgid "Type:"
 msgstr "Type:"
 
+msgid "Unpin"
+msgstr "Løsne"
+
 msgid "Users"
 msgstr "Brukere"
 
@@ -713,6 +719,9 @@ msgstr "Personer"
 msgid "Photo:"
 msgstr "Foto:"
 
+msgid "Pinned"
+msgstr "Festet"
+
 msgid "Player"
 msgstr "Spiller"
 
@@ -727,6 +736,9 @@ msgstr "Kvoter"
 
 msgid "Reason"
 msgstr "Årsak"
+
+msgid "Recent"
+msgstr "Nylig"
 
 msgid "Refund"
 msgstr "Tilbakebetaling"
@@ -1533,6 +1545,9 @@ msgstr "Algoritme"
 msgid "Assigned:"
 msgstr "Tilordnet:"
 
+msgid "Assistant"
+msgstr "Assistent"
+
 msgid "Attending"
 msgstr "Tilstede"
 
@@ -1913,6 +1928,9 @@ msgstr "Påskeegg"
 
 msgid "Edit dates"
 msgstr "Rediger datoer"
+
+msgid "Edit flags"
+msgstr "Rediger flagg"
 
 msgid "Edit guild"
 msgstr "Rediger gilde"
@@ -2614,9 +2632,6 @@ msgstr "Juridisk merknad"
 msgid "Likert scale"
 msgstr "Likert-skala"
 
-msgid "Members list"
-msgstr "Medlemsliste"
-
 msgid "Move to area"
 msgstr "Flytt til område"
 
@@ -2658,6 +2673,9 @@ msgstr "Presentasjon"
 
 msgid "Questions WS"
 msgstr "WS-spørsmål"
+
+msgid "Recent pages"
+msgstr "Nylige sider"
 
 msgid "Redirect URL"
 msgstr "Omdiriger-URL"
@@ -2737,6 +2755,9 @@ msgstr "Totalt utstedt"
 msgid "Total number"
 msgstr "Totalt antall"
 
+msgid "Total users:"
+msgstr "Totalt antall brukere:"
+
 msgid "Transactions"
 msgstr "Transaksjoner"
 
@@ -2760,6 +2781,9 @@ msgstr "Verifisering"
 
 msgid "View Details"
 msgstr "Vis detaljer"
+
+msgid "View profile"
+msgstr "Se profil"
 
 msgid "Waiting list"
 msgstr "Venteliste"
@@ -2802,9 +2826,6 @@ msgstr "Avansert modus"
 
 msgid "Age selection"
 msgstr "Valg av alder"
-
-msgid "All tutorials"
-msgstr "Alle veiledninger"
 
 msgid "Apply Upgrade"
 msgstr "Bruk oppgradering"
@@ -3314,6 +3335,9 @@ msgstr "Angi '%(name)s'"
 msgid "Set quest type"
 msgstr "Angi Quest-type"
 
+msgid "Show all pages"
+msgstr "Vis alle sider"
+
 msgid "Show shortcuts"
 msgstr "Vis snarveier"
 
@@ -3322,9 +3346,6 @@ msgstr "Kontroll av skattekode"
 
 msgid "Token balance:"
 msgstr "Tokensaldo:"
-
-msgid "Total members:"
-msgstr "Totalt antall medlemmer:"
 
 msgid "Total payment:"
 msgstr "Total betaling:"
@@ -3539,9 +3560,6 @@ msgstr "Tekst på flere linjer"
 
 msgid "Multiple choice"
 msgstr "Flere valgmuligheter"
-
-msgid "No users found."
-msgstr "Ingen brukere funnet."
 
 msgid "Non-residential"
 msgstr "Ikke-bolig"
@@ -3791,6 +3809,10 @@ msgstr "Ekstern nettside"
 
 msgid "Field visibility"
 msgstr "Feltsynlighet"
+
+#, python-format
+msgid "Files: %(count)s"
+msgstr "Filer: %(count)s"
 
 msgid "Forbidden domain"
 msgstr "Forbudt domene"
@@ -4235,6 +4257,9 @@ msgstr "Informasjon om registrering"
 msgid "Relationship tags"
 msgstr "Relasjonstagger"
 
+msgid "Remaining amount:"
+msgstr "Restbeløp:"
+
 msgid "Remaining credits"
 msgstr "Gjenværende kreditter"
 
@@ -4246,6 +4271,10 @@ msgstr "Forespørsel om registrering"
 
 msgid "Residence address"
 msgstr "Bostedsadresse"
+
+#, python-format
+msgid "Scenes: %(count)s"
+msgstr "Scener: %(count)s"
 
 msgid "Select a language"
 msgstr "Velg et språk"
@@ -4317,6 +4346,10 @@ msgstr "Ekstra billetter"
 
 msgid "All communications"
 msgstr "All kommunikasjon"
+
+#, python-format
+msgid "Answers: %(count)s"
+msgstr "Svar: %(count)s"
 
 msgid "Approved character"
 msgstr "Godkjent karakter"
@@ -4405,6 +4438,10 @@ msgstr "Kontroll av medlemsdata"
 msgid "Membership request"
 msgstr "Anmodning om medlemskap"
 
+#, python-format
+msgid "Modules: %(count)s"
+msgstr "Moduler: %(count)s"
+
 msgid "My pending invites"
 msgstr "Mine ventende invitasjoner"
 
@@ -4461,9 +4498,6 @@ msgstr "Registreringene er åpne"
 
 msgid "Request submitted:"
 msgstr "Innsendt forespørsel:"
-
-msgid "Review all members"
-msgstr "Gå gjennom alle medlemmer"
 
 msgid "Set up quest types"
 msgstr "Sett opp Quest-typer"
@@ -4644,6 +4678,9 @@ msgstr "Ny forespørsel om skyttelbuss"
 
 msgid "No abilities found."
 msgstr "Ingen evner funnet."
+
+msgid "No changes recorded"
+msgstr "Ingen endringer registrert"
 
 msgid "No characters found"
 msgstr "Ingen karakterer funnet"
@@ -4872,6 +4909,10 @@ msgstr "Ugyldig preferanse"
 
 msgid "Proceed with payment"
 msgstr "Fortsett med betalingen"
+
+#, python-format
+msgid "Questions: %(count)s"
+msgstr "Spørsmål: %(count)s"
 
 msgid "Registration Tickets"
 msgstr "Påmeldingsbilletter"
@@ -5307,6 +5348,10 @@ msgstr "Godkjenning av rolle %(role)s"
 msgid "Set up payment methods"
 msgstr "Konfigurer betalingsmetoder"
 
+#, python-format
+msgid "Short links: %(count)s"
+msgstr "Korte lenker: %(count)s"
+
 msgid "Signup request pending"
 msgstr "Registreringsforespørselen er under behandling"
 
@@ -5333,6 +5378,10 @@ msgstr "Prøv det nå med en demo"
 
 msgid "give them this address"
 msgstr "gi dem denne adressen"
+
+#, python-format
+msgid "next deadline %(date)s"
+msgstr "neste frist %(date)s"
 
 msgid "submit your vote here!"
 msgstr "send inn din stemme her!"
@@ -6087,6 +6136,10 @@ msgstr "Organisasjonens land"
 msgid "%(credits_name)s to be used:"
 msgstr "%(credits_name)s som skal brukes:"
 
+#, python-format
+msgid "Active volunteers: %(count)s"
+msgstr "Aktive frivillige: %(count)s"
+
 msgid "Allow registration transfers"
 msgstr "Tillat overføring av registreringer"
 
@@ -6420,6 +6473,10 @@ msgstr "Oppdaterte registreringsinnstillinger!"
 
 msgid "Registrations on external link"
 msgstr "Registreringer på ekstern lenke"
+
+#, python-format
+msgid "Restorable elements: %(count)s"
+msgstr "Elementer som kan gjenopprettes: %(count)s"
 
 msgid "Select at least two abilities."
 msgstr "Velg minst to evner."
@@ -6883,6 +6940,10 @@ msgid "No activation steps are available."
 msgstr "Det finnes ingen aktiveringstrinn."
 
 #, python-format
+msgid "Open: %(open)s, urgent: %(urgent)s"
+msgstr "Åpne: %(open)s, haster: %(urgent)s"
+
+#, python-format
 msgid "Option %(name)s already activated!"
 msgstr "Alternativet %(name)s er allerede aktivert!"
 
@@ -7123,6 +7184,10 @@ msgstr "Det er ikke besvart noen spørsmål ennå."
 
 msgid "Only really important communications"
 msgstr "Kun virkelig viktig kommunikasjon"
+
+#, python-format
+msgid "Open: %(open)s, overdue: %(overdue)s"
+msgstr "Åpne: %(open)s, forfalte: %(overdue)s"
 
 #, python-format
 msgid "Option %(name)s already deactivated!"
@@ -7378,9 +7443,6 @@ msgstr "Påmelding til %(event)s av %(user)s"
 
 msgid "Transportation: fuel and highway tolls"
 msgstr "Transport: drivstoff og bompenger"
-
-msgid "View and edit each user's status flags"
-msgstr "Vis og rediger hver brukers statusflagg"
 
 msgid "You are exploring a demo organization."
 msgstr "Du utforsker en demo-organisasjon."
@@ -7805,6 +7867,9 @@ msgstr "En ny versjon av plattformen er tilgjengelig"
 msgid "Added at the top of the main calendar page"
 msgstr "Lagt til øverst på hovedkalendersiden"
 
+msgid "Added at the top of the user payments page"
+msgstr "Lagt til øverst på betalingssiden til brukeren"
+
 msgid "An event cannot be its own campaign parent"
 msgstr ""
 "Et arrangement kan ikke være sitt eget overordnede arrangement i kampanjen"
@@ -7907,6 +7972,9 @@ msgstr "%(amount)s%(currency)s innen %(days)s dager"
 
 msgid "(Optional) The amount of voluntary donation"
 msgstr "(Valgfritt) Beløpet for den frivillige donasjonen"
+
+msgid "Added at the top of the event payment pages"
+msgstr "Legges til øverst på betalingssidene for arrangementet"
 
 msgid "An error occurred while reordering elements"
 msgstr "Det oppstod en feil under omorganisering av elementer"
@@ -8830,6 +8898,9 @@ msgstr "Du kan nå definere egendefinerte oversettelser for organisasjonen"
 msgid "You can now perform the fiscal code validity check."
 msgstr "Du kan nå utføre gyldighetssjekken for skattekoden."
 
+msgid "You have reached the maximum number of pinned pages"
+msgstr "Du har nådd maks antall festede sider"
+
 #, python-format
 msgid "Your registration for %(event)s has been cancelled."
 msgstr "Påmeldingen din til %(event)s er avbrutt."
@@ -9637,6 +9708,10 @@ msgstr "Last opp det signerte medlemssøknadsskjemaet (PDF eller bilde)"
 msgid "Would you like to receive updates about our upcoming events?"
 msgstr "Vil du motta oppdateringer om våre kommende arrangementer?"
 
+#, python-format
+msgid "%(count)s changes in the last %(days)s days, last on %(date)s"
+msgstr "%(count)s endringer de siste %(days)s dagene, sist %(date)s"
+
 msgid "(Optional) Character names it was awarded to, comma-separated"
 msgstr ""
 "(Valgfritt) Navn på karakterene som fikk tildelingen, atskilt med komma"
@@ -9701,9 +9776,6 @@ msgstr ""
 msgid "No pending questions have been answered in the last 3 months."
 msgstr "Ingen ventende spørsmål har blitt besvart de siste tre månedene."
 
-msgid "Note that if the cost is 0, it will be automatically assigned"
-msgstr "Merk at hvis kostnaden er 0, vil den automatisk bli tildelt"
-
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr "Veksle mellom administrative backend-sider og offentlige sider"
 
@@ -9715,6 +9787,10 @@ msgstr "Last opp en zip-fil med bilder og videoer for å fylle dette albumet"
 
 msgid "View the full content of an archived email sent by the system"
 msgstr "Vis hele innholdet i en arkivert e-post som er sendt av systemet"
+
+msgid "View the personal data the user shared with the organization."
+msgstr ""
+"Vis loggoppføringer for alle handlinger som er utført i organisasjonen"
 
 msgid "You are the last admin: promote another member before leaving"
 msgstr ""
@@ -9736,6 +9812,9 @@ msgstr ""
 
 msgid "Added to the membership page as the paragraph for statute info"
 msgstr "Lagt til på medlemssiden som avsnitt for vedtektsinformasjon"
+
+msgid "All the pages of this section, with a summary of their content"
+msgstr "Alle sidene i denne delen, med et sammendrag av innholdet"
 
 msgid "Assign crew roles and grant specific access to event functions"
 msgstr "Tildel crewroller og gi spesifikk tilgang til arrangementsfunksjoner"
@@ -10185,9 +10264,6 @@ msgstr ""
 msgid "Manages credits used by participants to cover the registration fee"
 msgstr ""
 "Administrerer kreditter brukt av deltakere til å dekke påmeldingsavgiften"
-
-msgid "Members appear here once they have submitted a membership request."
-msgstr "Medlemmer vises her når de har sendt inn en medlemskapsforespørsel."
 
 #, python-format
 msgid "Next payment: %(quota)s%(currency)s, expected within %(days)s days"
@@ -11305,6 +11381,10 @@ msgstr ""
 "permanent"
 
 msgid ""
+"If enabled, the pages you use most are also shown at the top of the sidebar."
+msgstr "Hvis aktivert, vises sidene du bruker mest også øverst i sidefeltet."
+
+msgid ""
 "If selected, the sidebar shows a link to view all of a user's registrations."
 msgstr ""
 "Hvis valgt, viser sidefeltet en lenke for å se alle en brukers "
@@ -11569,13 +11649,6 @@ msgid ""
 msgstr ""
 "Last opp et bilde av identitetsdokumentet som er oppført i forespørselen "
 "(bilde eller PDF)."
-
-msgid ""
-"View and edit member profiles, documents, registrations, and payment "
-"history."
-msgstr ""
-"Se og rediger medlemsprofiler, dokumenter, påmeldinger og "
-"betalingshistorikk."
 
 msgid ""
 "We could not find the event indicated in the url; perhaps it is one of "
@@ -12522,6 +12595,13 @@ msgstr ""
 "før"
 
 msgid ""
+"Review the users of the organization, their registrations, accounting and "
+"membership"
+msgstr ""
+"Se gjennom brukerne i organisasjonen, påmeldingene deres, regnskapet og "
+"medlemskapet"
+
+msgid ""
 "Review which characters and traits have been assigned to players, grouped by"
 " faction"
 msgstr ""
@@ -12645,6 +12725,13 @@ msgid ""
 msgstr ""
 "Brukeren startet en tilbakestilling av passordet, men fullførte ikke "
 "prosessen. Gi vedkommende denne lenken: %(url)s"
+
+msgid ""
+"Users appear here once they register to an event, have an accounting entry "
+"or a role."
+msgstr ""
+"Brukere vises her når de melder seg på et arrangement, har en regnskapspost "
+"eller en rolle."
 
 msgid ""
 "An option participants choose when they register, with its own price and "
@@ -12825,6 +12912,12 @@ msgid ""
 msgstr ""
 "Betalingen ble ikke fullført. Prøv igjen senere eller velg en annen "
 "betalingsmåte."
+
+msgid ""
+"This ability cannot be removed: the experience points it grants have already"
+" been spent"
+msgstr ""
+"Denne evnen kan ikke fjernes: erfaringspoengene den gir, er allerede brukt"
 
 msgid ""
 "View a full financial overview of the event, broken down by revenue, costs, "
@@ -13193,6 +13286,13 @@ msgstr ""
 "opplastede dataene."
 
 msgid ""
+"Only abilities with a cost of exactly 0 are assigned automatically (negative"
+" costs are not)"
+msgstr ""
+"Bare evner med en kostnad på nøyaktig 0 tildeles automatisk (negative "
+"kostnader gjør ikke det)"
+
+msgid ""
 "Review and approve expense reimbursement requests submitted by collaborators"
 " for this event"
 msgstr ""
@@ -13481,13 +13581,6 @@ msgid ""
 msgstr ""
 "Konfigurer kostnadsmodifikatorer som justerer ferdighetspriser basert på "
 "forutsetninger eller karakterfelt"
-
-msgid ""
-"Datatable of users and their status flag values; click the edit icon to "
-"update a user's flags."
-msgstr ""
-"Datatabell over brukere og verdiene for statusflaggene deres; klikk på "
-"redigeringsikonet for å oppdatere en brukers flagg."
 
 msgid ""
 "Disable the system that finds the character number when a special reference "
@@ -14510,6 +14603,13 @@ msgstr ""
 " for å tilpasse e-poster og registreringssider for din organisasjon."
 
 msgid ""
+"No installment is due yet: you can pay the remaining amount now, or pay each"
+" installment by its deadline."
+msgstr ""
+"Ingen avdrag har forfalt ennå: du kan betale restbeløpet nå, eller betale "
+"hvert avdrag innen fristen."
+
+msgid ""
 "No installment plans have been configured for this event yet. Use the button"
 " above to add an installment."
 msgstr ""
@@ -14608,6 +14708,13 @@ msgid ""
 msgstr ""
 "Fyll dem ut i <a href='%(url)s'>innstillingene for betalingsmåter</a>, eller"
 " deaktiver betalingsmåten."
+
+msgid ""
+"Review the users who shared their data with the organization: their profile,"
+" registrations and accounting."
+msgstr ""
+"Se gjennom brukerne som har delt dataene sine med organisasjonen: profilen, "
+"påmeldingene og regnskapet deres."
 
 msgid ""
 "View the full list of competences self-assessed by this contributor, "

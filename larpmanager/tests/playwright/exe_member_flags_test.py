@@ -20,8 +20,8 @@
 
 """Test: Member status flags pseudo-feature.
 
-Verifies activation via config toggle, flag definition CRUD, the members-flags
-summary datatable with its edit modal, and the read-only flags popup shown in
+Verifies activation via config toggle, flag definition CRUD, the flag columns
+and edit modal in the users list, and the read-only flags popup shown in
 orga_registrations, orga_payments and exe_payments.
 """
 
@@ -95,15 +95,15 @@ def register_member(page: Any, live_server: Any) -> None:
 
 
 def check_summary_initial(page: Any, live_server: Any) -> None:
-    go_to(page, live_server, "/manage/members_flags/")
-    row = page.locator("#members_flags tbody tr").first
+    go_to(page, live_server, "/manage/membership/")
+    row = page.locator("#memberships tbody tr", has_text=orga_user)
     expect(row).to_be_visible()
     expect(row.locator("i.fa-check")).to_have_count(0)
 
 
 def edit_flag_and_save(page: Any, live_server: Any) -> None:
-    go_to(page, live_server, "/manage/members_flags/")
-    page.locator("#members_flags tbody tr").first.locator(".edit_member_flags").click()
+    go_to(page, live_server, "/manage/membership/")
+    page.locator("#memberships tbody tr", has_text=orga_user).locator(".edit_member_flags").click()
 
     modal = page.locator("#lm-modal-content")
     expect(modal.locator("#member_flags_form")).to_be_visible()
@@ -116,8 +116,8 @@ def edit_flag_and_save(page: Any, live_server: Any) -> None:
 
 
 def check_summary_updated(page: Any, live_server: Any) -> None:
-    go_to(page, live_server, "/manage/members_flags/")
-    row = page.locator("#members_flags tbody tr").first
+    go_to(page, live_server, "/manage/membership/")
+    row = page.locator("#memberships tbody tr", has_text=orga_user)
     expect(row.locator("i.fa-check")).to_have_count(1)
 
 

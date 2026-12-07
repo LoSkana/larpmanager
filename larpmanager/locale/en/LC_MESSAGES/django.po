@@ -320,6 +320,9 @@ msgstr ""
 msgid "Content of privacy page linked at the bottom of all pages"
 msgstr ""
 
+msgid "Added at the top of the user payments page"
+msgstr ""
+
 msgid ""
 "Content of mail reminding participants to fill their membership request."
 msgstr ""
@@ -955,6 +958,13 @@ msgstr ""
 msgid ""
 "Set your personal theme, notification digest mode, and interface version; "
 "these settings override the organization defaults for your account only"
+msgstr ""
+
+msgid "Recent pages"
+msgstr ""
+
+msgid ""
+"If enabled, the pages you use most are also shown at the top of the sidebar."
 msgstr ""
 
 msgid "Personal theme preference, overrides the event and organization theme."
@@ -2096,6 +2106,9 @@ msgstr ""
 msgid "Added at the top of the search page of characters"
 msgstr ""
 
+msgid "Added at the top of the event payment pages"
+msgstr ""
+
 msgid "Added at the bottom of mail confirming signup to participants"
 msgstr ""
 
@@ -2657,10 +2670,6 @@ msgstr ""
 msgid ""
 "Manage the volunteer registry: view, add, and edit volunteer records, and "
 "print an official PDF copy"
-msgstr ""
-
-msgid ""
-"View and edit member profiles, documents, registrations, and payment history."
 msgstr ""
 
 msgid ""
@@ -4671,7 +4680,9 @@ msgstr ""
 msgid "Optional template associated with this ability."
 msgstr ""
 
-msgid "Note that if the cost is 0, it will be automatically assigned"
+msgid ""
+"Only abilities with a cost of exactly 0 are assigned automatically (negative "
+"costs are not)"
 msgstr ""
 
 msgid ""
@@ -6740,10 +6751,16 @@ msgstr ""
 msgid "Reset"
 msgstr ""
 
-msgid "Ask a question"
+msgid "Role:"
 msgstr ""
 
-msgid "All tutorials"
+msgid "Assistant"
+msgstr ""
+
+msgid "Tutorials"
+msgstr ""
+
+msgid "Guides"
 msgstr ""
 
 msgid "Key concepts"
@@ -6803,10 +6820,19 @@ msgstr ""
 msgid "Access the organization dashboard"
 msgstr ""
 
-msgid "Role:"
+msgid "Pinned"
 msgstr ""
 
-msgid "Tutorials"
+msgid "Pin"
+msgstr ""
+
+msgid "Unpin"
+msgstr ""
+
+msgid "Show all pages"
+msgstr ""
+
+msgid "Recent"
 msgstr ""
 
 msgid "Hi"
@@ -8095,13 +8121,7 @@ msgstr ""
 msgid "This member has not registered for any events yet."
 msgstr ""
 
-msgid "No users found."
-msgstr ""
-
-msgid "Members list"
-msgstr ""
-
-msgid "Total members:"
+msgid "Total users:"
 msgstr ""
 
 msgid "Request:"
@@ -8113,6 +8133,9 @@ msgstr ""
 msgid "Accepted:"
 msgstr ""
 
+msgid "View profile"
+msgstr ""
+
 msgid "Edit membership"
 msgstr ""
 
@@ -8122,7 +8145,12 @@ msgstr ""
 msgid "View registrations"
 msgstr ""
 
-msgid "Members appear here once they have submitted a membership request."
+msgid "Edit flags"
+msgstr ""
+
+msgid ""
+"Users appear here once they register to an event, have an accounting entry "
+"or a role."
 msgstr ""
 
 msgid "Emails"
@@ -8774,6 +8802,9 @@ msgstr ""
 msgid "You have activated the following features. Here are the relevant links:"
 msgstr ""
 
+msgid "All the pages of this section, with a summary of their content"
+msgstr ""
+
 msgid "Accept role invitation"
 msgstr ""
 
@@ -8831,6 +8862,9 @@ msgid "Sent"
 msgstr ""
 
 msgid "Redeemed"
+msgstr ""
+
+msgid "Ask a question"
 msgstr ""
 
 msgid "Ask anything about LarpManager, e.g. how do I open registrations?"
@@ -9246,7 +9280,18 @@ msgstr ""
 msgid "We ask you to pay the amount requested for the next instalment:"
 msgstr ""
 
+msgid ""
+"No installment is due yet: you can pay the remaining amount now, or pay each "
+"installment by its deadline."
+msgstr ""
+
+msgid "Remaining amount:"
+msgstr ""
+
 msgid "We ask you to pay the remaining amount:"
+msgstr ""
+
+msgid "Installment"
 msgstr ""
 
 msgid "Would you like to pay a different amount?"
@@ -10338,9 +10383,6 @@ msgstr ""
 msgid "Installments"
 msgstr ""
 
-msgid "Installment"
-msgstr ""
-
 msgid "Deadline (days)"
 msgstr ""
 
@@ -11348,9 +11390,6 @@ msgid ""
 "first participant"
 msgstr ""
 
-msgid "Guides"
-msgstr ""
-
 msgid "We suggest watching all the videos in the \\"
 msgstr ""
 
@@ -12255,7 +12294,9 @@ msgstr ""
 msgid "Send e-mail"
 msgstr ""
 
-msgid "Review all members"
+msgid ""
+"Review the users of the organization, their registrations, accounting and "
+"membership"
 msgstr ""
 
 msgid "Manage votes for the assignment of roles in the organization"
@@ -12268,9 +12309,6 @@ msgid "Flags types"
 msgstr ""
 
 msgid "Define custom status flags for users"
-msgstr ""
-
-msgid "View and edit each user's status flags"
 msgstr ""
 
 msgid "Manage participant questions and answer them"
@@ -13897,6 +13935,57 @@ msgstr ""
 msgid "Order the factions from your most (top) to least (bottom) preferred"
 msgstr ""
 
+msgid "No changes recorded"
+msgstr ""
+
+#, python-format
+msgid "%(count)s changes in the last %(days)s days, last on %(date)s"
+msgstr ""
+
+#, python-format
+msgid "Scenes: %(count)s"
+msgstr ""
+
+#, python-format
+msgid "Open: %(open)s, overdue: %(overdue)s"
+msgstr ""
+
+#, python-format
+msgid "next deadline %(date)s"
+msgstr ""
+
+#, python-format
+msgid "Files: %(count)s"
+msgstr ""
+
+#, python-format
+msgid "Open: %(open)s, urgent: %(urgent)s"
+msgstr ""
+
+#, python-format
+msgid "Modules: %(count)s"
+msgstr ""
+
+#, python-format
+msgid "Questions: %(count)s"
+msgstr ""
+
+#, python-format
+msgid "Answers: %(count)s"
+msgstr ""
+
+#, python-format
+msgid "Restorable elements: %(count)s"
+msgstr ""
+
+#, python-format
+msgid "Short links: %(count)s"
+msgstr ""
+
+#, python-format
+msgid "Active volunteers: %(count)s"
+msgstr ""
+
 msgid "Characters not participating"
 msgstr ""
 
@@ -13927,6 +14016,9 @@ msgid "Place of birth not included in the ISTAT list"
 msgstr ""
 
 msgid "Registration completed successfully!"
+msgstr ""
+
+msgid "You have reached the maximum number of pinned pages"
 msgstr ""
 
 msgid "Request approved"
@@ -14038,6 +14130,11 @@ msgstr ""
 msgid "The name entered does not match"
 msgstr ""
 
+msgid ""
+"Review the users who shared their data with the organization: their profile, "
+"registrations and accounting."
+msgstr ""
+
 msgid "Member approved!"
 msgstr ""
 
@@ -14047,15 +14144,13 @@ msgstr ""
 msgid "Fiscal code marked as valid"
 msgstr ""
 
+msgid "View the personal data the user shared with the organization."
+msgstr ""
+
 msgid "Profile updated"
 msgstr ""
 
 msgid "Membership fee of"
-msgstr ""
-
-msgid ""
-"Datatable of users and their status flag values; click the edit icon to "
-"update a user's flags."
 msgstr ""
 
 msgid "Answer submitted!"
@@ -14497,6 +14592,11 @@ msgstr ""
 
 msgid ""
 "Character inventory is not enabled for this event: contact the organizers"
+msgstr ""
+
+msgid ""
+"This ability cannot be removed: the experience points it grants have already "
+"been spent"
 msgstr ""
 
 msgid "Ability removed!"

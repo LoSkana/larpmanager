@@ -31,8 +31,8 @@
       <hr>
       <p>If in the future you need to update the Organization, go to <a href="/redirect/manage/organization/" target="_blank" rel="noopener"><strong>Organization &gt; Organization</strong></a>.</p>
       <hr>
-      <p>Remember to access the LarpManager help pages if you need any help!</p>
-      <p><img src="/static/tutorials/001_create-organization_06.webp" alt="Help links" width="271" height="151"></p>
+      <p>If you need any help, click the question mark in the top bar: it lists your roles, the tutorials, the guides and the other LarpManager help pages.</p>
+      <p><img src="/static/tutorials/001_create-organization_06b.webp" alt="Help menu" width="214" height="511"></p>
       <hr>
       <h2>Organization features</h2>
       <p>LarpManager includes over 100 features, activated only when you need them. Some have an organization-wide scope, and apply to all pages and events of the organization; others have an event scope, and are active only for a specific event (see <a href="/tutorials/manage-events/#event-features" target="_blank" rel="noopener"><em><strong>Manage Events</strong></em></a>).</p>
@@ -725,6 +725,7 @@
       <p>Note: Wire payment requires participants to upload a proof of payment, which must then be manually approved by the event staff from the pending payments list at the top of <a href="/redirect/event/manage/payments/" target="_blank" rel="noopener"><strong>Event &gt; Payments</strong></a>.</p>
       <hr>
       <p>It will then be possible to review all received payments either in <a href="/redirect/manage/payments/" target="_blank" rel="noopener"><strong>Organization &gt; Payments</strong></a>, or in <a href="/redirect/event/manage/payments/" target="_blank" rel="noopener"><strong>Event &gt; Payments</strong></a>.</p>
+      <p>To add a text at the top of the participants' Payments page (for example, payment windows or how to ask for an alternate payment plan), create a text of type "Payments" in <a href="/redirect/manage/texts/" target="_blank" rel="noopener"><strong>Organization &gt; Texts</strong></a>. To show a different text on the payment pages of a single event, create a text of type "Payments" in <a href="/redirect/event/manage/texts/" target="_blank" rel="noopener"><strong>Event &gt; Texts</strong></a>.</p>
       <hr>
       <h2>Additional configuration</h2>
       <p>As an additional configuration, in <a href="/redirect/manage/config/payment/" target="_blank" rel="noopener"><strong>Organization &gt; Configuration &gt; Payments</strong></a> you find:</p>
@@ -1183,7 +1184,7 @@
       <ul>
       <li><strong>Name</strong>: Name of the ability;</li>
       <li><strong>Type</strong>: The associated ability type;</li>
-      <li><strong>Cost</strong>: XP cost to acquire the ability (If the cost is 0, the ability is automatically given to the characters).</li>
+      <li><strong>Cost</strong>: XP cost to acquire the ability (only abilities with a cost of exactly 0 are automatically given to the characters; a negative cost is not).</li>
       <li><strong>Description</strong>: Explanation of what the ability does;</li>
       <li><strong>Visible: </strong>If the ability is visible to all characters to be obtained. If not, you can choose a list of characters that will have access to it.</li>
       <li><strong>Pre-requisites:</strong> List of other abilities that a character is required to have for this ability to be available;</li>
@@ -1574,7 +1575,7 @@
       <p><img src="/static/tutorials/230_casting_05.webp" alt="Casting filters" width="992" height="378"></p>
       <p>The list of participant preference is shown in the middle of the page:</p>
       <p><img src="/static/tutorials/230_casting_06.webp" alt="Participant preferences" width="983" height="623"></p>
-      <p>The first column contains a selector to choose which participants to include in the assignment.<br>The second column shows the assignment priority based on the ticket selected by the participant.<br>The following columns display the list of each participant's character preferences.</p>
+      <p>The first column contains a selector to choose which participants to include in the assignment.<br>The next column shows the assignment priority based on the ticket selected by the participant; it appears only when participants have tickets with different priorities.<br>The following columns display the list of each participant's character preferences.</p>
       <hr>
       <p>By default, all preferences are active in the algorithm (<strong>YES</strong>). You can block a preference by clicking it, changing it to <strong>NO</strong>, which excludes it from consideration. Clicking again will reactivate it.</p>
 
@@ -1749,7 +1750,19 @@
     order: 260
     name: Users
     descr: |-
-      <p>This tutorial covers the features for managing participants and users. It explains how to handle in-platform help requests from participants, give the safety and diet teams access to sensitive participant data, enable private messaging between users, manage your newsletter contacts, and allow users to create and operate delegated accounts on behalf of others.</p>
+      <p>This tutorial covers the features for managing participants and users. It explains how to review the users of your organization, handle in-platform help requests from participants, give the safety and diet teams access to sensitive participant data, enable private messaging between users, manage your newsletter contacts, and allow users to create and operate delegated accounts on behalf of others.</p>
+      <h2>Users list</h2>
+      <p>Go to <a href="/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Organization &gt; Users</strong></a> to see the users who shared their data with your organization: everyone with a registration, an accounting entry or a role in it.</p>
+      <p><img src="/static/tutorials/260_users_11.webp" alt="Users of the organization" width="992" height="511"></p>
+      <p>The icons next to each user open:</p>
+      <ul>
+      <li><strong>Profile</strong>: the personal data collected by your organization, read-only.</li>
+      <li><strong>Accounting</strong>: payments, credits, tokens and discounts of the user in your organization.</li>
+      <li><strong>Registrations</strong>: every registration of the user to your events.</li>
+      </ul>
+      <p><img src="/static/tutorials/260_users_12.webp" alt="User profile" width="992" height="636"></p>
+      <p><em>Note: with the <a href="/tutorials/membership/" target="_blank" rel="noopener"><em><strong>Membership</strong></em></a> feature active, the same page also shows the membership status of each user and the pending requests.</em></p>
+      <hr>
       <h2>Help</h2>
       <p>To manage participant help requests directly in the platform, activate the <a href="/redirect/manage/features/help/on/" target="_blank" rel="noopener"><strong>Help</strong></a> feature.</p>
       <p>Participants will now see a "Need help?" link at the bottom of every page in the interface.</p>
@@ -1832,7 +1845,7 @@
       <h2>Activating user flags</h2>
       <p>In <a href="/redirect/manage/config/users/" target="_blank" rel="noopener"><strong>Organization &gt; Configuration &gt; Users</strong></a>, enable <strong>User flags</strong>:</p>
       <p><img src="/static/tutorials/265_user-flags_01.webp" alt="User flags configuration" width="983" height="292"></p>
-      <p>Two new pages become available in the organization dashboard: <a href="/redirect/manage/member_flags/" target="_blank" rel="noopener"><strong>Organization &gt; Flags types</strong></a> and <a href="/redirect/manage/members_flags/" target="_blank" rel="noopener"><strong>Organization &gt; User flags</strong></a>.</p>
+      <p>A new page becomes available in the organization dashboard: <a href="/redirect/manage/member_flags/" target="_blank" rel="noopener"><strong>Organization &gt; Flags types</strong></a>.</p>
       <hr>
       <h2>Flag types</h2>
       <p>Go to <a href="/redirect/manage/member_flags/" target="_blank" rel="noopener"><strong>Organization &gt; Flags types</strong></a> and click "New" to define a flag:</p>
@@ -1845,10 +1858,10 @@
       <p><img src="/static/tutorials/265_user-flags_03.webp" alt="Flag types" width="992" height="430"></p>
       <hr>
       <h2>Setting the flags</h2>
-      <p>Go to <a href="/redirect/manage/members_flags/" target="_blank" rel="noopener"><strong>Organization &gt; User flags</strong></a>. The table shows every user of the organization, with a column for each flag; use the column filters to find, for example, the users missing a flag.</p>
-      <p><img src="/static/tutorials/265_user-flags_04.webp" alt="User flags of each user" width="992" height="483"></p>
-      <p>Click the edit icon on a row to change the flags of that user, then click "Save":</p>
-      <p><img src="/static/tutorials/265_user-flags_05.webp" alt="Edit the flags of a user" width="916" height="556"></p>
+      <p>Go to <a href="/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Organization &gt; Users</strong></a>. The table shows every user of the organization, with a column for each flag; use the column filters to find, for example, the users missing a flag.</p>
+      <p><img src="/static/tutorials/265_user-flags_04b.webp" alt="User flags of each user" width="1412" height="511"></p>
+      <p>Click the flag icon on a row to change the flags of that user, then click "Save":</p>
+      <p><img src="/static/tutorials/265_user-flags_05b.webp" alt="Edit the flags of a user" width="916" height="556"></p>
       <hr>
       <h2>Where flags are shown</h2>
       <p>The flags of a user are shown to organizers when they open the participant details from the eye icon in <a href="/redirect/event/manage/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Registrations</strong></a>, and in the pending payments to approve:</p>
@@ -1887,14 +1900,14 @@
       <p>After a confirmation page, the request is then sent to the Board.</p>
 
       <hr>
-      <p>To review members, go to <a href="/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Organization &gt; Members</strong></a>. The new requests are at the top of the list:</p>
-      <p><img src="/static/tutorials/270_membership_05.webp" alt="Membership requests to review" width="992" height="536"></p>
+      <p>To review members, go to <a href="/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Organization &gt; Users</strong></a>. The new requests are at the top of the list:</p>
+      <p><img src="/static/tutorials/270_membership_05b.webp" alt="Membership requests to review" width="992" height="536"></p>
       <p>Clicking on "Request", you open a page where you can either <strong>Approve</strong> the request, and the user is accepted as new member. At the bottom, you can also <strong>Reject</strong> it (if for example the documentation is not correct). The user will then be able to submit a new request.</p>
-      <p><img src="/static/tutorials/270_membership_06.webp" alt="Review a membership request" width="992" height="536"></p>
+      <p><img src="/static/tutorials/270_membership_06b.webp" alt="Review a membership request" width="992" height="491"></p>
       <hr>
       <h2>Membership fee</h2>
       <p>If you've selected a value for the yearly membership fee, each participant of event in the current year is prompted to pay it. Signups on a waiting list or <strong>Audience</strong> ticket are not asked to pay it.</p>
-      <p>In <a href="/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Organization &gt; Members</strong></a> you can review the users that have already paid it, or you can approve the payments done by wire / freeform.</p>
+      <p>In <a href="/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Organization &gt; Users</strong></a> you can review the users that have already paid it, or you can approve the payments done by wire / freeform.</p>
       <p>You can also upload the membership documents for a member, or the receipt of the payment of their membership fee, with the "Upload membership document" and "Upload membership fee" buttons at the top of the list. The accounting page of each member lists the membership fees received, above the event payments.</p>
 
       <hr>
@@ -1922,8 +1935,9 @@
       </ul><p><em>Note: the reminder emails are sent automatically by the daily automation task. To configure when they are triggered, see the <a href="/tutorials/deadlines/" target="_blank" rel="noopener"><em><strong>Deadlines</strong></em></a> tutorial.</em></p>
       <hr>
       <h2>Member detail</h2>
-      <p>From <a href="/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Organization &gt; Members</strong></a>, clicking on a member's name opens their detail page. From there you can access two sub-sections:</p>
+      <p>From <a href="/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Organization &gt; Users</strong></a> (available even without the Membership feature), the icons next to each user open the read-only profile, the registrations and the accounting of that user:</p>
       <ul>
+      <li><strong>Profile:</strong> The personal data collected by the organization, with the uploaded membership request and document.</li>
       <li><strong>Registrations:</strong> List of all event registrations for that member within the association, with costs and payment status.</li>
       <li><strong>Accounting</strong>: Full payment and accounting history for that member within the association (payments, tokens, credits, discounts).</li>
       <li><strong>Membership</strong>: Membership status, uploaded request and document, card number and newsletter preference.</li>

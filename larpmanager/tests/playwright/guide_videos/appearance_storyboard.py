@@ -37,6 +37,7 @@ from larpmanager.models.association import Association
 from larpmanager.tests.playwright.guide_videos.helpers import (
     CONFIRM,
     create_event,
+    open_home,
     open_menu,
     open_new,
     prepare_data,
@@ -245,8 +246,8 @@ def test_appearance_video(director: Director) -> None:
     director.spotlight(button_row, 1.5)
 
     director.step("Step 7: see your public pages")
-    director.say("Home shows the event card with its cover")
-    open_menu(director, "Home")
+    director.say("The public calendar shows the event card with its cover")
+    open_home(director)
     card = page.locator(RUN_CARD).first
     expect(card.locator("img.run-card-cover")).to_be_visible()
     director.spotlight(card, 2.2)

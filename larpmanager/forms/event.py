@@ -1511,6 +1511,9 @@ class OrgaEventTextForm(BaseModelForm):
             EventTextType.TOC: _("Terms and conditions of signup, shown in a page linked in the registration form"),
             EventTextType.REGISTER: _("Added to the registration page, before the form"),
             EventTextType.SEARCH: _("Added at the top of the search page of characters"),
+            EventTextType.PAYMENTS: _(
+                "Added at the top of the event payment pages",
+            ),
             EventTextType.SIGNUP: _("Added at the bottom of mail confirming signup to participants"),
             EventTextType.ASSIGNMENT: _("Added at the bottom of mail notifying participants of character assignment"),
             EventTextType.CHARACTER_PROPOSED: _(

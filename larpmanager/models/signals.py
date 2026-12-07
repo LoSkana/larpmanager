@@ -328,6 +328,7 @@ from larpmanager.models.writing import (
 from larpmanager.utils.auth.permission import auto_assign_event_permission_number
 from larpmanager.utils.core.clone_guard import is_clone_active
 from larpmanager.utils.core.guard import is_experience_recalc_deferred
+from larpmanager.utils.core.truncate_guard import truncate_char_fields
 from larpmanager.utils.io.pdf import (
     cleanup_character_pdfs_on_save,
     cleanup_faction_pdfs_on_save,
@@ -418,6 +419,9 @@ RESET_WIDGETS_TYPES = (
 @receiver(pre_save)
 def pre_save_callback(sender: type, instance: object, *args: Any, **kwargs: Any) -> None:
     """Handle pre-save operations for all models."""
+    # Cut over-long text values during bulk uploads, instead of failing on the database
+    truncate_char_fields(instance)
+
     # Auto-assign sequential numbers for models with number/order fields
     # (skipped during bulk clones, which preserve the source numbering)
     if not is_clone_active():

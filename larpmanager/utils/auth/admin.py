@@ -80,6 +80,7 @@ def get_allowed_managed() -> list[str]:
         "exe_events",
         "exe_accounting",
         "exe_preferences",
+        "exe_membership",
         # Event-specific organizational permissions
         "orga_event",
         "orga_cancellations",

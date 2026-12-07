@@ -57,7 +57,14 @@ VERSIONS = [
         "description": "Introduces an organized user interface sidebar",
         "available": True,
     },
+    {
+        "number": 23,
+        "description": "Sidebar pages grouped in collapsible modules",
+        "available": True,
+    },
 ]
+
+SIDEBAR_MODULES_VERSION = 23
 
 LATEST_AVAILABLE_VERSION = max(v["number"] for v in VERSIONS if v["available"])
 

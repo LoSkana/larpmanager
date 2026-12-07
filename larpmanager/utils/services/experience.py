@@ -864,6 +864,19 @@ def build_exp_avail_by_system_from_addit(char: Any) -> dict[int, int]:
     return px_avail_by_system
 
 
+def compute_exp_avail_by_system(char: Any) -> dict[int, int]:
+    """Compute available EXP per system from the character's abilities as stored now, without saving it."""
+    exp_context = build_exp_context(char)
+    current_character_abilities, current_character_choices, _modifiers, _factions = exp_context
+    return _build_px_avail_by_system(
+        char,
+        get_current_ability_exp(char, exp_context),
+        get_event_config(char.event_id, "exp_start"),
+        current_character_abilities,
+        current_character_choices,
+    )
+
+
 def on_experience_characters_m2m_changed(
     sender: Any,  # noqa: ARG001
     instance: DeliveryExp | None,

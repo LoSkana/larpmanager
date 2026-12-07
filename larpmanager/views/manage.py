@@ -69,6 +69,7 @@ from larpmanager.utils.core.dashboard import _compile, _exe_build_lists, _orga_b
 from larpmanager.utils.core.sticky import dismiss_sticky, get_sticky_messages
 from larpmanager.utils.edit.backend import set_suggestion
 from larpmanager.utils.registrations.availability import registration_available
+from larpmanager.utils.services.module_recap import set_module_recap
 
 
 @login_required
@@ -798,3 +799,19 @@ def _handle_config_orga_redirect(section_slug: str, context: dict) -> str:
 def _handle_config_exe_redirect(section_slug: str) -> str:
     """Handle redirect to association config page at a specific section."""
     return reverse("exe_config", args=[section_slug])
+
+
+@login_required
+def orga_module_recap(request: HttpRequest, event_slug: str, module_slug: str) -> HttpResponse:
+    """Show the recap of an event sidebar module, with a card for each of its pages."""
+    context = check_event_context(request, event_slug)
+    set_module_recap(context, "event", module_slug)
+    return render(request, "larpmanager/manage/module_recap.html", context)
+
+
+@login_required
+def exe_module_recap(request: HttpRequest, module_slug: str) -> HttpResponse:
+    """Show the recap of an organization sidebar module, with a card for each of its pages."""
+    context = check_association_context(request)
+    set_module_recap(context, "association", module_slug)
+    return render(request, "larpmanager/manage/module_recap.html", context)

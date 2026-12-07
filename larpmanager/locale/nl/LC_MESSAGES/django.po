@@ -47,6 +47,9 @@ msgstr "Eén"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Pin"
+msgstr "Vastzetten"
+
 msgid "Tot"
 msgstr "Totaal"
 
@@ -502,6 +505,9 @@ msgstr "Prullenbak"
 msgid "Type:"
 msgstr "Type:"
 
+msgid "Unpin"
+msgstr "Losmaken"
+
 msgid "Users"
 msgstr "Gebruikers"
 
@@ -713,6 +719,9 @@ msgstr "Mensen"
 msgid "Photo:"
 msgstr "Foto:"
 
+msgid "Pinned"
+msgstr "Vastgezet"
+
 msgid "Player"
 msgstr "Speler"
 
@@ -727,6 +736,9 @@ msgstr "Quota's"
 
 msgid "Reason"
 msgstr "Reden"
+
+msgid "Recent"
+msgstr "Recent"
 
 msgid "Refund"
 msgstr "Terugbetaling"
@@ -1533,6 +1545,9 @@ msgstr "Algoritme"
 msgid "Assigned:"
 msgstr "Toegewezen:"
 
+msgid "Assistant"
+msgstr "Assistent"
+
 msgid "Attending"
 msgstr "Aanwezige"
 
@@ -1913,6 +1928,9 @@ msgstr "Paasei"
 
 msgid "Edit dates"
 msgstr "Datums bewerken"
+
+msgid "Edit flags"
+msgstr "Vlaggen bewerken"
 
 msgid "Edit guild"
 msgstr "Gilde bewerken"
@@ -2614,9 +2632,6 @@ msgstr "Wettelijke kennisgeving"
 msgid "Likert scale"
 msgstr "Likert-schaal"
 
-msgid "Members list"
-msgstr "Ledenlijst"
-
 msgid "Move to area"
 msgstr "Verplaatsen naar zone"
 
@@ -2658,6 +2673,9 @@ msgstr "Presentatie"
 
 msgid "Questions WS"
 msgstr "WS Vragen"
+
+msgid "Recent pages"
+msgstr "Recente pagina's"
 
 msgid "Redirect URL"
 msgstr "Omleidings-URL"
@@ -2737,6 +2755,9 @@ msgstr "Totaal uitgegeven"
 msgid "Total number"
 msgstr "Totaal aantal"
 
+msgid "Total users:"
+msgstr "Totaal aantal gebruikers:"
+
 msgid "Transactions"
 msgstr "Transacties"
 
@@ -2760,6 +2781,9 @@ msgstr "Verificatie"
 
 msgid "View Details"
 msgstr "Details bekijken"
+
+msgid "View profile"
+msgstr "Bekijk profiel"
 
 msgid "Waiting list"
 msgstr "Wachtlijst"
@@ -2802,9 +2826,6 @@ msgstr "Geavanceerde modus"
 
 msgid "Age selection"
 msgstr "Leeftijdselectie"
-
-msgid "All tutorials"
-msgstr "Alle tutorials"
 
 msgid "Apply Upgrade"
 msgstr "Upgrade toepassen"
@@ -3314,6 +3335,9 @@ msgstr "'%(name)s' instellen"
 msgid "Set quest type"
 msgstr "Questtype instellen"
 
+msgid "Show all pages"
+msgstr "Toon alle pagina's"
+
 msgid "Show shortcuts"
 msgstr "Snelkoppelingen weergeven"
 
@@ -3322,9 +3346,6 @@ msgstr "Belastingcode controleren"
 
 msgid "Token balance:"
 msgstr "Token saldo:"
-
-msgid "Total members:"
-msgstr "Totaal aantal leden:"
 
 msgid "Total payment:"
 msgstr "Totale betaling:"
@@ -3539,9 +3560,6 @@ msgstr "Meerregelige tekst"
 
 msgid "Multiple choice"
 msgstr "Meerkeuze"
-
-msgid "No users found."
-msgstr "Geen gebruikers gevonden."
 
 msgid "Non-residential"
 msgstr "Niet-residentieel"
@@ -3791,6 +3809,10 @@ msgstr "Externe website"
 
 msgid "Field visibility"
 msgstr "Zichtbaarheid velden"
+
+#, python-format
+msgid "Files: %(count)s"
+msgstr "Bestanden: %(count)s"
 
 msgid "Forbidden domain"
 msgstr "Verboden domein"
@@ -4235,6 +4257,9 @@ msgstr "Registratie info"
 msgid "Relationship tags"
 msgstr "Relatietags"
 
+msgid "Remaining amount:"
+msgstr "Resterend bedrag:"
+
 msgid "Remaining credits"
 msgstr "Resterende credits"
 
@@ -4246,6 +4271,10 @@ msgstr "Aanvraag om je aan te melden"
 
 msgid "Residence address"
 msgstr "Woonadres"
+
+#, python-format
+msgid "Scenes: %(count)s"
+msgstr "Scènes: %(count)s"
 
 msgid "Select a language"
 msgstr "Selecteer een taal"
@@ -4317,6 +4346,10 @@ msgstr "Extra tickets"
 
 msgid "All communications"
 msgstr "Alle communicatie"
+
+#, python-format
+msgid "Answers: %(count)s"
+msgstr "Antwoorden: %(count)s"
 
 msgid "Approved character"
 msgstr "Goedgekeurd karakter"
@@ -4405,6 +4438,10 @@ msgstr "Controles van ledengegevens"
 msgid "Membership request"
 msgstr "Lidmaatschapsaanvraag"
 
+#, python-format
+msgid "Modules: %(count)s"
+msgstr "Modules: %(count)s"
+
 msgid "My pending invites"
 msgstr "Mijn uitstaande uitnodigingen"
 
@@ -4461,9 +4498,6 @@ msgstr "Registraties geopend"
 
 msgid "Request submitted:"
 msgstr "Ingediend verzoek:"
-
-msgid "Review all members"
-msgstr "Bekijk alle leden"
 
 msgid "Set up quest types"
 msgstr "Questtypes instellen"
@@ -4644,6 +4678,9 @@ msgstr "Nieuw shuttleverzoek"
 
 msgid "No abilities found."
 msgstr "Er zijn geen vaardigheden gevonden."
+
+msgid "No changes recorded"
+msgstr "Geen wijzigingen geregistreerd"
 
 msgid "No characters found"
 msgstr "Er zijn geen personages gevonden"
@@ -4872,6 +4909,10 @@ msgstr "Ongeldige voorkeur"
 
 msgid "Proceed with payment"
 msgstr "Ga verder met betalen"
+
+#, python-format
+msgid "Questions: %(count)s"
+msgstr "Vragen: %(count)s"
 
 msgid "Registration Tickets"
 msgstr "Registratietickets"
@@ -5307,6 +5348,10 @@ msgstr "Rolgoedkeuring %(role)s"
 msgid "Set up payment methods"
 msgstr "Betaalmethoden instellen"
 
+#, python-format
+msgid "Short links: %(count)s"
+msgstr "Korte links: %(count)s"
+
 msgid "Signup request pending"
 msgstr "Aanmeldingsverzoek in behandeling"
 
@@ -5333,6 +5378,10 @@ msgstr "Probeer het nu met een demo"
 
 msgid "give them this address"
 msgstr "geef ze dit adres"
+
+#, python-format
+msgid "next deadline %(date)s"
+msgstr "volgende deadline %(date)s"
 
 msgid "submit your vote here!"
 msgstr "breng hier je stem uit!"
@@ -6087,6 +6136,10 @@ msgstr "Het land van je organisatie"
 msgid "%(credits_name)s to be used:"
 msgstr "Te gebruiken %(credits_name)s:"
 
+#, python-format
+msgid "Active volunteers: %(count)s"
+msgstr "Actieve vrijwilligers: %(count)s"
+
 msgid "Allow registration transfers"
 msgstr "Registratieoverdrachten toestaan"
 
@@ -6420,6 +6473,10 @@ msgstr "Registratie-instellingen bijgewerkt!"
 
 msgid "Registrations on external link"
 msgstr "Registraties op externe link"
+
+#, python-format
+msgid "Restorable elements: %(count)s"
+msgstr "Herstelbare elementen: %(count)s"
 
 msgid "Select at least two abilities."
 msgstr "Selecteer minstens twee vaardigheden."
@@ -6883,6 +6940,10 @@ msgid "No activation steps are available."
 msgstr "Er zijn geen activeringsstappen beschikbaar."
 
 #, python-format
+msgid "Open: %(open)s, urgent: %(urgent)s"
+msgstr "Open: %(open)s, urgent: %(urgent)s"
+
+#, python-format
 msgid "Option %(name)s already activated!"
 msgstr "Optie %(name)s is al ingeschakeld!"
 
@@ -7123,6 +7184,10 @@ msgstr "Er zijn nog geen vragen beantwoord."
 
 msgid "Only really important communications"
 msgstr "Alleen echt belangrijke communicatie"
+
+#, python-format
+msgid "Open: %(open)s, overdue: %(overdue)s"
+msgstr "Open: %(open)s, te laat: %(overdue)s"
 
 #, python-format
 msgid "Option %(name)s already deactivated!"
@@ -7377,9 +7442,6 @@ msgstr "Aanmelding voor %(event)s door %(user)s"
 
 msgid "Transportation: fuel and highway tolls"
 msgstr "Vervoer: brandstof en snelwegtol"
-
-msgid "View and edit each user's status flags"
-msgstr "Bekijk en bewerk de statusmarkeringen van elke gebruiker"
 
 msgid "You are exploring a demo organization."
 msgstr "Je bekijkt een demo-organisatie."
@@ -7804,6 +7866,9 @@ msgstr "Er is een nieuwe versie van het platform beschikbaar"
 msgid "Added at the top of the main calendar page"
 msgstr "Bovenaan de hoofdkalenderpagina toegevoegd"
 
+msgid "Added at the top of the user payments page"
+msgstr "Toegevoegd bovenaan de betalingspagina van de gebruiker"
+
 msgid "An event cannot be its own campaign parent"
 msgstr "Een evenement kan niet zijn eigen campagne-ouder zijn"
 
@@ -7905,6 +7970,9 @@ msgstr "%(amount)s%(currency)s binnen %(days)s dagen"
 
 msgid "(Optional) The amount of voluntary donation"
 msgstr "(Optioneel) Het bedrag van de vrijwillige donatie"
+
+msgid "Added at the top of the event payment pages"
+msgstr "Toegevoegd bovenaan de betaalpagina's van het evenement"
 
 msgid "An error occurred while reordering elements"
 msgstr "Er is een fout opgetreden bij het herschikken van elementen"
@@ -8844,6 +8912,9 @@ msgstr "Je kunt nu aangepaste vertalingen voor de organisatie definiëren"
 msgid "You can now perform the fiscal code validity check."
 msgstr "Je kunt nu de geldigheid van de fiscale code controleren."
 
+msgid "You have reached the maximum number of pinned pages"
+msgstr "Je hebt het maximale aantal vastgezette pagina's bereikt"
+
 #, python-format
 msgid "Your registration for %(event)s has been cancelled."
 msgstr "Je inschrijving voor %(event)s is geannuleerd."
@@ -9691,6 +9762,11 @@ msgstr ""
 msgid "Would you like to receive updates about our upcoming events?"
 msgstr "Wil je op de hoogte blijven van onze komende evenementen?"
 
+#, python-format
+msgid "%(count)s changes in the last %(days)s days, last on %(date)s"
+msgstr ""
+"%(count)s wijzigingen in de afgelopen %(days)s dagen, laatste op %(date)s"
+
 msgid "(Optional) Character names it was awarded to, comma-separated"
 msgstr ""
 "(Optioneel) De namen van de personages waaraan het is toegekend, gescheiden "
@@ -9758,9 +9834,6 @@ msgstr ""
 msgid "No pending questions have been answered in the last 3 months."
 msgstr "Er zijn de afgelopen 3 maanden geen openstaande vragen beantwoord."
 
-msgid "Note that if the cost is 0, it will be automatically assigned"
-msgstr "Merk op dat als de kosten 0 zijn, gebeurt de toewijzing automatisch"
-
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr "Schakel tussen de administratieve backend en openbare pagina's"
 
@@ -9774,6 +9847,11 @@ msgid "View the full content of an archived email sent by the system"
 msgstr ""
 "Bekijk de volledige inhoud van een gearchiveerde e-mail die door het systeem"
 " is verzonden"
+
+msgid "View the personal data the user shared with the organization."
+msgstr ""
+"Bekijk de logboekvermeldingen van alle acties die binnen de organisatie zijn"
+" uitgevoerd"
 
 msgid "You are the last admin: promote another member before leaving"
 msgstr "Jij bent de laatste beheerder: benoem nog een lid voordat je vertrekt"
@@ -9795,6 +9873,9 @@ msgstr ""
 
 msgid "Added to the membership page as the paragraph for statute info"
 msgstr "Toegevoegd aan de lidmaatschapspagina als paragraaf voor statuutinfo"
+
+msgid "All the pages of this section, with a summary of their content"
+msgstr "Alle pagina's van deze sectie, met een samenvatting van hun inhoud"
 
 msgid "Assign crew roles and grant specific access to event functions"
 msgstr "Wijs crewrollen toe en geef specifieke toegang tot evenementfuncties"
@@ -10297,10 +10378,6 @@ msgid "Manages credits used by participants to cover the registration fee"
 msgstr ""
 "Beheert tegoeden die deelnemers gebruiken om de inschrijvingskosten te "
 "betalen"
-
-msgid "Members appear here once they have submitted a membership request."
-msgstr ""
-"Leden verschijnen hier zodra ze een lidmaatschapsaanvraag hebben ingediend."
 
 #, python-format
 msgid "Next payment: %(quota)s%(currency)s, expected within %(days)s days"
@@ -11521,6 +11598,12 @@ msgstr ""
 "permanent te blijven"
 
 msgid ""
+"If enabled, the pages you use most are also shown at the top of the sidebar."
+msgstr ""
+"Als dit is ingeschakeld, worden de pagina's die je het meest gebruikt ook "
+"bovenaan de zijbalk getoond."
+
+msgid ""
 "If selected, the sidebar shows a link to view all of a user's registrations."
 msgstr ""
 "Indien geselecteerd, toont de zijbalk een link om alle inschrijvingen van "
@@ -11797,13 +11880,6 @@ msgid ""
 msgstr ""
 "Upload een foto van het identiteitsdocument dat in de aanvraag staat vermeld"
 " (afbeelding of PDF)."
-
-msgid ""
-"View and edit member profiles, documents, registrations, and payment "
-"history."
-msgstr ""
-"Bekijk en bewerk ledenprofielen, documenten, inschrijvingen en "
-"betalingsgeschiedenis."
 
 msgid ""
 "We could not find the event indicated in the url; perhaps it is one of "
@@ -12767,6 +12843,13 @@ msgstr ""
 "hebben deelgenomen"
 
 msgid ""
+"Review the users of the organization, their registrations, accounting and "
+"membership"
+msgstr ""
+"Bekijk de gebruikers van de organisatie, hun inschrijvingen, boekhouding en "
+"lidmaatschap"
+
+msgid ""
 "Review which characters and traits have been assigned to players, grouped by"
 " faction"
 msgstr ""
@@ -12893,6 +12976,13 @@ msgid ""
 msgstr ""
 "De gebruiker is begonnen met het opnieuw instellen van het wachtwoord, maar "
 "heeft dit niet afgerond. Geef hem of haar deze link: %(url)s"
+
+msgid ""
+"Users appear here once they register to an event, have an accounting entry "
+"or a role."
+msgstr ""
+"Gebruikers verschijnen hier zodra ze zich inschrijven voor een evenement, "
+"een boekhoudpost hebben of een rol hebben."
 
 msgid ""
 "An option participants choose when they register, with its own price and "
@@ -13076,6 +13166,13 @@ msgid ""
 msgstr ""
 "De betaling is niet voltooid. Probeer het later opnieuw of kies een andere "
 "betaalmethode."
+
+msgid ""
+"This ability cannot be removed: the experience points it grants have already"
+" been spent"
+msgstr ""
+"Deze vaardigheid kan niet worden verwijderd: de ervaringspunten die ze "
+"oplevert zijn al uitgegeven"
 
 msgid ""
 "View a full financial overview of the event, broken down by revenue, costs, "
@@ -13447,6 +13544,13 @@ msgstr ""
 " geüploade gegevens."
 
 msgid ""
+"Only abilities with a cost of exactly 0 are assigned automatically (negative"
+" costs are not)"
+msgstr ""
+"Alleen vaardigheden met kosten van precies 0 worden automatisch toegewezen "
+"(negatieve kosten niet)"
+
+msgid ""
 "Review and approve expense reimbursement requests submitted by collaborators"
 " for this event"
 msgstr ""
@@ -13736,13 +13840,6 @@ msgid ""
 msgstr ""
 "Stel kostenmodificatoren in die de prijzen van vaardigheden aanpassen op "
 "basis van vereisten of karaktervelden"
-
-msgid ""
-"Datatable of users and their status flag values; click the edit icon to "
-"update a user's flags."
-msgstr ""
-"Datatabel met gebruikers en hun statusvlagwaarden; klik op het "
-"bewerkingspictogram om de vlaggen van een gebruiker bij te werken."
 
 msgid ""
 "Disable the system that finds the character number when a special reference "
@@ -14764,6 +14861,13 @@ msgstr ""
 "e-mails en registratiepagina’s aan te passen voor je organisatie."
 
 msgid ""
+"No installment is due yet: you can pay the remaining amount now, or pay each"
+" installment by its deadline."
+msgstr ""
+"Er is nog geen termijn verschuldigd: je kunt het resterende bedrag nu "
+"betalen, of elke termijn uiterlijk op de vervaldatum betalen."
+
+msgid ""
 "No installment plans have been configured for this event yet. Use the button"
 " above to add an installment."
 msgstr ""
@@ -14863,6 +14967,13 @@ msgid ""
 msgstr ""
 "Vul ze in bij de <a href='%(url)s'>instellingen voor betaalmethoden</a>, of "
 "schakel de betaalmethode uit."
+
+msgid ""
+"Review the users who shared their data with the organization: their profile,"
+" registrations and accounting."
+msgstr ""
+"Bekijk de gebruikers die hun gegevens met de organisatie hebben gedeeld: hun"
+" profiel, inschrijvingen en boekhouding."
 
 msgid ""
 "View the full list of competences self-assessed by this contributor, "

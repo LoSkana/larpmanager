@@ -190,6 +190,7 @@ class ExeAssociationTextForm(BaseModelForm):
             ),
             AssociationTextType.SIGNATURE: _("Added to the bottom of all mails sent"),
             AssociationTextType.PRIVACY: _("Content of privacy page linked at the bottom of all pages"),
+            AssociationTextType.PAYMENTS: _("Added at the top of the user payments page"),
             AssociationTextType.REMINDER_MEMBERSHIP: _(
                 "Content of mail reminding participants to fill their membership request.",
             ),
@@ -1207,6 +1208,13 @@ class ExePreferencesForm(ConfigForm):
         """Add interface configuration options to the form."""
         # Define interface configuration section
         self.set_section("interface", _("Interface"))
+
+        self.add_configs(
+            "sidebar_recent",
+            ConfigType.BOOL,
+            _("Recent pages"),
+            _("If enabled, the pages you use most are also shown at the top of the sidebar."),
+        )
 
         theme_choices = [("", "---")] + [
             (value, label) for value, label in AppearanceTheme.choices if value != AppearanceTheme.HALO

@@ -222,6 +222,10 @@ th select {
   margin-bottom: 2em;
 }
 
+.payment-schedule {
+  margin-bottom: 1.5em;
+}
+
 /* Mobile responsive tables */
 @media (max-width: 840px) {
   table.mob {

@@ -64,7 +64,7 @@ def prepare_form(page: Any, live_server: Any) -> None:
     submit_confirm(page)
 
     # check there are questions for all features
-    page.get_by_role("link", name="Form").click()
+    sidebar(page, "Form")
 
     page.locator('[id="u1"]').locator(".fa-edit").click()
     edit_iframe = get_modal_iframe(page)
@@ -116,7 +116,7 @@ def prepare_form(page: Any, live_server: Any) -> None:
     expect_normalized(page, page.locator('[id="u2"]'), "Reserve additional tickets beyond your own2")
 
     # change ticket price
-    page.get_by_role("link", name="Tickets").first.click()
+    sidebar(page, "Tickets")
     page.locator(".fa-edit").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#id_price").click()
@@ -129,7 +129,7 @@ def prepare_form(page: Any, live_server: Any) -> None:
 def prepare_surcharge(page: Any, live_server: Any) -> None:
     go_to(page, live_server, "test/manage")
     # Add surcharges
-    page.get_by_role("link", name="Surcharges").click()
+    sidebar(page, "Surcharges")
     page.get_by_role("link", name="New").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#id_amount").click()
@@ -216,7 +216,7 @@ def check_reserve(page: Any, live_server: Any) -> None:
 
     # enable config
     go_to(page, live_server, "test/manage")
-    page.get_by_role("link", name="Configuration").first.click()
+    sidebar(page, "Configuration")
     page.locator("#main_form").get_by_role("link", name=re.compile(r"^Reserve")).click()
     page.locator("#id_filler_always").check()
     submit_confirm(page)

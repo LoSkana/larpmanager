@@ -5,6 +5,10 @@
 {% endblock title %}
 {% block content %}
     <div class="user_resize platform form_container">
+        {% if payments_text %}
+            {{ payments_text | safe }}
+            <hr />
+        {% endif %}
         {% if invoice %}
             {% if membership_fee_bundled %}
                 <p>
@@ -40,10 +44,41 @@
                         {% trans "We ask you to pay the amount requested for the next instalment:" %} <b>{{ registration.quota|format_decimal }}{{ currency_symbol }}</b>
                     </p>
                     {% if installment_extras_note %}<p>{{ installment_extras_note }}</p>{% endif %}
+                {% elif payment_schedule %}
+                    <p>
+                        {% trans "No installment is due yet: you can pay the remaining amount now, or pay each installment by its deadline." %}
+                    </p>
+                    <p>
+                        {% trans "Remaining amount:" %} <b>{{ quota|format_decimal }}{{ currency_symbol }}</b>
+                    </p>
                 {% else %}
                     <p>
                         {% trans "We ask you to pay the remaining amount:" %} <b>{{ quota|format_decimal }}{{ currency_symbol }}</b>
                     </p>
+                {% endif %}
+                {% if payment_schedule %}
+                    <table class="payment-schedule">
+                        <tr>
+                            <th>{% trans "Installment" %}</th>
+                            <th>{% trans "Amount" %}</th>
+                            <th>{% trans "Deadline" %}</th>
+                            <th>{% trans "Status" %}</th>
+                        </tr>
+                        {% for installment in payment_schedule %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ installment.amount|format_decimal }}{{ currency_symbol }}</td>
+                                <td>
+                                    {% if installment.date %}{{ installment.date|date:"SHORT_DATE_FORMAT" }}{% endif %}
+                                </td>
+                                <td>
+                                    {% if installment.paid %}
+                                        <i class="fa-solid fa-check"></i> {% trans "Paid" %}
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </table>
                 {% endif %}
             {% else %}
                 {% if registration.tot_payed %}

@@ -1109,3 +1109,14 @@ def version_body_classes(effective_version: int) -> str:
     if not effective_version:
         return ""
     return " ".join(f"new_v{v}" for v in range(_VERSION_BODY_CLASS_START, int(effective_version) + 1))
+
+
+@register.simple_tag(takes_context=True)
+def module_badges(context: dict, module: dict) -> dict[str, int]:
+    """Return the pending-work counts of a sidebar module: of its children, and of all its pages."""
+    badges = context.get("sidebar_badges")
+    if not badges:
+        return {"children": 0, "total": 0}
+    children = sum(badges.get(permission["slug"], 0) for permission in module["children"])
+    head = badges.get(module["head"]["slug"], 0) if module["head"] else 0
+    return {"children": children, "total": children + head}

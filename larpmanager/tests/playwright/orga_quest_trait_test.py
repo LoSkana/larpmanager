@@ -92,7 +92,7 @@ def quests(page: Any, live_server: Any) -> None:
     submit_confirm(page)
 
     # create quest type
-    page.get_by_role("link", name="Quest type").click()
+    sidebar(page, "Quest type")
     page.get_by_role("link", name="New").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#id_name").click()
@@ -148,7 +148,7 @@ def traits(page: Any, live_server: Any) -> None:
     page.get_by_role("cell", name="veronese").dblclick()
     panel = wait_for_inline_edit(page)
     panel.locator("textarea").press("#")
-    _select2_search_and_pick(page.get_by_role("searchbox"), page, "non")
+    _select2_search_and_pick(page.locator(".select2-search__field:visible"), page, "non")
     submit_inline_edit(page)
 
     page.get_by_role("link", name="New").click()
@@ -170,7 +170,7 @@ def traits(page: Any, live_server: Any) -> None:
 
     # check how they appear on user side
     go_to(page, live_server, "/test")
-    page.get_by_role("link", name="Quest").click()
+    sidebar(page, "Quest")
     _wait_lm_ready(page)
     expect_normalized(page, page.locator("#one"), "Name Quest Lore Torta | Pizza")
     page.get_by_role("link", name="Torta").click()
@@ -215,7 +215,7 @@ def signups(page: Any, live_server: Any) -> None:
 
 def casting(page: Any, live_server: Any) -> None:
     # config casting
-    page.get_by_role("link", name="Configuration").first.click()
+    sidebar(page, "Configuration")
     page.locator("#main_form").get_by_role("link", name=re.compile(r"^Casting")).click()
     page.get_by_text("Maximum number of preferences").click()
     page.locator("#id_casting_max").click()
@@ -226,7 +226,7 @@ def casting(page: Any, live_server: Any) -> None:
 
     # perform casting
     go_to(page, live_server, "/test")
-    page.get_by_role("link", name="Casting").click()
+    sidebar(page, "Casting")
     page.get_by_role("link", name="Lore").click()
     _wait_lm_ready(page)
     page.locator("#char-list .char-card").filter(has_text="Nonna").click()

@@ -69,13 +69,13 @@ def test_character_your_accounting_pay_ticket_link(pw_page: Any) -> None:
 def check_direct_ticket_link(page: Any, live_server: Any) -> None:
     go_to(page, live_server, "/test/manage/")
     # Setup NPC ticket
-    page.get_by_role("link", name="Configuration").first.click()
+    sidebar(page, "Configuration")
     page.locator("#main_form").get_by_role("link", name=re.compile(r"^Tickets")).click()
     page.locator("#id_ticket_npc").check()
     submit_confirm(page)
 
     # Create ticket
-    page.get_by_role("link", name="Tickets").first.click()
+    sidebar(page, "Tickets")
     page.get_by_role("link", name="New").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#id_tier").select_option("n")
@@ -104,7 +104,7 @@ def ticket_link_bypasses_not_visible(live_server, page):
 
     # Test direct link
     go_to(page, live_server, "/test/manage/")
-    page.get_by_role("link", name="Tickets").first.click()
+    sidebar(page, "Tickets")
     _wait_lm_ready(page)
     with page.expect_popup() as popup_info:
         page.locator('[id="u2"]').get_by_role("link", name="Signup link").click()
@@ -118,7 +118,7 @@ def ticket_link_bypasses_not_visible(live_server, page):
 def ticket_link_bypasses_not_open(page: Any, live_server: Any) -> None:
     """Test that direct ticket link works when registration is not yet open."""
 
-    page.get_by_role("link", name="Event").first.click()
+    sidebar(page, "Event")
     _wait_lm_ready(page)
     expand_options(page)
     page.locator('label[for="id_form2-registration_status_3"]').click()
@@ -131,7 +131,7 @@ def ticket_link_bypasses_not_open(page: Any, live_server: Any) -> None:
 
     # Get direct ticket link and verify it still works
     go_to(page, live_server, "/test/manage/")
-    page.get_by_role("link", name="Tickets").first.click()
+    sidebar(page, "Tickets")
 
     # Navigate to direct ticket link - should work despite registration not open
     _wait_lm_ready(page)
@@ -146,7 +146,7 @@ def ticket_link_bypasses_not_open(page: Any, live_server: Any) -> None:
 
     # Reset registration open date
     go_to(page, live_server, "/test/manage/")
-    page.get_by_role("link", name="Event").first.click()
+    sidebar(page, "Event")
     expand_options(page)
     page.locator('label[for="id_form2-registration_status_1"]').click()
     submit_confirm(page)
@@ -158,7 +158,7 @@ def ticket_link_bypasses_external_link(page: Any, live_server: Any) -> None:
 
     # Set an external registration link
     go_to(page, live_server, "/test/manage/")
-    page.get_by_role("link", name="Event").first.click()
+    sidebar(page, "Event")
     expand_options(page)
     page.locator('label[for="id_form2-registration_status_2"]').click()
     page.locator("#id_form2-register_link").click()
@@ -173,7 +173,7 @@ def ticket_link_bypasses_external_link(page: Any, live_server: Any) -> None:
 
     # Go back and test direct ticket link
     go_to(page, live_server, "/test/manage/")
-    page.get_by_role("link", name="Tickets").first.click()
+    sidebar(page, "Tickets")
 
     # Navigate to direct NPC ticket link - should bypass external redirect
     with page.expect_popup() as popup_info:
@@ -188,7 +188,7 @@ def ticket_link_bypasses_external_link(page: Any, live_server: Any) -> None:
 
     # Clean up: disable external registration link
     go_to(page, live_server, "/test/manage/")
-    page.get_by_role("link", name="Event").first.click()
+    sidebar(page, "Event")
     expand_options(page)
     page.locator('label[for="id_form2-registration_status_1"]').click()
     submit_confirm(page)
@@ -227,7 +227,7 @@ def check_accounting_pay_link(page: Any, live_server: Any) -> None:
     go_to(page, live_server, "/test/manage/")
 
     # Set ticket price
-    page.get_by_role("link", name="Tickets").first.click()
+    sidebar(page, "Tickets")
     page.locator('[id="u2"]').locator(".fa-edit").click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#id_price").click()
@@ -355,7 +355,7 @@ def check_factions_indep_campaign(page: Any, live_server: Any) -> None:
     expect_normalized(page, page.locator("#one"), "primaaa Primary tranver Transversal")
 
     # set independ factions, check
-    page.get_by_role("link", name="Configuration").first.click()
+    sidebar(page, "Configuration")
     page.locator("#main_form").get_by_role("link", name=re.compile(r"^Campaign")).click()
     page.locator("#id_campaign_faction_indep").check()
     submit_confirm(page)

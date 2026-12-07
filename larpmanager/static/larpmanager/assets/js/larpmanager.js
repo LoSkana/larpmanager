@@ -328,6 +328,98 @@ function showFrameMessages(messages) {
     });
 }
 
+// Move a sidebar page in or out of the pinned section, after the change was saved.
+function sidebar_pin_update(shortcuts, button, slug, pin) {
+    var pinned = shortcuts.find('.sidebar-pinned');
+    var wrap = button.closest('.sidebar-link-wrap');
+    var selector = '.sidebar-link-wrap[data-slug="' + slug + '"]';
+
+    // every button of the page shows the new state
+    shortcuts.closest('.sidebar-body').find('.sidebar-pin').filter(function() {
+        return String($(this).data('slug')) === String(slug);
+    }).each(function() {
+        $(this).attr('data-pin', pin ? '0' : '1').data('pin', pin ? '0' : '1')
+            .attr('title', shortcuts.data(pin ? 'unpin-title' : 'pin-title'))
+            .find('i').toggleClass('fa-thumbtack', !pin).toggleClass('fa-thumbtack-slash', pin);
+    });
+
+    if (!pin) {
+        var removed = pinned.find(selector);
+        var href = removed.find('.sidebar-link').attr('href');
+        var wasSelected = removed.find('.sidebar-link').hasClass('select');
+        removed.remove();
+        if (!pinned.find('.sidebar-link-wrap').length) pinned.remove();
+        // the active page is highlighted again where it is still listed
+        if (wasSelected) {
+            $('#sidebar .sidebar-link').filter(function() {
+                return $(this).attr('href') === href;
+            }).first().addClass('select');
+        }
+        return;
+    }
+
+    if (pinned.find(selector).length) return;
+
+    var item = wrap.clone();
+    item.attr('data-slug', slug);
+    item.find('.sidebar-link').removeAttr('id');
+    // the highlight moves to the pinned link, as for the ones shown on load
+    wrap.find('.sidebar-link').removeClass('select');
+
+    if (!pinned.length) {
+        pinned = $('<div class="sidebar-section sidebar-recent sidebar-pinned"></div>');
+        pinned.append($('<p class="sidebar-recent-title"></p>').text(shortcuts.data('pinned-title')));
+        shortcuts.prepend(pinned);
+    }
+    pinned.append(item);
+
+    var recent = shortcuts.find('.sidebar-recent').not('.sidebar-pinned');
+    recent.find(selector).remove();
+    if (!recent.find('.sidebar-link-wrap').length) recent.remove();
+}
+
+// Show only the sidebar pages whose name or description contains the query; a module matching by name keeps all its pages.
+function sidebar_search(body, query) {
+    var normalize = function(text) {
+        return (text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    };
+    var needle = normalize(query);
+    var links = body.find('.sidebar-links');
+    body.closest('#sidebar').toggleClass('sidebar-searching', needle !== '');
+    links.find('.sidebar-search-miss, .sidebar-search-hit')
+        .removeClass('sidebar-search-miss sidebar-search-hit sidebar-search-weak');
+    if (!needle) return;
+    // 2: the name matches, 1: only the description matches, 0: no match
+    var match = function(wrap) {
+        var link = wrap.children('.sidebar-link');
+        if (normalize(link.attr('title')).indexOf(needle) !== -1) return 2;
+        return normalize(link.data('descr')).indexOf(needle) !== -1 ? 1 : 0;
+    };
+    // results show their description below the link
+    var mark = function(wrap, level) {
+        wrap.toggleClass('sidebar-search-hit', level > 0).toggleClass('sidebar-search-weak', level === 1);
+        var descr = wrap.children('.sidebar-link').data('descr');
+        if (level > 0 && descr && !wrap.children('.sidebar-search-descr').length) {
+            wrap.append($('<span class="sidebar-search-descr"></span>').text(descr));
+        }
+    };
+    links.children('.sidebar-section').each(function() {
+        var section = $(this);
+        var head = section.find('.sidebar-module-head .sidebar-link-wrap');
+        var headLevel = head.length ? match(head) : 0;
+        mark(head, headLevel);
+        var found = headLevel > 0;
+        section.find('.sidebar-link-wrap').not(head).each(function() {
+            // the pages of a module matching by name are all results, ranked as their own match
+            var level = headLevel === 2 ? Math.max(match($(this)), 1) : match($(this));
+            mark($(this), level);
+            $(this).toggleClass('sidebar-search-miss', level === 0);
+            found = found || level > 0;
+        });
+        section.toggleClass('sidebar-search-miss', !found);
+    });
+}
+
 // Toggle the mobile sidebar visibility and swap the open/close buttons.
 function sidebar_mobile() {
     $('body').toggleClass('is-sidebar-visible');
@@ -423,6 +515,92 @@ function initSidebar() {
             localStorage.setItem('sidebarCollapsed', collapsed ? '1' : '0');
         });
     }
+
+    // pin and unpin sidebar pages
+    $('#sidebar').on('click', '.sidebar-pin', function(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        var sidebar = $('#sidebar');
+        // one change at a time, so a quick second click does not overwrite the first
+        if (sidebar.data('pin-busy')) return;
+        sidebar.data('pin-busy', true);
+        var button = $(this);
+        var shortcuts = button.closest('.sidebar-body').find('.sidebar-shortcuts');
+        var slug = button.data('slug');
+        var pin = String(button.data('pin')) === '1';
+        $.post(shortcuts.data('url'), {scope: button.data('scope'), slug: slug, pin: pin ? 1 : 0}, function(data) {
+            if (data.res !== 'ok') {
+                $.toast({text: data.msg, icon: 'error', position: 'top-center', textAlign: 'center'});
+                return;
+            }
+            sidebar_pin_update(shortcuts, button, slug, pin);
+        }).fail(function() {
+            $.toast({text: shortcuts.data('error-title'), icon: 'error', position: 'top-center', textAlign: 'center'});
+        }).always(function() {
+            sidebar.data('pin-busy', false);
+        });
+    });
+
+    // open and close sidebar modules, storing the choice of the member
+    $('#sidebar').on('click', '.sidebar-module-toggle', function(event) {
+        event.preventDefault();
+        var module = $(this).closest('.sidebar-module');
+        var open = !module.hasClass('is-open');
+        module.toggleClass('is-open', open);
+        $(this).attr('aria-expanded', open ? 'true' : 'false');
+        $.post(module.data('url'), {scope: module.data('scope'), module: module.data('module'), open: open ? 1 : 0});
+    });
+
+    // collapsed sidebar: the pages of a module open in a flyout next to its header
+    var sidebarEl = $('#sidebar');
+
+    // filter the sidebar pages while typing; Enter opens the first result (by name first), Escape clears
+    sidebarEl.on('input', '.sidebar-search-input', function() {
+        sidebar_search($(this).closest('.sidebar-body'), this.value);
+    }).on('keydown', '.sidebar-search-input', function(event) {
+        var body = $(this).closest('.sidebar-body');
+        if (event.key === 'Escape') {
+            this.value = '';
+            sidebar_search(body, '');
+        } else if (event.key === 'Enter') {
+            event.preventDefault();
+            var hits = body.find('.sidebar-links .sidebar-search-hit > .sidebar-link');
+            var first = hits.filter(function() {
+                return !$(this).parent().hasClass('sidebar-search-weak');
+            }).first();
+            if (!first.length) first = hits.first();
+            if (first.length) window.location.href = first.attr('href');
+        }
+    });
+    function sidebar_flyout_open(module) {
+        if (!sidebarEl.hasClass('sidebar-collapsed') || !module.find('.sidebar-module-children').length) return;
+        sidebarEl.find('.sidebar-module.is-flyout').not(module).removeClass('is-flyout');
+        var top = module.find('.sidebar-module-head')[0].getBoundingClientRect().top;
+        module[0].style.setProperty('--flyout-top', Math.max(0, top) + 'px');
+        module.addClass('is-flyout');
+    }
+    var noHover = window.matchMedia('(hover: none)');
+    sidebarEl.on('mouseenter', '.sidebar-module', function() {
+        // on touch screens the emulated hover would open the flyout before the tap is handled
+        if (!noHover.matches) sidebar_flyout_open($(this));
+    }).on('mouseleave', '.sidebar-module', function() {
+        $(this).removeClass('is-flyout');
+    }).on('focusin', '.sidebar-module', function() {
+        if (!noHover.matches) sidebar_flyout_open($(this));
+    }).on('focusout', '.sidebar-module', function(event) {
+        if (!$.contains(this, event.relatedTarget)) $(this).removeClass('is-flyout');
+    }).on('click', '.sidebar-module-head .sidebar-link', function(event) {
+        // touch screens have no hover: the first tap on a header opens its flyout
+        var module = $(this).closest('.sidebar-module');
+        if (sidebarEl.hasClass('sidebar-collapsed') && noHover.matches
+            && module.find('.sidebar-module-children').length && !module.hasClass('is-flyout')) {
+            event.preventDefault();
+            sidebar_flyout_open(module);
+        }
+    });
+    $(document).on('keydown', function(event) {
+        if (event.key === 'Escape') sidebarEl.find('.sidebar-module.is-flyout').removeClass('is-flyout');
+    });
 
     // open sidebar mobile
     $('#sidebar-mobile-v22').on('click', function(event) {
@@ -1090,6 +1268,7 @@ function show_sidebar_active() {
     var bestMatch = null;
     var bestLen = -1;
 
+    // on equal match the first link wins, so pinned and recent links take precedence over the normal ones
     $('.sidebar-link').each(function() {
       var linkHref = $(this).attr('href').replace(/\/$/, '');
       var safeHref = linkHref.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -1107,7 +1286,12 @@ function show_sidebar_active() {
       }
     });
 
-    if (bestMatch) $(bestMatch).addClass('select');
+    if (bestMatch) {
+        $(bestMatch).addClass('select');
+        // the module holding the active page is shown open
+        $(bestMatch).closest('.sidebar-module').addClass('is-open has-active')
+            .find('.sidebar-module-toggle').attr('aria-expanded', 'true');
+    }
 
     // scroll sidebar to center the active link
     var $active = $('.sidebar-link.select').first();

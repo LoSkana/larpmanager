@@ -47,6 +47,9 @@ msgstr "Uno"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Pin"
+msgstr "Fissa"
+
 msgid "Tot"
 msgstr "Totale"
 
@@ -502,6 +505,9 @@ msgstr "Cestino"
 msgid "Type:"
 msgstr "Tipo:"
 
+msgid "Unpin"
+msgstr "Rimuovi dalle fissate"
+
 msgid "Users"
 msgstr "Utenti"
 
@@ -713,6 +719,9 @@ msgstr "Persone"
 msgid "Photo:"
 msgstr "Foto:"
 
+msgid "Pinned"
+msgstr "Fissate"
+
 msgid "Player"
 msgstr "Giocatore"
 
@@ -727,6 +736,9 @@ msgstr "Quote"
 
 msgid "Reason"
 msgstr "Motivo"
+
+msgid "Recent"
+msgstr "Recenti"
 
 msgid "Refund"
 msgstr "Rimborso"
@@ -1533,6 +1545,9 @@ msgstr "Algoritmo"
 msgid "Assigned:"
 msgstr "Assegnato:"
 
+msgid "Assistant"
+msgstr "Assistente"
+
 msgid "Attending"
 msgstr "Partecipante"
 
@@ -1913,6 +1928,9 @@ msgstr "Easter egg"
 
 msgid "Edit dates"
 msgstr "Modifica date"
+
+msgid "Edit flags"
+msgstr "Modifica flag"
 
 msgid "Edit guild"
 msgstr "Modifica gilda"
@@ -2614,9 +2632,6 @@ msgstr "Avviso legale"
 msgid "Likert scale"
 msgstr "Scala Likert"
 
-msgid "Members list"
-msgstr "Lista soci"
-
 msgid "Move to area"
 msgstr "Sposta nell'area"
 
@@ -2658,6 +2673,9 @@ msgstr "Presentazione"
 
 msgid "Questions WS"
 msgstr "Domande WS"
+
+msgid "Recent pages"
+msgstr "Pagine recenti"
 
 msgid "Redirect URL"
 msgstr "URL di reindirizzamento"
@@ -2737,6 +2755,9 @@ msgstr "Totale emesso"
 msgid "Total number"
 msgstr "Numero totale"
 
+msgid "Total users:"
+msgstr "Utenti totali:"
+
 msgid "Transactions"
 msgstr "Transazioni"
 
@@ -2760,6 +2781,9 @@ msgstr "Verifica"
 
 msgid "View Details"
 msgstr "Visualizza dettagli"
+
+msgid "View profile"
+msgstr "Visualizza profilo"
 
 msgid "Waiting list"
 msgstr "Lista d'attesa"
@@ -2802,9 +2826,6 @@ msgstr "Modalità Avanzata"
 
 msgid "Age selection"
 msgstr "Selezione dell'età"
-
-msgid "All tutorials"
-msgstr "Tutti i tutorial"
 
 msgid "Apply Upgrade"
 msgstr "Applica l'aggiornamento"
@@ -3314,6 +3335,9 @@ msgstr "Imposta '%(name)s'"
 msgid "Set quest type"
 msgstr "Imposta il tipo di Quest"
 
+msgid "Show all pages"
+msgstr "Mostra tutte le pagine"
+
 msgid "Show shortcuts"
 msgstr "Mostra le scorciatoie"
 
@@ -3322,9 +3346,6 @@ msgstr "Controllo codice fiscale"
 
 msgid "Token balance:"
 msgstr "Saldo token:"
-
-msgid "Total members:"
-msgstr "Totale soci:"
 
 msgid "Total payment:"
 msgstr "Pagamento totale:"
@@ -3539,9 +3560,6 @@ msgstr "Testo multilinea"
 
 msgid "Multiple choice"
 msgstr "Scelta multipla"
-
-msgid "No users found."
-msgstr "Nessun utente trovato."
 
 msgid "Non-residential"
 msgstr "Non residenziale"
@@ -3791,6 +3809,10 @@ msgstr "Sito web esterno"
 
 msgid "Field visibility"
 msgstr "Visibilità dei campi"
+
+#, python-format
+msgid "Files: %(count)s"
+msgstr "File: %(count)s"
 
 msgid "Forbidden domain"
 msgstr "Dominio non consentito"
@@ -4235,6 +4257,9 @@ msgstr "Informazioni sulla registrazione"
 msgid "Relationship tags"
 msgstr "Tag delle relazioni"
 
+msgid "Remaining amount:"
+msgstr "Importo rimanente:"
+
 msgid "Remaining credits"
 msgstr "Crediti rimanenti"
 
@@ -4246,6 +4271,10 @@ msgstr "Richiesta di registrazione"
 
 msgid "Residence address"
 msgstr "Indirizzo di residenza"
+
+#, python-format
+msgid "Scenes: %(count)s"
+msgstr "Scene: %(count)s"
 
 msgid "Select a language"
 msgstr "Seleziona una lingua"
@@ -4317,6 +4346,10 @@ msgstr "Biglietti aggiuntivi"
 
 msgid "All communications"
 msgstr "Tutte le comunicazioni"
+
+#, python-format
+msgid "Answers: %(count)s"
+msgstr "Risposte: %(count)s"
 
 msgid "Approved character"
 msgstr "Personaggio approvato"
@@ -4405,6 +4438,10 @@ msgstr "Controlli dati soci"
 msgid "Membership request"
 msgstr "Richiesta di associazione"
 
+#, python-format
+msgid "Modules: %(count)s"
+msgstr "Moduli: %(count)s"
+
 msgid "My pending invites"
 msgstr "I miei inviti in sospeso"
 
@@ -4461,9 +4498,6 @@ msgstr "Le iscrizioni sono aperte"
 
 msgid "Request submitted:"
 msgstr "Richiesta inviata:"
-
-msgid "Review all members"
-msgstr "Consulta tutti i membri"
 
 msgid "Set up quest types"
 msgstr "Imposta i tipi di Quest"
@@ -4644,6 +4678,9 @@ msgstr "Nuova richiesta shuttle"
 
 msgid "No abilities found."
 msgstr "Non sono state trovate abilità."
+
+msgid "No changes recorded"
+msgstr "Nessuna modifica registrata"
 
 msgid "No characters found"
 msgstr "Nessun personaggio trovato"
@@ -4872,6 +4909,10 @@ msgstr "Preferenza non valida"
 
 msgid "Proceed with payment"
 msgstr "Procedi con il pagamento"
+
+#, python-format
+msgid "Questions: %(count)s"
+msgstr "Domande: %(count)s"
 
 msgid "Registration Tickets"
 msgstr "Biglietti di iscrizione"
@@ -5307,6 +5348,10 @@ msgstr "Approvazione ruolo %(role)s"
 msgid "Set up payment methods"
 msgstr "Imposta i metodi di pagamento"
 
+#, python-format
+msgid "Short links: %(count)s"
+msgstr "Link brevi: %(count)s"
+
 msgid "Signup request pending"
 msgstr "Richiesta di registrazione in sospeso"
 
@@ -5333,6 +5378,10 @@ msgstr "Provalo subito con una demo"
 
 msgid "give them this address"
 msgstr "dai loro questo indirizzo"
+
+#, python-format
+msgid "next deadline %(date)s"
+msgstr "prossima scadenza %(date)s"
 
 msgid "submit your vote here!"
 msgstr "invia il tuo voto qui!"
@@ -6087,6 +6136,10 @@ msgstr "Il paese della tua organizzazione"
 msgid "%(credits_name)s to be used:"
 msgstr "%(credits_name)s da usare:"
 
+#, python-format
+msgid "Active volunteers: %(count)s"
+msgstr "Volontari attivi: %(count)s"
+
 msgid "Allow registration transfers"
 msgstr "Consenti i trasferimenti di registrazione"
 
@@ -6420,6 +6473,10 @@ msgstr "Impostazioni iscrizioni aggiornate!"
 
 msgid "Registrations on external link"
 msgstr "Iscrizioni su link esterno"
+
+#, python-format
+msgid "Restorable elements: %(count)s"
+msgstr "Elementi ripristinabili: %(count)s"
 
 msgid "Select at least two abilities."
 msgstr "Seleziona almeno due abilità."
@@ -6883,6 +6940,10 @@ msgid "No activation steps are available."
 msgstr "Non sono disponibili procedure di attivazione."
 
 #, python-format
+msgid "Open: %(open)s, urgent: %(urgent)s"
+msgstr "Aperti: %(open)s, urgenti: %(urgent)s"
+
+#, python-format
 msgid "Option %(name)s already activated!"
 msgstr "L'opzione %(name)s è già attivata!"
 
@@ -7123,6 +7184,10 @@ msgstr "Non c'è ancora nessuna risposta alle domande."
 
 msgid "Only really important communications"
 msgstr "Solo le comunicazioni veramente importanti"
+
+#, python-format
+msgid "Open: %(open)s, overdue: %(overdue)s"
+msgstr "Aperti: %(open)s, scaduti: %(overdue)s"
 
 #, python-format
 msgid "Option %(name)s already deactivated!"
@@ -7377,9 +7442,6 @@ msgstr "Iscrizione a %(event)s da parte di %(user)s"
 
 msgid "Transportation: fuel and highway tolls"
 msgstr "Trasporti: carburante e pedaggi autostradali"
-
-msgid "View and edit each user's status flags"
-msgstr "Visualizza e modifica i flag di stato di ogni utente"
 
 msgid "You are exploring a demo organization."
 msgstr "Stai esplorando un'organizzazione di prova."
@@ -7804,6 +7866,9 @@ msgstr "È disponibile una nuova versione della piattaforma"
 msgid "Added at the top of the main calendar page"
 msgstr "Aggiunto all'inizio della pagina principale del calendario"
 
+msgid "Added at the top of the user payments page"
+msgstr "Aggiunto in cima alla pagina dei pagamenti dell'utente"
+
 msgid "An event cannot be its own campaign parent"
 msgstr "Un evento non può essere il genitore della propria campagna"
 
@@ -7907,6 +7972,9 @@ msgstr "%(amount)s%(currency)s entro %(days)s giorni"
 
 msgid "(Optional) The amount of voluntary donation"
 msgstr "(Facoltativo) L'importo della donazione volontaria"
+
+msgid "Added at the top of the event payment pages"
+msgstr "Aggiunto in cima alle pagine di pagamento dell'evento"
 
 msgid "An error occurred while reordering elements"
 msgstr "Si è verificato un errore durante il riordinamento degli elementi"
@@ -8844,6 +8912,9 @@ msgstr "Ora puoi definire traduzioni personalizzate dell'organizzazione"
 msgid "You can now perform the fiscal code validity check."
 msgstr "Ora puoi eseguire il controllo di validità del codice fiscale."
 
+msgid "You have reached the maximum number of pinned pages"
+msgstr "Hai raggiunto il numero massimo di pagine fissate"
+
 #, python-format
 msgid "Your registration for %(event)s has been cancelled."
 msgstr "La tua iscrizione a %(event)s è stata annullata."
@@ -9701,6 +9772,11 @@ msgstr "Carica il modulo di richiesta di adesione firmato (PDF o immagine)"
 msgid "Would you like to receive updates about our upcoming events?"
 msgstr "Ti va di ricevere aggiornamenti sui nostri prossimi eventi?"
 
+#, python-format
+msgid "%(count)s changes in the last %(days)s days, last on %(date)s"
+msgstr ""
+"%(count)s modifiche negli ultimi %(days)s giorni, l'ultima il %(date)s"
+
 msgid "(Optional) Character names it was awarded to, comma-separated"
 msgstr ""
 "(Facoltativo) I nomi dei personaggi a cui è stato assegnato, separati da "
@@ -9771,9 +9847,6 @@ msgstr ""
 "Negli ultimi 3 mesi non è stata data risposta a nessuna delle domande in "
 "sospeso."
 
-msgid "Note that if the cost is 0, it will be automatically assigned"
-msgstr "Nota che se il costo è 0, verrà assegnato automaticamente"
-
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr "Passa dal backend amministrativo alle pagine utente"
 
@@ -9787,6 +9860,10 @@ msgstr "Carica un file zip contenente foto e video per riempire questo album"
 msgid "View the full content of an archived email sent by the system"
 msgstr ""
 "Visualizza il contenuto completo di un'e-mail archiviata inviata dal sistema"
+
+msgid "View the personal data the user shared with the organization."
+msgstr ""
+"Visualizza i dati personali che l'utente ha condiviso con l'organizzazione."
 
 msgid "You are the last admin: promote another member before leaving"
 msgstr ""
@@ -9807,6 +9884,10 @@ msgid "Added to the membership page as the paragraph for statute info"
 msgstr ""
 "Aggiunto alla pagina dei soci come paragrafo per le informazioni sullo "
 "statuto"
+
+msgid "All the pages of this section, with a summary of their content"
+msgstr ""
+"Tutte le pagine di questa sezione, con un riepilogo del loro contenuto"
 
 msgid "Assign crew roles and grant specific access to event functions"
 msgstr ""
@@ -10288,9 +10369,6 @@ msgstr ""
 msgid "Manages credits used by participants to cover the registration fee"
 msgstr ""
 "Gestisce i crediti usati dai partecipanti per coprire la quota di iscrizione"
-
-msgid "Members appear here once they have submitted a membership request."
-msgstr "I membri appaiono qui dopo aver inviato una richiesta di adesione."
 
 #, python-format
 msgid "Next payment: %(quota)s%(currency)s, expected within %(days)s days"
@@ -11517,6 +11595,12 @@ msgstr ""
 "permanente"
 
 msgid ""
+"If enabled, the pages you use most are also shown at the top of the sidebar."
+msgstr ""
+"Se attivo, le pagine che usi di più vengono mostrate anche in cima alla "
+"barra laterale."
+
+msgid ""
 "If selected, the sidebar shows a link to view all of a user's registrations."
 msgstr ""
 "Se selezionato, la barra laterale mostra un link per vedere tutte le "
@@ -11799,13 +11883,6 @@ msgid ""
 msgstr ""
 "Carica una foto del documento di identità indicato nella richiesta (immagine"
 " o PDF)."
-
-msgid ""
-"View and edit member profiles, documents, registrations, and payment "
-"history."
-msgstr ""
-"Visualizza e modifica i profili dei membri, i documenti, le iscrizioni e la "
-"cronologia dei pagamenti."
 
 msgid ""
 "We could not find the event indicated in the url; perhaps it is one of "
@@ -12772,6 +12849,13 @@ msgstr ""
 "dell'organizzazione"
 
 msgid ""
+"Review the users of the organization, their registrations, accounting and "
+"membership"
+msgstr ""
+"Rivedi gli utenti dell'organizzazione, le loro iscrizioni, la contabilità e "
+"il tesseramento"
+
+msgid ""
 "Review which characters and traits have been assigned to players, grouped by"
 " faction"
 msgstr ""
@@ -12898,6 +12982,13 @@ msgid ""
 msgstr ""
 "L'utente ha avviato la procedura di reimpostazione della password ma non "
 "l'ha completata. Inviagli questo link: %(url)s"
+
+msgid ""
+"Users appear here once they register to an event, have an accounting entry "
+"or a role."
+msgstr ""
+"Gli utenti compaiono qui quando si iscrivono a un evento, hanno una voce "
+"contabile o un ruolo."
 
 msgid ""
 "An option participants choose when they register, with its own price and "
@@ -13081,6 +13172,13 @@ msgid ""
 msgstr ""
 "Il pagamento non è stato completato. Riprova più tardi o scegli un altro "
 "metodo di pagamento."
+
+msgid ""
+"This ability cannot be removed: the experience points it grants have already"
+" been spent"
+msgstr ""
+"Non puoi rimuovere questa abilità: i punti esperienza che concede sono già "
+"stati spesi"
 
 msgid ""
 "View a full financial overview of the event, broken down by revenue, costs, "
@@ -13452,6 +13550,13 @@ msgstr ""
 "i dati caricati."
 
 msgid ""
+"Only abilities with a cost of exactly 0 are assigned automatically (negative"
+" costs are not)"
+msgstr ""
+"Solo le abilità con un costo esattamente pari a 0 vengono assegnate "
+"automaticamente (quelle con costo negativo no)"
+
+msgid ""
 "Review and approve expense reimbursement requests submitted by collaborators"
 " for this event"
 msgstr ""
@@ -13741,13 +13846,6 @@ msgid ""
 msgstr ""
 "Configura i modificatori di costo che regolano i prezzi delle abilità in "
 "base ai prerequisiti o alle caratteristiche del personaggio"
-
-msgid ""
-"Datatable of users and their status flag values; click the edit icon to "
-"update a user's flags."
-msgstr ""
-"Tabella degli utenti e dei valori dei loro flag di stato; fai clic "
-"sull'icona di modifica per aggiornare i flag di un utente."
 
 msgid ""
 "Disable the system that finds the character number when a special reference "
@@ -14769,6 +14867,13 @@ msgstr ""
 "organizzazione."
 
 msgid ""
+"No installment is due yet: you can pay the remaining amount now, or pay each"
+" installment by its deadline."
+msgstr ""
+"Nessuna rata è ancora in scadenza: puoi pagare subito l'importo rimanente, "
+"oppure pagare ogni rata entro la sua scadenza."
+
+msgid ""
 "No installment plans have been configured for this event yet. Use the button"
 " above to add an installment."
 msgstr ""
@@ -14867,6 +14972,13 @@ msgid ""
 msgstr ""
 "Completale nelle <a href='%(url)s'>impostazioni dei metodi di pagamento</a>,"
 " oppure disattiva il metodo di pagamento."
+
+msgid ""
+"Review the users who shared their data with the organization: their profile,"
+" registrations and accounting."
+msgstr ""
+"Controlla gli utenti che hanno condiviso i propri dati con l'organizzazione:"
+" il loro profilo, le iscrizioni e la contabilità."
 
 msgid ""
 "View the full list of competences self-assessed by this contributor, "

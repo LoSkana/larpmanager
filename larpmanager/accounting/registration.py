@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import logging
 import math
+from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -290,6 +291,53 @@ def quota_check(registration: Registration, start: date, alert: int, association
     )
 
 
+def get_quota_schedule(registration: Registration, association_id: int) -> list[dict]:
+    """Return the dynamic quotas of the registration.
+
+    Each entry holds the amount of the quota, its due date and whether the payments
+    received so far already cover it. Amounts and deadlines follow the same rules as quota_check.
+
+    Args:
+        registration: Registration instance
+        association_id: Association ID used for payment deadline calculation
+
+    Returns:
+        list[dict]: Quotas with keys amount, date and paid, empty if there is a single quota
+
+    """
+    schedule = []
+    start = registration.run.start
+    if not start or registration.quotas <= 1:
+        return schedule
+
+    registration.days_event = get_time_diff_today(start)
+    registration.tot_days = get_time_diff(start, timezone.localtime(registration.created).date())
+
+    quota_share = Decimal(1.0 / registration.quotas)
+    quota_share_ratio = Decimal(0)
+    previous_cumulative = 0
+    today = timezone.localdate()
+
+    for quota_count in range(1, registration.quotas + 1):
+        quota_share_ratio += quota_share
+        if quota_count == registration.quotas:
+            cumulative_amount = registration.tot_iscr
+        else:
+            cumulative_amount = math.floor(registration.tot_iscr * quota_share_ratio)
+
+        deadline_days = _calculate_quota_deadline(registration, quota_count, association_id)
+        schedule.append(
+            {
+                "amount": cumulative_amount - previous_cumulative,
+                "date": today + timedelta(days=deadline_days),
+                "paid": cumulative_amount <= registration.tot_payed,
+            }
+        )
+        previous_cumulative = cumulative_amount
+
+    return schedule
+
+
 def _quota_fallback(
     accumulated_overdue_ratio: Decimal,
     registration: Registration,
@@ -412,8 +460,7 @@ def installment_check(registration: Registration, alert: int, association_id: in
     has_distant_installments = False
     most_overdue_deadline = None
     event_id = get_run_event_id(registration.run_id)
-    installments_query = RegistrationInstallment.objects.filter(event_id=event_id)
-    installments_query = installments_query.annotate(tickets_map=ArrayAgg("tickets__id")).order_by("order")
+    installments_query = _get_event_installments(event_id)
     is_first_deadline = True
     extras = _get_installment_extras(registration, event_id, context)
     pending_extras = extras
@@ -463,6 +510,61 @@ def installment_check(registration: Registration, alert: int, association_id: in
         has_distant_installments=has_distant_installments,
         overdue_deadline=most_overdue_deadline,
     )
+
+
+def _get_event_installments(event_id: int) -> QuerySet[RegistrationInstallment]:
+    """Return the event installments in order, annotated with the ids of their tickets."""
+    installments_query = RegistrationInstallment.objects.filter(event_id=event_id)
+    return installments_query.annotate(tickets_map=ArrayAgg("tickets__id")).order_by("order")
+
+
+def get_installment_schedule(
+    registration: Registration, association_id: int, context: dict | None = None
+) -> list[dict]:
+    """Return the fixed installments that apply to the registration ticket.
+
+    Each entry holds the amount of the installment, its due date (None if it has no deadline)
+    and whether the payments received so far already cover it. Installments past the
+    registration total are left out.
+
+    Args:
+        registration: Registration instance
+        association_id: Association ID used for payment deadline calculation
+        context: Context dictionary used to share the event configs already loaded
+
+    Returns:
+        list[dict]: Installments with keys amount, date and paid
+
+    """
+    schedule = []
+    if not registration.ticket_id:
+        return schedule
+
+    event_id = get_run_event_id(registration.run_id)
+    pending_extras = _get_installment_extras(registration, event_id, context)
+    cumulative_amount = 0
+    today = timezone.localdate()
+
+    for installment in _get_event_installments(event_id):
+        if cumulative_amount >= registration.tot_iscr:
+            break
+        if not _is_installment_applicable(installment.tickets_map, registration.ticket_id):
+            continue
+
+        installment_amount, pending_extras = _add_installment_extras(installment.amount, pending_extras)
+        new_cumulative = _calculate_installment_cumulative(installment_amount, cumulative_amount, registration.tot_iscr)
+
+        deadline_days = _get_deadline_installment(association_id, installment, registration)
+        schedule.append(
+            {
+                "amount": new_cumulative - cumulative_amount,
+                "date": today + timedelta(days=deadline_days) if deadline_days is not None else None,
+                "paid": new_cumulative <= registration.tot_payed,
+            }
+        )
+        cumulative_amount = new_cumulative
+
+    return schedule
 
 
 def _get_deadline_installment(

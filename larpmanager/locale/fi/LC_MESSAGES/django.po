@@ -47,6 +47,9 @@ msgstr "Yksi"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Pin"
+msgstr "Kiinnitä"
+
 msgid "Tot"
 msgstr "Yht."
 
@@ -502,6 +505,9 @@ msgstr "Roskat"
 msgid "Type:"
 msgstr "Tyyppi:"
 
+msgid "Unpin"
+msgstr "Irrota"
+
 msgid "Users"
 msgstr "Käyttäjät"
 
@@ -713,6 +719,9 @@ msgstr "Ihmiset"
 msgid "Photo:"
 msgstr "Kuva:"
 
+msgid "Pinned"
+msgstr "Kiinnitetyt"
+
 msgid "Player"
 msgstr "Pelaaja"
 
@@ -727,6 +736,9 @@ msgstr "Kiintiöt"
 
 msgid "Reason"
 msgstr "Syy"
+
+msgid "Recent"
+msgstr "Viimeisimmät"
 
 msgid "Refund"
 msgstr "Palautus"
@@ -1533,6 +1545,9 @@ msgstr "Algoritmi"
 msgid "Assigned:"
 msgstr "Määrätty:"
 
+msgid "Assistant"
+msgstr "Avustaja"
+
 msgid "Attending"
 msgstr "Osallistuja"
 
@@ -1913,6 +1928,9 @@ msgstr "Pääsiäismuna"
 
 msgid "Edit dates"
 msgstr "Muokkaa päivämääriä"
+
+msgid "Edit flags"
+msgstr "Muokkaa merkintöjä"
 
 msgid "Edit guild"
 msgstr "Muokkaa kiltaa"
@@ -2614,9 +2632,6 @@ msgstr "Oikeudellinen ilmoitus"
 msgid "Likert scale"
 msgstr "Likert-asteikko"
 
-msgid "Members list"
-msgstr "Jäsenluettelo"
-
 msgid "Move to area"
 msgstr "Siirrä alueelle"
 
@@ -2658,6 +2673,9 @@ msgstr "Esittely"
 
 msgid "Questions WS"
 msgstr "Kysymykset WS"
+
+msgid "Recent pages"
+msgstr "Viimeisimmät sivut"
 
 msgid "Redirect URL"
 msgstr "URL-uudelleenohjaus"
@@ -2737,6 +2755,9 @@ msgstr "Myönnetty yhteensä"
 msgid "Total number"
 msgstr "Kokonaismäärä"
 
+msgid "Total users:"
+msgstr "Käyttäjiä yhteensä:"
+
 msgid "Transactions"
 msgstr "Transaktiot"
 
@@ -2760,6 +2781,9 @@ msgstr "Tarkastus"
 
 msgid "View Details"
 msgstr "Näytä yksityiskohdat"
+
+msgid "View profile"
+msgstr "Näytä profiili"
 
 msgid "Waiting list"
 msgstr "Odotuslista"
@@ -2802,9 +2826,6 @@ msgstr "Edistynyt tila"
 
 msgid "Age selection"
 msgstr "Iän valinta"
-
-msgid "All tutorials"
-msgstr "Kaikki opetusohjelmat"
 
 msgid "Apply Upgrade"
 msgstr "Käytä päivitystä"
@@ -3314,6 +3335,9 @@ msgstr "Aseta '%(name)s'"
 msgid "Set quest type"
 msgstr "Aseta Questin tyyppi"
 
+msgid "Show all pages"
+msgstr "Näytä kaikki sivut"
+
 msgid "Show shortcuts"
 msgstr "Näytä pikanäppäimet"
 
@@ -3322,9 +3346,6 @@ msgstr "Verotunnuksen tarkistus"
 
 msgid "Token balance:"
 msgstr "Tokenin saldo:"
-
-msgid "Total members:"
-msgstr "Jäseniä yhteensä:"
 
 msgid "Total payment:"
 msgstr "Kokonaismaksu:"
@@ -3539,9 +3560,6 @@ msgstr "Monirivinen teksti"
 
 msgid "Multiple choice"
 msgstr "Monivalinta"
-
-msgid "No users found."
-msgstr "Käyttäjiä ei löytynyt."
 
 msgid "Non-residential"
 msgstr "Ei-majoituksellinen"
@@ -3791,6 +3809,10 @@ msgstr "Ulkoinen verkkosivusto"
 
 msgid "Field visibility"
 msgstr "Kentän näkyvyys"
+
+#, python-format
+msgid "Files: %(count)s"
+msgstr "Tiedostot: %(count)s"
 
 msgid "Forbidden domain"
 msgstr "Kielletty verkkotunnus"
@@ -4235,6 +4257,9 @@ msgstr "Rekisteröintitiedot"
 msgid "Relationship tags"
 msgstr "Suhdetunnisteet"
 
+msgid "Remaining amount:"
+msgstr "Jäljellä oleva summa:"
+
 msgid "Remaining credits"
 msgstr "Jäljellä olevat hyvitykset"
 
@@ -4246,6 +4271,10 @@ msgstr "Rekisteröitymispyyntö"
 
 msgid "Residence address"
 msgstr "Asuinpaikan osoite"
+
+#, python-format
+msgid "Scenes: %(count)s"
+msgstr "Kohtaukset: %(count)s"
 
 msgid "Select a language"
 msgstr "Valitse kieli"
@@ -4317,6 +4346,10 @@ msgstr "Lisäliput"
 
 msgid "All communications"
 msgstr "Kaikki viestit"
+
+#, python-format
+msgid "Answers: %(count)s"
+msgstr "Vastaukset: %(count)s"
 
 msgid "Approved character"
 msgstr "Hyväksytty hahmo"
@@ -4405,6 +4438,10 @@ msgstr "Jäsentietojen tarkistukset"
 msgid "Membership request"
 msgstr "Jäsenyyspyyntö"
 
+#, python-format
+msgid "Modules: %(count)s"
+msgstr "Moduulit: %(count)s"
+
 msgid "My pending invites"
 msgstr "Odottavat kutsuni"
 
@@ -4461,9 +4498,6 @@ msgstr "Ilmoittautuminen avoinna"
 
 msgid "Request submitted:"
 msgstr "Jätetty pyyntö:"
-
-msgid "Review all members"
-msgstr "Tarkista kaikki jäsenet"
 
 msgid "Set up quest types"
 msgstr "Määritä Quest-tyypit"
@@ -4644,6 +4678,9 @@ msgstr "Uusi kuljetuspyyntö"
 
 msgid "No abilities found."
 msgstr "Kykyjä ei löytynyt."
+
+msgid "No changes recorded"
+msgstr "Ei tallennettuja muutoksia"
 
 msgid "No characters found"
 msgstr "Hahmoja ei löytynyt"
@@ -4872,6 +4909,10 @@ msgstr "Mieltymys ei ole voimassa"
 
 msgid "Proceed with payment"
 msgstr "Jatka maksamiseen"
+
+#, python-format
+msgid "Questions: %(count)s"
+msgstr "Kysymykset: %(count)s"
 
 msgid "Registration Tickets"
 msgstr "Ilmoittautumisliput"
@@ -5307,6 +5348,10 @@ msgstr "Roolin hyväksyntä %(role)s"
 msgid "Set up payment methods"
 msgstr "Määritä maksutavat"
 
+#, python-format
+msgid "Short links: %(count)s"
+msgstr "Lyhytlinkit: %(count)s"
+
 msgid "Signup request pending"
 msgstr "Rekisteröintipyyntö odottaa käsittelyä"
 
@@ -5333,6 +5378,10 @@ msgstr "Kokeile sitä nyt demoversion avulla"
 
 msgid "give them this address"
 msgstr "anna heille tämä osoite"
+
+#, python-format
+msgid "next deadline %(date)s"
+msgstr "seuraava määräaika %(date)s"
 
 msgid "submit your vote here!"
 msgstr "lähetä äänesi täällä!"
@@ -6087,6 +6136,10 @@ msgstr "Organisaatiosi maa"
 msgid "%(credits_name)s to be used:"
 msgstr "Käytettävät %(credits_name)s:"
 
+#, python-format
+msgid "Active volunteers: %(count)s"
+msgstr "Aktiiviset vapaaehtoiset: %(count)s"
+
 msgid "Allow registration transfers"
 msgstr "Salli rekisteröintien siirrot"
 
@@ -6420,6 +6473,10 @@ msgstr "Ilmoittautumisasetukset päivitetty!"
 
 msgid "Registrations on external link"
 msgstr "Ilmoittautumiset ulkoisen linkin kautta"
+
+#, python-format
+msgid "Restorable elements: %(count)s"
+msgstr "Palautettavat kohteet: %(count)s"
 
 msgid "Select at least two abilities."
 msgstr "Valitse vähintään kaksi kykyä."
@@ -6883,6 +6940,10 @@ msgid "No activation steps are available."
 msgstr "Aktivointivaiheita ei ole saatavilla."
 
 #, python-format
+msgid "Open: %(open)s, urgent: %(urgent)s"
+msgstr "Avoinna: %(open)s, kiireelliset: %(urgent)s"
+
+#, python-format
 msgid "Option %(name)s already activated!"
 msgstr "Vaihtoehto %(name)s on jo käytössä!"
 
@@ -7123,6 +7184,10 @@ msgstr "Kysymyksiin ei ole vielä vastattu."
 
 msgid "Only really important communications"
 msgstr "Vain todella tärkeä viestintä"
+
+#, python-format
+msgid "Open: %(open)s, overdue: %(overdue)s"
+msgstr "Avoinna: %(open)s, myöhässä: %(overdue)s"
 
 #, python-format
 msgid "Option %(name)s already deactivated!"
@@ -7377,9 +7442,6 @@ msgstr "%(event)s-tapahtumaan %(user)s:n ilmoittautuminen"
 
 msgid "Transportation: fuel and highway tolls"
 msgstr "Kuljetus: polttoaine ja tienkäyttömaksut"
-
-msgid "View and edit each user's status flags"
-msgstr "Näytä ja muokkaa jokaisen käyttäjän tilamerkintöjä"
 
 msgid "You are exploring a demo organization."
 msgstr "Tutustut esittelyorganisaatioon."
@@ -7804,6 +7866,9 @@ msgstr "Alustan uusi versio on saatavilla"
 msgid "Added at the top of the main calendar page"
 msgstr "Lisätty kalenterin pääsivun yläosaan"
 
+msgid "Added at the top of the user payments page"
+msgstr "Lisätään käyttäjän maksusivun yläosaan"
+
 msgid "An event cannot be its own campaign parent"
 msgstr "Tapahtuma ei voi olla oman kampanjansa emotapahtuma"
 
@@ -7905,6 +7970,9 @@ msgstr "%(amount)s%(currency)s %(days)s päivän kuluessa"
 
 msgid "(Optional) The amount of voluntary donation"
 msgstr "(Valinnainen) Vapaaehtoisen lahjoituksen määrä"
+
+msgid "Added at the top of the event payment pages"
+msgstr "Lisätään tapahtuman maksusivujen yläosaan"
 
 msgid "An error occurred while reordering elements"
 msgstr "Elementtien uudelleenjärjestämisessä tapahtui virhe"
@@ -8832,6 +8900,9 @@ msgstr "Voit nyt määrittää organisaation omat käännökset"
 msgid "You can now perform the fiscal code validity check."
 msgstr "Voit nyt tarkistaa verotunnuksen kelpoisuuden."
 
+msgid "You have reached the maximum number of pinned pages"
+msgstr "Olet saavuttanut kiinnitettyjen sivujen enimmäismäärän"
+
 #, python-format
 msgid "Your registration for %(event)s has been cancelled."
 msgstr "Ilmoittautumisesi tapahtumaan %(event)s on peruttu."
@@ -9647,6 +9718,11 @@ msgstr "Lataa allekirjoitettu jäsenhakemuslomake (PDF tai kuva)"
 msgid "Would you like to receive updates about our upcoming events?"
 msgstr "Haluatko saada tietoa tulevista tapahtumistamme?"
 
+#, python-format
+msgid "%(count)s changes in the last %(days)s days, last on %(date)s"
+msgstr ""
+"%(count)s muutosta viimeisen %(days)s päivän aikana, viimeisin %(date)s"
+
 msgid "(Optional) Character names it was awarded to, comma-separated"
 msgstr ""
 "(Valinnainen) Hahmojen nimet, joille se on myönnetty, pilkuilla erotettuina"
@@ -9708,9 +9784,6 @@ msgstr ""
 "Viimeisten kolmen kuukauden aikana ei ole vastattu mihinkään avoimiin "
 "kysymyksiin."
 
-msgid "Note that if the cost is 0, it will be automatically assigned"
-msgstr "Huomaa, että jos hinta on 0, se määritetään automaattisesti"
-
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr ""
 "Vaihda tässä hallintanäkymien ja käyttäjälle suunnattujen sivujen välillä"
@@ -9727,6 +9800,10 @@ msgid "View the full content of an archived email sent by the system"
 msgstr ""
 "Tarkastele järjestelmän lähettämän arkistoidun sähköpostiviestin koko "
 "sisältöä"
+
+msgid "View the personal data the user shared with the organization."
+msgstr ""
+"Tarkastele lokimerkintöjä kaikista organisaatiossa suoritetuista toimista"
 
 msgid "You are the last admin: promote another member before leaving"
 msgstr ""
@@ -9747,6 +9824,9 @@ msgstr ""
 
 msgid "Added to the membership page as the paragraph for statute info"
 msgstr "Lisätty jäsenyyssivulle perussääntöä koskeva kohta"
+
+msgid "All the pages of this section, with a summary of their content"
+msgstr "Kaikki tämän osion sivut ja yhteenveto niiden sisällöstä"
 
 msgid "Assign crew roles and grant specific access to event functions"
 msgstr ""
@@ -10204,9 +10284,6 @@ msgid "Manages credits used by participants to cover the registration fee"
 msgstr ""
 "Hallitsee krediittejä, joita osallistujat käyttävät ilmoittautumismaksun "
 "kattamiseen"
-
-msgid "Members appear here once they have submitted a membership request."
-msgstr "Jäsenet näkyvät täällä, kun he ovat lähettäneet jäsenhakemuksen."
 
 #, python-format
 msgid "Next payment: %(quota)s%(currency)s, expected within %(days)s days"
@@ -11332,6 +11409,12 @@ msgstr ""
 "pysyisi pysyvänä"
 
 msgid ""
+"If enabled, the pages you use most are also shown at the top of the sidebar."
+msgstr ""
+"Jos tämä on käytössä, eniten käyttämäsi sivut näkyvät myös sivupalkin "
+"yläosassa."
+
+msgid ""
 "If selected, the sidebar shows a link to view all of a user's registrations."
 msgstr ""
 "Jos valittu, sivupalkissa näytetään linkki käyttäjän kaikkien "
@@ -11587,13 +11670,6 @@ msgid ""
 "PDF)."
 msgstr ""
 "Lataa kuva pyynnössä mainitusta henkilöllisyystodistuksesta (kuva tai PDF)."
-
-msgid ""
-"View and edit member profiles, documents, registrations, and payment "
-"history."
-msgstr ""
-"Tarkastele ja muokkaa jäsenten profiileja, asiakirjoja, ilmoittautumisia ja "
-"maksuhistoriaa."
 
 msgid ""
 "We could not find the event indicated in the url; perhaps it is one of "
@@ -12525,6 +12601,13 @@ msgstr ""
 "organisaation tapahtumaan"
 
 msgid ""
+"Review the users of the organization, their registrations, accounting and "
+"membership"
+msgstr ""
+"Tarkastele organisaation käyttäjiä, heidän ilmoittautumisiaan, kirjanpitoaan"
+" ja jäsenyyttään"
+
+msgid ""
 "Review which characters and traits have been assigned to players, grouped by"
 " faction"
 msgstr ""
@@ -12650,6 +12733,13 @@ msgid ""
 msgstr ""
 "Käyttäjä aloitti salasanan nollauksen, mutta ei saanut sitä päätökseen. Anna"
 " hänelle tämä linkki: %(url)s"
+
+msgid ""
+"Users appear here once they register to an event, have an accounting entry "
+"or a role."
+msgstr ""
+"Käyttäjät näkyvät täällä, kun he ilmoittautuvat tapahtumaan tai heillä on "
+"kirjanpitomerkintä tai rooli."
 
 msgid ""
 "An option participants choose when they register, with its own price and "
@@ -12829,6 +12919,11 @@ msgid ""
 msgstr ""
 "Maksu ei mennyt läpi. Yritä myöhemmin uudelleen tai valitse toinen "
 "maksutapa."
+
+msgid ""
+"This ability cannot be removed: the experience points it grants have already"
+" been spent"
+msgstr "Tätä kykyä ei voi poistaa: sen antamat kokemuspisteet on jo käytetty"
 
 msgid ""
 "View a full financial overview of the event, broken down by revenue, costs, "
@@ -13192,6 +13287,13 @@ msgstr ""
 "tiedoilla."
 
 msgid ""
+"Only abilities with a cost of exactly 0 are assigned automatically (negative"
+" costs are not)"
+msgstr ""
+"Vain kyvyt, joiden hinta on tasan 0, annetaan automaattisesti (negatiivisen "
+"hinnan kyvyt eivät)"
+
+msgid ""
 "Review and approve expense reimbursement requests submitted by collaborators"
 " for this event"
 msgstr ""
@@ -13477,13 +13579,6 @@ msgid ""
 msgstr ""
 "Määritä kustannusmuunnokset, jotka säätävät kykyjen hintoja "
 "ennakkoedellytysten tai hahmon ominaisuuksien perusteella"
-
-msgid ""
-"Datatable of users and their status flag values; click the edit icon to "
-"update a user's flags."
-msgstr ""
-"Käyttäjien ja heidän tilalippujensa arvojen tietotaulukko; päivitä käyttäjän"
-" liput napsauttamalla muokkauskuvaketta."
 
 msgid ""
 "Disable the system that finds the character number when a special reference "
@@ -14501,6 +14596,13 @@ msgstr ""
 "mukauttaa organisaatiosi sähköposteja ja rekisteröintisivuja."
 
 msgid ""
+"No installment is due yet: you can pay the remaining amount now, or pay each"
+" installment by its deadline."
+msgstr ""
+"Yksikään erä ei ole vielä erääntynyt: voit maksaa jäljellä olevan summan nyt"
+" tai maksaa jokaisen erän sen eräpäivään mennessä."
+
+msgid ""
 "No installment plans have been configured for this event yet. Use the button"
 " above to add an installment."
 msgstr ""
@@ -14599,6 +14701,13 @@ msgid ""
 msgstr ""
 "Täydennä ne <a href='%(url)s'>maksutapojen asetuksissa</a> tai poista "
 "maksutapa käytöstä."
+
+msgid ""
+"Review the users who shared their data with the organization: their profile,"
+" registrations and accounting."
+msgstr ""
+"Tarkastele käyttäjiä, jotka ovat jakaneet tietonsa organisaation kanssa: "
+"heidän profiilinsa, ilmoittautumisensa ja kirjanpitonsa."
 
 msgid ""
 "View the full list of competences self-assessed by this contributor, "
