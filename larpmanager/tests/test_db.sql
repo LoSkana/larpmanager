@@ -6619,6 +6619,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (11, NULL, false, '202
 <p>Then, in the edit form of each question, choose its section in the <strong>Section</strong> field: only the sections of the question''s own form are offered.</p>
 <p>In the forms filled in by the participants, the sections are shown as collapsible parts (by clicking on the header, the section questions are shown or hidden).</p>
 <p><img src="/static/tutorials/110_registration-form_10.webp" alt="Registration form section" width="947" height="616"></p>
+<p>If you deactivate the <strong>Sections</strong> feature, the sections are no longer shown and the questions follow their own order; the sections are kept, and come back when you activate the feature again.</p>
 <hr>
 <h2>Additional configurations</h2>
 <p>In <a href="/redirect/event/manage/config/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Configuration &gt; Registrations</strong></a>, you can find the following configurations:</p>

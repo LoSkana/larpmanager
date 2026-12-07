@@ -23,6 +23,7 @@ Test: Sections of the signup request and matchmaker forms.
 With the Sections feature, every form has its own sections, reached from its form page (the old Sections
 address leads to the registration ones); questions can only be placed in the sections of their own form,
 a missing mandatory answer opens its section, and deleting a section removes its questions only.
+With the feature off, saved sections are kept but not shown.
 """
 
 import re
@@ -75,6 +76,7 @@ def test_registration_request_sections(pw_page: Any) -> None:
     logout(page)
     login_orga(page, live_server)
     delete_request_section(page, live_server)
+    check_sections_hidden_without_feature(page, live_server)
 
 
 def enable_approval_process(page: Any, live_server: Any) -> None:
@@ -227,3 +229,22 @@ def delete_request_section(page: Any, live_server: Any) -> None:
     expect(page.locator("tbody tr", has_text=REGISTRATION_SECTION)).to_have_count(1)
     go_to(page, live_server, "/test/manage/form/matchmaker/")
     expect(page.locator("tbody tr", has_text=MATCHMAKER_QUESTION)).to_have_count(1)
+
+
+def check_sections_hidden_without_feature(page: Any, live_server: Any) -> None:
+    # with the Sections feature off, the saved sections are kept but not shown
+    go_to(page, live_server, "/test/manage/features/reg_que_sections/off/")
+
+    go_to(page, live_server, "/test/manage/form/request/")
+    expect(page.locator("tbody tr", has_text=QUESTION)).to_have_count(1)
+    expect(page.locator("h1 a", has_text=SECTION)).to_have_count(0)
+    expect(page.locator(".orga-buttons").get_by_role("link", name="Sections")).to_have_count(0)
+
+    go_to(page, live_server, "/test/matchmaker/")
+    expect(page.locator("a.section-link")).to_have_count(0)
+    expect(page.get_by_role("textbox", name=MATCHMAKER_QUESTION)).to_be_visible()
+
+    # turning the feature back on shows them again
+    go_to(page, live_server, "/test/manage/features/reg_que_sections/on/")
+    go_to(page, live_server, "/test/manage/form/request/")
+    expect(page.locator("h1 a", has_text=SECTION)).to_have_count(1)

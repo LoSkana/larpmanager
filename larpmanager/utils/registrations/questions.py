@@ -45,16 +45,18 @@ from larpmanager.models.writing import get_event_elements
 
 
 def get_ordered_registration_questions(context: dict, applicable: str | None = None) -> QuerySet[RegistrationQuestion]:
-    """Get registration questions ordered by section and question order.
+    """Get registration questions ordered by section and question order (question order only without Sections).
 
     Args:
-        context: View context (must contain "event")
+        context: View context (must contain "event" and "features")
         applicable: Optional RegistrationQuestionApplicable value to filter by. Unfiltered when None.
 
     """
     questions = get_event_elements(context["event"].id, RegistrationQuestion, context=context)
     if applicable is not None:
         questions = questions.filter(applicable=applicable)
+    if "reg_que_sections" not in context["features"]:
+        return questions.order_by("order")
     return questions.order_by(F("section__order").asc(nulls_first=True), "order")
 
 

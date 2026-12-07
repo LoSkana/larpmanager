@@ -22,14 +22,18 @@
     {% include "elements/table/header.html" with extra_link_url=sections_url extra_link_label=sections_label extra_link_icon="fa-solid fa-layer-group" %}
     {% define "-1" as old_section %}
     {% for el in list %}
-        {% if el.section != old_section %}
-            {% if el.section %}
+        {% define el.section as el_section %}
+        {% if not features.reg_que_sections %}
+            {% define None as el_section %}
+        {% endif %}
+        {% if el_section != old_section %}
+            {% if el_section %}
                 </table>
                 <h1>
-                    <a href="{% url 'orga_registration_sections_edit' run.get_slug typ el.section.uuid %}">{{ el.section }}</a>
+                    <a href="{% url 'orga_registration_sections_edit' run.get_slug typ el_section.uuid %}">{{ el_section }}</a>
                 </h1>
             {% endif %}
-            <table id="registration_questions_{{ el.section | slugify }}"
+            <table id="registration_questions_{{ el_section | slugify }}"
                    class="go_datatable writing row_reorder"
                    data-reorder-url="{% url 'orga_reorder_items' run.get_slug %}"
                    data-reorder-model="orga_registration_form">
@@ -56,7 +60,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    {% define el.section as old_section %}
+                    {% define el_section as old_section %}
         {% endif %}
         <tr id="{{ el.uuid }}">
             <td></td>

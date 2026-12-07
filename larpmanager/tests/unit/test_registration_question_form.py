@@ -25,6 +25,7 @@ from unittest.mock import patch
 
 import pytest
 from django import forms
+from django.core.cache import cache
 from django.http import Http404, HttpResponse
 from django.test import RequestFactory
 from django.urls import reverse
@@ -39,12 +40,14 @@ from larpmanager.forms.registration import (
     RegistrationForm,
     RequestApprovalForm,
 )
+from larpmanager.models.base import Feature
 from larpmanager.models.form import BaseQuestionType, RegistrationQuestion, RegistrationQuestionApplicable
 from larpmanager.models.registration import Registration, RegistrationSection
 from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.utils.core.copy import copy_registration
 from larpmanager.utils.edit.orga import _check_registration_type_element
 from larpmanager.utils.edit.orga_action import OrgaAction
+from larpmanager.utils.registrations.questions import get_ordered_registration_questions
 from larpmanager.views.orga import form as orga_form_views
 
 
@@ -313,6 +316,18 @@ FORM_FEATURES = [SECTIONS, "matchmaker", "debrief"]
 class TestFormSections(BaseTestCase):
     """Test that every form (registration, request, matchmaker, debrief) has its own sections."""
 
+    def setUp(self) -> None:
+        """Start from an empty cache, as cached features outlive the rolled back data."""
+        super().setUp()
+        cache.clear()
+
+    def enable_sections(self) -> None:
+        """Activate the Sections feature on the event."""
+        event = self.get_event()
+        feature, _created = Feature.objects.get_or_create(slug=SECTIONS, defaults={"name": "Sections"})
+        event.features.add(feature)
+        cache.clear()
+
     def create_section(self, name: str, applicable: str, order: int = 1) -> RegistrationSection:
         """Create a section of the given form."""
         return RegistrationSection.objects.create(
@@ -320,7 +335,7 @@ class TestFormSections(BaseTestCase):
         )
 
     def create_question(
-        self, name: str, applicable: str, section: RegistrationSection | None = None
+        self, name: str, applicable: str, section: RegistrationSection | None = None, order: int = 1
     ) -> RegistrationQuestion:
         """Create a text question of the given form."""
         return RegistrationQuestion.objects.create(
@@ -329,7 +344,7 @@ class TestFormSections(BaseTestCase):
             typ=BaseQuestionType.TEXT,
             applicable=applicable,
             section=section,
-            order=1,
+            order=order,
         )
 
     def question_context(self, applicable: str | None, features: list[str]) -> dict:
@@ -465,6 +480,7 @@ class TestFormSections(BaseTestCase):
 
     def test_player_forms_group_only_their_own_questions(self) -> None:
         """Test that each player form groups its questions into the sections of its own form."""
+        self.enable_sections()
         for applicable in FORMS:
             section = self.create_section(f"{applicable} section", applicable)
             self.create_question(f"{applicable} question", applicable, section)
@@ -480,6 +496,7 @@ class TestFormSections(BaseTestCase):
 
     def test_player_form_orders_questions_by_section(self) -> None:
         """Test that the questions of a form follow the order of their sections."""
+        self.enable_sections()
         later = self.create_section("Later", REQUEST, order=2)
         earlier = self.create_section("Earlier", REQUEST, order=1)
         self.create_question("In later", REQUEST, later)
@@ -489,6 +506,42 @@ class TestFormSections(BaseTestCase):
         names = [question["name"] for question in get_cached_registration_questions(self.get_event().id, REQUEST)]
 
         self.assertEqual(names, ["Free", "In earlier", "In later"])
+
+    def test_sections_left_out_without_the_feature(self) -> None:
+        """Test that with the Sections feature off every form shows its questions without sections, by their order."""
+        for applicable in FORMS:
+            section = self.create_section(f"{applicable} section", applicable)
+            self.create_question(f"{applicable} in section", applicable, section, order=10)
+            self.create_question(f"{applicable} free", applicable, order=20)
+
+        def names(applicable: str) -> list[str]:
+            questions = get_cached_registration_questions(self.get_event().id, applicable)
+            return [question["name"] for question in questions if question["name"].startswith(applicable)]
+
+        for applicable in FORMS:
+            with self.subTest(applicable=applicable, sections=False):
+                form = self.player_form(applicable, ["matchmaker", "debrief"])
+                self.assertEqual((form.sections, form.section_descriptions), ({}, {}))
+                self.assertEqual(names(applicable), [f"{applicable} in section", f"{applicable} free"])
+
+        self.enable_sections()
+        for applicable in FORMS:
+            with self.subTest(applicable=applicable, sections=True):
+                form = self.player_form(applicable, FORM_FEATURES)
+                self.assertEqual(list(form.sections.values()), [f"{applicable} section"])
+                self.assertEqual(names(applicable), [f"{applicable} free", f"{applicable} in section"])
+
+    def test_organizer_lists_follow_sections_only_with_the_feature(self) -> None:
+        """Test that the organizer lists order the questions by section only with the Sections feature on."""
+        section = self.create_section("Logistics", REQUEST)
+        self.create_question("In section", REQUEST, section, order=10)
+        self.create_question("Free", REQUEST, order=20)
+
+        for features, expected in (([SECTIONS], ["Free", "In section"]), ([], ["In section", "Free"])):
+            with self.subTest(features=features):
+                context = {"event": self.get_event(), "features": features}
+                questions = get_ordered_registration_questions(context, applicable=REQUEST)
+                self.assertEqual([question.name for question in questions], expected)
 
     def test_request_form_mandatory_includes_confirmation(self) -> None:
         """Test that the request form checks its confirmation checkbox together with the mandatory questions."""
