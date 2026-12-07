@@ -28,7 +28,7 @@ from django.contrib.auth.models import User
 from django.utils import timezone
 
 from larpmanager.models.accounting import AccountingItemPayment, PaymentInvoice
-from larpmanager.models.association import Association
+from larpmanager.models.association import Association, AssociationConfig
 from larpmanager.models.base import Feature
 from larpmanager.models.event import Event, Run
 from larpmanager.models.larpmanager import LarpManagerDemoType
@@ -37,6 +37,7 @@ from larpmanager.models.miscellanea import EmailContent
 from larpmanager.models.registration import Registration, RegistrationTicket
 from larpmanager.models.writing import Character, Faction, Relationship
 from larpmanager.tests.unit.base import BaseTestCase
+from larpmanager.utils.larpmanager.versions import LATEST_AVAILABLE_VERSION
 from larpmanager.utils.services.demo import clone_association
 
 
@@ -165,6 +166,17 @@ class TestCloneAssociation(BaseTestCase):
             clone = clone_association(self.demo_type, "test-clone-features", self.template.skin_id)
 
         assert feature.pk in set(clone.features.values_list("pk", flat=True))
+
+    def test_clone_uses_latest_version(self) -> None:
+        """Clone always uses the latest interface version, whatever the template's version is."""
+        AssociationConfig.objects.filter(association=self.template, name="version").update(value="16")
+        AssociationConfig.objects.create(association=self.template, name="other_config", value="kept")
+
+        clone = clone_association(self.demo_type, "test-clone-version", self.template.skin_id)
+
+        clone_configs = dict(AssociationConfig.objects.filter(association=clone).values_list("name", "value"))
+        assert clone_configs["version"] == str(LATEST_AVAILABLE_VERSION)
+        assert clone_configs["other_config"] == "kept"
 
     def test_clone_without_run_dates(self) -> None:
         """Cloning a template without dated runs applies no date shift."""

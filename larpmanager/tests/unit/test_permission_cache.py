@@ -20,11 +20,14 @@
 
 """Tests for the association permission feature cache"""
 
+from unittest.mock import patch
+
 from django.core.cache import cache
 
 from larpmanager.cache.permission import (
     association_permission_feature_key,
     get_association_permission_feature,
+    get_cache_index_permission,
 )
 from larpmanager.models.access import AssociationPermission, PermissionModule
 from larpmanager.models.base import Feature, FeatureModule
@@ -83,3 +86,20 @@ class TestAssociationPermissionCache(BaseTestCase):
         permission.save()
 
         assert cache.get(association_permission_feature_key(permission.slug)) is None
+
+    def test_index_drops_permission_without_url(self) -> None:
+        """A permission whose slug is not a URL name is left out of the index and reported to admins."""
+        self._create_permission("exe_no_such_view", placeholder=False)
+        valid = AssociationPermission.objects.get(slug="exe_no_such_view")
+        valid.pk = None
+        valid.slug = "exe_roles"
+        valid.save()
+        cache.clear()
+
+        with patch("larpmanager.utils.larpmanager.tasks.notify_admins") as notify:
+            slugs = [permission["slug"] for permission in get_cache_index_permission("association")]
+
+        assert "exe_no_such_view" not in slugs
+        assert "exe_roles" in slugs
+        notify.assert_called_once()
+        assert "exe_no_such_view" in notify.call_args.args[1]
