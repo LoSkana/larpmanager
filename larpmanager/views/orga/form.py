@@ -253,9 +253,11 @@ def orga_registration_form(request: HttpRequest, event_slug: str, registration_t
     context["download"] = 1
 
     # Fetch ordered registration questions with their options, scoped to the current form type
-    context["list"] = get_ordered_registration_questions(
-        context, applicable=context["registration_typ"]
-    ).prefetch_related(Prefetch("options", queryset=RegistrationOption.objects.order_by("order")))
+    context["list"] = (
+        get_ordered_registration_questions(context, applicable=context["registration_typ"])
+        .select_related("section")
+        .prefetch_related(Prefetch("options", queryset=RegistrationOption.objects.order_by("order")))
+    )
 
     return render(request, "larpmanager/orga/registration/form.html", context)
 

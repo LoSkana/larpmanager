@@ -22,8 +22,9 @@
     {% include "elements/table/header.html" with extra_link_url=sections_url extra_link_label=sections_label extra_link_icon="fa-solid fa-layer-group" %}
     {% define "-1" as old_section %}
     {% for el in list %}
-        {% define el.section as el_section %}
-        {% if not features.reg_que_sections %}
+        {% if features.reg_que_sections %}
+            {% define el.section as el_section %}
+        {% else %}
             {% define None as el_section %}
         {% endif %}
         {% if el_section != old_section %}
