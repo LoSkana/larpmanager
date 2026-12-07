@@ -4254,6 +4254,9 @@ msgstr "Informazioni sulla registrazione"
 msgid "Relationship tags"
 msgstr "Tag delle relazioni"
 
+msgid "Remaining amount:"
+msgstr "Importo rimanente:"
+
 msgid "Remaining credits"
 msgstr "Crediti rimanenti"
 
@@ -9847,9 +9850,6 @@ msgstr ""
 "Negli ultimi 3 mesi non è stata data risposta a nessuna delle domande in "
 "sospeso."
 
-msgid "Note that if the cost is 0, it will be automatically assigned"
-msgstr "Nota che se il costo è 0, verrà assegnato automaticamente"
-
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr "Passa dal backend amministrativo alle pagine utente"
 
@@ -13177,6 +13177,13 @@ msgstr ""
 "metodo di pagamento."
 
 msgid ""
+"This ability cannot be removed: the experience points it grants have already"
+" been spent"
+msgstr ""
+"Non puoi rimuovere questa abilità: i punti esperienza che concede sono già "
+"stati spesi"
+
+msgid ""
 "View a full financial overview of the event, broken down by revenue, costs, "
 "and balance"
 msgstr ""
@@ -13551,6 +13558,13 @@ msgid ""
 msgstr ""
 "Nota che gli elementi esistenti con lo stesso nome saranno sovrascritti con "
 "i dati caricati."
+
+msgid ""
+"Only abilities with a cost of exactly 0 are assigned automatically (negative"
+" costs are not)"
+msgstr ""
+"Solo le abilità con un costo esattamente pari a 0 vengono assegnate "
+"automaticamente (quelle con costo negativo no)"
 
 msgid ""
 "Review and approve expense reimbursement requests submitted by collaborators"
@@ -14868,6 +14882,13 @@ msgstr ""
 "Non sono ancora stati definiti testi personalizzati. Aggiungi un testo per "
 "personalizzare le e-mail e le pagine di registrazione della tua "
 "organizzazione."
+
+msgid ""
+"No installment is due yet: you can pay the remaining amount now, or pay each"
+" installment by its deadline."
+msgstr ""
+"Nessuna rata è ancora in scadenza: puoi pagare subito l'importo rimanente, "
+"oppure pagare ogni rata entro la sua scadenza."
 
 msgid ""
 "No installment plans have been configured for this event yet. Use the button"

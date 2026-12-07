@@ -4254,6 +4254,9 @@ msgstr "Informasjon om registrering"
 msgid "Relationship tags"
 msgstr "Relasjonstagger"
 
+msgid "Remaining amount:"
+msgstr "Restbeløp:"
+
 msgid "Remaining credits"
 msgstr "Gjenværende kreditter"
 
@@ -9776,9 +9779,6 @@ msgstr ""
 msgid "No pending questions have been answered in the last 3 months."
 msgstr "Ingen ventende spørsmål har blitt besvart de siste tre månedene."
 
-msgid "Note that if the cost is 0, it will be automatically assigned"
-msgstr "Merk at hvis kostnaden er 0, vil den automatisk bli tildelt"
-
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr "Veksle mellom administrative backend-sider og offentlige sider"
 
@@ -12917,6 +12917,12 @@ msgstr ""
 "betalingsmåte."
 
 msgid ""
+"This ability cannot be removed: the experience points it grants have already"
+" been spent"
+msgstr ""
+"Denne evnen kan ikke fjernes: erfaringspoengene den gir, er allerede brukt"
+
+msgid ""
 "View a full financial overview of the event, broken down by revenue, costs, "
 "and balance"
 msgstr ""
@@ -13288,6 +13294,13 @@ msgid ""
 msgstr ""
 "Merk at eksisterende elementer med samme navn vil bli overskrevet med de "
 "opplastede dataene."
+
+msgid ""
+"Only abilities with a cost of exactly 0 are assigned automatically (negative"
+" costs are not)"
+msgstr ""
+"Bare evner med en kostnad på nøyaktig 0 tildeles automatisk (negative "
+"kostnader gjør ikke det)"
 
 msgid ""
 "Review and approve expense reimbursement requests submitted by collaborators"
@@ -14605,6 +14618,13 @@ msgid ""
 msgstr ""
 "Det er foreløpig ikke definert noen egendefinerte tekster. Legg til en tekst"
 " for å tilpasse e-poster og registreringssider for din organisasjon."
+
+msgid ""
+"No installment is due yet: you can pay the remaining amount now, or pay each"
+" installment by its deadline."
+msgstr ""
+"Ingen avdrag har forfalt ennå: du kan betale restbeløpet nå, eller betale "
+"hvert avdrag innen fristen."
 
 msgid ""
 "No installment plans have been configured for this event yet. Use the button"

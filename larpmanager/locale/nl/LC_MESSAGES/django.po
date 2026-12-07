@@ -4254,6 +4254,9 @@ msgstr "Registratie info"
 msgid "Relationship tags"
 msgstr "Relatietags"
 
+msgid "Remaining amount:"
+msgstr "Resterend bedrag:"
+
 msgid "Remaining credits"
 msgstr "Resterende credits"
 
@@ -9834,9 +9837,6 @@ msgstr ""
 msgid "No pending questions have been answered in the last 3 months."
 msgstr "Er zijn de afgelopen 3 maanden geen openstaande vragen beantwoord."
 
-msgid "Note that if the cost is 0, it will be automatically assigned"
-msgstr "Merk op dat als de kosten 0 zijn, gebeurt de toewijzing automatisch"
-
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr "Schakel tussen de administratieve backend en openbare pagina's"
 
@@ -13171,6 +13171,13 @@ msgstr ""
 "betaalmethode."
 
 msgid ""
+"This ability cannot be removed: the experience points it grants have already"
+" been spent"
+msgstr ""
+"Deze vaardigheid kan niet worden verwijderd: de ervaringspunten die ze "
+"oplevert zijn al uitgegeven"
+
+msgid ""
 "View a full financial overview of the event, broken down by revenue, costs, "
 "and balance"
 msgstr ""
@@ -13545,6 +13552,13 @@ msgid ""
 msgstr ""
 "Merk op dat bestaande elementen met dezelfde naam worden overschreven met de"
 " geüploade gegevens."
+
+msgid ""
+"Only abilities with a cost of exactly 0 are assigned automatically (negative"
+" costs are not)"
+msgstr ""
+"Alleen vaardigheden met kosten van precies 0 worden automatisch toegewezen "
+"(negatieve kosten niet)"
 
 msgid ""
 "Review and approve expense reimbursement requests submitted by collaborators"
@@ -14862,6 +14876,13 @@ msgid ""
 msgstr ""
 "Er zijn nog geen aangepaste teksten gedefinieerd. Voeg een tekst toe om "
 "e-mails en registratiepagina’s aan te passen voor je organisatie."
+
+msgid ""
+"No installment is due yet: you can pay the remaining amount now, or pay each"
+" installment by its deadline."
+msgstr ""
+"Er is nog geen termijn verschuldigd: je kunt het resterende bedrag nu "
+"betalen, of elke termijn uiterlijk op de vervaldatum betalen."
 
 msgid ""
 "No installment plans have been configured for this event yet. Use the button"

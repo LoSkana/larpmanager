@@ -4254,6 +4254,9 @@ msgstr "Informações de registo"
 msgid "Relationship tags"
 msgstr "Etiquetas de relações"
 
+msgid "Remaining amount:"
+msgstr "Valor restante:"
+
 msgid "Remaining credits"
 msgstr "Créditos restantes"
 
@@ -9779,9 +9782,6 @@ msgstr "Ainda não foram definidas competências. Adiciona uma para começar."
 msgid "No pending questions have been answered in the last 3 months."
 msgstr "Nenhuma pergunta pendente foi respondida nos últimos 3 meses."
 
-msgid "Note that if the cost is 0, it will be automatically assigned"
-msgstr "Nota que, se o custo for 0, será atribuída automaticamente"
-
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr "Alterna entre o backoffice administrativo e as páginas públicas"
 
@@ -13027,6 +13027,13 @@ msgstr ""
 "método de pagamento."
 
 msgid ""
+"This ability cannot be removed: the experience points it grants have already"
+" been spent"
+msgstr ""
+"Esta habilidade não pode ser removida: os pontos de experiência que concede "
+"já foram gastos"
+
+msgid ""
 "View a full financial overview of the event, broken down by revenue, costs, "
 "and balance"
 msgstr ""
@@ -13399,6 +13406,13 @@ msgid ""
 msgstr ""
 "Tem em conta que os elementos existentes com o mesmo nome serão substituídos"
 " pelos dados carregados."
+
+msgid ""
+"Only abilities with a cost of exactly 0 are assigned automatically (negative"
+" costs are not)"
+msgstr ""
+"Só as habilidades com custo exatamente 0 são atribuídas automaticamente (as "
+"de custo negativo não)"
 
 msgid ""
 "Review and approve expense reimbursement requests submitted by collaborators"
@@ -14716,6 +14730,13 @@ msgid ""
 msgstr ""
 "Ainda não há textos personalizados definidos. Adiciona um texto para "
 "personalizar e-mails e páginas de inscrição da tua organização."
+
+msgid ""
+"No installment is due yet: you can pay the remaining amount now, or pay each"
+" installment by its deadline."
+msgstr ""
+"Ainda não há nenhuma prestação vencida: podes pagar já o valor restante ou "
+"pagar cada prestação até ao respetivo prazo."
 
 msgid ""
 "No installment plans have been configured for this event yet. Use the button"

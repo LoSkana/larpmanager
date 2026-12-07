@@ -1182,7 +1182,7 @@
       <ul>
       <li><strong>Name</strong>: Name of the ability;</li>
       <li><strong>Type</strong>: The associated ability type;</li>
-      <li><strong>Cost</strong>: XP cost to acquire the ability (If the cost is 0, the ability is automatically given to the characters).</li>
+      <li><strong>Cost</strong>: XP cost to acquire the ability (only abilities with a cost of exactly 0 are automatically given to the characters; a negative cost is not).</li>
       <li><strong>Description</strong>: Explanation of what the ability does;</li>
       <li><strong>Visible: </strong>If the ability is visible to all characters to be obtained. If not, you can choose a list of characters that will have access to it.</li>
       <li><strong>Pre-requisites:</strong> List of other abilities that a character is required to have for this ability to be available;</li>

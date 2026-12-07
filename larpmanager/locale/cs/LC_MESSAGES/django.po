@@ -4254,6 +4254,9 @@ msgstr "Informace o registraci"
 msgid "Relationship tags"
 msgstr "Štítky vztahů"
 
+msgid "Remaining amount:"
+msgstr "Zbývající částka:"
+
 msgid "Remaining credits"
 msgstr "Zbývající kredity"
 
@@ -9746,9 +9749,6 @@ msgstr ""
 msgid "No pending questions have been answered in the last 3 months."
 msgstr "Za poslední 3 měsíce nebyla zodpovězena žádná z otevřených otázek."
 
-msgid "Note that if the cost is 0, it will be automatically assigned"
-msgstr "Všimni si, že pokud je cena 0, položka bude automaticky přiřazena."
-
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr "Přepínání mezi správou backendu a veřejnými stránkami"
 
@@ -12722,6 +12722,13 @@ msgstr ""
 "platby."
 
 msgid ""
+"This ability cannot be removed: the experience points it grants have already"
+" been spent"
+msgstr ""
+"Tuto schopnost nemůžeš odebrat: zkušenostní body, které poskytuje, už byly "
+"utraceny"
+
+msgid ""
 "View a full financial overview of the event, broken down by revenue, costs, "
 "and balance"
 msgstr ""
@@ -13092,6 +13099,13 @@ msgid ""
 msgstr ""
 "Všimni si, že existující prvky se stejným názvem budou přepsány nahranými "
 "daty."
+
+msgid ""
+"Only abilities with a cost of exactly 0 are assigned automatically (negative"
+" costs are not)"
+msgstr ""
+"Automaticky se přiřazují jen schopnosti s cenou přesně 0 (se zápornou cenou "
+"ne)"
 
 msgid ""
 "Review and approve expense reimbursement requests submitted by collaborators"
@@ -14397,6 +14411,13 @@ msgid ""
 msgstr ""
 "Zatím nebyly definovány žádné vlastní texty. Přidej text a přizpůsob tak "
 "e-maily a registrační stránky pro svou organizaci."
+
+msgid ""
+"No installment is due yet: you can pay the remaining amount now, or pay each"
+" installment by its deadline."
+msgstr ""
+"Zatím není splatná žádná splátka: zbývající částku můžeš zaplatit hned, nebo"
+" zaplatit každou splátku do jejího termínu."
 
 msgid ""
 "No installment plans have been configured for this event yet. Use the button"

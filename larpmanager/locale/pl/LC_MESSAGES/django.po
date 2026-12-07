@@ -4254,6 +4254,9 @@ msgstr "Informacje o rejestracji"
 msgid "Relationship tags"
 msgstr "Tagi relacji"
 
+msgid "Remaining amount:"
+msgstr "Pozostała kwota:"
+
 msgid "Remaining credits"
 msgstr "Pozostałe kredyty"
 
@@ -9808,9 +9811,6 @@ msgstr ""
 "W ciągu ostatnich 3 miesięcy nie udzielono odpowiedzi na żadne pytania "
 "oczekujące."
 
-msgid "Note that if the cost is 0, it will be automatically assigned"
-msgstr "Pamiętaj, że jeśli koszt wynosi 0, zostanie automatycznie przypisany"
-
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr "Przełączanie między zapleczem administracyjnym a stronami publicznymi"
 
@@ -12989,6 +12989,13 @@ msgstr ""
 " metodę płatności."
 
 msgid ""
+"This ability cannot be removed: the experience points it grants have already"
+" been spent"
+msgstr ""
+"Nie możesz usunąć tej umiejętności: punkty doświadczenia, które daje, "
+"zostały już wydane"
+
+msgid ""
 "View a full financial overview of the event, broken down by revenue, costs, "
 "and balance"
 msgstr ""
@@ -13361,6 +13368,13 @@ msgid ""
 msgstr ""
 "Pamiętaj, że istniejące elementy o tej samej nazwie zostaną nadpisane "
 "przesłanymi danymi."
+
+msgid ""
+"Only abilities with a cost of exactly 0 are assigned automatically (negative"
+" costs are not)"
+msgstr ""
+"Automatycznie przypisywane są tylko umiejętności o koszcie dokładnie 0 (te o"
+" koszcie ujemnym nie)"
 
 msgid ""
 "Review and approve expense reimbursement requests submitted by collaborators"
@@ -14679,6 +14693,13 @@ msgstr ""
 "Nie zdefiniowano jeszcze żadnych tekstów niestandardowych. Dodaj tekst, żeby"
 " dostosować wiadomości e-mail i strony rejestracji do potrzeb swojej "
 "organizacji."
+
+msgid ""
+"No installment is due yet: you can pay the remaining amount now, or pay each"
+" installment by its deadline."
+msgstr ""
+"Żadna rata nie jest jeszcze wymagalna: możesz zapłacić pozostałą kwotę teraz"
+" albo opłacać każdą ratę w jej terminie."
 
 msgid ""
 "No installment plans have been configured for this event yet. Use the button"
