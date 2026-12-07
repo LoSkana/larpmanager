@@ -4254,6 +4254,9 @@ msgstr "Información de inscripción"
 msgid "Relationship tags"
 msgstr "Etiquetas de relaciones"
 
+msgid "Remaining amount:"
+msgstr "Importe restante:"
+
 msgid "Remaining credits"
 msgstr "Créditos restantes"
 
@@ -9848,9 +9851,6 @@ msgid "No pending questions have been answered in the last 3 months."
 msgstr ""
 "No se ha respondido a ninguna pregunta pendiente en los últimos 3 meses."
 
-msgid "Note that if the cost is 0, it will be automatically assigned"
-msgstr "Ten en cuenta que si el coste es 0, se asignará automáticamente"
-
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr "Alternar entre el backend administrativo y las páginas públicas"
 
@@ -13156,6 +13156,13 @@ msgstr ""
 "método de pago."
 
 msgid ""
+"This ability cannot be removed: the experience points it grants have already"
+" been spent"
+msgstr ""
+"No puedes quitar esta habilidad: ya se han gastado los puntos de experiencia"
+" que otorga"
+
+msgid ""
 "View a full financial overview of the event, broken down by revenue, costs, "
 "and balance"
 msgstr ""
@@ -13530,6 +13537,13 @@ msgid ""
 msgstr ""
 "Ten en cuenta que los elementos existentes con el mismo nombre se "
 "sobrescribirán con los datos cargados."
+
+msgid ""
+"Only abilities with a cost of exactly 0 are assigned automatically (negative"
+" costs are not)"
+msgstr ""
+"Solo las habilidades con un coste exactamente de 0 se asignan "
+"automáticamente (las de coste negativo no)"
 
 msgid ""
 "Review and approve expense reimbursement requests submitted by collaborators"
@@ -14847,6 +14861,13 @@ msgid ""
 msgstr ""
 "Aún no hay textos personalizados definidos. Añade un texto para personalizar"
 " los correos electrónicos y las páginas de registro de tu organización."
+
+msgid ""
+"No installment is due yet: you can pay the remaining amount now, or pay each"
+" installment by its deadline."
+msgstr ""
+"Todavía no vence ninguna cuota: puedes pagar ahora el importe restante o "
+"pagar cada cuota antes de su fecha límite."
 
 msgid ""
 "No installment plans have been configured for this event yet. Use the button"

@@ -4670,7 +4670,9 @@ msgstr ""
 msgid "Optional template associated with this ability."
 msgstr ""
 
-msgid "Note that if the cost is 0, it will be automatically assigned"
+msgid ""
+"Only abilities with a cost of exactly 0 are assigned automatically (negative "
+"costs are not)"
 msgstr ""
 
 msgid ""
@@ -9268,7 +9270,18 @@ msgstr ""
 msgid "We ask you to pay the amount requested for the next instalment:"
 msgstr ""
 
+msgid ""
+"No installment is due yet: you can pay the remaining amount now, or pay each "
+"installment by its deadline."
+msgstr ""
+
+msgid "Remaining amount:"
+msgstr ""
+
 msgid "We ask you to pay the remaining amount:"
+msgstr ""
+
+msgid "Installment"
 msgstr ""
 
 msgid "Would you like to pay a different amount?"
@@ -10358,9 +10371,6 @@ msgid "%(name)s form"
 msgstr ""
 
 msgid "Installments"
-msgstr ""
-
-msgid "Installment"
 msgstr ""
 
 msgid "Deadline (days)"
@@ -14566,6 +14576,11 @@ msgstr ""
 
 msgid ""
 "Character inventory is not enabled for this event: contact the organizers"
+msgstr ""
+
+msgid ""
+"This ability cannot be removed: the experience points it grants have already "
+"been spent"
 msgstr ""
 
 msgid "Ability removed!"

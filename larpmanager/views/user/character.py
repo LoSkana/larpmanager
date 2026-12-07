@@ -108,6 +108,7 @@ from larpmanager.utils.services.experience import (
     build_exp_avail_by_system_from_addit,
     build_exp_context,
     calculate_character_experience_points,
+    compute_exp_avail_by_system,
     get_ability_exclusive_labels,
     get_available_ability_exp,
     get_character_calls,
@@ -1288,15 +1289,31 @@ def character_abilities_del(request: HttpRequest, event_slug: str, character_uui
         msg = "ability out of undo window"
         raise Http404(msg)
 
+    redirect_url = reverse(
+        "character_abilities",
+        kwargs={"event_slug": context["run"].get_slug(), "character_uuid": context["character"].uuid},
+    )
+
     with transaction.atomic():
+        char = Character.objects.select_for_update().get(pk=context["character"].pk)
+        exp_avail_before = compute_exp_avail_by_system(char)
         with experience_recalc_deferred():
-            remove_char_ability(context["character"], context["ability"].id)
-        calculate_character_experience_points(context["character"])
+            remove_char_ability(char, context["ability"].id)
+            exp_avail_after = compute_exp_avail_by_system(char)
+            # Refuse removals (e.g. of negative-cost abilities) that would leave EXP already spent uncovered
+            if any(
+                avail < 0 and avail < exp_avail_before.get(system_id, 0) for system_id, avail in exp_avail_after.items()
+            ):
+                transaction.set_rollback(True)
+                messages.error(
+                    request,
+                    _("This ability cannot be removed: the experience points it grants have already been spent"),
+                )
+                return redirect(redirect_url)
+        calculate_character_experience_points(char)
 
     messages.success(request, _("Ability removed!"))
-    return redirect(
-        "character_abilities", event_slug=context["run"].get_slug(), character_uuid=context["character"].uuid
-    )
+    return redirect(redirect_url)
 
 
 def _save_character_abilities(context: dict, request: HttpRequest) -> None:

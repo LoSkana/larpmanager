@@ -116,7 +116,10 @@ class AbilityExp(UuidMixin, OrderMixin, BaseConceptModel):
         help_text=_("Optional template associated with this ability."),
     )
 
-    cost = models.IntegerField(default=0, help_text=_("Note that if the cost is 0, it will be automatically assigned"))
+    cost = models.IntegerField(
+        default=0,
+        help_text=_("Only abilities with a cost of exactly 0 are assigned automatically (negative costs are not)"),
+    )
 
     descr = HTMLField(max_length=5000, blank=True, null=True, verbose_name=_("Description"))
 
@@ -256,7 +259,10 @@ class ModifierExp(UuidMixin, OrderMixin, BaseConceptModel):
 
     abilities = models.ManyToManyField(AbilityExp, related_name="modifiers_abilities", blank=True)
 
-    cost = models.IntegerField(default=0, help_text=_("Note that if the cost is 0, it will be automatically assigned"))
+    cost = models.IntegerField(
+        default=0,
+        help_text=_("Only abilities with a cost of exactly 0 are assigned automatically (negative costs are not)"),
+    )
 
     prerequisites = models.ManyToManyField(
         AbilityExp,

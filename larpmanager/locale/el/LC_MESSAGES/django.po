@@ -4254,6 +4254,9 @@ msgstr "Στοιχεία εγγραφής"
 msgid "Relationship tags"
 msgstr "Ετικέτες σχέσεων"
 
+msgid "Remaining amount:"
+msgstr "Υπόλοιπο ποσό:"
+
 msgid "Remaining credits"
 msgstr "Υπόλοιπα credits"
 
@@ -9892,9 +9895,6 @@ msgstr "Δεν έχουν οριστεί ακόμη ικανότητες. Πρό
 msgid "No pending questions have been answered in the last 3 months."
 msgstr "Δεν έχουν απαντηθεί εκκρεμείς ερωτήσεις τους τελευταίους 3 μήνες."
 
-msgid "Note that if the cost is 0, it will be automatically assigned"
-msgstr "Σημείωσε ότι αν το κόστος είναι 0, θα ανατεθεί αυτόματα"
-
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr ""
 "Εναλλαγή μεταξύ του διαχειριστικού περιβάλλοντος και των δημόσιων σελίδων"
@@ -13283,6 +13283,13 @@ msgstr ""
 "πληρωμής."
 
 msgid ""
+"This ability cannot be removed: the experience points it grants have already"
+" been spent"
+msgstr ""
+"Αυτή η ικανότητα δεν μπορεί να αφαιρεθεί: οι πόντοι εμπειρίας που δίνει "
+"έχουν ήδη ξοδευτεί"
+
+msgid ""
 "View a full financial overview of the event, broken down by revenue, costs, "
 "and balance"
 msgstr ""
@@ -13657,6 +13664,13 @@ msgid ""
 msgstr ""
 "Σημείωσε ότι τα υπάρχοντα στοιχεία με το ίδιο όνομα θα αντικατασταθούν από "
 "τα ανεβασμένα δεδομένα."
+
+msgid ""
+"Only abilities with a cost of exactly 0 are assigned automatically (negative"
+" costs are not)"
+msgstr ""
+"Μόνο οι ικανότητες με κόστος ακριβώς 0 ανατίθενται αυτόματα (όχι αυτές με "
+"αρνητικό κόστος)"
 
 msgid ""
 "Review and approve expense reimbursement requests submitted by collaborators"
@@ -14973,6 +14987,13 @@ msgid ""
 msgstr ""
 "Δεν έχουν οριστεί ακόμη προσαρμοσμένα κείμενα. Πρόσθεσε ένα κείμενο για να "
 "προσαρμόσεις τα email και τις σελίδες εγγραφής του οργανισμού σου."
+
+msgid ""
+"No installment is due yet: you can pay the remaining amount now, or pay each"
+" installment by its deadline."
+msgstr ""
+"Καμία δόση δεν είναι ακόμα πληρωτέα: μπορείς να πληρώσεις το υπόλοιπο ποσό "
+"τώρα ή να πληρώσεις κάθε δόση μέχρι την προθεσμία της."
 
 msgid ""
 "No installment plans have been configured for this event yet. Use the button"

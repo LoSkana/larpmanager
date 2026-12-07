@@ -4254,6 +4254,9 @@ msgstr "Infos zur Anmeldung"
 msgid "Relationship tags"
 msgstr "Beziehungs-Tags"
 
+msgid "Remaining amount:"
+msgstr "Restbetrag:"
+
 msgid "Remaining credits"
 msgstr "Verbleibendes Guthaben"
 
@@ -9886,9 +9889,6 @@ msgstr ""
 msgid "No pending questions have been answered in the last 3 months."
 msgstr "In den letzten drei Monaten wurden keine offenen Fragen beantwortet."
 
-msgid "Note that if the cost is 0, it will be automatically assigned"
-msgstr "Beachte: Wenn die Kosten 0 betragen, wird es automatisch zugewiesen"
-
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr "Wechsle zwischen administrativen Backend- und öffentlichen Seiten"
 
@@ -13307,6 +13307,13 @@ msgstr ""
 "wähle eine andere Zahlungsmethode."
 
 msgid ""
+"This ability cannot be removed: the experience points it grants have already"
+" been spent"
+msgstr ""
+"Diese Fähigkeit kann nicht entfernt werden: Die Erfahrungspunkte, die sie "
+"gewährt, wurden bereits ausgegeben"
+
+msgid ""
 "View a full financial overview of the event, broken down by revenue, costs, "
 "and balance"
 msgstr ""
@@ -13681,6 +13688,13 @@ msgid ""
 msgstr ""
 "Beachte, dass bestehende Elemente mit demselben Namen mit den hochgeladenen "
 "Daten überschrieben werden."
+
+msgid ""
+"Only abilities with a cost of exactly 0 are assigned automatically (negative"
+" costs are not)"
+msgstr ""
+"Nur Fähigkeiten mit Kosten von genau 0 werden automatisch zugewiesen "
+"(negative Kosten nicht)"
 
 msgid ""
 "Review and approve expense reimbursement requests submitted by collaborators"
@@ -15006,6 +15020,13 @@ msgstr ""
 "Es wurden noch keine benutzerdefinierten Texte festgelegt. Füge einen Text "
 "hinzu, um E-Mails und Registrierungsseiten für deine Organisation "
 "anzupassen."
+
+msgid ""
+"No installment is due yet: you can pay the remaining amount now, or pay each"
+" installment by its deadline."
+msgstr ""
+"Noch ist keine Rate fällig: Du kannst den Restbetrag jetzt bezahlen oder "
+"jede Rate bis zu ihrer Frist bezahlen."
 
 msgid ""
 "No installment plans have been configured for this event yet. Use the button"
