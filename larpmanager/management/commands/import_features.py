@@ -29,11 +29,13 @@ from django.core.exceptions import FieldDoesNotExist
 from django.core.management.base import BaseCommand
 from django.db import connection, transaction
 from django.db.models import ForeignKey, ManyToManyField
+from safedelete.config import HARD_DELETE
 
+from larpmanager.cache.permission import clear_index_permission_cache
 from larpmanager.management.commands.utils import check_virtualenv
 
 # Fixtures whose yaml is the full content of the table
-PRUNED_FIXTURES = {"tutorial"}
+PRUNED_FIXTURES = {"association_permission", "event_permission", "tutorial"}
 
 
 class Command(BaseCommand):
@@ -100,7 +102,8 @@ class Command(BaseCommand):
 
             # Fixtures that own the whole table: remove rows no longer in the fixture
             if fixture in PRUNED_FIXTURES and data:
-                Model.objects.exclude(slug__in=imported_slugs).delete()
+                # Hard delete, a soft-deleted row would keep its unique slug and block a later reimport
+                Model.objects.exclude(slug__in=imported_slugs).delete(force_policy=HARD_DELETE)
 
             # Second pass: set M2M fields after all instances are created
             for model_class, model_label, instance, m2m_fields in deferred_m2m:
@@ -109,6 +112,10 @@ class Command(BaseCommand):
 
         # Reset sequences after importing to prevent duplicate key violations
         self.reset_sequences(models_to_reset)
+
+        # Bulk deletes do not fire the signals that clear the permission index
+        clear_index_permission_cache("association")
+        clear_index_permission_cache("event")
 
     @staticmethod
     def set_m2m(model: type, field_name: str, instance: object, model_label: str, values: list[int | str]) -> None:

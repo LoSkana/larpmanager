@@ -24,6 +24,7 @@ import logging
 from django.conf import settings as conf_settings
 from django.core.cache import cache
 from django.core.exceptions import ObjectDoesNotExist
+from django.urls import get_resolver
 
 from larpmanager.models.access import AssociationPermission, EventPermission
 
@@ -228,10 +229,30 @@ def update_index_permission(permission_type: str) -> list[dict]:
         "module__slug",
     )
 
+    permission_data = _drop_unresolvable_permissions(list(permission_data), permission_type)
+
     # Cache result with 1-day timeout
     cache.set(index_permission_key(permission_type), permission_data, timeout=conf_settings.CACHE_TIMEOUT_1_DAY)
 
     return permission_data
+
+
+def _drop_unresolvable_permissions(permission_data: list[dict], permission_type: str) -> list[dict]:
+    """Remove permissions whose slug is not a URL name, notifying admins, so links never break pages."""
+    url_names = get_resolver().reverse_dict
+    missing_slugs = [permission["slug"] for permission in permission_data if permission["slug"] not in url_names]
+    if not missing_slugs:
+        return permission_data
+
+    # Avoid circular import
+    from larpmanager.utils.larpmanager.tasks import notify_admins  # noqa: PLC0415
+
+    logger.error("%s permissions without URL pattern: %s", permission_type, missing_slugs)
+    notify_admins(
+        f"{permission_type} permissions without URL pattern",
+        "These permissions have been hidden, remove them or fix their slug: " + ", ".join(missing_slugs),
+    )
+    return [permission for permission in permission_data if permission["slug"] not in missing_slugs]
 
 
 def get_cache_index_permission(permission_type: str) -> list:

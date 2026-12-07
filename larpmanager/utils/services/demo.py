@@ -257,8 +257,8 @@ def _clone_association_row(clone_context: CloneContext, demo_type: Any, new_slug
         },
     )
 
-    # Association.save() auto-creates the "version" config, so upsert instead of blind copy
-    for config_row in AssociationConfig.objects.filter(association=template):
+    # Association.save() sets "version" to the latest available: keep it, upsert the other configs
+    for config_row in AssociationConfig.objects.filter(association=template).exclude(name="version"):
         AssociationConfig.objects.update_or_create(
             association=new_association,
             name=config_row.name,
