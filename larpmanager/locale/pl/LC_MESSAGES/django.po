@@ -7090,6 +7090,12 @@ msgstr "Oczekujące płatności dla kont delegowanych"
 msgid "Province where you were born (code)"
 msgstr "Prowincja, w której się urodziłeś(-aś) (kod)"
 
+msgid "Registration request approved email"
+msgstr "E-mail z potwierdzeniem zatwierdzenia wniosku o rejestrację"
+
+msgid "Registration request declined email"
+msgstr "E-mail z informacją o odrzuceniu wniosku o rejestrację"
+
 msgid "Registrations status for this event"
 msgstr "Status rejestracji na to wydarzenie"
 
@@ -13113,6 +13119,20 @@ msgid ""
 msgstr ""
 "Aktywuje bilety w stylu 'listy oczekujących', dostępne tylko wtedy, gdy "
 "wszystkie bilety główne zostaną wyprzedane"
+
+msgid ""
+"Added at the bottom of mail notifying participants that their signup request"
+" was approved"
+msgstr ""
+"Dodano na końcu wiadomości z informacją dla uczestników, że ich prośba o "
+"rejestrację została zatwierdzona"
+
+msgid ""
+"Added at the bottom of mail notifying participants that their signup request"
+" was declined"
+msgstr ""
+"Dodano na końcu wiadomości z informacją dla uczestników, że ich prośba o "
+"rejestrację została odrzucona"
 
 msgid ""
 "Allows managing Tokens, which participants can use instead of money for "

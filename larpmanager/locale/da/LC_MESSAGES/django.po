@@ -7090,6 +7090,12 @@ msgstr "Ventende betalinger for delegerede konti"
 msgid "Province where you were born (code)"
 msgstr "Provinsen, hvor du blev født (kode)"
 
+msgid "Registration request approved email"
+msgstr "E-mail om godkendelse af registreringsanmodning"
+
+msgid "Registration request declined email"
+msgstr "E-mail om afslag på registreringsanmodning"
+
 msgid "Registrations status for this event"
 msgstr "Tilmeldingsstatus for dette event"
 
@@ -12968,6 +12974,20 @@ msgid ""
 msgstr ""
 "Aktiverer billetter i 'venteliste'-stil, som kun er tilgængelige, når alle "
 "hovedbilletter er udsolgt"
+
+msgid ""
+"Added at the bottom of mail notifying participants that their signup request"
+" was approved"
+msgstr ""
+"Tilføjet nederst i e-mailen, der informerer deltagerne om, at deres "
+"tilmeldingsanmodning er blevet godkendt"
+
+msgid ""
+"Added at the bottom of mail notifying participants that their signup request"
+" was declined"
+msgstr ""
+"Tilføjet nederst i e-mailen, der informerer deltagerne om, at deres "
+"tilmeldingsanmodning er blevet afvist"
 
 msgid ""
 "Allows managing Tokens, which participants can use instead of money for "

@@ -7090,6 +7090,12 @@ msgstr "Nevyřízené platby na delegovaných účtech"
 msgid "Province where you were born (code)"
 msgstr "Provincie, kde ses narodil/a (kód)"
 
+msgid "Registration request approved email"
+msgstr "E-mail s potvrzením schválení žádosti o registraci"
+
+msgid "Registration request declined email"
+msgstr "E-mail s odmítnutím žádosti o registraci"
+
 msgid "Registrations status for this event"
 msgstr "Stav registrací pro tuto událost"
 
@@ -12844,6 +12850,20 @@ msgid ""
 msgstr ""
 "Aktivuje vstupenky ve stylu 'čekací listiny', které jsou k dispozici pouze v"
 " případě, že jsou všechny hlavní vstupenky vyprodány"
+
+msgid ""
+"Added at the bottom of mail notifying participants that their signup request"
+" was approved"
+msgstr ""
+"Přidáno na konec e-mailu, který účastníky informuje o tom, že jejich žádost "
+"o registraci byla schválena"
+
+msgid ""
+"Added at the bottom of mail notifying participants that their signup request"
+" was declined"
+msgstr ""
+"Přidáno na konec e-mailu, který účastníky informuje o tom, že jejich žádost "
+"o registraci byla zamítnuta"
 
 msgid ""
 "Allows managing Tokens, which participants can use instead of money for "
