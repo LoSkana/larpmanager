@@ -1236,7 +1236,7 @@ def _assign_registration_request(
         runs = [run for run in assignable_runs if run.uuid in form.cleaned_data["runs"]]
 
     if runs and assign_request(registration.id, runs):
-        send_registration_request_assigned_email(registration.member, runs)
+        send_registration_request_assigned_email(registration.member, runs, registration.run_id)
         messages.success(request, _("Signup request approved!"))
     else:
         messages.warning(request, _("This signup request has already been handled"))

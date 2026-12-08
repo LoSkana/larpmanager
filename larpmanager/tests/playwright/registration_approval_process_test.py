@@ -37,6 +37,7 @@ from larpmanager.tests.utils import (
     click_option,
     confirm_modal,
     expect_normalized,
+    fill_tinymce,
     get_modal_iframe,
     go_to,
     login_orga,
@@ -58,6 +59,8 @@ def test_registration_approval_process(pw_page: Any) -> None:
     login_orga(page, live_server)
 
     enable_approval_process(page, live_server)
+
+    customize_request_emails(page, live_server)
 
     create_request_form(page, live_server)
 
@@ -84,6 +87,17 @@ def enable_approval_process(page: Any, live_server: Any) -> None:
     page.locator("#main_form").get_by_role("link", name=re.compile(r"^Registrations")).click()
     page.locator("#id_registration_approval_process").check()
     submit_confirm(page)
+
+
+def customize_request_emails(page: Any, live_server: Any) -> None:
+    # With the approval process on, the texts of the request emails can be set
+    go_to(page, live_server, "/test/manage/texts")
+    page.get_by_role("link", name="New").click()
+    edit_iframe = get_modal_iframe(page)
+    fill_tinymce(edit_iframe, "id_text", "Bring a cloak", show=False)
+    edit_iframe.locator("#id_typ").select_option("qa")
+    save_modal(page, edit_iframe)
+    expect(page.locator("body")).to_contain_text("Registration request approved email")
 
 
 def create_request_form(page: Any, live_server: Any) -> None:
