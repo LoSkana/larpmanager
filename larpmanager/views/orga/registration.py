@@ -169,7 +169,7 @@ def _orga_registrations_traits(registration: Any, context: dict) -> None:
                 registration.traits.setdefault(qt_uuid, []).append(label)
 
     for quest_type_uuid in registration.traits:
-        registration.traits[quest_type_uuid] = ",".join(registration.traits[quest_type_uuid])
+        registration.traits[quest_type_uuid] = " | ".join(registration.traits[quest_type_uuid])
 
 
 _TICKET_TIER_TYPES = {
@@ -346,7 +346,7 @@ def _orga_registration_character(context: dict, registration: Any) -> None:
         for section in context["custom_info"]:
             if not registration.custom[section]:
                 continue
-            registration.custom[section] = ", ".join(registration.custom[section])
+            registration.custom[section] = " | ".join(registration.custom[section])
 
 
 def orga_registrations_custom(registration: Any, context: dict, character_data: Any) -> None:

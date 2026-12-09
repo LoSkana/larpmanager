@@ -259,7 +259,7 @@ def prepare_roles_list(
     if not roles:
         context["list"].append(default_callback(context))
     for role in roles:
-        role.members_list = ", ".join([str(member) for member in role.members.all()])
+        role.members_list = " | ".join([str(member) for member in role.members.all()])
         if role.number == "1":
             role.perms_list = "All"
         else:
