@@ -208,8 +208,9 @@ def writing_popup(request: HttpRequest, context: dict, typ: type[Model]) -> Json
     if not hasattr(writing_element, attribute_type):
         return JsonResponse({"k": 0})
 
-    # Build HTML response with element title and content
-    html_content = f"<h2>{writing_element} - {attribute_type}</h2>"
+    # Build HTML response with element title and the field name configured in the form
+    field_name = next((q["name"] for q in questions_list if q["typ"] == attribute_type), attribute_type)
+    html_content = f"<h2>{writing_element} - {field_name}</h2>"
 
     # Render content based on element type (traits/quests vs characters)
     if typ in [Trait, Quest]:

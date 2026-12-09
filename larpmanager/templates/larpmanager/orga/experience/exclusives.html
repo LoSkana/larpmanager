@@ -35,8 +35,8 @@
                     <td>{{ el.max_count }}</td>
                     <td>
                         {% for ability in el.abilities.all %}
+                            {% include "elements/comma.html" %}
                             {{ ability.name }}
-                            {% if not forloop.last %},{% endif %}
                         {% endfor %}
                     </td>
                     <td>

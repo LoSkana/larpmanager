@@ -27,8 +27,8 @@
                     <td>{{ el.name }}</td>
                     <td>
                         {% for label in el.labels.all %}
+                            {% include "elements/comma.html" %}
                             {{ label.name }}
-                            {% if not forloop.last %},{% endif %}
                         {% empty %}
                             {% trans "All" %}
                         {% endfor %}

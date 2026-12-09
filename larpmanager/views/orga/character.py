@@ -1169,7 +1169,7 @@ def _get_question_update(context: dict, element: Any) -> str:
             .filter(uuid__in=display_value)
             .order_by("order")
         )
-        display_value = ", ".join(list(query.values_list("name", flat=True)))
+        display_value = " | ".join(list(query.values_list("name", flat=True)))
     else:
         # check if it is over the character limit
         display_value = str(display_value)
