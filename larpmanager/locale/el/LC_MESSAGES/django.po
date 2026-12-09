@@ -7090,6 +7090,12 @@ msgstr "Εκκρεμείς πληρωμές εξουσιοδοτημένων λ�
 msgid "Province where you were born (code)"
 msgstr "Επαρχία όπου γεννήθηκες (κωδικός)"
 
+msgid "Registration request approved email"
+msgstr "Ηλεκτρονικό μήνυμα έγκρισης αίτησης εγγραφής"
+
+msgid "Registration request declined email"
+msgstr "Ηλεκτρονικό μήνυμα σχετικά με την απόρριψη αίτησης εγγραφής"
+
 msgid "Registrations status for this event"
 msgstr "Κατάσταση εγγραφών για αυτή την εκδήλωση"
 
@@ -13407,6 +13413,20 @@ msgid ""
 msgstr ""
 "Ενεργοποιεί εισιτήρια τύπου «λίστα αναμονής», διαθέσιμα μόνο όταν "
 "εξαντληθούν όλα τα κύρια εισιτήρια"
+
+msgid ""
+"Added at the bottom of mail notifying participants that their signup request"
+" was approved"
+msgstr ""
+"Προστέθηκε στο κάτω μέρος του μηνύματος που ενημερώνει τους συμμετέχοντες "
+"ότι το αίτημα εγγραφής τους εγκρίθηκε"
+
+msgid ""
+"Added at the bottom of mail notifying participants that their signup request"
+" was declined"
+msgstr ""
+"Προστέθηκε στο κάτω μέρος του μηνύματος που ενημερώνει τους συμμετέχοντες "
+"ότι το αίτημά τους για εγγραφή απορρίφθηκε"
 
 msgid ""
 "Allows managing Tokens, which participants can use instead of money for "

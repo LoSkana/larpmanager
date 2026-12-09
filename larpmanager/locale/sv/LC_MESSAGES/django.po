@@ -7090,6 +7090,12 @@ msgstr "Betalningar i avvaktan på delegerade konton"
 msgid "Province where you were born (code)"
 msgstr "Provins där du föddes (kod)"
 
+msgid "Registration request approved email"
+msgstr "E-postmeddelande om godkänd registreringsansökan"
+
+msgid "Registration request declined email"
+msgstr "E-postmeddelande om avslagen registreringsbegäran"
+
 msgid "Registrations status for this event"
 msgstr "Registreringsstatus för detta evenemang"
 
@@ -13027,6 +13033,20 @@ msgid ""
 msgstr ""
 "Aktiverar biljetter av typen 'väntelista', som endast är tillgängliga när "
 "alla huvudbiljetter är slutsålda"
+
+msgid ""
+"Added at the bottom of mail notifying participants that their signup request"
+" was approved"
+msgstr ""
+"Läggs till längst ner i e-postmeddelandet där deltagarna informeras om att "
+"deras anmälan har godkänts"
+
+msgid ""
+"Added at the bottom of mail notifying participants that their signup request"
+" was declined"
+msgstr ""
+"Läggs till längst ner i e-postmeddelandet där deltagarna informeras om att "
+"deras anmälan har avslagits"
 
 msgid ""
 "Allows managing Tokens, which participants can use instead of money for "

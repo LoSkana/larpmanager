@@ -7090,6 +7090,12 @@ msgstr "Maksut, jotka ovat vireillä delegoiduilla tileillä"
 msgid "Province where you were born (code)"
 msgstr "Maakunta, jossa synnyit (koodi)"
 
+msgid "Registration request approved email"
+msgstr "Sähköposti ilmoituksesta rekisteröintipyynnön hyväksymisestä"
+
+msgid "Registration request declined email"
+msgstr "Sähköposti, jossa ilmoitetaan rekisteröintipyynnön hylkäämisestä"
+
 msgid "Registrations status for this event"
 msgstr "Tämän tapahtuman ilmoittautumistilanne"
 
@@ -13044,6 +13050,20 @@ msgid ""
 msgstr ""
 "Aktivoi 'jonotuslistatyyliset' liput, jotka ovat saatavilla vain silloin, "
 "kun kaikki pääliput on myyty loppuun"
+
+msgid ""
+"Added at the bottom of mail notifying participants that their signup request"
+" was approved"
+msgstr ""
+"Lisätty sähköpostin loppuun, jossa ilmoitetaan osallistujille, että heidän "
+"ilmoittautumispyynnönsä on hyväksytty"
+
+msgid ""
+"Added at the bottom of mail notifying participants that their signup request"
+" was declined"
+msgstr ""
+"Lisätty sähköpostin loppuun, jossa ilmoitetaan osallistujille, että heidän "
+"ilmoittautumispyynnönsä on hylätty"
 
 msgid ""
 "Allows managing Tokens, which participants can use instead of money for "

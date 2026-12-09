@@ -7090,6 +7090,12 @@ msgstr "Ausstehende Zahlungen auf delegierten Konten"
 msgid "Province where you were born (code)"
 msgstr "Provinz, in der du geboren wurdest (Code)"
 
+msgid "Registration request approved email"
+msgstr "E-Mail zur Genehmigung der Registrierungsanfrage"
+
+msgid "Registration request declined email"
+msgstr "E-Mail zur Ablehnung der Registrierungsanfrage"
+
 msgid "Registrations status for this event"
 msgstr "Anmeldestatus für diese Veranstaltung"
 
@@ -13431,6 +13437,20 @@ msgid ""
 msgstr ""
 "Aktiviert Tickets im Stil einer Warteliste, die nur verfügbar sind, wenn "
 "alle Haupttickets ausverkauft sind"
+
+msgid ""
+"Added at the bottom of mail notifying participants that their signup request"
+" was approved"
+msgstr ""
+"Wird am Ende der E-Mail hinzugefügt, in der die Teilnehmer darüber "
+"informiert werden, dass ihre Anmeldeanfrage genehmigt wurde"
+
+msgid ""
+"Added at the bottom of mail notifying participants that their signup request"
+" was declined"
+msgstr ""
+"Wird am Ende der E-Mail hinzugefügt, in der die Teilnehmer darüber "
+"informiert werden, dass ihre Anmeldeanfrage abgelehnt wurde"
 
 msgid ""
 "Allows managing Tokens, which participants can use instead of money for "

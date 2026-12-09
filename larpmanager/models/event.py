@@ -475,6 +475,8 @@ class EventTextType(models.TextChoices):
     CHARACTER_REVIEW = "cr", _("Character review")
 
     REGISTRATION_APPROVAL = "ra", _("Registration approval request")
+    REGISTRATION_REQUEST_APPROVED = "qa", _("Registration request approved email")
+    REGISTRATION_REQUEST_DECLINED = "qd", _("Registration request declined email")
 
 
 class EventText(UuidMixin, BaseModel):

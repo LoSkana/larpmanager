@@ -2125,6 +2125,16 @@ msgid ""
 msgstr ""
 
 msgid ""
+"Added at the bottom of mail notifying participants that their signup request "
+"was approved"
+msgstr ""
+
+msgid ""
+"Added at the bottom of mail notifying participants that their signup request "
+"was declined"
+msgstr ""
+
+msgid ""
 "Manage organizer roles and assign permissions to staff members for this event"
 msgstr ""
 
@@ -4576,6 +4586,12 @@ msgid "Character review"
 msgstr ""
 
 msgid "Registration approval request"
+msgstr ""
+
+msgid "Registration request approved email"
+msgstr ""
+
+msgid "Registration request declined email"
 msgstr ""
 
 msgid "Visible"

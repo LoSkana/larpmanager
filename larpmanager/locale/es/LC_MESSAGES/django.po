@@ -7090,6 +7090,12 @@ msgstr "Pagos pendientes de cuentas delegadas"
 msgid "Province where you were born (code)"
 msgstr "Provincia donde naciste (código)"
 
+msgid "Registration request approved email"
+msgstr "Correo electrónico de solicitud de inscripción aprobada"
+
+msgid "Registration request declined email"
+msgstr "Correo electrónico de solicitud de inscripción rechazada"
+
 msgid "Registrations status for this event"
 msgstr "Estado de las inscripciones para este evento"
 
@@ -13280,6 +13286,20 @@ msgid ""
 msgstr ""
 "Activa entradas tipo 'lista de espera', disponibles sólo cuando se agoten "
 "todas las entradas principales"
+
+msgid ""
+"Added at the bottom of mail notifying participants that their signup request"
+" was approved"
+msgstr ""
+"Añadido al final del correo que notifica a los participantes que su "
+"solicitud de inscripción ha sido aprobada"
+
+msgid ""
+"Added at the bottom of mail notifying participants that their signup request"
+" was declined"
+msgstr ""
+"Añadido al final del correo que notifica a los participantes que su "
+"solicitud de inscripción ha sido rechazada"
 
 msgid ""
 "Allows managing Tokens, which participants can use instead of money for "

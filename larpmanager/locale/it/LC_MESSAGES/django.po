@@ -7090,6 +7090,12 @@ msgstr "Pagamenti in attesa di account delegati"
 msgid "Province where you were born (code)"
 msgstr "Provincia in cui sei nato/a (codice)"
 
+msgid "Registration request approved email"
+msgstr "Email di richiesta di iscrizione approvata"
+
+msgid "Registration request declined email"
+msgstr "Email di richiesta di iscrizione rifiutata"
+
 msgid "Registrations status for this event"
 msgstr "Stato delle iscrizioni per questo evento"
 
@@ -13301,6 +13307,20 @@ msgid ""
 msgstr ""
 "Attiva i biglietti in stile 'lista d'attesa', disponibili solo quando tutti "
 "i biglietti principali sono esauriti"
+
+msgid ""
+"Added at the bottom of mail notifying participants that their signup request"
+" was approved"
+msgstr ""
+"Aggiunto in fondo all'e-mail che avvisa i partecipanti che la loro richiesta"
+" di iscrizione è stata approvata"
+
+msgid ""
+"Added at the bottom of mail notifying participants that their signup request"
+" was declined"
+msgstr ""
+"Aggiunto in fondo all'e-mail che avvisa i partecipanti che la loro richiesta"
+" di iscrizione è stata rifiutata"
 
 msgid ""
 "Allows managing Tokens, which participants can use instead of money for "

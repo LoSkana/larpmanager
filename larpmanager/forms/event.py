@@ -1492,7 +1492,13 @@ class OrgaEventTextForm(BaseModelForm):
             )
 
         if not get_event_config(self.params["event"].id, "registration_approval_process", context=self.params):
-            delete_choice.append(EventTextType.REGISTRATION_APPROVAL)
+            delete_choice.extend(
+                [
+                    EventTextType.REGISTRATION_APPROVAL,
+                    EventTextType.REGISTRATION_REQUEST_APPROVED,
+                    EventTextType.REGISTRATION_REQUEST_DECLINED,
+                ],
+            )
 
         for tp in delete_choice:
             ch = remove_choice(ch, tp)
@@ -1519,6 +1525,12 @@ class OrgaEventTextForm(BaseModelForm):
             ),
             EventTextType.REGISTRATION_APPROVAL: _(
                 "Shown on the signup request page and added to the request-received confirmation mail",
+            ),
+            EventTextType.REGISTRATION_REQUEST_APPROVED: _(
+                "Added at the bottom of mail notifying participants that their signup request was approved",
+            ),
+            EventTextType.REGISTRATION_REQUEST_DECLINED: _(
+                "Added at the bottom of mail notifying participants that their signup request was declined",
             ),
         }
         help_text = []

@@ -7090,6 +7090,12 @@ msgstr "Openstaande betalingen voor gedelegeerde accounts"
 msgid "Province where you were born (code)"
 msgstr "Provincie waar je geboren bent (code)"
 
+msgid "Registration request approved email"
+msgstr "E-mail over goedgekeurd registratieverzoek"
+
+msgid "Registration request declined email"
+msgstr "E-mail over afgewezen registratieverzoek"
+
 msgid "Registrations status for this event"
 msgstr "Registratiestatus voor dit evenement"
 
@@ -13295,6 +13301,20 @@ msgid ""
 msgstr ""
 "Activeert 'wachtlijst'-achtige tickets, alleen beschikbaar als alle "
 "hoofdtickets zijn uitverkocht"
+
+msgid ""
+"Added at the bottom of mail notifying participants that their signup request"
+" was approved"
+msgstr ""
+"Toegevoegd onderaan de e-mail waarin deelnemers wordt meegedeeld dat hun "
+"aanmeldingsverzoek is goedgekeurd"
+
+msgid ""
+"Added at the bottom of mail notifying participants that their signup request"
+" was declined"
+msgstr ""
+"Toegevoegd onderaan de e-mail waarin deelnemers wordt meegedeeld dat hun "
+"aanmeldingsverzoek is afgewezen"
 
 msgid ""
 "Allows managing Tokens, which participants can use instead of money for "
