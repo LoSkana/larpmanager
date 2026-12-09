@@ -234,7 +234,7 @@ class OrgaAction(StrEnum):
     REGISTRATION_TICKETS = ("orga_registration_tickets", {"form": OrgaRegistrationTicketForm, "tickets": True})
     REGISTRATION_SECTIONS = (
         "orga_registration_sections",
-        {"form": OrgaRegistrationSectionForm, "registration_questions": True},
+        {"form": OrgaRegistrationSectionForm, "registration_questions": True, "per_form": True},
     )
     REGISTRATION_FORM = (
         "orga_registration_form",

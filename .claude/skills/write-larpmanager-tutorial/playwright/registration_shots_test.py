@@ -122,7 +122,7 @@ def test_registration_form(browser_type, live_server) -> None:
         6, page.locator(".inline-options-table, table:has(.fa-grip-vertical)").first, "Options of a choice question"
     )
 
-    page = sh.goto(sh.page(ORGA), "test/manage/sections/new/?frame=1")
+    page = sh.goto(sh.page(ORGA), "test/manage/sections/registration/new/?frame=1")
     sh.shot(8, page.locator("form table").first, "New section")
 
     page = sh.goto(sh.page(ORGA), "test/manage/config/registrations/")

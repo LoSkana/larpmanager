@@ -171,7 +171,7 @@ def orga_registration_sections(
 @login_required
 def orga_registration_sections_new(request: HttpRequest, event_slug: str, registration_type: str) -> HttpResponse:
     """Create a new section in a registration form type."""
-    return orga_new(request, event_slug, OrgaAction.REGISTRATION_SECTIONS, registration_type=registration_type)
+    return orga_new(request, event_slug, OrgaAction.REGISTRATION_SECTIONS, registration_type)
 
 
 @login_required
@@ -179,9 +179,7 @@ def orga_registration_sections_edit(
     request: HttpRequest, event_slug: str, registration_type: str, section_uuid: str
 ) -> HttpResponse:
     """Edit a section of a registration form type."""
-    return orga_edit(
-        request, event_slug, OrgaAction.REGISTRATION_SECTIONS, section_uuid, registration_type=registration_type
-    )
+    return orga_edit(request, event_slug, OrgaAction.REGISTRATION_SECTIONS, section_uuid, registration_type)
 
 
 @login_required
@@ -189,9 +187,7 @@ def orga_registration_sections_delete(
     request: HttpRequest, event_slug: str, registration_type: str, section_uuid: str
 ) -> HttpResponse:
     """Delete a section of a registration form type, with its questions."""
-    return orga_delete(
-        request, event_slug, OrgaAction.REGISTRATION_SECTIONS, section_uuid, registration_type=registration_type
-    )
+    return orga_delete(request, event_slug, OrgaAction.REGISTRATION_SECTIONS, section_uuid, registration_type)
 
 
 def _add_requests_owner(context: dict) -> None:

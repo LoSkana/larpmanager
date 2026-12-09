@@ -305,7 +305,6 @@ def _orga_actions(
     action_type: Action,
     element_uuid: str | None = None,
     additional: Any = None,
-    registration_type: str | None = None,
 ) -> HttpResponse | None:
     """Unified entry point for all operations on organization elements.
 
@@ -319,8 +318,7 @@ def _orga_actions(
         action_name: String that maps to an OrgaAction enum member
         action_type: Action type (EDIT, NEW, DELETE, or ORDER)
         element_uuid: UUID of element to operate on (None for new elements)
-        additional: Additional parameter for ORDER action (position offset)
-        registration_type: Registration form type the elements belong to, for elements kept per form
+        additional: Position offset for ORDER action, registration form type for elements kept per form
 
     Returns:
         HttpResponse: Redirect to success page or result from action handler
@@ -344,8 +342,8 @@ def _orga_actions(
         permission = ["orga_reading", permission]
     context = check_event_context(request, event_slug, permission)
 
-    if registration_type is not None:
-        _check_registration_type_element(context, action_data, registration_type, element_uuid)
+    if action_data.get("per_form") and action_type != Action.ORDER and additional is not None:
+        _check_registration_type_element(context, action_data, additional, element_uuid)
 
     if action_type in [Action.EDIT, Action.NEW]:
         return _action_change(request, context, event_slug, permission, action_data, element_uuid)
@@ -373,11 +371,9 @@ def _check_registration_type_element(
         raise Http404(msg)
 
 
-def orga_new(
-    request: HttpRequest, event_slug: str, permission: str, registration_type: str | None = None
-) -> HttpResponse:
+def orga_new(request: HttpRequest, event_slug: str, permission: str, additional: Any = None) -> HttpResponse:
     """Create organization event objects through a unified interface."""
-    return _orga_actions(request, event_slug, permission, Action.EDIT, registration_type=registration_type)
+    return _orga_actions(request, event_slug, permission, Action.EDIT, additional=additional)
 
 
 def orga_edit(
@@ -385,12 +381,10 @@ def orga_edit(
     event_slug: str,
     permission: str,
     element_uuid: str | None = None,
-    registration_type: str | None = None,
+    additional: Any = None,
 ) -> HttpResponse:
     """Edit organization event objects through a unified interface."""
-    return _orga_actions(
-        request, event_slug, permission, Action.EDIT, element_uuid, registration_type=registration_type
-    )
+    return _orga_actions(request, event_slug, permission, Action.EDIT, element_uuid, additional)
 
 
 def orga_versions(
@@ -414,12 +408,10 @@ def orga_view(
 
 
 def orga_delete(
-    request: HttpRequest, event_slug: str, permission: str, element_uuid: str, registration_type: str | None = None
+    request: HttpRequest, event_slug: str, permission: str, element_uuid: str, additional: Any = None
 ) -> HttpResponse:
     """Delete an element from an orga view."""
-    return _orga_actions(
-        request, event_slug, permission, Action.DELETE, element_uuid, registration_type=registration_type
-    )
+    return _orga_actions(request, event_slug, permission, Action.DELETE, element_uuid, additional)
 
 
 def orga_order(
