@@ -545,11 +545,13 @@ def send_registration_request_assigned_email(member: Member, runs: list[Run], re
         request_run_id: Run the request was sent to, whose event text ends the email.
 
     """
+    context: dict = {}
     with override(member.language):
         run_names = ", ".join(str(run) for run in runs)
         email_subject = hdr_run(runs[0].id) + _("Registration request approved for %(event)s") % {"event": run_names}
         register_urls = [
-            get_association_url(run.get_slug() + "/register", get_run_association_id(run.id)) for run in runs
+            get_association_url(run.get_slug() + "/register", get_run_association_id(run.id, context=context))
+            for run in runs
         ]
         if len(runs) == 1:
             email_body = _("Great news! Your request to register for <b>%(event)s</b> has been approved.") % {
@@ -566,7 +568,7 @@ def send_registration_request_assigned_email(member: Member, runs: list[Run], re
                 email_body += f"<br /><br /><a href='{register_url}'>{escape(run)}</a>"
 
         email_body = _append_event_text(
-            email_body, request_run_id, EventTextType.REGISTRATION_REQUEST_APPROVED, member.language
+            email_body, request_run_id, EventTextType.REGISTRATION_REQUEST_APPROVED, member.language, context=context
         )
 
         my_send_mail(email_subject, email_body, member, runs[0])
@@ -579,14 +581,19 @@ def send_registration_request_rejected_email(instance: Registration) -> None:
         instance: Pending Registration instance about to be soft-deleted.
 
     """
-    events = _get_request_events(instance, {})
+    context: dict = {}
+    events = _get_request_events(instance, context)
     with override(instance.member.language):
         email_subject = hdr_run(instance.run_id) + _("Registration request declined for %(event)s") % {"event": events}
         email_body = _(
             "We regret to inform you that your request to register for <b>%(event)s</b> was not accepted."
         ) % {"event": escape(events)}
         email_body = _append_event_text(
-            email_body, instance.run_id, EventTextType.REGISTRATION_REQUEST_DECLINED, instance.member.language
+            email_body,
+            instance.run_id,
+            EventTextType.REGISTRATION_REQUEST_DECLINED,
+            instance.member.language,
+            context=context,
         )
         my_send_mail(email_subject, email_body, instance.member, instance.run)
 

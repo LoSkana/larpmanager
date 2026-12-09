@@ -7091,10 +7091,10 @@ msgid "Province where you were born (code)"
 msgstr "Provincia in cui sei nato/a (codice)"
 
 msgid "Registration request approved email"
-msgstr "Email di richiesta di registrazione approvata"
+msgstr "Email di richiesta di iscrizione approvata"
 
 msgid "Registration request declined email"
-msgstr "Email di richiesta di registrazione rifiutata"
+msgstr "Email di richiesta di iscrizione rifiutata"
 
 msgid "Registrations status for this event"
 msgstr "Stato delle iscrizioni per questo evento"
