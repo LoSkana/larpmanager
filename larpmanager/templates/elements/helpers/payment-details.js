@@ -42,6 +42,10 @@ window.addEventListener('DOMContentLoaded', function() {
             const isWire = wireMethodUuid === cb.value;
             if (isWire && cb.checked) prefillWireDemo();
             var link = $('a[tog="sec_' + slug + '"]');
+            const setRequired = (enabled) => {
+                $('.sec_' + slug + " input").prop("required", enabled);
+            };
+            setRequired(cb.checked);
             if (!cb.checked) {
                 link.hide();
             } else {
@@ -54,9 +58,7 @@ window.addEventListener('DOMContentLoaded', function() {
                 link.fadeToggle(200);
                 if (sec_visible != this.checked) link.click();
 
-                $('.sec_' + slug + " input").each(function() {
-                  $(this).prop("required", !$(this).prop("required"));
-                });
+                setRequired(this.checked);
             });
 
 
