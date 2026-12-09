@@ -94,7 +94,7 @@
                 <script nonce="{{ csp_nonce }}">
                     (function() {
                         try {
-                            if (localStorage.getItem('sidebarCollapsed') === '1') {
+                            if (localStorage.getItem('sidebarCollapsed') === '1' && window.matchMedia('(min-width: 841px)').matches) {
                                 document.getElementById('sidebar').classList.add('sidebar-collapsed');
                                 document.getElementById('page-wrapper').classList.add('sidebar-collapsed');
                                 document.body.classList.add('sidebar-collapsed');

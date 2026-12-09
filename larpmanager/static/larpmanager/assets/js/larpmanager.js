@@ -506,9 +506,13 @@ function initSidebar() {
             }
             document.body.classList.toggle('sidebar-collapsed', collapsed);
         }
-        if (localStorage.getItem('sidebarCollapsed') === '1') {
-            applySidebarCollapse(true);
+        // the collapse applies only to the desktop layout, where the toggle is shown
+        var desktopQuery = window.matchMedia('(min-width: 841px)');
+        function syncSidebarCollapse() {
+            applySidebarCollapse(desktopQuery.matches && localStorage.getItem('sidebarCollapsed') === '1');
         }
+        syncSidebarCollapse();
+        desktopQuery.addEventListener('change', syncSidebarCollapse);
         collapseBtn.addEventListener('click', function() {
             var collapsed = !sidebar.classList.contains('sidebar-collapsed');
             applySidebarCollapse(collapsed);
