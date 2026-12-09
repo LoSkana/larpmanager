@@ -211,17 +211,22 @@ urlpatterns = [
         name="orga_registration_sections",
     ),
     path(
-        "<slug:event_slug>/manage/sections/new/",
+        "<slug:event_slug>/manage/sections/<slug:registration_type>/",
+        views_of.orga_registration_sections,
+        name="orga_registration_sections",
+    ),
+    path(
+        "<slug:event_slug>/manage/sections/<slug:registration_type>/new/",
         views_of.orga_registration_sections_new,
         name="orga_registration_sections_new",
     ),
     path(
-        "<slug:event_slug>/manage/sections/<slug:section_uuid>/edit/",
+        "<slug:event_slug>/manage/sections/<slug:registration_type>/<slug:section_uuid>/edit/",
         views_of.orga_registration_sections_edit,
         name="orga_registration_sections_edit",
     ),
     path(
-        "<slug:event_slug>/manage/sections/<slug:section_uuid>/delete/",
+        "<slug:event_slug>/manage/sections/<slug:registration_type>/<slug:section_uuid>/delete/",
         views_of.orga_registration_sections_delete,
         name="orga_registration_sections_delete",
     ),

@@ -445,7 +445,7 @@
 - model: larpmanager.eventpermission
   fields:
     name: Sections
-    descr: Manage the registration sections
+    descr: Manage the sections of each form
     slug: orga_registration_sections
     number: 31
     config: null

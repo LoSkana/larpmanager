@@ -145,33 +145,56 @@ def orga_registration_tickets_delete(request: HttpRequest, event_slug: str, tick
 
 
 @login_required
-def orga_registration_sections(request: HttpRequest, event_slug: str) -> HttpResponse:
-    """Display registration sections for an event."""
+def orga_registration_sections(
+    request: HttpRequest, event_slug: str, registration_type: str | None = None
+) -> HttpResponse:
+    """Display the sections of one registration form type (defaults to "registration")."""
+    if registration_type is None:
+        return redirect("orga_registration_sections", event_slug=event_slug, registration_type="registration")
+
     # Check permissions and get event context
     context = check_event_context(request, event_slug, "orga_registration_sections")
 
-    # Retrieve and order registration sections
-    context["list"] = RegistrationSection.objects.filter(event=context["event"]).order_by("order")
+    # Validate the registration form type parameter and add to context
+    check_registration_form_type(context, registration_type)
+    if context["typ"] == "request":
+        _add_requests_owner(context)
+
+    # Retrieve and order the sections of this form
+    context["list"] = RegistrationSection.objects.filter(
+        event=context["event"], applicable=context["registration_typ"]
+    ).order_by("order")
 
     return render(request, "larpmanager/orga/registration/sections.html", context)
 
 
 @login_required
-def orga_registration_sections_new(request: HttpRequest, event_slug: str) -> HttpResponse:
-    """Create a new registration section for an event."""
-    return orga_new(request, event_slug, OrgaAction.REGISTRATION_SECTIONS)
+def orga_registration_sections_new(request: HttpRequest, event_slug: str, registration_type: str) -> HttpResponse:
+    """Create a new section in a registration form type."""
+    return orga_new(request, event_slug, OrgaAction.REGISTRATION_SECTIONS, registration_type)
 
 
 @login_required
-def orga_registration_sections_edit(request: HttpRequest, event_slug: str, section_uuid: str) -> HttpResponse:
-    """Edit a specific registration section for an event."""
-    return orga_edit(request, event_slug, OrgaAction.REGISTRATION_SECTIONS, section_uuid)
+def orga_registration_sections_edit(
+    request: HttpRequest, event_slug: str, registration_type: str, section_uuid: str
+) -> HttpResponse:
+    """Edit a section of a registration form type."""
+    return orga_edit(request, event_slug, OrgaAction.REGISTRATION_SECTIONS, section_uuid, registration_type)
 
 
 @login_required
-def orga_registration_sections_delete(request: HttpRequest, event_slug: str, section_uuid: str) -> HttpResponse:
-    """Delete section for event."""
-    return orga_delete(request, event_slug, OrgaAction.REGISTRATION_SECTIONS, section_uuid)
+def orga_registration_sections_delete(
+    request: HttpRequest, event_slug: str, registration_type: str, section_uuid: str
+) -> HttpResponse:
+    """Delete a section of a registration form type, with its questions."""
+    return orga_delete(request, event_slug, OrgaAction.REGISTRATION_SECTIONS, section_uuid, registration_type)
+
+
+def _add_requests_owner(context: dict) -> None:
+    """Add the event handling the signup requests of this one, or the events whose requests this one handles."""
+    context["requests_owner_run"] = get_requests_owner_run(context["event"], context=context)
+    if not context["requests_owner_run"]:
+        context["requests_pointing_events"] = get_pointing_event_names(context["event"], context=context)
 
 
 @login_required
@@ -217,9 +240,7 @@ def orga_registration_form(request: HttpRequest, event_slug: str, registration_t
         context["empty_text"] = _(
             "Request questions collect the information you need to approve a player, before they can register."
         )
-        context["requests_owner_run"] = get_requests_owner_run(context["event"], context=context)
-        if not context["requests_owner_run"]:
-            context["requests_pointing_events"] = get_pointing_event_names(context["event"], context=context)
+        _add_requests_owner(context)
     else:
         context["empty_text"] = _("Questions collect the information you need from participants when they register.")
 
@@ -228,9 +249,11 @@ def orga_registration_form(request: HttpRequest, event_slug: str, registration_t
     context["download"] = 1
 
     # Fetch ordered registration questions with their options, scoped to the current form type
-    context["list"] = get_ordered_registration_questions(
-        context, applicable=context["registration_typ"]
-    ).prefetch_related(Prefetch("options", queryset=RegistrationOption.objects.order_by("order")))
+    context["list"] = (
+        get_ordered_registration_questions(context, applicable=context["registration_typ"])
+        .select_related("section")
+        .prefetch_related(Prefetch("options", queryset=RegistrationOption.objects.order_by("order")))
+    )
 
     return render(request, "larpmanager/orga/registration/form.html", context)
 

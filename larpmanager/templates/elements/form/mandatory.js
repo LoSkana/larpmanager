@@ -1,4 +1,10 @@
 {% load i18n %}
+// Slug of a section name, as Django's slugify filter builds the sec_<slug> classes of the form sections
+function slugify(text) {
+    return String(text).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+        .replace(/[^\w\s-]/g, '').replace(/[-\s]+/g, '-').replace(/^[-_]+|[-_]+$/g, '');
+}
+
 function is_mandatory_empty(el) {
     if (el.is('div')) return !el.find('input:checked').length;
     if (el.is('input:checkbox, input:radio')) return !el.is(':checked');

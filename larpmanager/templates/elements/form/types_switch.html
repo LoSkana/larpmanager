@@ -1,0 +1,15 @@
+{% load i18n %}
+{% if available_typ|length > 1 %}
+    <p>
+        {% trans "Configure form:" %}
+        {% for label, slug in available_typ.items %}
+            {% include "elements/comma.html" %}
+            {% if slug == typ %}
+                <b>{% trans label as name %}{{ name }}</b>
+            {% else %}
+                <a href="{% url url_name run.get_slug slug %}">{% trans label as name %}{{ name }}</a>
+            {% endif %}
+        {% endfor %}
+    </p>
+    <hr />
+{% endif %}

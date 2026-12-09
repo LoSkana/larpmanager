@@ -568,12 +568,13 @@
       <p><em>If you want to reorder either questions or options, hold on the 6-points icon on the left.</em></p>
       <hr>
       <h2>Sections</h2>
-      <p>To organize the questions in the registration form in sections, first activate the <a href="/redirect/event/manage/features/reg_que_sections/on/" target="_blank" rel="noopener"><strong>Sections</strong></a> feature.</p>
-      <p>In <a href="/redirect/event/manage/sections/" target="_blank" rel="noopener"><strong>Event &gt; Sections</strong></a>, you can create the sections:</p>
-      <p><img src="/static/tutorials/110_registration-form_08.webp" alt="New section" width="1260" height="434"></p>
-      <p>Then, in the edit form of each question, choose its section in the <strong>Section</strong> field.</p>
-      <p>In the participant's registration form, the sections are shown as collapsible parts (by clicking on the header, the section questions are shown or hidden).</p>
+      <p>To organize the questions of a form in sections, first activate the <a href="/redirect/event/manage/features/reg_que_sections/on/" target="_blank" rel="noopener"><strong>Sections</strong></a> feature. Each form has its own sections: registration and, when they are active, signup request, matchmaker and debrief.</p>
+      <p>In <a href="/redirect/event/manage/sections/" target="_blank" rel="noopener"><strong>Event &gt; Sections</strong></a>, you can create the sections of the registration form. For another form, select it next to "Configure form", or click <strong>Sections</strong> in the form page of that form:</p>
+      <p><img src="/static/tutorials/110_registration-form_08b.webp" alt="New section" width="1260" height="373"></p>
+      <p>Then, in the edit form of each question, choose its section in the <strong>Section</strong> field: only the sections of the question's own form are offered.</p>
+      <p>In the forms filled in by the participants, the sections are shown as collapsible parts (by clicking on the header, the section questions are shown or hidden).</p>
       <p><img src="/static/tutorials/110_registration-form_10.webp" alt="Registration form section" width="947" height="616"></p>
+      <p>If you deactivate the <strong>Sections</strong> feature, the sections are no longer shown and the questions follow their own order; the sections are kept, and come back when you activate the feature again.</p>
       <hr>
       <h2>Additional configurations</h2>
       <p>In <a href="/redirect/event/manage/config/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Configuration &gt; Registrations</strong></a>, you can find the following configurations:</p>

@@ -8,37 +8,33 @@
     {{ page_info }}
 {% endblock info %}
 {% block content %}
-    {% if available_typ|length > 1 %}
-        <p>
-            {% trans "Configure form:" %}
-            {% for nm in available_typ.keys %}
-                {% include "elements/comma.html" %}
-                {% if nm == label_typ %}
-                    <b>{% trans nm as name %}{{ name }}</b>
-                {% else %}
-                    <a href="{% url 'orga_registration_form' run.get_slug nm %}">{% trans nm as name %}{{ name }}</a>
-                {% endif %}
-            {% endfor %}
-        </p>
-        <hr />
-    {% endif %}
+    {% include "elements/form/types_switch.html" with url_name="orga_registration_form" %}
     {% if requests_owner_run %}
         {% url 'orga_registration_form' requests_owner_run.get_slug typ as requests_owner_url %}
         {% include "elements/requests_owner_note.html" %}
     {% elif requests_pointing_events %}
         {% include "elements/requests_owner_note.html" %}
     {% endif %}
-    {% include "elements/table/header.html" %}
+    {% if features.reg_que_sections %}
+        {% url 'orga_registration_sections' run.get_slug typ as sections_url %}
+        {% trans "Sections" as sections_label %}
+    {% endif %}
+    {% include "elements/table/header.html" with extra_link_url=sections_url extra_link_label=sections_label extra_link_icon="fa-solid fa-layer-group" %}
     {% define "-1" as old_section %}
     {% for el in list %}
-        {% if el.section != old_section %}
-            {% if el.section %}
+        {% if features.reg_que_sections %}
+            {% define el.section as el_section %}
+        {% else %}
+            {% define None as el_section %}
+        {% endif %}
+        {% if el_section != old_section %}
+            {% if el_section %}
                 </table>
                 <h1>
-                    <a href="{% url 'orga_registration_sections_edit' run.get_slug el.section.uuid %}">{{ el.section }}</a>
+                    <a href="{% url 'orga_registration_sections_edit' run.get_slug typ el_section.uuid %}">{{ el_section }}</a>
                 </h1>
             {% endif %}
-            <table id="registration_questions_{{ el.section | slugify }}"
+            <table id="registration_questions_{{ el_section | slugify }}"
                    class="go_datatable writing row_reorder"
                    data-reorder-url="{% url 'orga_reorder_items' run.get_slug %}"
                    data-reorder-model="orga_registration_form">
@@ -65,7 +61,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    {% define el.section as old_section %}
+                    {% define el_section as old_section %}
         {% endif %}
         <tr id="{{ el.uuid }}">
             <td></td>

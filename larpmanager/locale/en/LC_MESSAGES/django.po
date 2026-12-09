@@ -2944,7 +2944,7 @@ msgid ""
 msgstr ""
 
 msgid ""
-"Organize registration form questions into named sections to group related "
+"Organize the questions of the form into named sections to group related "
 "fields together"
 msgstr ""
 
@@ -5674,6 +5674,9 @@ msgid ""
 "ticket have been sold"
 msgstr ""
 
+msgid "Select which form this section belongs to"
+msgstr ""
+
 msgid "Description - will be displayed at the beginning of the section"
 msgstr ""
 
@@ -6317,6 +6320,9 @@ msgid "Includes membership fee"
 msgstr ""
 
 msgid "(click the image to enlarge it)"
+msgstr ""
+
+msgid "Configure form:"
 msgstr ""
 
 msgid "Select year"
@@ -9950,9 +9956,6 @@ msgstr ""
 msgid "Elements to avoid in the assignment:"
 msgstr ""
 
-msgid "Configure form:"
-msgstr ""
-
 msgid "Modifiable"
 msgstr ""
 
@@ -10386,6 +10389,9 @@ msgstr ""
 msgid "%(name)s form"
 msgstr ""
 
+msgid "Sections"
+msgstr ""
+
 msgid "Installments"
 msgstr ""
 
@@ -10541,12 +10547,12 @@ msgstr ""
 msgid "Recompute"
 msgstr ""
 
-msgid "Registration sections"
+msgid "Form sections"
 msgstr ""
 
 msgid ""
-"No registration form sections have been created yet. Use the button above to "
-"add a section to organize your registration questions."
+"No sections have been created yet for this form. Use the button above to add "
+"a section to organize its questions."
 msgstr ""
 
 msgid "Surcharges"
@@ -11829,15 +11835,12 @@ msgstr ""
 msgid "You can now add relationships when editing a character"
 msgstr ""
 
-msgid "Sections"
-msgstr ""
-
 msgid ""
-"Lets you define sections in the registration form, grouping questions to "
-"make lengthy forms clearer"
+"Lets you define sections in the registration, signup request, matchmaker and "
+"debrief forms, grouping questions to make lengthy forms clearer"
 msgstr ""
 
-msgid "You can now define registration form sections"
+msgid "You can now define the sections of each form"
 msgstr ""
 
 msgid ""
@@ -12498,7 +12501,7 @@ msgstr ""
 msgid "Scan participant QR codes on-site to mark them present"
 msgstr ""
 
-msgid "Manage the registration sections"
+msgid "Manage the sections of each form"
 msgstr ""
 
 msgid "Form"

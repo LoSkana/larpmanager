@@ -533,13 +533,13 @@
 - model: larpmanager.feature
   fields:
     name: Sections
-    descr: Lets you define sections in the registration form, grouping questions to
-      make lengthy forms clearer
+    descr: Lets you define sections in the registration, signup request, matchmaker
+      and debrief forms, grouping questions to make lengthy forms clearer
     slug: reg_que_sections
     overall: false
     placeholder: false
     order: 40
-    after_text: You can now define registration form sections
+    after_text: You can now define the sections of each form
     after_link: orga_registration_sections
     hidden: false
     module: registration

@@ -1,9 +1,16 @@
 {% extends "utils.html" %}
 {% load i18n %}
 {% block title %}
-    {% trans "Registration sections" %} - {{ run.search }}
+    {% trans "Form sections" %} - {{ run.search }}
 {% endblock title %}
 {% block content %}
+    {% include "elements/form/types_switch.html" with url_name="orga_registration_sections" %}
+    {% if requests_owner_run %}
+        {% url 'orga_registration_sections' requests_owner_run.get_slug typ as requests_owner_url %}
+        {% include "elements/requests_owner_note.html" %}
+    {% elif requests_pointing_events %}
+        {% include "elements/requests_owner_note.html" %}
+    {% endif %}
     {% include "elements/table/header.html" %}
     <table id="registration_sections"
            class="go_datatable writing row_reorder"
@@ -27,7 +34,7 @@
                         <i class="fa-solid fa-grip-vertical"></i>
                     </td>
                     <td>
-                        <a href="{% url 'orga_registration_sections_edit' run.get_slug el.uuid %}">
+                        <a href="{% url 'orga_registration_sections_edit' run.get_slug typ el.uuid %}">
                             <i class="fas fa-edit"></i>
                         </a>
                     </td>
@@ -35,11 +42,11 @@
                     <td>
                         {% for ch in el.questions.all %}
                             {% include "elements/comma.html" %}
-                            <a href="{% url 'orga_registration_form_edit' run.get_slug "registration" ch.uuid %}">{{ ch.name }}</a>
+                            <a href="{% url 'orga_registration_form_edit' run.get_slug ch.registration_type ch.uuid %}">{{ ch.name }}</a>
                         {% endfor %}
                     </td>
                     <td>
-                        <a href="{% url 'orga_registration_sections_delete' run.get_slug el.uuid %}"
+                        <a href="{% url 'orga_registration_sections_delete' run.get_slug typ el.uuid %}"
                            qtip="{% trans "Delete" %}"
                            class="only_new_v18"><i class="fas fa-trash"></i></a>
                     </td>
@@ -49,7 +56,7 @@
     </table>
     {% if not list %}
         <p class="no-elements-available">
-            {% trans "No registration form sections have been created yet. Use the button above to add a section to organize your registration questions." %}
+            {% trans "No sections have been created yet for this form. Use the button above to add a section to organize its questions." %}
         </p>
     {% endif %}
     {% include "elements/table/footer.html" %}

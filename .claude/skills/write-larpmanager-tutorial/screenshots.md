@@ -157,7 +157,7 @@ before them names the field instead):
 | 5 | Player, registration form | Likert scale question |
 | 6 | Question form, single choice | Inline options editor with three options |
 | 7 | Player, registration form | Choice question as option cards (price, availability) |
-| 8 | `event/manage/sections/` > New | Section form: Name, Description |
+| 8 | `event/manage/sections/registration/` > New | Section form: Name, Description |
 | 9 | Question form (Sections on) | Section select open |
 | 10 | Player, registration form | Collapsible section with its question |
 | 11 | `event/manage/config/registrations/` | Registrations section checkboxes |

@@ -188,12 +188,29 @@ class RegistrationTicket(UuidMixin, OrderMixin, BaseModel):
         return self.price
 
 
+class RegistrationQuestionApplicable(models.TextChoices):
+    """Defines which form a registration question, or a section of questions, belongs to."""
+
+    REGISTRATION = "r", "registration"
+    MATCHMAKER = "m", "matchmaker"
+    REQUEST = "q", "request"
+    DEBRIEF = "b", "debrief"
+
+
 class RegistrationSection(UuidMixin, OrderMixin, BaseModel):
     """Represents RegistrationSection model."""
 
     search = models.CharField(max_length=1000, editable=False)
 
     event = models.ForeignKey(Event, on_delete=models.CASCADE, related_name="sections")
+
+    applicable = models.CharField(
+        max_length=1,
+        choices=RegistrationQuestionApplicable.choices,
+        default=RegistrationQuestionApplicable.REGISTRATION,
+        verbose_name=_("Applicable"),
+        help_text=_("Select which form this section belongs to"),
+    )
 
     name = models.CharField(max_length=100, help_text=_("Name"))
 

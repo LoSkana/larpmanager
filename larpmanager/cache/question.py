@@ -28,6 +28,7 @@ from django.core.cache import cache
 from django.db.models import F, Prefetch
 
 from larpmanager.cache.basic import _get_event_parent_id
+from larpmanager.cache.feature import get_event_features
 from larpmanager.models.form import (
     QuestionApplicable,
     QuestionStatus,
@@ -240,6 +241,7 @@ def get_cached_registration_questions(
     Returns:
         list: List of question dicts ordered by section order (nulls first) then by question order.
               Each dict contains question fields, annotation maps, and 'options' list.
+              Without the Sections feature, the questions come without their sections, by question order.
 
     """
     cache_key = get_event_questions_cache_key(event_id, "registration")
@@ -252,8 +254,14 @@ def get_cached_registration_questions(
         cached_data = init_registration_questions_cache(event_id)
         cache.set(cache_key, cached_data, timeout=conf_settings.CACHE_TIMEOUT_1_DAY)
 
-    # Explicitly sort to ensure order is preserved after cache deserialization
     questions = [q for q in cached_data if q["applicable"] == applicable]
+
+    # Saved sections are kept, but left out while the Sections feature is off
+    if "reg_que_sections" not in get_event_features(event_id):
+        no_section = {"section_order": None, "section_name": None, "section_description": None}
+        return sorted(({**q, **no_section} for q in questions), key=lambda q: q["order"])
+
+    # Explicitly sort to ensure order is preserved after cache deserialization
     return sorted(questions, key=lambda q: (q.get("section_order") or -1, q["order"]))
 
 

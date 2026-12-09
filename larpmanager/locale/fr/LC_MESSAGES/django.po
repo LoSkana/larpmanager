@@ -2905,6 +2905,9 @@ msgstr "Site externe"
 msgid "Faction cover"
 msgstr "Couverture de faction"
 
+msgid "Form sections"
+msgstr "Sections du formulaire"
+
 msgid "Free donation"
 msgstr "Don libre"
 
@@ -5131,9 +5134,6 @@ msgstr "L'inscription n'est pas ouverte"
 msgid "Registration priority"
 msgstr "Priorité d'inscription"
 
-msgid "Registration sections"
-msgstr "Sections d'inscription"
-
 msgid "Reserve registrations"
 msgstr "Inscriptions de réserve"
 
@@ -6693,8 +6693,8 @@ msgstr "Langue(s) dans laquelle/lesquelles la manifestation est organisée"
 msgid "Manage participant registrations"
 msgstr "Gère les inscriptions des participants"
 
-msgid "Manage the registration sections"
-msgstr "Gère les sections d’inscription"
+msgid "Manage the sections of each form"
+msgstr "Gérer les sections de chaque formulaire"
 
 msgid "Membership request not submitted"
 msgstr "Demande d'adhésion non soumise"
@@ -7811,6 +7811,9 @@ msgstr "Secondes d'attente entre chaque lot d'e-mails."
 msgid "Secret guild: visible only to its members"
 msgstr "Guilde secrète : visible uniquement par ses membres"
 
+msgid "Select which form this section belongs to"
+msgstr "Choisis à quel formulaire appartient cette section"
+
 msgid "Send a bulk email to event's participants"
 msgstr "Envoyer un e-mail groupé aux participants de l'événement"
 
@@ -8217,6 +8220,9 @@ msgstr "Tu peux désormais créer les factions de l’événement"
 msgid "You can now create the handouts of the event"
 msgstr "Tu peux désormais créer les Handouts de l’événement"
 
+msgid "You can now define the sections of each form"
+msgstr "Tu peux désormais définir les sections de chaque formulaire"
+
 msgid "You can now review the annual balance sheet."
 msgstr "Tu peux désormais consulter le bilan annuel."
 
@@ -8324,9 +8330,6 @@ msgstr "Tu es maintenant connecté avec ton compte principal :"
 
 msgid "You can now copy elements from another event."
 msgstr "Tu peux désormais copier des éléments depuis un autre événement."
-
-msgid "You can now define registration form sections"
-msgstr "Tu peux désormais définir les sections du formulaire d’inscription"
 
 msgid "keep the auto-generated value or customize it"
 msgstr "conserver la valeur générée automatiquement ou la personnaliser"
@@ -13263,6 +13266,13 @@ msgstr ""
 "significations différentes (msgctxt)"
 
 msgid ""
+"Organize the questions of the form into named sections to group related "
+"fields together"
+msgstr ""
+"Regroupe les questions du formulaire dans des sections nommées pour "
+"regrouper les champs liés entre eux"
+
+msgid ""
 "Percentage of VAT to be calculated on the sum of the costs of the "
 "registration options."
 msgstr ""
@@ -13492,13 +13502,6 @@ msgid ""
 msgstr ""
 "Facultatif - Nombre maximal de fois qu'il peut être demandé pour toutes les "
 "inscriptions (0 = illimité)"
-
-msgid ""
-"Organize registration form questions into named sections to group related "
-"fields together"
-msgstr ""
-"Organise les questions du formulaire d'inscription dans des sections nommées"
-" pour regrouper les champs connexes"
 
 msgid ""
 "Please be careful to perform these steps - otherwise your  payment will not "
@@ -14476,13 +14479,6 @@ msgstr ""
 "Indique des détails qui permettront de t'identifier (par exemple, tes "
 "vêtements, tes bagages, le lieu de rendez-vous précis) pour nous aider à te "
 "retrouver."
-
-msgid ""
-"Lets you define sections in the registration form, grouping questions to "
-"make lengthy forms clearer"
-msgstr ""
-"Permet de définir des sections dans le formulaire d'inscription, en "
-"regroupant les questions pour rendre les longs formulaires plus clairs"
 
 msgid ""
 "Note that existing exclusive groups with the same name, will be overwritten "
@@ -15530,6 +15526,13 @@ msgstr ""
 "accédé à la plateforme avec le bon compte."
 
 msgid ""
+"No sections have been created yet for this form. Use the button above to add"
+" a section to organize its questions."
+msgstr ""
+"Aucune section n'a encore été créée pour ce formulaire. Utilise le bouton "
+"ci-dessus pour ajouter une section et organiser les questions."
+
+msgid ""
 "The character has been proposed to the staff, who will examine it and "
 "approve it or request changes if necessary."
 msgstr ""
@@ -16224,14 +16227,6 @@ msgstr ""
 " n'as rien à faire pour le moment !"
 
 msgid ""
-"No registration form sections have been created yet. Use the button above to"
-" add a section to organize your registration questions."
-msgstr ""
-"Aucune rubrique n'a encore été créée dans le formulaire d'inscription. "
-"Clique sur le bouton ci-dessus pour ajouter une rubrique et organiser tes "
-"questions d'inscription."
-
-msgid ""
 "Select how many payments to split the fee into (total amount and deadlines "
 "are divided equally starting from the registration date)"
 msgstr ""
@@ -16495,6 +16490,14 @@ msgstr ""
 "LarpManager propose plus de 100 fonctionnalités différentes. Il y en a une "
 "pour chaque aspect de l'organisation d'un événement : inscriptions, "
 "comptabilité, écriture et logistique."
+
+msgid ""
+"Lets you define sections in the registration, signup request, matchmaker and"
+" debrief forms, grouping questions to make lengthy forms clearer"
+msgstr ""
+"Ça te permet de définir des sections dans les formulaires d'inscription, de "
+"demande d'inscription, de matchmaker et de débriefing, en regroupant les "
+"questions pour rendre les longs formulaires plus clairs"
 
 msgid ""
 "Normally all character fields (public or private) are shown; with this "

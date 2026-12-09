@@ -2905,6 +2905,9 @@ msgstr "Externí stránka"
 msgid "Faction cover"
 msgstr "Obálka frakce"
 
+msgid "Form sections"
+msgstr "Sekce formuláře"
+
 msgid "Free donation"
 msgstr "Dobrovolný příspěvek"
 
@@ -5131,9 +5134,6 @@ msgstr "Registrace není otevřena"
 msgid "Registration priority"
 msgstr "Přednostní registrace"
 
-msgid "Registration sections"
-msgstr "Sekce registrace"
-
 msgid "Reserve registrations"
 msgstr "Náhradní registrace"
 
@@ -6693,8 +6693,8 @@ msgstr "Jazyk(y), ve kterém(ých) se akce koná"
 msgid "Manage participant registrations"
 msgstr "Spravovat registrace účastníků"
 
-msgid "Manage the registration sections"
-msgstr "Spravovat sekce registrace"
+msgid "Manage the sections of each form"
+msgstr "Správa sekcí jednotlivých formulářů"
 
 msgid "Membership request not submitted"
 msgstr "Žádost o členství nebyla podána"
@@ -7809,6 +7809,9 @@ msgstr "Počet sekund čekání mezi jednotlivými dávkami e-mailů."
 msgid "Secret guild: visible only to its members"
 msgstr "Tajná gilda: viditelná pouze pro její členy"
 
+msgid "Select which form this section belongs to"
+msgstr "Vyberte, ke kterému formuláři tato část patří"
+
 msgid "Send a bulk email to event's participants"
 msgstr "Rozeslat hromadný e-mail účastníkům akce"
 
@@ -8208,6 +8211,9 @@ msgstr "Nyní můžeš vytvářet frakce akce"
 msgid "You can now create the handouts of the event"
 msgstr "Nyní můžeš vytvářet handouty akce"
 
+msgid "You can now define the sections of each form"
+msgstr "Nyní můžete definovat části jednotlivých formulářů"
+
 msgid "You can now review the annual balance sheet."
 msgstr "Nyní si můžeš prohlédnout roční rozvahu."
 
@@ -8315,9 +8321,6 @@ msgstr "Nyní jsi přihlášen/a pomocí svého hlavního účtu:"
 
 msgid "You can now copy elements from another event."
 msgstr "Nyní můžeš kopírovat prvky z jiné akce."
-
-msgid "You can now define registration form sections"
-msgstr "Nyní můžeš definovat sekce registračního formuláře"
 
 msgid "keep the auto-generated value or customize it"
 msgstr "ponechat automaticky generovanou hodnotu nebo ji přizpůsobit"
@@ -12709,6 +12712,13 @@ msgstr ""
 "(msgctxt)"
 
 msgid ""
+"Organize the questions of the form into named sections to group related "
+"fields together"
+msgstr ""
+"Uspořádejte otázky formuláře do pojmenovaných sekcí, abyste seskupili "
+"související pole dohromady"
+
+msgid ""
 "Percentage of VAT to be calculated on the sum of the costs of the "
 "registration options."
 msgstr ""
@@ -12933,13 +12943,6 @@ msgid ""
 msgstr ""
 "Nepovinné - Maximální počet případů, kdy lze o to požádat při všech "
 "registracích (0 = neomezeně)"
-
-msgid ""
-"Organize registration form questions into named sections to group related "
-"fields together"
-msgstr ""
-"Rozděl otázky v registračním formuláři do pojmenovaných sekcí, abys "
-"seskupil/a související pole dohromady."
 
 msgid ""
 "Please be careful to perform these steps - otherwise your  payment will not "
@@ -13904,13 +13907,6 @@ msgid ""
 msgstr ""
 "Uveď identifikační údaje (např. oblečení, zavazadla, přesné místo setkání), "
 "které nám pomohou tě najít."
-
-msgid ""
-"Lets you define sections in the registration form, grouping questions to "
-"make lengthy forms clearer"
-msgstr ""
-"Umožňuje definovat sekce v registračním formuláři a seskupovat otázky, aby "
-"byly dlouhé formuláře přehlednější"
 
 msgid ""
 "Note that existing exclusive groups with the same name, will be overwritten "
@@ -14945,6 +14941,13 @@ msgstr ""
 "na platformu přihlásil/a pomocí správného účtu."
 
 msgid ""
+"No sections have been created yet for this form. Use the button above to add"
+" a section to organize its questions."
+msgstr ""
+"Pro tento formulář zatím nebyly vytvořeny žádné sekce. Pomocí tlačítka výše "
+"přidejte sekci a uspořádejte do ní otázky."
+
+msgid ""
 "The character has been proposed to the staff, who will examine it and "
 "approve it or request changes if necessary."
 msgstr ""
@@ -15610,13 +15613,6 @@ msgstr ""
 "nemusíš nic dělat!"
 
 msgid ""
-"No registration form sections have been created yet. Use the button above to"
-" add a section to organize your registration questions."
-msgstr ""
-"Zatím nebyly vytvořeny žádné sekce registračního formuláře. Pomocí tlačítka "
-"výše přidej sekci, abys uspořádal své registrační otázky."
-
-msgid ""
 "Select how many payments to split the fee into (total amount and deadlines "
 "are divided equally starting from the registration date)"
 msgstr ""
@@ -15858,6 +15854,14 @@ msgid ""
 msgstr ""
 "LarpManager má více než 100 různých funkcí. Najdeš zde vše pro každý aspekt "
 "organizace akce: přihlášky, účetnictví, psaní i logistiku."
+
+msgid ""
+"Lets you define sections in the registration, signup request, matchmaker and"
+" debrief forms, grouping questions to make lengthy forms clearer"
+msgstr ""
+"Umožňuje vám definovat sekce ve formulářích pro registraci, žádost o "
+"přihlášení, Matchmaker a Debrief, přičemž seskupuje otázky tak, aby byly "
+"rozsáhlé formuláře přehlednější"
 
 msgid ""
 "Normally all character fields (public or private) are shown; with this "

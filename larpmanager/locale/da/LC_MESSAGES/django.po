@@ -2905,6 +2905,9 @@ msgstr "Eksternt site"
 msgid "Faction cover"
 msgstr "Fraktionsforside"
 
+msgid "Form sections"
+msgstr "Formularafsnit"
+
 msgid "Free donation"
 msgstr "Fri donation"
 
@@ -5131,9 +5134,6 @@ msgstr "Tilmelding ikke åben"
 msgid "Registration priority"
 msgstr "Registreringsprioritet"
 
-msgid "Registration sections"
-msgstr "Registreringssektioner"
-
 msgid "Reserve registrations"
 msgstr "Reservetilmeldinger"
 
@@ -6693,8 +6693,8 @@ msgstr "Sprog, som eventet afholdes på"
 msgid "Manage participant registrations"
 msgstr "Administrer deltagerregistreringer"
 
-msgid "Manage the registration sections"
-msgstr "Administrer tilmeldingssektionerne"
+msgid "Manage the sections of each form"
+msgstr "Administrer afsnittene i hver formular"
 
 msgid "Membership request not submitted"
 msgstr "Medlemsanmodning ikke indsendt"
@@ -7808,6 +7808,9 @@ msgstr "Sekunder, der skal gå mellem hver e-mailbatch."
 msgid "Secret guild: visible only to its members"
 msgstr "Hemmelig gilde: kun synligt for dets medlemmer"
 
+msgid "Select which form this section belongs to"
+msgstr "Vælg, hvilken formular dette afsnit hører under"
+
 msgid "Send a bulk email to event's participants"
 msgstr "Send en masse-e-mail til eventets deltagere"
 
@@ -8207,6 +8210,9 @@ msgstr "Du kan nu oprette eventets fraktioner"
 msgid "You can now create the handouts of the event"
 msgstr "Du kan nu oprette eventets handouts"
 
+msgid "You can now define the sections of each form"
+msgstr "Du kan nu definere afsnittene i hver formular"
+
 msgid "You can now review the annual balance sheet."
 msgstr "Du kan nu gennemse den årlige balance."
 
@@ -8314,9 +8320,6 @@ msgstr "Du er nu logget ind med din hovedkonto:"
 
 msgid "You can now copy elements from another event."
 msgstr "Du kan nu kopiere elementer fra et andet event."
-
-msgid "You can now define registration form sections"
-msgstr "Du kan nu definere afsnit i tilmeldingsformularen"
 
 msgid "keep the auto-generated value or customize it"
 msgstr "behold den automatisk genererede værdi, eller tilpas den"
@@ -12830,6 +12833,13 @@ msgstr ""
 "betydninger (msgctxt)"
 
 msgid ""
+"Organize the questions of the form into named sections to group related "
+"fields together"
+msgstr ""
+"Inddel spørgsmålene i formularen i navngivne afsnit for at samle relaterede "
+"felter i grupper"
+
+msgid ""
 "Percentage of VAT to be calculated on the sum of the costs of the "
 "registration options."
 msgstr ""
@@ -13058,13 +13068,6 @@ msgid ""
 msgstr ""
 "Valgfrit - Maksimalt antal gange, den kan anmodes om på tværs af alle "
 "tilmeldinger (0 = ubegrænset)"
-
-msgid ""
-"Organize registration form questions into named sections to group related "
-"fields together"
-msgstr ""
-"Organiser spørgsmål i tilmeldingsformularen i navngivne afsnit for at "
-"gruppere relaterede felter"
 
 msgid ""
 "Please be careful to perform these steps - otherwise your  payment will not "
@@ -14035,13 +14038,6 @@ msgid ""
 msgstr ""
 "Medtag kendetegn (f.eks. tøj, bagage, præcist mødested), så vi lettere kan "
 "finde dig."
-
-msgid ""
-"Lets you define sections in the registration form, grouping questions to "
-"make lengthy forms clearer"
-msgstr ""
-"Giver dig mulighed for at definere afsnit i tilmeldingsformularen, der "
-"grupperer spørgsmål for at gøre lange formularer mere overskuelige"
 
 msgid ""
 "Note that existing exclusive groups with the same name, will be overwritten "
@@ -15078,6 +15074,13 @@ msgstr ""
 "platformen med den rigtige konto"
 
 msgid ""
+"No sections have been created yet for this form. Use the button above to add"
+" a section to organize its questions."
+msgstr ""
+"Der er endnu ikke oprettet nogen afsnit til denne formular. Brug knappen "
+"ovenfor til at tilføje et afsnit, så du kan strukturere spørgsmålene."
+
+msgid ""
 "The character has been proposed to the staff, who will examine it and "
 "approve it or request changes if necessary."
 msgstr ""
@@ -15742,14 +15745,6 @@ msgstr ""
 "personalet. Du behøver ikke gøre noget foreløbig!"
 
 msgid ""
-"No registration form sections have been created yet. Use the button above to"
-" add a section to organize your registration questions."
-msgstr ""
-"Der er endnu ikke oprettet sektioner i registreringsformularen. Brug knappen"
-" ovenfor til at tilføje en sektion og organisere dine "
-"registreringsspørgsmål."
-
-msgid ""
 "Select how many payments to split the fee into (total amount and deadlines "
 "are divided equally starting from the registration date)"
 msgstr ""
@@ -15994,6 +15989,14 @@ msgid ""
 msgstr ""
 "LarpManager har over 100 forskellige funktioner. Der er én til hvert aspekt "
 "af eventorganisering: tilmeldinger, regnskab, skrivning og logistik."
+
+msgid ""
+"Lets you define sections in the registration, signup request, matchmaker and"
+" debrief forms, grouping questions to make lengthy forms clearer"
+msgstr ""
+"Giver dig mulighed for at oprette sektioner i registrerings-, tilmeldings-, "
+"matchmaker- og debrief-formularerne, hvor du kan gruppere spørgsmålene for "
+"at gøre lange formularer mere overskuelige"
 
 msgid ""
 "Normally all character fields (public or private) are shown; with this "

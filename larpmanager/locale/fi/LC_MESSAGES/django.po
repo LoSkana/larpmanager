@@ -2905,6 +2905,9 @@ msgstr "Ulkoinen sivusto"
 msgid "Faction cover"
 msgstr "Ryhmän kansikuva"
 
+msgid "Form sections"
+msgstr "Lomakkeen osiot"
+
 msgid "Free donation"
 msgstr "Vapaaehtoinen lahjoitus"
 
@@ -5131,9 +5134,6 @@ msgstr "Ilmoittautuminen ei ole avoinna"
 msgid "Registration priority"
 msgstr "Ilmoittautumisen prioriteetti"
 
-msgid "Registration sections"
-msgstr "Ilmoittautumisosiot"
-
 msgid "Reserve registrations"
 msgstr "Varasijailmoittautumiset"
 
@@ -6693,8 +6693,8 @@ msgstr "Kieli(t), jolla(joilla) tapahtuma järjestetään"
 msgid "Manage participant registrations"
 msgstr "Hallitse osallistujien ilmoittautumisia"
 
-msgid "Manage the registration sections"
-msgstr "Hallitse ilmoittautumisosioita"
+msgid "Manage the sections of each form"
+msgstr "Hallitse kunkin lomakkeen osioita"
 
 msgid "Membership request not submitted"
 msgstr "Jäsenyyshakemusta ei ole toimitettu"
@@ -7808,6 +7808,9 @@ msgstr "Sekuntien määrä, joka odotetaan kunkin sähköpostierän välillä."
 msgid "Secret guild: visible only to its members"
 msgstr "Salainen kilta: näkyy vain sen jäsenille"
 
+msgid "Select which form this section belongs to"
+msgstr "Valitse, mihin lomakkeeseen tämä osa kuuluu"
+
 msgid "Send a bulk email to event's participants"
 msgstr "Lähetä joukkopostitus tapahtuman osallistujille"
 
@@ -8207,6 +8210,9 @@ msgstr "Voit nyt luoda tapahtuman ryhmittymät"
 msgid "You can now create the handouts of the event"
 msgstr "Voit nyt luoda tapahtuman handoutit"
 
+msgid "You can now define the sections of each form"
+msgstr "Nyt voit määrittää kunkin lomakkeen osiot"
+
 msgid "You can now review the annual balance sheet."
 msgstr "Voit nyt tarkastella vuosittaista tasetta."
 
@@ -8314,9 +8320,6 @@ msgstr "Olet nyt kirjautuneena sisään päätililläsi:"
 
 msgid "You can now copy elements from another event."
 msgstr "Voit nyt kopioida elementtejä toisesta tapahtumasta."
-
-msgid "You can now define registration form sections"
-msgstr "Voit nyt määrittää ilmoittautumislomakkeen osiot"
 
 msgid "keep the auto-generated value or customize it"
 msgstr "pidä automaattisesti luotu arvo tai muokkaa sitä"
@@ -12911,6 +12914,13 @@ msgstr ""
 "Valinnainen konteksti, kun samalla tekstillä on eri merkityksiä (msgctxt)"
 
 msgid ""
+"Organize the questions of the form into named sections to group related "
+"fields together"
+msgstr ""
+"Järjestä lomakkeen kysymykset nimetyihin osioihin, jotta toisiinsa liittyvät"
+" kentät voidaan ryhmitellä yhteen"
+
+msgid ""
 "Percentage of VAT to be calculated on the sum of the costs of the "
 "registration options."
 msgstr ""
@@ -13132,13 +13142,6 @@ msgid ""
 msgstr ""
 "Valinnainen - Enimmäiskertojen määrä, jolloin sitä voidaan pyytää kaikissa "
 "ilmoittautumisissa (0 = rajoittamaton)"
-
-msgid ""
-"Organize registration form questions into named sections to group related "
-"fields together"
-msgstr ""
-"Järjestä ilmoittautumislomakkeen kysymykset nimettyihin osioihin, jotta "
-"toisiinsa liittyvät kentät voidaan ryhmitellä yhteen"
 
 msgid ""
 "Please be careful to perform these steps - otherwise your  payment will not "
@@ -14102,13 +14105,6 @@ msgid ""
 msgstr ""
 "Ilmoita tunnistetiedot (esim. vaatteet, matkatavarat, tarkka "
 "kohtaamispaikka), jotta voimme löytää sinut."
-
-msgid ""
-"Lets you define sections in the registration form, grouping questions to "
-"make lengthy forms clearer"
-msgstr ""
-"Voit määritellä ilmoittautumislomakkeen osioita ja ryhmitellä kysymyksiä, "
-"jotta pitkät lomakkeet olisivat selkeämpiä"
 
 msgid ""
 "Note that existing exclusive groups with the same name, will be overwritten "
@@ -15146,6 +15142,13 @@ msgstr ""
 "kirjautunut alustalle oikealla tilillä."
 
 msgid ""
+"No sections have been created yet for this form. Use the button above to add"
+" a section to organize its questions."
+msgstr ""
+"Tälle lomakkeelle ei ole vielä luotu osioita. Lisää osio kysymysten "
+"järjestämiseksi yllä olevan painikkeen avulla."
+
+msgid ""
 "The character has been proposed to the staff, who will examine it and "
 "approve it or request changes if necessary."
 msgstr ""
@@ -15821,14 +15824,6 @@ msgstr ""
 "Sinun ei tarvitse tehdä mitään toistaiseksi!"
 
 msgid ""
-"No registration form sections have been created yet. Use the button above to"
-" add a section to organize your registration questions."
-msgstr ""
-"Ilmoittautumislomakkeeseen ei ole vielä luotu osioita. Lisää osio "
-"järjestääksesi ilmoittautumiskysymyksesi yläpuolella olevan painikkeen "
-"avulla."
-
-msgid ""
 "Select how many payments to split the fee into (total amount and deadlines "
 "are divided equally starting from the registration date)"
 msgstr ""
@@ -16082,6 +16077,14 @@ msgstr ""
 "LarpManagerissa on yli 100 erilaista ominaisuutta. Löydät ominaisuuden "
 "tapahtuman järjestämisen jokaiseen osa-alueeseen: ilmoittautumisiin, "
 "kirjanpitoon, kirjoittamiseen ja logistiikkaan."
+
+msgid ""
+"Lets you define sections in the registration, signup request, matchmaker and"
+" debrief forms, grouping questions to make lengthy forms clearer"
+msgstr ""
+"Tämän avulla voit määritellä osioita rekisteröitymis-, liittymispyyntö-, "
+"Matchmaker- ja jälkipuintilomakkeissa sekä ryhmitellä kysymyksiä, jotta "
+"pitkät lomakkeet ovat selkeämpiä"
 
 msgid ""
 "Normally all character fields (public or private) are shown; with this "

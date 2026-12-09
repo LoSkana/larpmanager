@@ -2905,6 +2905,9 @@ msgstr "Εξωτερικός ιστότοπος"
 msgid "Faction cover"
 msgstr "Εξώφυλλο παράταξης"
 
+msgid "Form sections"
+msgstr "Ενότητες φόρμας"
+
 msgid "Free donation"
 msgstr "Ελεύθερη δωρεά"
 
@@ -5131,9 +5134,6 @@ msgstr "Η εγγραφή δεν είναι ανοιχτή"
 msgid "Registration priority"
 msgstr "Προτεραιότητα εγγραφής"
 
-msgid "Registration sections"
-msgstr "Ενότητες εγγραφής"
-
 msgid "Reserve registrations"
 msgstr "Εγγραφές επιλαχόντων"
 
@@ -6693,8 +6693,8 @@ msgstr "Γλώσσα(-ες) στην/στις οποία(-ες) διεξάγετ
 msgid "Manage participant registrations"
 msgstr "Διαχείριση εγγραφών συμμετεχόντων"
 
-msgid "Manage the registration sections"
-msgstr "Διαχείριση ενοτήτων εγγραφής"
+msgid "Manage the sections of each form"
+msgstr "Διαχείριση των ενοτήτων κάθε φόρμας"
 
 msgid "Membership request not submitted"
 msgstr "Δεν έχει υποβληθεί αίτημα μέλους"
@@ -7809,6 +7809,9 @@ msgstr "Δευτερόλεπτα αναμονής ανάμεσα σε κάθε �
 msgid "Secret guild: visible only to its members"
 msgstr "Μυστική συντεχνία: ορατή μόνο στα μέλη της"
 
+msgid "Select which form this section belongs to"
+msgstr "Επιλέξτε σε ποια φόρμα ανήκει αυτή η ενότητα"
+
 msgid "Send a bulk email to event's participants"
 msgstr "Στείλε μαζικό email στους συμμετέχοντες του event"
 
@@ -8212,6 +8215,9 @@ msgstr "Τώρα μπορείς να δημιουργήσεις τις παρα�
 msgid "You can now create the handouts of the event"
 msgstr "Τώρα μπορείς να δημιουργήσεις τα Handout της εκδήλωσης"
 
+msgid "You can now define the sections of each form"
+msgstr "Τώρα μπορείτε να ορίσετε τις ενότητες κάθε φόρμας"
+
 msgid "You can now review the annual balance sheet."
 msgstr "Τώρα μπορείς να εξετάσεις τον ετήσιο ισολογισμό."
 
@@ -8319,9 +8325,6 @@ msgstr "Έχεις πλέον συνδεθεί με τον κύριο λογαρ
 
 msgid "You can now copy elements from another event."
 msgstr "Τώρα μπορείς να αντιγράψεις στοιχεία από μια άλλη εκδήλωση."
-
-msgid "You can now define registration form sections"
-msgstr "Τώρα μπορείς να ορίσεις τις ενότητες της φόρμας εγγραφής."
 
 msgid "keep the auto-generated value or customize it"
 msgstr "κράτησε την αυτόματα δημιουργημένη τιμή ή προσάρμοσέ τη"
@@ -13268,6 +13271,13 @@ msgstr ""
 "σημασία (msgctxt)"
 
 msgid ""
+"Organize the questions of the form into named sections to group related "
+"fields together"
+msgstr ""
+"Οργανώστε τις ερωτήσεις της φόρμας σε ενότητες με ονόματα, ώστε να "
+"ομαδοποιήσετε τα σχετικά πεδία"
+
+msgid ""
 "Percentage of VAT to be calculated on the sum of the costs of the "
 "registration options."
 msgstr ""
@@ -13497,13 +13507,6 @@ msgid ""
 msgstr ""
 "Προαιρετικό - Μέγιστος αριθμός φορών που μπορεί να ζητηθεί σε όλες τις "
 "εγγραφές (0 = απεριόριστο)"
-
-msgid ""
-"Organize registration form questions into named sections to group related "
-"fields together"
-msgstr ""
-"Οργάνωσε τις ερωτήσεις της φόρμας εγγραφής σε ονομαστικές ενότητες για να "
-"ομαδοποιήσεις σχετικά πεδία"
 
 msgid ""
 "Please be careful to perform these steps - otherwise your  payment will not "
@@ -14478,13 +14481,6 @@ msgid ""
 msgstr ""
 "Συμπερίλαβε στοιχεία αναγνώρισης (π.χ. ρούχα, αποσκευές, ακριβές σημείο "
 "συνάντησης) για να μπορέσουμε να σε εντοπίσουμε."
-
-msgid ""
-"Lets you define sections in the registration form, grouping questions to "
-"make lengthy forms clearer"
-msgstr ""
-"Σου επιτρέπει να ορίσεις ενότητες στη φόρμα εγγραφής, ομαδοποιώντας τις "
-"ερωτήσεις ώστε οι μεγάλες φόρμες να είναι πιο ξεκάθαρες"
 
 msgid ""
 "Note that existing exclusive groups with the same name, will be overwritten "
@@ -15524,6 +15520,14 @@ msgstr ""
 " πλατφόρμα με τον σωστό λογαριασμό"
 
 msgid ""
+"No sections have been created yet for this form. Use the button above to add"
+" a section to organize its questions."
+msgstr ""
+"Δεν έχουν δημιουργηθεί ακόμη ενότητες για αυτή τη φόρμα. Χρησιμοποιήστε το "
+"κουμπί παραπάνω για να προσθέσετε μια ενότητα και να οργανώσετε τις "
+"ερωτήσεις της."
+
+msgid ""
 "The character has been proposed to the staff, who will examine it and "
 "approve it or request changes if necessary."
 msgstr ""
@@ -16220,14 +16224,6 @@ msgstr ""
 "προσωπικό. Προς το παρόν δεν χρειάζεται να κάνεις τίποτα!"
 
 msgid ""
-"No registration form sections have been created yet. Use the button above to"
-" add a section to organize your registration questions."
-msgstr ""
-"Δεν έχουν δημιουργηθεί ακόμη ενότητες φόρμας εγγραφής. Χρησιμοποίησε το "
-"παραπάνω κουμπί για να προσθέσεις μια ενότητα και να οργανώσεις τις "
-"ερωτήσεις εγγραφής σου."
-
-msgid ""
 "Select how many payments to split the fee into (total amount and deadlines "
 "are divided equally starting from the registration date)"
 msgstr ""
@@ -16490,6 +16486,14 @@ msgstr ""
 "Το LarpManager έχει πάνω από 100 διαφορετικές λειτουργίες. Υπάρχει μία για "
 "κάθε πτυχή της διοργάνωσης event: εγγραφές, λογιστική, συγγραφή και "
 "logistics."
+
+msgid ""
+"Lets you define sections in the registration, signup request, matchmaker and"
+" debrief forms, grouping questions to make lengthy forms clearer"
+msgstr ""
+"Σας επιτρέπει να ορίζετε ενότητες στις φόρμες εγγραφής, αίτησης συμμετοχής, "
+"Matchmaker και Απολογισμού, ομαδοποιώντας τις ερωτήσεις ώστε να γίνονται πιο"
+" κατανοητές οι εκτενείς φόρμες"
 
 msgid ""
 "Normally all character fields (public or private) are shown; with this "

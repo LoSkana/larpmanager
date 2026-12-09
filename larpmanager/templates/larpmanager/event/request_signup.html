@@ -22,3 +22,7 @@
         </form>
     </div>
 {% endblock content %}
+{% block js %}
+    {% include "elements/form/mandatory_check.js" with submit_id="request_signup_go" %}
+    {% include "elements/form/max_length.js" %}
+{% endblock js %}

@@ -649,7 +649,7 @@ class RegistrationGiftForm(RegistrationForm):
 
 
 class SingleApplicableRegistrationForm(BaseRegistrationForm):
-    """General base for player-facing forms, bound to an existing Registration, yet managed separately."""
+    """General base for player-facing forms with the questions of a single applicable form, managed separately."""
 
     # The type of registration questions to handle
     applicable: RegistrationQuestionApplicable
@@ -711,7 +711,7 @@ class DebriefForm(SingleApplicableRegistrationForm):
     applicable = RegistrationQuestionApplicable.DEBRIEF
 
 
-class RequestApprovalForm(BaseRegistrationForm):
+class RequestApprovalForm(SingleApplicableRegistrationForm):
     """Player-facing form for a signup approval request.
 
     Creates a pending Registration (no ticket, awaiting organizer approval) and saves answers
@@ -719,9 +719,7 @@ class RequestApprovalForm(BaseRegistrationForm):
     confirmation checkbox.
     """
 
-    class Meta:
-        model = Registration
-        fields = ()
+    applicable = RegistrationQuestionApplicable.REQUEST
 
     confirm = forms.BooleanField(
         required=True,
@@ -730,47 +728,17 @@ class RequestApprovalForm(BaseRegistrationForm):
     )
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        """Initialize form with the request questions for the current event."""
+        """Initialize form with the request questions, keeping the confirmation checkbox first."""
         super().__init__(*args, **kwargs)
-
-        self.questions = []
-        self.sections = {}
-        self.section_descriptions = {}
-        self.profiles = {}
-
-        event_id = self.params["run"].event_id
-        self._init_registration_question(self.instance, event_id)
-        for question in self.questions:
-            self._init_request_field(question)
-
-        # Keep the confirmation checkbox first
         self.fields = {"confirm": self.fields.pop("confirm"), **self.fields}
-
-    def _init_questions(self, event_id: int) -> None:
-        """Load only the request-applicable registration questions."""
-        self.questions = get_cached_registration_questions(event_id, applicable=RegistrationQuestionApplicable.REQUEST)
-
-    def _init_request_field(self, question: dict) -> None:
-        """Initialize a single request question field (mirrors RegistrationForm.init_question)."""
-        if skip_registration_question(question, self.instance, self.params["features"]):
-            return
-
-        field_key = self._init_field(question, registration_counts=None, is_organizer=False)
-        if not field_key:
-            return
-
-        if question.get("section_name"):
-            self.sections["id_" + field_key] = question["section_name"]
-            if question.get("section_description"):
-                self.section_descriptions[question["section_name"]] = question["section_description"]
+        self.mandatory.insert(0, "id_confirm")
 
     def save(self, commit: bool = True) -> Registration:  # noqa: FBT001, FBT002
         """Save the pending registration and its request-question answers."""
         self.instance.pending = True
         if commit:
             self.instance.save()
-        self.save_registration_questions(self.instance, is_organizer=False)
-        return self.instance
+        return super().save(commit=commit)
 
 
 class SignupRequestAssignForm(BaseForm):
@@ -1381,15 +1349,21 @@ class OrgaRegistrationTicketForm(BaseModelForm):
 class OrgaRegistrationSectionForm(BaseModelForm):
     """Form for OrgaRegistrationSection."""
 
-    page_info = _("Organize registration form questions into named sections to group related fields together")
+    page_info = _("Organize the questions of the form into named sections to group related fields together")
 
     page_title = _("Form section")
 
     class Meta:
         model = RegistrationSection
-        exclude: ClassVar[list] = ["order"]
+        exclude: ClassVar[list] = ["order", "applicable"]
 
         widgets: ClassVar[dict] = {"description": WritingTinyMCE()}
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        """Initialize the form, binding a new section to the form it is created in."""
+        super().__init__(*args, **kwargs)
+        if not self.instance.pk and "registration_typ" in self.params:
+            self.instance.applicable = self.params["registration_typ"]
 
 
 class OrgaRegistrationQuestionForm(BaseModelForm):
@@ -1437,11 +1411,11 @@ class OrgaRegistrationQuestionForm(BaseModelForm):
         features = self.params["features"]
         event = self.params["event"]
 
-        # Sections only make sense for the standard registration form
-        registration_typ = self.params.get("registration_typ", RegistrationQuestionApplicable.REGISTRATION)
-        if registration_typ != RegistrationQuestionApplicable.REGISTRATION or "reg_que_sections" not in features:
+        # Sections are offered among the ones of the question's own form
+        if "reg_que_sections" not in features:
             self.delete_field("section")
         else:
+            self.fields["section"].widget.set_applicable(self._get_applicable())
             self.configure_field_event("section", event)
             self.fields["section"].empty_label = _("--- Empty")
             self.fields["section"].to_field_name = "uuid"
@@ -1488,6 +1462,12 @@ class OrgaRegistrationQuestionForm(BaseModelForm):
         self.fields["status"].help_text = ", ".join(
             f"<b>{choice.label}</b>: {text}" for choice, text in help_texts.items() if choice.value in visible_choices
         )
+
+    def _get_applicable(self) -> str:
+        """Return the form the question belongs to: its own if saved, else the form it is created in."""
+        if self.instance.pk:
+            return self.instance.applicable
+        return self.params.get("registration_typ", RegistrationQuestionApplicable.REGISTRATION)
 
     def _init_type(self) -> None:
         """Initialize registration question type field choices.
