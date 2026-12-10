@@ -53,6 +53,9 @@ AUTHENTICATION_BACKENDS = [
 
     # `allauth` specific authentication methods, such as login by e-mail
     'allauth.account.auth_backends.AuthenticationBackend',
+
+    # Switching to a delegated account logs in with the plain model backend
+    'django.contrib.auth.backends.ModelBackend',
 ]
 
 SITE_ID = 1
