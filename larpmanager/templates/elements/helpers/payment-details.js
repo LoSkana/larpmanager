@@ -32,7 +32,8 @@ window.addEventListener('DOMContentLoaded', function() {
 
         const checkboxes = document.querySelectorAll('#id_payment_methods input[type="checkbox"]');
 
-        if (![...checkboxes].some(cb => cb.checked)) {
+        // Suggest wire transfer only on the first setup, not when all methods were removed on purpose
+        if ({{ form.first_setup|yesno:"true,false" }} && ![...checkboxes].some(cb => cb.checked)) {
             const wireCheckbox = [...checkboxes].find(cb => cb.value === wireMethodUuid);
             if (wireCheckbox) wireCheckbox.checked = true;
         }
