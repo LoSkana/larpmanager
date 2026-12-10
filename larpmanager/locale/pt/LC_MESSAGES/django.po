@@ -17265,3 +17265,134 @@ msgstr ""
 
 msgid "Department member"
 msgstr "Membro do departamento"
+
+msgid "0 EUR booking to settle an automatically cancelled invoice"
+msgstr "Reserva de 0 EUR para liquidar uma fatura cancelada automaticamente"
+
+msgid "Amount to pay"
+msgstr "Montante a pagar"
+
+msgid "Asset management"
+msgstr "Gestão de ativos"
+
+msgid "Bank account"
+msgstr "Conta bancária"
+
+msgid "Billing account"
+msgstr "Conta de faturação"
+
+#, python-format
+msgid "Change of the registration to %(event)s, correcting %(invoices)s"
+msgstr "Alteração da inscrição em %(event)s, corrigindo %(invoices)s"
+
+msgid "Collective item"
+msgstr "Rubrica coletiva"
+
+msgid "Commercial business operation"
+msgstr "Operações comerciais"
+
+msgid "Credit note"
+msgstr "Nota de crédito"
+
+msgid "Credit note total"
+msgstr "Total da nota de crédito"
+
+msgid "Download PDF"
+msgstr "Descarregar PDF"
+
+msgid "IBAN, name or id of the EasyVerein bank account shown on the invoices"
+msgstr ""
+"IBAN, nome ou número de identificação da conta bancária da EasyVerein que "
+"consta nas faturas"
+
+msgid ""
+"If checked, each registration gets an invoice in EasyVerein, and the "
+"payments reconciled there are booked on the registration. Do not activate "
+"payment methods in LarpManager"
+msgstr ""
+"Se esta opção estiver marcada, cada inscrição recebe uma fatura no "
+"EasyVerein, e os pagamentos reconciliados nessa plataforma são lançados na "
+"inscrição. Não atives métodos de pagamento no LarpManager"
+
+#, python-brace-format
+msgid ""
+"Instructions shown to participants to pay their invoice: {number} is "
+"replaced by the invoice number, {amount} by the amount to pay, {iban}, {bic}"
+" and {account_holder} by the bank account and {epc_qr} by the QR code "
+"(GiroCode) for banking apps"
+msgstr ""
+"Instruções apresentadas aos participantes para pagarem a sua fatura: "
+"{number} é substituído pelo número da fatura, {amount} pelo montante a "
+"pagar, {iban}, {bic} e {account_holder} pelos dados da conta bancária e "
+"{epc_qr} pelo código QR (GiroCode) para aplicações bancárias"
+
+msgid "Invoice"
+msgstr "Fatura"
+
+msgid "Invoice number prefix"
+msgstr "Prefixo do número da fatura"
+
+msgid "Invoice total"
+msgstr "Total da fatura"
+
+msgid "Invoices"
+msgstr "Faturas"
+
+msgid ""
+"Issuing the invoice takes longer than usual: please reload this page later."
+msgstr ""
+"A emissão da fatura está a demorar mais do que o habitual: por favor, "
+"atualiza esta página mais tarde."
+
+msgid "Non-profit area"
+msgstr "Área sem fins lucrativos"
+
+msgid ""
+"Number of the EasyVerein billing account of the invoice items (e.g. 43010)"
+msgstr ""
+"Número da conta de faturação EasyVerein dos itens da fatura (por exemplo, "
+"43010)"
+
+msgid "Payment instructions"
+msgstr "Instruções de pagamento"
+
+msgid ""
+"Payments are reconciled by the association and shown here within a day."
+msgstr ""
+"Os pagamentos são reconciliados pela associação e aparecem aqui no prazo de "
+"um dia."
+
+msgid "Prefix of the invoice numbers, unique for each organization"
+msgstr "Prefixo dos números de fatura, único para cada organização"
+
+msgid "Purpose operation"
+msgstr "Operação de finalidade"
+
+#, python-format
+msgid "Registration to %(event)s"
+msgstr "Inscrições para %(event)s"
+
+#, python-format
+msgid "Registration to %(event)s changed or cancelled"
+msgstr "As inscrições para %(event)s foram alteradas ou canceladas"
+
+msgid "SKR42 tax sphere of the invoice items"
+msgstr "Área fiscal SKR42 dos itens da fatura"
+
+msgid "Show invoices"
+msgstr "Mostrar faturas"
+
+msgid "Sphere"
+msgstr "Esfera"
+
+msgid "The invoice is not available yet, please try again later"
+msgstr "A fatura ainda não está disponível. Por favor, tenta mais tarde."
+
+msgid "We will transfer the amount back to you."
+msgstr "Vamos devolver-te o montante."
+
+msgid ""
+"Your invoice is being issued, this page updates by itself in a few seconds."
+msgstr ""
+"A tua fatura está a ser emitida; esta página atualiza-se automaticamente "
+"dentro de alguns segundos."

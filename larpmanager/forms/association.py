@@ -1022,6 +1022,63 @@ class ExeConfigForm(ConfigForm):
             _("Names of the EasyVerein member groups of this department, separated by commas"),
         )
 
+        self.add_configs(
+            "easyverein_invoices",
+            ConfigType.BOOL,
+            _("Invoices"),
+            _(
+                "If checked, each registration gets an invoice in EasyVerein, and the payments reconciled there "
+                "are booked on the registration. Do not activate payment methods in LarpManager"
+            ),
+        )
+
+        self.add_configs(
+            "easyverein_invoice_prefix",
+            ConfigType.CHAR,
+            _("Invoice number prefix"),
+            _("Prefix of the invoice numbers, unique for each organization") + " (LM-)",
+        )
+
+        self.add_configs(
+            "easyverein_billing_account",
+            ConfigType.CHAR,
+            _("Billing account"),
+            _("Number of the EasyVerein billing account of the invoice items (e.g. 43010)"),
+        )
+
+        sphere_choices = [
+            ("", _("Collective item")),
+            ("1", _("Non-profit area")),
+            ("2", _("Asset management")),
+            ("3", _("Purpose operation")),
+            ("4", _("Commercial business operation")),
+        ]
+        self.add_configs(
+            "easyverein_sphere",
+            ConfigType.CHOICE,
+            _("Sphere"),
+            _("SKR42 tax sphere of the invoice items"),
+            sphere_choices,
+        )
+
+        self.add_configs(
+            "easyverein_bank_account",
+            ConfigType.CHAR,
+            _("Bank account"),
+            _("IBAN, name or id of the EasyVerein bank account shown on the invoices"),
+        )
+
+        self.add_configs(
+            "easyverein_payment_info",
+            ConfigType.HTML,
+            _("Payment instructions"),
+            _(
+                "Instructions shown to participants to pay their invoice: {number} is replaced by the invoice "
+                "number, {amount} by the amount to pay, {iban}, {bic} and {account_holder} by the bank account "
+                "and {epc_qr} by the QR code (GiroCode) for banking apps"
+            ),
+        )
+
     def set_config_receipts(self) -> None:
         """Configure APS non-fiscal receipt header fields."""
         if "receipts" not in self.params["features"]:

@@ -114,6 +114,13 @@ from larpmanager.utils.core.common import (
 from larpmanager.utils.core.exceptions import RedirectError, check_association_feature
 from larpmanager.utils.larpmanager.tasks import notify_admins
 from larpmanager.utils.registrations.status import _status_payment, registration_status
+from larpmanager.utils.services.easyverein_invoice import (
+    get_current_invoice,
+    get_invoice_display,
+    get_invoice_pdf,
+    refresh_registration_payments,
+    sync_registration_invoice,
+)
 from larpmanager.utils.users.fiscal_code import calculate_fiscal_code
 
 logger = logging.getLogger(__name__)
@@ -413,6 +420,44 @@ def _redirect_registration_payment(event_slug: str, registration_uuid: str, meth
 
 
 @login_required
+def event_payments_registration_invoice(request: HttpRequest, event_slug: str, registration_uuid: str) -> HttpResponse:
+    """Download the PDF of the EasyVerein invoice of the user's registration."""
+    context = get_context(request)
+    check_association_feature(request, context, "payment")
+    registration = get_accounting_registration(request, context, registration_uuid)
+    if registration.run.get_slug() != event_slug:
+        raise Http404
+    document_id = request.GET.get("doc")
+    pdf = get_invoice_pdf(registration, int(document_id) if document_id and document_id.isdigit() else None)
+    if not pdf:
+        messages.error(request, _("The invoice is not available yet, please try again later"))
+        return _redirect_registration_payment(event_slug, registration_uuid, None)
+    filename, content = pdf
+    response = HttpResponse(content, content_type="application/pdf")
+    response["Content-Disposition"] = f'attachment; filename="{filename}"'
+    return response
+
+
+def _get_payment_registration(request: HttpRequest, context: dict, registration_uuid: str) -> Registration:
+    """Return the registration to pay, with the payments reconciled in EasyVerein since the last daily sync."""
+    registration = get_accounting_registration(request, context, registration_uuid)
+    if refresh_registration_payments(registration):
+        registration = get_accounting_registration(request, context, registration_uuid)
+    return registration
+
+
+def _easyverein_payment_page(request: HttpRequest, context: dict, registration: Registration) -> HttpResponse | None:
+    """Render the EasyVerein invoice of a registration, or None if it is not invoiced in EasyVerein."""
+    context["easyverein_invoice"] = get_invoice_display(registration)
+    if not context["easyverein_invoice"]:
+        return None
+    # Issue the missing invoice (e.g. after a failed sync) once, not on every automatic reload
+    if context["easyverein_invoice"]["pending"] and "invoice_wait" not in request.GET:
+        sync_registration_invoice(registration.id)
+    return render(request, "larpmanager/member/accounting_registration_easyverein.html", context)
+
+
+@login_required
 def event_payments_registration(
     request: HttpRequest, event_slug: str, registration_uuid: str, method: str | None = None
 ) -> HttpResponse:
@@ -440,7 +485,7 @@ def event_payments_registration(
     check_association_feature(request, context, "payment")
 
     # Get event context and mark as accounting page
-    registration = get_accounting_registration(request, context, registration_uuid)
+    registration = _get_payment_registration(request, context, registration_uuid)
     if registration.run.get_slug() != event_slug:
         return _redirect_registration_payment(registration.run.get_slug(), registration_uuid, method)
     context = get_event_context(request, registration.run.get_slug())
@@ -451,6 +496,11 @@ def event_payments_registration(
 
     # Load membership status for permission checks
     registration.membership = get_user_membership(registration.member, context["association_id"])
+
+    # Registrations invoiced in EasyVerein are paid there: their documents are shown even when all is paid
+    easyverein_response = _easyverein_payment_page(request, context, registration)
+    if easyverein_response:
+        return easyverein_response
 
     # Check payment preconditions (already paid, pending verification, membership approval)
     precondition_redirect = _check_registration_payment_preconditions(request, context, registration)
@@ -1507,6 +1557,11 @@ def event_payments(request: HttpRequest, event_slug: str) -> HttpResponse:
     context["remaining"] = remaining
     context["payment_run_status"] = run_status
     context["payments_text"] = _get_payments_text(context)
+    if get_current_invoice(registration):
+        context["easyverein_documents_url"] = reverse(
+            "event_payments_registration",
+            kwargs={"event_slug": registration.run.get_slug(), "registration_uuid": str(registration.uuid)},
+        )
 
     return render(request, "larpmanager/member/event_payments.html", context)
 

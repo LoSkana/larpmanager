@@ -681,6 +681,11 @@ class AccountingItemDiscount(AccountingItem):
 
     disc = models.ForeignKey(Discount, on_delete=models.CASCADE, related_name="accounting_items")
 
+    @property
+    def deducted(self) -> Decimal:
+        """Return the amount deducted from the registration fee."""
+        return self.disc.value
+
     class Meta:
         constraints: ClassVar[list] = [
             UniqueConstraint(

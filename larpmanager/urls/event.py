@@ -439,6 +439,11 @@ urlpatterns = [
         name="event_payments",
     ),
     path(
+        "<slug:event_slug>/payments/<slug:registration_uuid>/invoice.pdf",
+        views_ua.event_payments_registration_invoice,
+        name="event_payments_registration_invoice",
+    ),
+    path(
         "<slug:event_slug>/payments/<slug:registration_uuid>/",
         views_ua.event_payments_registration,
         name="event_payments_registration",

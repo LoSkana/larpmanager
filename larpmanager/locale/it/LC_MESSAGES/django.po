@@ -17448,3 +17448,135 @@ msgstr ""
 
 msgid "Department member"
 msgstr "Membro del dipartimento"
+
+msgid "0 EUR booking to settle an automatically cancelled invoice"
+msgstr ""
+"Prenotazione da 0 EUR per saldare una fattura cancellata automaticamente"
+
+msgid "Amount to pay"
+msgstr "Importo da pagare"
+
+msgid "Asset management"
+msgstr "Gestione patrimoniale"
+
+msgid "Bank account"
+msgstr "Conto corrente"
+
+msgid "Billing account"
+msgstr "Conto di fatturazione"
+
+#, python-format
+msgid "Change of the registration to %(event)s, correcting %(invoices)s"
+msgstr "Modifica dell'iscrizione a %(event)s, a correzione di %(invoices)s"
+
+msgid "Collective item"
+msgstr "Voce collettiva"
+
+msgid "Commercial business operation"
+msgstr "Attività commerciale"
+
+msgid "Credit note"
+msgstr "Nota di credito"
+
+msgid "Credit note total"
+msgstr "Totale nota di credito"
+
+msgid "Download PDF"
+msgstr "Scarica il PDF"
+
+msgid "IBAN, name or id of the EasyVerein bank account shown on the invoices"
+msgstr ""
+"IBAN, nome o numero di identificazione del conto bancario EasyVerein "
+"indicato sulle fatture"
+
+msgid ""
+"If checked, each registration gets an invoice in EasyVerein, and the "
+"payments reconciled there are booked on the registration. Do not activate "
+"payment methods in LarpManager"
+msgstr ""
+"Se questa opzione è selezionata, ogni iscrizione riceve una fattura in "
+"EasyVerein e i pagamenti riconciliati lì vengono registrati sull'iscrizione."
+" Non attivare i metodi di pagamento in LarpManager"
+
+#, python-brace-format
+msgid ""
+"Instructions shown to participants to pay their invoice: {number} is "
+"replaced by the invoice number, {amount} by the amount to pay, {iban}, {bic}"
+" and {account_holder} by the bank account and {epc_qr} by the QR code "
+"(GiroCode) for banking apps"
+msgstr ""
+"Istruzioni fornite ai partecipanti per il pagamento della fattura: {number} "
+"va sostituito con il numero della fattura, {amount} con l'importo da pagare,"
+" {iban}, {bic} e {account_holder} con i dati del conto corrente e {epc_qr} "
+"con il codice QR (GiroCode) per le app bancarie"
+
+msgid "Invoice"
+msgstr "Fattura"
+
+msgid "Invoice number prefix"
+msgstr "Prefisso del numero di fattura"
+
+msgid "Invoice total"
+msgstr "Totale della fattura"
+
+msgid "Invoices"
+msgstr "Fatture"
+
+msgid ""
+"Issuing the invoice takes longer than usual: please reload this page later."
+msgstr ""
+"L'emissione della fattura richiede più tempo del solito: ricarica questa "
+"pagina più tardi."
+
+msgid "Non-profit area"
+msgstr "Settore no profit"
+
+msgid ""
+"Number of the EasyVerein billing account of the invoice items (e.g. 43010)"
+msgstr ""
+"Numero del conto di fatturazione EasyVerein relativo alle voci della fattura"
+" (ad es. 43010)"
+
+msgid "Payment instructions"
+msgstr "Istruzioni per il pagamento"
+
+msgid ""
+"Payments are reconciled by the association and shown here within a day."
+msgstr ""
+"I pagamenti vengono verificati dall'associazione e visualizzati qui entro un"
+" giorno."
+
+msgid "Prefix of the invoice numbers, unique for each organization"
+msgstr "Prefisso dei numeri di fattura, unico per ogni organizzazione"
+
+msgid "Purpose operation"
+msgstr "Funzionamento previsto"
+
+#, python-format
+msgid "Registration to %(event)s"
+msgstr "Iscrizione a %(event)s"
+
+#, python-format
+msgid "Registration to %(event)s changed or cancelled"
+msgstr "Le iscrizioni a %(event)s sono state modificate o cancellate"
+
+msgid "SKR42 tax sphere of the invoice items"
+msgstr "Campo fiscale SKR42 delle voci della fattura"
+
+msgid "Show invoices"
+msgstr "Mostra le fatture"
+
+msgid "Sphere"
+msgstr "Sfera"
+
+msgid "The invoice is not available yet, please try again later"
+msgstr "La fattura non è ancora disponibile, riprova più tardi"
+
+msgid "We will transfer the amount back to you."
+msgstr "Ti rimborseremo l'importo."
+
+msgid ""
+"Your invoice is being issued, this page updates by itself in a few seconds."
+msgstr ""
+"La tua fattura è in fase di emissione; questa pagina si aggiornerà "
+"automaticamente tra pochi secondi."

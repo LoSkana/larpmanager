@@ -737,14 +737,16 @@ def _is_safe_url(value: str) -> bool:
 class _HtmlSanitizer(HTMLParser):
     """HTML sanitizer that strips dangerous tags and attributes to prevent XSS."""
 
-    def __init__(self) -> None:
+    def __init__(self, extra_attrs: dict[str, set[str]] | None = None) -> None:
         super().__init__(convert_charrefs=False)
         self._parts: list[str] = []
+        self._extra_attrs = extra_attrs or {}
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag not in _ALLOWED_HTML_TAGS:
             return
         allowed = _ALLOWED_HTML_ATTRS.get("*", set()) | _ALLOWED_HTML_ATTRS.get(tag, set())
+        allowed |= self._extra_attrs.get("*", set()) | self._extra_attrs.get(tag, set())
         safe_attrs = []
         has_target = False
         for attr, val in attrs:
@@ -779,11 +781,15 @@ class _HtmlSanitizer(HTMLParser):
         return "".join(self._parts)
 
 
-def _sanitize_html(text: str) -> str:
-    """Sanitize HTML to prevent XSS while preserving safe formatting tags."""
+def _sanitize_html(text: str, extra_attrs: dict[str, set[str]] | None = None) -> str:
+    """Sanitize HTML to prevent XSS while preserving safe formatting tags.
+
+    extra_attrs allows further attributes by tag ("*" for all tags), e.g. the style
+    attribute, whose CSS is still checked against dangerous patterns.
+    """
     if not text:
         return text
-    sanitizer = _HtmlSanitizer()
+    sanitizer = _HtmlSanitizer(extra_attrs)
     sanitizer.feed(text)
     return sanitizer.get_html()
 

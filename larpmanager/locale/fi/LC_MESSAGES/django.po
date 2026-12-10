@@ -17147,3 +17147,131 @@ msgstr ""
 
 msgid "Department member"
 msgstr "Laitoksen jäsen"
+
+msgid "0 EUR booking to settle an automatically cancelled invoice"
+msgstr "0 euron varaus automaattisesti peruutetun laskun maksamiseksi"
+
+msgid "Amount to pay"
+msgstr "Maksettava summa"
+
+msgid "Asset management"
+msgstr "Varainhoito"
+
+msgid "Bank account"
+msgstr "Pankkitili"
+
+msgid "Billing account"
+msgstr "Laskutusosoite"
+
+#, python-format
+msgid "Change of the registration to %(event)s, correcting %(invoices)s"
+msgstr "Ilmoittautumisen muutos tapahtumaan %(event)s, korjaa %(invoices)s"
+
+msgid "Collective item"
+msgstr "Yhteenlaskettu erä"
+
+msgid "Commercial business operation"
+msgstr "Kaupallinen liiketoiminta"
+
+msgid "Credit note"
+msgstr "Hyvityslasku"
+
+msgid "Credit note total"
+msgstr "Hyvityslomakkeen kokonaissumma"
+
+msgid "Download PDF"
+msgstr "Lataa PDF"
+
+msgid "IBAN, name or id of the EasyVerein bank account shown on the invoices"
+msgstr ""
+"Laskuissa mainittu EasyVerein-pankkitilin IBAN-numero, nimi tai tunniste"
+
+msgid ""
+"If checked, each registration gets an invoice in EasyVerein, and the "
+"payments reconciled there are booked on the registration. Do not activate "
+"payment methods in LarpManager"
+msgstr ""
+"Jos tämä ruutu on valittuna, jokaisesta ilmoittautumisesta luodaan lasku "
+"EasyVerein-järjestelmässä, ja siellä täsmäytetyt maksut kirjataan kyseiseen "
+"ilmoittautumiseen. Älä ota maksutapoja käyttöön LarpManagerissa"
+
+#, python-brace-format
+msgid ""
+"Instructions shown to participants to pay their invoice: {number} is "
+"replaced by the invoice number, {amount} by the amount to pay, {iban}, {bic}"
+" and {account_holder} by the bank account and {epc_qr} by the QR code "
+"(GiroCode) for banking apps"
+msgstr ""
+"Osallistujille annetut ohjeet laskun maksamiseksi: {number} korvataan laskun"
+" numerolla, {amount} maksettavalla summalla, {iban}, {bic} ja "
+"{account_holder} pankkitilin tiedoilla sekä {epc_qr} pankkisovelluksissa "
+"käytettävällä QR-koodilla (GiroCode)"
+
+msgid "Invoice"
+msgstr "Lasku"
+
+msgid "Invoice number prefix"
+msgstr "Laskun numeron etuliite"
+
+msgid "Invoice total"
+msgstr "Laskun kokonaissumma"
+
+msgid "Invoices"
+msgstr "Laskut"
+
+msgid ""
+"Issuing the invoice takes longer than usual: please reload this page later."
+msgstr ""
+"Laskun laatiminen kestää tavallista kauemmin: päivitä tämä sivu myöhemmin."
+
+msgid "Non-profit area"
+msgstr "Voittoa tavoittelematon ala"
+
+msgid ""
+"Number of the EasyVerein billing account of the invoice items (e.g. 43010)"
+msgstr ""
+"Laskutusriveissä mainittu EasyVerein-laskutustilin numero (esim. 43010)"
+
+msgid "Payment instructions"
+msgstr "Maksuohjeet"
+
+msgid ""
+"Payments are reconciled by the association and shown here within a day."
+msgstr "Yhdistys tarkistaa maksut, ja ne näkyvät tässä päivän kuluessa."
+
+msgid "Prefix of the invoice numbers, unique for each organization"
+msgstr ""
+"Laskunumeroiden etuliite, joka on yksilöllinen jokaiselle organisaatiolle"
+
+msgid "Purpose operation"
+msgstr "Käyttötarkoitus"
+
+#, python-format
+msgid "Registration to %(event)s"
+msgstr "Ilmoittautuminen %(event)san"
+
+#, python-format
+msgid "Registration to %(event)s changed or cancelled"
+msgstr ""
+"%(event)sn ilmoittautumistiedot ovat muuttuneet tai tapahtuma on peruutettu"
+
+msgid "SKR42 tax sphere of the invoice items"
+msgstr "Laskuerien verotusalue SKR42"
+
+msgid "Show invoices"
+msgstr "Näytä laskut"
+
+msgid "Sphere"
+msgstr "Pallo"
+
+msgid "The invoice is not available yet, please try again later"
+msgstr "Laskua ei ole vielä saatavilla. Yritä myöhemmin uudelleen."
+
+msgid "We will transfer the amount back to you."
+msgstr "Siirrämme summan takaisin sinulle."
+
+msgid ""
+"Your invoice is being issued, this page updates by itself in a few seconds."
+msgstr ""
+"Laskuasi laaditaan parhaillaan; tämä sivu päivittyy automaattisesti muutaman"
+" sekunnin kuluttua."
