@@ -23,6 +23,7 @@
 from django.test import override_settings
 
 from larpmanager.tests.unit.base import BaseTestCase
+from larpmanager.utils.core.self_hosted import delegated_email_domain
 
 
 class TestSelfHostedHome(BaseTestCase):
@@ -86,3 +87,13 @@ class TestSelfHostedHome(BaseTestCase):
         response = self.client.get("/privacy/")
         assert response.status_code == 302
         assert response["Location"] == "https://example.org/privacy/"
+
+    @override_settings(SELF_HOSTED=True, SELF_HOSTED_DELEGATED_EMAIL_DOMAIN="example.org")
+    def test_delegated_email_domain(self) -> None:
+        """A self-hosted installation gives the delegated accounts addresses of its own domain."""
+        assert delegated_email_domain() == "example.org"
+
+    @override_settings(SELF_HOSTED_DELEGATED_EMAIL_DOMAIN="example.org")
+    def test_delegated_email_domain_default(self) -> None:
+        """Without SELF_HOSTED, the delegated accounts keep the larpmanager.com domain."""
+        assert delegated_email_domain() == "larpmanager.com"
