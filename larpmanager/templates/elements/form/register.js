@@ -161,6 +161,11 @@ $(document).ready(function(){
            sum += get_option_price($(this).parent());
         });
 
+        // Options of read only questions are shown as text, with the price of the selection
+        $('.plot[data-price]').each(function () {
+           sum += parseFloat($(this).data('price')) || 0;
+        });
+
         $('#id_pay_what').each(function(index, value) {
            sum += parseInt($(this).val()) || 0;
         });

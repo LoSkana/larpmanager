@@ -701,6 +701,11 @@ class BaseRegistrationForm(BaseModelFormRun):
 
         return option_display_name, remaining_availability, True
 
+    @staticmethod
+    def _option_prices(question: dict) -> dict[str, Any]:
+        """Return the price of the options of a question by option UUID."""
+        return {str(option["uuid"]): option.get("price") or 0 for option in question.get("options") or []}
+
     def get_choice_options(
         self,
         question: dict,
@@ -1462,7 +1467,7 @@ class BaseRegistrationForm(BaseModelFormRun):
             "help_text": help_text,
         }
         if not is_field_active:
-            field_kwargs["widget"] = ReadOnlyChoiceWidget()
+            field_kwargs["widget"] = ReadOnlyChoiceWidget(prices=self._option_prices(question))
         elif self._use_inline_widgets_v20:
             hint = _("Choose one option")
             field_kwargs["help_text"] = f'<span class="choice-hint">{hint}</span>' + (
@@ -1534,7 +1539,7 @@ class BaseRegistrationForm(BaseModelFormRun):
 
         # Create the multiple choice field with checkbox widget
         if not is_field_active:
-            widget = ReadOnlyChoiceWidget()
+            widget = ReadOnlyChoiceWidget(prices=self._option_prices(question))
         elif self._use_inline_widgets_v20:
             widget = DescriptionCheckboxSelectMultiple(
                 attrs={"class": "my-checkbox-class"},

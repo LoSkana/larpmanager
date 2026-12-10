@@ -22,6 +22,7 @@ from __future__ import annotations
 import itertools
 from collections import defaultdict
 from datetime import timedelta
+from decimal import Decimal
 from typing import TYPE_CHECKING, Any, ClassVar
 
 from django import forms
@@ -196,14 +197,21 @@ class ReadOnlyChoiceWidget(forms.Select):
 
     template_name = "forms/widgets/read_only_choice.html"
 
+    def __init__(self, attrs: dict | None = None, prices: dict | None = None) -> None:
+        """Keep the prices of the choices, to give the price of the selection to the registration summary."""
+        super().__init__(attrs)
+        self.prices = prices or {}
+
     def get_context(self, name: str, value: Any, attrs: dict | None) -> dict:
-        """Add the labels of the currently selected choices to the widget context."""
+        """Add the labels of the currently selected choices, and their total price, to the widget context."""
         context = super().get_context(name, value, attrs)
         values = value if isinstance(value, (list, tuple)) else [value]
         values = {str(single) for single in values if single not in (None, "")}
         context["widget"]["selected_labels"] = [
             option_label for option_value, option_label in self.choices if str(option_value) in values
         ]
+        price = sum((Decimal(str(self.prices.get(single) or 0)) for single in values), Decimal(0))
+        context["widget"]["price"] = str(price) if price else ""
         return context
 
 

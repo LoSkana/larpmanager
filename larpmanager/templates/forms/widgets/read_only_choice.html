@@ -1,1 +1,1 @@
-{% if widget.selected_labels %}<div class="plot">{{ widget.selected_labels|join:", " }}</div>{% endif %}
+{% if widget.selected_labels %}<div class="plot"{% if widget.price %} data-price="{{ widget.price }}"{% endif %}>{{ widget.selected_labels|join:", " }}</div>{% endif %}
