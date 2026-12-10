@@ -123,6 +123,11 @@ class DocumentChoices(models.TextChoices):
     PASS = "s", _("Passport")
 
 
+def default_member_language() -> str:
+    """Return the navigation language of new members: the installation default language."""
+    return conf_settings.LANGUAGE_CODE
+
+
 class Member(MediaTokenMixin, UuidMixin, BaseModel):
     """Represents Member model."""
 
@@ -135,7 +140,7 @@ class Member(MediaTokenMixin, UuidMixin, BaseModel):
     language = models.CharField(
         max_length=3,
         choices=conf_settings.LANGUAGES,
-        default="en",
+        default=default_member_language,
         null=True,
         verbose_name=_("Navigation language"),
         help_text=_("Preferred navigation language"),
