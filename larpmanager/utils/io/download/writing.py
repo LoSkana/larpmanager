@@ -485,7 +485,7 @@ def _header_regs(
     column_values.append(registration.deadline)
     column_headers.append(_("Deadline"))
 
-    column_values.append(registration.remaining)
+    column_values.append(getattr(registration, "remaining", ""))
     column_headers.append(_("Owing"))
 
     column_values.append(registration.tot_payed)
@@ -496,10 +496,10 @@ def _header_regs(
 
     # VAT-related pricing breakdown if VAT feature is enabled
     if "vat" in context["features"]:
-        column_values.append(registration.ticket_price)
+        column_values.append(getattr(registration, "ticket_price", ""))
         column_headers.append(_("Ticket price"))
 
-        column_values.append(registration.options_price)
+        column_values.append(getattr(registration, "options_price", ""))
         column_headers.append(_("Options price"))
 
     # Token and credit payment methods if tokens or credits feature is enabled
