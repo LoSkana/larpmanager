@@ -550,9 +550,9 @@ class LarpManagerTicket(UuidMixin, BaseModel):
 class NewsletterStatus(models.TextChoices):
     """Status choices for LarpManagerNewsletter."""
 
-    ACTIVE = "a", "Active"
-    NON_ACTIVE = "n", "Non active"
-    UNSUBSCRIBED = "u", "Unsubscribed"
+    ACTIVE = "a", _("Active")
+    NON_ACTIVE = "n", _("Non active")
+    UNSUBSCRIBED = "u", _("Unsubscribed")
 
 
 class LarpManagerDemoType(UuidMixin, OrderMixin, BaseModel):

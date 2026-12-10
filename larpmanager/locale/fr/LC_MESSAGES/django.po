@@ -17523,3 +17523,88 @@ msgstr ""
 "les rencontreras pas lors de l'événement, mais nous nous assurerons qu'ils "
 "ne font pas partie de tes Quest principales). Laisse vide si tu n'as rien à "
 "signaler !"
+
+msgid "registration"
+msgstr "inscription"
+
+msgid "membership"
+msgstr "adhésion"
+
+msgid "donation"
+msgstr "don"
+
+msgid "collection"
+msgstr "collection"
+
+msgid "Confirmed"
+msgstr "Confirmé"
+
+msgid "Credit"
+msgstr "Crédit"
+
+msgid "Non active"
+msgstr "Inactif"
+
+msgid "New Registration"
+msgstr "Nouvelle inscription"
+
+msgid "Updated Registration"
+msgstr "Mise à jour de l'inscription"
+
+msgid "Cancelled Registration"
+msgstr "Inscription annulée"
+
+msgid "New Signup Request"
+msgstr "Demande de nouvelle inscription"
+
+msgid "Money Payment"
+msgstr "Paiement en espèces"
+
+msgid "Credit Payment"
+msgstr "Paiement par carte de crédit"
+
+msgid "Token Payment"
+msgstr "Paiement par jeton"
+
+msgid "Invoice Awaiting Approval"
+msgstr "Facture en attente de validation"
+
+msgid "Character Option Full"
+msgstr "Options de personnage complètes"
+
+msgid "Help Question"
+msgstr "Question d'aide"
+
+msgid "Password Reminder"
+msgstr "Rappel du mot de passe"
+
+msgid "Refund Request"
+msgstr "Demande de remboursement"
+
+msgid "Invoice Approval (Executive)"
+msgstr "Validation des factures (cadres)"
+
+msgid "1 - OPEN"
+msgstr "1 - OUVRIR"
+
+msgid "2 - WORKING"
+msgstr "2 - TRAVAIL"
+
+msgid "3 - CLOSED"
+msgstr "3 - FERMÉ"
+
+msgid "1 - RED"
+msgstr "1 - ROUGE"
+
+msgid "2 - ORANGE"
+msgstr "2 - ORANGE"
+
+msgid "3 - YELLOW"
+msgstr "3 - JAUNE"
+
+msgid "4 - GREEN"
+msgstr "4 - VERT"
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Coché"

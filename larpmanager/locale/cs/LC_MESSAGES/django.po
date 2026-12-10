@@ -16828,3 +16828,88 @@ msgstr ""
 "fobií), spouštěcích témat ('čar a závojů', nemůžeme slíbit, že na ně během "
 "akce nenarazíš, ale zajistíme, aby nebyly součástí tvých hlavních Questů). "
 "Pokud nemáš věci k nahlášení, nech prázdné!"
+
+msgid "registration"
+msgstr "registrace"
+
+msgid "membership"
+msgstr "členství"
+
+msgid "donation"
+msgstr "dar"
+
+msgid "collection"
+msgstr "sbírka"
+
+msgid "Confirmed"
+msgstr "Potvrzeno"
+
+msgid "Credit"
+msgstr "Zdroj"
+
+msgid "Non active"
+msgstr "Neaktivní"
+
+msgid "New Registration"
+msgstr "Nová registrace"
+
+msgid "Updated Registration"
+msgstr "Aktualizovaná registrace"
+
+msgid "Cancelled Registration"
+msgstr "Zrušená registrace"
+
+msgid "New Signup Request"
+msgstr "Žádost o novou registraci"
+
+msgid "Money Payment"
+msgstr "Platba v hotovosti"
+
+msgid "Credit Payment"
+msgstr "Platba na úvěr"
+
+msgid "Token Payment"
+msgstr "Platba tokenem"
+
+msgid "Invoice Awaiting Approval"
+msgstr "Faktura čeká na schválení"
+
+msgid "Character Option Full"
+msgstr "Možnosti postav – úplný přehled"
+
+msgid "Help Question"
+msgstr "Dotaz k nápovědě"
+
+msgid "Password Reminder"
+msgstr "Připomenutí hesla"
+
+msgid "Refund Request"
+msgstr "Žádost o vrácení peněz"
+
+msgid "Invoice Approval (Executive)"
+msgstr "Schvalování faktur (vedoucí pracovníci)"
+
+msgid "1 - OPEN"
+msgstr "1 – OTEVŘENO"
+
+msgid "2 - WORKING"
+msgstr "2 – PRÁCE"
+
+msgid "3 - CLOSED"
+msgstr "3 – ZAVŘENO"
+
+msgid "1 - RED"
+msgstr "1 – ČERVENÁ"
+
+msgid "2 - ORANGE"
+msgstr "2 – ORANŽOVÁ"
+
+msgid "3 - YELLOW"
+msgstr "3 – ŽLUTÁ"
+
+msgid "4 - GREEN"
+msgstr "4 – ZELENÁ"
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Zaškrtnuto"

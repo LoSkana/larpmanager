@@ -26,7 +26,7 @@ from django.core.validators import MinValueValidator
 from django.db import models, transaction
 from django.db.models import Q
 from django.db.models.constraints import UniqueConstraint
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext_lazy as _, pgettext_lazy
 
 from larpmanager.models.association import Association
 from larpmanager.models.base import BaseModel, OrderMixin, PaymentMethod, UuidMixin
@@ -39,19 +39,19 @@ from larpmanager.models.utils import UploadToPathAndRename, download, generate_i
 class PaymentType(models.TextChoices):
     """Represents PaymentType model."""
 
-    REGISTRATION = "r", "registration"
-    MEMBERSHIP = "m", "membership"
-    DONATE = "d", "donation"
-    COLLECTION = "g", "collection"
+    REGISTRATION = "r", _("registration")
+    MEMBERSHIP = "m", _("membership")
+    DONATE = "d", _("donation")
+    COLLECTION = "g", _("collection")
 
 
 class PaymentStatus(models.TextChoices):
     """Represents PaymentStatus model."""
 
-    CREATED = "r", "Created"
-    SUBMITTED = "s", "Submitted"
-    CONFIRMED = "c", "Confirmed"
-    CHECKED = "k", "Checked"
+    CREATED = "r", _("Created")
+    SUBMITTED = "s", _("Submitted")
+    CONFIRMED = "c", _("Confirmed")
+    CHECKED = "k", pgettext_lazy("payment status", "Checked")
 
 
 class PaymentInvoice(UuidMixin, BaseModel):
@@ -443,9 +443,9 @@ class AccountingItemOther(AccountingItem):
 class PaymentChoices(models.TextChoices):
     """Choices for PaymentChoices."""
 
-    MONEY = "a", "Money"
-    CREDIT = "b", "Credit"
-    TOKEN = "c", "Token"
+    MONEY = "a", _("Money")
+    CREDIT = "b", _("Credit")
+    TOKEN = "c", _("Token")
 
 
 class AccountingItemPayment(AccountingItem):

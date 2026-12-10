@@ -17066,3 +17066,88 @@ msgstr ""
 "inte kommer att stöta på dem under evenemanget, men vi kommer att se till "
 "att de inte är en del av dina huvudsakliga Quest). Lämna tomt om du inte har"
 " något att rapportera!"
+
+msgid "registration"
+msgstr "registrering"
+
+msgid "membership"
+msgstr "medlemskap"
+
+msgid "donation"
+msgstr "donation"
+
+msgid "collection"
+msgstr "samling"
+
+msgid "Confirmed"
+msgstr "Bekräftat"
+
+msgid "Credit"
+msgstr "Källa"
+
+msgid "Non active"
+msgstr "Inaktiv"
+
+msgid "New Registration"
+msgstr "Ny registrering"
+
+msgid "Updated Registration"
+msgstr "Uppdaterad registrering"
+
+msgid "Cancelled Registration"
+msgstr "Avregistrering"
+
+msgid "New Signup Request"
+msgstr "Begäran om ny registrering"
+
+msgid "Money Payment"
+msgstr "Kontantbetalning"
+
+msgid "Credit Payment"
+msgstr "Kreditbetalning"
+
+msgid "Token Payment"
+msgstr "Betalning med token"
+
+msgid "Invoice Awaiting Approval"
+msgstr "Faktura väntar på godkännande"
+
+msgid "Character Option Full"
+msgstr "Karaktärsval – Fullständig"
+
+msgid "Help Question"
+msgstr "Fråga om hjälp"
+
+msgid "Password Reminder"
+msgstr "Lösenordspåminnelse"
+
+msgid "Refund Request"
+msgstr "Begäran om återbetalning"
+
+msgid "Invoice Approval (Executive)"
+msgstr "Fakturagodkännande (ledningsnivå)"
+
+msgid "1 - OPEN"
+msgstr "1 – ÖPPET"
+
+msgid "2 - WORKING"
+msgstr "2 – ARBETE"
+
+msgid "3 - CLOSED"
+msgstr "3 – STÄNGT"
+
+msgid "1 - RED"
+msgstr "1 – RÖD"
+
+msgid "2 - ORANGE"
+msgstr "2 – ORANGE"
+
+msgid "3 - YELLOW"
+msgstr "3 – GULT"
+
+msgid "4 - GREEN"
+msgstr "4 – GRÖNT"
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Markerat"
