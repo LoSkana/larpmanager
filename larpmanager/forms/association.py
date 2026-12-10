@@ -1079,6 +1079,23 @@ class ExeConfigForm(ConfigForm):
             ),
         )
 
+        self.add_configs(
+            "easyverein_calendar_id",
+            ConfigType.CHAR,
+            _("Calendar"),
+            _(
+                "Name, short name or identifier of the EasyVerein calendar of the department. If set, the "
+                "visible sessions are published there, and updated or removed when they change"
+            ),
+        )
+
+        self.add_configs(
+            "easyverein_calendar_public",
+            ConfigType.BOOL,
+            _("Public calendar events"),
+            _("If checked, the calendar events are visible to people outside the association"),
+        )
+
     def set_config_receipts(self) -> None:
         """Configure APS non-fiscal receipt header fields."""
         if "receipts" not in self.params["features"]:
