@@ -16826,3 +16826,253 @@ msgstr ""
 "fobií), spouštěcích témat ('čar a závojů', nemůžeme slíbit, že na ně během "
 "akce nenarazíš, ale zajistíme, aby nebyly součástí tvých hlavních Questů). "
 "Pokud nemáš věci k nahlášení, nech prázdné!"
+
+msgid "Register a new organization"
+msgstr "Zaregistrovat novou organizaci"
+
+msgid "Imprint"
+msgstr "Vydavatelské údaje"
+
+msgid "Powered by"
+msgstr "Provozováno společností"
+
+msgid "Thanks!"
+msgstr "Díky!"
+
+msgid "Thank you for getting in touch with us, we'll contact you very soon!"
+msgstr "Děkujeme, že jste se na nás obrátili, brzy se vám ozveme!"
+
+msgid "Choose your organization to see its events and register."
+msgstr ""
+"Vyberte si svou organizaci, abyste si mohli prohlédnout její akce a "
+"zaregistrovat se."
+
+msgid "No organization yet."
+msgstr "Zatím žádná organizace."
+
+msgid "Who is responsible for your data?"
+msgstr "Kdo je správcem vašich osobních údajů?"
+
+msgid ""
+"The controller responsible for the processing of your data on this platform "
+"is:"
+msgstr "Správcem odpovědným za zpracování vašich údajů na této platformě je:"
+
+msgid "What data do we collect?"
+msgstr "Jaké údaje shromažďujeme?"
+
+msgid "Name and surname"
+msgstr "Jméno a příjmení"
+
+msgid "Phone contact number"
+msgstr "Telefonní číslo"
+
+msgid "Social contact information"
+msgstr "Kontaktní údaje na sociálních sítích"
+
+msgid "Nationality, birth date and place"
+msgstr "Státní příslušnost, datum a místo narození"
+
+msgid "ID numbers and documents"
+msgstr "Identifikační čísla a doklady"
+
+msgid "Preferred pronouns and gender identity"
+msgstr "Preferovaná zájmena a genderová identita"
+
+msgid "Languages spoken"
+msgstr "Jazyky, kterými mluví"
+
+msgid "Information on diet, physical or mental health"
+msgstr "Informace o stravě, fyzickém či duševním zdraví"
+
+msgid "Personal photos"
+msgstr "Osobní fotografie"
+
+msgid "Historical information on event signups"
+msgstr "Historické údaje o registracích na akce"
+
+msgid "Payment status on the event's tickets and additional services"
+msgstr "Stav platby za vstupenky na akci a doplňkové služby"
+
+msgid "Choices and preferences on event specific information and questions"
+msgstr ""
+"Možnosti a preference týkající se informací a otázek souvisejících s "
+"konkrétní událostí"
+
+msgid "How do we collect your data?"
+msgstr "Jak shromažďujeme vaše údaje?"
+
+msgid ""
+"You directly provide us with the data we collect. We collect and process "
+"data when you:"
+msgstr ""
+"Údaje, které shromažďujeme, nám poskytujete přímo vy. Údaje shromažďujeme a "
+"zpracováváme, když:"
+
+msgid "Register to the platform"
+msgstr "Zaregistrujte se na platformě"
+
+msgid "Sign up to a LARP event"
+msgstr "Přihlaste se na akci LARP"
+
+msgid "How will we use your data?"
+msgstr "Jak budeme vaše údaje využívat?"
+
+msgid "How do we store your data?"
+msgstr "Jak ukládáme vaše údaje?"
+
+msgid "Which service providers process your data?"
+msgstr "Kteří poskytovatelé služeb zpracovávají vaše údaje?"
+
+msgid "Marketing"
+msgstr "Marketing"
+
+msgid "What are your data protection rights?"
+msgstr "Jaká jsou vaše práva v oblasti ochrany osobních údajů?"
+
+msgid "You are entitled to the following rights:"
+msgstr "Máte nárok na následující práva:"
+
+msgid "The right of access to your personal data"
+msgstr "Právo na přístup k vašim osobním údajům"
+
+msgid "The right to rectification of inaccurate or incomplete data"
+msgstr "Právo na opravu nepřesných nebo neúplných údajů"
+
+msgid "The right to erasure of your personal data, under certain conditions"
+msgstr "Právo na výmaz vašich osobních údajů za určitých podmínek"
+
+msgid ""
+"The right to restrict the processing of your personal data, under certain "
+"conditions"
+msgstr ""
+"Právo na omezení zpracování vašich osobních údajů za určitých podmínek"
+
+msgid ""
+"The right to object to the processing of your personal data, under certain "
+"conditions"
+msgstr ""
+"Právo vznést námitku proti zpracování vašich osobních údajů za určitých "
+"podmínek"
+
+msgid "The right to data portability, under certain conditions"
+msgstr "Právo na přenositelnost údajů za určitých podmínek"
+
+msgid ""
+"The right to withdraw your consent at any time, with effect for the future"
+msgstr "Právo kdykoli odvolat svůj souhlas s účinkem do budoucna"
+
+msgid "How can I exercise my data protection rights?"
+msgstr "Jak mohu uplatnit svá práva v oblasti ochrany osobních údajů?"
+
+msgid "Cookies"
+msgstr "Soubory cookie"
+
+msgid "Privacy policies of other websites"
+msgstr "Zásady ochrany osobních údajů jiných webových stránek"
+
+msgid "How to contact the appropriate authority"
+msgstr "Jak se obrátit na příslušný orgán"
+
+#, python-format
+msgid "%(controller)s collects the following data:"
+msgstr "%(controller)s shromažďuje následující údaje:"
+
+msgid ""
+"When you confirm the registration to a LARP event on our platform, you are "
+"giving us your permission to share your data with the organizers of that "
+"event. Your data is used to organize the events you sign up to, including "
+"invoicing and payments."
+msgstr ""
+"Potvrzením registrace na LARP akci na naší platformě nám udělujete souhlas "
+"se sdílením vašich údajů s organizátory dané akce. Vaše údaje se používají k"
+" organizaci akcí, na které se přihlašujete, včetně vystavování faktur a "
+"provádění plateb."
+
+msgid ""
+"Your data is stored securely on servers located in the European Union. All "
+"passwords are encrypted and non-recoverable. The servers are kept updated "
+"with the latest security patches, and the database containing your data is "
+"not accessible from outside the servers."
+msgstr ""
+"Vaše údaje jsou bezpečně uloženy na serverech umístěných v Evropské unii. "
+"Všechna hesla jsou zašifrována a nelze je obnovit. Servery jsou průběžně "
+"aktualizovány nejnovějšími bezpečnostními záplatami a k databázi obsahující "
+"vaše údaje není možný přístup z vnějšku serverů."
+
+msgid ""
+"The organizers of an event can access the data of only the participants that"
+" signed up to at least one of their events, never the data of participants "
+"that never signed up to any of their events."
+msgstr ""
+"Organizátoři akce mají přístup pouze k údajům těch účastníků, kteří se "
+"přihlásili alespoň na jednu z jejich akcí; nikdy nemají přístup k údajům "
+"účastníků, kteří se nepřihlásili na žádnou z jejich akcí."
+
+msgid ""
+"To run the platform we use the following service providers, which process "
+"your data on our behalf and only as needed for their service:"
+msgstr ""
+"K provozování platformy využíváme následující poskytovatele služeb, kteří "
+"zpracovávají vaše údaje naším jménem a pouze v rozsahu nezbytném pro "
+"poskytování svých služeb:"
+
+#, python-format
+msgid ""
+"When you register to the platform, you have the option to agree to receive "
+"marketing. You may always opt out at a later date, by updating the "
+"preference on <a href=\"%(profile_url)s\">your profile</a>."
+msgstr ""
+"Při registraci na platformě máte možnost vyjádřit souhlas se zasíláním "
+"marketingových sdělení. Svůj souhlas můžete kdykoli později odvolat úpravou "
+"nastavení na <a href=\"%(profile_url)s\">ve svém profilu</a>."
+
+#, python-format
+msgid ""
+"You can manage at any moment the sharing permissions of your data on <a "
+"href=\"%(privacy_url)s\">your privacy profile page</a>."
+msgstr ""
+"Oprávnění ke sdílení svých údajů můžete kdykoli spravovat na stránce <a "
+"href=\"%(privacy_url)s\">svého profilu ochrany osobních údajů</a>."
+
+#, python-format
+msgid ""
+"For any other request, please write to <a "
+"href=\"mailto:%(email)s\">%(email)s</a>."
+msgstr ""
+"V případě jakýchkoli dalších dotazů prosím napište na adresu <a "
+"href=\"mailto:%(email)s\">%(email)s</a>."
+
+msgid ""
+"Cookies are text files placed on your computer. We use cookies for the sole "
+"purpose of keeping you signed in; you can set your browser not to accept "
+"cookies, but you will then not be able to sign in."
+msgstr ""
+"Soubory cookie jsou textové soubory ukládané do vašeho počítače. Soubory "
+"cookie používáme výhradně k tomu, abyste zůstali přihlášeni; můžete si v "
+"prohlížeči nastavit, aby soubory cookie nepřijímal, ale v takovém případě se"
+" nebudete moci přihlásit."
+
+msgid ""
+"This platform contains links to other websites. This privacy policy applies "
+"only to this platform: if you click on a link to another website, you should"
+" read its privacy policy."
+msgstr ""
+"Tato platforma obsahuje odkazy na jiné webové stránky. Tyto zásady ochrany "
+"osobních údajů se vztahují pouze na tuto platformu: pokud kliknete na odkaz "
+"vedoucí na jinou webovou stránku, měli byste si přečíst její zásady ochrany "
+"osobních údajů."
+
+#, python-format
+msgid ""
+"You have the right to lodge a complaint with a supervisory authority. The "
+"authority responsible for us is the %(name)s."
+msgstr ""
+"Máte právo podat stížnost u dozorového úřadu. Dozorovým úřadem příslušným "
+"pro nás je %(name)s."
+
+#, python-format
+msgid "This privacy policy was last updated on %(date)s."
+msgstr ""
+"Tyto zásady ochrany osobních údajů byly naposledy aktualizovány dne "
+"%(date)s."

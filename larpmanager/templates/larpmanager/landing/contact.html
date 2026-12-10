@@ -2,22 +2,26 @@
 {% load i18n static %}
 {% block maintitle %}
     {% if form %}
-        {{ block.super }}
+        {% if self_hosted %}
+            {% trans "Contact us" %}
+        {% else %}
+            {{ block.super }}
+        {% endif %}
     {% else %}
-        Thanks!
+        {% trans "Thanks!" %}
     {% endif %}
 {% endblock maintitle %}
 {% block landing_title %}
     {% if form %}
-        Contact us
+        {% trans "Contact us" %}
     {% else %}
-        Thanks!
+        {% trans "Thanks!" %}
     {% endif %}
 {% endblock landing_title %}
 {% block landing_content %}
     {% if form %}
         {% include "elements/structure/contact_form.html" with contact_form=form %}
     {% else %}
-        <p class="contact-alt">Thank you for getting in touch with us, we'll contact you very soon!</p>
+        <p class="contact-alt">{% trans "Thank you for getting in touch with us, we'll contact you very soon!" %}</p>
     {% endif %}
 {% endblock landing_content %}

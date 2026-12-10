@@ -17076,3 +17076,253 @@ msgstr ""
 "verhot' – emme voi luvata, ettei törmää niihin tapahtumassa, mutta "
 "varmistamme, etteivät ne ole osa pää-Questejasi). Jätä tyhjäksi, jos sinulla"
 " ei ole raportoitavaa!"
+
+msgid "Register a new organization"
+msgstr "Rekisteröi uusi organisaatio"
+
+msgid "Imprint"
+msgstr "Julkaisutiedot"
+
+msgid "Powered by"
+msgstr "Teknologia:"
+
+msgid "Thanks!"
+msgstr "Kiitos!"
+
+msgid "Thank you for getting in touch with us, we'll contact you very soon!"
+msgstr "Kiitos, että otit meihin yhteyttä. Otamme sinuun yhteyttä pian!"
+
+msgid "Choose your organization to see its events and register."
+msgstr ""
+"Valitse organisaatiosi, jotta voit tarkastella sen tapahtumia ja "
+"ilmoittautua niihin."
+
+msgid "No organization yet."
+msgstr "Organisaatiota ei ole vielä."
+
+msgid "Who is responsible for your data?"
+msgstr "Kuka on vastuussa tietojesi käsittelystä?"
+
+msgid ""
+"The controller responsible for the processing of your data on this platform "
+"is:"
+msgstr ""
+"Tällä alustalla tietojesi käsittelystä vastuussa oleva rekisterinpitäjä on:"
+
+msgid "What data do we collect?"
+msgstr "Mitä tietoja keräämme?"
+
+msgid "Name and surname"
+msgstr "Etunimi ja sukunimi"
+
+msgid "Phone contact number"
+msgstr "Puhelinnumero"
+
+msgid "Social contact information"
+msgstr "Sosiaalisen median yhteystiedot"
+
+msgid "Nationality, birth date and place"
+msgstr "Kansalaisuus, syntymäaika ja -paikka"
+
+msgid "ID numbers and documents"
+msgstr "Henkilötunnukset ja asiakirjat"
+
+msgid "Preferred pronouns and gender identity"
+msgstr "Halutut pronominit ja sukupuoli-identiteetti"
+
+msgid "Languages spoken"
+msgstr "Puhutut kielet"
+
+msgid "Information on diet, physical or mental health"
+msgstr "Tietoa ruokavaliosta, fyysisestä tai henkisestä terveydestä"
+
+msgid "Personal photos"
+msgstr "Henkilökohtaiset valokuvat"
+
+msgid "Historical information on event signups"
+msgstr "Tapahtumiin ilmoittautumista koskevat historiatiedot"
+
+msgid "Payment status on the event's tickets and additional services"
+msgstr "Tapahtuman lippujen ja lisäpalveluiden maksutilanne"
+
+msgid "Choices and preferences on event specific information and questions"
+msgstr ""
+"Valinnat ja mieltymykset tapahtumakohtaisista tiedoista ja kysymyksistä"
+
+msgid "How do we collect your data?"
+msgstr "Miten keräämme tietojasi?"
+
+msgid ""
+"You directly provide us with the data we collect. We collect and process "
+"data when you:"
+msgstr ""
+"Annat meille suoraan ne tiedot, joita keräämme. Keräämme ja käsittelemme "
+"tietoja, kun:"
+
+msgid "Register to the platform"
+msgstr "Rekisteröidy alustalle"
+
+msgid "Sign up to a LARP event"
+msgstr "Ilmoittaudu LARP-tapahtumaan"
+
+msgid "How will we use your data?"
+msgstr "Miten käytämme tietojasi?"
+
+msgid "How do we store your data?"
+msgstr "Miten tallennamme tietojasi?"
+
+msgid "Which service providers process your data?"
+msgstr "Mitkä palveluntarjoajat käsittelevät tietojasi?"
+
+msgid "Marketing"
+msgstr "Markkinointi"
+
+msgid "What are your data protection rights?"
+msgstr "Mitkä ovat tietosuojaoikeutesi?"
+
+msgid "You are entitled to the following rights:"
+msgstr "Sinulla on seuraavat oikeudet:"
+
+msgid "The right of access to your personal data"
+msgstr "Oikeus saada pääsy omiin henkilötietoihisi"
+
+msgid "The right to rectification of inaccurate or incomplete data"
+msgstr "Oikeus virheellisten tai puutteellisten tietojen oikaisemiseen"
+
+msgid "The right to erasure of your personal data, under certain conditions"
+msgstr "Oikeus henkilötietojesi poistamiseen tietyin edellytyksin"
+
+msgid ""
+"The right to restrict the processing of your personal data, under certain "
+"conditions"
+msgstr "Oikeus rajoittaa henkilötietojesi käsittelyä tietyin edellytyksin"
+
+msgid ""
+"The right to object to the processing of your personal data, under certain "
+"conditions"
+msgstr "Oikeus vastustaa henkilötietojesi käsittelyä tietyin edellytyksin"
+
+msgid "The right to data portability, under certain conditions"
+msgstr "Oikeus tietojen siirrettävyyteen tietyin ehdoin"
+
+msgid ""
+"The right to withdraw your consent at any time, with effect for the future"
+msgstr ""
+"Oikeus peruuttaa suostumuksesi milloin tahansa, jolloin peruutus astuu "
+"voimaan tulevaisuudessa"
+
+msgid "How can I exercise my data protection rights?"
+msgstr "Miten voin käyttää tietosuojaoikeuksiani?"
+
+msgid "Cookies"
+msgstr "Evästeet"
+
+msgid "Privacy policies of other websites"
+msgstr "Muiden verkkosivustojen tietosuojakäytännöt"
+
+msgid "How to contact the appropriate authority"
+msgstr "Miten ottaa yhteyttä asianmukaiseen viranomaiseen"
+
+#, python-format
+msgid "%(controller)s collects the following data:"
+msgstr "%(controller)s collects the following data:"
+
+msgid ""
+"When you confirm the registration to a LARP event on our platform, you are "
+"giving us your permission to share your data with the organizers of that "
+"event. Your data is used to organize the events you sign up to, including "
+"invoicing and payments."
+msgstr ""
+"Kun vahvistat ilmoittautumisesi LARP-tapahtumaan alustallamme, annat meille "
+"luvan jakaa tietosi kyseisen tapahtuman järjestäjille. Tietojasi käytetään "
+"ilmoittautumiesi tapahtumien järjestämiseen, mukaan lukien laskutus ja "
+"maksut."
+
+msgid ""
+"Your data is stored securely on servers located in the European Union. All "
+"passwords are encrypted and non-recoverable. The servers are kept updated "
+"with the latest security patches, and the database containing your data is "
+"not accessible from outside the servers."
+msgstr ""
+"Tietosi säilytetään turvallisesti Euroopan unionissa sijaitsevilla "
+"palvelimilla. Kaikki salasanat on salattu, eikä niitä voi palauttaa. "
+"Palvelimet pidetään ajan tasalla uusimmilla tietoturvapäivityksillä, eikä "
+"tietojasi sisältävään tietokantaan pääse käsiksi palvelimien ulkopuolelta."
+
+msgid ""
+"The organizers of an event can access the data of only the participants that"
+" signed up to at least one of their events, never the data of participants "
+"that never signed up to any of their events."
+msgstr ""
+"Tapahtuman järjestäjät pääsevät käsiksi vain niiden osallistujien tietoihin,"
+" jotka ovat ilmoittautuneet vähintään yhteen heidän järjestämästään "
+"tapahtumasta; he eivät koskaan pääse käsiksi niiden osallistujien tietoihin,"
+" jotka eivät ole ilmoittautuneet mihinkään heidän järjestämästään "
+"tapahtumasta."
+
+msgid ""
+"To run the platform we use the following service providers, which process "
+"your data on our behalf and only as needed for their service:"
+msgstr ""
+"Alustan ylläpitoon käytämme seuraavia palveluntarjoajia, jotka käsittelevät "
+"tietojasi puolestamme ja ainoastaan siinä laajuudessa kuin se on "
+"välttämätöntä heidän palvelunsa tarjoamiseksi:"
+
+#, python-format
+msgid ""
+"When you register to the platform, you have the option to agree to receive "
+"marketing. You may always opt out at a later date, by updating the "
+"preference on <a href=\"%(profile_url)s\">your profile</a>."
+msgstr ""
+"Kun rekisteröidyt alustalle, sinulla on mahdollisuus suostua "
+"markkinointiviestien vastaanottamiseen. Voit milloin tahansa perua "
+"suostumuksesi myöhemmin päivittämällä asetuksesi osoitteessa <a "
+"href=\"%(profile_url)s\">profiilissasi</a>."
+
+#, python-format
+msgid ""
+"You can manage at any moment the sharing permissions of your data on <a "
+"href=\"%(privacy_url)s\">your privacy profile page</a>."
+msgstr ""
+"Voit hallita tietojesi jakamisoikeuksia milloin tahansa osoitteessa <a "
+"href=\"%(privacy_url)s\">tietosuojaprofiilisivullasi</a>."
+
+#, python-format
+msgid ""
+"For any other request, please write to <a "
+"href=\"mailto:%(email)s\">%(email)s</a>."
+msgstr ""
+"Muissa asioissa voit ottaa yhteyttä osoitteeseen <a "
+"href=\"mailto:%(email)s\">%(email)s</a>."
+
+msgid ""
+"Cookies are text files placed on your computer. We use cookies for the sole "
+"purpose of keeping you signed in; you can set your browser not to accept "
+"cookies, but you will then not be able to sign in."
+msgstr ""
+"Evästeet ovat tietokoneellesi tallennettavia tekstitiedostoja. Käytämme "
+"evästeitä yksinomaan sen varmistamiseksi, että pysyt kirjautuneena sisään; "
+"voit asettaa selaimesi hylkäämään evästeet, mutta tällöin et voi kirjautua "
+"sisään."
+
+msgid ""
+"This platform contains links to other websites. This privacy policy applies "
+"only to this platform: if you click on a link to another website, you should"
+" read its privacy policy."
+msgstr ""
+"Tämä alusta sisältää linkkejä muihin verkkosivustoihin. Tämä "
+"tietosuojakäytäntö koskee ainoastaan tätä alustaa: jos klikkaat linkkiä "
+"toiseen verkkosivustoon, sinun tulee lukea kyseisen sivuston "
+"tietosuojakäytäntö."
+
+#, python-format
+msgid ""
+"You have the right to lodge a complaint with a supervisory authority. The "
+"authority responsible for us is the %(name)s."
+msgstr ""
+"Sinulla on oikeus tehdä valitus valvontaviranomaiselle. Meitä koskeva "
+"toimivaltainen viranomainen on %(name)s."
+
+#, python-format
+msgid "This privacy policy was last updated on %(date)s."
+msgstr "Tämä tietosuojakäytäntö on päivitetty viimeksi %(date)s."
