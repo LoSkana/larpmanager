@@ -54,6 +54,7 @@ from larpmanager.models.larpmanager import LarpManagerNewsletter, NewsletterStat
 from larpmanager.models.member import Member, Membership, MembershipStatus, NewsletterChoices
 from larpmanager.models.miscellanea import EmailContent, EmailRecipient
 from larpmanager.utils.core.headers import get_url
+from larpmanager.utils.core.self_hosted import self_hosted_mail_sender
 from larpmanager.utils.services.miscellanea import _newsletter_set_non_active
 
 if TYPE_CHECKING:
@@ -627,9 +628,11 @@ def _prepare_email_metadata(
     Returns:
         Dict containing sender_email, sender_name, headers, and bcc_recipients
     """
+    # Self-hosted installations send from the account of their own mail server
+    default_sender, default_sender_name = self_hosted_mail_sender()
     metadata = {
-        "sender_email": "info@larpmanager.com",
-        "sender_name": "LarpManager",
+        "sender_email": default_sender or "info@larpmanager.com",
+        "sender_name": default_sender_name or "LarpManager",
         "headers": {},
         "bcc_recipients": [],
         "base_url": get_url("").rstrip("/"),
@@ -676,11 +679,20 @@ def _prepare_email_metadata(
                 metadata["sender_email"] = assoc_smtp_user
                 metadata["sender_name"] = association.name
             else:
-                # Use subdomain sender
-                metadata["sender_email"] = f"{association.slug}@larpmanager.com"
+                # Use the installation sender, or the subdomain one
+                metadata["sender_email"] = default_sender or f"{association.slug}@larpmanager.com"
                 metadata["sender_name"] = association.name
 
     _add_email_headers(metadata, headers or MailHeaders())
+
+    # Replies to the installation sender go to the organization
+    if (
+        default_sender
+        and metadata["sender_email"] == default_sender
+        and metadata.get("org_main_mail")
+        and "Reply-To" not in metadata["headers"]
+    ):
+        metadata["headers"]["Reply-To"] = metadata["org_main_mail"]
 
     return metadata
 
