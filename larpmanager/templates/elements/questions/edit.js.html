@@ -154,8 +154,8 @@ window.addEventListener('DOMContentLoaded', function() {
             $('#id_visibility_tr').fadeOut(speed);
         }
 
-        // Status field visibility
-        if (["ticket", "c"].includes(selectedValue)) {
+        // Status field visibility (the ticket can be read only, see the question form)
+        if (["c"].includes(selectedValue)) {
             $('#id_status_tr').fadeOut(speed);
         } else {
             $('#id_status_tr').fadeIn(speed);

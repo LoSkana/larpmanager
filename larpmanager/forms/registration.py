@@ -1402,7 +1402,13 @@ class OrgaRegistrationQuestionForm(BaseModelForm):
         if self.instance.pk and self.instance.typ and len(self.instance.typ) > 1:
             self.delete_field("tickets")
             self.delete_field("factions")
-            self.delete_field("status")
+            if self.instance.typ == RegistrationQuestionType.TICKET:
+                # The ticket can be read only (chosen at registration, then not changeable), but never hidden
+                self.fields["status"].choices = [
+                    choice for choice in self.fields["status"].choices if choice[0] != QuestionStatus.HIDDEN
+                ]
+            else:
+                self.delete_field("status")
 
         self._init_feature_fields()
 
