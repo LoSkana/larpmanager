@@ -153,6 +153,12 @@ def _refresh_dependents(registration: Registration) -> None:
         # A payment can confirm the participant, who then joins the channels of the event
         queue_registration_mattermost(registration)
 
+    # Issue, update or cancel the EasyVerein invoice
+    # Imported here: the EasyVerein services import the template tags, which import these modules
+    from larpmanager.utils.services.easyverein_invoice import queue_registration_invoice  # noqa: PLC0415
+
+    queue_registration_invoice(registration)
+
 
 def recompute_after_item_saved(
     item: AccountingItemOther | AccountingItemPayment | AccountingItemExpense,

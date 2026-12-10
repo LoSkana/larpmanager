@@ -353,6 +353,7 @@ from larpmanager.utils.services.character import (
     reset_campaign_character_status,
     update_character_referenced_chars_background,
 )
+from larpmanager.utils.services.easyverein_invoice import queue_registration_invoice
 from larpmanager.utils.services.event import (
     assign_previous_campaign_character,
     create_default_event_setup,
@@ -1552,6 +1553,9 @@ def post_softdelete_registration_publication(sender: type, instance: Registratio
         return
 
     publish_registration(instance.id, instance.run_id)
+
+    # Cancel the EasyVerein invoice
+    queue_registration_invoice(instance)
 
 
 @receiver(post_save, sender=RegistrationCharacterRel)
