@@ -488,6 +488,11 @@ def sync_member_from_login(member: Member, extra_data: dict) -> None:
     apply_easyverein_profile(member, profile)
     download_easyverein_picture(member, profile.get("picture", ""), get_sync_client())
 
+    # Invoices that could not be issued before (e.g. EasyVerein unreachable) are retried at login
+    from larpmanager.utils.services.easyverein_invoice import sync_member_missing_invoices  # noqa: PLC0415  # circular
+
+    sync_member_missing_invoices(member.id)
+
 
 def get_sync_client() -> EasyvereinClient | None:
     """Return a client of any organization with the integration active (they share the same account)."""
