@@ -59,6 +59,7 @@ from larpmanager.models.base import PaymentMethod
 from larpmanager.models.event import Run
 from larpmanager.models.utils import save_payment_details
 from larpmanager.utils.core.validators import FileTypeValidator
+from larpmanager.utils.services.easyverein_discount import EASYVEREIN_DISCOUNT_TYPES
 
 
 class ExpenseReapprovalMixin:
@@ -570,6 +571,18 @@ class OrgaDiscountForm(BaseModelForm):
             self.initial["runs"] = [r.id for r in self.instance.runs.all()]
         else:
             self.initial["runs"] = [self.params["run"].id]
+
+        # EasyVerein member discounts are offered only with the integration active
+        if "easyverein" not in self.params.get("features", {}):
+            self.fields["typ"].choices = [
+                choice for choice in self.fields["typ"].choices if choice[0] not in EASYVEREIN_DISCOUNT_TYPES
+            ]
+        else:
+            easyverein_help = _(
+                "Association member and department member discounts are applied automatically to the "
+                "members of the EasyVerein groups set in the organization configuration"
+            )
+            self.fields["typ"].help_text = f"{self.fields['typ'].help_text}. {easyverein_help}"
 
 
 class InvoiceSubmitForm(BaseForm):
