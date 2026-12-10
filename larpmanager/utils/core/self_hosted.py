@@ -42,6 +42,13 @@ def self_hosted_mail_sender() -> tuple[str, str]:
     return getattr(settings, "SELF_HOSTED_MAIL_SENDER", ""), getattr(settings, "SELF_HOSTED_MAIL_SENDER_NAME", "")
 
 
+def delegated_email_domain() -> str:
+    """Return the domain of the addresses given to delegated accounts, which have no mailbox of their own."""
+    if is_self_hosted() and getattr(settings, "SELF_HOSTED_DELEGATED_EMAIL_DOMAIN", ""):
+        return settings.SELF_HOSTED_DELEGATED_EMAIL_DOMAIN
+    return "larpmanager.com"
+
+
 def self_hosted_site() -> dict | None:
     """Return title and legal links of the main site of a self-hosted installation, or None."""
     if not is_self_hosted():
