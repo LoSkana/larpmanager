@@ -1,0 +1,36 @@
+{% extends "larpmanager/landing/base.html" %}
+{% load i18n %}
+{% block maintitle %}
+    {{ self_hosted.title }}
+{% endblock maintitle %}
+{% block meta %}
+{% endblock meta %}
+{% block landing_title %}
+    {{ self_hosted.title }}
+{% endblock landing_title %}
+{% block landing_subtitle %}
+    <p>{% trans "Choose your organization to see its events and register." %}</p>
+{% endblock landing_subtitle %}
+{% block landing_content %}
+    <ul class="no-list" id="self_hosted_associations">
+        {% for association in associations %}
+            <li class="self-hosted-association">
+                <a href="{{ association.url }}">
+                    {% if association.logo %}
+                        <img src="{{ association.logo.url }}"
+                             alt=""
+                             width="48"
+                             height="48"
+                             loading="lazy">
+                    {% endif %}
+                    {{ association.name }}
+                </a>
+            </li>
+        {% empty %}
+            <li>{% trans "No organization yet." %}</li>
+        {% endfor %}
+    </ul>
+    <p>
+        <a class="btn btn-primary" href="{% url 'get_started_real' %}">{% trans "Register a new organization" %}</a>
+    </p>
+{% endblock landing_content %}

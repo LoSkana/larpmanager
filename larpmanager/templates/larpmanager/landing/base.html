@@ -1,4 +1,6 @@
 {% load i18n static compress show_tags %}
+{% get_self_hosted_site as self_hosted %}
+{% get_current_language as LANGUAGE_CODE %}
 <!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE|default:'en' }}">
     <head>
@@ -116,7 +118,20 @@
         {% endif %}
         {% if staging %}<div id="staging">STAGING</div>{% endif %}
         {% recent_blog_posts as recent_blogs %}
-        {% if not iframe and not request.GET.in_iframe %}
+        {% if self_hosted and not iframe and not request.GET.in_iframe %}
+            <nav class="site-nav">
+                <div class="wrap">
+                    <a class="nav-brand" href="{% url 'home' %}">{{ self_hosted.title }}</a>
+                    <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}"
+                       href="{% url 'contact' %}">{% trans "Contact" %}</a>
+                    {% if not request.user.is_authenticated %}
+                        <a class="nav-link" href="{% url 'login' %}">{% trans "Login" %}</a>
+                    {% endif %}
+                    <a class="btn btn-primary"
+                       href="{% url 'get_started_real' %}">{% trans "Register a new organization" %}</a>
+                </div>
+            </nav>
+        {% elif not iframe and not request.GET.in_iframe %}
             <nav class="site-nav">
                 <div class="wrap">
                     {% block nav_brand %}
@@ -170,7 +185,7 @@
                     </div>
                 </section>
                 {% block landing_final %}
-                    {% if not iframe and not request.GET.in_iframe and texts.cta_title %}
+                    {% if not self_hosted and not iframe and not request.GET.in_iframe and texts.cta_title %}
                         <section class="final">
                             <div class="wrap">
                                 <h2>{{ texts.cta_title }}</h2>
@@ -184,7 +199,23 @@
                 {% endblock landing_final %}
             {% endblock landing_body %}
         </main>
-        {% if not iframe and not request.GET.in_iframe %}
+        {% if self_hosted and not iframe and not request.GET.in_iframe %}
+            <footer class="site-footer">
+                <div class="wrap">
+                    <div class="footer-links">
+                        <a href="{% url 'contact' %}">{% trans "Contact" %}</a>
+                        {% if self_hosted.imprint_url %}
+                            <a href="{{ self_hosted.imprint_url }}">{% trans "Imprint" %}</a>
+                        {% endif %}
+                        {% url 'privacy' as privacy_page %}
+                        <a href="{{ self_hosted.privacy_url|default:privacy_page }}">{% trans "Privacy Policy" %}</a>
+                    </div>
+                    <p>
+                        {% trans "Powered by" %} <a href="https://larpmanager.com">LarpManager</a>
+                    </p>
+                </div>
+            </footer>
+        {% elif not iframe and not request.GET.in_iframe %}
             <footer class="site-footer">
                 <div class="wrap">
                     <div class="footer-links">

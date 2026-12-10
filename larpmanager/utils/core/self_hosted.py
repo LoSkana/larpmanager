@@ -21,7 +21,8 @@
 """Settings of installations hosting LarpManager themselves, for their own organizations.
 
 A self-hosted installation (``SELF_HOSTED = True``) can send the mails of the organizations
-without their own mail server from the account of its mail server.
+without their own mail server from the account of its mail server, and shows on its main
+domain the directory of its organizations instead of the LarpManager presentation pages.
 """
 
 from __future__ import annotations
@@ -39,3 +40,34 @@ def self_hosted_mail_sender() -> tuple[str, str]:
     if not is_self_hosted():
         return "", ""
     return getattr(settings, "SELF_HOSTED_MAIL_SENDER", ""), getattr(settings, "SELF_HOSTED_MAIL_SENDER_NAME", "")
+
+
+def self_hosted_site() -> dict | None:
+    """Return title and legal links of the main site of a self-hosted installation, or None."""
+    if not is_self_hosted():
+        return None
+    return {
+        "title": getattr(settings, "SELF_HOSTED_TITLE", "") or "LarpManager",
+        "imprint_url": getattr(settings, "SELF_HOSTED_IMPRINT_URL", ""),
+        "privacy_url": getattr(settings, "SELF_HOSTED_PRIVACY_URL", ""),
+    }
+
+
+def self_hosted_privacy() -> dict | None:
+    """Return the data of the privacy policy of a self-hosted installation, or None if not self-hosted.
+
+    The policy names the installation as controller, its supervisory authority and the
+    service providers processing the data on its behalf.
+    """
+    if not is_self_hosted():
+        return None
+    controller = getattr(settings, "SELF_HOSTED_PRIVACY_CONTROLLER", "")
+    return {
+        "controller": controller,
+        "controller_name": controller.splitlines()[0] if controller else "",
+        "email": getattr(settings, "SELF_HOSTED_PRIVACY_EMAIL", ""),
+        "authority_name": getattr(settings, "SELF_HOSTED_PRIVACY_AUTHORITY_NAME", ""),
+        "authority_url": getattr(settings, "SELF_HOSTED_PRIVACY_AUTHORITY_URL", ""),
+        "processors": list(getattr(settings, "SELF_HOSTED_PRIVACY_PROCESSORS", [])),
+        "updated": getattr(settings, "SELF_HOSTED_PRIVACY_UPDATED", ""),
+    }
