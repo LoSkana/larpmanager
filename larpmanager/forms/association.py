@@ -56,6 +56,7 @@ from larpmanager.models.association import (
 from larpmanager.models.member import Member
 from larpmanager.utils.larpmanager.versions import VERSIONS
 from larpmanager.utils.publication.radar import is_radar_available
+from larpmanager.utils.services.easyverein import EASYVEREIN_TOKEN_CONFIG, encrypt_easyverein_token
 from larpmanager.utils.services.mattermost import (
     MATTERMOST_TOKEN_CONFIG,
     encrypt_mattermost_token,
@@ -442,14 +443,22 @@ class ExeConfigForm(ConfigForm):
             self.fields[MATTERMOST_TOKEN_CONFIG].initial = ""
             self.initial[MATTERMOST_TOKEN_CONFIG] = ""
 
+        # The EasyVerein token is stored encrypted and never shown back
+        if EASYVEREIN_TOKEN_CONFIG in self.fields:
+            self.fields[EASYVEREIN_TOKEN_CONFIG].widget = forms.PasswordInput(render_value=False)
+            self.initial.pop(EASYVEREIN_TOKEN_CONFIG, None)
+
     def _get_custom_field(self, field_definition: dict, result_dict: dict) -> None:
-        """Store the Mattermost access token encrypted, keep the stored one if left empty."""
-        if field_definition["key"] != MATTERMOST_TOKEN_CONFIG:
+        """Store integration tokens encrypted, keeping the existing value if left empty."""
+        key = field_definition["key"]
+        if key not in (MATTERMOST_TOKEN_CONFIG, EASYVEREIN_TOKEN_CONFIG):
             super()._get_custom_field(field_definition, result_dict)
             return
-        token = (self.cleaned_data.get(MATTERMOST_TOKEN_CONFIG) or "").strip()
+
+        token = (self.cleaned_data.get(key) or "").strip()
         if token:
-            result_dict[MATTERMOST_TOKEN_CONFIG] = encrypt_mattermost_token(self.instance.id, token)
+            encrypt = encrypt_mattermost_token if key == MATTERMOST_TOKEN_CONFIG else encrypt_easyverein_token
+            result_dict[key] = encrypt(self.instance.id, token)
 
     def set_configs(self) -> None:
         """Configure association-level settings."""
@@ -473,6 +482,7 @@ class ExeConfigForm(ConfigForm):
         self.set_config_email()
         self.set_config_integration()
         self.set_config_mattermost()
+        self.set_config_easyverein()
         self.set_config_publisher()
 
     def set_config_interface(self) -> None:
@@ -1006,6 +1016,47 @@ class ExeConfigForm(ConfigForm):
             "and to invite by email. It is stored encrypted; leave empty to keep the current one."
         )
         self.add_configs(MATTERMOST_TOKEN_CONFIG, ConfigType.CHAR, field_label, field_help_text)
+
+    def set_config_easyverein(self) -> None:
+        """Configure the connection to the EasyVerein API and the member groups."""
+        if "easyverein" not in self.params["features"]:
+            return
+
+        self.set_section("easyverein", _("EasyVerein"))
+
+        self.add_configs(
+            "easyverein_api_url",
+            ConfigType.CHAR,
+            _("API URL"),
+            _("Base URL of the EasyVerein API") + " (https://easyverein.com/api/v2.0)",
+        )
+
+        self.add_configs(
+            EASYVEREIN_TOKEN_CONFIG,
+            ConfigType.CHAR,
+            _("API token"),
+            _(
+                "Token generated in the EasyVerein API settings. It is stored encrypted, leave empty to keep the "
+                "current one. Without a token, the one of the installation is used, if configured"
+            ),
+        )
+
+        self.add_configs(
+            "easyverein_member_groups",
+            ConfigType.CHAR,
+            _("Association member groups"),
+            _(
+                "Names of the EasyVerein member groups of association members, separated by commas. If empty, "
+                "every linked member who has not resigned is an association member"
+            ),
+        )
+
+        self.add_configs(
+            "easyverein_department_groups",
+            ConfigType.CHAR,
+            _("Department groups"),
+            _("Names of the EasyVerein member groups of this department, separated by commas"),
+        )
 
     def set_config_receipts(self) -> None:
         """Configure APS non-fiscal receipt header fields."""
