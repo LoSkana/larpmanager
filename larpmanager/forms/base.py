@@ -1056,6 +1056,10 @@ class BaseRegistrationForm(BaseModelFormRun):
                 return None
             return False, False
 
+        # Locked questions are filled on creation (the ticket always being required), then shown read only
+        if question["status"] == QuestionStatus.LOCKED:
+            return (False, False) if self._is_edit else (True, question["typ"] == RegistrationQuestionType.TICKET)
+
         return True, question["status"] == QuestionStatus.MANDATORY
 
     def _apply_field_state(self, field_key: str, *, is_field_active: bool) -> None:

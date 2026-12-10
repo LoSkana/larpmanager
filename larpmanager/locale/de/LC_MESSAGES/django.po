@@ -17560,3 +17560,13 @@ msgstr ""
 " während der Veranstaltung nicht darauf stoßen wirst, aber wir werden "
 "sicherstellen, dass sie nicht Teil deiner Hauptquests sind). Lass das Feld "
 "leer, wenn du nichts zu berichten hast!"
+
+msgid "Read only once saved"
+msgstr "Nach dem Speichern schreibgeschützt"
+
+msgid ""
+"The question can be filled when first saved, then the player cannot change "
+"it"
+msgstr ""
+"Das Feld kann beim ersten Speichern ausgefüllt werden, danach kann der "
+"Spieler es nicht mehr ändern"

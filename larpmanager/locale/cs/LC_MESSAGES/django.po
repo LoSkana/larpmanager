@@ -16826,3 +16826,12 @@ msgstr ""
 "fobií), spouštěcích témat ('čar a závojů', nemůžeme slíbit, že na ně během "
 "akce nenarazíš, ale zajistíme, aby nebyly součástí tvých hlavních Questů). "
 "Pokud nemáš věci k nahlášení, nech prázdné!"
+
+msgid "Read only once saved"
+msgstr "Přečíst až po uložení"
+
+msgid ""
+"The question can be filled when first saved, then the player cannot change "
+"it"
+msgstr ""
+"Otázku lze vyplnit při prvním uložení, poté ji hráč již nemůže změnit."

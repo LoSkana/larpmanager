@@ -17521,3 +17521,13 @@ msgstr ""
 "les rencontreras pas lors de l'événement, mais nous nous assurerons qu'ils "
 "ne font pas partie de tes Quest principales). Laisse vide si tu n'as rien à "
 "signaler !"
+
+msgid "Read only once saved"
+msgstr "À lire uniquement une fois enregistré"
+
+msgid ""
+"The question can be filled when first saved, then the player cannot change "
+"it"
+msgstr ""
+"La question peut être remplie lors de la première sauvegarde, après quoi le "
+"joueur ne peut plus la modifier"

@@ -17386,3 +17386,13 @@ msgstr ""
 " en sluiers', we kunnen niet beloven dat je ze niet tegenkomt tijdens het "
 "evenement, maar we zullen ervoor zorgen dat ze geen deel uitmaken van je "
 "hoofdquests). Laat leeg als je niets te melden hebt!"
+
+msgid "Read only once saved"
+msgstr "Lees pas nadat je het hebt opgeslagen"
+
+msgid ""
+"The question can be filled when first saved, then the player cannot change "
+"it"
+msgstr ""
+"Het antwoord kan worden ingevuld zodra je het voor het eerst opslaat; daarna"
+" kan de speler het niet meer wijzigen"

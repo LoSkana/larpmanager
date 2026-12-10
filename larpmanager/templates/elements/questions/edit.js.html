@@ -163,7 +163,7 @@ window.addEventListener('DOMContentLoaded', function() {
 
         // Editable field visibility
         const selectedStatus = $('#id_status').val();
-        if (["c"].includes(selectedValue) || ["d", "h"].includes(selectedStatus)) {
+        if (["c"].includes(selectedValue) || ["d", "l", "h"].includes(selectedStatus)) {
             $('#id_editable_tr').fadeOut(speed);
         } else {
             $('#id_editable_tr').fadeIn(speed);

@@ -17351,3 +17351,13 @@ msgstr ""
 "vayas a encontrar en el evento, pero nos aseguraremos de que no formen parte"
 " de tus Quest principales). Déjalo vacío si no tienes nada de lo que "
 "informar."
+
+msgid "Read only once saved"
+msgstr "Se puede leer solo una vez guardado"
+
+msgid ""
+"The question can be filled when first saved, then the player cannot change "
+"it"
+msgstr ""
+"La pregunta se puede rellenar al guardarla por primera vez; después, el "
+"jugador ya no podrá cambiarla."

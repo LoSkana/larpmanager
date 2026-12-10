@@ -17064,3 +17064,13 @@ msgstr ""
 "inte kommer att stöta på dem under evenemanget, men vi kommer att se till "
 "att de inte är en del av dina huvudsakliga Quest). Lämna tomt om du inte har"
 " något att rapportera!"
+
+msgid "Read only once saved"
+msgstr "Läs endast efter att den har sparats"
+
+msgid ""
+"The question can be filled when first saved, then the player cannot change "
+"it"
+msgstr ""
+"Frågan kan fyllas i när den sparas för första gången, därefter kan spelaren "
+"inte ändra den"

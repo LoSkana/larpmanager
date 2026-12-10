@@ -17168,3 +17168,13 @@ msgstr ""
 "wyzwalających ('linie i zasłony', nie możemy obiecać, że nie natkniesz się "
 "na nie podczas wydarzenia, ale upewnimy się, że nie są one częścią twoich "
 "głównych Questów). Pozostaw puste, jeśli nie masz nic do zgłoszenia!"
+
+msgid "Read only once saved"
+msgstr "Można to przeczytać dopiero po zapisaniu"
+
+msgid ""
+"The question can be filled when first saved, then the player cannot change "
+"it"
+msgstr ""
+"Pole to można wypełnić przy pierwszym zapisaniu, a potem gracz nie będzie "
+"mógł go zmienić"

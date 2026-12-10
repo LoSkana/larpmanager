@@ -15037,3 +15037,10 @@ msgstr ""
 
 msgid "Your gifted registration has been redeemed!"
 msgstr ""
+
+msgid "Read only once saved"
+msgstr ""
+
+msgid ""
+"The question can be filled when first saved, then the player cannot change it"
+msgstr ""

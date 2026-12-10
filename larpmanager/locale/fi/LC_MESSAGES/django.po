@@ -17076,3 +17076,13 @@ msgstr ""
 "verhot' – emme voi luvata, ettei törmää niihin tapahtumassa, mutta "
 "varmistamme, etteivät ne ole osa pää-Questejasi). Jätä tyhjäksi, jos sinulla"
 " ei ole raportoitavaa!"
+
+msgid "Read only once saved"
+msgstr "Lue vasta, kun se on tallennettu"
+
+msgid ""
+"The question can be filled when first saved, then the player cannot change "
+"it"
+msgstr ""
+"Kysymys voidaan täyttää ensimmäisen tallennuksen yhteydessä, minkä jälkeen "
+"pelaaja ei voi enää muuttaa sitä"
