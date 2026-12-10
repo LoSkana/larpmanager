@@ -41,6 +41,7 @@ from larpmanager.models.registration import Registration, TicketTier
 from larpmanager.models.utils import my_uuid
 from larpmanager.utils.core.common import get_object_uuid
 from larpmanager.utils.registrations.characters import check_assign_character
+from larpmanager.utils.services.easyverein_discount import apply_easyverein_discounts
 
 logger = logging.getLogger(__name__)
 
@@ -150,6 +151,9 @@ def save_registration(
 
         # Confirm discounts reserved by the member on this registration
         context["expired_discounts"] = confirm_reserved_discounts(registration, context["association_id"])
+
+        # Apply the EasyVerein member discounts by the current membership status
+        apply_easyverein_discounts(registration, context["association_id"])
 
         # Save the updated registration instance
         registration.save()
