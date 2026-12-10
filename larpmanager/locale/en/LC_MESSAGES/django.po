@@ -15084,3 +15084,14 @@ msgid ""
 "leave empty to keep the current one. Without a token, the one of the "
 "installation is used, if configured"
 msgstr ""
+
+msgid "Association member"
+msgstr ""
+
+msgid ""
+"Association member and department member discounts are applied automatically "
+"to the members of the EasyVerein groups set in the organization configuration"
+msgstr ""
+
+msgid "Department member"
+msgstr ""

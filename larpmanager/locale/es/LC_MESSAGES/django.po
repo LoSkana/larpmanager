@@ -17409,3 +17409,18 @@ msgstr ""
 "Token generado en la configuración de la API de EasyVerein. Se guarda "
 "cifrado; déjalo en blanco para mantener el actual. Si no hay token, se usa "
 "el de la instalación, si está configurado"
+
+msgid "Association member"
+msgstr "Miembro de la asociación"
+
+msgid ""
+"Association member and department member discounts are applied automatically"
+" to the members of the EasyVerein groups set in the organization "
+"configuration"
+msgstr ""
+"Los descuentos para socios de la asociación y miembros del departamento se "
+"aplican automáticamente a los miembros de los grupos de EasyVerein "
+"configurados en los ajustes de la organización"
+
+msgid "Department member"
+msgstr "Miembro del departamento"

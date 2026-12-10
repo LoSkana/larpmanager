@@ -17574,3 +17574,18 @@ msgstr ""
 "Αποθηκεύεται κρυπτογραφημένο· αφήστε το πεδίο κενό για να διατηρήσετε το "
 "τρέχον. Εάν δεν υπάρχει διακριτικό, χρησιμοποιείται αυτό της εγκατάστασης, "
 "εφόσον έχει ρυθμιστεί"
+
+msgid "Association member"
+msgstr "Μέλος του συλλόγου"
+
+msgid ""
+"Association member and department member discounts are applied automatically"
+" to the members of the EasyVerein groups set in the organization "
+"configuration"
+msgstr ""
+"Οι εκπτώσεις για τα μέλη του συλλόγου και τα μέλη των τμημάτων εφαρμόζονται "
+"αυτόματα στα μέλη των ομάδων του EasyVerein που έχουν οριστεί στις ρυθμίσεις"
+" του οργανισμού"
+
+msgid "Department member"
+msgstr "Μέλος του Τμήματος"

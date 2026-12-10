@@ -17132,3 +17132,18 @@ msgstr ""
 "salattuna; jätä kenttä tyhjäksi, jos haluat säilyttää nykyisen tunnuksen. "
 "Jos tunnusta ei ole määritetty, käytetään asennuksen tunnusta, mikäli se on "
 "määritetty."
+
+msgid "Association member"
+msgstr "Yhdistyksen jäsen"
+
+msgid ""
+"Association member and department member discounts are applied automatically"
+" to the members of the EasyVerein groups set in the organization "
+"configuration"
+msgstr ""
+"Yhdistyksen jäsenten ja osastojen jäsenten alennukset sovelletaan "
+"automaattisesti niihin EasyVerein-ryhmien jäseniin, jotka on määritetty "
+"organisaation asetuksissa"
+
+msgid "Department member"
+msgstr "Laitoksen jäsen"

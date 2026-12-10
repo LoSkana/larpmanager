@@ -17225,3 +17225,18 @@ msgstr ""
 "postaci zaszyfrowanej – zostaw to pole puste, żeby zachować obecny token. "
 "Jeśli nie podasz tokenu, zostanie użyty token instalacji, o ile został "
 "skonfigurowany"
+
+msgid "Association member"
+msgstr "Członek stowarzyszenia"
+
+msgid ""
+"Association member and department member discounts are applied automatically"
+" to the members of the EasyVerein groups set in the organization "
+"configuration"
+msgstr ""
+"Zniżki dla członków stowarzyszenia i pracowników działów są naliczane "
+"automatycznie członkom grup EasyVerein określonych w konfiguracji "
+"organizacji"
+
+msgid "Department member"
+msgstr "Członek wydziału"

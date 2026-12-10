@@ -17443,3 +17443,18 @@ msgstr ""
 " versleuteld opgeslagen; laat het veld leeg om het huidige token te "
 "behouden. Zonder token wordt het token van de installatie gebruikt, indien "
 "geconfigureerd"
+
+msgid "Association member"
+msgstr "Lid van de vereniging"
+
+msgid ""
+"Association member and department member discounts are applied automatically"
+" to the members of the EasyVerein groups set in the organization "
+"configuration"
+msgstr ""
+"Kortingen voor verenigingsleden en afdelingsleden worden automatisch "
+"toegepast op de leden van de EasyVerein-groepen die in de "
+"organisatieconfiguratie zijn ingesteld"
+
+msgid "Department member"
+msgstr "Medewerker van de afdeling"

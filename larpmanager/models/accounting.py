@@ -562,6 +562,8 @@ class DiscountType(models.TextChoices):
     FRIEND = "f", _("Friend")
     INFLUENCER = "I", _("Influencer")
     GIFT = "g", _("Gift")
+    EASYVEREIN_MEMBER = "m", _("Association member")
+    EASYVEREIN_DEPARTMENT = "d", _("Department member")
 
 
 class Discount(UuidMixin, OrderMixin, BaseModel):

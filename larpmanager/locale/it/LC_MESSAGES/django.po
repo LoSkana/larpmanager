@@ -17433,3 +17433,18 @@ msgstr ""
 "in forma crittografata; lascia il campo vuoto per mantenere quello attuale. "
 "Se non inserisci un token, verrà utilizzato quello dell'installazione, se "
 "configurato"
+
+msgid "Association member"
+msgstr "Membro dell'associazione"
+
+msgid ""
+"Association member and department member discounts are applied automatically"
+" to the members of the EasyVerein groups set in the organization "
+"configuration"
+msgstr ""
+"Gli sconti riservati ai soci dell'associazione e ai membri del dipartimento "
+"vengono applicati automaticamente ai membri dei gruppi EasyVerein impostati "
+"nella configurazione dell'organizzazione"
+
+msgid "Department member"
+msgstr "Membro del dipartimento"

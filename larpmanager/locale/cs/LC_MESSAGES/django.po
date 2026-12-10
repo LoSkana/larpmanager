@@ -16881,3 +16881,17 @@ msgstr ""
 "Token vygenerovaný v nastavení API EasyVerein. Je uložen v zašifrované "
 "podobě; pokud chcete zachovat aktuální token, ponechte pole prázdné. Bez "
 "zadání tokenu se použije token instalace, pokud je nakonfigurován."
+
+msgid "Association member"
+msgstr "Člen sdružení"
+
+msgid ""
+"Association member and department member discounts are applied automatically"
+" to the members of the EasyVerein groups set in the organization "
+"configuration"
+msgstr ""
+"Slevy pro členy sdružení a členy oddělení se automaticky uplatňují na členy "
+"skupin EasyVerein nastavených v konfiguraci organizace"
+
+msgid "Department member"
+msgstr "Člen katedry"

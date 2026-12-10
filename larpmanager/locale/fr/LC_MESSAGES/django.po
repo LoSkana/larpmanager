@@ -17580,3 +17580,18 @@ msgstr ""
 "forme chiffrée ; laisse ce champ vide pour conserver le jeton actuel. En "
 "l'absence de jeton, c'est celui de l'installation qui est utilisé, s'il a "
 "été configuré."
+
+msgid "Association member"
+msgstr "Membre de l'association"
+
+msgid ""
+"Association member and department member discounts are applied automatically"
+" to the members of the EasyVerein groups set in the organization "
+"configuration"
+msgstr ""
+"Les réductions réservées aux membres de l'association et aux membres du "
+"service sont appliquées automatiquement aux membres des groupes EasyVerein "
+"définis dans la configuration de l'organisation"
+
+msgid "Department member"
+msgstr "Membre du département"

@@ -17137,3 +17137,18 @@ msgstr ""
 "Token generert i innstillingene for EasyVerein API. Det lagres kryptert; la "
 "feltet stå tomt for å beholde det gjeldende tokenet. Uten et token brukes "
 "tokenet fra installasjonen, dersom dette er konfigurert"
+
+msgid "Association member"
+msgstr "Medlem av foreningen"
+
+msgid ""
+"Association member and department member discounts are applied automatically"
+" to the members of the EasyVerein groups set in the organization "
+"configuration"
+msgstr ""
+"Rabatter for foreningsmedlemmer og avdelingsmedlemmer blir automatisk lagt "
+"til for medlemmene i EasyVerein-gruppene som er angitt i "
+"organisasjonskonfigurasjonen"
+
+msgid "Department member"
+msgstr "Medarbeider ved avdelingen"

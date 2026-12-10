@@ -17618,3 +17618,18 @@ msgstr ""
 "verschlüsselt gespeichert; lass das Feld leer, um das aktuelle Token "
 "beizubehalten. Ohne Token wird das der Installation verwendet, sofern es "
 "konfiguriert ist."
+
+msgid "Association member"
+msgstr "Vereinsmitglied"
+
+msgid ""
+"Association member and department member discounts are applied automatically"
+" to the members of the EasyVerein groups set in the organization "
+"configuration"
+msgstr ""
+"Rabatte für Vereinsmitglieder und Abteilungsmitglieder werden automatisch "
+"auf die Mitglieder der EasyVerein-Gruppen angewendet, die in der "
+"Organisationskonfiguration festgelegt sind"
+
+msgid "Department member"
+msgstr "Abteilungsmitglied"

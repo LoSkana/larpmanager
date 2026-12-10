@@ -17121,3 +17121,18 @@ msgstr ""
 "Token som genererats i inställningarna för EasyVerein API. Det lagras i "
 "krypterad form. Lämna fältet tomt för att behålla det nuvarande tokenet. "
 "Utan ett token används installationens token, om detta har konfigurerats"
+
+msgid "Association member"
+msgstr "Föreningsmedlem"
+
+msgid ""
+"Association member and department member discounts are applied automatically"
+" to the members of the EasyVerein groups set in the organization "
+"configuration"
+msgstr ""
+"Rabatter för föreningsmedlemmar och avdelningsmedlemmar tillämpas "
+"automatiskt på medlemmarna i de EasyVerein-grupper som angetts i "
+"organisationens inställningar"
+
+msgid "Department member"
+msgstr "Medlem av avdelningen"
