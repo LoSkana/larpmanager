@@ -15208,3 +15208,16 @@ msgstr ""
 msgid ""
 "Your invoice is being issued, this page updates by itself in a few seconds."
 msgstr ""
+
+msgid ""
+"If checked, the calendar events are visible to people outside the association"
+msgstr ""
+
+msgid ""
+"Name, short name or identifier of the EasyVerein calendar of the department. "
+"If set, the visible sessions are published there, and updated or removed "
+"when they change"
+msgstr ""
+
+msgid "Public calendar events"
+msgstr ""

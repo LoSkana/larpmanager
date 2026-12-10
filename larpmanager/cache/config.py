@@ -63,6 +63,8 @@ CONFIG_DEFAULTS: dict[str, Any] = {
     "easyverein_api_url": "https://easyverein.com/api/v2.0",
     "easyverein_bank_account": "",
     "easyverein_billing_account": "",
+    "easyverein_calendar_id": "",
+    "easyverein_calendar_public": False,
     "easyverein_contact_id": "",
     "easyverein_contact_hash": "",
     "easyverein_contact_owned": False,
