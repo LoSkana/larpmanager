@@ -836,6 +836,18 @@ def add_unsubscribe_body(unsubscribe_url: str) -> str:
     return html_footer
 
 
+def _recipient_address(recipient: str | Member) -> str:
+    """Return the address a mail is sent to: the one of the main account for delegated accounts."""
+    member = recipient if isinstance(recipient, Member) else None
+    if member is None:
+        member = Member.objects.filter(email=recipient, parent__isnull=False).select_related("parent").first()
+        if member is None:
+            return recipient
+    if member.parent_id:
+        return member.parent.email
+    return member.email
+
+
 def my_send_mail(
     subject: str,
     body: str,
@@ -882,9 +894,9 @@ def my_send_mail(
     # Initialize context variables
     association_id, run_id = get_context_elements(context_object)
 
-    # Convert Member instance to email string if needed
-    if isinstance(recipient, Member):
-        recipient = recipient.email
+    # Convert Member instance to email string if needed; delegated accounts have no
+    # mailbox of their own, so their mails go to their main account
+    recipient = _recipient_address(recipient)
 
     # Ensure string types for database storage
     subject_string = str(subject)
