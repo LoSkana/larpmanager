@@ -63,6 +63,7 @@ class TestRegistrationTicketReadonly(BaseTestCase):
             QuestionStatus.OPTIONAL,
             QuestionStatus.MANDATORY,
             QuestionStatus.DISABLED,
+            QuestionStatus.LOCKED,
         }
 
         data = {
@@ -94,3 +95,28 @@ class TestRegistrationTicketReadonly(BaseTestCase):
         form = RegistrationForm(data=data, context=self._context(), instance=registration)
         form.is_valid()
         assert form.cleaned_data.get("ticket") == self.standard
+
+    def test_locked_question(self) -> None:
+        """A question read only once saved is filled at registration, then shown read only."""
+        question, *_options = self.question_with_options(event=self.event, status=QuestionStatus.LOCKED)
+        key = f"que_{question.uuid}"
+
+        form = RegistrationForm(context=self._context())
+        assert key in form.fields
+        assert not form.fields[key].disabled
+
+        registration = self.create_registration(member=self.member, run=self.run, ticket=self.standard)
+        form = RegistrationForm(context=self._context(), instance=registration)
+        assert form.fields[key].disabled
+
+    def test_locked_ticket(self) -> None:
+        """A ticket read only once saved stays mandatory at registration, then is kept."""
+        self.question.status = QuestionStatus.LOCKED
+        self.question.save()
+        form = RegistrationForm(context=self._context())
+        assert form.fields["ticket"].required
+        assert not form.fields["ticket"].disabled
+
+        registration = self.create_registration(member=self.member, run=self.run, ticket=self.standard)
+        form = RegistrationForm(context=self._context(), instance=registration)
+        assert form.fields["ticket"].disabled
