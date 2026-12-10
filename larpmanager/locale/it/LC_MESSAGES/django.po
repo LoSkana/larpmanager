@@ -17376,3 +17376,60 @@ msgstr ""
 "argomenti scatenanti ('linee e veli', non possiamo promettere che non li "
 "incontrerai durante l'evento, ma faremo in modo che non facciano parte delle"
 " tue Quest principali). Lascia vuoto se non hai cose da segnalare!"
+
+msgid "API URL"
+msgstr "URL dell'API"
+
+msgid "API token"
+msgstr "Token API"
+
+msgid "Association member groups"
+msgstr "Gruppi membri dell'associazione"
+
+msgid "Base URL of the EasyVerein API"
+msgstr "URL di base dell'API di EasyVerein"
+
+msgid "Department groups"
+msgstr "Gruppi di dipartimento"
+
+msgid "EasyVerein"
+msgstr "EasyVerein"
+
+msgid ""
+"Integration with EasyVerein for members, discounts, invoices and calendar"
+msgstr "Integrazione con EasyVerein per soci, sconti, fatture e calendario"
+
+msgid "Managed in EasyVerein"
+msgstr "Gestito su EasyVerein"
+
+msgid ""
+"Names of the EasyVerein member groups of association members, separated by "
+"commas. If empty, every linked member who has not resigned is an association"
+" member"
+msgstr ""
+"I nomi dei gruppi affiliati all'EasyVerein, separati da virgole. Se il campo"
+" è vuoto, ogni membro collegato che non si sia dimesso è considerato membro "
+"dell'associazione"
+
+msgid ""
+"Names of the EasyVerein member groups of this department, separated by "
+"commas"
+msgstr ""
+"I nomi dei gruppi membri di EasyVerein di questo dipartimento, separati da "
+"virgole"
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr "Ora puoi configurare la connessione a EasyVerein"
+
+msgid "Sign in with easyVerein"
+msgstr "Accedi con easyVerein"
+
+msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one. Without a token, the one of the "
+"installation is used, if configured"
+msgstr ""
+"Token generato nelle impostazioni dell'API di EasyVerein. Viene memorizzato "
+"in forma crittografata; lascia il campo vuoto per mantenere quello attuale. "
+"Se non inserisci un token, verrà utilizzato quello dell'installazione, se "
+"configurato"

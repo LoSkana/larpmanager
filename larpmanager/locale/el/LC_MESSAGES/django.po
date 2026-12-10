@@ -17516,3 +17516,61 @@ msgstr ""
 "αποτελούν trigger («lines and veils», δεν μπορούμε να υποσχεθούμε ότι δεν θα"
 " τα συναντήσεις στην εκδήλωση, αλλά θα φροντίσουμε να μην αποτελούν μέρος "
 "των κύριων Quest σου). Άφησέ το κενό αν δεν έχεις κάτι να αναφέρεις!"
+
+msgid "API URL"
+msgstr "Διεύθυνση URL API"
+
+msgid "API token"
+msgstr "Διακριτικό API"
+
+msgid "Association member groups"
+msgstr "Ομάδες-μέλη του Συλλόγου"
+
+msgid "Base URL of the EasyVerein API"
+msgstr "Βασική διεύθυνση URL του API του EasyVerein"
+
+msgid "Department groups"
+msgstr "Ομάδες τμημάτων"
+
+msgid "EasyVerein"
+msgstr "EasyVerein"
+
+msgid ""
+"Integration with EasyVerein for members, discounts, invoices and calendar"
+msgstr ""
+"Ενσωμάτωση με το EasyVerein για μέλη, εκπτώσεις, τιμολόγια και ημερολόγιο"
+
+msgid "Managed in EasyVerein"
+msgstr "Διαχείριση μέσω του EasyVerein"
+
+msgid ""
+"Names of the EasyVerein member groups of association members, separated by "
+"commas. If empty, every linked member who has not resigned is an association"
+" member"
+msgstr ""
+"Ονόματα των ομάδων μελών του EasyVerein που ανήκουν στον σύλλογο, "
+"διαχωρισμένα με κόμματα. Εάν το πεδίο είναι κενό, κάθε συνδεδεμένο μέλος που"
+" δεν έχει παραιτηθεί θεωρείται μέλος του συλλόγου"
+
+msgid ""
+"Names of the EasyVerein member groups of this department, separated by "
+"commas"
+msgstr ""
+"Ονόματα των ομάδων-μελών του EasyVerein αυτού του τμήματος, διαχωρισμένα με "
+"κόμματα"
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr "Τώρα μπορείτε να ρυθμίσετε τη σύνδεση με το EasyVerein"
+
+msgid "Sign in with easyVerein"
+msgstr "Σύνδεση μέσω του easyVerein"
+
+msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one. Without a token, the one of the "
+"installation is used, if configured"
+msgstr ""
+"Διακριτικό που δημιουργήθηκε στις ρυθμίσεις του API του EasyVerein. "
+"Αποθηκεύεται κρυπτογραφημένο· αφήστε το πεδίο κενό για να διατηρήσετε το "
+"τρέχον. Εάν δεν υπάρχει διακριτικό, χρησιμοποιείται αυτό της εγκατάστασης, "
+"εφόσον έχει ρυθμιστεί"

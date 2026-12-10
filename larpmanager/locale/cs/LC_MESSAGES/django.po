@@ -16826,3 +16826,58 @@ msgstr ""
 "fobií), spouštěcích témat ('čar a závojů', nemůžeme slíbit, že na ně během "
 "akce nenarazíš, ale zajistíme, aby nebyly součástí tvých hlavních Questů). "
 "Pokud nemáš věci k nahlášení, nech prázdné!"
+
+msgid "API URL"
+msgstr "URL rozhraní API"
+
+msgid "API token"
+msgstr "Token API"
+
+msgid "Association member groups"
+msgstr "Členské skupiny sdružení"
+
+msgid "Base URL of the EasyVerein API"
+msgstr "Základní URL rozhraní API EasyVerein"
+
+msgid "Department groups"
+msgstr "Skupiny oddělení"
+
+msgid "EasyVerein"
+msgstr "EasyVerein"
+
+msgid ""
+"Integration with EasyVerein for members, discounts, invoices and calendar"
+msgstr ""
+"Propojení s aplikací EasyVerein pro správu členů, slev, faktur a kalendáře"
+
+msgid "Managed in EasyVerein"
+msgstr "Spravováno v EasyVerein"
+
+msgid ""
+"Names of the EasyVerein member groups of association members, separated by "
+"commas. If empty, every linked member who has not resigned is an association"
+" member"
+msgstr ""
+"Názvy členských skupin EasyVerein, které jsou členy sdružení, oddělené "
+"čárkami. Je-li pole prázdné, je členem sdružení každý propojený člen, který "
+"nevystoupil."
+
+msgid ""
+"Names of the EasyVerein member groups of this department, separated by "
+"commas"
+msgstr "Názvy členských skupin EasyVerein tohoto oddělení, oddělené čárkami"
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr "Nyní můžete nastavit připojení k EasyVerein"
+
+msgid "Sign in with easyVerein"
+msgstr "Přihlaste se přes easyVerein"
+
+msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one. Without a token, the one of the "
+"installation is used, if configured"
+msgstr ""
+"Token vygenerovaný v nastavení API EasyVerein. Je uložen v zašifrované "
+"podobě; pokud chcete zachovat aktuální token, ponechte pole prázdné. Bez "
+"zadání tokenu se použije token instalace, pokud je nakonfigurován."

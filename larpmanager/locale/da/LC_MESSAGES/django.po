@@ -16984,3 +16984,59 @@ msgstr ""
 "forskellige fobier), trigger-emner ('lines and veils', vi kan ikke love, at "
 "du ikke møder dem under eventet, men vi sørger for, at de ikke er en del af "
 "dine hovedquests). Lad feltet stå tomt, hvis du ikke har noget at oplyse!"
+
+msgid "API URL"
+msgstr "API-URL"
+
+msgid "API token"
+msgstr "API-token"
+
+msgid "Association member groups"
+msgstr "Foreningens medlemsgrupper"
+
+msgid "Base URL of the EasyVerein API"
+msgstr "Basis-URL for EasyVerein-API’en"
+
+msgid "Department groups"
+msgstr "Afdelingsgrupper"
+
+msgid "EasyVerein"
+msgstr "EasyVerein"
+
+msgid ""
+"Integration with EasyVerein for members, discounts, invoices and calendar"
+msgstr ""
+"Integration med EasyVerein til medlemmer, rabatter, fakturaer og kalender"
+
+msgid "Managed in EasyVerein"
+msgstr "Administreres i EasyVerein"
+
+msgid ""
+"Names of the EasyVerein member groups of association members, separated by "
+"commas. If empty, every linked member who has not resigned is an association"
+" member"
+msgstr ""
+"Navnene på foreningens EasyVerein-medlemsgrupper, adskilt med kommaer. Hvis "
+"feltet er tomt, er alle tilknyttede medlemmer, der ikke har meldt sig ud, "
+"medlemmer af foreningen"
+
+msgid ""
+"Names of the EasyVerein member groups of this department, separated by "
+"commas"
+msgstr ""
+"Navnene på EasyVerein-medlemsgrupperne i denne afdeling, adskilt med kommaer"
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr "Nu kan du konfigurere forbindelsen til EasyVerein"
+
+msgid "Sign in with easyVerein"
+msgstr "Log ind med easyVerein"
+
+msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one. Without a token, the one of the "
+"installation is used, if configured"
+msgstr ""
+"Token genereret i EasyVerein API-indstillingerne. Det gemmes i krypteret "
+"form; lad feltet være tomt for at beholde det nuværende. Uden et token "
+"anvendes det fra installationen, hvis det er konfigureret"

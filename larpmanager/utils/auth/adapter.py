@@ -30,6 +30,7 @@ from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 
 from larpmanager.utils.auth.sso import pop_login_slug, pop_pending_next_url
+from larpmanager.utils.services.easyverein_member import EASYVEREIN_PROVIDER, sync_member_from_login
 
 if TYPE_CHECKING:
     from allauth.socialaccount.models import SocialLogin
@@ -126,6 +127,16 @@ class MySocialAccountAdapter(DefaultSocialAccountAdapter):
 
         # if user exists, connect the account to the existing account and login
 
+    @staticmethod
+    def sync_easyverein(user: User, sociallogin: SocialLogin) -> None:
+        """Synchronize the member with EasyVerein data on every EasyVerein login; never blocks the login."""
+        if sociallogin.account.provider != EASYVEREIN_PROVIDER:
+            return
+        try:
+            sync_member_from_login(user.member, sociallogin.account.extra_data)
+        except Exception:
+            logger.exception("EasyVerein sync failed for user %s", user.id)
+
     def pre_social_login(self, request: HttpRequest, sociallogin: SocialLogin) -> None:
         """Handle social login before user creation.
 
@@ -150,6 +161,7 @@ class MySocialAccountAdapter(DefaultSocialAccountAdapter):
 
         # Skip processing if user already has an ID (already exists)
         if user.id:
+            self.sync_easyverein(user, sociallogin)
             return
 
         # Skip processing if no email provided by social provider
@@ -178,6 +190,7 @@ class MySocialAccountAdapter(DefaultSocialAccountAdapter):
 
         # Update member profile with social login information
         self.update_member(existing_user, sociallogin)
+        self.sync_easyverein(existing_user, sociallogin)
 
     def save_user(self, request: HttpRequest, sociallogin: SocialLogin, form: Form | None = None) -> User:
         """Save new user from social login."""
@@ -186,6 +199,7 @@ class MySocialAccountAdapter(DefaultSocialAccountAdapter):
 
         # Update member profile with additional data from social login
         self.update_member(user, sociallogin)
+        self.sync_easyverein(user, sociallogin)
 
         return user
 

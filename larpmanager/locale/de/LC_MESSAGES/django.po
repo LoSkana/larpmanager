@@ -17560,3 +17560,61 @@ msgstr ""
 " während der Veranstaltung nicht darauf stoßen wirst, aber wir werden "
 "sicherstellen, dass sie nicht Teil deiner Hauptquests sind). Lass das Feld "
 "leer, wenn du nichts zu berichten hast!"
+
+msgid "API URL"
+msgstr "API-URL"
+
+msgid "API token"
+msgstr "API-Token"
+
+msgid "Association member groups"
+msgstr "Mitgliedsgruppen des Vereins"
+
+msgid "Base URL of the EasyVerein API"
+msgstr "Basis-URL der EasyVerein-API"
+
+msgid "Department groups"
+msgstr "Abteilungsgruppen"
+
+msgid "EasyVerein"
+msgstr "EasyVerein"
+
+msgid ""
+"Integration with EasyVerein for members, discounts, invoices and calendar"
+msgstr ""
+"Integration mit EasyVerein für Mitglieder, Rabatte, Rechnungen und Kalender"
+
+msgid "Managed in EasyVerein"
+msgstr "Verwaltet in EasyVerein"
+
+msgid ""
+"Names of the EasyVerein member groups of association members, separated by "
+"commas. If empty, every linked member who has not resigned is an association"
+" member"
+msgstr ""
+"Die Namen der EasyVerein-Mitgliedsgruppen der Vereinsmitglieder, durch "
+"Kommas getrennt. Ist das Feld leer, gilt jedes verknüpfte Mitglied, das "
+"nicht ausgetreten ist, als Vereinsmitglied."
+
+msgid ""
+"Names of the EasyVerein member groups of this department, separated by "
+"commas"
+msgstr ""
+"Die Namen der EasyVerein-Mitgliedsgruppen dieser Abteilung, durch Kommas "
+"getrennt"
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr "Jetzt kannst du die Verbindung zu EasyVerein einrichten"
+
+msgid "Sign in with easyVerein"
+msgstr "Mit easyVerein anmelden"
+
+msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one. Without a token, the one of the "
+"installation is used, if configured"
+msgstr ""
+"Das Token wird in den EasyVerein-API-Einstellungen generiert. Es wird "
+"verschlüsselt gespeichert; lass das Feld leer, um das aktuelle Token "
+"beizubehalten. Ohne Token wird das der Installation verwendet, sofern es "
+"konfiguriert ist."

@@ -17193,3 +17193,60 @@ msgstr ""
 "fobias), temas desencadeadores ('lines and veils', não podemos prometer que "
 "não os encontres no evento, mas garantiremos que não fazem parte das tuas "
 "quests principais). Deixa em branco se não tiveres nada a comunicar!"
+
+msgid "API URL"
+msgstr "URL da API"
+
+msgid "API token"
+msgstr "Token da API"
+
+msgid "Association member groups"
+msgstr "Grupos associados à associação"
+
+msgid "Base URL of the EasyVerein API"
+msgstr "URL base da API do EasyVerein"
+
+msgid "Department groups"
+msgstr "Grupos do departamento"
+
+msgid "EasyVerein"
+msgstr "EasyVerein"
+
+msgid ""
+"Integration with EasyVerein for members, discounts, invoices and calendar"
+msgstr ""
+"Integração com o EasyVerein para sócios, descontos, faturas e calendário"
+
+msgid "Managed in EasyVerein"
+msgstr "Gerido no EasyVerein"
+
+msgid ""
+"Names of the EasyVerein member groups of association members, separated by "
+"commas. If empty, every linked member who has not resigned is an association"
+" member"
+msgstr ""
+"Nomes dos grupos de membros da EasyVerein que fazem parte da associação, "
+"separados por vírgulas. Se estiver em branco, todos os membros associados "
+"que não se tenham demitido são membros da associação"
+
+msgid ""
+"Names of the EasyVerein member groups of this department, separated by "
+"commas"
+msgstr ""
+"Nomes dos grupos membros do EasyVerein deste departamento, separados por "
+"vírgulas"
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr "Agora já podes configurar a ligação ao EasyVerein"
+
+msgid "Sign in with easyVerein"
+msgstr "Inicia sessão com o easyVerein"
+
+msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one. Without a token, the one of the "
+"installation is used, if configured"
+msgstr ""
+"Token gerado nas definições da API do EasyVerein. É guardado encriptado; "
+"deixa em branco para manter o atual. Se não houver um token, usa-se o da "
+"instalação, se estiver configurado"

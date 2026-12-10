@@ -28,6 +28,7 @@ from typing import TYPE_CHECKING, Any
 
 from allauth.utils import get_request_param
 from django import template
+from django.conf import settings as conf_settings
 from django.contrib.auth import REDIRECT_FIELD_NAME
 from django.core.files.storage import default_storage
 from django.db.models import Max
@@ -966,8 +967,27 @@ def get_login_url(context: dict, provider: str, **params: Any) -> str:
         del query[REDIRECT_FIELD_NAME]
 
     # Construct the final URL with provider endpoint and encoded parameters
-    url = reverse(provider + "_login")
+    url = _provider_login_path(provider)
     return url + "?" + urlencode(query)
+
+
+def _oidc_provider_ids() -> set[str]:
+    """Return the ids of the configured OpenID Connect apps."""
+    apps = getattr(conf_settings, "SOCIALACCOUNT_PROVIDERS", {}).get("openid_connect", {}).get("APPS", [])
+    return {app.get("provider_id") for app in apps if app.get("client_id")}
+
+
+def _provider_login_path(provider: str) -> str:
+    """Return the login path of a social provider (OpenID Connect apps live under their provider id)."""
+    if provider in _oidc_provider_ids():
+        return reverse("openid_connect_login", kwargs={"provider_id": provider})
+    return reverse(provider + "_login")
+
+
+@register.simple_tag
+def oidc_provider_enabled(provider_id: str) -> bool:
+    """Return whether an OpenID Connect login provider is configured."""
+    return provider_id in _oidc_provider_ids()
 
 
 @register.simple_tag(takes_context=True)
@@ -990,7 +1010,7 @@ def get_social_login_url(context: dict, provider: str) -> str:
     destination = get_auth_next_url(context.get("request"))
     if destination:
         next_url += "?" + urlencode({REDIRECT_FIELD_NAME: destination})
-    url = reverse(provider + "_login")
+    url = _provider_login_path(provider)
     return f"https://{main_domain}{url}?{urlencode({REDIRECT_FIELD_NAME: next_url})}"
 
 

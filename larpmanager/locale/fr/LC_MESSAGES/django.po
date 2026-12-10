@@ -17521,3 +17521,62 @@ msgstr ""
 "les rencontreras pas lors de l'événement, mais nous nous assurerons qu'ils "
 "ne font pas partie de tes Quest principales). Laisse vide si tu n'as rien à "
 "signaler !"
+
+msgid "API URL"
+msgstr "URL de l'API"
+
+msgid "API token"
+msgstr "jeton API"
+
+msgid "Association member groups"
+msgstr "Groupes membres de l'association"
+
+msgid "Base URL of the EasyVerein API"
+msgstr "URL de base de l'API EasyVerein"
+
+msgid "Department groups"
+msgstr "Groupes de départements"
+
+msgid "EasyVerein"
+msgstr "EasyVerein"
+
+msgid ""
+"Integration with EasyVerein for members, discounts, invoices and calendar"
+msgstr ""
+"Intégration avec EasyVerein pour les membres, les réductions, les factures "
+"et le calendrier"
+
+msgid "Managed in EasyVerein"
+msgstr "Géré dans EasyVerein"
+
+msgid ""
+"Names of the EasyVerein member groups of association members, separated by "
+"commas. If empty, every linked member who has not resigned is an association"
+" member"
+msgstr ""
+"Noms des groupes membres d'EasyVerein, séparés par des virgules. Si ce champ"
+" est vide, tous les membres associés qui n'ont pas démissionné sont "
+"considérés comme membres de l'association."
+
+msgid ""
+"Names of the EasyVerein member groups of this department, separated by "
+"commas"
+msgstr ""
+"Les noms des groupes membres d'EasyVerein de ce département, séparés par des"
+" virgules"
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr "Tu peux maintenant configurer la connexion à EasyVerein"
+
+msgid "Sign in with easyVerein"
+msgstr "Se connecter avec easyVerein"
+
+msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one. Without a token, the one of the "
+"installation is used, if configured"
+msgstr ""
+"Jeton généré dans les paramètres de l'API EasyVerein. Il est stocké sous "
+"forme chiffrée ; laisse ce champ vide pour conserver le jeton actuel. En "
+"l'absence de jeton, c'est celui de l'installation qui est utilisé, s'il a "
+"été configuré."

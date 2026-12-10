@@ -17386,3 +17386,60 @@ msgstr ""
 " en sluiers', we kunnen niet beloven dat je ze niet tegenkomt tijdens het "
 "evenement, maar we zullen ervoor zorgen dat ze geen deel uitmaken van je "
 "hoofdquests). Laat leeg als je niets te melden hebt!"
+
+msgid "API URL"
+msgstr "API-URL"
+
+msgid "API token"
+msgstr "API-token"
+
+msgid "Association member groups"
+msgstr "Aangesloten groepen bij de vereniging"
+
+msgid "Base URL of the EasyVerein API"
+msgstr "Basis-URL van de EasyVerein-API"
+
+msgid "Department groups"
+msgstr "Afdelingsgroepen"
+
+msgid "EasyVerein"
+msgstr "EasyVerein"
+
+msgid ""
+"Integration with EasyVerein for members, discounts, invoices and calendar"
+msgstr "Integratie met EasyVerein voor leden, kortingen, facturen en agenda"
+
+msgid "Managed in EasyVerein"
+msgstr "Beheerd in EasyVerein"
+
+msgid ""
+"Names of the EasyVerein member groups of association members, separated by "
+"commas. If empty, every linked member who has not resigned is an association"
+" member"
+msgstr ""
+"De namen van de EasyVerein-ledengroepen van de verenigingsleden, gescheiden "
+"door komma’s. Als dit veld leeg is, geldt elk gekoppeld lid dat niet is "
+"afgetreden als verenigingslid"
+
+msgid ""
+"Names of the EasyVerein member groups of this department, separated by "
+"commas"
+msgstr ""
+"De namen van de EasyVerein-ledengroepen van deze afdeling, gescheiden door "
+"komma’s"
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr "Nu kun je de verbinding met EasyVerein instellen"
+
+msgid "Sign in with easyVerein"
+msgstr "Log in met easyVerein"
+
+msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one. Without a token, the one of the "
+"installation is used, if configured"
+msgstr ""
+"Token dat is gegenereerd in de instellingen van de EasyVerein API. Het wordt"
+" versleuteld opgeslagen; laat het veld leeg om het huidige token te "
+"behouden. Zonder token wordt het token van de installatie gebruikt, indien "
+"geconfigureerd"

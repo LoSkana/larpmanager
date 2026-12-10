@@ -17168,3 +17168,60 @@ msgstr ""
 "wyzwalających ('linie i zasłony', nie możemy obiecać, że nie natkniesz się "
 "na nie podczas wydarzenia, ale upewnimy się, że nie są one częścią twoich "
 "głównych Questów). Pozostaw puste, jeśli nie masz nic do zgłoszenia!"
+
+msgid "API URL"
+msgstr "Adres URL interfejsu API"
+
+msgid "API token"
+msgstr "Token API"
+
+msgid "Association member groups"
+msgstr "Grupy członkowskie stowarzyszenia"
+
+msgid "Base URL of the EasyVerein API"
+msgstr "Podstawowy adres URL interfejsu API EasyVerein"
+
+msgid "Department groups"
+msgstr "Grupy wydziałowe"
+
+msgid "EasyVerein"
+msgstr "EasyVerein"
+
+msgid ""
+"Integration with EasyVerein for members, discounts, invoices and calendar"
+msgstr ""
+"Integracja z EasyVerein w zakresie członków, zniżek, faktur i kalendarza"
+
+msgid "Managed in EasyVerein"
+msgstr "Zarządzane w EasyVerein"
+
+msgid ""
+"Names of the EasyVerein member groups of association members, separated by "
+"commas. If empty, every linked member who has not resigned is an association"
+" member"
+msgstr ""
+"Nazwy grup członkowskich EasyVerein należących do stowarzyszenia, oddzielone"
+" przecinkami. Jeśli pole jest puste, każdy powiązany członek, który nie "
+"zrezygnował, jest członkiem stowarzyszenia"
+
+msgid ""
+"Names of the EasyVerein member groups of this department, separated by "
+"commas"
+msgstr ""
+"Nazwy grup członkowskich EasyVerein z tego działu, oddzielone przecinkami"
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr "Teraz możesz skonfigurować połączenie z EasyVerein"
+
+msgid "Sign in with easyVerein"
+msgstr "Zaloguj się przez easyVerein"
+
+msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one. Without a token, the one of the "
+"installation is used, if configured"
+msgstr ""
+"Token wygenerowany w ustawieniach API EasyVerein. Jest przechowywany w "
+"postaci zaszyfrowanej – zostaw to pole puste, żeby zachować obecny token. "
+"Jeśli nie podasz tokenu, zostanie użyty token instalacji, o ile został "
+"skonfigurowany"

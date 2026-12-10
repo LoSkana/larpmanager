@@ -82,6 +82,7 @@ from larpmanager.utils.larpmanager.csp import send_csp_digest
 from larpmanager.utils.larpmanager.event_report import send_all_run_reports
 from larpmanager.utils.larpmanager.tasks import my_send_mail, notify_admins
 from larpmanager.utils.publication.base import publish_event_all
+from larpmanager.utils.services.easyverein_member import sync_easyverein_members
 from larpmanager.utils.services.miscellanea import _newsletter_set_non_active
 from larpmanager.views.larpmanager import get_run_lm_payment
 
@@ -170,6 +171,9 @@ class Command(BaseCommand):
         self.check_payment_not_approved()
         self.check_old_payments()
         self.check_gateway_payments()
+
+        # Refresh data and membership status of members linked to EasyVerein
+        sync_easyverein_members()
 
         # Send daily organizer summaries for events with digest mode enabled
         self.send_organizer_summaries()
