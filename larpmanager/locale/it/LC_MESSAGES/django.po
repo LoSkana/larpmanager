@@ -17975,3 +17975,73 @@ msgstr ""
 "argomenti scatenanti ('linee e veli', non possiamo promettere che non li "
 "incontrerai durante l'evento, ma faremo in modo che non facciano parte delle"
 " tue Quest principali). Lascia vuoto se non hai cose da segnalare!"
+
+msgid "A percentage is available for age discounts only"
+msgstr "La percentuale si applica solo agli sconti per età"
+
+msgid "Age discount on options"
+msgstr "Sconto in base all'età sulle opzioni"
+
+msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Solo sconti in base all'età: età massima del partecipante il primo giorno "
+"dell'evento"
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Solo sconti per età: età minima del partecipante il primo giorno dell'evento"
+
+msgid "As percentage"
+msgstr "In percentuale"
+
+msgid ""
+"If checked, the age discounts apply to the ticket and to the paid options of"
+" the registration form; otherwise to the ticket only"
+msgstr ""
+"Se questa opzione è selezionata, gli sconti per età si applicano sia al "
+"biglietto che alle opzioni a pagamento del modulo di registrazione; "
+"altrimenti si applicano solo al biglietto"
+
+msgid ""
+"If checked, the value is a percentage of the fee instead of an amount (age "
+"discounts only)"
+msgstr ""
+"Se selezionata, il valore è una percentuale della quota anziché un importo "
+"(solo per gli sconti legati all'età)"
+
+msgid "Maximum age"
+msgstr "Età massima"
+
+msgid "Minimum age"
+msgstr "Età minima"
+
+msgid "The maximum age must not be lower than the minimum age"
+msgstr "L'età massima non deve essere inferiore all'età minima"
+
+msgid "The percentage cannot exceed 100"
+msgstr "La percentuale non può superare il 100%"
+
+msgid ""
+"Age discounts are applied automatically by the age of the participant on the "
+"first day of the event, after the discounts given as amount; participants "
+"without birth date get none"
+msgstr ""
+"Gli sconti per età si applicano automaticamente in base all'età del "
+"partecipante il primo giorno dell'evento, dopo gli sconti in importo; i "
+"partecipanti senza data di nascita non ne ricevono"
+
+msgid "Percentage discounts"
+msgstr "Sconti percentuali"
+
+msgid ""
+"If checked, percentage discounts that apply to the options (such as age "
+"discounts) also reduce the prices of this question; uncheck it for what costs"
+" the same for everyone"
+msgstr ""
+"Se selezionato, gli sconti percentuali che si applicano alle opzioni (come "
+"gli sconti per età) riducono anche i prezzi di questa domanda; deselezionalo "
+"per ciò che costa uguale per tutti"

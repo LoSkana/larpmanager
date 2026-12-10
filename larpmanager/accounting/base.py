@@ -103,26 +103,31 @@ def get_registration_gross_fee(registration: Registration, options_total: Decima
     return gross_fee
 
 
-def get_registration_options_total(registration: Registration) -> Decimal:
-    """Return the total price of the options chosen in the registration form, plus the priced quantities."""
-    return get_registrations_options_totals([registration.id])[registration.id]
+def get_registration_options_total(registration: Registration, *, percentage_discounts: bool = False) -> Decimal:
+    """Return the total price of options and quantities, optionally limited to discountable questions."""
+    return get_registrations_options_totals([registration.id], percentage_discounts=percentage_discounts)[registration.id]
 
 
-def get_registrations_options_totals(registration_ids: list[int]) -> dict[int, Decimal]:
+def get_registrations_options_totals(
+    registration_ids: list[int], *, percentage_discounts: bool = False
+) -> dict[int, Decimal]:
     """Return the total price of chosen options and priced quantities of each registration, by registration id."""
     totals = dict.fromkeys(registration_ids, Decimal(0))
     choices = RegistrationChoice.objects.filter(
         registration_id__in=registration_ids,
         question__typ__in=[BaseQuestionType.SINGLE, BaseQuestionType.MULTIPLE],
     )
+    if percentage_discounts:
+        choices = choices.filter(question__percentage_discounts=True)
     for registration_id, total in (
         choices.order_by().values_list("registration_id").annotate(total=models.Sum("option__price"))
     ):
         totals[registration_id] += total or Decimal(0)
 
     for registration_id, quantities in _get_registrations_quantities(registration_ids).items():
-        for _question, unit_price, quantity in quantities:
-            totals[registration_id] += unit_price * quantity
+        for question, unit_price, quantity in quantities:
+            if not percentage_discounts or question.percentage_discounts:
+                totals[registration_id] += unit_price * quantity
     return totals
 
 

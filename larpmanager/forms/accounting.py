@@ -49,6 +49,7 @@ from larpmanager.models.accounting import (
     Collection,
     CollectionStatus,
     Discount,
+    DiscountType,
     OtherChoices,
     PaymentChoices,
     PaymentInvoice,
@@ -570,6 +571,26 @@ class OrgaDiscountForm(BaseModelForm):
             self.initial["runs"] = [r.id for r in self.instance.runs.all()]
         else:
             self.initial["runs"] = [self.params["run"].id]
+
+        age_help = _(
+            "Age discounts are applied automatically by the age of the participant on the first day of the "
+            "event, after the discounts given as amount; participants without birth date get none"
+        )
+        self.fields["typ"].help_text = f"{self.fields['typ'].help_text}. {age_help}"
+
+    def clean(self) -> dict:
+        """Check the percentage, allowed for age discounts only, and that the age range is consistent."""
+        cleaned_data = super().clean()
+        if cleaned_data.get("percentage"):
+            if cleaned_data.get("typ") != DiscountType.AGE:
+                self.add_error("percentage", _("A percentage is available for age discounts only"))
+            elif (cleaned_data.get("value") or 0) > 100:  # noqa: PLR2004
+                self.add_error("value", _("The percentage cannot exceed 100"))
+        if cleaned_data.get("typ") == DiscountType.AGE:
+            min_age, max_age = cleaned_data.get("min_age"), cleaned_data.get("max_age")
+            if min_age is not None and max_age is not None and min_age > max_age:
+                self.add_error("max_age", _("The maximum age must not be lower than the minimum age"))
+        return cleaned_data
 
 
 class InvoiceSubmitForm(BaseForm):
