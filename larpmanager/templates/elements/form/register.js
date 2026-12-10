@@ -46,6 +46,13 @@ var submitted = {{ submitted | safe }};
     return v;
  }
 
+ // Price of a radio/checkbox option: read from its price badge when the option is a card,
+ // so that digits in the option name (e.g. "2" followed by "40€") are not taken as part of the price
+ function get_option_price(label) {
+    var badge = label.find('.opt-card-price');
+    return get_price(badge.length ? badge.first().text() : label.text());
+ }
+
  function grey_poor(k) {
     k = '#id_' + k;
     var def = $(k + ' option:selected');
@@ -142,7 +149,7 @@ $(document).ready(function(){
                 // ticket may use radio buttons (v20+) instead of select
                 const checkedTicket = $('input[name="ticket"]:checked');
                 if (checkedTicket.length) {
-                    ticketUnitPrice = get_price(checkedTicket.closest('label').text());
+                    ticketUnitPrice = get_option_price(checkedTicket.closest('label'));
                 }
             }
             if (ticketUnitPrice) {
@@ -151,7 +158,7 @@ $(document).ready(function(){
         }
 
         $('input:checked').each(function () {
-           sum += get_price($(this).parent().text());
+           sum += get_option_price($(this).parent());
         });
 
         $('#id_pay_what').each(function(index, value) {
