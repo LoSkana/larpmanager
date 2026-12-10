@@ -157,22 +157,50 @@ $(document).ready(function(){
             }
         }
 
+        // Ticket price and paid options, kept apart as base of the age discount
+        var ticket_part = price_map["id_ticket"];
+        var options_part = 0;
+        $('select').each(function() {
+            if (this.id !== "id_ticket" && price_map[this.id]) options_part += price_map[this.id];
+        });
+
         $('input:checked').each(function () {
-           sum += get_option_price($(this).parent());
+           var price = get_option_price($(this).parent());
+           sum += price;
+           if ($(this).attr('name') === 'ticket') {
+               ticket_part = price;
+           } else {
+               options_part += price;
+           }
         });
 
         // Options of read only questions are shown as text, with the price of the selection
         $('.plot[data-price]').each(function () {
-           sum += parseFloat($(this).data('price')) || 0;
+           var price = parseFloat($(this).data('price')) || 0;
+           sum += price;
+           options_part += price;
         });
+        if (ticket_part === undefined) ticket_part = ticket_price;
 
         $('#id_pay_what').each(function(index, value) {
            sum += parseInt($(this).val()) || 0;
         });
 
+        // Discounts given as amount first, then the percentage discounts on what is left
+        var amount_discounts = 0;
         $('.discount_ac').each(function(index, value) {
-           sum -= parseInt($(this).html());
+           if ($(this).data('kind') === 'percentage') return;
+           amount_discounts += parseFloat($(this).html()) || 0;
         });
+        sum -= amount_discounts;
+        $('.discount_ac[data-kind="percentage"]').each(function(index, value) {
+           var base = ticket_part + (String($(this).data('options')) === 'true' ? options_part : 0);
+           base = Math.max(0, base - amount_discounts);
+           var amount = Math.round(base * (parseFloat($(this).data('percent')) || 0)) / 100;
+           $(this).text(amount.toFixed(2));
+           sum -= amount;
+        });
+        sum = Math.round(sum * 100) / 100;
 
         var selected_ticket = $('#id_ticket').val() || $('input[name="ticket"]:checked').val();
         var mem_amount = window['texts']['mem_amount'] || 0;
@@ -323,7 +351,8 @@ function show_discount_list(rep=true) {
             for (var i = 0; i < data.lst.length; i++) {
                 var el = data.lst[i];
 
-                $('#discount_tbl tr:last').after('<tr><td>{0}</td><td><span class="discount_ac">{1}</span>{{ currency_symbol }}</td><td>{2}</td></tr>'.format(el.name, el.value, el.expires));
+                var percent = el.percent ? ' (' + parseFloat(el.percent) + '%)' : '';
+                $('#discount_tbl tr:last').after('<tr><td>{0}{3}</td><td><span class="discount_ac" data-kind="{4}" data-percent="{5}" data-options="{6}">{1}</span>{{ currency_symbol }}</td><td>{2}</td></tr>'.format(el.name, el.value, el.expires, percent, el.kind || 'amount', el.percent || 0, el.options ? 'true' : 'false'));
             }
 
             if (data.lst.length == 0) { vel.hide(200); return; }

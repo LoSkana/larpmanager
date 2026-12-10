@@ -17560,3 +17560,54 @@ msgstr ""
 " während der Veranstaltung nicht darauf stoßen wirst, aber wir werden "
 "sicherstellen, dass sie nicht Teil deiner Hauptquests sind). Lass das Feld "
 "leer, wenn du nichts zu berichten hast!"
+
+msgid "A percentage is available for age discounts only"
+msgstr "Ein Prozentsatz ist nur bei Altersrabatten möglich"
+
+msgid "Age discount on options"
+msgstr "Altersrabatt auf Optionen"
+
+msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Nur Altersrabatte: Höchstalter des Teilnehmers am ersten Tag der "
+"Veranstaltung"
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Nur Altersrabatte: Mindestalter des Teilnehmers am ersten Tag der "
+"Veranstaltung"
+
+msgid "As percentage"
+msgstr "Als Prozentsatz"
+
+msgid ""
+"If checked, the age discounts apply to the ticket and to the paid options of"
+" the registration form; otherwise to the ticket only"
+msgstr ""
+"Wenn dieses Kästchen angekreuzt ist, gelten die Altersrabatte sowohl für das"
+" Ticket als auch für die kostenpflichtigen Optionen im Anmeldeformular; "
+"andernfalls gelten sie nur für das Ticket"
+
+msgid ""
+"If checked, the value is a percentage of the fee instead of an amount (age "
+"discounts only)"
+msgstr ""
+"Wenn dieses Kästchen angekreuzt ist, handelt es sich bei dem Wert um einen "
+"Prozentsatz der Gebühr statt um einen festen Betrag (gilt nur für "
+"Altersrabatte)"
+
+msgid "Maximum age"
+msgstr "Höchstalter"
+
+msgid "Minimum age"
+msgstr "Mindestalter"
+
+msgid "The maximum age must not be lower than the minimum age"
+msgstr "Das Höchstalter darf nicht unter dem Mindestalter liegen"
+
+msgid "The percentage cannot exceed 100"
+msgstr "Der Prozentsatz darf 100 nicht überschreiten"

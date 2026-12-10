@@ -562,6 +562,7 @@ class DiscountType(models.TextChoices):
     FRIEND = "f", _("Friend")
     INFLUENCER = "I", _("Influencer")
     GIFT = "g", _("Gift")
+    AGE = "y", _("Age")
 
 
 class Discount(UuidMixin, OrderMixin, BaseModel):
@@ -585,8 +586,28 @@ class Discount(UuidMixin, OrderMixin, BaseModel):
         help_text=_("The discount value; it will be deducted from the total registration fee"),
     )
 
+    percentage = models.BooleanField(
+        default=False,
+        verbose_name=_("As percentage"),
+        help_text=_("If checked, the value is a percentage of the fee instead of an amount (age discounts only)"),
+    )
+
     max_redeem = models.IntegerField(
         help_text=_("The maximum number of uses (0 for unlimited uses)"),
+    )
+
+    min_age = models.PositiveSmallIntegerField(
+        null=True,
+        blank=True,
+        verbose_name=_("Minimum age"),
+        help_text=_("Age discounts only: minimum age of the participant on the first day of the event"),
+    )
+
+    max_age = models.PositiveSmallIntegerField(
+        null=True,
+        blank=True,
+        verbose_name=_("Maximum age"),
+        help_text=_("Age discounts only: maximum age of the participant on the first day of the event"),
     )
 
     cod = models.CharField(
@@ -678,6 +699,13 @@ class AccountingItemDiscount(AccountingItem):
     registration = models.ForeignKey(Registration, on_delete=models.CASCADE, related_name="discount_items")
 
     disc = models.ForeignKey(Discount, on_delete=models.CASCADE, related_name="accounting_items")
+
+    @property
+    def deducted(self) -> Decimal:
+        """Return the amount deducted: computed on the registration for age discounts, else the discount value."""
+        if self.disc.typ == DiscountType.AGE:
+            return self.value
+        return self.disc.value
 
     class Meta:
         constraints: ClassVar[list] = [

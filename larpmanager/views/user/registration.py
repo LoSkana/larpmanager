@@ -57,6 +57,7 @@ from larpmanager.models.access import get_event_organizers
 from larpmanager.models.accounting import (
     AccountingItemDiscount,
     Discount,
+    DiscountType,
 )
 from larpmanager.models.association import AssociationTextType
 from larpmanager.models.event import (
@@ -92,6 +93,7 @@ from larpmanager.utils.edit.autosave import (
 )
 from larpmanager.utils.edit.backend import user_edit
 from larpmanager.utils.larpmanager.tasks import my_send_mail
+from larpmanager.utils.registrations.age_discount import AUTOMATIC_DISCOUNT_TYPES, matching_age_discount
 from larpmanager.utils.registrations.casting_status import casting_preferences_pending
 from larpmanager.utils.registrations.context import (
     _register_prepare,
@@ -782,7 +784,13 @@ def discount(request: HttpRequest, event_slug: str) -> JsonResponse:
     # Extract and validate discount code from request
     cod = request.POST.get("cod")
     try:
-        disc = Discount.objects.filter(runs__in=[context["run"]], cod=cod).distinct().get()
+        # Age discounts are applied automatically, never by code
+        disc = (
+            Discount.objects.filter(runs__in=[context["run"]], cod=cod)
+            .exclude(typ__in=AUTOMATIC_DISCOUNT_TYPES)
+            .distinct()
+            .get()
+        )
     except ObjectDoesNotExist:
         # Strip CR/LF from the user-supplied code before logging
         safe_cod = str(cod).replace("\r", "").replace("\n", "") if cod else cod
@@ -838,16 +846,31 @@ def discount_list(request: HttpRequest, event_slug: str) -> JsonResponse:
     member = context["member"]
     run = context["run"]
 
-    # Discounts confirmed on the member active registrations for this run
-    lst = [
-        {"name": item.disc.name, "value": item.value, "expires": ""}
-        for item in AccountingItemDiscount.objects.filter(
-            registration__run=run,
-            registration__member=member,
-            registration__cancellation_date__isnull=True,
-            registration__deleted__isnull=True,
-        ).select_related("disc")
-    ]
+    # Discounts confirmed on the member active registrations for this run; a percentage age discount
+    # is given as percentage, computed by the summary on the chosen ticket (and options) after the others
+    age_options = bool(get_event_config(context["event"].id, "discount_age_options", context=context))
+    lst = []
+    for item in AccountingItemDiscount.objects.filter(
+        registration__run=run,
+        registration__member=member,
+        registration__cancellation_date__isnull=True,
+        registration__deleted__isnull=True,
+    ).select_related("disc"):
+        entry = {"name": item.disc.name, "value": item.value, "expires": ""}
+        if item.disc.typ == DiscountType.AGE and item.disc.percentage:
+            entry.update({"kind": "percentage", "percent": item.disc.value, "options": age_options})
+        lst.append(entry)
+
+    # Age discount, applied when the registration is saved
+    age_discount = matching_age_discount(member, run)
+    already_applied = AccountingItemDiscount.objects.filter(
+        registration__run=run, registration__member=member, disc__typ=DiscountType.AGE
+    ).exists()
+    if age_discount and not already_applied:
+        entry = {"name": age_discount.name, "value": age_discount.value, "expires": ""}
+        if age_discount.percentage:
+            entry.update({"value": 0, "kind": "percentage", "percent": age_discount.value, "options": age_options})
+        lst.append(entry)
 
     # Discounts reserved by the member, pending registration save
     reservations = get_member_reservations(run.id, list(run.discounts.values_list("id", flat=True)), member.id)

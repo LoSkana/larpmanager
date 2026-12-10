@@ -40,6 +40,7 @@ from larpmanager.models.event import Event, Run
 from larpmanager.models.registration import Registration, TicketTier
 from larpmanager.models.utils import my_uuid
 from larpmanager.utils.core.common import get_object_uuid
+from larpmanager.utils.registrations.age_discount import apply_age_discount
 from larpmanager.utils.registrations.characters import check_assign_character
 
 logger = logging.getLogger(__name__)
@@ -150,6 +151,9 @@ def save_registration(
 
         # Confirm discounts reserved by the member on this registration
         context["expired_discounts"] = confirm_reserved_discounts(registration, context["association_id"])
+
+        # Apply the age discount last, after the discounts given as amount
+        apply_age_discount(registration, context["association_id"])
 
         # Save the updated registration instance
         registration.save()

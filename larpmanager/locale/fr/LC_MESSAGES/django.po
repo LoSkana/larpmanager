@@ -17521,3 +17521,54 @@ msgstr ""
 "les rencontreras pas lors de l'événement, mais nous nous assurerons qu'ils "
 "ne font pas partie de tes Quest principales). Laisse vide si tu n'as rien à "
 "signaler !"
+
+msgid "A percentage is available for age discounts only"
+msgstr ""
+"Un pourcentage est appliqué uniquement pour les réductions liées à l'âge"
+
+msgid "Age discount on options"
+msgstr "Réduction liée à l'âge sur les options"
+
+msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Réductions liées à l'âge uniquement : âge maximum du participant le premier "
+"jour de l'événement"
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Réductions liées à l'âge uniquement : âge minimum du participant le premier "
+"jour de l'événement"
+
+msgid "As percentage"
+msgstr "En pourcentage"
+
+msgid ""
+"If checked, the age discounts apply to the ticket and to the paid options of"
+" the registration form; otherwise to the ticket only"
+msgstr ""
+"Si cette case est cochée, les réductions liées à l'âge s'appliquent au "
+"billet et aux options payantes du formulaire d'inscription ; sinon, elles "
+"s'appliquent uniquement au billet"
+
+msgid ""
+"If checked, the value is a percentage of the fee instead of an amount (age "
+"discounts only)"
+msgstr ""
+"Si cette case est cochée, la valeur correspond à un pourcentage du tarif "
+"plutôt qu'à un montant (uniquement pour les réductions liées à l'âge)"
+
+msgid "Maximum age"
+msgstr "Âge maximum"
+
+msgid "Minimum age"
+msgstr "Âge minimum"
+
+msgid "The maximum age must not be lower than the minimum age"
+msgstr "L'âge maximum ne doit pas être inférieur à l'âge minimum"
+
+msgid "The percentage cannot exceed 100"
+msgstr "Le pourcentage ne peut pas dépasser 100"

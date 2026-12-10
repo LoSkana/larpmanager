@@ -17516,3 +17516,54 @@ msgstr ""
 "αποτελούν trigger («lines and veils», δεν μπορούμε να υποσχεθούμε ότι δεν θα"
 " τα συναντήσεις στην εκδήλωση, αλλά θα φροντίσουμε να μην αποτελούν μέρος "
 "των κύριων Quest σου). Άφησέ το κενό αν δεν έχεις κάτι να αναφέρεις!"
+
+msgid "A percentage is available for age discounts only"
+msgstr "Το ποσοστό αυτό ισχύει μόνο για τις εκπτώσεις λόγω ηλικίας"
+
+msgid "Age discount on options"
+msgstr "Έκπτωση λόγω ηλικίας στις επιλογές"
+
+msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Μόνο εκπτώσεις βάσει ηλικίας: μέγιστη ηλικία του συμμετέχοντα την πρώτη "
+"ημέρα της εκδήλωσης"
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Μόνο εκπτώσεις βάσει ηλικίας: ελάχιστη ηλικία του συμμετέχοντα την πρώτη "
+"ημέρα της εκδήλωσης"
+
+msgid "As percentage"
+msgstr "Ως ποσοστό"
+
+msgid ""
+"If checked, the age discounts apply to the ticket and to the paid options of"
+" the registration form; otherwise to the ticket only"
+msgstr ""
+"Εάν είναι επιλεγμένο, οι εκπτώσεις λόγω ηλικίας ισχύουν τόσο για το "
+"εισιτήριο όσο και για τις πληρωμένες επιλογές της φόρμας εγγραφής· "
+"διαφορετικά, ισχύουν μόνο για το εισιτήριο"
+
+msgid ""
+"If checked, the value is a percentage of the fee instead of an amount (age "
+"discounts only)"
+msgstr ""
+"Εάν είναι επιλεγμένο, η τιμή αποτελεί ποσοστό της χρέωσης αντί για "
+"συγκεκριμένο ποσό (μόνο για εκπτώσεις λόγω ηλικίας)"
+
+msgid "Maximum age"
+msgstr "Μέγιστη ηλικία"
+
+msgid "Minimum age"
+msgstr "Ελάχιστη ηλικία"
+
+msgid "The maximum age must not be lower than the minimum age"
+msgstr ""
+"Η ανώτατη ηλικία δεν πρέπει να είναι μικρότερη από την ελάχιστη ηλικία"
+
+msgid "The percentage cannot exceed 100"
+msgstr "Το ποσοστό δεν μπορεί να υπερβαίνει το 100"

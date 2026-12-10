@@ -17193,3 +17193,53 @@ msgstr ""
 "fobias), temas desencadeadores ('lines and veils', não podemos prometer que "
 "não os encontres no evento, mas garantiremos que não fazem parte das tuas "
 "quests principais). Deixa em branco se não tiveres nada a comunicar!"
+
+msgid "A percentage is available for age discounts only"
+msgstr "A percentagem aplica-se apenas aos descontos por idade"
+
+msgid "Age discount on options"
+msgstr "Desconto por idade nas opções"
+
+msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Apenas descontos por idade: idade máxima do participante no primeiro dia do "
+"evento"
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Apenas descontos por idade: idade mínima do participante no primeiro dia do "
+"evento"
+
+msgid "As percentage"
+msgstr "Em percentagem"
+
+msgid ""
+"If checked, the age discounts apply to the ticket and to the paid options of"
+" the registration form; otherwise to the ticket only"
+msgstr ""
+"Se estiver assinalada, os descontos por idade aplicam-se ao bilhete e às "
+"opções pagas do formulário de inscrição; caso contrário, aplicam-se apenas "
+"ao bilhete"
+
+msgid ""
+"If checked, the value is a percentage of the fee instead of an amount (age "
+"discounts only)"
+msgstr ""
+"Se estiver assinalada, o valor é uma percentagem da taxa, em vez de um "
+"montante (apenas para descontos por idade)"
+
+msgid "Maximum age"
+msgstr "Idade máxima"
+
+msgid "Minimum age"
+msgstr "Idade mínima"
+
+msgid "The maximum age must not be lower than the minimum age"
+msgstr "A idade máxima não pode ser inferior à idade mínima"
+
+msgid "The percentage cannot exceed 100"
+msgstr "A percentagem não pode ultrapassar os 100"
