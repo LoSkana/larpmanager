@@ -25,11 +25,40 @@ from django.core.exceptions import ObjectDoesNotExist
 from larpmanager.models.association import AssociationSkin
 from larpmanager.utils.larpmanager.versions import LATEST_AVAILABLE_VERSION
 
+SKIN_DOMAINS_KEY = "skin_domains"
+
 
 def clear_skin_cache(skin: AssociationSkin) -> None:
     """Clear cached skin data."""
     key = cache_skin_key(skin)
     cache.delete(key)
+    cache.delete(SKIN_DOMAINS_KEY)
+
+
+def get_skin_domains() -> list[str]:
+    """Return the domains of all the skins, longest first."""
+    domains = cache.get(SKIN_DOMAINS_KEY)
+    if domains is None:
+        domains = sorted(
+            AssociationSkin.objects.exclude(domain="").values_list("domain", flat=True), key=len, reverse=True
+        )
+        cache.set(SKIN_DOMAINS_KEY, domains, timeout=conf_settings.CACHE_TIMEOUT_1_DAY)
+    return domains
+
+
+def split_host(host: str) -> tuple[str, str]:
+    """Split a request host into subdomain (first label) and base domain.
+
+    The base domain is the longest skin domain the host belongs to, so skins can
+    live on nested domains (e.g. ``events.example.org``); otherwise it is made
+    of the last two labels.
+    """
+    host = host.split(":", maxsplit=1)[0].lower()
+    subdomain = host.split(".")[0]
+    for domain in get_skin_domains():
+        if host == domain or host.endswith(f".{domain}"):
+            return subdomain, domain
+    return subdomain, ".".join(host.split(".")[-2:])
 
 
 def cache_skin_key(skin_id: int) -> str:

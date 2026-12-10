@@ -46,6 +46,7 @@ from django_otp import user_has_device
 from larpmanager.cache.association_text import get_association_text
 from larpmanager.cache.config import save_single_config
 from larpmanager.cache.sidebar import SIDEBAR_SCOPES, set_sidebar_module_open, set_sidebar_pin
+from larpmanager.cache.skin import split_host
 from larpmanager.forms.member import MyAuthForm
 from larpmanager.models.access import AssociationPermission, EventPermission, PermissionModule
 from larpmanager.models.association import AssociationTextType
@@ -188,14 +189,10 @@ def after_login(request: HttpRequest, subdomain: str, path: str = "") -> HttpRes
 
 
 def get_base_domain(request: HttpRequest) -> str:
-    """Extract the base domain from the request host."""
+    """Extract the base domain from the request host (the skin domain it belongs to, or domain.tld)."""
     host = request.get_host()
     host_without_port, _, port = host.partition(":")
-    host_parts = host_without_port.split(".")
-
-    # Use last 2 parts for base domain (domain.tld)
-    minimum_parts_for_base_domain = 2
-    base_domain = ".".join(host_parts[-2:]) if len(host_parts) >= minimum_parts_for_base_domain else host_without_port
+    base_domain = split_host(host_without_port)[1] if "." in host_without_port else host_without_port
 
     return f"{base_domain}:{port}" if port else base_domain
 
