@@ -1,0 +1,546 @@
+# LarpManager - https://larpmanager.com
+# Copyright (C) 2025 Scanagatta Mauro
+#
+# This file is part of LarpManager and is dual-licensed:
+#
+# 1. Under the terms of the GNU Affero General Public License (AGPL) version 3,
+#    as published by the Free Software Foundation. You may use, modify, and
+#    distribute this file under those terms.
+#
+# 2. Under a commercial license, allowing use in closed-source or proprietary
+#    environments without the obligations of the AGPL.
+#
+# If you have obtained this file under the AGPL, and you make it available over
+# a network, you must also make the complete source code available under the same license.
+#
+# For more information or to purchase a commercial license, contact:
+# commercial@larpmanager.com
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
+
+"""Synchronization of member data and membership status from EasyVerein."""
+
+from __future__ import annotations
+
+import gettext
+import json
+import logging
+import re
+from datetime import date
+from functools import cache
+from pathlib import PurePosixPath
+from typing import Any
+from urllib.parse import urlparse
+
+import phonenumbers
+import pycountry
+import requests
+from django.core.files.base import ContentFile
+from django.utils import timezone
+
+from larpmanager.cache.config import get_association_config, get_member_config, save_single_config
+from larpmanager.models.association import Association
+from larpmanager.models.member import Member, MemberConfig
+from larpmanager.utils.services.easyverein import EasyvereinClient, EasyvereinError, is_easyverein_active
+
+logger = logging.getLogger(__name__)
+
+EASYVEREIN_PROVIDER = "easyverein"
+EASYVEREIN_PICTURE_HOST = "easyverein.com"
+EASYVEREIN_PICTURE_MAX_SIZE = 5 * 1024 * 1024
+EASYVEREIN_PICTURE_TIMEOUT = 10
+EASYVEREIN_SYNC_CHUNK = 100
+EASYVEREIN_PHONE_REGION = "DE"
+
+# Member fields managed by EasyVerein, locked in the profile when synchronized
+EASYVEREIN_LOCKED_FIELDS = (
+    "name",
+    "surname",
+    "nickname",
+    "birth_date",
+    "residence_address",
+    "phone_contact",
+    "nationality",
+)
+
+# Names of the EasyVerein custom fields read at login, normalized (see _custom_key)
+CUSTOM_NICKNAME = ("nickname", "spitzname")
+CUSTOM_NATIONALITY = ("nationality", "nationalitaet", "staatsangehoerigkeit", "staatsbuergerschaft", "citizenship")
+
+# Nationality adjectives (German, English) of the countries whose name differs from them
+NATIONALITY_ADJECTIVES = {
+    "deutsch": "DE",
+    "german": "DE",
+    "oesterreichisch": "AT",
+    "austrian": "AT",
+    "schweizerisch": "CH",
+    "schweizer": "CH",
+    "swiss": "CH",
+    "italienisch": "IT",
+    "italian": "IT",
+    "franzoesisch": "FR",
+    "french": "FR",
+    "niederlaendisch": "NL",
+    "hollaendisch": "NL",
+    "dutch": "NL",
+    "belgisch": "BE",
+    "belgian": "BE",
+    "luxemburgisch": "LU",
+    "luxembourgish": "LU",
+    "daenisch": "DK",
+    "danish": "DK",
+    "polnisch": "PL",
+    "polish": "PL",
+    "tschechisch": "CZ",
+    "czech": "CZ",
+    "spanisch": "ES",
+    "spanish": "ES",
+    "portugiesisch": "PT",
+    "portuguese": "PT",
+    "britisch": "GB",
+    "british": "GB",
+    "englisch": "GB",
+    "english": "GB",
+    "irisch": "IE",
+    "irish": "IE",
+    "schwedisch": "SE",
+    "swedish": "SE",
+    "norwegisch": "NO",
+    "norwegian": "NO",
+    "finnisch": "FI",
+    "finnish": "FI",
+    "ungarisch": "HU",
+    "hungarian": "HU",
+    "slowakisch": "SK",
+    "slovak": "SK",
+    "slowenisch": "SI",
+    "slovenian": "SI",
+    "kroatisch": "HR",
+    "croatian": "HR",
+    "rumaenisch": "RO",
+    "romanian": "RO",
+    "bulgarisch": "BG",
+    "bulgarian": "BG",
+    "griechisch": "GR",
+    "greek": "GR",
+    "tuerkisch": "TR",
+    "turkish": "TR",
+    "russisch": "RU",
+    "russian": "RU",
+    "ukrainisch": "UA",
+    "ukrainian": "UA",
+    "amerikanisch": "US",
+    "american": "US",
+    "kanadisch": "CA",
+    "canadian": "CA",
+    "liechtensteinisch": "LI",
+}
+
+EASYVEREIN_MEMBER_QUERY = (
+    "{id,resignationDate,_profilePicture,memberGroups{memberGroup{name}},"
+    "contactDetails{firstName,familyName,dateOfBirth,street,zip,city,state,country,mobilePhone,privatePhone}}"
+)
+
+
+def get_easyverein_claims(extra_data: dict) -> dict:
+    """Merge the ID token and UserInfo claims of an OpenID Connect login.
+
+    UserInfo values win, except when empty (EasyVerein may return a filled
+    claim in the ID token and an empty string in UserInfo).
+    """
+    id_token = extra_data.get("id_token") or {}
+    userinfo = extra_data.get("userinfo") or {}
+    if not id_token and not userinfo:
+        return dict(extra_data)
+    merged = dict(id_token)
+    for key, value in userinfo.items():
+        if value not in (None, "", [], {}) or key not in merged:
+            merged[key] = value
+    return merged
+
+
+def _group_names(value: Any) -> list[str]:
+    """Extract group names from a claim or API value (names, objects or group assignments)."""
+    names: list[str] = []
+    if isinstance(value, str):
+        if value.strip():
+            names.append(value.strip())
+    elif isinstance(value, dict):
+        if isinstance(value.get("memberGroup"), dict):
+            names.extend(_group_names(value["memberGroup"]))
+        elif value.get("name"):
+            names.append(str(value["name"]).strip())
+    elif isinstance(value, list):
+        for entry in value:
+            names.extend(_group_names(entry))
+    return sorted(set(names))
+
+
+@cache
+def _country_codes() -> dict[str, str]:
+    """Map lowercase English and German country names to ISO alpha-2 codes."""
+    german = gettext.translation("iso3166-1", pycountry.LOCALES_DIR, languages=["de"], fallback=True)
+    codes = {}
+    for country in pycountry.countries:
+        for name in (country.name, getattr(country, "common_name", ""), german.gettext(country.name)):
+            if name:
+                codes[name.lower()] = country.alpha_2
+        codes[country.alpha_2.lower()] = country.alpha_2
+    return codes
+
+
+def _custom_key(name: str) -> str:
+    """Normalize the name of a custom field: lowercase letters only, umlauts spelled out."""
+    name = name.lower()
+    for umlaut, spelled in (("\u00e4", "ae"), ("\u00f6", "oe"), ("\u00fc", "ue"), ("\u00df", "ss")):
+        name = name.replace(umlaut, spelled)
+    return re.sub(r"[^a-z]", "", name)
+
+
+def _custom_value(custom: Any, names: tuple[str, ...]) -> str:
+    """Return the value of the first custom field with one of the given (normalized) names."""
+    if not isinstance(custom, dict):
+        return ""
+    values = {_custom_key(str(key)): value for key, value in custom.items()}
+    for name in names:
+        if values.get(name):
+            return str(values[name]).strip()
+    return ""
+
+
+def nationality_code(value: str | None) -> str:
+    """Return the ISO alpha-2 code of a nationality: a country code or name, or a nationality adjective."""
+    if not value:
+        return ""
+    code = _country_code(value)
+    if code:
+        return code
+    adjective = _custom_key(value)
+    for suffix in ("en", "er", "es", "e"):
+        if adjective not in NATIONALITY_ADJECTIVES and adjective.endswith(suffix):
+            stem = adjective.removesuffix(suffix)
+            if stem in NATIONALITY_ADJECTIVES:
+                return NATIONALITY_ADJECTIVES[stem]
+    return NATIONALITY_ADJECTIVES.get(adjective, "")
+
+
+def _country_code(name: str | None) -> str:
+    """Return the ISO alpha-2 code of a country name, or an empty string."""
+    if not name:
+        return ""
+    return _country_codes().get(name.strip().lower(), "")
+
+
+def country_name(code: str | None) -> str:
+    """Return the German name of a country ISO alpha-2 code, as EasyVerein stores countries."""
+    country = pycountry.countries.get(alpha_2=(code or "").upper()) if code else None
+    if not country:
+        return code or ""
+    german = gettext.translation("iso3166-1", pycountry.LOCALES_DIR, languages=["de"], fallback=True)
+    return german.gettext(country.name)
+
+
+@cache
+def _subdivision_names(country_code: str) -> list[tuple[str, set[str]]]:
+    """Return the subdivisions of a country with their lowercase names in English, German, French and Italian."""
+    translations = [
+        gettext.translation("iso3166-2", pycountry.LOCALES_DIR, languages=[language], fallback=True)
+        for language in ("de", "fr", "it")
+    ]
+    result = []
+    for subdivision in pycountry.subdivisions.get(country_code=country_code) or []:
+        names = {subdivision.name.lower(), subdivision.code.lower()}
+        names.update(translation.gettext(subdivision.name).lower() for translation in translations)
+        result.append((subdivision.code, names))
+    return result
+
+
+def _subdivision_code(country_code: str, name: str | None) -> str:
+    """Return the ISO code of a subdivision of a country, or an empty string.
+
+    Matches exact names first, then a unique name starting with the given one (e.g. Bern - Berne).
+    """
+    if not country_code or not name:
+        return ""
+    target = name.strip().lower()
+    subdivisions = _subdivision_names(country_code)
+    for code, names in subdivisions:
+        if target in names:
+            return code
+    prefixed = {code for code, names in subdivisions if any(candidate.startswith(target) for candidate in names)}
+    return prefixed.pop() if len(prefixed) == 1 else ""
+
+
+def _split_street(street: str, suffix: str = "") -> tuple[str, str]:
+    """Split a street line into street name and house number."""
+    street = (street or "").strip()
+    suffix = (suffix or "").strip()
+    if suffix and street.endswith(suffix):
+        return street[: -len(suffix)].strip(), suffix
+    match = re.match(r"^(.*\D)\s+(\d+\s*\w?)$", street)
+    if match:
+        return match.group(1).strip(), match.group(2).strip()
+    return street, suffix
+
+
+def build_residence_address(data: dict) -> str:
+    """Build the pipe-separated residence address used by the member profile.
+
+    Returns an empty string unless all the parts required by the profile form are known.
+    """
+    country = _country_code(data.get("country"))
+    street, number = _split_street(data.get("street") or "", data.get("address_suffix") or "")
+    parts = [
+        country,
+        _subdivision_code(country, data.get("state")),
+        str(data.get("city") or "")[:100],
+        str(data.get("zip") or "")[:7],
+        street[:30],
+        number[:10],
+    ]
+    parts = [part.replace("|", " ").strip() for part in parts]
+    if not all(part for index, part in enumerate(parts) if index != 1):
+        return ""
+    return "|".join(parts)
+
+
+def _parse_date(value: Any) -> date | None:
+    """Parse an ISO date (or datetime) string."""
+    if not value:
+        return None
+    try:
+        return date.fromisoformat(str(value)[:10])
+    except ValueError:
+        return None
+
+
+def _phone_number(*candidates: Any) -> str:
+    """Return the first valid phone number among the candidates, in E.164 format, or an empty string."""
+    for candidate in candidates:
+        if not candidate:
+            continue
+        try:
+            number = phonenumbers.parse(str(candidate), EASYVEREIN_PHONE_REGION)
+        except phonenumbers.NumberParseException:
+            continue
+        if phonenumbers.is_valid_number(number):
+            return phonenumbers.format_number(number, phonenumbers.PhoneNumberFormat.E164)
+    return ""
+
+
+def profile_from_claims(claims: dict) -> dict:
+    """Normalize the EasyVerein OpenID Connect claims into profile data."""
+    myself = claims.get("myself") or {}
+    custom = claims.get("custom") or {}
+    return {
+        # sub is the EasyVerein member id, myself.id the id of its contact details
+        "member_id": str(claims.get("sub") or ""),
+        "contact_id": str(myself.get("id") or ""),
+        "name": myself.get("first_name") or claims.get("given_name") or "",
+        "surname": myself.get("family_name") or claims.get("family_name") or "",
+        "nickname": _custom_value(custom, CUSTOM_NICKNAME),
+        "nationality": nationality_code(_custom_value(custom, CUSTOM_NATIONALITY)),
+        "birth_date": _parse_date(myself.get("date_of_birth")),
+        "residence_address": build_residence_address(myself),
+        "phone_contact": _phone_number(myself.get("mobile_phone"), myself.get("private_phone")),
+        "groups": _group_names(myself.get("member_groups") or claims.get("groups")),
+        "resigned": _is_resigned(myself.get("resignation_date")),
+        "picture": myself.get("profile_picture") or "",
+    }
+
+
+def profile_from_api(data: dict) -> dict:
+    """Normalize an EasyVerein API member into profile data."""
+    contact = data.get("contactDetails") or {}
+    if not isinstance(contact, dict):
+        contact = {}
+    return {
+        "member_id": str(data.get("id") or ""),
+        "name": contact.get("firstName") or "",
+        "surname": contact.get("familyName") or "",
+        "birth_date": _parse_date(contact.get("dateOfBirth")),
+        "residence_address": build_residence_address(contact),
+        "phone_contact": _phone_number(contact.get("mobilePhone"), contact.get("privatePhone")),
+        "groups": _group_names(data.get("memberGroups")),
+        "resigned": _is_resigned(data.get("resignationDate")),
+        "picture": data.get("_profilePicture") or "",
+    }
+
+
+def _is_resigned(resignation_date: Any) -> bool:
+    """Return whether a resignation date is reached."""
+    parsed = _parse_date(resignation_date)
+    return parsed is not None and parsed <= timezone.localdate()
+
+
+def apply_easyverein_profile(member: Member, profile: dict) -> None:
+    """Update the member fields and the EasyVerein status from normalized profile data."""
+    changed = False
+    for field in EASYVEREIN_LOCKED_FIELDS:
+        value = profile.get(field)
+        if field == "phone_contact" and value and _phone_taken(member, value):
+            continue
+        if value and str(getattr(member, field) or "") != str(value):
+            setattr(member, field, value)
+            changed = True
+    if changed:
+        member.save()
+
+    if profile.get("member_id"):
+        save_single_config(member, "easyverein_member_id", profile["member_id"])
+    if profile.get("contact_id"):
+        save_single_config(member, "easyverein_contact_id", profile["contact_id"])
+    save_single_config(member, "easyverein_groups", json.dumps(profile.get("groups", [])))
+    save_single_config(member, "easyverein_resigned", str(bool(profile.get("resigned"))))
+
+
+def _phone_taken(member: Member, phone: str) -> bool:
+    """Return whether another member already has the phone number (it must be unique)."""
+    return Member.objects.filter(phone_contact=phone).exclude(pk=member.pk).exists()
+
+
+def is_easyverein_linked(member_id: int) -> bool:
+    """Return whether the member is linked to an EasyVerein member."""
+    return bool(get_member_config(member_id, "easyverein_member_id"))
+
+
+def get_easyverein_groups(member_id: int) -> list[str]:
+    """Return the EasyVerein group names of a linked member."""
+    raw = get_member_config(member_id, "easyverein_groups")
+    try:
+        groups = json.loads(raw) if raw else []
+    except (TypeError, ValueError):
+        return []
+    return groups if isinstance(groups, list) else []
+
+
+def _configured_groups(association_id: int, config_name: str) -> set[str]:
+    """Return the group names set in a comma-separated organization config."""
+    value = get_association_config(association_id, config_name) or ""
+    return {name.strip().lower() for name in value.split(",") if name.strip()}
+
+
+def is_easyverein_association_member(member_id: int, association_id: int) -> bool:
+    """Return whether the member is an active member of the association in EasyVerein.
+
+    Without configured member groups, every linked and not resigned member counts.
+    """
+    if not is_easyverein_linked(member_id) or get_member_config(member_id, "easyverein_resigned"):
+        return False
+    required = _configured_groups(association_id, "easyverein_member_groups")
+    if not required:
+        return True
+    return bool(required & {name.lower() for name in get_easyverein_groups(member_id)})
+
+
+def is_easyverein_department_member(member_id: int, association_id: int) -> bool:
+    """Return whether the member belongs to one of the department groups of the organization."""
+    if not is_easyverein_linked(member_id) or get_member_config(member_id, "easyverein_resigned"):
+        return False
+    required = _configured_groups(association_id, "easyverein_department_groups")
+    return bool(required & {name.lower() for name in get_easyverein_groups(member_id)})
+
+
+def download_easyverein_picture(member: Member, url: str, client: EasyvereinClient | None) -> None:
+    """Store the EasyVerein profile picture as portrait, unless the member uploaded one of their own.
+
+    EasyVerein serves pictures only with an API token (not with the login token of the
+    member). The picture is replaced only when the member has no portrait, or the
+    current one came from EasyVerein and its URL changed.
+    """
+    if client is None:
+        return
+    previous_url = get_member_config(member.id, "easyverein_picture")
+    if not url or url == previous_url or (member.profile and not previous_url):
+        return
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or not (
+        parsed.netloc == EASYVEREIN_PICTURE_HOST or parsed.netloc.endswith("." + EASYVEREIN_PICTURE_HOST)
+    ):
+        logger.warning("Ignoring EasyVerein picture on unexpected host: %s", parsed.netloc)
+        return
+
+    headers = {"Authorization": f"Bearer {client.token}"}
+    try:
+        response = client.session.get(url, headers=headers, timeout=EASYVEREIN_PICTURE_TIMEOUT, stream=True)
+        response.raise_for_status()
+        if not response.headers.get("Content-Type", "").startswith("image/"):
+            return
+        content = response.raw.read(EASYVEREIN_PICTURE_MAX_SIZE + 1, decode_content=True)
+    except requests.RequestException as err:
+        logger.warning("Cannot download EasyVerein picture of member %s: %s", member.id, err)
+        return
+    if len(content) > EASYVEREIN_PICTURE_MAX_SIZE:
+        return
+
+    filename = PurePosixPath(parsed.path).name or "easyverein.png"
+    member.profile.save(filename, ContentFile(content), save=True)
+    save_single_config(member, "easyverein_picture", url)
+
+
+def sync_member_from_login(member: Member, extra_data: dict) -> None:
+    """Synchronize a member with the claims received at an EasyVerein login."""
+    claims = get_easyverein_claims(extra_data)
+    profile = profile_from_claims(claims)
+    if not profile["member_id"]:
+        logger.warning("EasyVerein login of member %s without member id claim", member.id)
+        return
+    apply_easyverein_profile(member, profile)
+    download_easyverein_picture(member, profile.get("picture", ""), get_sync_client())
+
+
+def get_sync_client() -> EasyvereinClient | None:
+    """Return a client of any organization with the integration active (they share the same account)."""
+    for association_id in Association.objects.order_by("id").values_list("id", flat=True):
+        if not is_easyverein_active(association_id):
+            continue
+        try:
+            return EasyvereinClient(association_id)
+        except EasyvereinError as err:
+            logger.warning("EasyVerein client of association %s not usable: %s", association_id, err)
+    return None
+
+
+def sync_easyverein_members() -> int:
+    """Refresh data and status of all the linked members from the EasyVerein API.
+
+    Members no longer returned by EasyVerein are marked as resigned.
+
+    Returns:
+        Number of members updated.
+
+    """
+    links = dict(
+        MemberConfig.objects.filter(name="easyverein_member_id").exclude(value="").values_list("value", "member_id")
+    )
+    if not links:
+        return 0
+    client = get_sync_client()
+    if not client:
+        return 0
+
+    updated = 0
+    easyverein_ids = sorted(links)
+    for start in range(0, len(easyverein_ids), EASYVEREIN_SYNC_CHUNK):
+        chunk = easyverein_ids[start : start + EASYVEREIN_SYNC_CHUNK]
+        try:
+            results = client.get_all("member", {"id__in": ",".join(chunk), "query": EASYVEREIN_MEMBER_QUERY})
+        except EasyvereinError as err:
+            logger.warning("EasyVerein member sync failed: %s", err)
+            return updated
+
+        found = set()
+        for data in results:
+            profile = profile_from_api(data)
+            member_id = links.get(profile["member_id"])
+            if not member_id:
+                continue
+            found.add(profile["member_id"])
+            member = Member.objects.get(pk=member_id)
+            apply_easyverein_profile(member, profile)
+            download_easyverein_picture(member, profile.get("picture", ""), client)
+            updated += 1
+
+        for missing in set(chunk) - found:
+            save_single_config(Member.objects.get(pk=links[missing]), "easyverein_resigned", "True")
+    return updated
