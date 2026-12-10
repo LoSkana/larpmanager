@@ -765,6 +765,8 @@ class ExePaymentSettingsForm(BaseModelForm):
                     self.fee_fields.add(el)
 
         res = get_payment_details(self.instance)
+        # No payment method was ever configured: the page suggests wire transfer
+        self.first_setup = not res and not enabled_slugs
         for el in res:
             if el.startswith("old"):
                 continue
