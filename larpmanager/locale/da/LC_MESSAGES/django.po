@@ -10848,6 +10848,12 @@ msgstr ""
 "Maksimalt antal ekstra billetter, der kan reserveres (0 = ingen grænse)"
 
 msgid ""
+"Not activated yet: complete the activation checklist to access this page"
+msgstr ""
+"Ikke aktiveret endnu: gennemfør aktiveringstjeklisten for at få adgang til "
+"denne side"
+
+msgid ""
 "Organize purchasable abilities into categories by managing ability types"
 msgstr "Organisér købbare evner i kategorier ved at administrere evnetyper"
 

@@ -10804,6 +10804,12 @@ msgstr ""
 "Maximální počet dalších vstupenek, které můžeš rezervovat (0 = bez omezení)"
 
 msgid ""
+"Not activated yet: complete the activation checklist to access this page"
+msgstr ""
+"Zatím neaktivováno: dokonči aktivační checklist, abys získal přístup k této "
+"stránce"
+
+msgid ""
 "Organize purchasable abilities into categories by managing ability types"
 msgstr "Rozděl koupitelné schopnosti do kategorií podle typu schopnosti"
 

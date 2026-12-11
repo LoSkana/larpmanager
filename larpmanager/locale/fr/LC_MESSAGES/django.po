@@ -11191,6 +11191,12 @@ msgstr ""
 "limite)"
 
 msgid ""
+"Not activated yet: complete the activation checklist to access this page"
+msgstr ""
+"Pas encore activé : termine la checklist d'activation pour accéder à cette "
+"page"
+
+msgid ""
 "Organize purchasable abilities into categories by managing ability types"
 msgstr ""
 "Regroupe les compétences disponibles à l'achat en catégories en gérant les "

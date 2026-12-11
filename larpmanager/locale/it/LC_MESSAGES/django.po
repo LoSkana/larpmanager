@@ -11098,6 +11098,12 @@ msgstr ""
 "Numero massimo di biglietti aggiuntivi prenotabili (0 = nessun limite)"
 
 msgid ""
+"Not activated yet: complete the activation checklist to access this page"
+msgstr ""
+"Non ancora attivato: completa la checklist di attivazione per accedere a "
+"questa pagina"
+
+msgid ""
 "Organize purchasable abilities into categories by managing ability types"
 msgstr ""
 "Organizza le abilità acquistabili in categorie in base al tipo di abilità"

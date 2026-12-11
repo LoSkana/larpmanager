@@ -10951,6 +10951,12 @@ msgid ""
 msgstr "Kuinka monta lisälippua voi varata enintään (0 = ei rajaa)"
 
 msgid ""
+"Not activated yet: complete the activation checklist to access this page"
+msgstr ""
+"Ei vielä aktivoitu: suorita aktivointitarkistuslista päästäksesi tälle "
+"sivulle"
+
+msgid ""
 "Organize purchasable abilities into categories by managing ability types"
 msgstr "Järjestä ostettavat kyvyt luokkiin hallinnoimalla kyvyn tyyppejä"
 

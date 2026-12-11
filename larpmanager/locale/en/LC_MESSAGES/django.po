@@ -12751,6 +12751,10 @@ msgstr ""
 msgid "You must be registered to view this page"
 msgstr ""
 
+msgid ""
+"Not activated yet: complete the activation checklist to access this page"
+msgstr ""
+
 msgid "Welcome"
 msgstr ""
 
