@@ -139,6 +139,7 @@
       <li><strong>Language</strong>: The language for which this text is shown, based on the user's profile setting.</li>
       <li><strong>Default</strong>: Indicates whether this version should be shown if no text exists for the user's selected language.</li>
       </ul>
+      <p>To add a text at the top of the login page, create a text of type "Login page" in <a href="/redirect/manage/texts/" target="_blank" rel="noopener"><strong>Organization &gt; Texts</strong></a>. To add one at the top of the page to create a new account, create a text of type "Account sign up page".</p>
       <hr>
       <p><em>Only one version per language is allowed for each text type.</em><br><em>Only one version can be set as default for each text type.</em></p>
       <hr>

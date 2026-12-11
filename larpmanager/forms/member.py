@@ -99,14 +99,14 @@ class MyAuthForm(AuthenticationForm):
 
         # Configure username field with Bootstrap styling and email placeholder
         self.fields["username"].widget = forms.TextInput(
-            attrs={"class": "form-control", "placeholder": "email", "maxlength": 70},
+            attrs={"class": "form-control", "placeholder": _("email"), "maxlength": 70},
         )
         # Remove label to create clean inline form appearance
         self.fields["username"].label = False
 
         # Configure password field with Bootstrap styling and secure input
         self.fields["password"].widget = forms.PasswordInput(
-            attrs={"class": "form-control", "placeholder": "password", "maxlength": 70},
+            attrs={"class": "form-control", "placeholder": _("password"), "maxlength": 70},
         )
         # Remove label for consistent styling with username field
         self.fields["password"].label = False
