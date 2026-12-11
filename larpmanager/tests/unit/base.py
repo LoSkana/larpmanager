@@ -126,7 +126,12 @@ class BaseTestCase(TestCase):
     # Helper methods for creating specific test objects when needed
     def create_association(self, **kwargs: Any) -> Any:
         """Create a new association with defaults"""
-        defaults = {"name": "Test Association", "slug": "test-association", "main_mail": "test@example.com"}
+        defaults = {
+            "name": "Test Association",
+            "slug": "test-association",
+            "main_mail": "test@example.com",
+            "lite_mode": False,
+        }
         defaults.update(kwargs)
         return Association.objects.create(**defaults)
 
