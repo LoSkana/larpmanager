@@ -140,7 +140,7 @@ def _read_df(zip_file: zipfile.ZipFile, filename: str) -> pd.DataFrame | None:
     """Read a CSV from the open ZipFile, return DataFrame or None."""
     try:
         raw = zip_file.read(filename)
-        df = pd.read_csv(io.BytesIO(raw), dtype=str).fillna("")
+        df = pd.read_csv(io.BytesIO(raw), dtype=str, encoding="utf-8-sig").fillna("")
         df.columns = [c.lower().strip() for c in df.columns]
     except Exception:
         logger.exception("Failed to read %s from ZIP", filename)
