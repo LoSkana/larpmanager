@@ -28,7 +28,7 @@ from django.core.cache import cache
 from larpmanager.cache.config import save_single_config
 from larpmanager.cache.feature import reset_association_features
 from larpmanager.models.base import Feature
-from larpmanager.models.event import DevelopStatus, Run
+from larpmanager.models.event import DevelopStatus, Event, Run
 from larpmanager.models.miscellanea import EasyvereinLink
 from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.utils.services.easyverein import EasyvereinClient, save_easyverein_token
@@ -74,7 +74,9 @@ class TestEasyvereinCalendar(BaseTestCase):
         assert (payload["start"], payload["end"]) == ("2027-05-01T00:00:00", "2027-05-03T23:59:59")
         assert payload["allDay"]
         assert not payload["canceled"]
-        assert payload["description"].endswith(f"/{self.run.get_slug()}/")
+        url = payload["description"].split('href="', 1)[1].split('"', 1)[0]
+        assert url.endswith(f"/{self.run.get_slug()}/")
+        assert payload["description"].endswith(f'<p><a href="{url}">{url}</a></p>')
         assert EasyvereinLink.objects.get(kind=LINK_RUN, object_id=self.run.id).easyverein_id == "700"
 
         self._set(end=date(2027, 5, 4))
@@ -127,7 +129,10 @@ class TestEasyvereinCalendar(BaseTestCase):
 
     def test_calendar_by_name_or_short(self) -> None:
         """The calendar can be configured by name or short name, resolved to its id."""
-        calendars = [{"id": 3000173, "name": "Inseln der Macht", "short": "I"}, {"id": 632119131, "name": "IDM-LM", "short": "idm2"}]
+        calendars = [
+            {"id": 3000173, "name": "Inseln der Macht", "short": "I"},
+            {"id": 632119131, "name": "IDM-LM", "short": "idm2"},
+        ]
         for value in ("IDM-LM", "idm2"):
             cache.clear()
             save_single_config(self.association, "easyverein_calendar_id", value)
@@ -148,3 +153,14 @@ class TestEasyvereinCalendar(BaseTestCase):
         assert sync_missing_calendar_events() == 1
         assert EasyvereinLink.objects.filter(kind=LINK_RUN, object_id=self.run.id).exists()
         assert sync_missing_calendar_events() == 0
+
+    def test_description_with_event_text(self) -> None:
+        """The calendar event carries the event description, without unsafe markup, before the link."""
+        Event.objects.filter(pk=self.run.event_id).update(
+            description="<p>Ein <strong>Abenteuer</strong></p><script>alert(1)</script>"
+        )
+        sync_run_calendar(self.run.id)
+        description = self.mocks["post"].call_args.args[2]["description"]
+        assert description.startswith("<p>Ein <strong>Abenteuer</strong></p>")
+        assert "<script>" not in description
+        assert description.endswith("</a></p>")
