@@ -40,12 +40,13 @@ from larpmanager.models.accounting import (
     AccountingItemTransaction,
     Collection,
 )
-from larpmanager.models.form import BaseQuestionType, RegistrationChoice
+from larpmanager.models.form import BaseQuestionType, RegistrationAnswer, RegistrationChoice, parse_quantity
 from larpmanager.models.utils import get_payment_details_path
 from larpmanager.utils.larpmanager.tasks import notify_admins
 
 if TYPE_CHECKING:
     from larpmanager.models.association import Association
+    from larpmanager.models.form import RegistrationQuestion
     from larpmanager.models.registration import Registration
 
 
@@ -88,10 +89,29 @@ def is_registration_provisional(
 
 
 def get_registration_options_total(registration: Registration) -> Decimal:
-    """Return the total price of the options chosen in the registration form."""
-    return RegistrationChoice.objects.filter(
+    """Return the total price of the options chosen in the registration form, plus the priced quantities."""
+    options_total = RegistrationChoice.objects.filter(
         registration=registration, question__typ__in=[BaseQuestionType.SINGLE, BaseQuestionType.MULTIPLE]
     ).aggregate(total=models.Sum("option__price"))["total"] or Decimal(0)
+    return options_total + sum(
+        (unit_price * quantity for _question, unit_price, quantity in get_registration_quantities(registration)),
+        Decimal(0),
+    )
+
+
+def get_registration_quantities(registration: Registration) -> list[tuple[RegistrationQuestion, Decimal, int]]:
+    """Return (question, unit price, quantity) of the priced quantity questions answered in the registration."""
+    answers = (
+        RegistrationAnswer.objects.filter(registration=registration, question__typ=BaseQuestionType.QUANTITY)
+        .exclude(question__price=0)
+        .select_related("question")
+    )
+    quantities = []
+    for answer in answers.order_by("question__order"):
+        quantity = parse_quantity(answer.text)
+        if quantity:
+            quantities.append((answer.question, answer.question.price, quantity))
+    return quantities
 
 
 def get_registration_extras(registration: Registration) -> Decimal:
