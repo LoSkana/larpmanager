@@ -19,7 +19,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 
 """Test: Registration invoiced in EasyVerein.
-Verifies that a registration gets an EasyVerein invoice, that the payment page shows it
+Verifies that a registration gets an EasyVerein invoice once the profile is filled in, that the payment page shows it
 with the payment instructions, and that the amounts reconciled in EasyVerein are booked.
 """
 
@@ -33,7 +33,7 @@ from playwright.sync_api import expect
 
 from larpmanager.models.registration import Registration, RegistrationTicket
 from larpmanager.tests.unit.test_easyverein_invoice import FakeEasyverein
-from larpmanager.tests.utils import expect_normalized, go_to, login_orga, submit_confirm, submit_register
+from larpmanager.tests.utils import expect_normalized, go_to, login_orga, submit, submit_confirm, submit_register
 from larpmanager.utils.services.easyverein import EasyvereinClient
 from larpmanager.utils.services.easyverein_invoice import sync_easyverein_payments, sync_registration_invoice
 
@@ -79,6 +79,14 @@ def test_user_easyverein_invoice(pw_page: Any) -> None:
             member__user__email="orga@test.it", run__event__slug="test", cancellation_date__isnull=True
         )
         number = f"IDM-{timezone.localdate().year}-1"
+        # Without a filled in profile the invoice waits, so that it carries the address
+        assert "invoice/create-invoice" not in fake.paths()
+        go_to(page, live_server, f"/accounting/registration/{registration.uuid}/")
+        expect(page).to_have_url(re.compile(r"/profile/?$"))
+        authorisation = page.get_by_role("checkbox", name="Authorisation")
+        if authorisation.count():
+            authorisation.check()
+        submit(page)
         assert "invoice/create-invoice" in fake.paths()
 
         go_to(page, live_server, f"/accounting/registration/{registration.uuid}/")
