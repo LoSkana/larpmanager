@@ -543,6 +543,7 @@ def _get_factions_answers_choices(context: dict, fields_data: dict, faction_ids:
                 BaseQuestionType.TEXT,
                 BaseQuestionType.PARAGRAPH,
                 BaseQuestionType.EDITOR,
+                BaseQuestionType.QUANTITY,
                 WritingQuestionType.COMPUTED,
             ],
         ).values_list("element_id", "question__uuid", "text"):
@@ -649,6 +650,7 @@ def _get_guilds_answers_choices(context: dict, fields_data: dict, guild_ids: lis
                 BaseQuestionType.TEXT,
                 BaseQuestionType.PARAGRAPH,
                 BaseQuestionType.EDITOR,
+                BaseQuestionType.QUANTITY,
                 WritingQuestionType.COMPUTED,
             ],
         ).values_list("element_id", "question__uuid", "text"):

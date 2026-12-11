@@ -124,6 +124,7 @@ def get_writing_element_fields_batch(
             BaseQuestionType.TEXT,
             BaseQuestionType.PARAGRAPH,
             BaseQuestionType.EDITOR,
+            BaseQuestionType.QUANTITY,
             WritingQuestionType.COMPUTED,
             WritingQuestionType.FILE,
         ],

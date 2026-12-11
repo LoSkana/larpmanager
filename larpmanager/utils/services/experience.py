@@ -51,6 +51,7 @@ from larpmanager.models.form import (
     WritingOption,
     WritingQuestion,
     WritingQuestionType,
+    parse_quantity,
 )
 from larpmanager.models.writing import (
     Character,
@@ -433,17 +434,35 @@ def _apply_criterion_exp(
     ability_ids = current_character_abilities or set()
     choice_ids = current_character_choices or set()
     faction_ids = _get_character_faction_ids(character)
+    quantities = _get_character_quantities(character, criterions)
 
     for criterion in criterions:
         required_faction_ids = {faction.id for faction in criterion.factions.all()}
         if not check_available_ability_exp(criterion, ability_ids, choice_ids, faction_ids, required_faction_ids):
             continue
 
+        # The amount of a per unit criterion counts once for each unit entered in its quantity field
+        amount = criterion.amount
+        if criterion.per_unit_id:
+            units = quantities.get(criterion.per_unit_id, 0)
+            if not units:
+                continue
+            amount *= units
+
         system_id = criterion.system_id
         current_total = deliveries_by_system.get(system_id, 0)
         op_func = _CRITERION_OPERATIONS.get(criterion.operation)
         if op_func:
-            deliveries_by_system[system_id] = op_func(current_total, criterion.amount)
+            deliveries_by_system[system_id] = op_func(current_total, amount)
+
+
+def _get_character_quantities(character: Any, criterions: list) -> dict[int, int]:
+    """Return question id -> quantity entered by the character, for the quantity fields used by criterions."""
+    question_ids = {criterion.per_unit_id for criterion in criterions if criterion.per_unit_id}
+    if not question_ids:
+        return {}
+    answers = WritingAnswer.objects.filter(element_id=character.id, question_id__in=question_ids)
+    return {question_id: parse_quantity(text) for question_id, text in answers.values_list("question_id", "text")}
 
 
 def _build_deliveries_by_system(

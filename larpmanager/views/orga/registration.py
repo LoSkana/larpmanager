@@ -774,7 +774,7 @@ def orga_registration_form_list(request: HttpRequest, event_slug: str) -> Any:
     popup = []
     if q["typ"] in [BaseQuestionType.SINGLE, BaseQuestionType.MULTIPLE]:
         res = _get_choice_form_list(context, q)
-    elif q["typ"] in [BaseQuestionType.TEXT, BaseQuestionType.PARAGRAPH]:
+    elif q["typ"] in [BaseQuestionType.TEXT, BaseQuestionType.PARAGRAPH, BaseQuestionType.QUANTITY]:
         res, popup = _get_text_form_list(context, q)
     elif q["typ"] == RegistrationQuestionType.RANKING:
         res = _get_ranking_form_list(context, q)

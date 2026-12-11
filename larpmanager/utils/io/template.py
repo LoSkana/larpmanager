@@ -38,6 +38,7 @@ TEMPLATE_VALUE_MAPPING = {
     BaseQuestionType.TEXT: "field text",
     BaseQuestionType.PARAGRAPH: "field long text",
     BaseQuestionType.EDITOR: "field html text",
+    BaseQuestionType.QUANTITY: "whole number",
     WritingQuestionType.NAME: "element name",
     WritingQuestionType.TEASER: "element presentation",
     WritingQuestionType.SHEET: "element text",
