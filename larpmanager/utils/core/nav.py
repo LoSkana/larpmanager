@@ -328,6 +328,8 @@ def _add_extra_items(
         entry: dict[str, Any] = {"url": el[2], "label": el[0], "tooltip": el[1], "active": False}
         if el[3]:
             entry["icon"] = el[3]
+        if len(el) > 4 and el[4]:  # noqa: PLR2004  # entries cached before the new tab option have no flag
+            entry["target"] = "_blank"
         items.append(entry)
     if registration and "print_pdf" in features and context.get("show_character"):
         pdf_tooltip = str(_("Download the list of characters with their interpreters' profile images!"))
