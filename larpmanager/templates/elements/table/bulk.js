@@ -17,6 +17,21 @@ window.addEventListener('DOMContentLoaded', function() {
             });
         });
 
+        // Select or deselect all the rows matching the current table search, on every page
+        $("#main_bulk #bulk_select_all").on("click", function(e) {
+            e.preventDefault();
+            Object.keys(window.datatables).forEach(function(key) {
+                window.datatables[key].rows({search: 'applied'}).nodes().to$().addClass('selected');
+            });
+        });
+
+        $("#main_bulk #bulk_deselect_all").on("click", function(e) {
+            e.preventDefault();
+            Object.keys(window.datatables).forEach(function(key) {
+                window.datatables[key].rows().nodes().to$().removeClass('selected');
+            });
+        });
+
         // Show list of target when operation is selected
         $("#main_bulk #operation").on("change", function() {
             $(".objs").addClass('hide');
