@@ -21,11 +21,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from django.contrib import messages
 from django.urls import reverse
+from django.utils.translation import gettext_lazy as _
 
 from larpmanager.cache.permission import get_association_permission_feature, get_event_permission_feature
 from larpmanager.cache.sidebar import record_sidebar_usage
 from larpmanager.utils.auth.permission import (
+    LITE_PERMISSIONS,
     get_index_association_permissions,
     get_index_event_permissions,
     has_association_permission,
@@ -33,12 +36,27 @@ from larpmanager.utils.auth.permission import (
 )
 from larpmanager.utils.core.base import get_context, get_event_context
 from larpmanager.utils.core.dashboard import set_sidebar_badges
-from larpmanager.utils.core.exceptions import FeatureError, UserPermissionError
+from larpmanager.utils.core.exceptions import FeatureError, RedirectError, UserPermissionError
 from larpmanager.utils.edit.exe_action import ExeAction
 from larpmanager.utils.edit.orga_action import OrgaAction
 
 if TYPE_CHECKING:
     from django.http import HttpRequest
+
+# Pages reachable in lite mode besides the essential sidebar ones
+LITE_EXTRA_PERMISSIONS: frozenset[str] = frozenset({"exe_activation"})
+
+
+def _check_lite_mode(request: HttpRequest, context: dict, permission_slug: str | list[str] | None) -> None:
+    """Redirect to home if the page is not available until the activation checklist is completed."""
+    if not context.get("lite_mode") or not permission_slug:
+        return
+    slugs = permission_slug if isinstance(permission_slug, list) else [permission_slug]
+    if any(slug in LITE_PERMISSIONS or slug in LITE_EXTRA_PERMISSIONS for slug in slugs):
+        return
+    messages.error(request, _("Not activated yet: complete the activation checklist to access this page"))
+    msg = "home"
+    raise RedirectError(msg)
 
 
 def check_association_context(request: HttpRequest, permission_slug: str | list[str] | None = None) -> dict:
@@ -70,6 +88,9 @@ def check_association_context(request: HttpRequest, permission_slug: str | list[
     context = get_context(request)
     if not has_association_permission(request, context, permission_slug):
         raise UserPermissionError
+
+    # Block advanced pages until the activation checklist is completed
+    _check_lite_mode(request, context, permission_slug)
 
     # Retrieve feature configuration for this permission
     (required_feature, tutorial_slug, config_slug) = get_association_permission_feature(permission_slug)
@@ -142,6 +163,9 @@ def check_event_context(request: HttpRequest, event_slug: str, permission_slug: 
     # Verify user has the required permissions for this event
     if not has_event_permission(request, context, event_slug, permission_slug):
         raise UserPermissionError
+
+    # Block advanced pages until the activation checklist is completed
+    _check_lite_mode(request, context, permission_slug)
 
     # Process permission-specific features and configuration
     if permission_slug:

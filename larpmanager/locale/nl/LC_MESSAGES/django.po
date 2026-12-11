@@ -11175,6 +11175,12 @@ msgstr ""
 "Maximaal aantal extra tickets dat je kunt reserveren (0 = geen limiet)"
 
 msgid ""
+"Not activated yet: complete the activation checklist to access this page"
+msgstr ""
+"Nog niet geactiveerd: rond de activatie-checklist af om deze pagina te "
+"openen"
+
+msgid ""
 "Organize purchasable abilities into categories by managing ability types"
 msgstr ""
 "De te kopen vaardigheden in categorieën indelen door vaardigheidstypen te "

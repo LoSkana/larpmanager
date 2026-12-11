@@ -11163,6 +11163,12 @@ msgstr ""
 "límite)"
 
 msgid ""
+"Not activated yet: complete the activation checklist to access this page"
+msgstr ""
+"Aún no está activado: completa la checklist de activación para acceder a "
+"esta página"
+
+msgid ""
 "Organize purchasable abilities into categories by managing ability types"
 msgstr ""
 "Organiza las habilidades que se pueden comprar en categorías según su tipo"

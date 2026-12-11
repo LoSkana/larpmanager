@@ -11280,6 +11280,12 @@ msgstr ""
 "keine Begrenzung)"
 
 msgid ""
+"Not activated yet: complete the activation checklist to access this page"
+msgstr ""
+"Noch nicht aktiviert: Schließe die Aktivierungs-Checkliste ab, um auf diese "
+"Seite zuzugreifen"
+
+msgid ""
 "Organize purchasable abilities into categories by managing ability types"
 msgstr ""
 "Ordne erwerbbare Fähigkeiten nach Kategorien, indem du die Fähigkeitstypen "

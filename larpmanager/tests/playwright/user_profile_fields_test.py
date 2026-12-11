@@ -30,6 +30,7 @@ from typing import Any
 import pytest
 from playwright.sync_api import expect
 
+from larpmanager.models.association import Association
 from larpmanager.tests.utils import fill_slug, fill_date, go_to, load_image, load_image_hidden, login_orga, submit, submit_confirm
 
 pytestmark = pytest.mark.e2e
@@ -195,6 +196,11 @@ def test_user_profile_fields(pw_page: Any) -> None:
 
     go_to(page, live_server, "/debug/profiletest")
     expect(page.locator("#banner")).to_contain_text("Profile Test")
+
+    # Unlock advanced mode, as the profile config page is not available in lite mode
+    association = Association.objects.get(slug="profiletest")
+    association.lite_mode = False
+    association.save(update_fields=["lite_mode"])
 
     # Mark every configurable profile field as optional
     go_to(page, live_server, "/manage/profile")

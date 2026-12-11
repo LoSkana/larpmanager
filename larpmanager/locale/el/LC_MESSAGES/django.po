@@ -11267,6 +11267,12 @@ msgstr ""
 "όριο)"
 
 msgid ""
+"Not activated yet: complete the activation checklist to access this page"
+msgstr ""
+"Δεν έχει ενεργοποιηθεί ακόμα: ολοκλήρωσε τη λίστα ελέγχου ενεργοποίησης για "
+"να αποκτήσεις πρόσβαση σε αυτή τη σελίδα"
+
+msgid ""
 "Organize purchasable abilities into categories by managing ability types"
 msgstr ""
 "Οργάνωσε τις αγοραζόμενες ικανότητες σε κατηγορίες διαχειριζόμενος τους "
