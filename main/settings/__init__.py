@@ -16,3 +16,23 @@ else:
             from .staging import *
     else:
         from .dev import *
+
+# Uploaded media on S3, after the settings of the environment so that they can set the bucket too
+if LM_S3_BUCKET:
+    STORAGES = {
+        **STORAGES,
+        'default': {
+            'BACKEND': 'larpmanager.utils.io.s3_storage.MediaS3Storage',
+            'OPTIONS': {
+                'bucket_name': LM_S3_BUCKET,
+                'region_name': LM_S3_REGION,
+                'signature_version': 's3v4',
+                'addressing_style': 'virtual',
+                'default_acl': None,
+                'file_overwrite': False,
+                'querystring_auth': True,
+                'querystring_expire': LM_S3_URL_EXPIRE,
+                'object_parameters': {'ServerSideEncryption': 'AES256'},
+            },
+        },
+    }

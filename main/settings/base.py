@@ -208,6 +208,19 @@ MEDIA_URL = '/media/'
 
 MEDIA_ROOT = os.path.join(BASE_DIR, '../../media')
 
+# Uploaded media on S3 (optional, for the whole installation): set the bucket name, e.g. with the
+# environment variable LM_S3_BUCKET. Credentials come from the default AWS chain (instance or task role,
+# environment variables). Files are stored below the slug of their organization and served through
+# /media/, which redirects to a presigned URL valid for LM_S3_URL_EXPIRE seconds.
+LM_S3_BUCKET = os.environ.get('LM_S3_BUCKET', '')
+LM_S3_REGION = os.environ.get('LM_S3_REGION', 'eu-central-1')
+LM_S3_URL_EXPIRE = int(os.environ.get('LM_S3_URL_EXPIRE', '3600'))
+
+STORAGES = {
+    'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+    'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
+}
+
 
 # Tinymce
 TINYMCE_JS_URL = 'node_modules/tinymce/tinymce.min.js'
