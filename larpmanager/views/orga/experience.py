@@ -475,7 +475,7 @@ def orga_exp_criterions(request: HttpRequest, event_slug: str) -> HttpResponse:
     criterions = list(
         get_event_elements(context["event"].id, CriterionExp, context=context)
         .order_by("order")
-        .select_related("system")
+        .select_related("system", "per_unit")
     )
 
     px_cache = get_event_exp_cache(context["event"].id)

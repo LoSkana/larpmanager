@@ -37,7 +37,12 @@
                     </td>
                     {% if multiple_systems %}<td>{{ el.system }}</td>{% endif %}
                     <td>{{ el.get_operation_display }}</td>
-                    <td>{{ el.amount }}</td>
+                    <td>
+                        {{ el.amount }}
+                        {% if el.per_unit %}
+                            <i>({% trans "Per unit of" %} {{ el.per_unit.name }})</i>
+                        {% endif %}
+                    </td>
                     <td>
                         {% if el.cached_rels %}
                             {% for prereq_uuid, prereq_name in el.cached_rels.prerequisite_rels.list %}

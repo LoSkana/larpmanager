@@ -17376,3 +17376,25 @@ msgstr ""
 "argomenti scatenanti ('linee e veli', non possiamo promettere che non li "
 "incontrerai durante l'evento, ma faremo in modo che non facciano parte delle"
 " tue Quest principali). Lascia vuoto se non hai cose da segnalare!"
+
+msgid "Unit price"
+msgstr "Prezzo unitario"
+
+msgid "For quantity questions, price of each unit: the participant pays the quantity times this price"
+msgstr "Per le domande di quantità, prezzo di ogni unità: il partecipante paga la quantità per questo prezzo"
+
+msgid "Per unit of"
+msgstr "Per unità di"
+
+msgid "Optional - Character field of quantity type: the amount is multiplied by the number entered in it (e.g. experience points per convention day)"
+msgstr "Facoltativo - Campo del personaggio di tipo quantità: l'importo viene moltiplicato per il numero inserito (es. punti esperienza per giorno di evento)"
+
+#, python-format
+msgid "%(price)s%(currency)s per unit"
+msgstr "%(price)s%(currency)s per unità"
+
+msgid "Maximum quantity"
+msgstr "Quantità massima"
+
+msgid "Highest number that can be entered (0 = no limit)"
+msgstr "Numero massimo che può essere inserito (0 = nessun limite)"

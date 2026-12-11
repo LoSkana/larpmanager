@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import logging
 import re
+from decimal import Decimal
 from functools import cached_property
 from typing import TYPE_CHECKING, Any
 
@@ -72,6 +73,8 @@ from larpmanager.utils.registrations.questions import sanitize_ranking
 from larpmanager.utils.security.file_validation import normalize_filename
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from django.db.models import QuerySet
 
     from larpmanager.models.base import BaseModel
@@ -1124,29 +1127,13 @@ class BaseRegistrationForm(BaseModelFormRun):
                 is_field_active=is_field_active,
             )
 
-        # Handle simple text input fields
-        elif question["typ"] in [BaseQuestionType.TEXT, WritingQuestionType.CONCEPT]:
-            self.init_text(field_key, question, is_required=is_required, is_field_active=is_field_active)
-
-        # Handle multi-line text areas
-        elif question["typ"] == BaseQuestionType.PARAGRAPH:
-            self.init_paragraph(field_key, question, is_required=is_required, is_field_active=is_field_active)
-
-        # Handle rich text editor fields
-        elif question["typ"] == BaseQuestionType.EDITOR:
-            self.init_editor(field_key, question, is_required=is_required, is_field_active=is_field_active)
-
-        # Handle file upload fields
-        elif question["typ"] == WritingQuestionType.FILE:
-            self.init_file(field_key, question, is_required=is_required, is_field_active=is_field_active)
-
         # Handle ranking drag-reorder fields (options, or factions for faction preference)
         elif question["typ"] in (RegistrationQuestionType.RANKING, RegistrationQuestionType.FACTION_PREFERENCE):
             self.init_ranking(field_key, question, is_required=is_required)
 
-        # Handle Likert scale fields
-        elif question["typ"] == RegistrationQuestionType.LIKERT:
-            self.init_likert(field_key, question, is_required=is_required, is_field_active=is_field_active)
+        # Handle the field types built from the question alone (text, editor, file, quantity, Likert scale)
+        elif simple_init := self._get_simple_field_init(question["typ"]):
+            simple_init(field_key, question, is_required=is_required, is_field_active=is_field_active)
 
         # Handle special question types (custom implementations)
         else:
@@ -1157,6 +1144,18 @@ class BaseRegistrationForm(BaseModelFormRun):
             self.fields[field_key].key = field_key
 
         return field_key
+
+    def _get_simple_field_init(self, question_type: str) -> Callable | None:
+        """Return the method initializing a field of the given type from the question alone, if any."""
+        return {
+            BaseQuestionType.TEXT: self.init_text,
+            WritingQuestionType.CONCEPT: self.init_text,
+            BaseQuestionType.PARAGRAPH: self.init_paragraph,
+            BaseQuestionType.EDITOR: self.init_editor,
+            WritingQuestionType.FILE: self.init_file,
+            BaseQuestionType.QUANTITY: self.init_quantity,
+            RegistrationQuestionType.LIKERT: self.init_likert,
+        }.get(question_type)
 
     def init_special(self, question: dict, *, is_required: bool) -> str | None:
         """Initialize special form field configurations.
@@ -1389,6 +1388,44 @@ class BaseRegistrationForm(BaseModelFormRun):
         ranked_uuids = ordered_uuids[:max_rank] if max_rank else ordered_uuids
         self.initial[field_key] = ",".join(ranked_uuids)
 
+    def init_quantity(self, field_key: str, question: dict, *, is_required: bool, is_field_active: bool = True) -> None:
+        """Initialize a quantity field: a whole number from 0 to max_length (0 = no limit), stored as text answer.
+
+        A registration question with a unit price shows the price per unit, and exposes it to the fee summary.
+        """
+        max_quantity = question.get("max_length") or None
+        attrs = {"min": 0, "class": "quantity-input"}
+        if max_quantity:
+            attrs["max"] = max_quantity
+
+        unit_price = Decimal(question.get("price") or 0)
+        help_text = question["description"]
+        if unit_price:
+            attrs["data-unit-price"] = str(unit_price)
+            currency_symbol = self.params.get("currency_symbol")
+            if not currency_symbol and self.params.get("run"):
+                currency_symbol = self.params["run"].event.association.get_currency_symbol()
+            price_text = _("%(price)s%(currency)s per unit") % {
+                "price": decimal_to_str(unit_price),
+                "currency": currency_symbol or "",
+            }
+            help_text = f"{help_text} ({price_text})" if help_text else price_text
+
+        if not is_field_active:
+            attrs["readonly"] = "readonly"
+
+        self.fields[field_key] = forms.IntegerField(
+            required=is_required,
+            min_value=0,
+            max_value=max_quantity,
+            widget=forms.NumberInput(attrs=attrs),
+            label=question["name"],
+            help_text=help_text,
+        )
+
+        if question["id"] in self.answers:
+            self.initial[field_key] = self.answers[question["id"]].text
+
     def init_likert(self, field_key: str, question: dict, *, is_required: bool, is_field_active: bool = True) -> None:
         """Initialize a Likert scale field, rendered as radio choices from 1 to max_length.
 
@@ -1608,6 +1645,8 @@ class BaseRegistrationForm(BaseModelFormRun):
                 RegistrationQuestionType.LIKERT,
             ]:
                 self.save_registration_text(instance, oid, question)
+            elif question["typ"] == BaseQuestionType.QUANTITY:
+                self.save_registration_text(instance, str(oid) if oid else None, question)
             elif question["typ"] == WritingQuestionType.FILE:
                 self.save_registration_file(instance, oid, question)
             elif question["typ"] in (RegistrationQuestionType.RANKING, RegistrationQuestionType.FACTION_PREFERENCE):

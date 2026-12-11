@@ -86,6 +86,10 @@ window.addEventListener('DOMContentLoaded', function() {
             label: '{% filter escapejs %}{% trans "Scale" %}{% endfilter %}',
             help: '{% filter escapejs %}{% trans "Maximum value of the scale, starting from 1 (0 = default 5)" %}{% endfilter %}'
         },
+        "n": {
+            label: '{% filter escapejs %}{% trans "Maximum quantity" %}{% endfilter %}',
+            help: '{% filter escapejs %}{% trans "Highest number that can be entered (0 = no limit)" %}{% endfilter %}'
+        },
         "r": {
             label: '{% filter escapejs %}{% trans "Options to rank" %}{% endfilter %}',
             help: '{% filter escapejs %}{% trans "Number of options to put in order of preference (0 = all)" %}{% endfilter %}'
@@ -126,12 +130,15 @@ window.addEventListener('DOMContentLoaded', function() {
         }
 
         // Max length field visibility, with label and help text matching its meaning for the type
-        const maxLengtheable = ["m", "t", "p", "e", "l", "r", "name", "teaser", "text", "title", "additional_tickets"];
+        const maxLengtheable = ["m", "t", "p", "e", "n", "l", "r", "name", "teaser", "text", "title", "additional_tickets"];
         $('#id_max_length_tr').toggle(maxLengtheable.includes(selectedValue));
         updateMaxLengthMeaning(selectedValue);
 
+        // Unit price only for quantity questions
+        $('#id_price_tr').toggle(selectedValue === "n");
+
         // Printable and visibility fields
-        if (["s", "m", "t", "p", "e", "l", "r", "c", "title", "file"].includes(selectedValue)) {
+        if (["s", "m", "t", "p", "e", "n", "l", "r", "c", "title", "file"].includes(selectedValue)) {
             $('#id_printable_tr').fadeIn(speed);
             $('#id_visibility_tr').fadeIn(speed);
         } else {
@@ -140,7 +147,7 @@ window.addEventListener('DOMContentLoaded', function() {
         }
 
         // Requirements gate only the questions rendered with their own field key
-        $('#id_requirements_tr').toggle(["s", "m", "t", "p", "e", "l", "r", "file"].includes(selectedValue));
+        $('#id_requirements_tr').toggle(["s", "m", "t", "p", "e", "n", "l", "r", "file"].includes(selectedValue));
 
         // Hide visibility for specific types
         if (["name", "teaser", "text", "faction"].includes(selectedValue)) {

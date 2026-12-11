@@ -1397,6 +1397,10 @@ class OrgaRegistrationQuestionForm(BaseModelForm):
 
         self.configure_field_event("factions", self.params["event"])
 
+        # The unit price is only asked for quantity questions
+        if "price" in self.fields:
+            self.fields["price"].required = False
+
         self._init_type()
 
         if self.instance.pk and self.instance.typ and len(self.instance.typ) > 1:
@@ -1521,6 +1525,8 @@ class OrgaRegistrationQuestionForm(BaseModelForm):
     def save(self, commit: bool = True) -> RegistrationQuestion:  # noqa: FBT001, FBT002
         """Save the instance, enforcing OPTIONAL status and clearing M2M for system types."""
         instance = super().save(commit=False)
+        if instance.price is None:
+            instance.price = 0
         if not instance.pk and "registration_typ" in self.params:
             instance.applicable = self.params["registration_typ"]
         if len(instance.typ) > 1 and instance.typ != RegistrationQuestionType.TICKET:

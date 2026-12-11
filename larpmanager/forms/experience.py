@@ -32,6 +32,7 @@ from larpmanager.forms.utils import (
     ComputedFieldS2Widget,
     EventWritingOptionS2WidgetMulti,
     FactionS2WidgetMulti,
+    QuantityFieldS2Widget,
     SystemExpS2Widget,
     WritingTinyMCE,
 )
@@ -334,6 +335,7 @@ class OrgaCriterionExpForm(ExpBaseForm):
             "prerequisites": AbilityS2WidgetMulti,
             "requirements": EventWritingOptionS2WidgetMulti,
             "factions": FactionS2WidgetMulti,
+            "per_unit": QuantityFieldS2Widget,
         }
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
@@ -349,7 +351,7 @@ class OrgaCriterionExpForm(ExpBaseForm):
         elif "system" in self.fields:
             self.configure_field_event("system", event)
 
-        for field in ["prerequisites", "requirements", "factions"]:
+        for field in ["prerequisites", "requirements", "factions", "per_unit"]:
             self.configure_field_event(field, event)
 
     def clean(self) -> dict:
