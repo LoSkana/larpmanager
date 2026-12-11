@@ -120,6 +120,7 @@ from larpmanager.utils.services.easyverein_invoice import (
     get_invoice_pdf,
     refresh_registration_payments,
     sync_registration_invoice,
+    waits_for_profile,
 )
 from larpmanager.utils.users.fiscal_code import calculate_fiscal_code
 
@@ -451,6 +452,11 @@ def _easyverein_payment_page(request: HttpRequest, context: dict, registration: 
     context["easyverein_invoice"] = get_invoice_display(registration)
     if not context["easyverein_invoice"]:
         return None
+    if context["easyverein_invoice"]["pending"] and waits_for_profile(
+        registration.member_id, context["association_id"]
+    ):
+        messages.success(request, _("To receive the invoice, please fill in your personal profile."))
+        return redirect("profile")
     # Issue the missing invoice (e.g. after a failed sync) once, not on every automatic reload
     if context["easyverein_invoice"]["pending"] and "invoice_wait" not in request.GET:
         sync_registration_invoice(registration.id)
