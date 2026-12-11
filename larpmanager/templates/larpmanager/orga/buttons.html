@@ -37,7 +37,12 @@
                         {% if el.icon %}<i class="{{ el.icon }}"></i>{% endif %}
                     </td>
                     <td>{{ el.tooltip }}</td>
-                    <td>{{ el.link }}</td>
+                    <td>
+                        {{ el.link }}
+                        {% if el.new_tab %}
+                            <i class="fa-solid fa-up-right-from-square" qtip="{% trans "Open in new tab" %}"></i>
+                        {% endif %}
+                    </td>
                     <td>
                         <a href="{% url 'orga_buttons_delete' run.get_slug el.uuid %}"
                            qtip="{% trans "Delete" %}"

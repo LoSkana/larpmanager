@@ -443,6 +443,12 @@ class EventButton(UuidMixin, OrderMixin, BaseConceptModel):
 
     icon = models.CharField(max_length=50, blank=True, default="")
 
+    new_tab = models.BooleanField(
+        default=False,
+        verbose_name=_("Open in new tab"),
+        help_text=_("If checked, the link opens in a new browser tab"),
+    )
+
     class Meta:
         indexes: ClassVar[list] = [models.Index(fields=["number", "event"])]
         constraints: ClassVar[list] = [

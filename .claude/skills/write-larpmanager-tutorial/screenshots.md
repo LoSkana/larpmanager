@@ -115,7 +115,7 @@ No screenshots of its own: the features image is `040_advanced-features_01.webp`
 |---|---|---|
 | 1 | `event/manage/appearance/` | Theme, cover image, custom title font |
 | 2 | `event/manage/texts/` > New | Text form with Type "Character sheet intro" |
-| 3 | `event/manage/buttons/` > New | Navigation form: Name, Tooltip, Link, Icon |
+| 3 | `event/manage/buttons/` > New | Navigation form: Name, Tooltip, Link, Icon, Open in new tab |
 | 4 | Player, event page | Event sidebar with the custom navigation entry |
 | 5 | `event/manage/config/gallery/` | Gallery section: Require login/registration, Hide unassigned characters/participants |
 
