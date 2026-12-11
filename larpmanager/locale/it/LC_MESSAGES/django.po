@@ -17858,3 +17858,36 @@ msgstr ""
 "argomenti scatenanti ('linee e veli', non possiamo promettere che non li "
 "incontrerai durante l'evento, ma faremo in modo che non facciano parte delle"
 " tue Quest principali). Lascia vuoto se non hai cose da segnalare!"
+
+msgid "Server"
+msgstr "Server"
+
+msgid "Address of the Mattermost server, for example https://chat.example.org"
+msgstr "Indirizzo del server Mattermost, ad esempio https://chat.example.org"
+
+msgid "Access token"
+msgstr "Token di accesso"
+
+msgid "Personal access token of a Mattermost account allowed to add users to teams and channels and to invite by email. It is stored encrypted; leave empty to keep the current one."
+msgstr "Token di accesso personale di un account Mattermost autorizzato ad aggiungere utenti a team e canali e a invitarli via email. Viene salvato cifrato; lascia vuoto per mantenere quello attuale."
+
+msgid "Team"
+msgstr "Team"
+
+msgid "Name of the Mattermost team (as in its address) that participants with a confirmed registration join. The channels are set in each ticket."
+msgstr "Nome del team Mattermost (come nel suo indirizzo) a cui si uniscono i partecipanti con iscrizione confermata. I canali si impostano in ogni biglietto."
+
+msgid "Mattermost channels"
+msgstr "Canali Mattermost"
+
+msgid "Names of the channels (as in their address) of the event team that participants with this ticket join, separated by commas"
+msgstr "Nomi dei canali (come nel loro indirizzo) del team dell'evento a cui si uniscono i partecipanti con questo biglietto, separati da virgole"
+
+msgid "Mattermost"
+msgstr "Mattermost"
+
+msgid "Participants with a confirmed registration automatically join the Mattermost team of the event and the channels of their ticket, or are invited by email if they have no account yet"
+msgstr "I partecipanti con iscrizione confermata entrano automaticamente nel team Mattermost dell'evento e nei canali del loro biglietto, o vengono invitati via email se non hanno ancora un account"
+
+msgid "Now you can configure the Mattermost server and access token, then the team in each event and the channels in each ticket"
+msgstr "Ora puoi configurare il server Mattermost e il token di accesso, poi il team in ogni evento e i canali in ogni biglietto"

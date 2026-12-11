@@ -27,7 +27,7 @@ from django.core.exceptions import ObjectDoesNotExist, ValidationError
 from django.utils.translation import gettext_lazy as _
 
 from larpmanager.accounting.registration import get_date_surcharge
-from larpmanager.cache.config import get_association_config, get_event_config
+from larpmanager.cache.config import get_association_config, get_event_config, save_single_config
 from larpmanager.cache.feature import get_event_features
 from larpmanager.cache.question import get_cached_registration_questions, skip_registration_question
 from larpmanager.cache.registration_counts import get_registration_counts
@@ -82,6 +82,7 @@ from larpmanager.models.writing import Character, Faction, get_event_elements
 from larpmanager.utils.core.common import get_time_diff_today
 from larpmanager.utils.registrations.characters import get_character_full_options, get_character_full_options_warning
 from larpmanager.utils.registrations.signals import get_reduced_available_count
+from larpmanager.utils.services.mattermost import parse_channels, ticket_channels_config
 
 if TYPE_CHECKING:
     from django.db.models import QuerySet
@@ -1275,6 +1276,34 @@ class OrgaRegistrationTicketForm(BaseModelForm):
         # Remove sold count field if the event does not show sold tickets
         if not get_event_config(self.params["event"].id, "ticket_sold", context=self.params):
             self.delete_field("show_sold")
+
+        if "mattermost" in self.params["features"]:
+            self._init_mattermost_channels()
+
+    def _init_mattermost_channels(self) -> None:
+        """Add the list of Mattermost channels joined by participants with this ticket."""
+        self.fields["mattermost_channels"] = forms.CharField(
+            label=_("Mattermost channels"),
+            help_text=_(
+                "Names of the channels (as in their address) of the event team that participants with this "
+                "ticket join, separated by commas"
+            ),
+            required=False,
+        )
+        if self.instance.pk:
+            self.initial["mattermost_channels"] = get_event_config(
+                self.params["event"].id,
+                ticket_channels_config(self.instance.uuid),
+                context=self.params,
+            )
+
+    def save(self, commit: bool = True) -> RegistrationTicket:  # noqa: FBT001, FBT002
+        """Save the ticket and its Mattermost channels."""
+        instance = super().save(commit=commit)
+        if "mattermost_channels" in self.fields and instance.pk:
+            channels = ", ".join(parse_channels(self.cleaned_data.get("mattermost_channels")))
+            save_single_config(self.params["event"], ticket_channels_config(instance.uuid), channels)
+        return instance
 
     def _init_tier_help_text(self, tiers: list[tuple[str, str]]) -> None:
         """Describe each available ticket tier in the tier field help text."""

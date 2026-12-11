@@ -397,6 +397,7 @@ class OrgaConfigForm(ConfigForm):
         # 6. Email and communications
         self.set_config_email()
         self.set_config_custom_mail()
+        self.set_config_mattermost()
 
         # 7. Ensemble
         self.set_config_ensemble()
@@ -447,6 +448,20 @@ class OrgaConfigForm(ConfigForm):
             "If enabled, does not send a notification to the participant when a character is assigned.",
         )
         self.add_configs("mail_character", ConfigType.BOOL, disable_assignment_label, disable_assignment_help_text)
+
+    def set_config_mattermost(self) -> None:
+        """Configure the Mattermost team of the event."""
+        if "mattermost" not in self.params.get("features"):
+            return
+
+        self.set_section("mattermost", "Mattermost")
+
+        field_label = _("Team")
+        field_help_text = _(
+            "Name of the Mattermost team (as in its address) that participants with a confirmed "
+            "registration join. The channels are set in each ticket."
+        )
+        self.add_configs("mattermost_team", ConfigType.CHAR, field_label, field_help_text)
 
     def set_config_custom_mail(self) -> None:
         """Configure custom mail server settings."""

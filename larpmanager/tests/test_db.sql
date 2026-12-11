@@ -5411,6 +5411,7 @@ INSERT INTO public.larpmanager_feature VALUES (124, NULL, false, '2025-01-01 00:
 INSERT INTO public.larpmanager_feature VALUES (125, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Experience Calls', 'Pseudo-feature activated by exp_calls configuration', 'exp_calls', 0, false, '', true, 3, '', '', true);
 INSERT INTO public.larpmanager_feature VALUES (126, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Experience Exclusive groups', 'Pseudo-feature activated by exp_exclusives configuration', 'exp_exclusives', 0, false, '', true, 3, '', '', true);
 INSERT INTO public.larpmanager_feature VALUES (127, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Exe Membership', '', 'exe_membership', 9999, true, '', true, 7, NULL, NULL, false);
+INSERT INTO public.larpmanager_feature VALUES (128, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Mattermost', 'Participants with a confirmed registration automatically join the Mattermost team of the event and the channels of their ticket, or are invited by email if they have no account yet', 'mattermost', 93, true, '', false, 3, 'config/mattermost', 'Now you can configure the Mattermost server and access token, then the team in each event and the channels in each ticket', false);
 
 INSERT INTO public.larpmanager_feature_dependencies VALUES (1, 1, 75);
 INSERT INTO public.larpmanager_feature_dependencies VALUES (2, 9, 75);
@@ -8470,7 +8471,7 @@ SELECT pg_catalog.setval('public.larpmanager_faction_id_seq', 1, false);
 
 SELECT pg_catalog.setval('public.larpmanager_feature_dependencies_id_seq', 17, true);
 
-SELECT pg_catalog.setval('public.larpmanager_feature_id_seq', 127, true);
+SELECT pg_catalog.setval('public.larpmanager_feature_id_seq', 128, true);
 
 SELECT pg_catalog.setval('public.larpmanager_featuremodule_id_seq', 10, true);
 

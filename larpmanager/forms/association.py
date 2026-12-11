@@ -56,6 +56,7 @@ from larpmanager.models.association import (
 from larpmanager.models.member import Member
 from larpmanager.utils.larpmanager.versions import VERSIONS
 from larpmanager.utils.publication.radar import is_radar_available
+from larpmanager.utils.services.mattermost import MATTERMOST_TOKEN_CONFIG, encrypt_mattermost_token
 
 RESERVED_SUBDOMAINS = frozenset({"admin", "api", "ftp", "mail", "smtp", "staging", "www"})
 NAME_WITHOUT_ALPHANUMERIC_ERROR = _("The name must contain letters or numbers")
@@ -429,6 +430,21 @@ class ExeConfigForm(ConfigForm):
         super().__init__(*args, **kwargs)
         self.prevent_canc = True
 
+        # The access token is never shown back: an empty field keeps the stored one
+        if MATTERMOST_TOKEN_CONFIG in self.fields:
+            self.fields[MATTERMOST_TOKEN_CONFIG].widget = forms.PasswordInput(render_value=False)
+            self.fields[MATTERMOST_TOKEN_CONFIG].initial = ""
+            self.initial[MATTERMOST_TOKEN_CONFIG] = ""
+
+    def _get_custom_field(self, field_definition: dict, result_dict: dict) -> None:
+        """Store the Mattermost access token encrypted, keep the stored one if left empty."""
+        if field_definition["key"] != MATTERMOST_TOKEN_CONFIG:
+            super()._get_custom_field(field_definition, result_dict)
+            return
+        token = (self.cleaned_data.get(MATTERMOST_TOKEN_CONFIG) or "").strip()
+        if token:
+            result_dict[MATTERMOST_TOKEN_CONFIG] = encrypt_mattermost_token(self.instance.id, token)
+
     def set_configs(self) -> None:
         """Configure association-level settings."""
         # 1. Appearance
@@ -450,6 +466,7 @@ class ExeConfigForm(ConfigForm):
         # 5. Email and communications
         self.set_config_email()
         self.set_config_integration()
+        self.set_config_mattermost()
         self.set_config_publisher()
 
     def set_config_interface(self) -> None:
@@ -963,6 +980,24 @@ class ExeConfigForm(ConfigForm):
         field_label = _("Algorithm")
         field_help_text = _("Signing algorithm for the JWT token (default: HS256).")
         self.add_configs("app_integration_algorithm", ConfigType.CHAR, field_label, field_help_text)
+
+    def set_config_mattermost(self) -> None:
+        """Configure the Mattermost server and access token."""
+        if "mattermost" not in self.params["features"]:
+            return
+
+        self.set_section("mattermost", "Mattermost")
+
+        field_label = _("Server")
+        field_help_text = _("Address of the Mattermost server, for example https://chat.example.org")
+        self.add_configs("mattermost_url", ConfigType.CHAR, field_label, field_help_text)
+
+        field_label = _("Access token")
+        field_help_text = _(
+            "Personal access token of a Mattermost account allowed to add users to teams and channels "
+            "and to invite by email. It is stored encrypted; leave empty to keep the current one."
+        )
+        self.add_configs(MATTERMOST_TOKEN_CONFIG, ConfigType.CHAR, field_label, field_help_text)
 
     def set_config_receipts(self) -> None:
         """Configure APS non-fiscal receipt header fields."""
