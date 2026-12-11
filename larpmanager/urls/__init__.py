@@ -27,6 +27,7 @@ from django.conf.urls.static import static
 from django.urls import path
 
 from larpmanager.utils.publication.api import published_events
+from larpmanager.views.media import media_file
 from larpmanager.views.user import event as views_ue
 
 from .event import urlpatterns as event_urls
@@ -41,14 +42,18 @@ static_urls = static(
     document_root=conf_settings.MEDIA_ROOT,
 )
 
+# Media on S3: /media/ is answered by Django (local file or redirect to the bucket)
+if conf_settings.LM_S3_BUCKET:
+    static_urls = [path(f"{conf_settings.MEDIA_URL.strip('/')}/<path:name>", media_file, name="media_file")]
+
 urlpatterns = (
-    sitemap_urls
+    static_urls
+    + sitemap_urls
     + user_urls
     + exe_urls
     + lm_urls
     + event_urls
     + orga_urls
-    + static_urls
     + [
         path(
             "api/v1/published-events/",

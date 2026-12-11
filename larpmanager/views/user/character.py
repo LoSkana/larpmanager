@@ -24,11 +24,9 @@ import ast
 import json
 import logging
 import time
-from pathlib import Path
 from typing import TYPE_CHECKING, Any
 from uuid import uuid4
 
-from django.conf import settings as conf_settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ObjectDoesNotExist
@@ -41,7 +39,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
-from PIL import Image, UnidentifiedImageError
+from PIL import UnidentifiedImageError
 
 from larpmanager.cache.character import clear_event_cache_all_runs, get_event_cache_all, update_event_cache_all
 from larpmanager.cache.config import get_event_config, save_single_config
@@ -78,8 +76,9 @@ from larpmanager.utils.edit.autosave import (
     set_auto_save,
 )
 from larpmanager.utils.edit.backend import user_edit
+from larpmanager.utils.io.media import organization_path
 from larpmanager.utils.io.pdf import has_pdf_customization
-from larpmanager.utils.io.upload import normalize_profile_image
+from larpmanager.utils.io.upload import normalize_profile_image, rotate_stored_image
 from larpmanager.utils.registrations.characters import (
     check_assign_character,
     check_character_maximum,
@@ -673,7 +672,7 @@ def character_profile_upload(request: HttpRequest, event_slug: str, character_uu
         logger.exception("Failed to normalize character profile image")
         return JsonResponse({"res": "ko"})
 
-    n_path = f"registration/{rgr.pk}_{uuid4().hex}.jpg"
+    n_path = organization_path(f"registration/{rgr.pk}_{uuid4().hex}.jpg", rgr)
     path = default_storage.save(n_path, ContentFile(img_data))
 
     with transaction.atomic():
@@ -721,16 +720,9 @@ def character_profile_rotate(
     if not path:
         return JsonResponse({"res": "ko"})
 
-    # Open and rotate the image based on direction parameter
-    path = str(Path(conf_settings.MEDIA_ROOT) / path)
+    # Rotate the stored image into a new file
     try:
-        with Image.open(path) as im:
-            out = im.rotate(90) if rotation_angle == 1 else im.rotate(-90)
-
-            # Generate unique filename and save rotated image
-            ext = path.split(".")[-1]
-            n_path = f"{Path(path).parent}/{rgr.pk}_{uuid4().hex}.{ext}"
-            out.save(n_path)
+        n_path = rotate_stored_image(path, rotation_angle, rgr.pk)
 
         # Update database with new image path atomically
         with transaction.atomic():

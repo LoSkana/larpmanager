@@ -45,6 +45,7 @@ from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
 from larpmanager.cache.basic import get_run_basic_cache
+from larpmanager.utils.io.media import move_stored_file, organization_path, s3_enabled, strip_organization_prefix
 from larpmanager.utils.security import normalize_filename
 
 if TYPE_CHECKING:
@@ -239,8 +240,8 @@ class UploadToPathAndRename:
         if hasattr(instance, "album") and instance.album:
             path = str(Path(path) / instance.album.slug)
 
-        # Construct final file path
-        new_fn = str(Path(path) / filename)
+        # Construct final file path, below the organization when media are on S3
+        new_fn = organization_path(str(Path(path) / filename), instance)
 
         # Handle backup of existing files for updates
         if instance.pk:
@@ -268,6 +269,10 @@ class UploadToPathAndRename:
         if not previous_values:
             return
 
+        if s3_enabled():
+            self._backup_stored_files(instance, previous_values)
+            return
+
         media_root = Path(conf_settings.MEDIA_ROOT)
         for previous_name in previous_values:
             if not previous_name:
@@ -282,6 +287,20 @@ class UploadToPathAndRename:
             bkp.mkdir(mode=0o770, parents=True, exist_ok=True)
             bkp_fn = bkp / f"{instance.pk}_{timezone.now()}{current_fn.suffix.lower()}"
             current_fn.rename(bkp_fn)
+
+    @staticmethod
+    def _backup_stored_files(instance: Any, previous_names: Any) -> None:
+        """Move the previous files of the instance to "<organization>/bkp/" on S3."""
+        for previous_name in previous_names:
+            if not previous_name:
+                continue
+            relative_parent = Path(strip_organization_prefix(previous_name, instance)).parent
+            suffix = Path(previous_name).suffix.lower()
+            bkp_name = organization_path(
+                str(Path("bkp") / relative_parent / f"{instance.pk}_{timezone.now():%Y%m%d%H%M%S%f}{suffix}"),
+                instance,
+            )
+            move_stored_file(previous_name, bkp_name)
 
 
 def _key_id(fernet_key: bytes) -> str:

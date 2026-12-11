@@ -66,7 +66,12 @@ from larpmanager.utils.io.upload.forms import (
     _questions_load,
     form_load,
 )
-from larpmanager.utils.io.upload.images import cover_load, get_csv_upload_tmp, normalize_profile_image
+from larpmanager.utils.io.upload.images import (
+    cover_load,
+    get_csv_upload_tmp,
+    normalize_profile_image,
+    rotate_stored_image,
+)
 from larpmanager.utils.io.upload.parsing import (
     _get_row_name,
     _get_row_number,
@@ -209,6 +214,7 @@ __all__ = [
     "modifiers_load",
     "normalize_profile_image",
     "registrations_load",
+    "rotate_stored_image",
     "rules_load",
     "save_log",
     "tickets_load",

@@ -22,7 +22,6 @@ from __future__ import annotations
 import re
 import secrets
 import uuid
-from pathlib import Path
 from typing import TYPE_CHECKING, Any
 from urllib.parse import urlsplit, urlunsplit
 
@@ -52,6 +51,7 @@ from larpmanager.models.association import AssociationTextType
 from larpmanager.utils.auth.sso import SESSION_TOKEN_TTL, pop_pending_next_url, safe_local_url, session_token_key
 from larpmanager.utils.core.base import get_context
 from larpmanager.utils.core.common import welcome_user
+from larpmanager.utils.io.media import organization_path, stored_size
 from larpmanager.utils.larpmanager.versions import LATEST_AVAILABLE_VERSION
 from larpmanager.utils.services.miscellanea import check_centauri
 from larpmanager.views.larpmanager import lm_home
@@ -287,15 +287,13 @@ def upload_media(request: HttpRequest) -> JsonResponse:
 
     # Check total storage limit for user (skip for superusers)
     if not is_superuser:
-        user_dir = Path(settings.MEDIA_ROOT) / "tinymce_uploads" / str(request.association["id"]) / str(user_id)
-        if user_dir.exists():
-            total_size = sum(f.stat().st_size for f in user_dir.rglob("*") if f.is_file())
-            if total_size + file.size > settings.UPLOAD_MAX_STORAGE_PER_USER:
-                max_storage_mb = settings.UPLOAD_MAX_STORAGE_PER_USER / (1024 * 1024)
-                return JsonResponse(
-                    {"error": f"Storage limit exceeded. Maximum {max_storage_mb}MB total storage per user."},
-                    status=400,
-                )
+        user_dir = tinymce_upload_dir(request.association, user_id)
+        if stored_size(user_dir) + file.size > settings.UPLOAD_MAX_STORAGE_PER_USER:
+            max_storage_mb = settings.UPLOAD_MAX_STORAGE_PER_USER / (1024 * 1024)
+            return JsonResponse(
+                {"error": f"Storage limit exceeded. Maximum {max_storage_mb}MB total storage per user."},
+                status=400,
+            )
 
     # Extract file extension
     file_ext = file.name[file.name.rfind(".") :].lower() if "." in file.name else ""
@@ -310,9 +308,16 @@ def upload_media(request: HttpRequest) -> JsonResponse:
     filename = f"{timestamp}_{uuid.uuid4().hex}{file_ext}"
 
     # Save file to association and user-specific directory
-    path = default_storage.save(f"tinymce_uploads/{request.association['id']}/{user_id}/{filename}", file)
+    path = default_storage.save(f"{tinymce_upload_dir(request.association, user_id)}/{filename}", file)
 
     return JsonResponse({"location": default_storage.url(path)})
+
+
+def tinymce_upload_dir(association: dict, user_id: int) -> str:
+    """Return the storage directory of the editor uploads of a user in an organization."""
+    return organization_path(
+        f"tinymce_uploads/{association['id']}/{user_id}", association_slug=association.get("slug") or ""
+    )
 
 
 # Member-config keys are UI flags (slug-shaped); constrain to a safe charset/length

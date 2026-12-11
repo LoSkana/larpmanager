@@ -361,7 +361,7 @@ class Event(UuidMixin, BaseModel):
     def download_sheet_template(self) -> str:
         """Download the sheet template file."""
         # noinspection PyUnresolvedReferences
-        return download(self.sheet_template.path)
+        return download(self.sheet_template.url)
 
     def get_config(self, name: str, *, bypass_cache: bool = False) -> Any:
         """Get configuration value for this event."""

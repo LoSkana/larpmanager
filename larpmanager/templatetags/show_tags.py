@@ -44,6 +44,7 @@ from larpmanager.models.writing import Character, FactionType, get_event_element
 from larpmanager.utils.auth.sso import get_auth_next_url
 from larpmanager.utils.core.common import clean_html, html_clean
 from larpmanager.utils.core.headers import get_url
+from larpmanager.utils.io.media import skin_css_storage
 from larpmanager.utils.io.pdf import get_trait_character
 from larpmanager.utils.larpmanager.versions import VERSIONS
 from larpmanager.utils.services.association import get_hint_for_slug
@@ -1014,6 +1015,13 @@ def remove(value: Any, args: Any) -> Any:
     args = args.replace("_", " ")
     txt = re.sub(re.escape(args), "", value, flags=re.IGNORECASE)
     return txt.strip()
+
+
+@register.simple_tag
+def skin_css_url(*parts: Any) -> str:
+    """Return the URL of a generated skin CSS file, named "css/<parts joined by _>.css" (always local)."""
+    name = "_".join(str(part) for part in parts)
+    return skin_css_storage.url(f"css/{name}.css")
 
 
 @register.filter
