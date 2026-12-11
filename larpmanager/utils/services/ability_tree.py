@@ -216,8 +216,8 @@ def _lock_reason(
 ) -> str:
     """Return why the abilities to buy cannot all be obtained, or an empty string if they can."""
     reason = ""
-    # A hidden prerequisite or a cycle makes the ability unreachable
-    if any(pid not in abilities or pid in limits["cycle"] for pid in path_ids):
+    # A hidden prerequisite, a cycle or an ability without type (not purchasable) makes the ability unreachable
+    if any(pid not in abilities or pid in limits["cycle"] or abilities[pid].typ_id is None for pid in path_ids):
         reason = LOCK_UNAVAILABLE
     elif any(pid in limits["blocked"] for pid in path_ids) or any(
         len(exclusive["abilities"] & (owned_ids | path_ids)) > exclusive["max"] for exclusive in limits["exclusives"]
@@ -234,13 +234,15 @@ def _lock_reason(
     return reason
 
 
-def _path_cost(path_ids: set[int], abilities: dict[int, AbilityExp]) -> dict[str, int]:
-    """Return the total cost of the abilities to buy, by system name."""
-    cost_by_system: dict[str, int] = defaultdict(int)
+def _path_cost(path_ids: set[int], abilities: dict[int, AbilityExp]) -> list[list]:
+    """Return the total cost of the abilities to buy, as (system name, cost) pairs, one per system."""
+    names_by_system: dict[int, str] = {}
+    cost_by_system: dict[int, int] = defaultdict(int)
     for pid in path_ids:
         if pid in abilities:
-            cost_by_system[abilities[pid].system.name] += abilities[pid].cost
-    return dict(cost_by_system)
+            names_by_system[abilities[pid].system_id] = abilities[pid].system.name
+            cost_by_system[abilities[pid].system_id] += abilities[pid].cost
+    return [[names_by_system[system_id], cost] for system_id, cost in cost_by_system.items()]
 
 
 def _ability_node(ability: AbilityExp) -> dict[str, Any]:

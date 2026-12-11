@@ -96,8 +96,8 @@ window.addEventListener('DOMContentLoaded', function() {
     }
 
     function formatCost(costBySystem) {
-        return Object.keys(costBySystem).map(function(system) {
-            return costBySystem[system] + ' ' + expName + (multipleSystems ? ' [' + system + ']' : '');
+        return costBySystem.map(function(pair) {
+            return pair[1] + ' ' + expName + (multipleSystems ? ' [' + pair[0] + ']' : '');
         }).join(', ');
     }
 
@@ -328,7 +328,12 @@ window.addEventListener('DOMContentLoaded', function() {
         panelRow($panel, labels.unlocks, namesOf(node.children));
         if (mode === 'orga') panelRow($panel, labels.requirements, node.requirements);
         if (node.creation_only) $panel.append($('<p class="ability-tree-panel-reason">').text(labels.creationOnly));
-        if (node.descr) $panel.append($('<div class="ability-tree-panel-descr">').html(node.descr));
+        if (node.descr) {
+            const $descr = $('<div class="ability-tree-panel-descr">').html(node.descr);
+            // Calls tooltips, available where the character abilities script is loaded
+            if (typeof wrapCalls === 'function') wrapCalls($descr[0]);
+            $panel.append($descr);
+        }
 
         if (mode === 'character' && node.state === 'available' && $buyForm.length) {
             $buyForm.find('input[name="ability_type"]').val(node.type);

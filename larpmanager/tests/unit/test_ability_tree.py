@@ -26,7 +26,7 @@ import pytest
 
 from larpmanager.models.base import Feature
 from larpmanager.models.event import EventConfig
-from larpmanager.models.experience import AbilityExp, ExclusiveExp, SystemExp
+from larpmanager.models.experience import AbilityExp, AbilityTypeExp, ExclusiveExp, SystemExp
 from larpmanager.models.form import (
     BaseQuestionType,
     QuestionApplicable,
@@ -48,6 +48,7 @@ class TestAbilityTree(BaseTestCase):
         self.event = self.get_event()
         self.event.features.add(self._feature("experience"))
         self.system = self.get_system_exp(self.event)
+        self.typ = AbilityTypeExp.objects.create(event=self.event, number=1, name="Skills")
         self.character_obj = self.character(event=self.event)
 
     @staticmethod
@@ -61,6 +62,7 @@ class TestAbilityTree(BaseTestCase):
     def _ability(self, name: str, cost: int = 1, prereqs: tuple = (), **kwargs: Any) -> AbilityExp:
         number = AbilityExp.objects.filter(event=self.event).count() + 1
         kwargs.setdefault("system", self.system)
+        kwargs.setdefault("typ", self.typ)
         ability = AbilityExp.objects.create(event=self.event, name=name, number=number, cost=cost, **kwargs)
         ability.prerequisites.set(prereqs)
         return ability
@@ -85,11 +87,22 @@ class TestAbilityTree(BaseTestCase):
 
         self.assertEqual(nodes["Medicine"]["state"], "available")
         self.assertEqual(nodes["Advanced Medicine"]["state"], "reachable")
-        self.assertEqual(nodes["Advanced Medicine"]["path_cost"], {"XP": 5})
+        self.assertEqual(nodes["Advanced Medicine"]["path_cost"], [["XP", 5]])
         gallstones = nodes["Summon Gallstones"]
         self.assertEqual(gallstones["state"], "reachable")
-        self.assertEqual(gallstones["path_cost"], {"XP": 14})
+        self.assertEqual(gallstones["path_cost"], [["XP", 14]])
         self.assertEqual(gallstones["missing"], ["Advanced Medicine", "Magic (journeyman)", "Medicine"])
+
+    def test_ability_without_type_is_locked(self) -> None:
+        """An ability without type cannot be bought, so it and the abilities requiring it are locked"""
+        base = self._ability("Untyped", 1, typ=None)
+        self._ability("Follow up", 1, prereqs=(base,))
+        nodes = self._tree(10)
+
+        self.assertEqual(nodes["Untyped"]["state"], "locked")
+        self.assertEqual(nodes["Untyped"]["reason"], "unavailable")
+        self.assertEqual(nodes["Follow up"]["state"], "locked")
+        self.assertEqual(nodes["Follow up"]["reason"], "unavailable")
 
     def test_path_too_expensive_is_locked(self) -> None:
         """An ability whose path costs more than the available experience is locked"""
@@ -132,7 +145,7 @@ class TestAbilityTree(BaseTestCase):
 
         nodes = self._tree({self.system.id: 3, karma.id: 4})
         self.assertEqual(nodes["Blessing"]["state"], "reachable")
-        self.assertEqual(nodes["Blessing"]["path_cost"], {"XP": 3, "Karma": 4})
+        self.assertCountEqual(nodes["Blessing"]["path_cost"], [["XP", 3], ["Karma", 4]])
 
         nodes = self._tree({self.system.id: 2, karma.id: 10})
         self.assertEqual(nodes["Blessing"]["state"], "locked")

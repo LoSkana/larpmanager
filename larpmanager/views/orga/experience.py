@@ -289,6 +289,7 @@ def orga_exp_abilities(request: HttpRequest, event_slug: str) -> HttpResponse:
 def orga_exp_abilities_tree(request: HttpRequest, event_slug: str) -> HttpResponse:
     """Display the event abilities as a tree of prerequisites, flagging cycles."""
     context = check_event_context(request, event_slug, "orga_exp_abilities")
+    context["exp_name"] = get_event_config(context["event"].id, "exp_name", context=context)
     context["multiple_systems"] = has_multiple_exp_systems(context["event"].id)
     context["ability_tree"] = build_event_ability_tree(context["event"].id)
     return render(request, "larpmanager/orga/experience/abilities_tree.html", context)
