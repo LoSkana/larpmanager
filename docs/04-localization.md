@@ -373,6 +373,8 @@ Defined in `AssociationTextType` enum in `larpmanager/models/association.py`:
 - `RECEIPT` - Receipt content for payments
 - `SIGNATURE` - Signature added to all emails sent
 - `PRIVACY` - Privacy policy page content
+- `LOGIN` - Content added at the top of the login page
+- `ACCOUNT_SIGNUP` - Content added at the top of the page to create a new account
 
 **Reminder types (require "remind" feature):**
 - `REMINDER_MEMBERSHIP` - Email reminding participants to fill membership request

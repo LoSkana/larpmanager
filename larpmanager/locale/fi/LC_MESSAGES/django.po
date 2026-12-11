@@ -1524,6 +1524,9 @@ msgstr "lataa"
 msgid "factions"
 msgstr "ryhmittymät"
 
+msgid "password"
+msgstr "salasana"
+
 msgid "payments"
 msgstr "maksut"
 
@@ -1982,6 +1985,9 @@ msgstr "Linkin väri"
 
 msgid "Loading..."
 msgstr "Ladataan..."
+
+msgid "Login page"
+msgstr "Kirjautumissivu"
 
 msgid "Matchmaker"
 msgstr "Matchmaker"
@@ -4739,6 +4745,9 @@ msgstr "--- EI MÄÄRITETTY ---"
 msgid "Ability type missing"
 msgstr "Taidon tyyppi puuttuu"
 
+msgid "Account sign up page"
+msgstr "Tilin rekisteröintisivu"
+
 msgid "Accounting - History"
 msgstr "Kirjanpito - Historia"
 
@@ -6892,6 +6901,9 @@ msgstr "(<a href='%(url)s'>Katso vastaus</a>)"
 msgid "(Optional) The ability description"
 msgstr "(Valinnainen) Taidon kuvaus"
 
+msgid "Added at the top of the login page"
+msgstr "Lisätty kirjautumissivun yläosaan"
+
 msgid "Ask the organisers to activate it."
 msgstr "Pyydä järjestäjiä aktivoimaan se."
 
@@ -8101,6 +8113,9 @@ msgstr "<b>%(number)s</b> hyväksyttävää rekisteröitymispyyntöä"
 #, python-format
 msgid "A support request was submitted by %(user)s:"
 msgstr "%(user)s on lähettänyt tukipyynnön:"
+
+msgid "Added at the top of the account sign up page"
+msgstr "Lisätty tilin rekisteröintisivun yläosaan"
 
 msgid "Allow registration switching between events."
 msgstr "Salli ilmoittautumisen vaihtaminen tapahtumien välillä."

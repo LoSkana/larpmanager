@@ -34,6 +34,7 @@ from django.utils.translation import gettext_lazy as _
 from django_registration import signals
 from django_registration.backends.one_step.views import RegistrationView
 
+from larpmanager.models.association import AssociationTextType
 from larpmanager.models.member import Member, Membership, MembershipStatus
 from larpmanager.utils.auth.sso import (
     pop_password_reset_next_url,
@@ -50,6 +51,8 @@ if TYPE_CHECKING:
 
 class MyRegistrationView(AssocVersionMixin, RegistrationView):
     """View for MyRegistration."""
+
+    custom_text_type = AssociationTextType.ACCOUNT_SIGNUP
 
     def form_valid(self, form: Form) -> HttpResponse:
         """Handle valid form submission with IntegrityError protection.

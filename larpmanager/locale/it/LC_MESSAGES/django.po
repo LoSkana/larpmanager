@@ -1524,6 +1524,9 @@ msgstr "scarica"
 msgid "factions"
 msgstr "fazioni"
 
+msgid "password"
+msgstr "password"
+
 msgid "payments"
 msgstr "pagamenti"
 
@@ -1982,6 +1985,9 @@ msgstr "Colore del link"
 
 msgid "Loading..."
 msgstr "Caricamento..."
+
+msgid "Login page"
+msgstr "Pagina di accesso"
 
 msgid "Matchmaker"
 msgstr "Matchmaker"
@@ -4739,6 +4745,9 @@ msgstr "--- NON ASSEGNATO ---"
 msgid "Ability type missing"
 msgstr "Tipo di abilità mancante"
 
+msgid "Account sign up page"
+msgstr "Pagina di registrazione dell'account"
+
 msgid "Accounting - History"
 msgstr "Contabilità - Storico"
 
@@ -6892,6 +6901,9 @@ msgstr "(<a href='%(url)s'>Visualizza risposta</a>)"
 msgid "(Optional) The ability description"
 msgstr "(Facoltativo) La descrizione dell'abilità"
 
+msgid "Added at the top of the login page"
+msgstr "Aggiunto nella parte superiore della pagina di accesso"
+
 msgid "Ask the organisers to activate it."
 msgstr "Chiedi agli organizzatori di attivarlo."
 
@@ -8103,6 +8115,10 @@ msgstr "<b>%(number)s</b> richieste di iscrizione da approvare"
 #, python-format
 msgid "A support request was submitted by %(user)s:"
 msgstr "È stata inviata una richiesta di assistenza da %(user)s:"
+
+msgid "Added at the top of the account sign up page"
+msgstr ""
+"Aggiunto nella parte superiore della pagina di registrazione dell'account"
 
 msgid "Allow registration switching between events."
 msgstr "Consenti il passaggio della registrazione tra eventi."

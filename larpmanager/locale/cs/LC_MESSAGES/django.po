@@ -1524,6 +1524,9 @@ msgstr "stáhnout"
 msgid "factions"
 msgstr "frakce"
 
+msgid "password"
+msgstr "heslo"
+
 msgid "payments"
 msgstr "platby"
 
@@ -1982,6 +1985,9 @@ msgstr "Barva odkazu"
 
 msgid "Loading..."
 msgstr "Načítání..."
+
+msgid "Login page"
+msgstr "Přihlašovací stránka"
 
 msgid "Matchmaker"
 msgstr "Matchmaker"
@@ -4739,6 +4745,9 @@ msgstr "--- NEPŘIDĚLENO ---"
 msgid "Ability type missing"
 msgstr "Chybějící typ schopnosti"
 
+msgid "Account sign up page"
+msgstr "Stránka pro registraci účtu"
+
 msgid "Accounting - History"
 msgstr "Účetnictví – historie"
 
@@ -6892,6 +6901,9 @@ msgstr "(<a href='%(url)s'>Zobrazit odpověď</a>)"
 msgid "(Optional) The ability description"
 msgstr "(Nepovinné) Popis schopnosti"
 
+msgid "Added at the top of the login page"
+msgstr "Přidáno v horní části přihlašovací stránky"
+
 msgid "Ask the organisers to activate it."
 msgstr "Požádej organizátory o aktivaci."
 
@@ -8102,6 +8114,9 @@ msgstr "<b>%(number)s</b> žádostí o registraci k schválení"
 #, python-format
 msgid "A support request was submitted by %(user)s:"
 msgstr "Žádost o podporu podal/a %(user)s:"
+
+msgid "Added at the top of the account sign up page"
+msgstr "Přidáno v horní části stránky pro registraci účtu"
 
 msgid "Allow registration switching between events."
 msgstr "Povolit přepínání registrace mezi akcemi."

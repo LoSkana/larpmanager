@@ -1,7 +1,7 @@
 {% extends parent_template|default:"base.html" %}
 {% load static i18n show_tags socialaccount %}
 {% block title %}
-    Login
+    {% trans "Login" %}
 {% endblock title %}
 {% block old %}
     /* for dynamic selection of social account providers */
@@ -17,6 +17,10 @@
 {% endblock old %}
 {% block content %}
     <div class="login user_resize">
+        {% if custom_text %}
+            {{ custom_text | safe }}
+            <hr />
+        {% endif %}
         {% if association.id == 0 %}
             <p>
                 <i>(We ask you to login only to link the new organization to your account, as you will be assigned an administrator role)</i>

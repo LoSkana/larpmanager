@@ -43,10 +43,12 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 from django_otp import user_has_device
 
+from larpmanager.cache.association_text import get_association_text
 from larpmanager.cache.config import save_single_config
 from larpmanager.cache.sidebar import SIDEBAR_SCOPES, set_sidebar_module_open, set_sidebar_pin
 from larpmanager.forms.member import MyAuthForm
 from larpmanager.models.access import AssociationPermission, EventPermission, PermissionModule
+from larpmanager.models.association import AssociationTextType
 from larpmanager.utils.auth.sso import SESSION_TOKEN_TTL, pop_pending_next_url, safe_local_url, session_token_key
 from larpmanager.utils.core.base import get_context
 from larpmanager.utils.core.common import welcome_user
@@ -60,18 +62,24 @@ if TYPE_CHECKING:
 
 
 class AssocVersionMixin:
-    """Injects effective_version into template context for unauthenticated views."""
+    """Injects effective_version, parent template and organization text into unauthenticated views."""
+
+    # Organization text shown at the top of the page, if the view has one
+    custom_text_type: str | None = None
 
     def get_context_data(self, **kwargs: Any) -> dict:
-        """Inject effective_version and the parent template for unauthenticated views."""
+        """Inject effective_version, the parent template and the organization text for unauthenticated views."""
         context = super().get_context_data(**kwargs)
         context["effective_version"] = self.request.association.get("assoc_version", LATEST_AVAILABLE_VERSION)
         # On the main site (association id 0) there is no org chrome/topbar: render
         # these forms inside the landing layout instead of the org base template.
-        if self.request.association["id"] == 0:
+        association_id = self.request.association["id"]
+        if association_id == 0:
             context["parent_template"] = "larpmanager/landing/form_base.html"
         else:
             context["parent_template"] = "base.html"
+            if self.custom_text_type:
+                context["custom_text"] = get_association_text(association_id, self.custom_text_type)
         return context
 
 
@@ -80,6 +88,7 @@ class MyLoginView(AssocVersionMixin, LoginView):
 
     template_name = "registration/login.html"
     authentication_form = MyAuthForm
+    custom_text_type = AssociationTextType.LOGIN
 
     def get_success_url(self) -> str:
         """Get post-login redirect, falling back to the 'next' stashed at login entry.

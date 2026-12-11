@@ -1524,6 +1524,9 @@ msgstr "downloaden"
 msgid "factions"
 msgstr "facties"
 
+msgid "password"
+msgstr "wachtwoord"
+
 msgid "payments"
 msgstr "betalingen"
 
@@ -1982,6 +1985,9 @@ msgstr "Link kleur"
 
 msgid "Loading..."
 msgstr "Laden..."
+
+msgid "Login page"
+msgstr "Inlogpagina"
 
 msgid "Matchmaker"
 msgstr "Matchmaker"
@@ -4739,6 +4745,9 @@ msgstr "--- NIET TOEGEWEZEN ---"
 msgid "Ability type missing"
 msgstr "Vaardigheidstype ontbreekt"
 
+msgid "Account sign up page"
+msgstr "Pagina om een account aan te maken"
+
 msgid "Accounting - History"
 msgstr "Boekhouding - Geschiedenis"
 
@@ -6892,6 +6901,9 @@ msgstr "(<a href='%(url)s'>Bekijk antwoord</a>)"
 msgid "(Optional) The ability description"
 msgstr "(Optioneel) De beschrijving van de vaardigheid"
 
+msgid "Added at the top of the login page"
+msgstr "Toegevoegd bovenaan de inlogpagina"
+
 msgid "Ask the organisers to activate it."
 msgstr "Vraag de organisatoren om het te activeren."
 
@@ -8101,6 +8113,9 @@ msgstr "<b>%(number)s</b> aanmeldingsverzoeken om goed te keuren"
 #, python-format
 msgid "A support request was submitted by %(user)s:"
 msgstr "Er is een supportverzoek ingediend door %(user)s:"
+
+msgid "Added at the top of the account sign up page"
+msgstr "Toegevoegd bovenaan de pagina om een account aan te maken"
 
 msgid "Allow registration switching between events."
 msgstr "Sta het wisselen van inschrijving tussen evenementen toe."

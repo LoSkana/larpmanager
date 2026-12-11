@@ -413,6 +413,8 @@ class AssociationTextType(models.TextChoices):
     SIGNATURE = "g", _("Mail signature")
     PRIVACY = "y", _("Privacy")
     PAYMENTS = "pa", _("Payments")
+    LOGIN = "lo", _("Login page")
+    ACCOUNT_SIGNUP = "ac", _("Account sign up page")
 
     REMINDER_MEMBERSHIP = "rm", _("Membership request reminder email")
     REMINDER_MEMBERSHIP_FEE = "rf", _("Membership fee reminder email")
