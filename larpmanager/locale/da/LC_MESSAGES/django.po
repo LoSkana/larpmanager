@@ -1524,6 +1524,9 @@ msgstr "download"
 msgid "factions"
 msgstr "fraktioner"
 
+msgid "password"
+msgstr "adgangskode"
+
 msgid "payments"
 msgstr "betalinger"
 
@@ -1982,6 +1985,9 @@ msgstr "Linkfarve"
 
 msgid "Loading..."
 msgstr "Indlæser..."
+
+msgid "Login page"
+msgstr "Login-side"
 
 msgid "Matchmaker"
 msgstr "Matchmaker"
@@ -4739,6 +4745,9 @@ msgstr "--- IKKE TILDELT ---"
 msgid "Ability type missing"
 msgstr "Evnetype mangler"
 
+msgid "Account sign up page"
+msgstr "Side til oprettelse af konto"
+
 msgid "Accounting - History"
 msgstr "Regnskab - Historik"
 
@@ -6892,6 +6901,9 @@ msgstr "(<a href='%(url)s'>Se svar</a>)"
 msgid "(Optional) The ability description"
 msgstr "(Valgfrit) Beskrivelse af evnen"
 
+msgid "Added at the top of the login page"
+msgstr "Tilføjet øverst på login-siden"
+
 msgid "Ask the organisers to activate it."
 msgstr "Bed arrangørerne om at aktivere den."
 
@@ -8101,6 +8113,9 @@ msgstr "<b>%(number)s</b> tilmeldingsanmodninger til godkendelse"
 #, python-format
 msgid "A support request was submitted by %(user)s:"
 msgstr "En supportanmodning blev indsendt af %(user)s:"
+
+msgid "Added at the top of the account sign up page"
+msgstr "Tilføjet øverst på siden til kontooprettelse"
 
 msgid "Allow registration switching between events."
 msgstr "Tillad at skifte tilmelding mellem events."

@@ -323,6 +323,12 @@ msgstr ""
 msgid "Added at the top of the user payments page"
 msgstr ""
 
+msgid "Added at the top of the login page"
+msgstr ""
+
+msgid "Added at the top of the account sign up page"
+msgstr ""
+
 msgid ""
 "Content of mail reminding participants to fill their membership request."
 msgstr ""
@@ -2589,6 +2595,12 @@ msgstr ""
 msgid "Incorrect answer. Please enter the name of our hobby."
 msgstr ""
 
+msgid "email"
+msgstr ""
+
+msgid "password"
+msgstr ""
+
 msgid "Authorisation"
 msgstr ""
 
@@ -4357,6 +4369,12 @@ msgid "Mail signature"
 msgstr ""
 
 msgid "Privacy"
+msgstr ""
+
+msgid "Login page"
+msgstr ""
+
+msgid "Account sign up page"
 msgstr ""
 
 msgid "Membership request reminder email"
@@ -10472,9 +10490,6 @@ msgid "Columns"
 msgstr ""
 
 msgid "accounting"
-msgstr ""
-
-msgid "email"
 msgstr ""
 
 msgid "age"

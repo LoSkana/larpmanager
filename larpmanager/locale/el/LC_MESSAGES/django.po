@@ -1524,6 +1524,9 @@ msgstr "λήψη"
 msgid "factions"
 msgstr "παρατάξεις"
 
+msgid "password"
+msgstr "κωδικός πρόσβασης"
+
 msgid "payments"
 msgstr "πληρωμές"
 
@@ -1982,6 +1985,9 @@ msgstr "Χρώμα συνδέσμων"
 
 msgid "Loading..."
 msgstr "Φόρτωση..."
+
+msgid "Login page"
+msgstr "Σελίδα σύνδεσης"
 
 msgid "Matchmaker"
 msgstr "Matchmaker"
@@ -4739,6 +4745,9 @@ msgstr "--- ΔΕΝ ΕΧΕΙ ΑΝΑΤΕΘΕΙ ---"
 msgid "Ability type missing"
 msgstr "Λείπει ο τύπος ικανότητας"
 
+msgid "Account sign up page"
+msgstr "Σελίδα εγγραφής λογαριασμού"
+
 msgid "Accounting - History"
 msgstr "Λογιστική - Ιστορικό"
 
@@ -6892,6 +6901,9 @@ msgstr "(<a href='%(url)s'>Δες την απάντηση</a>)"
 msgid "(Optional) The ability description"
 msgstr "(Προαιρετικό) Περιγραφή της ικανότητας"
 
+msgid "Added at the top of the login page"
+msgstr "Προστέθηκε στο πάνω μέρος της σελίδας σύνδεσης"
+
 msgid "Ask the organisers to activate it."
 msgstr "Ζήτησε από τους διοργανωτές να την ενεργοποιήσουν."
 
@@ -8103,6 +8115,9 @@ msgstr "<b>%(number)s</b> αιτήματα εγγραφής προς έγκρι�
 #, python-format
 msgid "A support request was submitted by %(user)s:"
 msgstr "Υποβλήθηκε αίτημα υποστήριξης από τον χρήστη %(user)s:"
+
+msgid "Added at the top of the account sign up page"
+msgstr "Προστέθηκε στην κορυφή της σελίδας εγγραφής λογαριασμού"
 
 msgid "Allow registration switching between events."
 msgstr "Να επιτρέπεται η αλλαγή εγγραφής μεταξύ εκδηλώσεων."

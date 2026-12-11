@@ -1524,6 +1524,9 @@ msgstr "ladda ned"
 msgid "factions"
 msgstr "fraktioner"
 
+msgid "password"
+msgstr "lösenord"
+
 msgid "payments"
 msgstr "betalningar"
 
@@ -1982,6 +1985,9 @@ msgstr "Länkens färg"
 
 msgid "Loading..."
 msgstr "Laddar..."
+
+msgid "Login page"
+msgstr "Inloggningssida"
 
 msgid "Matchmaker"
 msgstr "Matchmaker"
@@ -4739,6 +4745,9 @@ msgstr "--- INTE TILLDELAD ---"
 msgid "Ability type missing"
 msgstr "Typ av förmåga saknas"
 
+msgid "Account sign up page"
+msgstr "Sidan för att skapa ett konto"
+
 msgid "Accounting - History"
 msgstr "Redovisning - Historik"
 
@@ -6892,6 +6901,9 @@ msgstr "(<a href='%(url)s'>Visa svar</a>)"
 msgid "(Optional) The ability description"
 msgstr "(Valfritt) Beskrivning av förmågan"
 
+msgid "Added at the top of the login page"
+msgstr "Lagt till högst upp på inloggningssidan"
+
 msgid "Ask the organisers to activate it."
 msgstr "Be arrangörerna att aktivera den."
 
@@ -8101,6 +8113,9 @@ msgstr "<b>%(number)s</b> registreringsförfrågningar som ska godkännas"
 #, python-format
 msgid "A support request was submitted by %(user)s:"
 msgstr "En supportförfrågan har skickats in av %(user)s:"
+
+msgid "Added at the top of the account sign up page"
+msgstr "Lagt till högst upp på sidan för att skapa ett konto"
 
 msgid "Allow registration switching between events."
 msgstr "Tillåt byte av registrering mellan evenemang."
