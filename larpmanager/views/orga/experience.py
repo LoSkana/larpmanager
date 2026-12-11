@@ -362,7 +362,9 @@ def orga_exp_rules(request: HttpRequest, event_slug: str) -> HttpResponse:
     context["download"] = 1
 
     # Get all rules ordered
-    rules = list(get_event_elements(context["event"].id, RuleExp, context=context).order_by("order"))
+    rules = list(
+        get_event_elements(context["event"].id, RuleExp, context=context).order_by("order").select_related("per_unit")
+    )
     # Get cached EXP relationship data and enrich rule objects
     px_cache = get_event_exp_cache(context["event"].id)
     for rule in rules:

@@ -42,7 +42,12 @@
                     </td>
                     <td>{{ el.field }}</td>
                     <td>{{ el.get_operation_display }}</td>
-                    <td>{{ el.amount }}</td>
+                    <td>
+                        {{ el.amount }}
+                        {% if el.per_unit %}
+                            <i>({% trans "Per unit of" %} {{ el.per_unit.name }})</i>
+                        {% endif %}
+                    </td>
                     <td>
                         <a href="{% url 'orga_exp_rules_delete' run.get_slug el.uuid %}"
                            qtip="{% trans "Delete" %}"

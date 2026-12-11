@@ -253,6 +253,18 @@ class RuleExp(UuidMixin, OrderMixin, BaseConceptModel):
 
     amount = models.DecimalField(max_digits=10, decimal_places=2, default=0)
 
+    per_unit = models.ForeignKey(
+        WritingQuestion,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="rules_per_unit",
+        verbose_name=_("Per unit of"),
+        help_text=_(
+            "Optional - Character field of quantity type: the amount is applied once for each unit entered in it"
+        ),
+    )
+
 
 class ModifierExp(UuidMixin, OrderMixin, BaseConceptModel):
     """Represents ModifierExp model."""

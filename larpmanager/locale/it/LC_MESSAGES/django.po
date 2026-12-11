@@ -17398,3 +17398,12 @@ msgstr "Quantità massima"
 
 msgid "Highest number that can be entered (0 = no limit)"
 msgstr "Numero massimo che può essere inserito (0 = nessun limite)"
+
+msgid "Optional - Character field of quantity type: the amount is applied once for each unit entered in it"
+msgstr "Facoltativo - Campo del personaggio di tipo quantità: l'importo viene applicato una volta per ogni unità inserita"
+
+msgid "(Optional) Name of a character field of quantity type: the amount counts once for each unit entered in it"
+msgstr "(Facoltativo) Nome di un campo del personaggio di tipo quantità: l'importo conta una volta per ogni unità inserita"
+
+msgid "Optional - For quantity questions, price of each unit (0 = no extra cost)"
+msgstr "Facoltativo - Per le domande di quantità, prezzo di ogni unità (0 = nessun costo aggiuntivo)"

@@ -28,7 +28,7 @@ from django import forms
 from larpmanager.accounting.base import get_registration_options_total, get_registration_quantities
 from larpmanager.accounting.registration import get_registration_iscr
 from larpmanager.forms.base import BaseRegistrationForm
-from larpmanager.models.experience import CriterionExp, Operation
+from larpmanager.models.experience import CriterionExp, Operation, RuleExp
 from larpmanager.models.form import (
     BaseQuestionType,
     QuestionApplicable,
@@ -36,10 +36,11 @@ from larpmanager.models.form import (
     RegistrationChoice,
     WritingAnswer,
     WritingQuestion,
+    WritingQuestionType,
     parse_quantity,
 )
 from larpmanager.tests.unit.base import BaseTestCase
-from larpmanager.utils.services.experience import _apply_criterion_exp
+from larpmanager.utils.services.experience import _apply_criterion_exp, apply_rules_computed
 
 
 class TestParseQuantity:
@@ -193,3 +194,41 @@ class TestCriterionPerUnit(BaseTestCase):
         criterion = self._criterion()
 
         assert self._apply([criterion]) == {self.system.id: 15}
+
+
+class TestRulePerUnit(BaseTestCase):
+    """Rules with a quantity field apply their amount once for each unit."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.event = self.get_event()
+        self.character = self.character(event=self.event)
+        self.days = WritingQuestion.objects.create(
+            event=self.event, name="Convention days", typ=BaseQuestionType.QUANTITY, applicable=QuestionApplicable.CHARACTER
+        )
+        self.points = WritingQuestion.objects.create(
+            event=self.event, name="Hit points", typ=WritingQuestionType.COMPUTED, applicable=QuestionApplicable.CHARACTER
+        )
+
+    def _computed(self) -> str:
+        apply_rules_computed(self.character, set())
+        return WritingAnswer.objects.get(element_id=self.character.id, question=self.points).text
+
+    def test_amount_per_unit(self) -> None:
+        """A base of 10 plus 2 per convention day gives 38 with 14 days."""
+        WritingAnswer.objects.create(element_id=self.character.id, question=self.days, text="14")
+        RuleExp.objects.create(event=self.event, field=self.points, operation=Operation.ADDITION, amount=10, order=1)
+        RuleExp.objects.create(
+            event=self.event, field=self.points, operation=Operation.ADDITION, amount=2, per_unit=self.days, order=2
+        )
+
+        assert self._computed() == "38"
+
+    def test_no_units_skips_the_rule(self) -> None:
+        """Without units the rule is not applied, not even a multiplication."""
+        RuleExp.objects.create(event=self.event, field=self.points, operation=Operation.ADDITION, amount=10, order=1)
+        RuleExp.objects.create(
+            event=self.event, field=self.points, operation=Operation.MULTIPLICATION, amount=3, per_unit=self.days, order=2
+        )
+
+        assert self._computed() == "10"

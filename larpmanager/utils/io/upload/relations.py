@@ -23,6 +23,7 @@ from typing import Any
 
 from larpmanager.cache.experience import clear_event_exp_systems_cache, get_event_exp_systems
 from larpmanager.models.experience import AbilityExp, AbilityTypeExp, Operation, SystemExp
+from larpmanager.models.form import QuestionApplicable, WritingQuestion, WritingQuestionType
 from larpmanager.models.writing import get_event_class_parent, get_event_elements
 from larpmanager.utils.io.upload.constants import (
     _REL_CHARACTERS,
@@ -176,6 +177,22 @@ def _assign_system(context: dict, element: Any, logs: list[str], value: str) -> 
         element.system = system
     else:
         logs.append(f"ERR - system not found: {value}")
+
+
+def _assign_per_unit(context: dict, element: Any, logs: list[str], value: str) -> None:
+    """Assign by name the character field of quantity type counting the amount per unit (empty to remove it)."""
+    if not value.strip():
+        element.per_unit = None
+        return
+    question = (
+        get_event_elements(context["event"].id, WritingQuestion, context=context)
+        .filter(typ=WritingQuestionType.QUANTITY, applicable=QuestionApplicable.CHARACTER, name__iexact=value.strip())
+        .first()
+    )
+    if question:
+        element.per_unit = question
+    else:
+        logs.append(f"ERR - quantity field not found: {value}")
 
 
 def _assign_operation(element: Any, logs: list[str], value: str) -> None:

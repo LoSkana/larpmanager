@@ -293,9 +293,11 @@ def _process_question_field(
             return f"ERR - unknow value {field_value} for field {field_name}"
         validated_value = field_mappings[field_name][validated_value]
 
-    # Handle special case for max_length field conversion
+    # Handle special case for numeric field conversion
     if field_name == "max_length":
         validated_value = _to_int(field_value)
+    elif field_name == "price":
+        validated_value = _to_decimal(field_value)
 
     # Set the validated value on the instance
     setattr(question_instance, field_name, validated_value)

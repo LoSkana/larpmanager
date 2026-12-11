@@ -180,6 +180,7 @@ def _rule_template(context: dict) -> Any:
         "field": "Character field name",
         "operation": "ADD",
         "amount": "10",
+        "per_unit": "Quantity field name",
         "order": "1",
     }
     column_names = list(context["columns"][0].keys())
@@ -212,6 +213,7 @@ def _criterion_template(context: dict) -> Any:
         "prerequisites": "Prerequisite abilities, comma-separated",
         "requirements": "Character options, comma-separated",
         "factions": "Factions name, comma-separated",
+        "per_unit": "Quantity field name",
         "order": "1",
         "system": "Experience system name",
     }
@@ -265,6 +267,7 @@ def _form_template(context: dict) -> list[tuple[str, list[str], list[list[str]]]
         "applicable": "character",
         "visibility": "public",
         "max_length": "1",
+        "price": "0",
     }
 
     # Extract available question fields from context
