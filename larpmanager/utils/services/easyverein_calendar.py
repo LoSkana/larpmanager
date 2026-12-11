@@ -34,11 +34,13 @@ from functools import partial
 from django.core.cache import cache
 from django.db import transaction
 from django.urls import reverse
+from django.utils.html import format_html
 
 from larpmanager.cache.basic import get_event_basic_cache
 from larpmanager.cache.config import get_association_config
 from larpmanager.models.event import DevelopStatus, Event, Run
 from larpmanager.models.miscellanea import EasyvereinLink
+from larpmanager.templatetags.show_tags import _sanitize_html
 from larpmanager.utils.core.headers import get_association_url
 from larpmanager.utils.larpmanager.tasks import background_auto
 from larpmanager.utils.services.easyverein import EasyvereinClient, EasyvereinError, is_easyverein_active
@@ -75,13 +77,20 @@ def get_calendar_id(client: EasyvereinClient, calendar: str) -> int:
     raise EasyvereinError(msg)
 
 
+def _calendar_description(run: Run, association_id: int) -> str:
+    """Return the HTML description of the calendar event: the event description, then a link to the event page."""
+    event_url = get_association_url(reverse("event", kwargs={"event_slug": run.get_slug()}).lstrip("/"), association_id)
+    link = format_html('<p><a href="{}">{}</a></p>', event_url, event_url)
+    description = (_sanitize_html(run.event.description or "") or "").strip()
+    return f"{description}{link}"
+
+
 def _calendar_payload(run: Run, association_id: int, calendar_id: int) -> dict:
     """Build the EasyVerein calendar event of a session."""
-    event_url = get_association_url(reverse("event", kwargs={"event_slug": run.get_slug()}).lstrip("/"), association_id)
     end = run.end or run.start
     return {
         "name": str(run)[:500],
-        "description": event_url,
+        "description": _calendar_description(run, association_id),
         "start": f"{run.start.isoformat()}T00:00:00",
         "end": f"{end.isoformat()}T23:59:59",
         "allDay": True,
