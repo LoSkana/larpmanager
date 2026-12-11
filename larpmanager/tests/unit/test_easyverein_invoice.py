@@ -36,7 +36,7 @@ from larpmanager.models.accounting import AccountingItemDiscount, AccountingItem
 from larpmanager.models.association import AssociationConfig
 from larpmanager.models.base import Feature
 from larpmanager.models.form import RegistrationChoice, RegistrationOption, RegistrationQuestion
-from larpmanager.models.member import Member
+from larpmanager.models.member import Member, Membership, get_user_membership
 from larpmanager.models.registration import Registration, RegistrationTicket
 from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.utils.services.easyverein import EasyvereinClient, EasyvereinError, save_easyverein_token
@@ -48,12 +48,14 @@ from larpmanager.utils.services.easyverein_invoice import (
     get_invoice_display,
     get_invoice_pdf,
     get_invoice_state,
+    queue_profile_invoices,
     refresh_registration_payments,
     sync_easyverein_payments,
     sync_member_missing_invoices,
     sync_missing_invoices,
     sync_registration_invoice,
     update_guest_contact,
+    waits_for_profile,
 )
 
 
@@ -161,6 +163,9 @@ class TestEasyvereinInvoice(BaseTestCase):
             event=self.run.event, name="Player", price=Decimal("100.00"), number=90
         )
         self.registration = self.create_registration(run=self.run, ticket=self.ticket, additionals=1, pay_what=10)
+        membership = get_user_membership(self.registration.member, self.association.id)
+        membership.compiled = True
+        membership.save()
         self.fake = FakeEasyverein()
         self.patches = [
             patch.object(EasyvereinClient, "post", autospec=True, side_effect=self.fake.post),
@@ -635,3 +640,39 @@ class TestEasyvereinInvoice(BaseTestCase):
         member.refresh_from_db()
         assert not update_guest_contact(EasyvereinClient(self.association.id), member)
         assert self.fake.patches == []
+
+    def test_guest_invoice_waits_for_profile(self) -> None:
+        """The first invoice of a guest waits until the profile is filled in, then carries the address."""
+        member_id = self.registration.member_id
+        Membership.objects.filter(member_id=member_id, association_id=self.association.id).update(compiled=False)
+        Registration.objects.filter(pk=self.registration.pk).update(tot_iscr=210)
+        sync_registration_invoice(self.registration.id)
+        assert self.fake.posts == []
+        assert sync_member_missing_invoices(member_id) == 0
+        assert sync_missing_invoices() == 0
+
+        Member.objects.filter(pk=member_id).update(
+            name="Erika", surname="Muster", residence_address="DE|DE-BY|Penzberg|82377|Musterweg|12"
+        )
+        Membership.objects.filter(member_id=member_id, association_id=self.association.id).update(compiled=True)
+        with self.captureOnCommitCallbacks(execute=True):
+            queue_profile_invoices(Member.objects.get(pk=member_id), self.association.id)
+        assert self.fake.paths() == ["contact-details", "invoice/create-invoice"]
+        assert self.fake.posts[0][1]["city"] == "Penzberg"
+
+    def test_easyverein_member_invoice_does_not_wait(self) -> None:
+        """EasyVerein members already have a contact with address: their invoice is issued at once."""
+        member = self.registration.member
+        Membership.objects.filter(member_id=member.id, association_id=self.association.id).update(compiled=False)
+        save_single_config(member, "easyverein_member_id", "42")
+        assert not waits_for_profile(member.id, self.association.id)
+
+    def test_profile_save_updates_guest_contact(self) -> None:
+        """Saving the profile pushes the changes to the contact created for the guest."""
+        sync_registration_invoice(self.registration.id)
+        member = Member.objects.get(pk=self.registration.member_id)
+        Member.objects.filter(pk=member.pk).update(residence_address="DE|DE-BY|Penzberg|82377|Musterweg|12")
+        with self.captureOnCommitCallbacks(execute=True):
+            queue_profile_invoices(member, self.association.id)
+        assert [path for path, _payload in self.fake.patches] == ["contact-details/501"]
+        assert self.fake.patches[0][1]["street"] == "Musterweg 12"

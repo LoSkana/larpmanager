@@ -17599,3 +17599,7 @@ msgstr ""
 
 msgid "Public calendar events"
 msgstr "Eventi del calendario pubblico"
+
+#: larpmanager/views/user/accounting.py
+msgid "To receive the invoice, please fill in your personal profile."
+msgstr "Per ricevere la fattura, compila il tuo profilo personale."

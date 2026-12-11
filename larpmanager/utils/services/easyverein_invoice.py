@@ -60,7 +60,7 @@ from larpmanager.cache.config import (
 from larpmanager.models.accounting import AccountingItemDiscount, AccountingItemPayment, PaymentChoices
 from larpmanager.models.association import AssociationConfig
 from larpmanager.models.form import BaseQuestionType, RegistrationChoice
-from larpmanager.models.member import Member, MemberConfig
+from larpmanager.models.member import Member, MemberConfig, Membership
 from larpmanager.models.registration import Registration
 from larpmanager.templatetags.show_tags import _sanitize_html
 from larpmanager.utils.larpmanager.tasks import background_auto
@@ -426,6 +426,36 @@ def get_easyverein_contact_id(client: EasyvereinClient, member: Member) -> int:
     return int(contact_id)
 
 
+def waits_for_profile(member_id: int, association_id: int) -> bool:
+    """Return whether the first invoice of a guest waits for the personal profile, so that it carries the address.
+
+    EasyVerein members already have a contact with their address.
+    """
+    if get_member_config(member_id, "easyverein_member_id"):
+        return False
+    return not Membership.objects.filter(member_id=member_id, association_id=association_id, compiled=True).exists()
+
+
+def queue_profile_invoices(member: Member, association_id: int) -> None:
+    """Once committed, push the saved profile to the guest contact and issue the invoices that waited for it."""
+    if not is_easyverein_invoicing(association_id):
+        return
+    member_id = member.id
+    transaction.on_commit(lambda: _sync_profile_invoices(member_id, association_id))
+
+
+def _sync_profile_invoices(member_id: int, association_id: int) -> None:
+    """Update the guest contact of a member and issue the missing invoices of the member."""
+    member = Member.objects.filter(pk=member_id).first()
+    if not member:
+        return
+    try:
+        update_guest_contact(EasyvereinClient(association_id), member)
+    except EasyvereinError:
+        logger.exception("EasyVerein contact update failed for member %s", member_id)
+    sync_member_missing_invoices(member_id)
+
+
 def _payload_hash(payload: dict) -> str:
     """Return a stable fingerprint of a contact payload."""
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
@@ -597,7 +627,9 @@ def sync_registration_invoice(registration_id: int) -> None:
         if reconciled:
             _save_invoice_state(registration, state)
         return
-    if not _active_documents(state) and _items_total(items) <= 0:
+    if not _active_documents(state) and (
+        _items_total(items) <= 0 or waits_for_profile(registration.member_id, association_id)
+    ):
         return
 
     try:
@@ -853,7 +885,11 @@ def sync_member_missing_invoices(member_id: int) -> int:
     registrations = Registration.objects.filter(member_id=member_id, cancellation_date__isnull=True, tot_iscr__gt=0)
     for registration in registrations.select_related("run"):
         association_id = get_run_basic_cache(registration.run_id)["association_id"]
-        if is_easyverein_invoicing(association_id) and get_current_invoice(registration) is None:
+        if (
+            is_easyverein_invoicing(association_id)
+            and get_current_invoice(registration) is None
+            and not waits_for_profile(member_id, association_id)
+        ):
             sync_registration_invoice(registration.id)
             scheduled += 1
     return scheduled
@@ -879,7 +915,9 @@ def sync_missing_invoices() -> int:
             run__event__association_id=association_id, cancellation_date__isnull=True, tot_iscr__gt=0
         )
         for registration in registrations:
-            if get_current_invoice(registration) is None:
+            if get_current_invoice(registration) is None and not waits_for_profile(
+                registration.member_id, association_id
+            ):
                 sync_registration_invoice(registration.id)
                 scheduled += 1
     return scheduled
