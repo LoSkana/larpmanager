@@ -46,6 +46,7 @@ from xhtml2pdf.config.resources import ResourceAccessPolicy
 from larpmanager.cache.basic import get_run_basic_cache
 from larpmanager.cache.config import get_element_config, get_event_config
 from larpmanager.models.miscellanea import Util
+from larpmanager.utils.io.media import cached_local_media
 
 # Restricted engine for rendering untrusted database templates
 _RESTRICTED_ENGINE = Engine(
@@ -175,6 +176,10 @@ def link_callback(uri: str, rel: str) -> str:  # noqa: ARG001
 
     # Verify the file actually exists on the filesystem
     if not resolved.is_file():
+        # Media stored on S3: use a local copy kept in the media root
+        if uri.startswith(m_url):
+            cached = cached_local_media(uri.replace(m_url, "", 1))
+            return str(cached) if cached else ""
         return ""
 
     return str(resolved)
