@@ -17378,3 +17378,45 @@ msgstr ""
 "argomenti scatenanti ('linee e veli', non possiamo promettere che non li "
 "incontrerai durante l'evento, ma faremo in modo che non facciano parte delle"
 " tue Quest principali). Lascia vuoto se non hai cose da segnalare!"
+
+msgid "An unsaved draft was restored. You can submit the form to confirm the changes, or reload the page to discard them."
+msgstr "È stata ripristinata una bozza non salvata. Puoi inviare il modulo per confermare le modifiche, o ricaricare la pagina per scartarle."
+
+msgid "Apply this operation to the selected elements?"
+msgstr "Applicare questa operazione agli elementi selezionati?"
+
+msgid "Dismiss"
+msgstr "Chiudi"
+
+msgid "Missing reply in the following questions:"
+msgstr "Risposta mancante nelle seguenti domande:"
+
+msgid "Network or server error"
+msgstr "Errore di rete o del server"
+
+msgid "Please fill in this field"
+msgstr "Compila questo campo"
+
+msgid "Please select a value"
+msgstr "Seleziona un valore"
+
+msgid "Search location..."
+msgstr "Cerca luogo..."
+
+msgid "Select at least one row first"
+msgstr "Seleziona prima almeno una riga"
+
+msgid "Wire transfer"
+msgstr "Bonifico bancario"
+
+msgid "bidirectional relationships"
+msgstr "relazioni bidirezionali"
+
+msgid "simple reference"
+msgstr "riferimento semplice"
+
+msgid "text length"
+msgstr "lunghezza del testo"
+
+msgid "unidirectional relationships"
+msgstr "relazioni unidirezionali"
