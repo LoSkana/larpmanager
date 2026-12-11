@@ -4265,7 +4265,8 @@ CREATE TABLE public.larpmanager_ruleexp (
     "order" integer NOT NULL,
     event_id integer NOT NULL,
     field_id integer NOT NULL,
-    uuid character varying(12) NOT NULL
+    uuid character varying(12) NOT NULL,
+    per_unit_id integer
 );
 
 CREATE TABLE public.larpmanager_ruleexp_abilities (
@@ -11562,6 +11563,8 @@ CREATE INDEX larpmanager_roleinvite_redeemed_by_id_80b2cb41 ON public.larpmanage
 
 CREATE INDEX larpmanager_roleinvite_token_a498436a_like ON public.larpmanager_roleinvite USING btree (token varchar_pattern_ops);
 
+CREATE INDEX larpmanager_ruleexp_per_unit_id_2417626c ON public.larpmanager_ruleexp USING btree (per_unit_id);
+
 CREATE INDEX larpmanager_rulepx_abilities_abilitypx_id_9159032e ON public.larpmanager_ruleexp_abilities USING btree (abilityexp_id);
 
 CREATE INDEX larpmanager_rulepx_abilities_rulepx_id_9e259ae2 ON public.larpmanager_ruleexp_abilities USING btree (ruleexp_id);
@@ -12911,6 +12914,9 @@ ALTER TABLE ONLY public.larpmanager_roleinvite
 
 ALTER TABLE ONLY public.larpmanager_ruleexp_abilities
     ADD CONSTRAINT larpmanager_ruleexp__ruleexp_id_0ff6d06c_fk_larpmanag FOREIGN KEY (ruleexp_id) REFERENCES public.larpmanager_ruleexp(id) DEFERRABLE INITIALLY DEFERRED;
+
+ALTER TABLE ONLY public.larpmanager_ruleexp
+    ADD CONSTRAINT larpmanager_ruleexp_per_unit_id_2417626c_fk_larpmanag FOREIGN KEY (per_unit_id) REFERENCES public.larpmanager_writingquestion(id) DEFERRABLE INITIALLY DEFERRED;
 
 ALTER TABLE ONLY public.larpmanager_ruleexp_abilities
     ADD CONSTRAINT larpmanager_rulepx_a_abilityexp_id_1f1c36a2_fk_larpmanag FOREIGN KEY (abilityexp_id) REFERENCES public.larpmanager_abilityexp(id) DEFERRABLE INITIALLY DEFERRED;

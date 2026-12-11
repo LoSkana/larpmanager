@@ -279,14 +279,18 @@ class OrgaRuleExpForm(BaseModelForm):
     class Meta:
         model = RuleExp
         exclude = ("number", "order")
-        widgets: ClassVar[dict] = {"abilities": AbilityS2WidgetMulti, "field": ComputedFieldS2Widget}
+        widgets: ClassVar[dict] = {
+            "abilities": AbilityS2WidgetMulti,
+            "field": ComputedFieldS2Widget,
+            "per_unit": QuantityFieldS2Widget,
+        }
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         """Initialize form, configure fields for abilities and writing questions."""
         super().__init__(*args, **kwargs)
         self.delete_field("name")
 
-        for field in ["abilities", "field"]:
+        for field in ["abilities", "field", "per_unit"]:
             # Configure abilities widget with event context
             self.configure_field_event(field, self.params.get("event"))
 

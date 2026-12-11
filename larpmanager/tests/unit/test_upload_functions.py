@@ -21,9 +21,12 @@
 """Tests for upload utility functions"""
 
 import pytest
+from decimal import Decimal
+
 from django.db import DataError, transaction
 
 from larpmanager.models.form import (
+    BaseQuestionType,
     RegistrationOption,
     RegistrationQuestion,
     RegistrationQuestionType,
@@ -217,6 +220,25 @@ class TestUploadFunctions(BaseTestCase):
         row = {"name": "Free donation", "typ": "pay_what_you_want", "status": "optional"}
         self.assertIn("Updated", _questions_load(context, row, is_registration=True))
         self.assertEqual(RegistrationQuestion.objects.filter(event=event, typ=RegistrationQuestionType.PWYW).count(), 1)
+
+    def test_questions_load_quantity_with_unit_price(self) -> None:
+        """Test that quantity questions are imported with their maximum and unit price."""
+        event = self.create_event(name="Quantity Event", slug="quantity")
+        context = {"event": event}
+
+        row = {"name": "Breakfast", "typ": "quantity", "status": "optional", "max_length": "4", "price": "8,50"}
+        self.assertIn("Created", _questions_load(context, row, is_registration=True))
+
+        question = RegistrationQuestion.objects.get(event=event, name="Breakfast")
+        self.assertEqual(question.typ, BaseQuestionType.QUANTITY)
+        self.assertEqual(question.max_length, 4)
+        self.assertEqual(question.price, Decimal("8.50"))
+
+        row = {"name": "Convention days", "typ": "quantity", "status": "optional", "applicable": "character"}
+        self.assertIn("OK", _questions_load(context, row, is_registration=False))
+        self.assertTrue(
+            WritingQuestion.objects.filter(event=event, name="Convention days", typ=BaseQuestionType.QUANTITY).exists()
+        )
 
     def test_questions_load_rejects_unknown_registration_type(self) -> None:
         """Test that an unknown type is rejected without leaving a stray question behind."""
