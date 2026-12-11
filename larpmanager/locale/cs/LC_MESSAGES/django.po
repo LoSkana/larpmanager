@@ -23,6 +23,9 @@ msgstr "Věk"
 msgid "All"
 msgstr "Všechny"
 
+msgid "Buy"
+msgstr "Koupit"
+
 msgid "End"
 msgstr "Konec"
 
@@ -254,6 +257,9 @@ msgstr "Úroveň"
 msgid "Time"
 msgstr "Čas"
 
+msgid "Tree"
+msgstr "Strom"
+
 msgid "Type"
 msgstr "Typ"
 
@@ -410,6 +416,9 @@ msgstr "Ostatní"
 
 msgid "Owing"
 msgstr "Dluženo"
+
+msgid "Owned"
+msgstr "Získané"
 
 msgid "Payed"
 msgstr "Placené"
@@ -1143,6 +1152,9 @@ msgstr "Vstupenky"
 msgid "Tooltip"
 msgstr "Tooltip"
 
+msgid "Unlocks"
+msgstr "Odemyká"
+
 msgid "Updates"
 msgstr "Aktualizace"
 
@@ -1172,6 +1184,9 @@ msgstr "Zpracování"
 
 msgid "Writing"
 msgstr "Psaní"
+
+msgid "Zoom in"
+msgstr "Přiblížit"
 
 msgid "Accepted"
 msgstr "Přijato"
@@ -1518,6 +1533,9 @@ msgstr "Varování"
 msgid "Workshop"
 msgstr "Workshop"
 
+msgid "Zoom out"
+msgstr "Oddálit"
+
 msgid "download"
 msgstr "stáhnout"
 
@@ -1718,6 +1736,9 @@ msgstr "Množství:"
 
 msgid "Questions"
 msgstr "Otázky"
+
+msgid "Reachable"
+msgstr "Dosažitelné"
 
 msgid "Read mail"
 msgstr "Přečti si poštu"
@@ -2373,6 +2394,9 @@ msgstr "Nadcházející události"
 msgid "Not scanned"
 msgstr "Nenaskenováno"
 
+msgid "Not visible"
+msgstr "Neviditelné"
+
 msgid "Only tokens"
 msgstr "Pouze žetony"
 
@@ -2519,6 +2543,9 @@ msgstr "A4 na šířku"
 
 msgid "A5 landscape"
 msgstr "A5 na šířku"
+
+msgid "Ability tree"
+msgstr "Strom schopností"
 
 msgid "Ability type"
 msgstr "Typ dovednosti"
@@ -2842,6 +2869,9 @@ msgstr "Přiřadit Badges"
 msgid "Authorisation"
 msgstr "Autorizace"
 
+msgid "Available now"
+msgstr "Dostupné hned"
+
 msgid "Average value"
 msgstr "Průměrná hodnota"
 
@@ -2910,6 +2940,9 @@ msgstr "Externí stránka"
 
 msgid "Faction cover"
 msgstr "Obálka frakce"
+
+msgid "Fit to screen"
+msgstr "Přizpůsobit obrazovce"
 
 msgid "Form sections"
 msgstr "Sekce formuláře"
@@ -4041,6 +4074,9 @@ msgstr "Přiřazené množství"
 msgid "Awaiting approval"
 msgstr "Čeká se na schválení"
 
+msgid "Back to abilities"
+msgstr "Zpět na schopnosti"
+
 msgid "Cancellation date"
 msgstr "Datum zrušení"
 
@@ -4480,6 +4516,9 @@ msgstr "Zpracování plateb"
 
 msgid "Preferences saved!"
 msgstr "Předvolby uloženy!"
+
+msgid "Prerequisite cycle"
+msgstr "Cyklus předpokladů"
 
 msgid "Previewing version"
 msgstr "Verze náhledu"
@@ -4961,6 +5000,9 @@ msgstr "Nastavení typů schopností"
 
 msgid "Show the leaderboard"
 msgstr "Zobrazit žebříček"
+
+msgid "Standalone abilities"
+msgstr "Samostatné schopnosti"
 
 msgid "Terms and Conditions"
 msgstr "Podmínky a pravidla"
@@ -5939,6 +5981,9 @@ msgstr "Platby čekající na schválení"
 msgid "Pre-register to the event!"
 msgstr "Předběžně se zaregistruj na akci!"
 
+msgid "Prerequisites to buy first"
+msgstr "Předpoklady, které musíš koupit nejdřív"
+
 msgid "Receipt already confirmed."
 msgstr "Účtenka již byla potvrzena."
 
@@ -6091,6 +6136,9 @@ msgstr "Zatím žádné přesuny."
 
 msgid "Not saved, check the fields"
 msgstr "Neuloženo, zkontroluj pole"
+
+msgid "Not visible to participants"
+msgstr "Neviditelné pro účastníky"
 
 msgid "Opted out of communications"
 msgstr "Odhlásil(a) ses z komunikace"
@@ -6366,6 +6414,9 @@ msgstr "Datum ukončení této události"
 
 msgid "This event has been cancelled"
 msgstr "Tato akce byla zrušena"
+
+msgid "Total cost with prerequisites"
+msgstr "Celková cena včetně předpokladů"
 
 #, python-format
 msgid "Unknown choice type: %(type)s"
@@ -7932,6 +7983,9 @@ msgstr "Nastavení náhledu bylo resetováno. Používá se verze organizace."
 msgid "Randomly select lottery tickets to upgrade"
 msgstr "Náhodně vybrat losy k povýšení"
 
+msgid "Requires an ability that is not available."
+msgstr "Vyžaduje schopnost, která není dostupná."
+
 msgid "Reserve additional tickets beyond your own"
 msgstr "Rezervuj si další vstupenky kromě své vlastní"
 
@@ -8177,6 +8231,9 @@ msgstr "Do žádné oblasti zatím nebyly přiřazeny žádné položky."
 
 msgid "No participants have been issued tokens yet."
 msgstr "Žádnému z účastníků zatím nebyly vydány žetony."
+
+msgid "Only while the character is not yet approved"
+msgstr "Pouze dokud postava ještě není schválená"
 
 msgid "Permanently delete this session of the event"
 msgstr "Trvale smazat tento termín události"
@@ -8685,6 +8742,9 @@ msgstr "Jsi si jistý/á? Položky nemusí být obnovitelné."
 msgid "Background image displayed across all event pages"
 msgstr "Obrázek na pozadí zobrazený na všech stránkách události"
 
+msgid "Blocked by an exclusive group you already filled."
+msgstr "Blokováno exkluzivní skupinou, kterou už máš zaplněnou."
+
 msgid "Character not found, or not playing in this event"
 msgstr "Postava nebyla nalezena nebo se této akce neúčastní"
 
@@ -8775,6 +8835,9 @@ msgstr "Prohlédnout si všechny finanční pohyby za vybraný rok"
 
 msgid "Color for clickable links and interactive elements"
 msgstr "Barva pro klikací odkazy a interaktivní prvky"
+
+msgid "Costs may change once you acquire other abilities."
+msgstr "Ceny se mohou změnit, jakmile získáš další schopnosti."
 
 msgid "Define the data collected in the user profile form"
 msgstr "Definice údajů shromažďovaných ve formuláři profilu uživatele"
@@ -9365,6 +9428,9 @@ msgstr "Hlavní barva pro textový obsah na stránkách tvé události"
 msgid "No debrief questions have been set up for this event yet."
 msgstr "Pro tuto akci zatím nebyly nastaveny žádné otázky pro debrief."
 
+msgid "Not enough experience points, counting its prerequisites."
+msgstr "Nedostatek zkušenostních bodů, včetně předpokladů."
+
 msgid "Number of options to put in order of preference (0 = all)"
 msgstr "Počet možností, které seřadíš podle preference (0 = všechny)"
 
@@ -9732,6 +9798,9 @@ msgstr "Přidáno na konec e-mailu potvrzujícího účastníkům přihlášení
 
 msgid "Assign the characters following the participants' preferences"
 msgstr "Přiřazovat postavy podle preferencí účastníků"
+
+msgid "Can be acquired only while the character is not yet approved."
+msgstr "Lze získat pouze dokud postava ještě není schválená."
 
 msgid "Cannot issue a refund: neither tokens nor credits are enabled"
 msgstr "Vrácení peněz není možné: nejsou povoleny ani tokeny, ani kredity"
@@ -13692,6 +13761,13 @@ msgstr ""
 "Před potvrzením uložení si zkontroluj změny množství, které budou aplikovány"
 " na skladové zásoby"
 
+msgid ""
+"This ability is part of a prerequisite cycle: it can never be acquired. "
+"Check its prerequisites."
+msgstr ""
+"Tato schopnost je součástí cyklu předpokladů: nikdy ji nelze získat. "
+"Zkontroluj její předpoklady."
+
 #, python-format
 msgid ""
 "This event handles the signup requests of %(events)s, so it cannot send its "
@@ -14996,6 +15072,13 @@ msgid ""
 msgstr ""
 "Povolí pole „uzamčeno“, které hráčům brání zobrazit úplný list postavy, i "
 "když je jim přiřazena."
+
+msgid ""
+"If enabled, participants can see the abilities arranged as a tree of "
+"prerequisites, to plan which ones to aim for."
+msgstr ""
+"Pokud je zapnuto, účastníci uvidí schopnosti uspořádané do stromu "
+"předpokladů, aby si mohli naplánovat, o které usilovat."
 
 msgid ""
 "If enabled, show on the event page the total number of tickets sold, plus "

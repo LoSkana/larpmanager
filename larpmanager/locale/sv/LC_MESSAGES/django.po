@@ -23,6 +23,9 @@ msgstr "Ålder"
 msgid "All"
 msgstr "Alla"
 
+msgid "Buy"
+msgstr "Köp"
+
 msgid "End"
 msgstr "Slut"
 
@@ -254,6 +257,9 @@ msgstr "Nivå"
 msgid "Time"
 msgstr "Tid"
 
+msgid "Tree"
+msgstr "Träd"
+
 msgid "Type"
 msgstr "Typ"
 
@@ -410,6 +416,9 @@ msgstr "Annat"
 
 msgid "Owing"
 msgstr "Skyldigt"
+
+msgid "Owned"
+msgstr "Ägd"
 
 msgid "Payed"
 msgstr "Betald"
@@ -1143,6 +1152,9 @@ msgstr "Biljetter"
 msgid "Tooltip"
 msgstr "Verktygstips"
 
+msgid "Unlocks"
+msgstr "Låser upp"
+
 msgid "Updates"
 msgstr "Uppdateringar"
 
@@ -1172,6 +1184,9 @@ msgstr "Arbetar"
 
 msgid "Writing"
 msgstr "Skrivande"
+
+msgid "Zoom in"
+msgstr "Zooma in"
 
 msgid "Accepted"
 msgstr "Godkänd"
@@ -1518,6 +1533,9 @@ msgstr "Varningar"
 msgid "Workshop"
 msgstr "Workshop"
 
+msgid "Zoom out"
+msgstr "Zooma ut"
+
 msgid "download"
 msgstr "ladda ned"
 
@@ -1718,6 +1736,9 @@ msgstr "Kvantitet:"
 
 msgid "Questions"
 msgstr "Frågor"
+
+msgid "Reachable"
+msgstr "Nåbar"
 
 msgid "Read mail"
 msgstr "Läs mail"
@@ -2373,6 +2394,9 @@ msgstr "Kommande evenemang"
 msgid "Not scanned"
 msgstr "Inte skannad"
 
+msgid "Not visible"
+msgstr "Inte synlig"
+
 msgid "Only tokens"
 msgstr "Endast tokens"
 
@@ -2519,6 +2543,9 @@ msgstr "A4 liggande"
 
 msgid "A5 landscape"
 msgstr "A5 liggande"
+
+msgid "Ability tree"
+msgstr "Förmågeträd"
 
 msgid "Ability type"
 msgstr "Typ av färdighet"
@@ -2842,6 +2869,9 @@ msgstr "Tilldela Badges"
 msgid "Authorisation"
 msgstr "Auktorisation"
 
+msgid "Available now"
+msgstr "Tillgänglig nu"
+
 msgid "Average value"
 msgstr "Genomsnittligt värde"
 
@@ -2910,6 +2940,9 @@ msgstr "Extern webbplats"
 
 msgid "Faction cover"
 msgstr "Fraktionsomslag"
+
+msgid "Fit to screen"
+msgstr "Anpassa till skärmen"
 
 msgid "Form sections"
 msgstr "Formuläravsnitt"
@@ -4041,6 +4074,9 @@ msgstr "Tilldelad kvantitet"
 msgid "Awaiting approval"
 msgstr "Avvaktar godkännande"
 
+msgid "Back to abilities"
+msgstr "Tillbaka till förmågorna"
+
 msgid "Cancellation date"
 msgstr "Annulleringsdatum"
 
@@ -4480,6 +4516,9 @@ msgstr "Hantering av betalningar"
 
 msgid "Preferences saved!"
 msgstr "Preferenser sparade!"
+
+msgid "Prerequisite cycle"
+msgstr "Cykel av förkunskapskrav"
 
 msgid "Previewing version"
 msgstr "Förhandsgranskning av version"
@@ -4961,6 +5000,9 @@ msgstr "Ställ in förmågetyper"
 
 msgid "Show the leaderboard"
 msgstr "Visa resultatlistan"
+
+msgid "Standalone abilities"
+msgstr "Fristående förmågor"
 
 msgid "Terms and Conditions"
 msgstr "Villkor och betingelser"
@@ -5939,6 +5981,9 @@ msgstr "Betalningar som väntar på godkännande"
 msgid "Pre-register to the event!"
 msgstr "Förhandsregistrera dig för evenemanget!"
 
+msgid "Prerequisites to buy first"
+msgstr "Förkunskapskrav att köpa först"
+
 msgid "Receipt already confirmed."
 msgstr "Kvittot är redan bekräftat."
 
@@ -6091,6 +6136,9 @@ msgstr "Inga överföringar ännu."
 
 msgid "Not saved, check the fields"
 msgstr "Inte sparat, kontrollera fälten"
+
+msgid "Not visible to participants"
+msgstr "Inte synlig för deltagarna"
 
 msgid "Opted out of communications"
 msgstr "Har tackat nej till kommunikation"
@@ -6366,6 +6414,9 @@ msgstr "Datum då händelsen avslutas"
 
 msgid "This event has been cancelled"
 msgstr "Detta evenemang har ställts in"
+
+msgid "Total cost with prerequisites"
+msgstr "Total kostnad med förkunskapskrav"
 
 #, python-format
 msgid "Unknown choice type: %(type)s"
@@ -7931,6 +7982,9 @@ msgstr "Förhandsgranskning återställd. Använder organisationsversionen."
 msgid "Randomly select lottery tickets to upgrade"
 msgstr "Välj slumpmässigt lotter för uppgradering"
 
+msgid "Requires an ability that is not available."
+msgstr "Kräver en förmåga som inte är tillgänglig."
+
 msgid "Reserve additional tickets beyond your own"
 msgstr "Reservera ytterligare biljetter utöver din egen"
 
@@ -8176,6 +8230,9 @@ msgstr "Inga artiklar har tilldelats något område än."
 
 msgid "No participants have been issued tokens yet."
 msgstr "Inga deltagare har fått några tokens ännu."
+
+msgid "Only while the character is not yet approved"
+msgstr "Endast medan karaktären ännu inte är godkänd"
 
 msgid "Permanently delete this session of the event"
 msgstr "Radera den här sessionen av evenemanget permanent"
@@ -8687,6 +8744,9 @@ msgstr "Är du säker? Objekten kanske inte kan återställas."
 msgid "Background image displayed across all event pages"
 msgstr "Bakgrundsbild visas på alla evenemangssidor"
 
+msgid "Blocked by an exclusive group you already filled."
+msgstr "Blockerad av en exklusiv grupp som du redan har fyllt."
+
 msgid "Character not found, or not playing in this event"
 msgstr "Karaktären hittades inte eller deltar inte i detta event"
 
@@ -8777,6 +8837,9 @@ msgstr "Visa alla transaktioner för ett valt år"
 
 msgid "Color for clickable links and interactive elements"
 msgstr "Färg för klickbara länkar och interaktiva element"
+
+msgid "Costs may change once you acquire other abilities."
+msgstr "Kostnaderna kan ändras när du förvärvar andra förmågor."
 
 msgid "Define the data collected in the user profile form"
 msgstr ""
@@ -9366,6 +9429,10 @@ msgstr "Huvudfärg för textinnehåll på alla sidor för ditt evenemang"
 msgid "No debrief questions have been set up for this event yet."
 msgstr "Inga debriefingfrågor har ställts in för det här evenemanget ännu."
 
+msgid "Not enough experience points, counting its prerequisites."
+msgstr ""
+"Inte tillräckligt med erfarenhetspoäng, inklusive dess förkunskapskrav."
+
 msgid "Number of options to put in order of preference (0 = all)"
 msgstr "Antal alternativ att rangordna efter preferens (0 = alla)"
 
@@ -9747,6 +9814,9 @@ msgstr "Tillagt längst ner i mailet som bekräftar anmälan till deltagarna"
 
 msgid "Assign the characters following the participants' preferences"
 msgstr "Tilldela karaktärerna utifrån deltagarnas preferenser"
+
+msgid "Can be acquired only while the character is not yet approved."
+msgstr "Kan endast förvärvas medan karaktären ännu inte är godkänd."
 
 msgid "Cannot issue a refund: neither tokens nor credits are enabled"
 msgstr ""
@@ -13883,6 +13953,13 @@ msgstr ""
 "Granska de kvantitetsändringar som kommer att tillämpas på lagerbeståndet "
 "innan du bekräftar ändringarna"
 
+msgid ""
+"This ability is part of a prerequisite cycle: it can never be acquired. "
+"Check its prerequisites."
+msgstr ""
+"Den här förmågan ingår i en cykel av förkunskapskrav: den kan aldrig "
+"förvärvas. Kontrollera dess förkunskapskrav."
+
 #, python-format
 msgid ""
 "This event handles the signup requests of %(events)s, so it cannot send its "
@@ -15192,6 +15269,13 @@ msgid ""
 msgstr ""
 "Aktiverar fältet ”locked”, som förhindrar spelare från att se hela "
 "karaktärsbladet även när det har tilldelats."
+
+msgid ""
+"If enabled, participants can see the abilities arranged as a tree of "
+"prerequisites, to plan which ones to aim for."
+msgstr ""
+"Om det är aktiverat kan deltagarna se förmågorna ordnade som ett träd av "
+"förkunskapskrav, så att de kan planera vilka de ska sikta på."
 
 msgid ""
 "If enabled, show on the event page the total number of tickets sold, plus "

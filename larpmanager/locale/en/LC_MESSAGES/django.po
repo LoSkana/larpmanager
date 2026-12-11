@@ -1738,6 +1738,14 @@ msgid ""
 "those that are visible, and whose pre-requisites they meet."
 msgstr ""
 
+msgid "Ability tree"
+msgstr ""
+
+msgid ""
+"If enabled, participants can see the abilities arranged as a tree of "
+"prerequisites, to plan which ones to aim for."
+msgstr ""
+
 msgid "Undo period"
 msgstr ""
 
@@ -5948,6 +5956,86 @@ msgstr ""
 msgid "Already have an account?"
 msgstr ""
 
+msgid "Search abilities"
+msgstr ""
+
+msgid "Zoom in"
+msgstr ""
+
+msgid "Zoom out"
+msgstr ""
+
+msgid "Fit to screen"
+msgstr ""
+
+msgid "Owned"
+msgstr ""
+
+msgid "Available now"
+msgstr ""
+
+msgid "Reachable"
+msgstr ""
+
+msgid "Not visible"
+msgstr ""
+
+msgid "Prerequisite cycle"
+msgstr ""
+
+msgid "Standalone abilities"
+msgstr ""
+
+msgid "No abilities found."
+msgstr ""
+
+msgid "All"
+msgstr ""
+
+msgid "Cost"
+msgstr ""
+
+msgid "Total cost with prerequisites"
+msgstr ""
+
+msgid "Prerequisites to buy first"
+msgstr ""
+
+msgid "Unlocks"
+msgstr ""
+
+msgid "Only while the character is not yet approved"
+msgstr ""
+
+msgid "Not visible to participants"
+msgstr ""
+
+msgid ""
+"This ability is part of a prerequisite cycle: it can never be acquired. "
+"Check its prerequisites."
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Costs may change once you acquire other abilities."
+msgstr ""
+
+msgid "Not enough experience points, counting its prerequisites."
+msgstr ""
+
+msgid "Blocked by an exclusive group you already filled."
+msgstr ""
+
+msgid "Can be acquired only while the character is not yet approved."
+msgstr ""
+
+msgid "Requires an ability that is not available."
+msgstr ""
+
 msgid "Click or drag photo here (maximum 10 MB)"
 msgstr ""
 
@@ -5994,9 +6082,6 @@ msgid "You have not reached the minimum number of preferences"
 msgstr ""
 
 msgid "Buy the selected ability?"
-msgstr ""
-
-msgid "All"
 msgstr ""
 
 msgid "Show more"
@@ -6234,9 +6319,6 @@ msgid "Show help tip"
 msgstr ""
 
 msgid "Don't open automatically again"
-msgstr ""
-
-msgid "Close"
 msgstr ""
 
 msgid "Go to the home page"
@@ -7030,18 +7112,18 @@ msgstr ""
 msgid "The character has missing values in required fields:"
 msgstr ""
 
+msgid "Tree"
+msgstr ""
+
 msgid "Buy ability"
-msgstr ""
-
-msgid "Search abilities"
-msgstr ""
-
-msgid "No abilities found."
 msgstr ""
 
 msgid ""
 "There are no abilities you can buy right now. New ones unlock as you gain "
 "experience points or meet their requirements."
+msgstr ""
+
+msgid "Buy"
 msgstr ""
 
 msgid "Confirm character"
@@ -7053,9 +7135,6 @@ msgstr ""
 msgid ""
 "Click here to confirm that you have completed the character and are ready to "
 "propose it to the staff. Be careful: some fields may no longer be editable."
-msgstr ""
-
-msgid "Edit"
 msgstr ""
 
 msgid "New character"
@@ -10231,11 +10310,11 @@ msgstr ""
 msgid "No participant has answered the debrief form yet."
 msgstr ""
 
-msgid "Cost"
-msgstr ""
-
 msgid ""
 "No abilities defined yet. Use the button above to create the first ability."
+msgstr ""
+
+msgid "Back to abilities"
 msgstr ""
 
 msgid "Ability Templates"

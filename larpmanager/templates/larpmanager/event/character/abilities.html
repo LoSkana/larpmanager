@@ -5,37 +5,92 @@
 {% endblock title %}
 {% block content %}
     <div class="sheet">
-        {% if has_available %}
-            <h1 class="c">{% trans "Buy ability" %}</h1>
-            <form action="{{ request.path }}"
-                  method="post"
-                  enctype="multipart/form-data">
-                {% csrf_token %}
-                <input type="hidden" id="ability_type" name="ability_type" value="">
-                <input type="hidden" id="ability_select" name="ability_select" value="">
-                <div class="ability-selector">
-                    <div class="ability-top-row">
-                        <input type="submit" value="{% trans "Confirm" %}" disabled>
-                        <div class="ability-search-bar">
-                            <input type="text"
-                                   id="ability_search"
-                                   placeholder="{% trans 'Search abilities' %}..."
-                                   autocomplete="off">
+        {% if exp_tree %}
+            <div class="ability-view-toggle" id="ability_view_toggle">
+                <button type="button" class="ability-tab-btn active" data-view="cards">
+                    <i class="fa-solid fa-grip"></i> {% trans "Cards" %}
+                </button>
+                <button type="button" class="ability-tab-btn" data-view="tree">
+                    <i class="fa-solid fa-sitemap"></i> {% trans "Tree" %}
+                </button>
+            </div>
+        {% endif %}
+        <div id="ability_view_cards">
+            {% if has_available %}
+                <h1 class="c">{% trans "Buy ability" %}</h1>
+                <form action="{{ request.path }}"
+                      method="post"
+                      enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <input type="hidden" id="ability_type" name="ability_type" value="">
+                    <input type="hidden" id="ability_select" name="ability_select" value="">
+                    <div class="ability-selector">
+                        <div class="ability-top-row">
+                            <input type="submit" value="{% trans "Confirm" %}" disabled>
+                            <div class="ability-search-bar">
+                                <input type="text"
+                                       id="ability_search"
+                                       placeholder="{% trans 'Search abilities' %}..."
+                                       autocomplete="off">
+                            </div>
+                            <div class="ability-type-tabs" id="ability_type_tabs"></div>
                         </div>
-                        <div class="ability-type-tabs" id="ability_type_tabs"></div>
+                        <div class="ability-cards-grid" id="ability_cards_grid"></div>
+                        <div class="ability-empty-msg" id="ability_empty_msg">{% trans "No abilities found." %}</div>
                     </div>
-                    <div class="ability-cards-grid" id="ability_cards_grid"></div>
-                    <div class="ability-empty-msg" id="ability_empty_msg">{% trans "No abilities found." %}</div>
-                </div>
-            </form>
-        {% else %}
-            <p class="ability-empty-msg">
-                {% trans "There are no abilities you can buy right now. New ones unlock as you gain experience points or meet their requirements." %}
-            </p>
+                </form>
+            {% else %}
+                <p class="ability-empty-msg">
+                    {% trans "There are no abilities you can buy right now. New ones unlock as you gain experience points or meet their requirements." %}
+                </p>
+            {% endif %}
+        </div>
+        {% if exp_tree %}
+            <div id="ability_view_tree" class="hide">
+                <h1 class="c">{% trans "Ability tree" %}</h1>
+                {% with tree_mode="character" %}
+                    {% include "elements/ability_tree.html" %}
+                {% endwith %}
+                <form action="{{ request.path }}"
+                      method="post"
+                      id="ability_tree_buy"
+                      class="hide ability-tree-buy"
+                      data-confirm="{% trans "Buy the selected ability?" %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="ability_type" value="">
+                    <input type="hidden" name="ability_select" value="">
+                    <button type="submit">
+                        <i class="fa-solid fa-cart-plus"></i> {% trans "Buy" %}
+                    </button>
+                </form>
+            </div>
         {% endif %}
         {% include "elements/sheet/experience.html" %}
     </div>
 {% endblock content %}
 {% block js2 %}
     {% include "elements/char_abilities.js.html" %}
+    {% if exp_tree %}
+        {% with tree_mode="character" %}
+            {% include "elements/ability_tree.js.html" %}
+        {% endwith %}
+        <script nonce="{{ csp_nonce }}">
+        // Switch between cards and tree, remembering the last choice
+        window.addEventListener('DOMContentLoaded', function() {
+            const storageKey = 'lm-ability-view';
+            function show(viewName) {
+                $('#ability_view_cards').toggleClass('hide', viewName !== 'cards');
+                $('#ability_view_tree').toggleClass('hide', viewName !== 'tree');
+                $('#ability_view_toggle .ability-tab-btn').each(function() {
+                    $(this).toggleClass('active', this.dataset.view === viewName);
+                });
+                localStorage.setItem(storageKey, viewName);
+            }
+            $('#ability_view_toggle .ability-tab-btn').on('click', function() {
+                show(this.dataset.view);
+            });
+            show(localStorage.getItem(storageKey) === 'tree' ? 'tree' : 'cards');
+        });
+        </script>
+    {% endif %}
 {% endblock js2 %}

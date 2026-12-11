@@ -1204,9 +1204,10 @@
       <hr>
       <h2>Configurations</h2>
       <p>In <a href="/redirect/event/manage/config/experience/" target="_blank" rel="noopener"><strong>Event &gt; Configuration &gt; Experience points</strong></a>, these options are available:</p>
-      <p><img src="/static/tutorials/205_xp_04.webp" alt="Experience points configuration" width="983" height="1201"></p>
+      <p><img src="/static/tutorials/205_xp_04b.webp" alt="Experience points configuration" width="983" height="1654"></p>
       <ul>
       <li><strong>Player selection</strong>: allows participants to add abilities themselves to their characters, see <a href="/tutorials/xp/#player-selection" target="_blank" rel="noopener"><em><strong>Player Selection</strong></em></a> below.</li>
+      <li><strong>Ability tree</strong>: see <a href="/tutorials/xp/#ability-tree" target="_blank" rel="noopener"><em><strong>Ability tree</strong></em></a> below.</li>
       <li><strong>Undo period:</strong> Grace period to allow participants to change their idea on chosen ability, removing them and getting back its XP cost. (default is 0).</li>
       <li><strong>Initial experience points:</strong> Value of experience points added by default to all characters.</li>
       <li><strong>Ability templates:</strong> see <a href="/tutorials/xp/#templates" target="_blank" rel="noopener"><em><strong>Templates</strong></em></a> below.</li>
@@ -1237,6 +1238,19 @@
       <p>If the approval process of the <a href="/redirect/event/manage/features/user_character/on/" target="_blank" rel="noopener"><strong>Character creation</strong></a> feature is active (see the <a href="/tutorials/character-creation/" target="_blank" rel="noopener"><em><strong>Character Creation</strong></em></a> tutorial), the ability form shows a new checkbox, <strong>Creation only</strong>. Participants can obtain these abilities only until their character is approved.</p>
       <p><img src="/static/tutorials/205_xp_12.webp" alt="Creation only and exclusive group notes on the abilities" width="983" height="382"></p>
       <p><em>Note: abilities already obtained stay on the character after approval. Staff can always assign any ability.</em></p>
+      <hr>
+      <h2>Ability tree</h2>
+      <p>If <strong>Ability tree</strong> is checked, the abilities page of participants shows two buttons, <strong>Cards</strong> and <strong>Tree</strong>. The tree shows all the abilities linked to their pre-requisites, so participants can plan which ones to aim for:</p>
+      <ul>
+      <li><strong>Owned</strong>: abilities the character already has;</li>
+      <li><strong>Available now</strong>: abilities the character can obtain right away;</li>
+      <li><strong>Reachable</strong>: abilities the character can obtain buying first the missing pre-requisites, with the experience points available now;</li>
+      <li><strong>Locked</strong>: abilities that cost too much, counting their pre-requisites, or are blocked by an exclusive group.</li>
+      </ul>
+      <p><img src="/static/tutorials/205_xp_13.webp" alt="Ability tree of a character" width="983" height="715"></p>
+      <p>Clicking an ability highlights the pre-requisites that lead to it and the abilities it unlocks, and shows its description, its total cost with the pre-requisites to buy first, and the button to obtain it if available. Abilities whose character options do not match the character are not shown.</p>
+      <p><img src="/static/tutorials/205_xp_14.webp" alt="Ability selected in the tree, with its path of prerequisites" width="983" height="486"></p>
+      <p>Organizers can see the tree of all the abilities from <a href="/redirect/event/manage/experience/abilities/" target="_blank" rel="noopener"><strong>Event &gt; Abilities</strong></a>, clicking <strong>Ability tree</strong>: abilities that are part of a pre-requisite cycle, and so can never be obtained, are marked in red.</p>
       <hr>
       <h2>Rules</h2>
       <p>You can also configure custom character fields whose value is auto-computed based on the character's abilities; for example, <em><strong>hit points</strong></em><em>.</em> To configure them, first enable <em>Rules</em> in <a href="/redirect/event/manage/config/experience/" target="_blank" rel="noopener"><strong>Event &gt; Configuration &gt; Experience points</strong></a>, then go to <a href="/redirect/event/manage/writing/form/" target="_blank" rel="noopener"><strong>Event &gt; Sheet</strong></a> and create a new character field with type "<strong>Computed</strong>" (this field is not editable by staff or the participant, as it's value is automatically computed):</p>

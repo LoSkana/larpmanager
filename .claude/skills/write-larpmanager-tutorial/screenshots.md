@@ -267,7 +267,7 @@ editor screenshots (hover popup, character finder, highlighted reference; former
 | 1 | `event/manage/experience/abilities/` > New | Ability form: Name, Type, Cost, Description |
 | 2 | `event/manage/experience/awards/` > New | Award form: Name, Amount, Characters dual list |
 | 3 | `event/manage/experience/awards/` | Toolbar with "Load characters" dropdown open |
-| 4 | `event/manage/config/experience/` | Experience points section |
+| 4 | `event/manage/config/experience/` | Experience points section, incl. Ability tree (file `205_xp_04b`) |
 | 5 | Player, character sidebar | "Abilities" entry |
 | 6 | Player, abilities page | Obtain ability picker + XP counters |
 | 7 | Player, abilities page | Owned abilities with remove (undo) control (file `205_xp_07b`) |
@@ -276,6 +276,8 @@ editor screenshots (hover popup, character finder, highlighted reference; former
 | 10 | `event/manage/experience/rules/` > New | Rule form |
 | 11 | `event/manage/experience/modifiers/` > New | Modifier form |
 | 12 | Player, abilities page (Exclusive groups on) | Ability cards with creation only and exclusive group notes |
+| 13 | Player, abilities page (Ability tree on) > Tree | Cards/Tree toggle, controls, legend, tree with owned, available, reachable and locked abilities (`test_xp_tree`) |
+| 14 | Player, abilities page (Ability tree on) > Tree | "Riposte" selected: path highlighted, side panel with total cost and prerequisites to buy (`test_xp_tree`) |
 
 ## 210 factions
 

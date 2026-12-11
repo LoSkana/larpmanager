@@ -69,6 +69,7 @@ from larpmanager.utils.io.download import (
     zip_exports,
 )
 from larpmanager.utils.registrations.questions import get_answered_registration_ids
+from larpmanager.utils.services.ability_tree import build_event_ability_tree
 from larpmanager.utils.services.bulk import handle_bulk_ability
 
 logger = logging.getLogger(__name__)
@@ -255,6 +256,9 @@ def orga_exp_abilities(request: HttpRequest, event_slug: str) -> HttpResponse:
     # Configure template context for file upload/download functionality
     context["upload"] = "exp_abilities"
     context["download"] = 1
+    context["extra_link_url"] = reverse("orga_exp_abilities_tree", args=[context["run"].get_slug()])
+    context["extra_link_icon"] = "fa-solid fa-sitemap"
+    context["extra_link_label"] = _("Ability tree")
 
     # Retrieve event configuration for user EXP management permissions
     context["exp_user"] = get_event_config(context["event"].id, "exp_user", context=context)
@@ -279,6 +283,16 @@ def orga_exp_abilities(request: HttpRequest, event_slug: str) -> HttpResponse:
 
     # Render the abilities management template with populated context
     return render(request, "larpmanager/orga/experience/abilities.html", context)
+
+
+@login_required
+def orga_exp_abilities_tree(request: HttpRequest, event_slug: str) -> HttpResponse:
+    """Display the event abilities as a tree of prerequisites, flagging cycles."""
+    context = check_event_context(request, event_slug, "orga_exp_abilities")
+    context["exp_name"] = get_event_config(context["event"].id, "exp_name", context=context)
+    context["multiple_systems"] = has_multiple_exp_systems(context["event"].id)
+    context["ability_tree"] = build_event_ability_tree(context["event"].id)
+    return render(request, "larpmanager/orga/experience/abilities_tree.html", context)
 
 
 @login_required

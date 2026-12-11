@@ -23,6 +23,9 @@ msgstr "Ηλικία"
 msgid "All"
 msgstr "Όλα"
 
+msgid "Buy"
+msgstr "Αγορά"
+
 msgid "End"
 msgstr "Λήξη"
 
@@ -254,6 +257,9 @@ msgstr "Βαθμίδα"
 msgid "Time"
 msgstr "Ώρα"
 
+msgid "Tree"
+msgstr "Δέντρο"
+
 msgid "Type"
 msgstr "Τύπος"
 
@@ -410,6 +416,9 @@ msgstr "Άλλο"
 
 msgid "Owing"
 msgstr "Οφειλή"
+
+msgid "Owned"
+msgstr "Αποκτημένη"
 
 msgid "Payed"
 msgstr "Πληρώθηκε"
@@ -1143,6 +1152,9 @@ msgstr "Εισιτήρια"
 msgid "Tooltip"
 msgstr "Υπόδειξη"
 
+msgid "Unlocks"
+msgstr "Ξεκλειδώνει"
+
 msgid "Updates"
 msgstr "Ενημερώσεις"
 
@@ -1172,6 +1184,9 @@ msgstr "Σε εξέλιξη"
 
 msgid "Writing"
 msgstr "Γραφή"
+
+msgid "Zoom in"
+msgstr "Μεγέθυνση"
 
 msgid "Accepted"
 msgstr "Έγινε αποδεκτό"
@@ -1518,6 +1533,9 @@ msgstr "Προειδοποιήσεις"
 msgid "Workshop"
 msgstr "Εργαστήριο"
 
+msgid "Zoom out"
+msgstr "Σμίκρυνση"
+
 msgid "download"
 msgstr "λήψη"
 
@@ -1718,6 +1736,9 @@ msgstr "Ποσότητα:"
 
 msgid "Questions"
 msgstr "Ερωτήσεις"
+
+msgid "Reachable"
+msgstr "Προσβάσιμη"
 
 msgid "Read mail"
 msgstr "Ανάγνωση email"
@@ -2373,6 +2394,9 @@ msgstr "Επόμενα event"
 msgid "Not scanned"
 msgstr "Non scansionato"
 
+msgid "Not visible"
+msgstr "Μη ορατή"
+
 msgid "Only tokens"
 msgstr "Μόνο μάρκες"
 
@@ -2519,6 +2543,9 @@ msgstr "A4 οριζόντιο"
 
 msgid "A5 landscape"
 msgstr "A5 οριζόντιο"
+
+msgid "Ability tree"
+msgstr "Δέντρο ικανοτήτων"
 
 msgid "Ability type"
 msgstr "Τύπος ικανότητας"
@@ -2842,6 +2869,9 @@ msgstr "Ανάθεση Badges"
 msgid "Authorisation"
 msgstr "Εξουσιοδότηση"
 
+msgid "Available now"
+msgstr "Διαθέσιμη τώρα"
+
 msgid "Average value"
 msgstr "Μέση τιμή"
 
@@ -2910,6 +2940,9 @@ msgstr "Εξωτερικός ιστότοπος"
 
 msgid "Faction cover"
 msgstr "Εξώφυλλο παράταξης"
+
+msgid "Fit to screen"
+msgstr "Προσαρμογή στην οθόνη"
 
 msgid "Form sections"
 msgstr "Ενότητες φόρμας"
@@ -4041,6 +4074,9 @@ msgstr "Ανατεθειμένη ποσότητα"
 msgid "Awaiting approval"
 msgstr "Αναμένει έγκριση"
 
+msgid "Back to abilities"
+msgstr "Πίσω στις ικανότητες"
+
 msgid "Cancellation date"
 msgstr "Ημερομηνία ακύρωσης"
 
@@ -4480,6 +4516,9 @@ msgstr "Επεξεργασία πληρωμής"
 
 msgid "Preferences saved!"
 msgstr "Οι προτιμήσεις αποθηκεύτηκαν!"
+
+msgid "Prerequisite cycle"
+msgstr "Κύκλος προαπαιτούμενων"
 
 msgid "Previewing version"
 msgstr "Προεπισκόπηση έκδοσης"
@@ -4961,6 +5000,9 @@ msgstr "Ρύθμισε τους τύπους ικανοτήτων"
 
 msgid "Show the leaderboard"
 msgstr "Εμφάνισε τον πίνακα κατάταξης"
+
+msgid "Standalone abilities"
+msgstr "Ανεξάρτητες ικανότητες"
 
 msgid "Terms and Conditions"
 msgstr "Όροι και προϋποθέσεις"
@@ -5939,6 +5981,9 @@ msgstr "Πληρωμές που αναμένουν έγκριση"
 msgid "Pre-register to the event!"
 msgstr "Κάνε προεγγραφή στην εκδήλωση!"
 
+msgid "Prerequisites to buy first"
+msgstr "Προαπαιτούμενα που πρέπει να αγοράσεις πρώτα"
+
 msgid "Receipt already confirmed."
 msgstr "Η απόδειξη έχει ήδη επιβεβαιωθεί."
 
@@ -6091,6 +6136,9 @@ msgstr "Δεν υπάρχουν ακόμη μεταφορές αποθέματο
 
 msgid "Not saved, check the fields"
 msgstr "Δεν αποθηκεύτηκε, έλεγξε τα πεδία"
+
+msgid "Not visible to participants"
+msgstr "Μη ορατή στους συμμετέχοντες"
 
 msgid "Opted out of communications"
 msgstr "Έχει επιλέξει να μη λαμβάνει επικοινωνίες"
@@ -6366,6 +6414,9 @@ msgstr "Η ημερομηνία λήξης αυτής της εκδήλωσης"
 
 msgid "This event has been cancelled"
 msgstr "Αυτό το event έχει ακυρωθεί"
+
+msgid "Total cost with prerequisites"
+msgstr "Συνολικό κόστος με τα προαπαιτούμενα"
 
 #, python-format
 msgid "Unknown choice type: %(type)s"
@@ -7933,6 +7984,9 @@ msgstr ""
 msgid "Randomly select lottery tickets to upgrade"
 msgstr "Επίλεξε τυχαία λαχνούς για αναβάθμιση"
 
+msgid "Requires an ability that is not available."
+msgstr "Απαιτεί μια ικανότητα που δεν είναι διαθέσιμη."
+
 msgid "Reserve additional tickets beyond your own"
 msgstr "Κράτησε επιπλέον εισιτήρια πέρα από το δικό σου"
 
@@ -8178,6 +8232,9 @@ msgstr "Δεν έχει ανατεθεί ακόμα κανένα αντικεί�
 
 msgid "No participants have been issued tokens yet."
 msgstr "Δεν έχουν εκδοθεί ακόμη token σε συμμετέχοντες."
+
+msgid "Only while the character is not yet approved"
+msgstr "Μόνο όσο ο χαρακτήρας δεν έχει εγκριθεί ακόμα"
 
 msgid "Permanently delete this session of the event"
 msgstr "Διάγραψε οριστικά αυτή τη συνεδρία της εκδήλωσης"
@@ -8694,6 +8751,9 @@ msgstr "Είσαι σίγουρος; Τα στοιχεία ίσως να μην 
 msgid "Background image displayed across all event pages"
 msgstr "Εικόνα φόντου που εμφανίζεται σε όλες τις σελίδες της εκδήλωσης"
 
+msgid "Blocked by an exclusive group you already filled."
+msgstr "Μπλοκαρισμένη από μια αποκλειστική ομάδα που έχεις ήδη συμπληρώσει."
+
 msgid "Character not found, or not playing in this event"
 msgstr "Ο χαρακτήρας δεν βρέθηκε ή δεν συμμετέχει σε αυτό το event"
 
@@ -8791,6 +8851,9 @@ msgstr "Περιηγήσου σε όλες τις οικονομικές κιν�
 
 msgid "Color for clickable links and interactive elements"
 msgstr "Χρώμα για συνδέσμους με δυνατότητα κλικ και διαδραστικά στοιχεία"
+
+msgid "Costs may change once you acquire other abilities."
+msgstr "Το κόστος μπορεί να αλλάξει όταν αποκτήσεις άλλες ικανότητες."
 
 msgid "Define the data collected in the user profile form"
 msgstr "Όρισε τα δεδομένα που συλλέγονται στη φόρμα προφίλ χρήστη"
@@ -9437,6 +9500,11 @@ msgstr ""
 msgid "No debrief questions have been set up for this event yet."
 msgstr "Δεν έχουν οριστεί ακόμη ερωτήσεις απολογισμού για αυτό το event."
 
+msgid "Not enough experience points, counting its prerequisites."
+msgstr ""
+"Δεν έχεις αρκετούς πόντους εμπειρίας, υπολογίζοντας και τα προαπαιτούμενά "
+"της."
+
 msgid "Number of options to put in order of preference (0 = all)"
 msgstr "Αριθμός επιλογών που θα βάλεις σε σειρά προτίμησης (0 = όλες)"
 
@@ -9869,6 +9937,9 @@ msgstr ""
 
 msgid "Assign the characters following the participants' preferences"
 msgstr "Ανάθεση των χαρακτήρων σύμφωνα με τις προτιμήσεις των συμμετεχόντων"
+
+msgid "Can be acquired only while the character is not yet approved."
+msgstr "Μπορεί να αποκτηθεί μόνο όσο ο χαρακτήρας δεν έχει εγκριθεί ακόμα."
 
 msgid "Cannot issue a refund: neither tokens nor credits are enabled"
 msgstr ""
@@ -14265,6 +14336,13 @@ msgstr ""
 "Έλεγξε τις αλλαγές ποσοτήτων που θα εφαρμοστούν στο απόθεμα της αποθήκης "
 "πριν επιβεβαιώσεις την οριστικοποίηση"
 
+msgid ""
+"This ability is part of a prerequisite cycle: it can never be acquired. "
+"Check its prerequisites."
+msgstr ""
+"Αυτή η ικανότητα είναι μέρος ενός κύκλου προαπαιτούμενων: δεν μπορεί να "
+"αποκτηθεί ποτέ. Έλεγξε τα προαπαιτούμενά της."
+
 #, python-format
 msgid ""
 "This event handles the signup requests of %(events)s, so it cannot send its "
@@ -15576,6 +15654,14 @@ msgid ""
 msgstr ""
 "Ενεργοποιεί το πεδίο «κλειδωμένο», που εμποδίζει τους παίκτες να δουν το "
 "πλήρες φύλλο χαρακτήρα ακόμη κι όταν αυτό έχει ανατεθεί."
+
+msgid ""
+"If enabled, participants can see the abilities arranged as a tree of "
+"prerequisites, to plan which ones to aim for."
+msgstr ""
+"Αν είναι ενεργοποιημένο, οι συμμετέχοντες μπορούν να βλέπουν τις ικανότητες "
+"οργανωμένες σε δέντρο προαπαιτούμενων, για να σχεδιάζουν ποιες θέλουν να "
+"αποκτήσουν."
 
 msgid ""
 "If enabled, show on the event page the total number of tickets sold, plus "

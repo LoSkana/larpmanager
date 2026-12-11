@@ -23,6 +23,9 @@ msgstr "Edad"
 msgid "All"
 msgstr "Todos"
 
+msgid "Buy"
+msgstr "Comprar"
+
 msgid "End"
 msgstr "Fin"
 
@@ -254,6 +257,9 @@ msgstr "Nivel"
 msgid "Time"
 msgstr "Hora"
 
+msgid "Tree"
+msgstr "Árbol"
+
 msgid "Type"
 msgstr "Tipo"
 
@@ -410,6 +416,9 @@ msgstr "Otro"
 
 msgid "Owing"
 msgstr "Debido"
+
+msgid "Owned"
+msgstr "Adquirida"
 
 msgid "Payed"
 msgstr "Pagado"
@@ -1143,6 +1152,9 @@ msgstr "Entradas"
 msgid "Tooltip"
 msgstr "Información emergente"
 
+msgid "Unlocks"
+msgstr "Desbloquea"
+
 msgid "Updates"
 msgstr "Actualizaciones"
 
@@ -1172,6 +1184,9 @@ msgstr "En curso"
 
 msgid "Writing"
 msgstr "Escritura"
+
+msgid "Zoom in"
+msgstr "Acercar"
 
 msgid "Accepted"
 msgstr "Aceptado"
@@ -1518,6 +1533,9 @@ msgstr "Advertencias"
 msgid "Workshop"
 msgstr "Taller"
 
+msgid "Zoom out"
+msgstr "Alejar"
+
 msgid "download"
 msgstr "descargar"
 
@@ -1718,6 +1736,9 @@ msgstr "Cantidad:"
 
 msgid "Questions"
 msgstr "Preguntas"
+
+msgid "Reachable"
+msgstr "Alcanzable"
 
 msgid "Read mail"
 msgstr "Leer el correo"
@@ -2373,6 +2394,9 @@ msgstr "Próximos eventos"
 msgid "Not scanned"
 msgstr "No escaneado"
 
+msgid "Not visible"
+msgstr "No visible"
+
 msgid "Only tokens"
 msgstr "Solo tokens"
 
@@ -2519,6 +2543,9 @@ msgstr "A4 horizontal"
 
 msgid "A5 landscape"
 msgstr "A5 horizontal"
+
+msgid "Ability tree"
+msgstr "Árbol de habilidades"
 
 msgid "Ability type"
 msgstr "Tipo de habilidad"
@@ -2842,6 +2869,9 @@ msgstr "Asignar Badges"
 msgid "Authorisation"
 msgstr "Autorización"
 
+msgid "Available now"
+msgstr "Disponible ahora"
+
 msgid "Average value"
 msgstr "Valor medio"
 
@@ -2910,6 +2940,9 @@ msgstr "Sitio web externo"
 
 msgid "Faction cover"
 msgstr "Portada de facción"
+
+msgid "Fit to screen"
+msgstr "Ajustar a la pantalla"
 
 msgid "Form sections"
 msgstr "Secciones del formulario"
@@ -4041,6 +4074,9 @@ msgstr "Cantidad asignada"
 msgid "Awaiting approval"
 msgstr "En espera de aprobación"
 
+msgid "Back to abilities"
+msgstr "Volver a las habilidades"
+
 msgid "Cancellation date"
 msgstr "Fecha de cancelación"
 
@@ -4480,6 +4516,9 @@ msgstr "Procesamiento de pagos"
 
 msgid "Preferences saved!"
 msgstr "Preferencias guardadas!"
+
+msgid "Prerequisite cycle"
+msgstr "Ciclo de prerrequisitos"
 
 msgid "Previewing version"
 msgstr "Vista previa de la versión"
@@ -4961,6 +5000,9 @@ msgstr "Establecer tipos de habilidad"
 
 msgid "Show the leaderboard"
 msgstr "Mostrar la tabla de clasificación"
+
+msgid "Standalone abilities"
+msgstr "Habilidades independientes"
 
 msgid "Terms and Conditions"
 msgstr "Términos y Condiciones"
@@ -5939,6 +5981,9 @@ msgstr "Pagos pendientes de aprobación"
 msgid "Pre-register to the event!"
 msgstr "¡Preinscríbete al evento!"
 
+msgid "Prerequisites to buy first"
+msgstr "Prerrequisitos que comprar antes"
+
 msgid "Receipt already confirmed."
 msgstr "Recibo ya confirmado."
 
@@ -6091,6 +6136,9 @@ msgstr "Aún no hay transferencias."
 
 msgid "Not saved, check the fields"
 msgstr "No guardado, revisa los campos"
+
+msgid "Not visible to participants"
+msgstr "No visible para los participantes"
 
 msgid "Opted out of communications"
 msgstr "Has decidido no recibir comunicaciones"
@@ -6366,6 +6414,9 @@ msgstr "Fecha en la que finaliza este evento"
 
 msgid "This event has been cancelled"
 msgstr "Este evento ha sido cancelado"
+
+msgid "Total cost with prerequisites"
+msgstr "Coste total con prerrequisitos"
 
 #, python-format
 msgid "Unknown choice type: %(type)s"
@@ -7933,6 +7984,9 @@ msgstr ""
 msgid "Randomly select lottery tickets to upgrade"
 msgstr "Selecciona al azar boletos de lotería para mejorarlos"
 
+msgid "Requires an ability that is not available."
+msgstr "Requiere una habilidad que no está disponible."
+
 msgid "Reserve additional tickets beyond your own"
 msgstr "Reserva entradas adicionales más allá de la tuya"
 
@@ -8178,6 +8232,9 @@ msgstr "Todavía no se ha asignado ningún elemento a ningún área."
 
 msgid "No participants have been issued tokens yet."
 msgstr "Todavía no se han entregado tokens a ningún participante."
+
+msgid "Only while the character is not yet approved"
+msgstr "Solo mientras el personaje aún no esté aprobado"
 
 msgid "Permanently delete this session of the event"
 msgstr "Elimina permanentemente esta sesión del evento"
@@ -8693,6 +8750,9 @@ msgstr "¿Estás seguro? Puede que los elementos no sean recuperables."
 msgid "Background image displayed across all event pages"
 msgstr "Imagen de fondo en todas las páginas del evento"
 
+msgid "Blocked by an exclusive group you already filled."
+msgstr "Bloqueada por un grupo exclusivo que ya has completado."
+
 msgid "Character not found, or not playing in this event"
 msgstr "Personaje no encontrado o no participa en este evento"
 
@@ -8785,6 +8845,9 @@ msgstr "Ver todos los movimientos financieros de un año determinado"
 
 msgid "Color for clickable links and interactive elements"
 msgstr "Color para enlaces clicables y elementos interactivos"
+
+msgid "Costs may change once you acquire other abilities."
+msgstr "Los costes pueden cambiar cuando adquieras otras habilidades."
 
 msgid "Define the data collected in the user profile form"
 msgstr "Define los datos recogidos en el formulario de perfil de usuario"
@@ -9406,6 +9469,10 @@ msgid "No debrief questions have been set up for this event yet."
 msgstr ""
 "Todavía no se han configurado preguntas de evaluación para este evento."
 
+msgid "Not enough experience points, counting its prerequisites."
+msgstr ""
+"No tienes suficientes puntos de experiencia, contando sus prerrequisitos."
+
 msgid "Number of options to put in order of preference (0 = all)"
 msgstr "Número de opciones que ordenar por preferencia (0 = todas)"
 
@@ -9825,6 +9892,9 @@ msgstr ""
 
 msgid "Assign the characters following the participants' preferences"
 msgstr "Asigna los personajes siguiendo las preferencias de los participantes"
+
+msgid "Can be acquired only while the character is not yet approved."
+msgstr "Solo se puede adquirir mientras el personaje aún no esté aprobado."
 
 msgid "Cannot issue a refund: neither tokens nor credits are enabled"
 msgstr ""
@@ -14139,6 +14209,13 @@ msgstr ""
 "Revisa los cambios en las cantidades que se aplicarán al stock del almacén "
 "antes de confirmar la operación"
 
+msgid ""
+"This ability is part of a prerequisite cycle: it can never be acquired. "
+"Check its prerequisites."
+msgstr ""
+"Esta habilidad forma parte de un ciclo de prerrequisitos: nunca se podrá "
+"adquirir. Revisa sus prerrequisitos."
+
 #, python-format
 msgid ""
 "This event handles the signup requests of %(events)s, so it cannot send its "
@@ -15453,6 +15530,13 @@ msgid ""
 msgstr ""
 "Activa el campo «bloqueado», que impide que los jugadores vean la ficha "
 "completa del personaje incluso cuando está asignado."
+
+msgid ""
+"If enabled, participants can see the abilities arranged as a tree of "
+"prerequisites, to plan which ones to aim for."
+msgstr ""
+"Si está activado, los participantes pueden ver las habilidades organizadas "
+"como un árbol de prerrequisitos, para planificar a cuáles aspirar."
 
 msgid ""
 "If enabled, show on the event page the total number of tickets sold, plus "

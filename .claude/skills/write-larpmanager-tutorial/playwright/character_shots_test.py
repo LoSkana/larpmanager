@@ -289,6 +289,70 @@ def test_xp(browser_type, live_server) -> None:
     sh.close()
 
 
+def test_xp_tree(browser_type, live_server) -> None:
+    sh = Shooter(browser_type, live_server, 205, "xp")
+    base, characters = _world(sh, "experience")
+    event = base["event"]
+    set_config(event, "exp_user", "True")
+    set_config(event, "exp_start", "10")
+    set_config(event, "exp_tree", "True")
+    system = SystemExp.objects.filter(event=event).first() or SystemExp.objects.create(
+        event=event, number=1, name="Default"
+    )
+    types = {
+        name: AbilityTypeExp.objects.create(event=event, number=number, name=name)
+        for number, name in enumerate(["Combat", "Magic"], 1)
+    }
+    abilities = {}
+    for number, (name, typ, cost, prerequisite, descr) in enumerate(
+        [
+            ("Brawling", "Combat", 1, "", "Fight bare-handed."),
+            ("Sword mastery", "Combat", 2, "Brawling", "Fight with a blade."),
+            ("Shield wall", "Combat", 2, "Brawling", "Block a volley of arrows."),
+            ("Riposte", "Combat", 3, "Sword mastery", "Strike back right after a parry."),
+            ("Iron fortress", "Combat", 4, "Shield wall", "Ignore the first hit of every fight."),
+            ("Blade dance", "Combat", 5, "Riposte", "Fight two opponents at once."),
+            ("Arcane focus", "Magic", 2, "", "Channel magic through a focus."),
+            ("Fireball", "Magic", 3, "Arcane focus", "Hurl a ball of fire."),
+            ("Meteor", "Magic", 6, "Fireball", "Call a burning stone from the sky."),
+        ],
+        1,
+    ):
+        abilities[name] = AbilityExp.objects.create(
+            event=event,
+            number=number,
+            name=name,
+            typ=types[typ],
+            system=system,
+            cost=cost,
+            visible=True,
+            descr=f"<p>{descr}</p>",
+        )
+        if prerequisite:
+            abilities[name].prerequisites.add(abilities[prerequisite])
+    abilities["Brawling"].characters.add(characters[0])
+    refresh()
+
+    page = sh.goto(sh.page(PLAYER), f"test/character/{characters[0].uuid}/abilities/")
+    # Fixed canvas height, so the tree fills it instead of following the viewport grown for the capture
+    page.add_style_tag(content=".ability-tree-canvas { height: 470px !important; }")
+    page.locator("#ability_view_toggle .ability-tab-btn[data-view=tree]").click()
+    page.wait_for_timeout(500)
+    sh.shot(
+        13,
+        [page.locator("#ability_view_toggle"), page.locator("#ability_tree .ability-tree-body")],
+        "Ability tree of a character",
+    )
+    page.locator(".ability-tree-node", has_text="Riposte").click()
+    page.wait_for_timeout(500)
+    sh.shot(
+        14,
+        page.locator("#ability_tree .ability-tree-body"),
+        "Ability selected in the tree, with its path of prerequisites",
+    )
+    sh.close()
+
+
 def test_ensemble(browser_type, live_server) -> None:
     sh = Shooter(browser_type, live_server, 215, "ensemble")
     _world(sh, "ensemble")
