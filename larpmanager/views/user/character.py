@@ -93,6 +93,7 @@ from larpmanager.utils.registrations.characters import (
     get_player_signup,
 )
 from larpmanager.utils.registrations.status import registration_status
+from larpmanager.utils.services.ability_tree import build_character_ability_tree
 from larpmanager.utils.services.character import (
     _get_character_cache_id,
     check_missing_mandatory,
@@ -1077,6 +1078,7 @@ def character_abilities(request: HttpRequest, event_slug: str, character_uuid: s
     char = context["character"]
 
     context["exp_name"] = get_event_config(context["event"].id, "exp_name", context=context)
+    context["exp_tree"] = get_event_config(context["event"].parent_id or context["event"].id, "exp_tree")
 
     # Ensure char.addit is populated with per-system exp data
     add_char_addit(char)
@@ -1154,6 +1156,11 @@ def character_abilities(request: HttpRequest, event_slug: str, character_uuid: s
     context["has_available"] = bool(context["available"])
     # Serialize available with string keys for safe JS embedding
     context["available"] = json.dumps({str(k): v for k, v in context["available"].items()})
+
+    # Tree of all the abilities, with owned, available, reachable and locked ones
+    if context["exp_tree"]:
+        context["multiple_systems"] = multiple_systems
+        context["ability_tree"] = build_character_ability_tree(char, exp_context, exp_avail_by_system)
 
     # Add undo functionality for recent ability changes
     context["undo_abilities"] = get_undo_abilities(context, context["character"])

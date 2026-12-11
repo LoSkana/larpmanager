@@ -1,0 +1,58 @@
+{% load i18n %}
+<div class="ability-tree" id="ability_tree" data-mode="{{ tree_mode }}">
+    <div class="ability-tree-controls">
+        <div class="ability-search-bar">
+            <input type="text"
+                   id="ability_tree_search"
+                   placeholder="{% trans 'Search abilities' %}..."
+                   autocomplete="off">
+        </div>
+        <div class="ability-type-tabs" id="ability_tree_types"></div>
+        <div class="ability-tree-zoom">
+            <button type="button" id="ability_tree_zoom_in" qtip="{% trans "Zoom in" %}">
+                <i class="fa-solid fa-magnifying-glass-plus"></i>
+            </button>
+            <button type="button"
+                    id="ability_tree_zoom_out"
+                    qtip="{% trans "Zoom out" %}">
+                <i class="fa-solid fa-magnifying-glass-minus"></i>
+            </button>
+            <button type="button"
+                    id="ability_tree_fit"
+                    qtip="{% trans "Fit to screen" %}">
+                <i class="fa-solid fa-expand"></i>
+            </button>
+        </div>
+    </div>
+    <div class="ability-tree-legend">
+        {% if tree_mode == "character" %}
+            <span class="ability-tree-legend-item state-owned"><i class="fa-solid fa-circle-check"></i> {% trans "Owned" %}</span>
+            <span class="ability-tree-legend-item state-available"><i class="fa-solid fa-cart-plus"></i> {% trans "Available now" %}</span>
+            <span class="ability-tree-legend-item state-reachable"><i class="fa-solid fa-route"></i> {% trans "Reachable" %}</span>
+            <span class="ability-tree-legend-item state-locked"><i class="fa-solid fa-lock"></i> {% trans "Locked" %}</span>
+        {% else %}
+            <span class="ability-tree-legend-item state-hidden"><i class="fa-solid fa-eye-slash"></i> {% trans "Not visible" %}</span>
+            <span class="ability-tree-legend-item state-cycle"><i class="fa-solid fa-rotate"></i> {% trans "Prerequisite cycle" %}</span>
+        {% endif %}
+    </div>
+    <div class="ability-tree-body">
+        <div class="ability-tree-canvas" id="ability_tree_canvas">
+            <svg id="ability_tree_svg" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                <marker id="ability_tree_arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" />
+                </marker>
+                </defs>
+                <g id="ability_tree_viewport">
+                </g>
+            </svg>
+        </div>
+        <div class="ability-tree-panel hide" id="ability_tree_panel"></div>
+    </div>
+    <div class="ability-tree-standalone hide" id="ability_tree_standalone">
+        <h2 class="c title">{% trans "Standalone abilities" %}</h2>
+        <div class="ability-tree-standalone-grid"
+             id="ability_tree_standalone_grid"></div>
+    </div>
+    <p class="ability-empty-msg hide" id="ability_tree_empty">{% trans "No abilities found." %}</p>
+</div>

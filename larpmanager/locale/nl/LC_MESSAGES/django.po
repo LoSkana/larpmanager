@@ -23,6 +23,9 @@ msgstr "Leeftijd"
 msgid "All"
 msgstr "Alle"
 
+msgid "Buy"
+msgstr "Kopen"
+
 msgid "End"
 msgstr "Einde"
 
@@ -254,6 +257,9 @@ msgstr "Niveau"
 msgid "Time"
 msgstr "Tijd"
 
+msgid "Tree"
+msgstr "Boom"
+
 msgid "Type"
 msgstr "Type"
 
@@ -410,6 +416,9 @@ msgstr "Andere"
 
 msgid "Owing"
 msgstr "Te betalen"
+
+msgid "Owned"
+msgstr "In bezit"
 
 msgid "Payed"
 msgstr "Betaald"
@@ -1143,6 +1152,9 @@ msgstr "Tickets"
 msgid "Tooltip"
 msgstr "Tooltip"
 
+msgid "Unlocks"
+msgstr "Ontgrendelt"
+
 msgid "Updates"
 msgstr "Updates"
 
@@ -1172,6 +1184,9 @@ msgstr "In behandeling"
 
 msgid "Writing"
 msgstr "Schrijven"
+
+msgid "Zoom in"
+msgstr "Inzoomen"
 
 msgid "Accepted"
 msgstr "Geaccepteerd"
@@ -1518,6 +1533,9 @@ msgstr "Waarschuwingen"
 msgid "Workshop"
 msgstr "Workshop"
 
+msgid "Zoom out"
+msgstr "Uitzoomen"
+
 msgid "download"
 msgstr "downloaden"
 
@@ -1715,6 +1733,9 @@ msgstr "Hoeveelheid:"
 
 msgid "Questions"
 msgstr "Vragen"
+
+msgid "Reachable"
+msgstr "Bereikbaar"
 
 msgid "Read mail"
 msgstr "Post lezen"
@@ -2367,6 +2388,9 @@ msgstr "Komende evenementen"
 msgid "Not scanned"
 msgstr "Niet gescand"
 
+msgid "Not visible"
+msgstr "Niet zichtbaar"
+
 msgid "Only tokens"
 msgstr "Alleen tokens"
 
@@ -2513,6 +2537,9 @@ msgstr "A4 liggend"
 
 msgid "A5 landscape"
 msgstr "A5 liggend"
+
+msgid "Ability tree"
+msgstr "Vaardighedenboom"
 
 msgid "Ability type"
 msgstr "Type vaardigheid"
@@ -2836,6 +2863,9 @@ msgstr "Badges toewijzen"
 msgid "Authorisation"
 msgstr "Autorisatie"
 
+msgid "Available now"
+msgstr "Nu beschikbaar"
+
 msgid "Average value"
 msgstr "Gemiddelde waarde"
 
@@ -2904,6 +2934,9 @@ msgstr "Externe site"
 
 msgid "Faction cover"
 msgstr "Factie-omslag"
+
+msgid "Fit to screen"
+msgstr "Passend maken"
 
 msgid "Form sections"
 msgstr "Formuliersecties"
@@ -4035,6 +4068,9 @@ msgstr "Toegewezen hoeveelheid"
 msgid "Awaiting approval"
 msgstr "In afwachting van goedkeuring"
 
+msgid "Back to abilities"
+msgstr "Terug naar vaardigheden"
+
 msgid "Cancellation date"
 msgstr "Annuleringsdatum"
 
@@ -4474,6 +4510,9 @@ msgstr "Betalingsverwerking"
 
 msgid "Preferences saved!"
 msgstr "Voorkeuren opgeslagen!"
+
+msgid "Prerequisite cycle"
+msgstr "Cyclus van vereisten"
 
 msgid "Previewing version"
 msgstr "Versievoorbeeld"
@@ -4952,6 +4991,9 @@ msgstr "Typen vaardigheden instellen"
 
 msgid "Show the leaderboard"
 msgstr "Laat het klassement zien"
+
+msgid "Standalone abilities"
+msgstr "Losse vaardigheden"
 
 msgid "Terms and Conditions"
 msgstr "Algemene voorwaarden"
@@ -5930,6 +5972,9 @@ msgstr "Betalingen die nog moeten worden goedgekeurd"
 msgid "Pre-register to the event!"
 msgstr "Schrijf je vooraf in op het evenement!"
 
+msgid "Prerequisites to buy first"
+msgstr "Eerst te kopen vereisten"
+
 msgid "Receipt already confirmed."
 msgstr "Betalingsbewijs al bevestigd."
 
@@ -6082,6 +6127,9 @@ msgstr "Nog geen transfers."
 
 msgid "Not saved, check the fields"
 msgstr "Niet opgeslagen, controleer de velden"
+
+msgid "Not visible to participants"
+msgstr "Niet zichtbaar voor deelnemers"
 
 msgid "Opted out of communications"
 msgstr "Je hebt je afgemeld voor communicatie"
@@ -6357,6 +6405,9 @@ msgstr "De datum waarop dit evenement eindigt"
 
 msgid "This event has been cancelled"
 msgstr "Dit evenement is geannuleerd"
+
+msgid "Total cost with prerequisites"
+msgstr "Totale kosten inclusief vereisten"
 
 #, python-format
 msgid "Unknown choice type: %(type)s"
@@ -7919,6 +7970,9 @@ msgstr "Voorbeeld is gereset. Er wordt nu de organisatieversie gebruikt."
 msgid "Randomly select lottery tickets to upgrade"
 msgstr "Selecteer willekeurig loterijtickets om te upgraden"
 
+msgid "Requires an ability that is not available."
+msgstr "Vereist een vaardigheid die niet beschikbaar is."
+
 msgid "Reserve additional tickets beyond your own"
 msgstr "Reserveer extra tickets naast je eigen tickets"
 
@@ -8161,6 +8215,9 @@ msgstr "Er zijn nog geen items aan een zone toegewezen."
 
 msgid "No participants have been issued tokens yet."
 msgstr "Er zijn nog geen tokens uitgegeven aan deelnemers."
+
+msgid "Only while the character is not yet approved"
+msgstr "Alleen zolang het personage nog niet is goedgekeurd"
 
 msgid "Permanently delete this session of the event"
 msgstr "Verwijder deze sessie van het evenement permanent"
@@ -8676,6 +8733,9 @@ msgstr "Weet je het zeker? De items zijn mogelijk niet herstelbaar."
 msgid "Background image displayed across all event pages"
 msgstr "Achtergrondafbeelding weergegeven op alle evenementpagina's"
 
+msgid "Blocked by an exclusive group you already filled."
+msgstr "Geblokkeerd door een exclusieve groep die je al hebt gevuld."
+
 msgid "Character not found, or not playing in this event"
 msgstr "Personage niet gevonden of speelt niet mee in dit evenement"
 
@@ -8769,6 +8829,9 @@ msgstr "Bekijk alle financiële transacties voor een geselecteerd jaar"
 
 msgid "Color for clickable links and interactive elements"
 msgstr "Kleur voor klikbare links en interactieve elementen"
+
+msgid "Costs may change once you acquire other abilities."
+msgstr "De kosten kunnen veranderen zodra je andere vaardigheden verkrijgt."
 
 msgid "Define the data collected in the user profile form"
 msgstr "Definieer de verzamelde gegevens in het gebruikersprofielformulier"
@@ -9383,6 +9446,9 @@ msgstr "Hoofdkleur voor tekstinhoud op alle pagina's van je evenement"
 msgid "No debrief questions have been set up for this event yet."
 msgstr "Er zijn nog geen nabesprekingsvragen ingesteld voor dit evenement."
 
+msgid "Not enough experience points, counting its prerequisites."
+msgstr "Niet genoeg ervaringspunten, inclusief de vereisten."
+
 msgid "Number of options to put in order of preference (0 = all)"
 msgstr "Aantal opties om op volgorde van voorkeur te zetten (0 = alle)"
 
@@ -9796,6 +9862,10 @@ msgstr ""
 
 msgid "Assign the characters following the participants' preferences"
 msgstr "Wijs de personages toe volgens de voorkeuren van de deelnemers"
+
+msgid "Can be acquired only while the character is not yet approved."
+msgstr ""
+"Kan alleen worden verkregen zolang het personage nog niet is goedgekeurd."
 
 msgid "Cannot issue a refund: neither tokens nor credits are enabled"
 msgstr ""
@@ -14139,6 +14209,13 @@ msgstr ""
 "Bekijk de wijzigingen in de hoeveelheden die op de magazijnvoorraad worden "
 "toegepast voordat je de bewerking bevestigt"
 
+msgid ""
+"This ability is part of a prerequisite cycle: it can never be acquired. "
+"Check its prerequisites."
+msgstr ""
+"Deze vaardigheid maakt deel uit van een cyclus van vereisten: ze kan nooit "
+"worden verkregen. Controleer de vereisten."
+
 #, python-format
 msgid ""
 "This event handles the signup requests of %(events)s, so it cannot send its "
@@ -15451,6 +15528,13 @@ msgid ""
 msgstr ""
 "Schakelt het veld 'vergrendeld' in, waarmee spelers het volledige "
 "personageblad niet kunnen bekijken, zelfs wanneer het is toegewezen."
+
+msgid ""
+"If enabled, participants can see the abilities arranged as a tree of "
+"prerequisites, to plan which ones to aim for."
+msgstr ""
+"Als dit aanstaat, kunnen deelnemers de vaardigheden zien als een boom van "
+"vereisten, zodat ze kunnen plannen welke ze willen halen."
 
 msgid ""
 "If enabled, show on the event page the total number of tickets sold, plus "

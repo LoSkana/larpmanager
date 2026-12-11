@@ -1,0 +1,466 @@
+{% load i18n static %}
+<script src="{% static 'node_modules/@dagrejs/dagre/dist/dagre.min.js' %}"></script>
+{{ ability_tree|json_script:"ability-tree-data" }}
+<script nonce="{{ csp_nonce }}">
+window.addEventListener('DOMContentLoaded', function() {
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const NODE_WIDTH = 190;
+    const NODE_HEIGHT = 64;
+    const MIN_ZOOM = 0.2;
+    const MAX_ZOOM = 2.5;
+    const MIN_FIT_ZOOM = 0.6;
+
+    const data = JSON.parse(document.getElementById('ability-tree-data').textContent);
+    const root = document.getElementById('ability_tree');
+    const mode = root.dataset.mode;
+    const multipleSystems = {{ multiple_systems|yesno:"true,false" }};
+    const expName = "{% filter escapejs %}{% if exp_name %}{{ exp_name }}{% else %}{% trans "XP" %}{% endif %}{% endfilter %}";
+    const editUrl = "{% if tree_mode == 'orga' %}{% url 'orga_exp_abilities_edit' run.get_slug '00000000-0000-0000-0000-000000000000' %}{% endif %}";
+
+    const labels = {
+        all: "{% filter escapejs %}{% trans 'All' %}{% endfilter %}",
+        cost: "{% filter escapejs %}{% trans 'Cost' %}{% endfilter %}",
+        pathCost: "{% filter escapejs %}{% trans 'Total cost with prerequisites' %}{% endfilter %}",
+        toBuy: "{% filter escapejs %}{% trans 'Prerequisites to buy first' %}{% endfilter %}",
+        prereqs: "{% filter escapejs %}{% trans 'Prerequisites' %}{% endfilter %}",
+        unlocks: "{% filter escapejs %}{% trans 'Unlocks' %}{% endfilter %}",
+        requirements: "{% filter escapejs %}{% trans 'Requirements' %}{% endfilter %}",
+        system: "{% filter escapejs %}{% trans 'System' %}{% endfilter %}",
+        creationOnly: "{% filter escapejs %}{% trans 'Only while the character is not yet approved' %}{% endfilter %}",
+        notVisible: "{% filter escapejs %}{% trans 'Not visible to participants' %}{% endfilter %}",
+        cycle: "{% filter escapejs %}{% trans 'This ability is part of a prerequisite cycle: it can never be acquired. Check its prerequisites.' %}{% endfilter %}",
+        edit: "{% filter escapejs %}{% trans 'Edit' %}{% endfilter %}",
+        close: "{% filter escapejs %}{% trans 'Close' %}{% endfilter %}",
+        estimate: "{% filter escapejs %}{% trans 'Costs may change once you acquire other abilities.' %}{% endfilter %}",
+        states: {
+            owned: "{% filter escapejs %}{% trans 'Owned' %}{% endfilter %}",
+            available: "{% filter escapejs %}{% trans 'Available now' %}{% endfilter %}",
+            reachable: "{% filter escapejs %}{% trans 'Reachable' %}{% endfilter %}",
+            locked: "{% filter escapejs %}{% trans 'Locked' %}{% endfilter %}",
+        },
+        reasons: {
+            cost: "{% filter escapejs %}{% trans 'Not enough experience points, counting its prerequisites.' %}{% endfilter %}",
+            exclusive: "{% filter escapejs %}{% trans 'Blocked by an exclusive group you already filled.' %}{% endfilter %}",
+            creation: "{% filter escapejs %}{% trans 'Can be acquired only while the character is not yet approved.' %}{% endfilter %}",
+            unavailable: "{% filter escapejs %}{% trans 'Requires an ability that is not available.' %}{% endfilter %}",
+        },
+    };
+    const stateIcons = {
+        owned: 'fa-circle-check',
+        available: 'fa-cart-plus',
+        reachable: 'fa-route',
+        locked: 'fa-lock',
+    };
+
+    // Index nodes and link them to their prerequisites and to the abilities they unlock
+    const byUuid = {};
+    data.nodes.forEach(function(node) {
+        node.parents = [];
+        node.children = [];
+        byUuid[node.uuid] = node;
+    });
+    data.edges.forEach(function(edge) {
+        byUuid[edge[1]].parents.push(edge[0]);
+        byUuid[edge[0]].children.push(edge[1]);
+    });
+
+    const svg = document.getElementById('ability_tree_svg');
+    const viewport = document.getElementById('ability_tree_viewport');
+    const canvas = document.getElementById('ability_tree_canvas');
+    const $panel = $('#ability_tree_panel');
+    const $standalone = $('#ability_tree_standalone');
+    const $standaloneGrid = $('#ability_tree_standalone_grid');
+    const $empty = $('#ability_tree_empty');
+    const $buyForm = $('#ability_tree_buy');
+
+    let activeType = null;
+    let selected = null;
+    let query = '';
+    let graphSize = {width: 0, height: 0};
+    const view = {x: 0, y: 0, k: 1};
+    // The tree is fitted again on resize until the user moves or zooms it
+    let userMoved = false;
+    const nodeElements = {};
+    let edgeElements = [];
+
+    function collect(uuid, key) {
+        const found = new Set();
+        const stack = byUuid[uuid][key].slice();
+        while (stack.length) {
+            const current = stack.pop();
+            if (found.has(current)) continue;
+            found.add(current);
+            stack.push.apply(stack, byUuid[current][key]);
+        }
+        return found;
+    }
+
+    function formatCost(costBySystem) {
+        return Object.keys(costBySystem).map(function(system) {
+            return costBySystem[system] + ' ' + expName + (multipleSystems ? ' [' + system + ']' : '');
+        }).join(', ');
+    }
+
+    function nodeCost(node) {
+        return node.cost + ' ' + expName + (multipleSystems ? ' [' + node.system + ']' : '');
+    }
+
+    function nodeClass(node) {
+        const classes = ['ability-tree-node'];
+        if (mode === 'character') classes.push('state-' + node.state);
+        if (mode === 'orga' && !node.visible) classes.push('state-hidden');
+        if (mode === 'orga' && node.cycle) classes.push('state-cycle');
+        return classes.join(' ');
+    }
+
+    function buildNodeContent(node) {
+        const $div = $('<div>', {'class': nodeClass(node), 'data-uuid': node.uuid});
+        let icon = mode === 'character' ? stateIcons[node.state] : null;
+        if (mode === 'orga' && node.cycle) icon = 'fa-rotate';
+        else if (mode === 'orga' && !node.visible) icon = 'fa-eye-slash';
+        const $name = $('<span class="ability-tree-node-name">');
+        if (icon) $name.append($('<i>', {'class': 'fa-solid ' + icon}), ' ');
+        $name.append(document.createTextNode(node.name));
+        const $meta = $('<span class="ability-tree-node-meta">');
+        $meta.append($('<span>').text(nodeCost(node)));
+        if (node.type_name) $meta.append($('<span class="ability-tree-node-type">').text(node.type_name));
+        $div.append($name, $meta);
+        $div.on('click', function(e) {
+            e.stopPropagation();
+            select(node.uuid);
+        });
+        return $div[0];
+    }
+
+    function buildTypeTabs() {
+        const $tabs = $('#ability_tree_types');
+        const types = [];
+        const seen = new Set();
+        data.nodes.forEach(function(node) {
+            if (node.type && !seen.has(node.type)) {
+                seen.add(node.type);
+                types.push({uuid: node.type, name: node.type_name});
+            }
+        });
+        if (types.length < 2) return;
+        [{uuid: null, name: labels.all}].concat(types).forEach(function(typ) {
+            const $btn = $('<button>', {
+                type: 'button',
+                text: typ.name,
+                'class': 'ability-tab-btn' + (typ.uuid === activeType ? ' active' : ''),
+            });
+            $btn.on('click', function() {
+                activeType = typ.uuid;
+                $tabs.find('.ability-tab-btn').removeClass('active');
+                $btn.addClass('active');
+                closePanel();
+                render();
+            });
+            $tabs.append($btn);
+        });
+    }
+
+    // Nodes of the active type, plus their prerequisites from other types shown faded
+    function visibleNodes() {
+        const shown = {};
+        data.nodes.forEach(function(node) {
+            if (activeType && node.type !== activeType) return;
+            shown[node.uuid] = false;
+            collect(node.uuid, 'parents').forEach(function(uuid) {
+                if (!(uuid in shown)) shown[uuid] = true;
+            });
+        });
+        Object.keys(shown).forEach(function(uuid) {
+            if (byUuid[uuid].type === activeType) shown[uuid] = false;
+        });
+        return shown;
+    }
+
+    function render() {
+        const shown = visibleNodes();
+        const uuids = Object.keys(shown);
+        const linked = new Set();
+        data.edges.forEach(function(edge) {
+            if (edge[0] in shown && edge[1] in shown) {
+                linked.add(edge[0]);
+                linked.add(edge[1]);
+            }
+        });
+
+        viewport.replaceChildren();
+        edgeElements = [];
+        Object.keys(nodeElements).forEach(function(uuid) { delete nodeElements[uuid]; });
+        $standaloneGrid.empty();
+
+        // Abilities with no link are listed apart, so they do not widen the tree
+        const standalone = uuids.filter(function(uuid) { return !linked.has(uuid); });
+        standalone.forEach(function(uuid) {
+            const el = buildNodeContent(byUuid[uuid]);
+            nodeElements[uuid] = el;
+            $standaloneGrid.append(el);
+        });
+        $standalone.toggleClass('hide', standalone.length === 0);
+        $(canvas).toggleClass('hide', linked.size === 0);
+        $empty.toggleClass('hide', uuids.length > 0);
+
+        if (linked.size > 0) {
+            layoutTree(linked, shown);
+            userMoved = false;
+            fit();
+        }
+        applyHighlight();
+    }
+
+    function layoutTree(linked, shown) {
+        const graph = new dagre.graphlib.Graph();
+        graph.setGraph({rankdir: 'TB', nodesep: 24, ranksep: 56, marginx: 16, marginy: 16});
+        graph.setDefaultEdgeLabel(function() { return {}; });
+        linked.forEach(function(uuid) {
+            graph.setNode(uuid, {width: NODE_WIDTH, height: NODE_HEIGHT});
+        });
+        data.edges.forEach(function(edge) {
+            if (linked.has(edge[0]) && linked.has(edge[1])) graph.setEdge(edge[0], edge[1]);
+        });
+        dagre.layout(graph);
+        graphSize = {width: graph.graph().width, height: graph.graph().height};
+
+        const edgeLayer = document.createElementNS(SVG_NS, 'g');
+        const nodeLayer = document.createElementNS(SVG_NS, 'g');
+        viewport.append(edgeLayer, nodeLayer);
+
+        graph.edges().forEach(function(ref) {
+            const points = graph.edge(ref).points;
+            const path = document.createElementNS(SVG_NS, 'path');
+            path.setAttribute('d', 'M' + points.map(function(p) { return p.x + ',' + p.y; }).join(' L'));
+            let cls = 'ability-tree-edge';
+            if (mode === 'character' && byUuid[ref.v].state === 'owned') cls += ' edge-met';
+            path.setAttribute('class', cls);
+            path.setAttribute('marker-end', 'url(#ability_tree_arrow)');
+            edgeLayer.append(path);
+            edgeElements.push({from: ref.v, to: ref.w, el: path});
+        });
+
+        graph.nodes().forEach(function(uuid) {
+            const pos = graph.node(uuid);
+            const holder = document.createElementNS(SVG_NS, 'foreignObject');
+            holder.setAttribute('x', pos.x - NODE_WIDTH / 2);
+            holder.setAttribute('y', pos.y - NODE_HEIGHT / 2);
+            holder.setAttribute('width', NODE_WIDTH);
+            holder.setAttribute('height', NODE_HEIGHT);
+            const el = buildNodeContent(byUuid[uuid]);
+            if (shown[uuid]) el.classList.add('ghost');
+            holder.append(el);
+            nodeLayer.append(holder);
+            nodeElements[uuid] = el;
+        });
+    }
+
+    // Selection shows the path of prerequisites and the abilities unlocked, search dims the others
+    function applyHighlight() {
+        const needle = query.toLowerCase();
+        let onPath = null;
+        let unlocked = null;
+        if (selected) {
+            onPath = collect(selected, 'parents');
+            onPath.add(selected);
+            unlocked = new Set(byUuid[selected].children);
+        }
+        Object.keys(nodeElements).forEach(function(uuid) {
+            const el = nodeElements[uuid];
+            const match = needle && byUuid[uuid].name.toLowerCase().includes(needle);
+            el.classList.toggle('match', Boolean(match));
+            el.classList.toggle('selected', uuid === selected);
+            el.classList.toggle('on-path', Boolean(onPath && onPath.has(uuid)));
+            el.classList.toggle('unlocked', Boolean(unlocked && unlocked.has(uuid)));
+            const dim = onPath ? !(onPath.has(uuid) || unlocked.has(uuid)) : Boolean(needle && !match);
+            el.classList.toggle('dim', dim);
+        });
+        edgeElements.forEach(function(edge) {
+            const active = onPath && onPath.has(edge.to) && onPath.has(edge.from);
+            const next = selected && edge.from === selected;
+            edge.el.classList.toggle('on-path', Boolean(active));
+            edge.el.classList.toggle('unlocked', Boolean(next));
+            edge.el.classList.toggle('dim', Boolean(selected && !active && !next));
+        });
+    }
+
+    function namesOf(uuids) {
+        return uuids.map(function(uuid) { return byUuid[uuid] ? byUuid[uuid].name : ''; }).filter(Boolean).sort();
+    }
+
+    function panelRow($panel, label, value) {
+        if (!value || (Array.isArray(value) && value.length === 0)) return;
+        const $row = $('<p class="ability-tree-panel-row">');
+        $row.append($('<b>').text(label + ': '));
+        $row.append(document.createTextNode(Array.isArray(value) ? value.join(', ') : value));
+        $panel.append($row);
+    }
+
+    function select(uuid) {
+        if (selected === uuid) {
+            closePanel();
+            return;
+        }
+        selected = uuid;
+        const node = byUuid[uuid];
+        $panel.empty().removeClass('hide');
+
+        const $close = $('<button>', {type: 'button', 'class': 'ability-tree-panel-close', title: labels.close});
+        $close.append($('<i class="fa-solid fa-xmark">'));
+        $close.on('click', closePanel);
+        $panel.append($close, $('<h3>').text(node.name));
+
+        if (mode === 'character') {
+            const $state = $('<p>', {'class': 'ability-tree-panel-state state-' + node.state});
+            $state.append($('<i>', {'class': 'fa-solid ' + stateIcons[node.state]}), ' ', labels.states[node.state]);
+            $panel.append($state);
+            if (node.reason) $panel.append($('<p class="ability-tree-panel-reason">').text(labels.reasons[node.reason]));
+        }
+        if (mode === 'orga' && node.cycle) $panel.append($('<p class="ability-tree-panel-reason">').text(labels.cycle));
+        if (mode === 'orga' && !node.visible) $panel.append($('<p class="ability-tree-panel-reason">').text(labels.notVisible));
+
+        panelRow($panel, labels.cost, nodeCost(node));
+        if (mode === 'character' && (node.state === 'reachable' || node.reason === 'cost') && node.missing.length) {
+            panelRow($panel, labels.pathCost, formatCost(node.path_cost));
+            panelRow($panel, labels.toBuy, node.missing);
+        }
+        panelRow($panel, labels.prereqs, namesOf(node.parents));
+        panelRow($panel, labels.unlocks, namesOf(node.children));
+        if (mode === 'orga') panelRow($panel, labels.requirements, node.requirements);
+        if (node.creation_only) $panel.append($('<p class="ability-tree-panel-reason">').text(labels.creationOnly));
+        if (node.descr) $panel.append($('<div class="ability-tree-panel-descr">').html(node.descr));
+
+        if (mode === 'character' && node.state === 'available' && $buyForm.length) {
+            $buyForm.find('input[name="ability_type"]').val(node.type);
+            $buyForm.find('input[name="ability_select"]').val(node.uuid);
+            $panel.append($buyForm.removeClass('hide'));
+        }
+        if (mode === 'character' && node.state === 'reachable') {
+            $panel.append($('<p class="ability-tree-panel-note">').text(labels.estimate));
+        }
+        if (mode === 'orga') {
+            $panel.append($('<a>', {
+                'class': 'button',
+                href: editUrl.replace('00000000-0000-0000-0000-000000000000', node.uuid),
+            }).append($('<i class="fa-solid fa-edit">'), ' ', labels.edit));
+        }
+        applyHighlight();
+    }
+
+    function closePanel() {
+        selected = null;
+        $buyForm.addClass('hide').appendTo(root);
+        $panel.addClass('hide').empty();
+        applyHighlight();
+    }
+
+    // Pan and zoom of the tree, with mouse, wheel and touch (pinch)
+    function applyView() {
+        viewport.setAttribute('transform', 'translate(' + view.x + ',' + view.y + ') scale(' + view.k + ')');
+    }
+
+    function zoomAt(factor, cx, cy) {
+        userMoved = true;
+        const k = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, view.k * factor));
+        view.x = cx - (cx - view.x) * (k / view.k);
+        view.y = cy - (cy - view.y) * (k / view.k);
+        view.k = k;
+        applyView();
+    }
+
+    function fit() {
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
+        if (!graphSize.width || !width) return;
+        // Never shrink below a readable size: wider trees are panned instead
+        view.k = Math.max(MIN_FIT_ZOOM, Math.min(1, width / graphSize.width, height / graphSize.height));
+        view.x = Math.max(0, (width - graphSize.width * view.k) / 2);
+        view.y = 0;
+        applyView();
+    }
+
+    const pointers = new Map();
+    let pinchDistance = 0;
+    let dragged = false;
+
+    function pinchSpan() {
+        const pts = Array.from(pointers.values());
+        return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+    }
+
+    svg.addEventListener('pointerdown', function(e) {
+        pointers.set(e.pointerId, {x: e.clientX, y: e.clientY});
+        dragged = false;
+        if (pointers.size === 2) pinchDistance = pinchSpan();
+    });
+    svg.addEventListener('pointermove', function(e) {
+        if (!pointers.has(e.pointerId)) return;
+        const last = pointers.get(e.pointerId);
+        const current = {x: e.clientX, y: e.clientY};
+        if (pointers.size === 1) {
+            const dx = current.x - last.x;
+            const dy = current.y - last.y;
+            if (!dragged && Math.hypot(dx, dy) < 3) return;
+            if (!dragged) svg.setPointerCapture(e.pointerId);
+            dragged = true;
+            userMoved = true;
+            view.x += dx;
+            view.y += dy;
+            applyView();
+        }
+        pointers.set(e.pointerId, current);
+        if (pointers.size === 2) {
+            const span = pinchSpan();
+            const rect = svg.getBoundingClientRect();
+            const pts = Array.from(pointers.values());
+            if (pinchDistance) {
+                zoomAt(span / pinchDistance, (pts[0].x + pts[1].x) / 2 - rect.left, (pts[0].y + pts[1].y) / 2 - rect.top);
+            }
+            pinchDistance = span;
+            dragged = true;
+        }
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function(evt) {
+        svg.addEventListener(evt, function(e) {
+            pointers.delete(e.pointerId);
+            pinchDistance = 0;
+        });
+    });
+    // A drag must not count as a click on a node
+    svg.addEventListener('click', function(e) {
+        if (dragged) {
+            e.stopPropagation();
+            e.preventDefault();
+            dragged = false;
+        }
+    }, true);
+    svg.addEventListener('wheel', function(e) {
+        e.preventDefault();
+        const rect = svg.getBoundingClientRect();
+        zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - rect.left, e.clientY - rect.top);
+    }, {passive: false});
+
+    function zoomCenter(factor) {
+        zoomAt(factor, canvas.clientWidth / 2, canvas.clientHeight / 2);
+    }
+    $('#ability_tree_zoom_in').on('click', function() { zoomCenter(1.25); });
+    $('#ability_tree_zoom_out').on('click', function() { zoomCenter(1 / 1.25); });
+    $('#ability_tree_fit').on('click', function() {
+        userMoved = false;
+        fit();
+    });
+    new ResizeObserver(function() {
+        if (!userMoved) fit();
+    }).observe(canvas);
+    $('#ability_tree_search').on('input', function() {
+        query = this.value.trim();
+        applyHighlight();
+    });
+    $(document).on('keydown', function(e) {
+        if (e.key === 'Escape' && selected) closePanel();
+    });
+
+    buildTypeTabs();
+    render();
+});
+</script>

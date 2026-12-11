@@ -1251,6 +1251,11 @@ urlpatterns = [
         name="orga_exp_abilities",
     ),
     path(
+        "<slug:event_slug>/manage/experience/abilities/tree/",
+        views_ox.orga_exp_abilities_tree,
+        name="orga_exp_abilities_tree",
+    ),
+    path(
         "<slug:event_slug>/manage/experience/abilities/new/",
         views_ox.orga_exp_abilities_new,
         name="orga_exp_abilities_new",

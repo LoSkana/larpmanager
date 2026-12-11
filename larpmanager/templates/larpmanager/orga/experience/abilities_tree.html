@@ -1,0 +1,18 @@
+{% extends "utils.html" %}
+{% load i18n %}
+{% block title %}
+    {% trans "Ability tree" %} - {{ run.search | truncatechars:50 }}
+{% endblock title %}
+{% block content %}
+    <p>
+        <a href="{% url 'orga_exp_abilities' run.get_slug %}"><i class="fa-solid fa-arrow-left"></i> {% trans "Back to abilities" %}</a>
+    </p>
+    {% with tree_mode="orga" %}
+        {% include "elements/ability_tree.html" %}
+    {% endwith %}
+{% endblock content %}
+{% block js2 %}
+    {% with tree_mode="orga" %}
+        {% include "elements/ability_tree.js.html" %}
+    {% endwith %}
+{% endblock js2 %}

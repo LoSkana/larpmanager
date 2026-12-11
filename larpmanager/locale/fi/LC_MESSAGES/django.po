@@ -23,6 +23,9 @@ msgstr "Ikä"
 msgid "All"
 msgstr "Kaikki"
 
+msgid "Buy"
+msgstr "Osta"
+
 msgid "End"
 msgstr "Loppu"
 
@@ -254,6 +257,9 @@ msgstr "Taso"
 msgid "Time"
 msgstr "Aika"
 
+msgid "Tree"
+msgstr "Puu"
+
 msgid "Type"
 msgstr "Tyyppi"
 
@@ -410,6 +416,9 @@ msgstr "Muu"
 
 msgid "Owing"
 msgstr "Velkaa"
+
+msgid "Owned"
+msgstr "Hankittu"
 
 msgid "Payed"
 msgstr "Maksettu"
@@ -1143,6 +1152,9 @@ msgstr "Liput"
 msgid "Tooltip"
 msgstr "Työkaluvihje"
 
+msgid "Unlocks"
+msgstr "Avaa käyttöön"
+
 msgid "Updates"
 msgstr "Päivitykset"
 
@@ -1172,6 +1184,9 @@ msgstr "Työskentely"
 
 msgid "Writing"
 msgstr "Kirjoittaminen"
+
+msgid "Zoom in"
+msgstr "Lähennä"
 
 msgid "Accepted"
 msgstr "Hyväksytty"
@@ -1518,6 +1533,9 @@ msgstr "Varoitukset"
 msgid "Workshop"
 msgstr "Työpaja"
 
+msgid "Zoom out"
+msgstr "Loitonna"
+
 msgid "download"
 msgstr "lataa"
 
@@ -1715,6 +1733,9 @@ msgstr "Määrä:"
 
 msgid "Questions"
 msgstr "Kysymykset"
+
+msgid "Reachable"
+msgstr "Saavutettavissa"
 
 msgid "Read mail"
 msgstr "Lue posti"
@@ -2367,6 +2388,9 @@ msgstr "Seuraavat tapahtumat"
 msgid "Not scanned"
 msgstr "Ei skannattu"
 
+msgid "Not visible"
+msgstr "Ei näkyvissä"
+
 msgid "Only tokens"
 msgstr "Vain tokenit"
 
@@ -2513,6 +2537,9 @@ msgstr "A4 vaaka"
 
 msgid "A5 landscape"
 msgstr "A5 vaaka"
+
+msgid "Ability tree"
+msgstr "Kykypuu"
 
 msgid "Ability type"
 msgstr "Taidon tyyppi"
@@ -2836,6 +2863,9 @@ msgstr "Myönnä Badges"
 msgid "Authorisation"
 msgstr "Lupa"
 
+msgid "Available now"
+msgstr "Saatavilla nyt"
+
 msgid "Average value"
 msgstr "Keskimääräinen arvo"
 
@@ -2904,6 +2934,9 @@ msgstr "Ulkoinen sivusto"
 
 msgid "Faction cover"
 msgstr "Ryhmän kansikuva"
+
+msgid "Fit to screen"
+msgstr "Sovita näytölle"
 
 msgid "Form sections"
 msgstr "Lomakkeen osiot"
@@ -4035,6 +4068,9 @@ msgstr "Myönnetty määrä"
 msgid "Awaiting approval"
 msgstr "Odottaa hyväksyntää"
 
+msgid "Back to abilities"
+msgstr "Takaisin kykyihin"
+
 msgid "Cancellation date"
 msgstr "Peruutuspäivä"
 
@@ -4474,6 +4510,9 @@ msgstr "Maksujen käsittely"
 
 msgid "Preferences saved!"
 msgstr "Mieltymykset tallennettu!"
+
+msgid "Prerequisite cycle"
+msgstr "Esivaatimusten kehä"
 
 msgid "Previewing version"
 msgstr "Esikatseluversio"
@@ -4952,6 +4991,9 @@ msgstr "Määritä taitojen tyypit"
 
 msgid "Show the leaderboard"
 msgstr "Näytä tulostaulukko"
+
+msgid "Standalone abilities"
+msgstr "Itsenäiset kyvyt"
 
 msgid "Terms and Conditions"
 msgstr "Käyttöehdot"
@@ -5930,6 +5972,9 @@ msgstr "Hyväksyntää odottavat maksut"
 msgid "Pre-register to the event!"
 msgstr "Ennakkoilmoittaudu tapahtumaan!"
 
+msgid "Prerequisites to buy first"
+msgstr "Ensin ostettavat esivaatimukset"
+
 msgid "Receipt already confirmed."
 msgstr "Kuitti on jo vahvistettu."
 
@@ -6082,6 +6127,9 @@ msgstr "Ei vielä siirtoja."
 
 msgid "Not saved, check the fields"
 msgstr "Ei tallennettu, tarkista kentät"
+
+msgid "Not visible to participants"
+msgstr "Ei näkyvissä osallistujille"
 
 msgid "Opted out of communications"
 msgstr "Viestinnästä kieltäytynyt"
@@ -6357,6 +6405,9 @@ msgstr "Päivämäärä, jolloin tämä tapahtuma päättyy"
 
 msgid "This event has been cancelled"
 msgstr "Tämä tapahtuma on peruttu"
+
+msgid "Total cost with prerequisites"
+msgstr "Kokonaishinta esivaatimuksineen"
 
 #, python-format
 msgid "Unknown choice type: %(type)s"
@@ -7919,6 +7970,9 @@ msgstr "Esikatselu nollattu. Käytössä on organisaation versio."
 msgid "Randomly select lottery tickets to upgrade"
 msgstr "Valitse arvontalippuja satunnaisesti korotettaviksi"
 
+msgid "Requires an ability that is not available."
+msgstr "Vaatii kyvyn, joka ei ole saatavilla."
+
 msgid "Reserve additional tickets beyond your own"
 msgstr "Varaa lisää lippuja omien lippujesi lisäksi"
 
@@ -8161,6 +8215,9 @@ msgstr "Yhtään tavaraa ei ole vielä määritetty millekään alueelle."
 
 msgid "No participants have been issued tokens yet."
 msgstr "Osallistujille ei ole vielä jaettu tokeneita."
+
+msgid "Only while the character is not yet approved"
+msgstr "Vain kun hahmoa ei ole vielä hyväksytty"
 
 msgid "Permanently delete this session of the event"
 msgstr "Poista tämä tapahtuman istunto pysyvästi"
@@ -8671,6 +8728,9 @@ msgstr "Oletko varma? Kohteita ei ehkä voi palauttaa."
 msgid "Background image displayed across all event pages"
 msgstr "Taustakuva näytetään kaikilla tapahtumasivuilla"
 
+msgid "Blocked by an exclusive group you already filled."
+msgstr "Estetty poissulkevan ryhmän takia, jonka olet jo täyttänyt."
+
 msgid "Character not found, or not playing in this event"
 msgstr "Hahmoa ei löytynyt tai se ei pelaa tässä tapahtumassa"
 
@@ -8761,6 +8821,9 @@ msgstr "Tarkastele valitun vuoden kaikkia taloudellisia tapahtumia"
 
 msgid "Color for clickable links and interactive elements"
 msgstr "Klikattavien linkkien ja interaktiivisten elementtien väri"
+
+msgid "Costs may change once you acquire other abilities."
+msgstr "Hinnat voivat muuttua, kun hankit muita kykyjä."
 
 msgid "Define the data collected in the user profile form"
 msgstr "Määritä käyttäjäprofiililomakkeella kerättävät tiedot"
@@ -9363,6 +9426,9 @@ msgstr "Pääväri tekstisisältöä varten tapahtuman sivuilla"
 msgid "No debrief questions have been set up for this event yet."
 msgstr "Tähän tapahtumaan ei ole vielä määritetty jälkipuintikysymyksiä."
 
+msgid "Not enough experience points, counting its prerequisites."
+msgstr "Kokemuspisteet eivät riitä, kun esivaatimukset lasketaan mukaan."
+
 msgid "Number of options to put in order of preference (0 = all)"
 msgstr ""
 "Kuinka monta vaihtoehtoa laitetaan mieluisuusjärjestykseen (0 = kaikki)"
@@ -9752,6 +9818,9 @@ msgstr ""
 
 msgid "Assign the characters following the participants' preferences"
 msgstr "Jaa hahmot osallistujien toiveiden mukaisesti"
+
+msgid "Can be acquired only while the character is not yet approved."
+msgstr "Voit hankkia tämän vain, kun hahmoa ei ole vielä hyväksytty."
 
 msgid "Cannot issue a refund: neither tokens nor credits are enabled"
 msgstr "Palautusta ei voida suorittaa: tokenit eivätkä krediitit ole käytössä"
@@ -13875,6 +13944,13 @@ msgid ""
 "confirming the commit"
 msgstr "Tarkista varastosaldoon tehtävät määrämuutokset ennen vahvistamista"
 
+msgid ""
+"This ability is part of a prerequisite cycle: it can never be acquired. "
+"Check its prerequisites."
+msgstr ""
+"Tämä kyky on osa esivaatimusten kehää: sitä ei voi koskaan hankkia. Tarkista"
+" sen esivaatimukset."
+
 #, python-format
 msgid ""
 "This event handles the signup requests of %(events)s, so it cannot send its "
@@ -15182,6 +15258,13 @@ msgid ""
 msgstr ""
 "Ottaa käyttöön 'lukittu'-kentän, joka estää pelaajia näkemästä koko "
 "hahmolomaketta, vaikka se olisi annettu heille."
+
+msgid ""
+"If enabled, participants can see the abilities arranged as a tree of "
+"prerequisites, to plan which ones to aim for."
+msgstr ""
+"Jos tämä on käytössä, osallistujat näkevät kyvyt esivaatimusten puuna ja "
+"voivat suunnitella, mitä kykyjä tavoitella."
 
 msgid ""
 "If enabled, show on the event page the total number of tickets sold, plus "

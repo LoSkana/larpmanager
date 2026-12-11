@@ -961,6 +961,13 @@ class OrgaConfigForm(ConfigForm):
         )
         self.add_configs("exp_user", ConfigType.BOOL, player_selection_label, player_selection_help_text)
 
+        # Ability tree configuration - graph of abilities and prerequisites shown to participants
+        ability_tree_label = _("Ability tree")
+        ability_tree_help_text = _(
+            "If enabled, participants can see the abilities arranged as a tree of prerequisites, to plan which ones to aim for.",
+        )
+        self.add_configs("exp_tree", ConfigType.BOOL, ability_tree_label, ability_tree_help_text)
+
         # Undo period configuration - time window for ability revocation
         undo_period_label = _("Undo period")
         undo_period_help_text = _(

@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "@dagrejs/dagre": "3.x",
     "@floating-ui/dom": "1.x",
     "@fontsource/opendyslexic": "5.x",
     "@fortawesome/fontawesome-free": "7.x",

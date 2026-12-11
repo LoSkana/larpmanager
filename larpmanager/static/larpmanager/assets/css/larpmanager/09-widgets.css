@@ -749,6 +749,328 @@ body.association.new_v20 .user_resize {
 }
 
 /* ---------------------------------------------------------------------------
+   Ability tree
+   --------------------------------------------------------------------------- */
+
+.ability-tree {
+  --tree-owned: #28a745;
+  --tree-locked: #8a8a8a;
+  --tree-cycle: #d9534f;
+  margin-bottom: 1.5em;
+}
+
+.ability-tree-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75em;
+  margin-bottom: 0.75em;
+}
+
+.ability-tree-controls .ability-type-tabs {
+  flex: 1 1 auto;
+}
+
+.ability-tree-zoom {
+  display: flex;
+  gap: 0.3em;
+}
+
+.ability-tree-zoom button {
+  margin: 0;
+  padding: 0.4em 0.7em;
+}
+
+.ability-tree-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 1.2em;
+  font-size: 0.85em;
+  margin-bottom: 0.75em;
+}
+
+.ability-tree-legend-item.state-owned i {
+  color: var(--tree-owned);
+}
+
+.ability-tree-legend-item.state-available i,
+.ability-tree-legend-item.state-reachable i {
+  color: var(--ter-clr);
+}
+
+.ability-tree-legend-item.state-locked i,
+.ability-tree-legend-item.state-hidden i {
+  color: var(--tree-locked);
+}
+
+.ability-tree-legend-item.state-cycle i {
+  color: var(--tree-cycle);
+}
+
+.ability-tree-body {
+  display: flex;
+  gap: 1em;
+  align-items: flex-start;
+}
+
+.ability-tree-canvas {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 70vh;
+  border: 1px solid var(--ter-clr);
+  border-radius: 0.75em;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+}
+
+.ability-tree-canvas:active {
+  cursor: grabbing;
+}
+
+#ability_tree_svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#ability_tree_arrow path {
+  fill: var(--ter-clr);
+}
+
+.ability-tree-edge {
+  fill: none;
+  stroke: var(--ter-clr);
+  stroke-width: 1.5;
+  opacity: 0.6;
+}
+
+.ability-tree-edge.edge-met {
+  stroke: var(--tree-owned);
+  opacity: 0.9;
+}
+
+.ability-tree-edge.on-path,
+.ability-tree-edge.unlocked {
+  stroke-width: 3;
+  opacity: 1;
+}
+
+.ability-tree-edge.unlocked {
+  stroke-dasharray: 6 4;
+}
+
+.ability-tree-edge.dim {
+  opacity: 0.12;
+}
+
+.ability-tree-node {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2em;
+  padding: 0.4em 0.6em;
+  border: 2px solid var(--ter-clr);
+  border-radius: 0.6em;
+  background: var(--sec-clr);
+  color: var(--pri-clr);
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    opacity 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.ability-tree-node-name {
+  font-weight: bold;
+  font-size: 0.85em;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ability-tree-node-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5em;
+  font-size: 0.72em;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+
+.ability-tree-node-type {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ability-tree-node.state-owned {
+  background: var(--tree-owned);
+  border-color: var(--tree-owned);
+  color: #fff;
+}
+
+.ability-tree-node.state-available {
+  background: var(--ter-clr);
+  color: var(--sec-clr);
+  border-width: 3px;
+}
+
+.ability-tree-node.state-reachable {
+  border-style: dashed;
+}
+
+.ability-tree-node.state-reachable .ability-tree-node-name i {
+  color: var(--ter-clr);
+}
+
+.ability-tree-node.state-locked,
+.ability-tree-node.state-hidden {
+  border-color: var(--tree-locked);
+  opacity: 0.55;
+}
+
+.ability-tree-node.state-cycle {
+  border-color: var(--tree-cycle);
+  border-width: 3px;
+}
+
+.ability-tree-node.state-cycle .ability-tree-node-name i {
+  color: var(--tree-cycle);
+}
+
+.ability-tree-node.ghost {
+  opacity: 0.35;
+}
+
+.ability-tree-node.match {
+  box-shadow: 0 0 0 3px var(--pri-clr);
+}
+
+.ability-tree-node.on-path,
+.ability-tree-node.unlocked {
+  opacity: 1;
+}
+
+.ability-tree-node.selected {
+  box-shadow: 0 0 0 4px var(--pri-clr);
+}
+
+.ability-tree-node.dim {
+  opacity: 0.15;
+}
+
+.ability-tree-panel {
+  position: relative;
+  flex: 0 0 300px;
+  max-height: 70vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 1em;
+  border: 2px solid var(--ter-clr);
+  border-radius: 0.75em;
+  background: var(--sec-clr);
+  color: var(--pri-clr);
+  text-align: left;
+}
+
+.ability-tree-panel h3 {
+  margin: 0 1.5em 0.5em 0;
+}
+
+.ability-tree-panel-close {
+  position: absolute;
+  top: 0.5em;
+  right: 0.5em;
+  margin: 0;
+  padding: 0.2em 0.5em;
+}
+
+.ability-tree-panel-row,
+.ability-tree-panel-state,
+.ability-tree-panel-reason,
+.ability-tree-panel-note {
+  margin: 0.35em 0;
+  font-size: 0.9em;
+}
+
+.ability-tree-panel-state.state-owned i {
+  color: var(--tree-owned);
+}
+
+.ability-tree-panel-state.state-available i,
+.ability-tree-panel-state.state-reachable i {
+  color: var(--ter-clr);
+}
+
+.ability-tree-panel-state.state-locked i {
+  color: var(--tree-locked);
+}
+
+.ability-tree-panel-reason,
+.ability-tree-panel-note {
+  font-style: italic;
+  opacity: 0.85;
+}
+
+.ability-tree-panel-descr {
+  margin-top: 0.75em;
+  font-size: 0.9em;
+}
+
+.ability-tree-buy {
+  margin-top: 1em;
+}
+
+.ability-tree-buy button {
+  width: 100%;
+  margin: 0;
+}
+
+.ability-tree-standalone {
+  margin-top: 1.5em;
+}
+
+.ability-tree-standalone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.75em;
+}
+
+.ability-tree-standalone-grid .ability-tree-node {
+  min-height: 64px;
+}
+
+.ability-view-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 0.5em;
+  margin: 2em 0 1em;
+}
+
+@media (max-width: 768px) {
+  .ability-tree-body {
+    flex-direction: column;
+  }
+
+  .ability-tree-canvas {
+    width: 100%;
+    height: 60vh;
+  }
+
+  .ability-tree-panel {
+    flex: 1 1 auto;
+    width: 100%;
+    max-height: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
    Character dual-list widget
    --------------------------------------------------------------------------- */
 

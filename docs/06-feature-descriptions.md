@@ -87,7 +87,7 @@ Organization-wide event management dashboard providing event/run creation, editi
 
 ### Experience Points (PX) Feature
 
-Comprehensive experience point management system for character progression. Organizers define ability types, abilities with prerequisites/requirements, delivery methods, rules, and modifiers. Participants earn PX and purchase abilities for characters. Supports complex prerequisite chains, bulk ability operations, PDF generation, and export functionality. Ability types categorize skills, deliveries track distribution, rules establish earning mechanisms, modifiers adjust values.
+Comprehensive experience point management system for character progression. Organizers define ability types, abilities with prerequisites/requirements, delivery methods, rules, and modifiers. Participants earn PX and purchase abilities for characters. Supports complex prerequisite chains, shown as an ability tree to organizers and (optionally) participants, bulk ability operations, PDF generation, and export functionality. Ability types categorize skills, deliveries track distribution, rules establish earning mechanisms, modifiers adjust values.
 
 ### Expense Feature
 

@@ -23,6 +23,9 @@ msgstr "Alder"
 msgid "All"
 msgstr "Alle"
 
+msgid "Buy"
+msgstr "Køb"
+
 msgid "End"
 msgstr "Slut"
 
@@ -254,6 +257,9 @@ msgstr "Niveau"
 msgid "Time"
 msgstr "Tid"
 
+msgid "Tree"
+msgstr "Træ"
+
 msgid "Type"
 msgstr "Type"
 
@@ -410,6 +416,9 @@ msgstr "Andet"
 
 msgid "Owing"
 msgstr "Skyldig"
+
+msgid "Owned"
+msgstr "Ejet"
 
 msgid "Payed"
 msgstr "Betalt"
@@ -1143,6 +1152,9 @@ msgstr "Billetter"
 msgid "Tooltip"
 msgstr "Værktøjstip"
 
+msgid "Unlocks"
+msgstr "Låser op for"
+
 msgid "Updates"
 msgstr "Opdateringer"
 
@@ -1172,6 +1184,9 @@ msgstr "I gang"
 
 msgid "Writing"
 msgstr "Skrivning"
+
+msgid "Zoom in"
+msgstr "Zoom ind"
 
 msgid "Accepted"
 msgstr "Accepteret"
@@ -1518,6 +1533,9 @@ msgstr "Advarsler"
 msgid "Workshop"
 msgstr "Workshop"
 
+msgid "Zoom out"
+msgstr "Zoom ud"
+
 msgid "download"
 msgstr "download"
 
@@ -1715,6 +1733,9 @@ msgstr "Antal:"
 
 msgid "Questions"
 msgstr "Spørgsmål"
+
+msgid "Reachable"
+msgstr "Opnåelig"
 
 msgid "Read mail"
 msgstr "Læs e-mail"
@@ -2367,6 +2388,9 @@ msgstr "Næste events"
 msgid "Not scanned"
 msgstr "Ikke scannet"
 
+msgid "Not visible"
+msgstr "Ikke synlig"
+
 msgid "Only tokens"
 msgstr "Kun tokens"
 
@@ -2513,6 +2537,9 @@ msgstr "A4 liggende"
 
 msgid "A5 landscape"
 msgstr "A5 liggende"
+
+msgid "Ability tree"
+msgstr "Evnetræ"
 
 msgid "Ability type"
 msgstr "Evnetype"
@@ -2836,6 +2863,9 @@ msgstr "Tildel Badges"
 msgid "Authorisation"
 msgstr "Autorisation"
 
+msgid "Available now"
+msgstr "Tilgængelig nu"
+
 msgid "Average value"
 msgstr "Gennemsnitlig værdi"
 
@@ -2904,6 +2934,9 @@ msgstr "Eksternt site"
 
 msgid "Faction cover"
 msgstr "Fraktionsforside"
+
+msgid "Fit to screen"
+msgstr "Tilpas til skærmen"
 
 msgid "Form sections"
 msgstr "Formularafsnit"
@@ -4035,6 +4068,9 @@ msgstr "Tildelt antal"
 msgid "Awaiting approval"
 msgstr "Afventer godkendelse"
 
+msgid "Back to abilities"
+msgstr "Tilbage til evner"
+
 msgid "Cancellation date"
 msgstr "Annulleringsdato"
 
@@ -4474,6 +4510,9 @@ msgstr "Betaling behandles"
 
 msgid "Preferences saved!"
 msgstr "Præferencer gemt!"
+
+msgid "Prerequisite cycle"
+msgstr "Cyklus af forudsætninger"
 
 msgid "Previewing version"
 msgstr "Forhåndsviser version"
@@ -4952,6 +4991,9 @@ msgstr "Opsæt evnetyper"
 
 msgid "Show the leaderboard"
 msgstr "Vis ranglisten"
+
+msgid "Standalone abilities"
+msgstr "Selvstændige evner"
 
 msgid "Terms and Conditions"
 msgstr "Vilkår og betingelser"
@@ -5930,6 +5972,9 @@ msgstr "Betalinger afventer godkendelse"
 msgid "Pre-register to the event!"
 msgstr "Forhåndstilmeld dig til eventet!"
 
+msgid "Prerequisites to buy first"
+msgstr "Forudsætninger, der skal købes først"
+
 msgid "Receipt already confirmed."
 msgstr "Kvittering allerede bekræftet."
 
@@ -6082,6 +6127,9 @@ msgstr "Der er endnu ikke foretaget nogen inventaroverførsler."
 
 msgid "Not saved, check the fields"
 msgstr "Ikke gemt, tjek felterne"
+
+msgid "Not visible to participants"
+msgstr "Ikke synlig for deltagerne"
 
 msgid "Opted out of communications"
 msgstr "Fravalgt kommunikation"
@@ -6357,6 +6405,9 @@ msgstr "Datoen, hvor dette event slutter"
 
 msgid "This event has been cancelled"
 msgstr "Dette event er blevet aflyst"
+
+msgid "Total cost with prerequisites"
+msgstr "Samlet pris med forudsætninger"
 
 #, python-format
 msgid "Unknown choice type: %(type)s"
@@ -7919,6 +7970,9 @@ msgstr "Forhåndsvisning nulstillet. Bruger organisationens version."
 msgid "Randomly select lottery tickets to upgrade"
 msgstr "Vælg tilfældigt lotteribilletter til opgradering"
 
+msgid "Requires an ability that is not available."
+msgstr "Kræver en evne, der ikke er tilgængelig."
+
 msgid "Reserve additional tickets beyond your own"
 msgstr "Reserver ekstra billetter ud over din egen"
 
@@ -8161,6 +8215,9 @@ msgstr "Ingen genstande er tildelt et område endnu."
 
 msgid "No participants have been issued tokens yet."
 msgstr "Der er endnu ikke udstedt tokens til nogen deltagere."
+
+msgid "Only while the character is not yet approved"
+msgstr "Kun mens karakteren endnu ikke er godkendt"
 
 msgid "Permanently delete this session of the event"
 msgstr "Slet denne session af begivenheden permanent"
@@ -8670,6 +8727,9 @@ msgstr "Er du sikker? Elementerne kan muligvis ikke gendannes."
 msgid "Background image displayed across all event pages"
 msgstr "Baggrundsbillede, der vises på alle eventsider"
 
+msgid "Blocked by an exclusive group you already filled."
+msgstr "Blokeret af en eksklusiv gruppe, du allerede har udfyldt."
+
 msgid "Character not found, or not playing in this event"
 msgstr "Karakter ikke fundet eller spiller ikke i dette event"
 
@@ -8761,6 +8821,9 @@ msgstr "Gennemse alle økonomiske bevægelser for et valgt år"
 
 msgid "Color for clickable links and interactive elements"
 msgstr "Farve til klikbare links og interaktive elementer"
+
+msgid "Costs may change once you acquire other abilities."
+msgstr "Prisen kan ændre sig, når du erhverver andre evner."
 
 msgid "Define the data collected in the user profile form"
 msgstr "Definer de data, der indsamles i brugerprofilformularen"
@@ -9349,6 +9412,9 @@ msgstr "Hovedfarve til tekstindhold på alle dit events sider"
 msgid "No debrief questions have been set up for this event yet."
 msgstr "Der er endnu ikke opsat nogen debriefspørgsmål for dette event."
 
+msgid "Not enough experience points, counting its prerequisites."
+msgstr "Ikke nok erfaringspoint, når forudsætningerne regnes med."
+
 msgid "Number of options to put in order of preference (0 = all)"
 msgstr "Antal muligheder, du skal sætte i prioriteret rækkefølge (0 = alle)"
 
@@ -9717,6 +9783,9 @@ msgstr "Tilføjes nederst i mailen, der bekræfter deltagernes tilmelding"
 
 msgid "Assign the characters following the participants' preferences"
 msgstr "Tildel karaktererne efter deltagernes præferencer"
+
+msgid "Can be acquired only while the character is not yet approved."
+msgstr "Kan kun erhverves, mens karakteren endnu ikke er godkendt."
 
 msgid "Cannot issue a refund: neither tokens nor credits are enabled"
 msgstr ""
@@ -13807,6 +13876,13 @@ msgstr ""
 "Gennemgå de antalændringer, der anvendes på lagerbeholdningen, før du "
 "bekræfter"
 
+msgid ""
+"This ability is part of a prerequisite cycle: it can never be acquired. "
+"Check its prerequisites."
+msgstr ""
+"Denne evne er en del af en cyklus af forudsætninger: den kan aldrig "
+"erhverves. Tjek dens forudsætninger."
+
 #, python-format
 msgid ""
 "This event handles the signup requests of %(events)s, so it cannot send its "
@@ -15114,6 +15190,13 @@ msgid ""
 msgstr ""
 "Aktiverer feltet 'låst', som forhindrer spillere i at se hele karakterarket,"
 " selv når karakteren er tildelt."
+
+msgid ""
+"If enabled, participants can see the abilities arranged as a tree of "
+"prerequisites, to plan which ones to aim for."
+msgstr ""
+"Hvis det er aktiveret, kan deltagerne se evnerne vist som et træ af "
+"forudsætninger, så de kan planlægge, hvilke de vil gå efter."
 
 msgid ""
 "If enabled, show on the event page the total number of tickets sold, plus "
