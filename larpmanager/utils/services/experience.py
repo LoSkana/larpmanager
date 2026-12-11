@@ -456,9 +456,9 @@ def _apply_criterion_exp(
             deliveries_by_system[system_id] = op_func(current_total, amount)
 
 
-def _get_character_quantities(character: Any, criterions: list) -> dict[int, int]:
-    """Return question id -> quantity entered by the character, for the quantity fields used by criterions."""
-    question_ids = {criterion.per_unit_id for criterion in criterions if criterion.per_unit_id}
+def _get_character_quantities(character: Any, elements: list) -> dict[int, int]:
+    """Return question id -> quantity entered by the character, for the quantity fields used by criterions or rules."""
+    question_ids = {element.per_unit_id for element in elements if element.per_unit_id}
     if not question_ids:
         return {}
     answers = WritingAnswer.objects.filter(element_id=character.id, question_id__in=question_ids)
@@ -1026,13 +1026,22 @@ def apply_rules_computed(char: Any, character_ability_ids: set[int] | None = Non
         ),
     }
 
-    # Apply each rule to update the corresponding computed field value
+    # Apply each rule to update the corresponding computed field value; a per unit rule counts its amount
+    # once for each unit entered in its quantity field, and is skipped without units
+    applicable_rules = list(applicable_rules)
+    quantities = _get_character_quantities(char, applicable_rules)
     for rule in applicable_rules:
+        amount = rule.amount
+        if rule.per_unit_id:
+            units = quantities.get(rule.per_unit_id, 0)
+            if not units:
+                continue
+            amount *= units
         field_id = rule.field.id
         computed_field_values[field_id] = operations.get(
             rule.operation,
             lambda current_value, _rule_amount: current_value,
-        )(computed_field_values[field_id], rule.amount)
+        )(computed_field_values[field_id], amount)
 
     # Save computed values as WritingAnswer objects with clean formatting
     for question_id, computed_value in computed_field_values.items():

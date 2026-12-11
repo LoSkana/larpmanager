@@ -17,6 +17,11 @@ class Migration(migrations.Migration):
             field=models.ForeignKey(blank=True, help_text='Optional - Character field of quantity type: the amount is multiplied by the number entered in it (e.g. experience points per convention day)', null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='criterions_per_unit', to='larpmanager.writingquestion', verbose_name='Per unit of'),
         ),
         migrations.AddField(
+            model_name='ruleexp',
+            name='per_unit',
+            field=models.ForeignKey(blank=True, help_text='Optional - Character field of quantity type: the amount is applied once for each unit entered in it', null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='rules_per_unit', to='larpmanager.writingquestion', verbose_name='Per unit of'),
+        ),
+        migrations.AddField(
             model_name='registrationquestion',
             name='price',
             field=models.DecimalField(decimal_places=2, default=0, help_text='For quantity questions, price of each unit: the participant pays the quantity times this price', max_digits=10, verbose_name='Unit price'),

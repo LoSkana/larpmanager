@@ -68,6 +68,9 @@ def _exp_column_names(context: dict) -> None:
             "prerequisites": _("(Optional) Prerequisite ability names, comma-separated"),
             "requirements": _("(Optional) Character options as requirements, comma-separated"),
             "factions": _("(Optional) Faction names, comma-separated"),
+            "per_unit": _(
+                "(Optional) Name of a character field of quantity type: the amount counts once for each unit entered in it"
+            ),
             "order": _("(Optional) Display order"),
         }
         context["name"] = "Criterion"
@@ -97,6 +100,9 @@ def _exp_simple_column_names(context: dict) -> None:
             "field": _("The character field of computed type to update"),
             "operation": _("Operation: ADD, SUB, MUL, DIV"),
             "amount": _("Transaction amount"),
+            "per_unit": _(
+                "(Optional) Name of a character field of quantity type: the amount counts once for each unit entered in it"
+            ),
             "order": _("(Optional) Display order"),
         }
         context["name"] = "Rule"
@@ -195,13 +201,14 @@ def _get_column_names(context: dict) -> None:
             {
                 "name": _("The question name"),
                 "typ": _("The question type, allowed values are")
-                + ": 'single-choice', 'multi-choice', 'short-text', 'long-text', 'advanced'",
+                + ": 'single-choice', 'multi-choice', 'short-text', 'long-text', 'advanced', 'quantity'",
                 "description": _("Optional - Extended description (displayed in small gray text)"),
                 "status": _("The question status, allowed values are")
                 + ": 'optional', 'mandatory', 'disabled', 'hidden'",
                 "max_length": _(
                     "Optional - For text questions, maximum number of characters; For multiple options, maximum number of options (0 = no limit)",
                 ),
+                "price": _("Optional - For quantity questions, price of each unit (0 = no extra cost)"),
             },
             {
                 "question": _("The name of the question this option belongs to")
@@ -217,8 +224,9 @@ def _get_column_names(context: dict) -> None:
             },
         ]
 
-        # Only standard registration options carry a fee, drop the irrelevant column
+        # Only standard registration questions and options carry a fee, drop the irrelevant columns
         if context["typ"] != "registration_form":
+            del context["columns"][0]["price"]
             del context["columns"][1]["price"]
 
     # Handle character/writing form (questions + options) export
@@ -228,7 +236,8 @@ def _get_column_names(context: dict) -> None:
             {
                 "name": _("The question name"),
                 "typ": _("The question type, allowed values are")
-                + ": 'single-choice', 'multi-choice', 'short-text', 'long-text', 'advanced', 'name', 'teaser', 'text'",
+                + ": 'single-choice', 'multi-choice', 'short-text', 'long-text', 'advanced', 'quantity', 'name', 'teaser', "
+                "'text'",
                 "description": _("Optional - Extended description (displayed in small gray text)"),
                 "status": _("The question status, allowed values are")
                 + ": 'optional', 'mandatory', 'disabled', 'hidden'",
