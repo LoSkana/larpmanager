@@ -167,6 +167,10 @@ Writing lists offer more than edit: row icons `.fa-book-open` (View) and `.fa-fi
 
 Selectors and helpers can usually be taken from `larpmanager/tests/playwright/*_test.py`. Look for a test of the same feature first.
 
+## Home Page Reel
+
+`REEL = True` in a storyboard records a silent loop for a web page: no title, recap or outro cards, no music, captions burned in, scaled to `REEL_WIDTH` and compressed with `REEL_CRF`. `compose.py` writes `guide.mp4` and `poster.webp` (its first frame, so the loop restarts without a jump). Captions use `hook()`, one per scene. `home_reel_storyboard.py` is the only one; its output is served from `larpmanager/static/home/`.
+
 ## Vertical Short Videos
 
 Short vertical videos for social feeds (`VERTICAL = True`) use this same tooling: see the `create-larpmanager-short-video` skill.

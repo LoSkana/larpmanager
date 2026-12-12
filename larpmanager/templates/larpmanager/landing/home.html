@@ -39,9 +39,14 @@
         </script>
     {% endif %}
 {% endblock og %}
+{% block icons_css %}
+{% endblock icons_css %}
+{% block jquery %}
+{% endblock jquery %}
 {% block nav_brand %}
 {% endblock nav_brand %}
 {% block landing_body %}
+    {% include "larpmanager/landing/icon_sprite.html" %}
     <div class="classic-home">
         <!-- Banner -->
         <section class="classic-banner">
@@ -88,36 +93,12 @@
                 <section class="classic-box special">
                     {% if texts.whofor_sub %}<p class="classic-lead">{{ texts.whofor_sub }}</p>{% endif %}
                     <div class="classic-cards">
-                        <section>
-                            <h3>{{ texts.whofor1_tab }}</h3>
-                            <p>{{ texts.whofor1_text }}</p>
-                            <a href="{% url 'guide' 'campaign' %}">Guide: Campaigns</a>
-                        </section>
-                        <section>
-                            <h3>{{ texts.whofor3_tab }}</h3>
-                            <p>{{ texts.whofor3_text }}</p>
-                            <a href="{% url 'guide' 'assign' %}">Guide: Casting</a>
-                        </section>
-                        <section>
-                            <h3>{{ texts.whofor2_tab }}</h3>
-                            <p>{{ texts.whofor2_text }}</p>
-                            <a href="{% url 'guide' 'creation' %}">Guide: Character creation</a>
-                        </section>
-                        <section>
-                            <h3>{{ texts.whofor4_tab }}</h3>
-                            <p>{{ texts.whofor4_text }}</p>
-                            <a href="{% url 'guide' 'payment-plans' %}">Guide: Payment plans and deadlines</a>
-                        </section>
-                        <section>
-                            <h3>{{ texts.whofor5_tab }}</h3>
-                            <p>{{ texts.whofor5_text }}</p>
-                            <a href="{% url 'guide' 'membership' %}">Guide: Membership</a>
-                        </section>
-                        <section>
-                            <h3>{{ texts.whofor6_tab }}</h3>
-                            <p>{{ texts.whofor6_text }}</p>
-                            <a href="{% url 'guide' 'first' %}">Guide: Your first event</a>
-                        </section>
+                        {% include "larpmanager/landing/home_style_card.html" with tab=texts.whofor1_tab text=texts.whofor1_text guide=home_guides.campaign slug="campaign" label="Campaigns" %}
+                        {% include "larpmanager/landing/home_style_card.html" with tab=texts.whofor3_tab text=texts.whofor3_text guide=home_guides.assign slug="assign" label="Casting" %}
+                        {% include "larpmanager/landing/home_style_card.html" with tab=texts.whofor2_tab text=texts.whofor2_text guide=home_guides.creation slug="creation" label="Character creation" %}
+                        {% include "larpmanager/landing/home_style_card.html" with tab=texts.whofor4_tab text=texts.whofor4_text guide=home_guides.payment_plans slug="payment-plans" label="Payment plans and deadlines" %}
+                        {% include "larpmanager/landing/home_style_card.html" with tab=texts.whofor5_tab text=texts.whofor5_text guide=home_guides.membership slug="membership" label="Membership" %}
+                        {% include "larpmanager/landing/home_style_card.html" with tab=texts.whofor6_tab text=texts.whofor6_text guide=home_guides.first slug="first" label="Your first event" %}
                     </div>
                 </section>
             {% endif %}
@@ -126,13 +107,24 @@
                 <h2 class="starter">{{ texts.screens_title }}</h2>
                 <section class="classic-box special">
                     {% if texts.screens_sub %}<p class="classic-lead">{{ texts.screens_sub }}</p>{% endif %}
+                    <video class="home-reel"
+                           src="{% static 'home/reel.mp4' %}"
+                           poster="{% static 'home/reel-poster.webp' %}"
+                           width="1280"
+                           height="720"
+                           muted
+                           loop
+                           playsinline
+                           preload="none"
+                           aria-label="A player signs up, the organizer casts the characters, the player opens their character">
+                    </video>
                     <div class="classic-strip-wrap">
                         <button type="button"
                                 class="classic-strip-btn prev"
                                 aria-label="Previous screenshots"
                                 data-strip="screenStrip"
                                 data-dir="-1">
-                            <i class="fa-solid fa-chevron-left"></i>
+                            {% include "larpmanager/landing/icon.html" with name="chevron-left" %}
                         </button>
                         <div class="classic-strip" id="screenStrip">
                             {% for el in screenshots %}
@@ -140,12 +132,11 @@
                                     <button type="button"
                                             class="image-wrapper classic-zoom"
                                             aria-label="Enlarge photo">
-                                        {% if el.reduced_url %}
-                                            <img src="{{ el.reduced_url }}"
-                                                 alt="{{ el.caption }}"
-                                                 {% if el.reduced_width %}width="{{ el.reduced_width }}" height="{{ el.reduced_height }}"{% endif %}
-                                                 loading="lazy">
-                                        {% endif %}
+                                        <img src="{% static el.file %}"
+                                             alt="{{ el.caption }}"
+                                             width="{{ el.width }}"
+                                             height="{{ el.height }}"
+                                             loading="lazy">
                                     </button>
                                     <div class="image-caption">{{ el.caption }}</div>
                                 </div>
@@ -156,7 +147,7 @@
                                 aria-label="Next screenshots"
                                 data-strip="screenStrip"
                                 data-dir="1">
-                            <i class="fa-solid fa-chevron-right"></i>
+                            {% include "larpmanager/landing/icon.html" with name="chevron-right" %}
                         </button>
                     </div>
                     <div class="hero-cta">
@@ -189,7 +180,7 @@
                                 aria-label="Previous photos"
                                 data-strip="gameStrip"
                                 data-dir="-1">
-                            <i class="fa-solid fa-chevron-left"></i>
+                            {% include "larpmanager/landing/icon.html" with name="chevron-left" %}
                         </button>
                         <div class="classic-strip" id="gameStrip">
                             {% for el in highlights %}
@@ -213,7 +204,7 @@
                                 aria-label="Next photos"
                                 data-strip="gameStrip"
                                 data-dir="1">
-                            <i class="fa-solid fa-chevron-right"></i>
+                            {% include "larpmanager/landing/icon.html" with name="chevron-right" %}
                         </button>
                     </div>
                 </section>
@@ -228,14 +219,14 @@
                                 aria-label="Previous testimonials"
                                 data-strip="quoteStrip"
                                 data-dir="-1">
-                            <i class="fa-solid fa-chevron-left"></i>
+                            {% include "larpmanager/landing/icon.html" with name="chevron-left" %}
                         </button>
                         <div class="classic-strip" id="quoteStrip">
                             {% for el in reviews %}
                                 <div class="classic-quote">
-                                    <i class="fa-solid fa-quote-left"></i>
+                                    {% include "larpmanager/landing/icon.html" with name="quote-left" %}
                                     <span class="text">{{ el.text }}</span>
-                                    <i class="fa-solid fa-quote-right"></i>
+                                    {% include "larpmanager/landing/icon.html" with name="quote-right" %}
                                     <b class="author">({{ el.author }})</b>
                                 </div>
                             {% endfor %}
@@ -245,7 +236,7 @@
                                 aria-label="Next testimonials"
                                 data-strip="quoteStrip"
                                 data-dir="1">
-                            <i class="fa-solid fa-chevron-right"></i>
+                            {% include "larpmanager/landing/icon.html" with name="chevron-right" %}
                         </button>
                     </div>
                 </section>
@@ -334,9 +325,22 @@
                 </section>
             {% endif %}
         </div>
+        <dialog id="guide-video-modal" class="guide-video-modal">
+            <button type="button"
+                    class="demo-confirm-close"
+                    id="guide-video-close"
+                    aria-label="Close">{% include "larpmanager/landing/icon.html" with name="xmark" %}</button>
+            <h2 id="guide-video-title"></h2>
+            <iframe id="guide-video-frame"
+                    title="Video"
+                    class="guide-video"
+                    allow="autoplay; fullscreen"
+                    allowfullscreen></iframe>
+            <a id="guide-video-link" class="guide-video-link" href="#" hidden>Read the full guide</a>
+        </dialog>
         <dialog class="classic-lightbox" id="photoLightbox">
             <button type="button" class="classic-lightbox-close" aria-label="Close">
-                <i class="fa-solid fa-xmark"></i>
+                {% include "larpmanager/landing/icon.html" with name="xmark" %}
             </button>
             <p class="image-caption"></p>
         </dialog>

@@ -1,0 +1,50 @@
+{% comment %}Inline SVG icon from icon_sprite.html. Usage: include with name.{% endcomment %}
+{% if name == "chevron-left" %}
+    <svg class="lm-icon"
+         width="0.625em"
+         height="1em"
+         aria-hidden="true"
+         focusable="false">
+        <use href="#lm-icon-chevron-left" />
+    </svg>
+{% elif name == "chevron-right" %}
+    <svg class="lm-icon"
+         width="0.625em"
+         height="1em"
+         aria-hidden="true"
+         focusable="false">
+        <use href="#lm-icon-chevron-right" />
+    </svg>
+{% elif name == "quote-left" %}
+    <svg class="lm-icon"
+         width="0.875em"
+         height="1em"
+         aria-hidden="true"
+         focusable="false">
+        <use href="#lm-icon-quote-left" />
+    </svg>
+{% elif name == "quote-right" %}
+    <svg class="lm-icon"
+         width="0.875em"
+         height="1em"
+         aria-hidden="true"
+         focusable="false">
+        <use href="#lm-icon-quote-right" />
+    </svg>
+{% elif name == "play" %}
+    <svg class="lm-icon"
+         width="0.875em"
+         height="1em"
+         aria-hidden="true"
+         focusable="false">
+        <use href="#lm-icon-play" />
+    </svg>
+{% elif name == "xmark" %}
+    <svg class="lm-icon"
+         width="0.75em"
+         height="1em"
+         aria-hidden="true"
+         focusable="false">
+        <use href="#lm-icon-xmark" />
+    </svg>
+{% endif %}

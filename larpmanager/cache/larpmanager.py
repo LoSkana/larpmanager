@@ -35,10 +35,10 @@ from larpmanager.models.larpmanager import (
     LarpManagerBlog,
     LarpManagerCollaborator,
     LarpManagerFaq,
+    LarpManagerGuide,
     LarpManagerHighlight,
     LarpManagerPartner,
     LarpManagerReview,
-    LarpManagerScreenshot,
     LarpManagerText,
 )
 from larpmanager.models.member import Member
@@ -123,8 +123,22 @@ def update_cache_lm_home() -> dict[str, int | list]:
     context["highlights"] = _get_highlights()
     context["screenshots"] = _get_screenshots()
     context["faqs"] = _get_faqs()
+    context["home_guides"] = _get_home_guides()
 
     return context
+
+
+# Guides linked by the "How do you run your larp?" cards of the home page
+HOME_GUIDES = ("campaign", "assign", "creation", "payment-plans", "membership", "first")
+
+
+def _get_home_guides() -> dict[str, dict]:
+    """Get the published guides of the home page cards, keyed by slug with underscores for template lookups."""
+    guides = LarpManagerGuide.objects.filter(slug__in=HOME_GUIDES, published=True)
+    return {
+        guide.slug.replace("-", "_"): {"slug": guide.slug, "title": guide.title, "video_id": guide.video_id or ""}
+        for guide in guides
+    }
 
 
 def _get_faqs() -> list[dict]:
@@ -142,9 +156,25 @@ def _get_highlights() -> list[dict]:
     return [highlight.as_dict() for highlight in highlights]
 
 
+# Home page screenshots, static files under Git LFS in larpmanager/static/home/
+HOME_SCREENSHOTS = (
+    ("event-signup", "Event signup", 864),
+    ("event-presentation", "Event presentation", 869),
+    ("character-writing", "Character writing", 971),
+    ("character-sheet", "Detailed character sheets", 886),
+    ("accounting-report", "Detailed accounting reports", 663),
+    ("registrations-accounting", "Full control over registrations and accounting", 687),
+    ("event-dashboard", "Event dashboard", 667),
+)
+HOME_SCREENSHOT_WIDTH = 1600
+
+
 def _get_screenshots() -> list[dict]:
-    """Get all LarpManager screenshots as dictionaries, in display order."""
-    return [screenshot.as_dict() for screenshot in LarpManagerScreenshot.objects.order_by("order")]
+    """Get the home page screenshots as static paths with caption and size, in display order."""
+    return [
+        {"file": f"home/{name}.webp", "caption": caption, "width": HOME_SCREENSHOT_WIDTH, "height": height}
+        for name, caption, height in HOME_SCREENSHOTS
+    ]
 
 
 def _get_reviews() -> list[dict]:

@@ -482,6 +482,20 @@ body.landing .native h2 {
   color: var(--hero-text);
 }
 
+/* ---------- Inline SVG icons ---------- */
+body.landing .lm-icon {
+  display: inline-block;
+  vertical-align: -0.125em;
+  overflow: visible;
+}
+
+body.landing .lm-icon-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
 /* ---------- Scroll strips (games, quotes, promoters, partners) ---------- */
 
 body.landing .strip-nav {
@@ -2212,7 +2226,7 @@ body.landing .classic-quote {
   text-align: center;
 }
 
-body.landing .classic-quote i {
+body.landing .classic-quote .lm-icon {
   display: inline;
   color: var(--classic-teal);
   margin: 0 0.3em;
@@ -2579,4 +2593,69 @@ body.landing .classic-home .partner-text {
     border-left: 0;
     padding: 0;
   }
+}
+
+/* ---------- Home: guide video cards and reel ---------- */
+
+body.landing .classic-home .home-style-card.has-video {
+  position: relative;
+  border-radius: 6px;
+  transition: background-color 0.2s ease-in-out;
+}
+
+body.landing .classic-home .home-style-card.has-video:hover {
+  background-color: rgba(165, 222, 229, 0.15);
+}
+
+body.landing .classic-home .home-style-watch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0;
+  border: 0;
+  border-bottom: dotted 1px;
+  background: none;
+  color: var(--classic-link);
+  font: inherit;
+  font-size: 0.9em;
+  cursor: pointer;
+  transition: color 0.2s ease-in-out;
+}
+
+/* The whole card opens the video */
+body.landing .classic-home .home-style-watch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+body.landing .classic-home .home-style-card.has-video:hover .home-style-watch {
+  color: #181818;
+}
+
+body.landing .classic-home .home-style-watch:focus-visible {
+  outline: 2px solid var(--classic-teal);
+  outline-offset: 2px;
+}
+
+body.landing .classic-home .home-reel {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto 2em;
+  border-radius: 6px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+body.landing .guide-video-modal .guide-video-link {
+  display: inline-block;
+  margin-top: 0.8rem;
+  color: var(--classic-teal);
+}
+
+body.landing .classic-home .guide-video-modal h2 {
+  margin: 0 2rem 0.8rem 0;
+  color: #fff;
+  font-size: 1.1rem;
+  text-align: left;
 }

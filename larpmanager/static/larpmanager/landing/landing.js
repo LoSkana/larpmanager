@@ -199,14 +199,19 @@ window.addEventListener('DOMContentLoaded', function () {
     var guideVideoFrame = document.getElementById('guide-video-frame');
     var guideVideoTitle = document.getElementById('guide-video-title');
     var guideVideoClose = document.getElementById('guide-video-close');
+    var guideVideoLink = document.getElementById('guide-video-link');
 
     if (guideVideoModal && guideVideoFrame && guideVideoTitle && guideVideoClose) {
         document.querySelectorAll('.guide-watch').forEach(function (button) {
             button.addEventListener('click', function () {
                 guideVideoTitle.textContent = button.dataset.title;
                 guideVideoFrame.title = button.dataset.title;
-                guideVideoFrame.src = 'https://www.youtube.com/embed/' +
+                guideVideoFrame.src = 'https://www.youtube-nocookie.com/embed/' +
                     encodeURIComponent(button.dataset.videoId) + '?autoplay=1';
+                if (guideVideoLink) {
+                    guideVideoLink.hidden = !button.dataset.url;
+                    guideVideoLink.href = button.dataset.url || '#';
+                }
                 guideVideoModal.showModal();
             });
         });
@@ -228,6 +233,28 @@ window.addEventListener('DOMContentLoaded', function () {
         guideVideoModal.addEventListener('close', function () {
             guideVideoFrame.src = 'about:blank';
         });
+    }
+
+    // Home reel: play the silent loop only while it is on screen, unless the user prefers less motion
+    var homeReel = document.querySelector('.home-reel');
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (homeReel) {
+        if (reducedMotion || !('IntersectionObserver' in window)) {
+            homeReel.controls = true;
+        } else {
+            new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        homeReel.play().catch(function () {
+                            homeReel.controls = true;
+                        });
+                    } else {
+                        homeReel.pause();
+                    }
+                });
+            }, {threshold: 0.4}).observe(homeReel);
+        }
     }
 
     // Coming back with the browser back button may restore the frozen page from
