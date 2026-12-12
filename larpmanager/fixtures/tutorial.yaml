@@ -1245,10 +1245,10 @@
       <li><strong>Owned</strong>: abilities the character already has;</li>
       <li><strong>Available now</strong>: abilities the character can obtain right away;</li>
       <li><strong>Reachable</strong>: abilities the character can obtain buying first the missing pre-requisites, with the experience points available now;</li>
-      <li><strong>Locked</strong>: abilities that cost too much, counting their pre-requisites, or are blocked by an exclusive group.</li>
+      <li><strong>Locked</strong>: abilities that cost too much, counting their pre-requisites, or would exceed the maximum of an exclusive group together with their pre-requisites.</li>
       </ul>
       <p><img src="/static/tutorials/205_xp_13.webp" alt="Ability tree of a character" width="983" height="715"></p>
-      <p>Clicking an ability highlights the pre-requisites that lead to it and the abilities it unlocks, and shows its description, its total cost with the pre-requisites to buy first, and the button to obtain it if available. Abilities whose character options do not match the character are not shown.</p>
+      <p>Clicking an ability highlights the pre-requisites that lead to it and the abilities it unlocks, and shows its description, its total cost with the pre-requisites to buy first, and the button to obtain it if available. Abilities that the character can never obtain are not shown, together with the abilities that require them: those whose character options do not match the character, those of an exclusive group already filled, those available only during creation once the character is approved, and those with a cost of 999 or more (use this cost to block an ability, lowering it with a modifier for the characters that can obtain it).</p>
       <p><img src="/static/tutorials/205_xp_14.webp" alt="Ability selected in the tree, with its path of prerequisites" width="983" height="486"></p>
       <p>Organizers can see the tree of all the abilities from <a href="/redirect/event/manage/experience/abilities/" target="_blank" rel="noopener"><strong>Event &gt; Abilities</strong></a>, clicking <strong>Ability tree</strong>: abilities that are part of a pre-requisite cycle, and so can never be obtained, are marked in red.</p>
       <hr>

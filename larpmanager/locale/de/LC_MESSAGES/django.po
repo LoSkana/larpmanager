@@ -8752,9 +8752,6 @@ msgstr ""
 msgid "Background image displayed across all event pages"
 msgstr "Hintergrundbild, das auf allen Veranstaltungsseiten angezeigt wird"
 
-msgid "Blocked by an exclusive group you already filled."
-msgstr "Blockiert durch eine exklusive Gruppe, die bei dir bereits voll ist."
-
 msgid "Character not found, or not playing in this event"
 msgstr "Charakter nicht gefunden oder spielt nicht bei diesem Event"
 
@@ -9927,10 +9924,6 @@ msgstr ""
 msgid "Assign the characters following the participants' preferences"
 msgstr ""
 "Weise die Charaktere entsprechend den Präferenzen der Teilnehmenden zu"
-
-msgid "Can be acquired only while the character is not yet approved."
-msgstr ""
-"Kann nur erworben werden, solange der Charakter noch nicht genehmigt ist."
 
 msgid "Cannot issue a refund: neither tokens nor credits are enabled"
 msgstr ""
@@ -12820,6 +12813,13 @@ msgid ""
 msgstr ""
 "Dieser Link zum Abmelden ist nicht mehr gültig. Bitte nutze den Link aus "
 "einer aktuellen E-Mail."
+
+msgid ""
+"Acquiring it with its prerequisites would exceed the maximum of an exclusive"
+" group."
+msgstr ""
+"Der Erwerb zusammen mit den Voraussetzungen würde das Maximum einer "
+"exklusiven Gruppe überschreiten."
 
 msgid ""
 "All association members have already registered for a future session of this"

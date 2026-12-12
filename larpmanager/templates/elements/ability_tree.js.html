@@ -40,8 +40,7 @@ window.addEventListener('DOMContentLoaded', function() {
         },
         reasons: {
             cost: "{% filter escapejs %}{% trans 'Not enough experience points, counting its prerequisites.' %}{% endfilter %}",
-            exclusive: "{% filter escapejs %}{% trans 'Blocked by an exclusive group you already filled.' %}{% endfilter %}",
-            creation: "{% filter escapejs %}{% trans 'Can be acquired only while the character is not yet approved.' %}{% endfilter %}",
+            exclusive: "{% filter escapejs %}{% trans 'Acquiring it with its prerequisites would exceed the maximum of an exclusive group.' %}{% endfilter %}",
             unavailable: "{% filter escapejs %}{% trans 'Requires an ability that is not available.' %}{% endfilter %}",
         },
     };

@@ -8743,9 +8743,6 @@ msgstr "Oletko varma? Kohteita ei ehkä voi palauttaa."
 msgid "Background image displayed across all event pages"
 msgstr "Taustakuva näytetään kaikilla tapahtumasivuilla"
 
-msgid "Blocked by an exclusive group you already filled."
-msgstr "Estetty poissulkevan ryhmän takia, jonka olet jo täyttänyt."
-
 msgid "Character not found, or not playing in this event"
 msgstr "Hahmoa ei löytynyt tai se ei pelaa tässä tapahtumassa"
 
@@ -9833,9 +9830,6 @@ msgstr ""
 
 msgid "Assign the characters following the participants' preferences"
 msgstr "Jaa hahmot osallistujien toiveiden mukaisesti"
-
-msgid "Can be acquired only while the character is not yet approved."
-msgstr "Voit hankkia tämän vain, kun hahmoa ei ole vielä hyväksytty."
 
 msgid "Cannot issue a refund: neither tokens nor credits are enabled"
 msgstr "Palautusta ei voida suorittaa: tokenit eivätkä krediitit ole käytössä"
@@ -12448,6 +12442,13 @@ msgid ""
 msgstr ""
 "Tämä tilauksen peruutuslinkki ei ole enää voimassa. Käytäthän tuoreesta "
 "sähköpostiviestistä löytyvää linkkiä."
+
+msgid ""
+"Acquiring it with its prerequisites would exceed the maximum of an exclusive"
+" group."
+msgstr ""
+"Sen hankkiminen esivaatimuksineen ylittäisi poissulkevan ryhmän "
+"enimmäismäärän."
 
 msgid ""
 "All association members have already registered for a future session of this"

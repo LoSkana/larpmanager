@@ -8748,9 +8748,6 @@ msgstr "Weet je het zeker? De items zijn mogelijk niet herstelbaar."
 msgid "Background image displayed across all event pages"
 msgstr "Achtergrondafbeelding weergegeven op alle evenementpagina's"
 
-msgid "Blocked by an exclusive group you already filled."
-msgstr "Geblokkeerd door een exclusieve groep die je al hebt gevuld."
-
 msgid "Character not found, or not playing in this event"
 msgstr "Personage niet gevonden of speelt niet mee in dit evenement"
 
@@ -9877,10 +9874,6 @@ msgstr ""
 
 msgid "Assign the characters following the participants' preferences"
 msgstr "Wijs de personages toe volgens de voorkeuren van de deelnemers"
-
-msgid "Can be acquired only while the character is not yet approved."
-msgstr ""
-"Kan alleen worden verkregen zolang het personage nog niet is goedgekeurd."
 
 msgid "Cannot issue a refund: neither tokens nor credits are enabled"
 msgstr ""
@@ -12685,6 +12678,13 @@ msgid ""
 "email."
 msgstr ""
 "Deze afmeldlink is niet meer geldig. Gebruik de link uit een recente e-mail."
+
+msgid ""
+"Acquiring it with its prerequisites would exceed the maximum of an exclusive"
+" group."
+msgstr ""
+"Als je dit samen met de vereisten verwerft, wordt het maximum van een "
+"exclusieve groep overschreden."
 
 msgid ""
 "All association members have already registered for a future session of this"

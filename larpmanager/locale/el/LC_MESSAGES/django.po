@@ -8751,9 +8751,6 @@ msgstr "Είσαι σίγουρος; Τα στοιχεία ίσως να μην 
 msgid "Background image displayed across all event pages"
 msgstr "Εικόνα φόντου που εμφανίζεται σε όλες τις σελίδες της εκδήλωσης"
 
-msgid "Blocked by an exclusive group you already filled."
-msgstr "Μπλοκαρισμένη από μια αποκλειστική ομάδα που έχεις ήδη συμπληρώσει."
-
 msgid "Character not found, or not playing in this event"
 msgstr "Ο χαρακτήρας δεν βρέθηκε ή δεν συμμετέχει σε αυτό το event"
 
@@ -9937,9 +9934,6 @@ msgstr ""
 
 msgid "Assign the characters following the participants' preferences"
 msgstr "Ανάθεση των χαρακτήρων σύμφωνα με τις προτιμήσεις των συμμετεχόντων"
-
-msgid "Can be acquired only while the character is not yet approved."
-msgstr "Μπορεί να αποκτηθεί μόνο όσο ο χαρακτήρας δεν έχει εγκριθεί ακόμα."
 
 msgid "Cannot issue a refund: neither tokens nor credits are enabled"
 msgstr ""
@@ -12800,6 +12794,13 @@ msgid ""
 msgstr ""
 "Αυτός ο σύνδεσμος κατάργησης εγγραφής δεν είναι πλέον έγκυρος. Χρησιμοποίησε"
 " τον σύνδεσμο από ένα πρόσφατο email."
+
+msgid ""
+"Acquiring it with its prerequisites would exceed the maximum of an exclusive"
+" group."
+msgstr ""
+"Η απόκτησή του μαζί με τις προαπαιτήσεις του θα ξεπερνούσε το μέγιστο μιας "
+"αποκλειστικής ομάδας."
 
 msgid ""
 "All association members have already registered for a future session of this"

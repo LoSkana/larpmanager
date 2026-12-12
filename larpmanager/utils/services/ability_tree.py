@@ -45,8 +45,10 @@ STATE_LOCKED = "locked"
 
 LOCK_COST = "cost"
 LOCK_EXCLUSIVE = "exclusive"
-LOCK_CREATION = "creation"
 LOCK_UNAVAILABLE = "unavailable"
+
+# Abilities costing at least this much are considered blocked by the organizers, and never shown
+BLOCKED_COST = 999
 
 
 def _abilities_queryset(event_id: int) -> Any:
@@ -109,9 +111,11 @@ def build_character_ability_tree(
     """Build the ability tree of a character, with the state of each ability.
 
     An ability is owned, available (can be bought now), reachable (it can be bought together
-    with all its missing prerequisites with the experience available) or locked. Abilities whose
-    requirements on character options are not met, directly or through a prerequisite, are left out.
-    Costs are computed on the current character state, so modifiers may change them after a purchase.
+    with all its missing prerequisites with the experience available) or locked. Abilities that can
+    never be acquired are left out, together with the abilities requiring them: requirements on
+    character options not met, creation only once creation is closed, blocked by a filled exclusive
+    group, or cost of at least BLOCKED_COST. Costs are computed on the current character state,
+    so modifiers may change them after a purchase.
 
     Returns:
         Dict with the list of nodes and the list of edges, as (prerequisite uuid, ability uuid).
@@ -133,11 +137,20 @@ def build_character_ability_tree(
     }
     cycle_ids = _find_cycle_ids(prereqs_by_id)
 
-    # Leave out the abilities that the character options exclude, directly or through a prerequisite
+    for ability in abilities.values():
+        _apply_modifier_cost(ability, modifiers_by_ability, owned_ids, choice_ids, faction_ids)
+
+    # Leave out the abilities that can never be acquired, directly or through a prerequisite
     excluded = {
         ability_id
         for ability_id, ability in abilities.items()
-        if ability_id not in owned_ids and not _requirements_met(ability, choice_ids)
+        if ability_id not in owned_ids
+        and (
+            not _requirements_met(ability, choice_ids)
+            or (creation_closed and ability.creation_only)
+            or ability_id in exclusive_blocked
+            or ability.cost >= BLOCKED_COST
+        )
     }
     changed = True
     while changed:
@@ -150,9 +163,6 @@ def build_character_ability_tree(
                 changed = True
     shown_ids = set(abilities) - excluded
 
-    for ability_id in shown_ids:
-        _apply_modifier_cost(abilities[ability_id], modifiers_by_ability, owned_ids, choice_ids, faction_ids)
-
     nodes = []
     for ability_id in shown_ids:
         ability = abilities[ability_id]
@@ -164,12 +174,7 @@ def build_character_ability_tree(
             owned_ids,
             choice_ids,
             px_avail_by_system,
-            {
-                "cycle": cycle_ids,
-                "blocked": exclusive_blocked,
-                "creation_closed": creation_closed,
-                "exclusives": exclusives,
-            },
+            {"cycle": cycle_ids, "exclusives": exclusives},
         )
         node["path_cost"] = _path_cost(path_ids, abilities)
         node["missing"] = sorted(abilities[pid].name for pid in path_ids if pid != ability_id and pid in shown_ids)
@@ -219,12 +224,10 @@ def _lock_reason(
     # A hidden prerequisite, a cycle or an ability without type (not purchasable) makes the ability unreachable
     if any(pid not in abilities or pid in limits["cycle"] or abilities[pid].typ_id is None for pid in path_ids):
         reason = LOCK_UNAVAILABLE
-    elif any(pid in limits["blocked"] for pid in path_ids) or any(
+    elif any(
         len(exclusive["abilities"] & (owned_ids | path_ids)) > exclusive["max"] for exclusive in limits["exclusives"]
     ):
         reason = LOCK_EXCLUSIVE
-    elif limits["creation_closed"] and any(abilities[pid].creation_only for pid in path_ids):
-        reason = LOCK_CREATION
     else:
         cost_by_system: dict[int, int] = defaultdict(int)
         for pid in path_ids:
