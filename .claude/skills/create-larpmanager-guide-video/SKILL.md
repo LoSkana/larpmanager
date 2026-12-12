@@ -167,6 +167,10 @@ Writing lists offer more than edit: row icons `.fa-book-open` (View) and `.fa-fi
 
 Selectors and helpers can usually be taken from `larpmanager/tests/playwright/*_test.py`. Look for a test of the same feature first.
 
+## Home Page Reel
+
+`REEL = True` in a storyboard records a silent loop for a web page: no title, recap or outro cards, no music, captions burned in, scaled to `REEL_WIDTH` and compressed with `REEL_CRF`. `compose.py` writes `guide.mp4` and `poster.webp` (its first frame, so the loop restarts without a jump). Captions use `hook()`, one per scene. `home_reel_storyboard.py` is the only one; its output is served from `larpmanager/static/home/`.
+
 ## Vertical Short Videos
 
 Short vertical videos for social feeds (`VERTICAL = True`) use this same tooling: see the `create-larpmanager-short-video` skill.
@@ -267,7 +271,7 @@ Every guide is an entry of `larpmanager/fixtures/guide.yaml`, loaded by `import_
 - `description` is the short description, one sentence starting with "How to", shown in the guides list.
 - `keywords` is a comma separated list of 4-8 terms.
 - `icon` is only the Font Awesome name, such as `calculator`: the template adds `fa-solid fa-`.
-- `text` is the full description, as a YAML `|` block: an intro paragraph, `<hr>`, one `<h4>Step N &ndash; Title</h4>` plus a short paragraph per storyboard step, `<hr>`, then `<p><strong>Related resources</strong></p>` and a `<ul>` of `<li>Topic with <strong>key words</strong> (<a href="...">read here</a>)</li>`. Plain ASCII with HTML entities. Keep each step true to the final video, and keep one `<h4>` per `step()` of the storyboard.
+- `text` is the full description, as a YAML `|` block: an intro paragraph, `<hr>`, one `<h2>Step N &ndash; Title</h2>` plus a short paragraph per storyboard step, `<hr>`, then `<p><strong>Related resources</strong></p>` and a `<ul>` of `<li>Topic with <strong>key words</strong> (<a href="...">read here</a>)</li>`. Plain ASCII with HTML entities. Keep each step true to the final video, and keep one `<h2>` per `step()` of the storyboard.
 - Every management page named in the text is a scoped link, as in the tutorials: `<a href="/redirect/event/manage/<path>/" target="_blank" rel="noopener"><strong>Event &gt; <Sidebar label></strong></a>` for event pages, `/redirect/manage/<path>/` and `Organization &gt; <Sidebar label>` for organization pages, and `Event &gt; Configuration &gt; <Section>` (`.../config/<section>/`) for a configuration section. Never write a bare page name ("open Tickets", "in the Payments page", "the event Features"), and never point a page name to a tutorial: link tutorials on feature names or in Related resources. Labels and paths follow the link rules of the `write-larpmanager-tutorial` skill (sidebar label = `name` in `event_permission.yaml` / `association_permission.yaml`, path from `reverse()` of its `slug`). Pages players see (event menu, home page sidebar) and buttons or fields inside a page are not links.
 - Related resources must link both the tutorials (`/tutorials/<slug>/`) and the other guides (`/guide/<slug>/`, singular: `/guides/<slug>/` is a 404). Every guide must be linked by at least one other guide. Check each link with `curl` before finishing.
 - `number` sorts the guides page, and `group` is a heading on it: guides sharing a group are listed together, groups in order of first appearance. The groups are Getting started, Registrations, Accounting, Campaign, One-shot and Organization; renumber the following entries when inserting a guide.

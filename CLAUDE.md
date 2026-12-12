@@ -184,7 +184,7 @@ The public tutorials (`/tutorials/`) are defined in `larpmanager/fixtures/tutori
 The public guides (`/guides/`) are defined in `larpmanager/fixtures/guide.yaml` (loaded by `import_features` on deploy, matched by `slug`) and each embeds a video recorded by a Playwright storyboard in `larpmanager/tests/playwright/guide_videos/<name>_storyboard.py`.
 - **If a branch changes a behaviour shown in a guide** (a page, a label, a button, a form field, a flow or a default listed below), in the same branch: update the storyboard so it still runs, update the steps of the guide `text` in `guide.yaml`, and state in the PR which guide videos need re-recording (with the `create-larpmanager-guide-video` skill). After the new upload, set the new YouTube `video_id` in `guide.yaml`.
 - Never rename a guide `slug`: it is the public URL `/guide/<slug>/`, linked by other guides.
-- Keep one `<h4>Step N</h4>` per `step()` of the storyboard.
+- Keep one `<h2>Step N</h2>` per `step()` of the storyboard (h2: the page h1 is the guide title).
 
 | Guide slug | Storyboard | Documented behaviour |
 |---|---|---|
@@ -218,6 +218,10 @@ Short vertical videos for social feeds are recorded by `larpmanager/tests/playwr
 | `abilities_short` | `abilities_short_storyboard.py` | Player ability page (phone layout, pinned Confirm), prerequisites and requirements, computed sheet fields, organizer ability form |
 | `assign_short` | `assign_short_storyboard.py` | Player casting preferences, organizer casting grid and algorithm, blocking a pairing, upload, assigned character on the event page |
 | `creation_short` | `creation_short_storyboard.py` | Player character form and proposal, approval from the character list, new character fields, fields locked after approval |
+
+### Home Reel
+The silent loop in "What it looks like" on the home page (`larpmanager/static/home/reel.mp4`, Git LFS, with `reel-poster.webp`) is recorded by `home_reel_storyboard.py` (`REEL = True`: no cards, no audio, 1280px wide). It shows registering, casting preferences, the registrations list, the casting algorithm and the assigned character page.
+- **If a branch changes one of those behaviours**, update the storyboard so it still runs, re-record with `./scripts/guide_video.sh home_reel`, and copy `guide.mp4` and `poster.webp` of `.guide_videos/output/home_reel/` over the two static files.
 
 ### Permission System
 - **Feature-based**: Features control availability of functionality (see [Features Guide](docs/01-features-and-permissions.md))

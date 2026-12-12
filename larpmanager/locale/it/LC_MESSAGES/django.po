@@ -3952,6 +3952,9 @@ msgstr "Messaggio privato:"
 msgid "Promote to admin"
 msgstr "Promuovi ad amministratore"
 
+msgid "Publication date"
+msgstr "Data di pubblicazione"
+
 msgid "Realized revenue"
 msgstr "Ricavi realizzati"
 
@@ -5423,9 +5426,6 @@ msgstr "Biglietti già estratti:"
 
 msgid "Track event milestones"
 msgstr "Traccia le tappe dell'evento"
-
-msgid "Try it now with a demo"
-msgstr "Provalo subito con una demo"
 
 msgid "give them this address"
 msgstr "dai loro questo indirizzo"
@@ -8113,9 +8113,6 @@ msgstr "Brevi guide per aiutarti a configurare i tuoi eventi"
 msgid "Showing _START_ to _END_ of _TOTAL_ entries"
 msgstr "Mostra da _START_ a _END_ di _TOTAL_ voci"
 
-msgid "Skip the demo, create your own organization"
-msgstr "Salta la demo, crea la tua organizzazione"
-
 msgid "Tax identification code of the association."
 msgstr "Codice fiscale dell'associazione."
 
@@ -8835,6 +8832,9 @@ msgstr "Ora puoi controllare le mailing list per le newsletter."
 
 msgid "You can now set the external mail server settings"
 msgstr "Ora puoi impostare le configurazioni del server di posta esterno"
+
+msgid "A future date keeps the post hidden until that day"
+msgstr "Con una data futura il post resta nascosto fino a quel giorno"
 
 msgid "Browse all financial movements for a selected year"
 msgstr "Visualizza tutti i movimenti finanziari relativi all'anno selezionato"
@@ -9595,6 +9595,9 @@ msgstr "I soldi pagati verranno rimborsati ai partecipanti come crediti"
 msgid "Option name, displayed within the question (keep it short)"
 msgstr ""
 "Nome dell'opzione, visualizzato all'interno della domanda (tienilo corto)"
+
+msgid "Ready to set up your own games? Your organization is free."
+msgstr "Pronto a organizzare i tuoi giochi? La tua organizzazione è gratuita."
 
 msgid "Reduce the sidebar to gain more space, or enlarge it again"
 msgstr "Riduci la barra laterale per avere più spazio, o allargala di nuovo"
@@ -15985,14 +15988,6 @@ msgstr ""
 "Configura quali campi relativi ai dati personali vengono raccolti durante la"
 " registrazione, indicando per ciascun campo se è obbligatorio, facoltativo o"
 " assente"
-
-msgid ""
-"Explore our interactive demos to see specific features in action. Get your "
-"hands dirty and break things! No signup required."
-msgstr ""
-"Esplora le nostre demo interattive per vedere all'opera alcune funzionalità "
-"specifiche. Non aver paura di sperimentare e di provare tutto! Non serve "
-"registrarsi."
 
 msgid ""
 "Manage association memberships: review applicants, approve or reject "

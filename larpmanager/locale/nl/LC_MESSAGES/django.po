@@ -3952,6 +3952,9 @@ msgstr "Privébericht:"
 msgid "Promote to admin"
 msgstr "Bevorder tot beheerder"
 
+msgid "Publication date"
+msgstr "Publicatiedatum"
+
 msgid "Realized revenue"
 msgstr "Gerealiseerde omzet"
 
@@ -5423,9 +5426,6 @@ msgstr "Reeds getrokken loten:"
 
 msgid "Track event milestones"
 msgstr "Volg de mijlpalen van het evenement"
-
-msgid "Try it now with a demo"
-msgstr "Probeer het nu met een demo"
 
 msgid "give them this address"
 msgstr "geef ze dit adres"
@@ -8111,9 +8111,6 @@ msgstr "Korte gidsen om je te helpen je evenementen op te zetten"
 msgid "Showing _START_ to _END_ of _TOTAL_ entries"
 msgstr "_START_ tot _END_ van _TOTAL_ items"
 
-msgid "Skip the demo, create your own organization"
-msgstr "Sla de demo over, maak je eigen organisatie aan"
-
 msgid "Tax identification code of the association."
 msgstr "Fiscaal identificatienummer van de vereniging."
 
@@ -8835,6 +8832,9 @@ msgstr "Je kunt nu mailinglijsten voor nieuwsbrieven bekijken."
 
 msgid "You can now set the external mail server settings"
 msgstr "Je kunt nu de instellingen van de externe mailserver instellen"
+
+msgid "A future date keeps the post hidden until that day"
+msgstr "Met een toekomstige datum blijft de post verborgen tot die dag"
 
 msgid "Browse all financial movements for a selected year"
 msgstr "Bekijk alle financiële transacties voor een geselecteerd jaar"
@@ -9588,6 +9588,9 @@ msgstr "Betaald geld wordt aan de deelnemers terugbetaald als credits"
 
 msgid "Option name, displayed within the question (keep it short)"
 msgstr "Optienaam, weergegeven in de vraag (houd het kort)"
+
+msgid "Ready to set up your own games? Your organization is free."
+msgstr "Klaar om je eigen games op te zetten? Je organisatie is gratis."
 
 msgid "Reduce the sidebar to gain more space, or enlarge it again"
 msgstr ""
@@ -15986,14 +15989,6 @@ msgid ""
 msgstr ""
 "Stel in welke velden met persoonlijke gegevens bij de registratie worden "
 "verzameld, en geef aan of elk veld verplicht, optioneel of afwezig is"
-
-msgid ""
-"Explore our interactive demos to see specific features in action. Get your "
-"hands dirty and break things! No signup required."
-msgstr ""
-"Bekijk onze interactieve demo's om specifieke functies in de praktijk te "
-"zien. Ga er gewoon mee aan de slag en breek dingen kapot! Je hoeft je niet "
-"aan te melden."
 
 msgid ""
 "Manage association memberships: review applicants, approve or reject "

@@ -3952,6 +3952,9 @@ msgstr "Privat besked:"
 msgid "Promote to admin"
 msgstr "Gør til admin"
 
+msgid "Publication date"
+msgstr "Udgivelsesdato"
+
 msgid "Realized revenue"
 msgstr "Realiseret indtægt"
 
@@ -5423,9 +5426,6 @@ msgstr "Billetter allerede trukket:"
 
 msgid "Track event milestones"
 msgstr "Spor arrangementets milepæle"
-
-msgid "Try it now with a demo"
-msgstr "Prøv det nu med en demo"
 
 msgid "give them this address"
 msgstr "giv dem denne adresse"
@@ -8111,9 +8111,6 @@ msgstr "Korte guides, der hjælper dig med at sætte dine events op"
 msgid "Showing _START_ to _END_ of _TOTAL_ entries"
 msgstr "Viser _START_ til _END_ af _TOTAL_ poster"
 
-msgid "Skip the demo, create your own organization"
-msgstr "Spring demoen over, og opret din egen organisation"
-
 msgid "Tax identification code of the association."
 msgstr "Foreningens skatteidentifikationsnummer."
 
@@ -8828,6 +8825,9 @@ msgstr "Du kan nu gennemse mailinglister til nyhedsbreve."
 msgid "You can now set the external mail server settings"
 msgstr "Du kan nu angive indstillingerne for den eksterne mailserver"
 
+msgid "A future date keeps the post hidden until that day"
+msgstr "En fremtidig dato holder indlægget skjult indtil den dag"
+
 msgid "Browse all financial movements for a selected year"
 msgstr "Gennemse alle økonomiske bevægelser for et valgt år"
 
@@ -9538,6 +9538,9 @@ msgstr "Betalte penge bliver refunderet til deltagerne som kreditter"
 
 msgid "Option name, displayed within the question (keep it short)"
 msgstr "Indstillingsnavn, der vises i spørgsmålet (hold det kort)"
+
+msgid "Ready to set up your own games? Your organization is free."
+msgstr "Klar til at sætte dine egne spil op? Din organisation er gratis."
 
 msgid "Reduce the sidebar to gain more space, or enlarge it again"
 msgstr "Formindsk sidepanelet for at få mere plads, eller gør det større igen"
@@ -15637,13 +15640,6 @@ msgid ""
 msgstr ""
 "Konfigurer, hvilke felter med personoplysninger der indsamles under "
 "tilmelding, og angiv hvert felt som obligatorisk, valgfrit eller fraværende"
-
-msgid ""
-"Explore our interactive demos to see specific features in action. Get your "
-"hands dirty and break things! No signup required."
-msgstr ""
-"Udforsk vores interaktive demoer for at se specifikke funktioner i brug. "
-"Prøv dig frem og ødelæg ting! Ingen tilmelding påkrævet."
 
 msgid ""
 "Manage association memberships: review applicants, approve or reject "

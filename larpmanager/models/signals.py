@@ -1288,6 +1288,12 @@ def post_save_reset_lm_home_cache_screenshot(sender: type, instance: object, **k
     clear_larpmanager_home_cache()
 
 
+@receiver(post_save, sender=LarpManagerFaq)
+def post_save_reset_lm_home_cache_faq(sender: type, instance: object, **kwargs: dict) -> None:
+    """Signal handler to reset home cache when FAQ content changes."""
+    clear_larpmanager_home_cache()
+
+
 @receiver(post_save, sender=LarpManagerPartner)
 def post_save_reset_lm_home_cache_partner(sender: type, instance: object, **kwargs: dict) -> None:
     """Signal handler to reset home cache when partner content changes."""

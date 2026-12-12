@@ -156,6 +156,22 @@ def download(url: str) -> str:
     return url
 
 
+def safe_image_url(image_file: Any) -> str:
+    """Return the url of an image or of its generated version, empty if the source file is missing."""
+    try:
+        return image_file.url if image_file else ""
+    except (OSError, ValueError):
+        return ""
+
+
+def safe_image_size(image_file: Any) -> tuple[int | None, int | None]:
+    """Return width and height of an image or of its generated version, None if the source file is missing."""
+    try:
+        return (image_file.width, image_file.height) if image_file else (None, None)
+    except (OSError, ValueError):
+        return None, None
+
+
 def show_thumb(height: int, image_url: str) -> SafeString:
     """Generate HTML img tag for thumbnail display."""
     return format_html('<img height="{}" src="{}" />', height, image_url)

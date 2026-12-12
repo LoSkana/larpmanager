@@ -21,22 +21,24 @@ from __future__ import annotations
 
 import random
 import re
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from html import unescape
 
 from django.core.cache import cache
 from django.db.models import Count
+from django.utils.timezone import localdate
 
 from larpmanager.models.accounting import PaymentInvoice
 from larpmanager.models.association import Association
 from larpmanager.models.event import Event, Run
 from larpmanager.models.larpmanager import (
+    LarpManagerBlog,
     LarpManagerCollaborator,
+    LarpManagerFaq,
+    LarpManagerGuide,
     LarpManagerHighlight,
     LarpManagerPartner,
     LarpManagerReview,
-    LarpManagerScreenshot,
-    LarpManagerShowcase,
     LarpManagerText,
 )
 from larpmanager.models.member import Member
@@ -88,14 +90,13 @@ def update_cache_lm_home() -> dict[str, int | list]:
 
     Collects statistics for various models including events, characters,
     registrations, members, and payment invoices. Also gathers data about
-    active runs, promoters, showcases, and reviews.
+    active runs, promoters, and reviews.
 
     Returns:
         dict[str, int | list]: Dictionary containing:
             - cnt_<model>: Rounded count for each model type
             - cnt_run: Count of runs with more than 5 registrations
             - promoters: List of promoter data
-            - showcase: List of showcase items
             - reviews: List of review data
 
     """
@@ -117,13 +118,35 @@ def update_cache_lm_home() -> dict[str, int | list]:
 
     # Gather additional display data
     # context["promoters"] = _get_promoters() # noqa: ERA001
-    context["showcase"] = _get_showcases()
     context["reviews"] = _get_reviews()
     context["partners"] = _get_partners()
     context["highlights"] = _get_highlights()
     context["screenshots"] = _get_screenshots()
+    context["faqs"] = _get_faqs()
+    context["home_guides"] = _get_home_guides()
 
     return context
+
+
+# Guides linked by the "How do you run your larp?" cards of the home page
+HOME_GUIDES = ("campaign", "assign", "creation", "payment-plans", "membership", "first")
+
+
+def _get_home_guides() -> dict[str, dict]:
+    """Get the published guides of the home page cards, keyed by slug with underscores for template lookups."""
+    guides = LarpManagerGuide.objects.filter(slug__in=HOME_GUIDES, published=True)
+    return {
+        guide.slug.replace("-", "_"): {"slug": guide.slug, "title": guide.title, "video_id": guide.video_id or ""}
+        for guide in guides
+    }
+
+
+def _get_faqs() -> list[dict]:
+    """Get all LarpManager FAQs as question and answer dictionaries, in display order."""
+    return [
+        {"question": faq.question, "answer": faq.answer or ""}
+        for faq in LarpManagerFaq.objects.order_by("typ__order", "number")
+    ]
 
 
 def _get_highlights() -> list[dict]:
@@ -133,54 +156,31 @@ def _get_highlights() -> list[dict]:
     return [highlight.as_dict() for highlight in highlights]
 
 
+# Home page screenshots, static files under Git LFS in larpmanager/static/home/
+HOME_SCREENSHOTS = (
+    ("event-signup", "Event signup", 864),
+    ("event-presentation", "Event presentation", 869),
+    ("character-writing", "Character writing", 971),
+    ("character-sheet", "Detailed character sheets", 886),
+    ("accounting-report", "Detailed accounting reports", 663),
+    ("registrations-accounting", "Full control over registrations and accounting", 687),
+    ("event-dashboard", "Event dashboard", 667),
+)
+HOME_SCREENSHOT_WIDTH = 1600
+
+
 def _get_screenshots() -> list[dict]:
-    """Get all LarpManager screenshots as dictionaries, in display order."""
-    return [screenshot.as_dict() for screenshot in LarpManagerScreenshot.objects.order_by("order")]
+    """Get the home page screenshots as static paths with caption and size, in display order."""
+    return [
+        {"file": f"home/{name}.webp", "caption": caption, "width": HOME_SCREENSHOT_WIDTH, "height": height}
+        for name, caption, height in HOME_SCREENSHOTS
+    ]
 
 
 def _get_reviews() -> list[dict]:
     """Get all LARP manager reviews as dictionaries."""
     # Convert each review object to dictionary representation
     return [review.as_dict() for review in LarpManagerReview.objects.all()]
-
-
-def _get_showcases() -> list[dict]:
-    """Return all showcases with unique highlight assignments and blog links.
-
-    Each showcase is assigned one unique highlight from the randomized pool.
-    If there are more showcases than highlights, highlights are reused in a cycle.
-
-    Returns:
-        List of showcase dictionaries with assigned highlight data and blog links.
-
-    """
-    # Get showcases ordered by number, select_related blog
-    showcases = list(LarpManagerShowcase.objects.select_related("blog").order_by("number"))
-
-    # Get randomized highlights
-    highlights = list(LarpManagerHighlight.objects.all())
-    random.shuffle(highlights)
-
-    # Assign one unique highlight to each showcase
-    result = []
-    for idx, showcase in enumerate(showcases):
-        showcase_dict = showcase.as_dict()
-
-        # Add blog data if present
-        if showcase.blog:
-            showcase_dict["blog"] = {
-                "slug": showcase.blog.slug,
-                "title": showcase.blog.title,
-            }
-
-        # Assign a highlight (cycle through if more showcases than highlights)
-        if highlights:
-            assigned_highlight = highlights[idx % len(highlights)]
-            showcase_dict["highlight"] = assigned_highlight.as_dict()
-
-        result.append(showcase_dict)
-
-    return result
 
 
 def _get_partners() -> list[dict]:
@@ -287,9 +287,37 @@ def _split_content_by_headings(html_content: str) -> list[dict]:
 
 
 def clear_blog_cache(blog_id: int) -> None:
-    """Clear cached blog content for a specific blog post."""
+    """Clear cached blog content for a specific blog post, and the list of recent posts."""
     cache_key = get_blog_cache_key(blog_id)
     cache.delete(cache_key)
+    cache.delete(cache_recent_blogs_key())
+
+
+# Days after which the newest post no longer counts as recent
+RECENT_BLOG_DAYS = 60
+
+
+def cache_recent_blogs_key() -> str:
+    """Get key for the recent blog posts, renewed every day."""
+    return f"lm_recent_blogs_{localdate()}"
+
+
+def get_recent_blogs() -> list[dict]:
+    """Return the three newest visible blog posts, or none if the newest is older than RECENT_BLOG_DAYS."""
+    cache_key = cache_recent_blogs_key()
+    recent_posts = cache.get(cache_key)
+
+    if recent_posts is None:
+        recent_posts = list(
+            LarpManagerBlog.visible()
+            .order_by("-publication_date", "-id")
+            .values("slug", "title", "description", "publication_date")[:3]
+        )
+        if recent_posts and recent_posts[0]["publication_date"] < localdate() - timedelta(days=RECENT_BLOG_DAYS):
+            recent_posts = []
+        cache.set(cache_key, recent_posts, timeout=86400)
+
+    return recent_posts
 
 
 def get_blog_cache_key(blog_id: int) -> str:

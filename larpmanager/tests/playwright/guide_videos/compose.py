@@ -42,6 +42,9 @@ MIN_CHAPTER_SECONDS = 10
 CARD_COLOR = "0x12303c"
 LOGO_WIDTH = 280
 LOGO_TOP = 0.13
+# Reels are embedded in web pages: smaller frame and stronger compression than the uploaded guides
+REEL_WIDTH = 1280
+REEL_CRF = 26
 TITLE_TOP = 0.54
 SUBTITLE_TOP = 0.72
 INTRO_SUBTITLE_TOP = 0.78
@@ -134,11 +137,16 @@ def step_title(text: str) -> str:
 
 
 def lead_seconds(timeline: dict) -> float:
-    """Return the length of the title and recap cards before the capture; vertical videos open on the capture."""
-    if timeline.get("vertical"):
+    """Return the length of the title and recap cards before the capture; vertical videos and reels open on it."""
+    if timeline.get("vertical") or timeline.get("reel"):
         return 0.0
     steps = [caption for caption in timeline["captions"] if caption["kind"] == "step"]
     return INTRO_SECONDS + RECAP_BASE_SECONDS + RECAP_STEP_SECONDS * len(steps)
+
+
+def outro_seconds(timeline: dict) -> float:
+    """Return the length of the closing card; reels loop on a web page and have none."""
+    return 0.0 if timeline.get("reel") else OUTRO_SECONDS
 
 
 def to_final_time(raw_time: float, cuts: list[list[float]], lead: float) -> float:
@@ -227,7 +235,8 @@ def chapter_lines(captions: list[dict]) -> list[str]:
 def write_captions(output_dir: Path, timeline: dict, captions: list[dict]) -> None:
     """Write the burned-in ASS captions and the SRT file for the video platform."""
     lead = lead_seconds(timeline)
-    total = lead + body_duration(timeline) + OUTRO_SECONDS
+    outro = outro_seconds(timeline)
+    total = lead + body_duration(timeline) + outro
     width, height = frame_size(timeline)
     events = []
     if lead:
@@ -237,13 +246,14 @@ def write_captions(output_dir: Path, timeline: dict, captions: list[dict]) -> No
             f"Dialogue: 0,{ass_time(0.6)},{ass_time(INTRO_SECONDS)},intro_subtitle,,0,0,0,,"
             f"{{\\fad(300,300)\\pos({width / 2},{height * INTRO_SUBTITLE_TOP})}}LarpManager Guide",
         ]
-    events += [
-        f"Dialogue: 0,{ass_time(total - OUTRO_SECONDS + 0.2)},{ass_time(total)},title,,0,0,0,,"
-        f"{{\\fad(300,0)\\pos({width / 2},{height * TITLE_TOP})}}larpmanager.com",
-        f"Dialogue: 0,{ass_time(total - OUTRO_SECONDS + 0.6)},{ass_time(total)},subtitle,,0,0,0,,"
-        f"{{\\fad(300,0)\\pos({width / 2},{height * SUBTITLE_TOP})}}Manage your LARP events",
-        *recap_events(captions, lead),
-    ]
+    if outro:
+        events += [
+            f"Dialogue: 0,{ass_time(total - outro + 0.2)},{ass_time(total)},title,,0,0,0,,"
+            f"{{\\fad(300,0)\\pos({width / 2},{height * TITLE_TOP})}}larpmanager.com",
+            f"Dialogue: 0,{ass_time(total - outro + 0.6)},{ass_time(total)},subtitle,,0,0,0,,"
+            f"{{\\fad(300,0)\\pos({width / 2},{height * SUBTITLE_TOP})}}Manage your LARP events",
+        ]
+    events += recap_events(captions, lead)
     srt_entries = []
     for caption in captions:
         events.append(
@@ -310,6 +320,29 @@ def render(output_dir: Path, timeline: dict, music: Path, logo: Path) -> None:
     run_ffmpeg(["-ss", str(thumbnail_time), "-i", "guide.mp4", "-frames:v", "1", "thumbnail.png"], output_dir)
 
 
+def render_reel(output_dir: Path, timeline: dict) -> None:
+    """Burn captions on the trimmed capture into a silent, web-sized loop, with its first frame as poster."""
+    body = body_duration(timeline)
+    keep = "+".join(f"between(t,{cut_start:.3f},{cut_end:.3f})" for cut_start, cut_end in timeline["cuts"])
+    select = f"select='not({keep})'," if keep else ""
+    video_filter = (
+        f"[0:v]{select}setpts=N/{FRAME_RATE}/TB,format=yuv420p,trim=duration={body:.3f},setsar=1,"
+        f"ass=captions.ass,scale={REEL_WIDTH}:-2:flags=lanczos[video]"
+    )
+    run_ffmpeg(
+        [
+            "-i", "raw.mkv",
+            "-filter_complex", video_filter,
+            "-map", "[video]", "-an",
+            "-c:v", "libx264", "-preset", "slow", "-crf", str(REEL_CRF), "-pix_fmt", "yuv420p",
+            "-movflags", "+faststart",
+            "guide.mp4",
+        ],  # fmt: skip
+        output_dir,
+    )
+    run_ffmpeg(["-i", "guide.mp4", "-frames:v", "1", "-quality", "80", "poster.webp"], output_dir)
+
+
 def main() -> None:
     """Compose the video found in the given output directory."""
     output_dir, music, logo = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
@@ -317,6 +350,9 @@ def main() -> None:
     timeline = align_to_recording(timeline, media_duration(output_dir / "raw.mkv"))
     captions = final_captions(timeline)
     write_captions(output_dir, timeline, captions)
+    if timeline.get("reel"):
+        render_reel(output_dir, timeline)
+        return
     render(output_dir, timeline, music, logo)
     description = f"{timeline['title']} - LarpManager\n\n"
     if not timeline.get("vertical"):

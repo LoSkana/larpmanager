@@ -5000,6 +5000,12 @@ msgstr ""
 msgid "Photo"
 msgstr ""
 
+msgid "Publication date"
+msgstr ""
+
+msgid "A future date keeps the post hidden until that day"
+msgstr ""
+
 msgid "Profile Image"
 msgstr ""
 
@@ -8833,14 +8839,6 @@ msgid ""
 "directly."
 msgstr ""
 
-msgid "Try it now with a demo"
-msgstr ""
-
-msgid ""
-"Explore our interactive demos to see specific features in action. Get your "
-"hands dirty and break things! No signup required."
-msgstr ""
-
 msgid "Create a new demo"
 msgstr ""
 
@@ -8856,7 +8854,7 @@ msgid ""
 "Preparing your demo, this takes a few seconds. Please do not close this page!"
 msgstr ""
 
-msgid "Skip the demo, create your own organization"
+msgid "Ready to set up your own games? Your organization is free."
 msgstr ""
 
 msgid "Create your organization"

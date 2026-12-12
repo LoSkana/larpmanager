@@ -3952,6 +3952,9 @@ msgstr "Privat meddelande:"
 msgid "Promote to admin"
 msgstr "Befordra till administratör"
 
+msgid "Publication date"
+msgstr "Publiceringsdatum"
+
 msgid "Realized revenue"
 msgstr "Realiserade intäkter"
 
@@ -5423,9 +5426,6 @@ msgstr "Redan dragna lotter:"
 
 msgid "Track event milestones"
 msgstr "Spåra milstolpar i evenemanget"
-
-msgid "Try it now with a demo"
-msgstr "Prova det nu med en demoversion"
 
 msgid "give them this address"
 msgstr "ge dem denna adress"
@@ -8111,9 +8111,6 @@ msgstr "Korta guider som hjälper dig att sätta upp dina evenemang"
 msgid "Showing _START_ to _END_ of _TOTAL_ entries"
 msgstr "Visar _START_ till _END_ av _TOTAL_ poster"
 
-msgid "Skip the demo, create your own organization"
-msgstr "Hoppa över demon och skapa din egen organisation"
-
 msgid "Tax identification code of the association."
 msgstr "Föreningens skatteidentifikationsnummer."
 
@@ -8828,6 +8825,9 @@ msgstr "Du kan nu granska e-postlistor för nyhetsbrev."
 
 msgid "You can now set the external mail server settings"
 msgstr "Du kan nu ställa in inställningarna för den externa e-postservern"
+
+msgid "A future date keeps the post hidden until that day"
+msgstr "Ett framtida datum håller inlägget dolt fram till den dagen"
 
 msgid "Browse all financial movements for a selected year"
 msgstr "Visa alla transaktioner för ett valt år"
@@ -9545,6 +9545,9 @@ msgstr "Inbetalda pengar återbetalas till deltagarna som krediter"
 
 msgid "Option name, displayed within the question (keep it short)"
 msgstr "Alternativets namn, visas i frågan (håll det kort)"
+
+msgid "Ready to set up your own games? Your organization is free."
+msgstr "Redo att sätta upp dina egna spel? Din organisation är gratis."
 
 msgid "Reduce the sidebar to gain more space, or enlarge it again"
 msgstr "Minska sidofältet för att få mer utrymme, eller förstora det igen"
@@ -15704,14 +15707,6 @@ msgid ""
 msgstr ""
 "Ange vilka fält för personuppgifter som ska samlas in vid registreringen och"
 " ställ in varje fält som obligatoriskt, valfritt eller utelämnat"
-
-msgid ""
-"Explore our interactive demos to see specific features in action. Get your "
-"hands dirty and break things! No signup required."
-msgstr ""
-"Utforska våra interaktiva demonstrationer för att se hur vissa funktioner "
-"fungerar i praktiken. Prova själv och testa gränserna! Ingen registrering "
-"krävs."
 
 msgid ""
 "Manage association memberships: review applicants, approve or reject "

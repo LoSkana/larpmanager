@@ -22,6 +22,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.shortcuts import redirect
+from django.templatetags.static import static as static_url
 from django.urls import include, path
 from django.views.generic.base import TemplateView
 
@@ -29,6 +30,11 @@ from larpmanager.views import larpmanager as views_lm
 
 def redirect_register(request):
     return redirect('/register')
+
+
+def redirect_favicon(request):
+    """Redirect the root favicon requested by browsers and crawlers to the static icon."""
+    return redirect(static_url('favicon.ico'), permanent=True)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -39,13 +45,15 @@ urlpatterns = [
     path('accounts/', include('allauth.urls')),
     path('i18n/', include('django.conf.urls.i18n')),
     path('select2/', include('django_select2.urls')),
+    path('favicon.ico', redirect_favicon),
     path(
         'robots.txt',
         TemplateView.as_view(template_name='robots.txt', content_type='text/plain'),
     ),
     path(
         'llms.txt',
-        TemplateView.as_view(template_name='llms.txt', content_type='text/plain'),
+        views_lm.llms,
+        name='llms',
     ),
     path(
         'llms-full.txt',
