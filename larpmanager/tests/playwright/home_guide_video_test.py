@@ -20,6 +20,7 @@
 
 """Test: home page cards play the video of their guide, and the home page shows the reel and screenshots."""
 
+import re
 from typing import Any
 
 import pytest
@@ -77,6 +78,6 @@ def test_home_guide_video(pw_page: Any) -> None:
     expect(frame).to_have_attribute("src", "about:blank")
 
     # The reel and the screenshots are static files
-    expect(page.locator("video.home-reel")).to_have_attribute("src", "/static/home/reel.mp4")
+    expect(page.locator("video.home-reel")).to_have_attribute("src", re.compile(r"^/static/home/reel-v\d+\.mp4$"))
     expect(page.locator("#screenStrip img")).to_have_count(7)
     expect(page.locator("#screenStrip img").first).to_have_attribute("src", "/static/home/event-signup.webp")
