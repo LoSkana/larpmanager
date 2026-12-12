@@ -87,6 +87,7 @@ from larpmanager.utils.edit.autosave import (
     save_draft_from_request,
 )
 from larpmanager.utils.registrations.context import get_checkin_qr_url, with_geo_configs_registrations
+from larpmanager.utils.registrations.shared_requests import get_covered_runs, get_linked_covered_runs
 from larpmanager.utils.registrations.status import registration_status
 
 
@@ -149,11 +150,12 @@ def calendar(request: HttpRequest, context: dict, lang: str) -> HttpResponse:
 
         # Fetch user's active registrations for upcoming runs
         user_registrations = Registration.objects.filter(
+            # Only future/recent runs, and signup requests pending in runs without dates
+            Q(run__end__gte=cutoff_date) | Q(run__end__isnull=True, pending=True),
             run__event__association_id=association_id,
             cancellation_date__isnull=True,  # Exclude cancelled registrations
             redeem_code__isnull=True,  # Exclude redeemed registrations
             member=member,
-            run__end__gte=cutoff_date,  # Only future/recent runs
         ).select_related("ticket", "run")
 
         # Create lookup dictionary for O(1) access to user registrations
@@ -168,6 +170,10 @@ def calendar(request: HttpRequest, context: dict, lang: str) -> HttpResponse:
         context["player_characters_dict"] = get_player_characters_dict(association_id, member)
         context["payment_invoices_dict"] = get_payment_invoices_dict(context["my_regs"], member)
         context["pre_registrations_dict"] = get_pre_registrations_dict(association_id, member)
+
+        # Runs of linked events covered by a pending signup request held by another run
+        pending_requests = [registration for registration in context["my_regs"].values() if registration.pending]
+        context["request_covered_runs"] = get_covered_runs(pending_requests, context=context)
     else:
         # Anonymous users cannot see runs in START development status
         runs = runs.exclude(development=DevelopStatus.START)
@@ -539,6 +545,7 @@ def event_register(request: HttpRequest, event_slug: str) -> Any:
     context.update(
         {"features_map": {context["event"].id: context["features"]}, "my_regs": get_event_signups(request, context)}
     )
+    context["request_covered_runs"] = get_linked_covered_runs(context["event"], context["member"], context=context)
     for run in runs:
         run.status = registration_status(context, run, context["member"])
         context["list"].append(run)
@@ -817,7 +824,9 @@ def event(request: HttpRequest, event_slug: str) -> HttpResponse:
 
     """
     # Get base context with event and run information (don't need visibility check)
-    context = get_event_context(request, event_slug, include_status=True, check_visibility=False)
+    context = get_event_context(
+        request, event_slug, include_status=True, include_linked_request=True, check_visibility=False
+    )
     # Template renders these deferred Event fields; fetch them in a single query
     context["event"].refresh_from_db(fields=["tagline", "where", "authors", "description", "genre"])
 
