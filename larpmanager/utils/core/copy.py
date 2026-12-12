@@ -25,7 +25,6 @@ from typing import TYPE_CHECKING, Any
 
 from django.contrib import messages
 from django.core.files.base import ContentFile
-from django.core.files.storage import default_storage
 from django.utils.translation import gettext_lazy as _
 
 from larpmanager.forms.event import OrgaAppearanceForm, OrgaEventForm
@@ -70,6 +69,7 @@ from larpmanager.models.writing import (
 from larpmanager.utils.core.copy_choices import COPY_TARGETS
 from larpmanager.utils.core.copy_class import copy_class, match_map, remap_fk, remap_m2m
 from larpmanager.utils.edit.backend import save_log
+from larpmanager.utils.io.media import skin_css_storage
 from larpmanager.utils.registrations.shared_requests import get_copied_config_ids
 
 if TYPE_CHECKING:
@@ -727,17 +727,18 @@ def copy_css(context: dict, event: Event, parent: Any) -> None:
     source_css_path = appearance_form.get_css_path(parent)
 
     # Exit early if source CSS file doesn't exist
-    if not default_storage.exists(source_css_path):
+    if not skin_css_storage.exists(source_css_path):
         return
 
     # Read CSS content from source file
     try:
-        css_content = default_storage.open(source_css_path).read().decode("utf-8")
+        with skin_css_storage.open(source_css_path) as css_file:
+            css_content = css_file.read().decode("utf-8")
 
         # Generate new CSS ID and save to target event
         event.css_code = generate_id(32)
         target_css_path = appearance_form.get_css_path(event)
-        default_storage.save(target_css_path, ContentFile(css_content))
+        skin_css_storage.save(target_css_path, ContentFile(css_content.encode("utf-8")))
     except (OSError, UnicodeDecodeError, PermissionError):
         logger.exception("Failed to copy CSS file from %s", source_css_path)
         # Continue without copying CSS - event will work without custom CSS

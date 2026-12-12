@@ -59,11 +59,11 @@
         {% if association.skin_css %}<style>{{ association.skin_css }}</style>{% endif %}
         {% if association.css_code %}
             <link rel="stylesheet"
-                  href="{% get_media_prefix %}/css/{{ association.slug }}_{{ association.css_code }}.css" />
+                  href="{% skin_css_url association.slug association.css_code %}" />
         {% endif %}
         {% if event and event.css_code %}
             <link rel="stylesheet"
-                  href="{% get_media_prefix %}/css/{{ association.slug }}_{{ event.slug }}_{{ event.css_code }}.css" />
+                  href="{% skin_css_url association.slug event.slug event.css_code %}" />
         {% endif %}
         <noscript>
             <link rel="stylesheet"

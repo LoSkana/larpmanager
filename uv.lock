@@ -615,6 +615,23 @@ wheels = [
 ]
 
 [[package]]
+name = "django-storages"
+version = "1.14.6"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "django" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ff/d6/2e50e378fff0408d558f36c4acffc090f9a641fd6e084af9e54d45307efa/django_storages-1.14.6.tar.gz", hash = "sha256:7a25ce8f4214f69ac9c7ce87e2603887f7ae99326c316bc8d2d75375e09341c9", size = 87587, upload-time = "2025-04-02T02:34:55.103Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/1f/21/3cedee63417bc5553eed0c204be478071c9ab208e5e259e97287590194f1/django_storages-1.14.6-py3-none-any.whl", hash = "sha256:11b7b6200e1cb5ffcd9962bd3673a39c7d6a6109e8096f0e03d46fab3d3aabd9", size = 33095, upload-time = "2025-04-02T02:34:53.291Z" },
+]
+
+[package.optional-dependencies]
+s3 = [
+    { name = "boto3" },
+]
+
+[[package]]
 name = "django-tinymce"
 version = "5.0.0"
 source = { registry = "https://pypi.org/simple" }
@@ -936,6 +953,7 @@ dependencies = [
     { name = "django-registration" },
     { name = "django-safedelete" },
     { name = "django-select2" },
+    { name = "django-storages", extra = ["s3"] },
     { name = "django-tinymce" },
     { name = "django4-background-tasks" },
     { name = "gunicorn" },
@@ -1005,6 +1023,7 @@ requires-dist = [
     { name = "django-registration", specifier = "==5.2.1" },
     { name = "django-safedelete", specifier = "==1.5.0" },
     { name = "django-select2", specifier = "==8.4.8" },
+    { name = "django-storages", extras = ["s3"], specifier = "==1.14.6" },
     { name = "django-tinymce", specifier = "==5.0.0" },
     { name = "django4-background-tasks", specifier = "==1.2.10" },
     { name = "gunicorn", specifier = "==27.0.1" },

@@ -844,7 +844,7 @@ class HandoutTemplate(UuidMixin, BaseModel):
     def download_template(self) -> str:
         """Download the template file."""
         # noinspection PyUnresolvedReferences
-        return download(self.template.path)
+        return download(self.template.url)
 
 
 class HandoutTemplateConfig(BaseModel):

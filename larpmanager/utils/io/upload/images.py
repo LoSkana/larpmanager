@@ -25,13 +25,17 @@ import os
 import shutil
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
+from uuid import uuid4
 
 from django.conf import settings as conf_settings
+from django.core.files.base import ContentFile
+from django.core.files.storage import default_storage
 from django.utils import timezone
 from PIL import Image
 
 from larpmanager.models.utils import UploadToPathAndRename
 from larpmanager.models.writing import Character, get_event_elements
+from larpmanager.utils.io.media import media_name, save_local_file
 from larpmanager.utils.io.upload.constants import (
     _QUALITY_MIN,
     _QUALITY_START,
@@ -155,6 +159,30 @@ def cover_load(context: dict, z_obj: Any) -> None:
         if num not in covers:
             continue
         fn = upload_to.__call__(c, covers[num])
-        c.cover = fn
+        c.cover = save_local_file(covers[num], fn)
         c.save()
-        Path(covers[num]).rename(Path(conf_settings.MEDIA_ROOT) / fn)
+        Path(covers[num]).unlink(missing_ok=True)
+
+
+def rotate_stored_image(name: str, rotation_angle: int, owner_pk: int) -> str:
+    """Rotate a stored image by 90 degrees and store it next to the original under a new name.
+
+    Args:
+        name: Storage name of the image (legacy absolute local paths are accepted).
+        rotation_angle: 1 to rotate by 90 degrees, any other value to rotate by -90 degrees.
+        owner_pk: Primary key used as prefix of the new file name.
+
+    Returns:
+        Storage name of the rotated image.
+
+    """
+    name = media_name(name)
+    buffer = io.BytesIO()
+    with default_storage.open(name, "rb") as source, Image.open(source) as im:
+        image_format = im.format
+        out = im.rotate(90) if rotation_angle == 1 else im.rotate(-90)
+        out.save(buffer, format=image_format)
+
+    ext = name.rsplit(".", 1)[-1]
+    new_name = f"{Path(name).parent}/{owner_pk}_{uuid4().hex}.{ext}"
+    return default_storage.save(new_name, ContentFile(buffer.getvalue()))

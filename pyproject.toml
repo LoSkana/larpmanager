@@ -46,6 +46,7 @@ dependencies = [
   "django-paypal==2.1",
   "django-registration==5.2.1",
   "django-safedelete==1.5.0",
+  "django-storages[s3]==1.14.6",
   "gunicorn==27.0.1",
   "hiredis==3.5.0",
   "holidays==0.109",

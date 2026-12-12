@@ -37,6 +37,7 @@ from larpmanager.forms.base import BaseModelForm
 from larpmanager.forms.utils import AssociationMemberS2WidgetMulti, CSRFTinyMCE, get_members_queryset
 from larpmanager.models.utils import display_filename, generate_id
 from larpmanager.utils.core.validators import FileTypeValidator
+from larpmanager.utils.io.media import organization_path
 from larpmanager.utils.io.pdf.engine import PDF_FONT_TYPES, PDF_PAGE_SIZE_CHOICES
 from larpmanager.utils.security import normalize_filename
 
@@ -282,7 +283,7 @@ class ConfigForm(BaseModelForm):
             return
 
         if field_definition["type"] == ConfigType.FILE:
-            result_dict[field_key] = self._store_config_file(field_value)
+            result_dict[field_key] = self._store_config_file(field_value, self.instance)
             return
 
         if field_definition["type"] == ConfigType.MEMBERS:
@@ -294,12 +295,13 @@ class ConfigForm(BaseModelForm):
         result_dict[field_key] = field_value
 
     @staticmethod
-    def _store_config_file(field_value: Any) -> str:
+    def _store_config_file(field_value: Any, owner: Any = None) -> str:
         """Store an uploaded config file and return its storage path.
 
         Args:
             field_value: Uploaded file, the previously stored path when unchanged,
                 or a falsy value when the file was cleared.
+            owner: Instance the configuration belongs to, used to store the file below its organization.
 
         Returns:
             Storage path of the file, empty string when cleared.
@@ -315,7 +317,7 @@ class ConfigForm(BaseModelForm):
 
         # New upload: save it on the default storage
         return default_storage.save(
-            f"element_config/{generate_id(16)}_{normalize_filename(field_value.name)}",
+            organization_path(f"element_config/{generate_id(16)}_{normalize_filename(field_value.name)}", owner),
             field_value,
         )
 

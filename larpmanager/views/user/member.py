@@ -24,7 +24,6 @@ import logging
 import math
 import random
 from datetime import date
-from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
@@ -58,7 +57,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 from django_otp import login as otp_login, match_token
 from django_otp.plugins.otp_totp.models import TOTPDevice
-from PIL import Image, UnidentifiedImageError
+from PIL import UnidentifiedImageError
 
 from larpmanager.accounting.member import (
     has_upcoming_registration_this_year,
@@ -112,8 +111,9 @@ from larpmanager.utils.edit.autosave import (
     save_draft_from_request,
 )
 from larpmanager.utils.edit.backend import save_log
+from larpmanager.utils.io.media import organization_path
 from larpmanager.utils.io.pdf import get_membership_request
-from larpmanager.utils.io.upload import normalize_profile_image
+from larpmanager.utils.io.upload import normalize_profile_image, rotate_stored_image
 from larpmanager.utils.larpmanager.versions import LATEST_AVAILABLE_VERSION, VERSIONS
 from larpmanager.utils.publication.api import get_client_ip
 from larpmanager.utils.users.fiscal_code import calculate_fiscal_code
@@ -394,7 +394,7 @@ def profile_upload(request: HttpRequest) -> JsonResponse:
             },
         )
 
-    n_path = f"member/{request.user.member.pk}_{uuid4().hex}.jpg"
+    n_path = organization_path(f"member/{request.user.member.pk}_{uuid4().hex}.jpg")
 
     path = default_storage.save(n_path, ContentFile(img_data))
     request.user.member.profile = path
@@ -432,20 +432,9 @@ def profile_rotate(request: HttpRequest, rotation_angle: int) -> JsonResponse:
     if not path:
         return JsonResponse({"res": "ko"})
 
-    # Build full filesystem path and open image
-    path = str(Path(conf_settings.MEDIA_ROOT) / path)
+    # Rotate the stored image and point the profile to the rotated copy
     try:
-        with Image.open(path) as im:
-            # Rotate image based on direction parameter (90 degrees clockwise if 1, otherwise counterclockwise)
-            out = im.rotate(90) if rotation_angle == 1 else im.rotate(-90)
-
-            # Extract file extension and generate new unique filename
-            ext = path.split(".")[-1]
-            n_path = f"{Path(path).parent}/{request.user.member.pk}_{uuid4().hex}.{ext}"
-
-            # Save rotated image and update member profile
-            out.save(n_path)
-            request.user.member.profile = n_path
+        request.user.member.profile = rotate_stored_image(path, rotation_angle, request.user.member.pk)
     except (OSError, UnidentifiedImageError):
         logger.exception("Failed to rotate profile image")
         return JsonResponse({"res": "ko"})

@@ -166,6 +166,19 @@ AWS_SNS_TOPIC_ARN = os.environ.get('AWS_SNS_TOPIC_ARN')
 LARP_RADAR_API_KEY = os.environ.get('LARP_RADAR_API_KEY')
 LARP_RADAR_ORIGIN = os.environ.get('LARP_RADAR_ORIGIN', 'https://larpmanager.com')
 
+# Uploaded media on S3 (optional, for the whole installation). With LM_S3_BUCKET set, uploads are stored in
+# the bucket below the slug of their organization ("_shared/" for files of no organization, e.g. profiles).
+# The bucket stays private: /media/<name> redirects to a presigned URL, so the web server must pass /media/
+# to Django for files not found locally (generated PDFs, QR codes and other caches stay in MEDIA_ROOT).
+# Stylesheets and fonts are streamed by Django instead (the CSP allows them only from 'self'), and the
+# organization/event skin CSS always stays in MEDIA_ROOT.
+# Credentials come from the default AWS chain (e.g. ECS task role) and need s3:GetObject, s3:PutObject,
+# s3:DeleteObject on arn:aws:s3:::<bucket>/* and s3:ListBucket on arn:aws:s3:::<bucket>.
+# Existing local files are copied with: python manage.py media_to_s3 [--dry-run]
+# LM_S3_BUCKET = os.environ.get('LM_S3_BUCKET', '')
+# LM_S3_REGION = os.environ.get('LM_S3_REGION', 'eu-central-1')
+# LM_S3_URL_EXPIRE = 3600
+
 _docker = os.environ.get('DOCKER') == 'true'
 
 SECURE_SSL_REDIRECT = not _docker
