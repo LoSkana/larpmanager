@@ -33,6 +33,7 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from larpmanager.cache.association_text import get_association_text
+from larpmanager.cache.basic import get_run_basic_cache
 from larpmanager.cache.config import get_association_config
 from larpmanager.forms.miscellanea import (
     HelpQuestionForm,
@@ -54,6 +55,7 @@ from larpmanager.models.miscellanea import (
     WorkshopModule,
 )
 from larpmanager.models.writing import Handout
+from larpmanager.utils.auth.permission import has_event_permission
 from larpmanager.utils.core.base import get_context, get_event_context, is_shuttle
 from larpmanager.utils.core.common import get_album, get_object_uuid, get_workshop, local_day_start
 from larpmanager.utils.core.exceptions import check_association_feature
@@ -138,7 +140,9 @@ def help_attachment(request: HttpRequest, attachment_uuid: str) -> HttpResponseR
     """Handle attachment download for help questions.
 
     Validates user permissions and redirects to the attachment URL if authorized.
-    Only the question owner or users with association role can access attachments.
+    The question must belong to the current association; access is granted to the
+    question owner, users with an association role, and event staff with the
+    questions permission on the question's event.
 
     Args:
         request: The HTTP request object containing user information
@@ -157,9 +161,18 @@ def help_attachment(request: HttpRequest, attachment_uuid: str) -> HttpResponseR
     # Attempt to retrieve the help question by uuid
     hp = get_object_uuid(HelpQuestion, attachment_uuid)
 
-    # Check access permissions: owner or association role required
-    if hp.member_id != context["member"].id and not context["association_role"]:
-        msg = "illegal access"
+    msg = "illegal access"
+
+    # Questions of another association are never accessible
+    if (hp.association_id or 0) != context["association_id"]:
+        raise Http404(msg)
+
+    # Check access permissions: owner, association role or event staff with questions permission
+    is_owner = hp.member_id == context["member"].id
+    is_event_staff = bool(hp.run_id) and has_event_permission(
+        request, context, get_run_basic_cache(hp.run_id, context=context)["slug"], "orga_questions"
+    )
+    if not (is_owner or context["association_role"] or is_event_staff):
         raise Http404(msg)
 
     # Redirect to attachment URL for authorized users
