@@ -45,6 +45,14 @@
                                 {% for obj in el.objs %}<option value="{{ obj.uuid }}">{{ obj.name }}</option>{% endfor %}
                             </select>
                         {% endfor %}
+                        <a id="bulk_select_all" class="new button bulk-el" href="#">
+                            <i class="fas fa-check-double"></i>
+                            {% trans "Select all" %}
+                        </a>
+                        <a id="bulk_deselect_all" class="new button bulk-el" href="#">
+                            <i class="fas fa-times"></i>
+                            {% trans "Deselect all" %}
+                        </a>
                         <a id="exec" class="new button my_toggle bulk-el" href="#">
                             <i class="fas fa-play"></i>
                             {% trans "Execute" %}
