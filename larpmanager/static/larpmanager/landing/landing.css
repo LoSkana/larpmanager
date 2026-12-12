@@ -2382,16 +2382,19 @@ body.landing .classic-home .classic-faq-item summary::-webkit-details-marker {
 }
 
 body.landing .classic-home .classic-faq-item summary::after {
-  content: "\f078";
-  font-family: "Font Awesome 7 Free";
-  font-weight: 900;
-  font-size: 0.8em;
-  color: var(--classic-link);
+  content: "";
+  flex-shrink: 0;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.25em;
+  border-right: solid 2px var(--classic-link);
+  border-bottom: solid 2px var(--classic-link);
+  transform: translateY(-25%) rotate(45deg);
   transition: transform 0.2s ease;
 }
 
 body.landing .classic-home .classic-faq-item[open] summary::after {
-  transform: rotate(180deg);
+  transform: translateY(25%) rotate(-135deg);
 }
 
 body.landing .classic-home .classic-faq-item summary:hover {
