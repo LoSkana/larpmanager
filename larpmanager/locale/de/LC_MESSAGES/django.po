@@ -17560,3 +17560,45 @@ msgstr ""
 " während der Veranstaltung nicht darauf stoßen wirst, aber wir werden "
 "sicherstellen, dass sie nicht Teil deiner Hauptquests sind). Lass das Feld "
 "leer, wenn du nichts zu berichten hast!"
+
+msgid "An unsaved draft was restored. You can submit the form to confirm the changes, or reload the page to discard them."
+msgstr "Ein nicht gespeicherter Entwurf wurde wiederhergestellt. Du kannst das Formular absenden, um die Änderungen zu bestätigen, oder die Seite neu laden, um sie zu verwerfen."
+
+msgid "Apply this operation to the selected elements?"
+msgstr "Diese Aktion auf die ausgewählten Elemente anwenden?"
+
+msgid "Dismiss"
+msgstr "Ausblenden"
+
+msgid "Missing reply in the following questions:"
+msgstr "Fehlende Antwort bei den folgenden Fragen:"
+
+msgid "Network or server error"
+msgstr "Netzwerk- oder Serverfehler"
+
+msgid "Please fill in this field"
+msgstr "Bitte fülle dieses Feld aus"
+
+msgid "Please select a value"
+msgstr "Bitte wähle einen Wert aus"
+
+msgid "Search location..."
+msgstr "Ort suchen..."
+
+msgid "Select at least one row first"
+msgstr "Wähle zuerst mindestens eine Zeile aus"
+
+msgid "Wire transfer"
+msgstr "Überweisung"
+
+msgid "bidirectional relationships"
+msgstr "wechselseitige Beziehungen"
+
+msgid "simple reference"
+msgstr "einfacher Verweis"
+
+msgid "text length"
+msgstr "Textlänge"
+
+msgid "unidirectional relationships"
+msgstr "einseitige Beziehungen"
