@@ -2475,13 +2475,8 @@ body.landing .classic-home .classic-cta a:not(.classic-button) {
 
 /* Partners */
 
-body.landing .classic-home .classic-partners .classic-strip {
-  flex-wrap: wrap;
-  overflow: visible;
-}
-
 body.landing .classic-home .partner-item {
-  flex: 0 0 calc((100% - 20px) / 2);
+  flex: 0 0 calc((100% - 40px) / 3);
   display: flex;
   align-items: center;
   gap: 1em;

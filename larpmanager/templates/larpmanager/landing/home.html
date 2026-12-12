@@ -116,7 +116,7 @@
                            loop
                            playsinline
                            preload="none"
-                           aria-label="A player signs up, the organizer casts the characters, the player opens their character">
+                           aria-label="A player signs up choosing paid options and sees the payment methods, the organizer reviews the registrations with their characters and answers, the event accounting and the key features">
                     </video>
                     <div class="classic-strip-wrap">
                         <button type="button"
@@ -126,7 +126,7 @@
                                 data-dir="-1">
                             {% include "larpmanager/landing/icon.html" with name="chevron-left" %}
                         </button>
-                        <div class="classic-strip" id="screenStrip">
+                        <div class="classic-strip" id="screenStrip" data-autoscroll>
                             {% for el in screenshots %}
                                 <div class="classic-photo wide">
                                     <button type="button"
@@ -182,7 +182,7 @@
                                 data-dir="-1">
                             {% include "larpmanager/landing/icon.html" with name="chevron-left" %}
                         </button>
-                        <div class="classic-strip" id="gameStrip">
+                        <div class="classic-strip" id="gameStrip" data-autoscroll>
                             {% for el in highlights %}
                                 <div class="classic-photo">
                                     <button type="button"
@@ -221,7 +221,7 @@
                                 data-dir="-1">
                             {% include "larpmanager/landing/icon.html" with name="chevron-left" %}
                         </button>
-                        <div class="classic-strip" id="quoteStrip">
+                        <div class="classic-strip" id="quoteStrip" data-autoscroll>
                             {% for el in reviews %}
                                 <div class="classic-quote">
                                     {% include "larpmanager/landing/icon.html" with name="quote-left" %}
@@ -286,41 +286,57 @@
                 <!-- Partners -->
                 <section class="classic-partners">
                     <h2 class="starter">{% trans "Partners" %}</h2>
-                    <div class="classic-strip" id="partnerStrip">
-                        {% for el in partners %}
-                            {% if el.url %}
-                                <a href="{{ el.url }}"
-                                   target="_blank"
-                                   rel="noopener noreferrer"
-                                   class="classic-box partner-item">
-                                    {% if el.profile_thumb_url %}
-                                        <img src="{{ el.profile_thumb_url }}"
-                                             alt="{{ el.name }}"
-                                             width="200"
-                                             height="200"
-                                             loading="lazy">
-                                    {% endif %}
-                                    <span class="partner-info">
-                                        <span class="partner-name">{{ el.name }}</span>
-                                        {% if el.text %}<span class="partner-text">{{ el.text }}</span>{% endif %}
-                                    </span>
-                                </a>
-                            {% else %}
-                                <div class="classic-box partner-item">
-                                    {% if el.profile_thumb_url %}
-                                        <img src="{{ el.profile_thumb_url }}"
-                                             alt="{{ el.name }}"
-                                             width="200"
-                                             height="200"
-                                             loading="lazy">
-                                    {% endif %}
-                                    <span class="partner-info">
-                                        <span class="partner-name">{{ el.name }}</span>
-                                        {% if el.text %}<span class="partner-text">{{ el.text }}</span>{% endif %}
-                                    </span>
-                                </div>
-                            {% endif %}
-                        {% endfor %}
+                    <div class="classic-strip-wrap">
+                        <button type="button"
+                                class="classic-strip-btn prev"
+                                aria-label="Previous partners"
+                                data-strip="partnerStrip"
+                                data-dir="-1">
+                            {% include "larpmanager/landing/icon.html" with name="chevron-left" %}
+                        </button>
+                        <div class="classic-strip" id="partnerStrip" data-autoscroll>
+                            {% for el in partners %}
+                                {% if el.url %}
+                                    <a href="{{ el.url }}"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="classic-box partner-item">
+                                        {% if el.profile_thumb_url %}
+                                            <img src="{{ el.profile_thumb_url }}"
+                                                 alt="{{ el.name }}"
+                                                 width="200"
+                                                 height="200"
+                                                 loading="lazy">
+                                        {% endif %}
+                                        <span class="partner-info">
+                                            <span class="partner-name">{{ el.name }}</span>
+                                            {% if el.text %}<span class="partner-text">{{ el.text }}</span>{% endif %}
+                                        </span>
+                                    </a>
+                                {% else %}
+                                    <div class="classic-box partner-item">
+                                        {% if el.profile_thumb_url %}
+                                            <img src="{{ el.profile_thumb_url }}"
+                                                 alt="{{ el.name }}"
+                                                 width="200"
+                                                 height="200"
+                                                 loading="lazy">
+                                        {% endif %}
+                                        <span class="partner-info">
+                                            <span class="partner-name">{{ el.name }}</span>
+                                            {% if el.text %}<span class="partner-text">{{ el.text }}</span>{% endif %}
+                                        </span>
+                                    </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <button type="button"
+                                class="classic-strip-btn next"
+                                aria-label="Next partners"
+                                data-strip="partnerStrip"
+                                data-dir="1">
+                            {% include "larpmanager/landing/icon.html" with name="chevron-right" %}
+                        </button>
                     </div>
                 </section>
             {% endif %}

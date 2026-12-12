@@ -220,7 +220,7 @@ Short vertical videos for social feeds are recorded by `larpmanager/tests/playwr
 | `creation_short` | `creation_short_storyboard.py` | Player character form and proposal, approval from the character list, new character fields, fields locked after approval |
 
 ### Home Reel
-The silent loop in "What it looks like" on the home page (`larpmanager/static/home/reel.mp4`, Git LFS, with `reel-poster.webp`) is recorded by `home_reel_storyboard.py` (`REEL = True`: no cards, no audio, 1280px wide). It shows registering, casting preferences, the registrations list, the casting algorithm and the assigned character page.
+The silent loop in "What it looks like" on the home page (`larpmanager/static/home/reel.mp4`, Git LFS, with `reel-poster.webp`) is recorded by `home_reel_storyboard.py` (`REEL = True`: no cards, no audio, 1280px wide). It shows registering with priced form options, the summary total, the list of payment methods, the registrations list with assigned characters and question columns, the event accounting totals and five key features highlighted on the event Features page.
 - **If a branch changes one of those behaviours**, update the storyboard so it still runs, re-record with `./scripts/guide_video.sh home_reel`, and copy `guide.mp4` and `poster.webp` of `.guide_videos/output/home_reel/` over the two static files.
 
 ### Permission System
