@@ -78,9 +78,11 @@ def get_calendar_id(client: EasyvereinClient, calendar: str) -> int:
 
 
 def _calendar_description(run: Run, association_id: int) -> str:
-    """Return the HTML description of the calendar event: the event description, then a link to the event page."""
+    """Return the HTML description of the calendar event: the event description, then the URL of the event page."""
     event_url = get_association_url(reverse("event", kwargs={"event_slug": run.get_slug()}).lstrip("/"), association_id)
-    link = format_html('<p><a href="{}">{}</a></p>', event_url, event_url)
+    # EasyVerein mangles HTML attributes (it turns the quotes of href="..." into typographic ones), so the
+    # link is the bare URL in its own paragraph rather than an <a> tag.
+    link = format_html("<p>{}</p>", event_url)
     description = (_sanitize_html(run.event.description or "") or "").strip()
     return f"{description}{link}"
 
