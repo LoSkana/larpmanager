@@ -277,10 +277,10 @@ class UploadToPathAndRename:
             if not current_fn.is_file():
                 continue
 
-            # Store the backup with a timestamp suffix, mirroring the original directory
+            # Store the backup with a timestamp and a random suffix, mirroring the original directory
             bkp = media_root / "bkp" / Path(previous_name).parent
             bkp.mkdir(mode=0o770, parents=True, exist_ok=True)
-            bkp_fn = bkp / f"{instance.pk}_{timezone.now()}{current_fn.suffix.lower()}"
+            bkp_fn = bkp / f"{instance.pk}_{timezone.now()}_{uuid4().hex}{current_fn.suffix.lower()}"
             current_fn.rename(bkp_fn)
 
 

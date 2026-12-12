@@ -16,6 +16,7 @@ uv pip install --system -r pyproject.toml
 echo "Migrations..."
 python manage.py compilemessages
 python manage.py migrate --noinput
+python manage.py secure_media_paths
 
 echo "Static files..."
 scripts/check_lfs.sh

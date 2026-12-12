@@ -636,3 +636,8 @@ AXES_FAILURE_LIMIT = 5
 AXES_COOLOFF_TIME = timedelta(minutes=30)
 AXES_RESET_ON_SUCCESS = True
 AXES_LOCKOUT_PARAMETERS = ['username', 'ip_address']
+
+# Client IP for rate limiting and login lockout: see larpmanager/utils/security/client_ip.py
+LARPMANAGER_TRUSTED_PROXIES = 0
+RATELIMIT_IP_META_KEY = 'larpmanager.utils.security.client_ip.get_client_ip'
+AXES_CLIENT_IP_CALLABLE = 'larpmanager.utils.security.client_ip.get_client_ip'

@@ -143,13 +143,18 @@ LOGGING = {
     },
 }
 
-USE_X_FORWARDED_HOST = True
-SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+ALLOWED_HOSTS = [host.strip() for host in os.environ.get(
+    'LARPMANAGER_ALLOWED_HOSTS', '127.0.0.1,localhost'
+).split(',') if host.strip()]
 CSRF_TRUSTED_ORIGINS = ['http://localhost:8264', 'http://127.0.0.1:8264']
-RATELIMIT_IP_META_KEY = 'HTTP_X_REAL_IP'
 
-# axes: read real IP from reverse proxy
-AXES_IPWARE_META_PRECEDENCE_ORDER = ['HTTP_X_FORWARDED_FOR', 'REMOTE_ADDR']
+# Reverse proxies between the clients and Django (0 = reached directly). Proxy headers are
+# trusted only when it is greater than 0, and the client IP used for rate limiting and login
+# lockout is read accordingly (larpmanager/utils/security/client_ip.py).
+LARPMANAGER_TRUSTED_PROXIES = int(os.environ.get('LARPMANAGER_TRUSTED_PROXIES', '0'))
+if LARPMANAGER_TRUSTED_PROXIES > 0:
+    USE_X_FORWARDED_HOST = True
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 # captcha
 RECAPTCHA_PUBLIC_KEY = os.environ.get('RECAPTCHA_PUBLIC', '')
@@ -166,14 +171,15 @@ AWS_SNS_TOPIC_ARN = os.environ.get('AWS_SNS_TOPIC_ARN')
 LARP_RADAR_API_KEY = os.environ.get('LARP_RADAR_API_KEY')
 LARP_RADAR_ORIGIN = os.environ.get('LARP_RADAR_ORIGIN', 'https://larpmanager.com')
 
-_docker = os.environ.get('DOCKER') == 'true'
+# Set LARPMANAGER_HTTPS=false only when the site is served over plain HTTP
+_https = os.environ.get('LARPMANAGER_HTTPS', 'true').lower() not in ('0', 'false', 'no')
 
-SECURE_SSL_REDIRECT = not _docker
-SECURE_HSTS_SECONDS = 0 if _docker else 31536000
-SESSION_COOKIE_SECURE = not _docker
+SECURE_SSL_REDIRECT = _https
+SECURE_HSTS_SECONDS = 31536000 if _https else 0
+SESSION_COOKIE_SECURE = _https
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = 'Lax'
-CSRF_COOKIE_SECURE = not _docker
+CSRF_COOKIE_SECURE = _https
 CSRF_COOKIE_HTTPONLY = False  # Must stay False, as JS reads token for AJAX X-CSRFToken header
 CSRF_COOKIE_SAMESITE = 'Lax'  # Strict would break Google OAuth redirect
 SECURE_BROWSER_XSS_FILTER = True

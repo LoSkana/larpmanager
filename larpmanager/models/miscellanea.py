@@ -40,6 +40,7 @@ from larpmanager.models.registration import Registration
 from larpmanager.models.utils import UploadToPathAndRename, download, my_uuid, my_uuid_miny, show_thumb
 from larpmanager.models.writing import Character
 from larpmanager.utils.core.validators import FileTypeValidator
+from larpmanager.utils.security.client_ip import get_client_ip
 
 if TYPE_CHECKING:
     from django.http import HttpResponse
@@ -1141,12 +1142,7 @@ class OneTimeAccessToken(UuidMixin, BaseModel):
             locked.used_by = authenticated_member
 
             if http_request:
-                # Extract IP address
-                forwarded_for_header = http_request.META.get("HTTP_X_FORWARDED_FOR")
-                if forwarded_for_header:
-                    locked.ip_address = forwarded_for_header.split(",")[0].strip()
-                else:
-                    locked.ip_address = http_request.META.get("REMOTE_ADDR")
+                locked.ip_address = get_client_ip(http_request) or None
 
                 # Extract user agent
                 locked.user_agent = http_request.META.get("HTTP_USER_AGENT", "")[:500]
