@@ -27,13 +27,14 @@ import pandas as pd
 import pytest
 
 from larpmanager.cache.experience import clear_event_exp_systems_cache
-from larpmanager.models.experience import AbilityExp, CriterionExp, DeliveryExp, SystemExp
+from larpmanager.models.experience import AbilityExp, CriterionExp, DeliveryExp, RuleExp, SystemExp
 from larpmanager.models.form import (
     BaseQuestionType,
     QuestionApplicable,
     QuestionStatus,
     WritingOption,
     WritingQuestion,
+    WritingQuestionType,
 )
 from larpmanager.models.writing import get_event_class_parent
 from larpmanager.tests.unit.base import BaseTestCase
@@ -42,6 +43,7 @@ from larpmanager.utils.io.download import (
     export_abilities,
     export_criterions,
     export_deliveries,
+    export_rules,
 )
 from larpmanager.utils.io.restore import _FakeFile, _FakeForm, _preview_abilities, _preview_deliveries
 from larpmanager.utils.io.upload import (
@@ -49,6 +51,7 @@ from larpmanager.utils.io.upload import (
     _assign_requirements,
     _criterion_load,
     _delivery_load,
+    _rule_load,
     abilities_load,
     criterions_load,
     deliveries_load,
@@ -223,6 +226,70 @@ class TestExperienceUploadDownload(BaseTestCase):
         self.assertEqual(row["operation"], "ADD")
         self.assertEqual(str(row["amount"]), "5.00")
         self.assertEqual(row["system"], second.name)
+
+    def test_criterion_per_unit_round_trip(self) -> None:
+        """The quantity field of a criterion is imported by name, exported back, and cleared by an empty cell"""
+        days = WritingQuestion.objects.create(
+            event=self.event,
+            name="Convention days",
+            typ=WritingQuestionType.QUANTITY,
+            applicable=QuestionApplicable.CHARACTER,
+        )
+        csv_text = "number,name,operation,amount,per_unit\n1,days,ADD,5,convention days\n"
+
+        logs = self._load_csv("exp_criterion", csv_text)
+
+        self.assertTrue(logs[-1].startswith("OK"), logs)
+        criterion = CriterionExp.objects.get(event=self.event, number=1)
+        self.assertEqual(criterion.per_unit_id, days.id)
+
+        _name, headers, rows = export_criterions(self.context)[0]
+        row = dict(zip(headers, rows[0], strict=True))
+        self.assertEqual(row["per_unit"], "Convention days")
+
+        _criterion_load(self.context, {"number": "1", "per_unit": float("nan")})
+        criterion.refresh_from_db()
+        self.assertIsNone(criterion.per_unit)
+
+    def test_criterion_per_unit_must_be_a_quantity_field(self) -> None:
+        """A field that is not of quantity type is reported and not assigned"""
+        WritingQuestion.objects.create(
+            event=self.event, name="Notes", typ=BaseQuestionType.TEXT, applicable=QuestionApplicable.CHARACTER
+        )
+
+        result = _criterion_load(self.context, {"number": "1", "name": "days", "amount": "5", "per_unit": "Notes"})
+
+        self.assertIn("ERR - quantity field not found: Notes", result)
+        self.assertIsNone(CriterionExp.objects.get(event=self.event, number=1).per_unit)
+
+    def test_rule_per_unit_round_trip(self) -> None:
+        """The quantity field of a rule is imported by name, exported back, and cleared by an empty cell"""
+        days = WritingQuestion.objects.create(
+            event=self.event,
+            name="Convention days",
+            typ=WritingQuestionType.QUANTITY,
+            applicable=QuestionApplicable.CHARACTER,
+        )
+        WritingQuestion.objects.create(
+            event=self.event, name="Hit points", typ=WritingQuestionType.COMPUTED, applicable=QuestionApplicable.CHARACTER
+        )
+
+        result = _rule_load(
+            self.context,
+            {"number": "1", "field": "Hit points", "operation": "ADD", "amount": "2", "per_unit": "Convention days"},
+        )
+
+        self.assertTrue(result.startswith("OK"), result)
+        rule = RuleExp.objects.get(event=self.event, number=1)
+        self.assertEqual(rule.per_unit_id, days.id)
+
+        _name, headers, rows = export_rules(self.context)[0]
+        row = dict(zip(headers, rows[0], strict=True))
+        self.assertEqual(row["per_unit"], "Convention days")
+
+        _rule_load(self.context, {"number": "1", "per_unit": float("nan")})
+        rule.refresh_from_db()
+        self.assertIsNone(rule.per_unit)
 
     def test_delivery_round_trip(self) -> None:
         """Delivery rows are imported and exported back with the same values"""

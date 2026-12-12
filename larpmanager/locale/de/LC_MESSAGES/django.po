@@ -17560,3 +17560,34 @@ msgstr ""
 " während der Veranstaltung nicht darauf stoßen wirst, aber wir werden "
 "sicherstellen, dass sie nicht Teil deiner Hauptquests sind). Lass das Feld "
 "leer, wenn du nichts zu berichten hast!"
+
+msgid "Unit price"
+msgstr "Stückpreis"
+
+msgid "For quantity questions, price of each unit: the participant pays the quantity times this price"
+msgstr "Bei Anzahl-Fragen der Preis pro Stück: Teilnehmende zahlen die Anzahl mal diesen Preis"
+
+msgid "Per unit of"
+msgstr "Pro Einheit von"
+
+msgid "Optional - Character field of quantity type: the amount is multiplied by the number entered in it (e.g. experience points per convention day)"
+msgstr "Optional - Charakterfeld vom Typ Anzahl: Der Betrag wird mit der dort eingetragenen Zahl multipliziert (z. B. Erfahrungspunkte pro Contag)"
+
+#, python-format
+msgid "%(price)s%(currency)s per unit"
+msgstr "%(price)s%(currency)s pro Stück"
+
+msgid "Maximum quantity"
+msgstr "Höchstmenge"
+
+msgid "Highest number that can be entered (0 = no limit)"
+msgstr "Höchste Zahl, die eingetragen werden kann (0 = keine Grenze)"
+
+msgid "Optional - Character field of quantity type: the amount is applied once for each unit entered in it"
+msgstr "Optional - Charakterfeld vom Typ Menge: Der Betrag wird für jede dort eingetragene Einheit einmal angewendet"
+
+msgid "(Optional) Name of a character field of quantity type: the amount counts once for each unit entered in it"
+msgstr "(Optional) Name eines Charakterfelds vom Typ Menge: Der Betrag zählt für jede dort eingetragene Einheit einmal"
+
+msgid "Optional - For quantity questions, price of each unit (0 = no extra cost)"
+msgstr "Optional - Bei Mengen-Fragen der Preis pro Stück (0 = keine Zusatzkosten)"

@@ -1399,6 +1399,24 @@ class ComputedFieldS2Widget(S2Widget):
         return get_event_elements(self.event.id, WritingQuestion).filter(typ=WritingQuestionType.COMPUTED)
 
 
+class QuantityFieldS2Widget(S2Widget):
+    """Represents selection of event character fields of quantity type."""
+
+    search_fields: ClassVar[list] = [
+        "name__icontains",
+    ]
+
+    def set_event(self, event: Event) -> None:
+        """Set the event for this instance."""
+        self.event = event
+
+    def get_queryset(self) -> QuerySet[WritingQuestion]:
+        """Return the character fields of quantity type of this event."""
+        return get_event_elements(self.event.id, WritingQuestion).filter(
+            typ=WritingQuestionType.QUANTITY, applicable=QuestionApplicable.CHARACTER
+        )
+
+
 class SystemExpS2Widget(S2Widget):
     """Represents selection of an XP system for an event."""
 

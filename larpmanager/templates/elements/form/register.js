@@ -166,6 +166,12 @@ $(document).ready(function(){
            sum += parseFloat($(this).data('price')) || 0;
         });
 
+        // Quantity questions with a unit price
+        $('input.quantity-input[data-unit-price]').each(function () {
+           var quantity = parseInt($(this).val()) || 0;
+           if (quantity > 0) sum += Math.round(quantity * (parseFloat($(this).data('unit-price')) || 0) * 100) / 100;
+        });
+
         $('#id_pay_what').each(function(index, value) {
            sum += parseInt($(this).val()) || 0;
         });

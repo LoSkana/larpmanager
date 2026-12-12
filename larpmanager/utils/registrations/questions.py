@@ -35,6 +35,7 @@ from typing import Any
 from django.db.models import F, QuerySet
 
 from larpmanager.models.form import (
+    BaseQuestionType,
     RegistrationAnswer,
     RegistrationChoice,
     RegistrationOption,
@@ -161,10 +162,10 @@ def remap_ranking(value: str | None, source_question_id: int, target_question: d
 def get_transferred_answer_text(answer: RegistrationAnswer, target_question: dict) -> str:
     """Return the answer text adapted to a matching question of another event, empty if it can't be kept.
 
-    Likert and ranking answers are kept only on a question of the same type, with ranking
+    Quantity, Likert and ranking answers are kept only on a question of the same type, with ranking
     options matched by name.
     """
-    structured_types = {RegistrationQuestionType.LIKERT, RegistrationQuestionType.RANKING}
+    structured_types = {BaseQuestionType.QUANTITY, RegistrationQuestionType.LIKERT, RegistrationQuestionType.RANKING}
     source_typ = answer.question.typ
     if source_typ not in structured_types and target_question["typ"] not in structured_types:
         return answer.text

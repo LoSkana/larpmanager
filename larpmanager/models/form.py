@@ -50,11 +50,12 @@ class BaseQuestionType(models.TextChoices):
     TEXT = "t", _("Single-line text")
     PARAGRAPH = "p", _("Multi-line text")
     EDITOR = "e", _("Advanced text editor")
+    QUANTITY = "n", _("Quantity")
 
     @staticmethod
     def get_answer_types() -> Any:
         """Get question types that use text answers."""
-        return {BaseQuestionType.TEXT, BaseQuestionType.PARAGRAPH, BaseQuestionType.EDITOR}
+        return {BaseQuestionType.TEXT, BaseQuestionType.PARAGRAPH, BaseQuestionType.EDITOR, BaseQuestionType.QUANTITY}
 
     @staticmethod
     def get_choice_types() -> Any:
@@ -75,7 +76,16 @@ class BaseQuestionType(models.TextChoices):
             BaseQuestionType.TEXT: "short-text",
             BaseQuestionType.PARAGRAPH: "long-text",
             BaseQuestionType.EDITOR: "advanced",
+            BaseQuestionType.QUANTITY: "quantity",
         }
+
+
+def parse_quantity(text: str | None) -> int:
+    """Return the quantity stored in the answer of a quantity question (0 if empty or invalid)."""
+    try:
+        return max(int(text), 0)
+    except (TypeError, ValueError):
+        return 0
 
 
 def extend_textchoices(name: str, base: models.TextChoices, extra: list[tuple[str, str, str]]) -> Any:
@@ -591,6 +601,14 @@ class RegistrationQuestion(UuidMixin, OrderMixin, BaseModel):
             "number of options; For Likert scale questions, maximum value of the scale; For ranking "
             "questions, number of options to rank (0 = no limit)",
         ),
+    )
+
+    price = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        default=0,
+        verbose_name=_("Unit price"),
+        help_text=_("For quantity questions, price of each unit: the participant pays the quantity times this price"),
     )
 
     factions = models.ManyToManyField(
