@@ -29,6 +29,7 @@ from django.contrib.auth.models import User
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 
+from larpmanager.cache.skin import split_host
 from larpmanager.utils.auth.sso import pop_login_slug, pop_pending_next_url
 
 if TYPE_CHECKING:
@@ -65,7 +66,7 @@ def _get_redirect_url_with_subdomain_support(request: HttpRequest) -> str | None
 
     if next_url:
         # Validate the next URL for security
-        allowed_hosts = {request.get_host(), ".".join(request.get_host().split(".")[-2:])}
+        allowed_hosts = {request.get_host(), split_host(request.get_host())[1]}
         if url_has_allowed_host_and_scheme(next_url, allowed_hosts=allowed_hosts):
             # Check if it's an after_login URL
             if "/after_login/" in next_url:
