@@ -15,6 +15,15 @@ function is_mandatory_empty(el) {
     return !String(el.val() || '').trim().length;
 }
 
+// A field the participant cannot change: disabled, or a group of options all disabled
+function is_read_only(el) {
+    if (el.is('div')) {
+        var inputs = el.find('input');
+        return inputs.length > 0 && !inputs.filter(':enabled').length;
+    }
+    return el.is(':disabled');
+}
+
 // Marks every empty mandatory field, opens their sections and jumps to the first one
 function check_mandatory_fields(mandatory, sections) {
 
@@ -26,6 +35,9 @@ function check_mandatory_fields(mandatory, sections) {
         var el = $('#' + k);
 
         if (!el.length || el.attr('type') === 'hidden' || el.is('input:file')) continue;
+
+        // read only fields cannot be changed by the participant, the saved value is kept
+        if (is_read_only(el)) continue;
 
         // hidden questions mark their own row, fall back to the ancestors
         var row = $('#' + k + '_tr');
