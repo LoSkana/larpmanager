@@ -15037,3 +15037,88 @@ msgstr ""
 
 msgid "Your gifted registration has been redeemed!"
 msgstr ""
+
+msgid "registration"
+msgstr ""
+
+msgid "membership"
+msgstr ""
+
+msgid "donation"
+msgstr ""
+
+msgid "collection"
+msgstr ""
+
+msgid "Confirmed"
+msgstr ""
+
+msgid "Credit"
+msgstr ""
+
+msgid "Non active"
+msgstr ""
+
+msgid "New Registration"
+msgstr ""
+
+msgid "Updated Registration"
+msgstr ""
+
+msgid "Cancelled Registration"
+msgstr ""
+
+msgid "New Signup Request"
+msgstr ""
+
+msgid "Money Payment"
+msgstr ""
+
+msgid "Credit Payment"
+msgstr ""
+
+msgid "Token Payment"
+msgstr ""
+
+msgid "Invoice Awaiting Approval"
+msgstr ""
+
+msgid "Character Option Full"
+msgstr ""
+
+msgid "Help Question"
+msgstr ""
+
+msgid "Password Reminder"
+msgstr ""
+
+msgid "Refund Request"
+msgstr ""
+
+msgid "Invoice Approval (Executive)"
+msgstr ""
+
+msgid "1 - OPEN"
+msgstr ""
+
+msgid "2 - WORKING"
+msgstr ""
+
+msgid "3 - CLOSED"
+msgstr ""
+
+msgid "1 - RED"
+msgstr ""
+
+msgid "2 - ORANGE"
+msgstr ""
+
+msgid "3 - YELLOW"
+msgstr ""
+
+msgid "4 - GREEN"
+msgstr ""
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr ""

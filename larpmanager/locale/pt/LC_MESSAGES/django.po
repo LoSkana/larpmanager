@@ -17193,3 +17193,88 @@ msgstr ""
 "fobias), temas desencadeadores ('lines and veils', não podemos prometer que "
 "não os encontres no evento, mas garantiremos que não fazem parte das tuas "
 "quests principais). Deixa em branco se não tiveres nada a comunicar!"
+
+msgid "registration"
+msgstr "registo"
+
+msgid "membership"
+msgstr "adesão"
+
+msgid "donation"
+msgstr "doação"
+
+msgid "collection"
+msgstr "coleção"
+
+msgid "Confirmed"
+msgstr "Confirmado"
+
+msgid "Credit"
+msgstr "Crédito"
+
+msgid "Non active"
+msgstr "Inativo"
+
+msgid "New Registration"
+msgstr "Novo registo"
+
+msgid "Updated Registration"
+msgstr "Registo atualizado"
+
+msgid "Cancelled Registration"
+msgstr "Inscrição cancelada"
+
+msgid "New Signup Request"
+msgstr "Pedido de novo registo"
+
+msgid "Money Payment"
+msgstr "Pagamento em dinheiro"
+
+msgid "Credit Payment"
+msgstr "Pagamento a crédito"
+
+msgid "Token Payment"
+msgstr "Pagamento com tokens"
+
+msgid "Invoice Awaiting Approval"
+msgstr "Fatura a aguardar aprovação"
+
+msgid "Character Option Full"
+msgstr "Opção de Personagem Completa"
+
+msgid "Help Question"
+msgstr "Pergunta sobre ajuda"
+
+msgid "Password Reminder"
+msgstr "Lembrete de palavra-passe"
+
+msgid "Refund Request"
+msgstr "Pedido de reembolso"
+
+msgid "Invoice Approval (Executive)"
+msgstr "Aprovação de faturas (Executivo)"
+
+msgid "1 - OPEN"
+msgstr "1 - ABRIR"
+
+msgid "2 - WORKING"
+msgstr "2 - TRABALHO"
+
+msgid "3 - CLOSED"
+msgstr "3 - FECHADO"
+
+msgid "1 - RED"
+msgstr "1 - VERMELHO"
+
+msgid "2 - ORANGE"
+msgstr "2 - LARANJA"
+
+msgid "3 - YELLOW"
+msgstr "3 - AMARELO"
+
+msgid "4 - GREEN"
+msgstr "4 - VERDE"
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Selecionado"

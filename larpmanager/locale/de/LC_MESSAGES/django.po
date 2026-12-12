@@ -17560,3 +17560,88 @@ msgstr ""
 " während der Veranstaltung nicht darauf stoßen wirst, aber wir werden "
 "sicherstellen, dass sie nicht Teil deiner Hauptquests sind). Lass das Feld "
 "leer, wenn du nichts zu berichten hast!"
+
+msgid "registration"
+msgstr "Anmeldung"
+
+msgid "membership"
+msgstr "Mitgliedschaft"
+
+msgid "donation"
+msgstr "Spende"
+
+msgid "collection"
+msgstr "Sammlung"
+
+msgid "Confirmed"
+msgstr "Bestätigt"
+
+msgid "Credit"
+msgstr "Guthaben"
+
+msgid "Non active"
+msgstr "Inaktiv"
+
+msgid "New Registration"
+msgstr "Neuanmeldung"
+
+msgid "Updated Registration"
+msgstr "Anmeldung geändert"
+
+msgid "Cancelled Registration"
+msgstr "Anmeldung storniert"
+
+msgid "New Signup Request"
+msgstr "Antrag auf Neuanmeldung"
+
+msgid "Money Payment"
+msgstr "Geldzahlung"
+
+msgid "Credit Payment"
+msgstr "Zahlung mit Guthaben"
+
+msgid "Token Payment"
+msgstr "Bezahlung mit Token"
+
+msgid "Invoice Awaiting Approval"
+msgstr "Rechnung wartet auf Genehmigung"
+
+msgid "Character Option Full"
+msgstr "Charakter-Option ausgebucht"
+
+msgid "Help Question"
+msgstr "Hilfe-Frage"
+
+msgid "Password Reminder"
+msgstr "Passwort-Erinnerung"
+
+msgid "Refund Request"
+msgstr "Rückerstattungsantrag"
+
+msgid "Invoice Approval (Executive)"
+msgstr "Rechnungsfreigabe (Vorstand)"
+
+msgid "1 - OPEN"
+msgstr "1 - OFFEN"
+
+msgid "2 - WORKING"
+msgstr "2 - IN ARBEIT"
+
+msgid "3 - CLOSED"
+msgstr "3 - ERLEDIGT"
+
+msgid "1 - RED"
+msgstr "1 - ROT"
+
+msgid "2 - ORANGE"
+msgstr "2 - ORANGE"
+
+msgid "3 - YELLOW"
+msgstr "3 - GELB"
+
+msgid "4 - GREEN"
+msgstr "4 - GRÜN"
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Geprüft"

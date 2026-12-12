@@ -17168,3 +17168,88 @@ msgstr ""
 "wyzwalających ('linie i zasłony', nie możemy obiecać, że nie natkniesz się "
 "na nie podczas wydarzenia, ale upewnimy się, że nie są one częścią twoich "
 "głównych Questów). Pozostaw puste, jeśli nie masz nic do zgłoszenia!"
+
+msgid "registration"
+msgstr "rejestracja"
+
+msgid "membership"
+msgstr "członkostwo"
+
+msgid "donation"
+msgstr "darowizna"
+
+msgid "collection"
+msgstr "kolekcja"
+
+msgid "Confirmed"
+msgstr "Potwierdzono"
+
+msgid "Credit"
+msgstr "Źródło"
+
+msgid "Non active"
+msgstr "Nieaktywny"
+
+msgid "New Registration"
+msgstr "Nowa rejestracja"
+
+msgid "Updated Registration"
+msgstr "Zaktualizowana rejestracja"
+
+msgid "Cancelled Registration"
+msgstr "Anulowana rejestracja"
+
+msgid "New Signup Request"
+msgstr "Prośba o nową rejestrację"
+
+msgid "Money Payment"
+msgstr "Płatność gotówką"
+
+msgid "Credit Payment"
+msgstr "Płatność na kredyt"
+
+msgid "Token Payment"
+msgstr "Płatność tokenami"
+
+msgid "Invoice Awaiting Approval"
+msgstr "Faktura oczekująca na zatwierdzenie"
+
+msgid "Character Option Full"
+msgstr "Opcja postaci – pełna wersja"
+
+msgid "Help Question"
+msgstr "Pytanie do pomocy"
+
+msgid "Password Reminder"
+msgstr "Przypomnienie hasła"
+
+msgid "Refund Request"
+msgstr "Wniosek o zwrot pieniędzy"
+
+msgid "Invoice Approval (Executive)"
+msgstr "Zatwierdzanie faktur (kadra kierownicza)"
+
+msgid "1 - OPEN"
+msgstr "1 – OTWÓRZ"
+
+msgid "2 - WORKING"
+msgstr "2 – PRACA"
+
+msgid "3 - CLOSED"
+msgstr "3 – ZAMKNIĘTE"
+
+msgid "1 - RED"
+msgstr "1 – CZERWONY"
+
+msgid "2 - ORANGE"
+msgstr "2 – POMARAŃCZOWY"
+
+msgid "3 - YELLOW"
+msgstr "3 – ŻÓŁTY"
+
+msgid "4 - GREEN"
+msgstr "4 – ZIELONY"
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Zaznaczone"

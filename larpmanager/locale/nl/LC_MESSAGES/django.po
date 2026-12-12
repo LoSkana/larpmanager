@@ -17386,3 +17386,88 @@ msgstr ""
 " en sluiers', we kunnen niet beloven dat je ze niet tegenkomt tijdens het "
 "evenement, maar we zullen ervoor zorgen dat ze geen deel uitmaken van je "
 "hoofdquests). Laat leeg als je niets te melden hebt!"
+
+msgid "registration"
+msgstr "registratie"
+
+msgid "membership"
+msgstr "lidmaatschap"
+
+msgid "donation"
+msgstr "donatie"
+
+msgid "collection"
+msgstr "collectie"
+
+msgid "Confirmed"
+msgstr "Bevestigd"
+
+msgid "Credit"
+msgstr "Bronvermelding"
+
+msgid "Non active"
+msgstr "Niet actief"
+
+msgid "New Registration"
+msgstr "Nieuwe registratie"
+
+msgid "Updated Registration"
+msgstr "Bijgewerkte registratie"
+
+msgid "Cancelled Registration"
+msgstr "Registratie geannuleerd"
+
+msgid "New Signup Request"
+msgstr "Verzoek tot nieuwe aanmelding"
+
+msgid "Money Payment"
+msgstr "Betaling"
+
+msgid "Credit Payment"
+msgstr "Betaling via krediet"
+
+msgid "Token Payment"
+msgstr "Betaling met tokens"
+
+msgid "Invoice Awaiting Approval"
+msgstr "Factuur wacht op goedkeuring"
+
+msgid "Character Option Full"
+msgstr "Volledige tekenoptie"
+
+msgid "Help Question"
+msgstr "Vraag over hulp"
+
+msgid "Password Reminder"
+msgstr "Wachtwoordherinnering"
+
+msgid "Refund Request"
+msgstr "Verzoek om terugbetaling"
+
+msgid "Invoice Approval (Executive)"
+msgstr "Goedkeuring van facturen (leidinggevenden)"
+
+msgid "1 - OPEN"
+msgstr "1 - OPEN"
+
+msgid "2 - WORKING"
+msgstr "2 - WERK"
+
+msgid "3 - CLOSED"
+msgstr "3 - GESLOTEN"
+
+msgid "1 - RED"
+msgstr "1 - ROOD"
+
+msgid "2 - ORANGE"
+msgstr "2 - ORANJE"
+
+msgid "3 - YELLOW"
+msgstr "3 - GEEL"
+
+msgid "4 - GREEN"
+msgstr "4 - GROEN"
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Aangevinkt"

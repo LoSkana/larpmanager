@@ -17080,3 +17080,88 @@ msgstr ""
 "love at du ikke vil støte på dem i løpet av arrangementet, men vi vil sørge "
 "for at de ikke er en del av hoved-Questene dine). La feltet stå tomt hvis du"
 " ikke har noe å rapportere!"
+
+msgid "registration"
+msgstr "registrering"
+
+msgid "membership"
+msgstr "medlemskap"
+
+msgid "donation"
+msgstr "donasjon"
+
+msgid "collection"
+msgstr "samling"
+
+msgid "Confirmed"
+msgstr "Bekreftet"
+
+msgid "Credit"
+msgstr "Kilde"
+
+msgid "Non active"
+msgstr "Ikke aktiv"
+
+msgid "New Registration"
+msgstr "Ny registrering"
+
+msgid "Updated Registration"
+msgstr "Oppdatert registrering"
+
+msgid "Cancelled Registration"
+msgstr "Avmelding"
+
+msgid "New Signup Request"
+msgstr "Forespørsel om ny registrering"
+
+msgid "Money Payment"
+msgstr "Kontantbetaling"
+
+msgid "Credit Payment"
+msgstr "Kredittbetaling"
+
+msgid "Token Payment"
+msgstr "Betaling med token"
+
+msgid "Invoice Awaiting Approval"
+msgstr "Faktura som venter på godkjenning"
+
+msgid "Character Option Full"
+msgstr "Karaktervalg – Fullstendig"
+
+msgid "Help Question"
+msgstr "Spørsmål om hjelp"
+
+msgid "Password Reminder"
+msgstr "Påminnelse om passord"
+
+msgid "Refund Request"
+msgstr "Forespørsel om refusjon"
+
+msgid "Invoice Approval (Executive)"
+msgstr "Fakturagodkjenning (ledelse)"
+
+msgid "1 - OPEN"
+msgstr "1 – ÅPEN"
+
+msgid "2 - WORKING"
+msgstr "2 – ARBEID"
+
+msgid "3 - CLOSED"
+msgstr "3 – STENGT"
+
+msgid "1 - RED"
+msgstr "1 – RØDT"
+
+msgid "2 - ORANGE"
+msgstr "2 – ORANSJE"
+
+msgid "3 - YELLOW"
+msgstr "3 – GUL"
+
+msgid "4 - GREEN"
+msgstr "4 – GRØNT"
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Avkrysset"

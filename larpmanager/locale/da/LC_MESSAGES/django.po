@@ -16984,3 +16984,88 @@ msgstr ""
 "forskellige fobier), trigger-emner ('lines and veils', vi kan ikke love, at "
 "du ikke møder dem under eventet, men vi sørger for, at de ikke er en del af "
 "dine hovedquests). Lad feltet stå tomt, hvis du ikke har noget at oplyse!"
+
+msgid "registration"
+msgstr "registrering"
+
+msgid "membership"
+msgstr "medlemskab"
+
+msgid "donation"
+msgstr "donation"
+
+msgid "collection"
+msgstr "samling"
+
+msgid "Confirmed"
+msgstr "Bekræftet"
+
+msgid "Credit"
+msgstr "Kildeangivelse"
+
+msgid "Non active"
+msgstr "Ikke aktiv"
+
+msgid "New Registration"
+msgstr "Ny registrering"
+
+msgid "Updated Registration"
+msgstr "Opdateret registrering"
+
+msgid "Cancelled Registration"
+msgstr "Annulleret tilmelding"
+
+msgid "New Signup Request"
+msgstr "Anmodning om ny tilmelding"
+
+msgid "Money Payment"
+msgstr "Betaling med kontanter"
+
+msgid "Credit Payment"
+msgstr "Kreditbetaling"
+
+msgid "Token Payment"
+msgstr "Betaling med token"
+
+msgid "Invoice Awaiting Approval"
+msgstr "Faktura, der afventer godkendelse"
+
+msgid "Character Option Full"
+msgstr "Fuld karaktervalg"
+
+msgid "Help Question"
+msgstr "Spørgsmål om hjælp"
+
+msgid "Password Reminder"
+msgstr "Adgangskode-påmindelse"
+
+msgid "Refund Request"
+msgstr "Anmodning om refusion"
+
+msgid "Invoice Approval (Executive)"
+msgstr "Godkendelse af fakturaer (ledelse)"
+
+msgid "1 - OPEN"
+msgstr "1 – ÅBEN"
+
+msgid "2 - WORKING"
+msgstr "2 – ARBEJDE"
+
+msgid "3 - CLOSED"
+msgstr "3 – LUKKET"
+
+msgid "1 - RED"
+msgstr "1 – RØD"
+
+msgid "2 - ORANGE"
+msgstr "2 – ORANGE"
+
+msgid "3 - YELLOW"
+msgstr "3 – GUL"
+
+msgid "4 - GREEN"
+msgstr "4 – GRØNT"
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Kontrolleret"

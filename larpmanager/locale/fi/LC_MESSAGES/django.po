@@ -17076,3 +17076,88 @@ msgstr ""
 "verhot' – emme voi luvata, ettei törmää niihin tapahtumassa, mutta "
 "varmistamme, etteivät ne ole osa pää-Questejasi). Jätä tyhjäksi, jos sinulla"
 " ei ole raportoitavaa!"
+
+msgid "registration"
+msgstr "rekisteröinti"
+
+msgid "membership"
+msgstr "jäsenyys"
+
+msgid "donation"
+msgstr "lahjoitus"
+
+msgid "collection"
+msgstr "kokoelma"
+
+msgid "Confirmed"
+msgstr "Vahvistettu"
+
+msgid "Credit"
+msgstr "Lähde"
+
+msgid "Non active"
+msgstr "Ei aktiivinen"
+
+msgid "New Registration"
+msgstr "Uusi rekisteröityminen"
+
+msgid "Updated Registration"
+msgstr "Päivitetty rekisteröinti"
+
+msgid "Cancelled Registration"
+msgstr "Peruutettu rekisteröinti"
+
+msgid "New Signup Request"
+msgstr "Uuden käyttäjän rekisteröintipyyntö"
+
+msgid "Money Payment"
+msgstr "Rahamaksu"
+
+msgid "Credit Payment"
+msgstr "Luottomaksu"
+
+msgid "Token Payment"
+msgstr "Token-maksu"
+
+msgid "Invoice Awaiting Approval"
+msgstr "Lasku odottaa hyväksyntää"
+
+msgid "Character Option Full"
+msgstr "Hahmovalinnat – Täydellinen"
+
+msgid "Help Question"
+msgstr "Apua - Kysymys"
+
+msgid "Password Reminder"
+msgstr "Salasanan muistutus"
+
+msgid "Refund Request"
+msgstr "Palautuspyyntö"
+
+msgid "Invoice Approval (Executive)"
+msgstr "Laskujen hyväksyntä (johto)"
+
+msgid "1 - OPEN"
+msgstr "1 – AUKI"
+
+msgid "2 - WORKING"
+msgstr "2 – TYÖSKENTELY"
+
+msgid "3 - CLOSED"
+msgstr "3 – SULJETTU"
+
+msgid "1 - RED"
+msgstr "1 – PUNAINEN"
+
+msgid "2 - ORANGE"
+msgstr "2 – ORANSSI"
+
+msgid "3 - YELLOW"
+msgstr "3 – KELTAINEN"
+
+msgid "4 - GREEN"
+msgstr "4 – VIHREÄ"
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Valittu"

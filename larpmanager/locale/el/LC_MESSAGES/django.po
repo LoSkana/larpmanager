@@ -17516,3 +17516,88 @@ msgstr ""
 "αποτελούν trigger («lines and veils», δεν μπορούμε να υποσχεθούμε ότι δεν θα"
 " τα συναντήσεις στην εκδήλωση, αλλά θα φροντίσουμε να μην αποτελούν μέρος "
 "των κύριων Quest σου). Άφησέ το κενό αν δεν έχεις κάτι να αναφέρεις!"
+
+msgid "registration"
+msgstr "εγγραφή"
+
+msgid "membership"
+msgstr "ιδιότητα μέλους"
+
+msgid "donation"
+msgstr "δωρεά"
+
+msgid "collection"
+msgstr "συλλογή"
+
+msgid "Confirmed"
+msgstr "Επιβεβαιώθηκε"
+
+msgid "Credit"
+msgstr "Πηγή"
+
+msgid "Non active"
+msgstr "Μη ενεργό"
+
+msgid "New Registration"
+msgstr "Νέα εγγραφή"
+
+msgid "Updated Registration"
+msgstr "Ενημερωμένη εγγραφή"
+
+msgid "Cancelled Registration"
+msgstr "Ακύρωση εγγραφής"
+
+msgid "New Signup Request"
+msgstr "Αίτημα νέας εγγραφής"
+
+msgid "Money Payment"
+msgstr "Πληρωμή με μετρητά"
+
+msgid "Credit Payment"
+msgstr "Πληρωμή μέσω πιστωτικής κάρτας"
+
+msgid "Token Payment"
+msgstr "Πληρωμή με token"
+
+msgid "Invoice Awaiting Approval"
+msgstr "Τιμολόγιο σε αναμονή έγκρισης"
+
+msgid "Character Option Full"
+msgstr "Πλήρης επιλογή χαρακτήρα"
+
+msgid "Help Question"
+msgstr "Ερώτηση για βοήθεια"
+
+msgid "Password Reminder"
+msgstr "Υπενθύμιση κωδικού πρόσβασης"
+
+msgid "Refund Request"
+msgstr "Αίτημα επιστροφής χρημάτων"
+
+msgid "Invoice Approval (Executive)"
+msgstr "Έγκριση τιμολογίων (Διοικητικό)"
+
+msgid "1 - OPEN"
+msgstr "1 - ΑΝΟΙΧΤΟ"
+
+msgid "2 - WORKING"
+msgstr "2 - ΕΡΓΑΣΙΑ"
+
+msgid "3 - CLOSED"
+msgstr "3 - ΚΛΕΙΣΤΟ"
+
+msgid "1 - RED"
+msgstr "1 - ΚΟΚΚΙΝΟ"
+
+msgid "2 - ORANGE"
+msgstr "2 - ΠΟΡΤΟΚΑΛΙ"
+
+msgid "3 - YELLOW"
+msgstr "3 - ΚΙΤΡΙΝΟ"
+
+msgid "4 - GREEN"
+msgstr "4 - ΠΡΑΣΙΝΟ"
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Ελεγμένες"

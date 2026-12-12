@@ -63,8 +63,8 @@ class GenderChoices(models.TextChoices):
 class FirstAidChoices(models.TextChoices):
     """Choices for FirstAidChoices."""
 
-    YES = "y", "Yes"
-    NO = "n", "No"
+    YES = "y", _("Yes")
+    NO = "n", _("No")
 
 
 class NewsletterChoices(models.TextChoices):
@@ -894,21 +894,21 @@ class NotificationType(models.TextChoices):
     """Notification types for email sent to organizers and association executives."""
 
     # Event-level notifications (sent to event organizers)
-    REGISTRATION_NEW = "registration_new", "New Registration"
-    REGISTRATION_UPDATE = "registration_update", "Updated Registration"
-    REGISTRATION_CANCEL = "registration_cancel", "Cancelled Registration"
-    REGISTRATION_REQUEST_NEW = "registration_request_new", "New Signup Request"
-    PAYMENT_MONEY = "payment_money", "Money Payment"
-    PAYMENT_CREDIT = "payment_credit", "Credit Payment"
-    PAYMENT_TOKEN = "payment_token", "Token Payment"
-    INVOICE_APPROVAL = "invoice_approval", "Invoice Awaiting Approval"
-    CHARACTER_OPTION_FULL = "character_option_full", "Character Option Full"
+    REGISTRATION_NEW = "registration_new", _("New Registration")
+    REGISTRATION_UPDATE = "registration_update", _("Updated Registration")
+    REGISTRATION_CANCEL = "registration_cancel", _("Cancelled Registration")
+    REGISTRATION_REQUEST_NEW = "registration_request_new", _("New Signup Request")
+    PAYMENT_MONEY = "payment_money", _("Money Payment")
+    PAYMENT_CREDIT = "payment_credit", _("Credit Payment")
+    PAYMENT_TOKEN = "payment_token", _("Token Payment")
+    INVOICE_APPROVAL = "invoice_approval", _("Invoice Awaiting Approval")
+    CHARACTER_OPTION_FULL = "character_option_full", _("Character Option Full")
 
     # Association-level notifications (sent to association executives)
-    HELP_QUESTION = "help_question", "Help Question"
-    PASSWORD_REMINDER = "password_reminder", "Password Reminder"
-    REFUND_REQUEST = "refund_request", "Refund Request"
-    INVOICE_APPROVAL_EXE = "invoice_approval_exe", "Invoice Approval (Executive)"
+    HELP_QUESTION = "help_question", _("Help Question")
+    PASSWORD_REMINDER = "password_reminder", _("Password Reminder")
+    REFUND_REQUEST = "refund_request", _("Refund Request")
+    INVOICE_APPROVAL_EXE = "invoice_approval_exe", _("Invoice Approval (Executive)")
 
 
 class NotificationQueue(BaseModel):

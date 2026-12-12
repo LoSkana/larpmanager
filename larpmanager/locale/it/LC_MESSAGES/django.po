@@ -17376,3 +17376,88 @@ msgstr ""
 "argomenti scatenanti ('linee e veli', non possiamo promettere che non li "
 "incontrerai durante l'evento, ma faremo in modo che non facciano parte delle"
 " tue Quest principali). Lascia vuoto se non hai cose da segnalare!"
+
+msgid "registration"
+msgstr "registrazione"
+
+msgid "membership"
+msgstr "iscrizione"
+
+msgid "donation"
+msgstr "donazione"
+
+msgid "collection"
+msgstr "collezione"
+
+msgid "Confirmed"
+msgstr "Confermato"
+
+msgid "Credit"
+msgstr "Crediti"
+
+msgid "Non active"
+msgstr "Non attivo"
+
+msgid "New Registration"
+msgstr "Nuova registrazione"
+
+msgid "Updated Registration"
+msgstr "Registrazione aggiornata"
+
+msgid "Cancelled Registration"
+msgstr "Iscrizione annullata"
+
+msgid "New Signup Request"
+msgstr "Richiesta di nuova registrazione"
+
+msgid "Money Payment"
+msgstr "Pagamento in contanti"
+
+msgid "Credit Payment"
+msgstr "Pagamento a credito"
+
+msgid "Token Payment"
+msgstr "Pagamento con token"
+
+msgid "Invoice Awaiting Approval"
+msgstr "Fattura in attesa di approvazione"
+
+msgid "Character Option Full"
+msgstr "Opzioni personaggi complete"
+
+msgid "Help Question"
+msgstr "Domanda di aiuto"
+
+msgid "Password Reminder"
+msgstr "Promemoria password"
+
+msgid "Refund Request"
+msgstr "Richiesta di rimborso"
+
+msgid "Invoice Approval (Executive)"
+msgstr "Approvazione delle fatture (dirigenti)"
+
+msgid "1 - OPEN"
+msgstr "1 - APERTO"
+
+msgid "2 - WORKING"
+msgstr "2 - LAVORO"
+
+msgid "3 - CLOSED"
+msgstr "3 - CHIUSO"
+
+msgid "1 - RED"
+msgstr "1 - ROSSO"
+
+msgid "2 - ORANGE"
+msgstr "2 - ARANCIONE"
+
+msgid "3 - YELLOW"
+msgstr "3 - GIALLO"
+
+msgid "4 - GREEN"
+msgstr "4 - VERDE"
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Selezionato"
