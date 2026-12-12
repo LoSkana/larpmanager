@@ -45,6 +45,7 @@ from larpmanager.models.writing import Character, FactionType, get_event_element
 from larpmanager.utils.auth.sso import get_auth_next_url
 from larpmanager.utils.core.common import clean_html, html_clean
 from larpmanager.utils.core.headers import get_url
+from larpmanager.utils.core.self_hosted import self_hosted_site
 from larpmanager.utils.io.pdf import get_trait_character
 from larpmanager.utils.larpmanager.versions import VERSIONS
 from larpmanager.utils.services.association import get_hint_for_slug
@@ -99,6 +100,12 @@ def get(value: dict[str, Any], arg: str) -> Any:
             # This can happen when iterating over cached data with dict keys
             return ""
     return ""
+
+
+@register.simple_tag
+def get_self_hosted_site() -> dict | None:
+    """Return title and legal links of the main site of a self-hosted installation, or None."""
+    return self_hosted_site()
 
 
 @register.simple_tag

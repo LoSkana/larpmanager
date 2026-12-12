@@ -166,6 +166,30 @@ AWS_SNS_TOPIC_ARN = os.environ.get('AWS_SNS_TOPIC_ARN')
 LARP_RADAR_API_KEY = os.environ.get('LARP_RADAR_API_KEY')
 LARP_RADAR_ORIGIN = os.environ.get('LARP_RADAR_ORIGIN', 'https://larpmanager.com')
 
+# Self-hosted installation (optional): an installation hosting LarpManager for its own organizations.
+# The main domain lists its organizations instead of the LarpManager presentation pages, mails are
+# sent from the installation account and the privacy policy names the installation as controller.
+# SELF_HOSTED = True
+# SELF_HOSTED_TITLE = 'Events of Example Association'
+# SELF_HOSTED_IMPRINT_URL = 'https://www.example.org/imprint/'
+# Sender of the mails of organizations without their own mail server, and of the installation mails
+# SELF_HOSTED_MAIL_SENDER = 'events@example.org'
+# SELF_HOSTED_MAIL_SENDER_NAME = 'Events - Example Association'
+# Domain of the generated addresses of delegated accounts (they have no mailbox: mails go to the main account)
+# SELF_HOSTED_DELEGATED_EMAIL_DOMAIN = 'example.org'
+# Privacy policy: either redirect to the policy of your website...
+# SELF_HOSTED_PRIVACY_URL = 'https://www.example.org/privacy/'
+# ...or let the installation show its own, filled with these data
+# SELF_HOSTED_PRIVACY_CONTROLLER = 'Example Association\nExample Street 1\n12345 Example City'
+# SELF_HOSTED_PRIVACY_EMAIL = 'privacy@example.org'
+# SELF_HOSTED_PRIVACY_AUTHORITY_NAME = 'Data protection authority of your country'
+# SELF_HOSTED_PRIVACY_AUTHORITY_URL = 'https://www.example-authority.org/'
+# SELF_HOSTED_PRIVACY_PROCESSORS = [
+#     'Example Hosting Ltd., Example City (hosting)',
+#     'Example Mail Ltd., Example City (sending of mails)',
+# ]
+# SELF_HOSTED_PRIVACY_UPDATED = '2026-01-01'
+
 _docker = os.environ.get('DOCKER') == 'true'
 
 SECURE_SSL_REDIRECT = not _docker

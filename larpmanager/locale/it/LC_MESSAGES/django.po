@@ -17376,3 +17376,261 @@ msgstr ""
 "argomenti scatenanti ('linee e veli', non possiamo promettere che non li "
 "incontrerai durante l'evento, ma faremo in modo che non facciano parte delle"
 " tue Quest principali). Lascia vuoto se non hai cose da segnalare!"
+
+msgid "Register a new organization"
+msgstr "Registra una nuova organizzazione"
+
+msgid "Imprint"
+msgstr "Note legali"
+
+msgid "Powered by"
+msgstr "Realizzato da"
+
+msgid "Thanks!"
+msgstr "Grazie!"
+
+msgid "Thank you for getting in touch with us, we'll contact you very soon!"
+msgstr "Grazie per averci contattato, ti ricontatteremo al più presto!"
+
+msgid "Choose your organization to see its events and register."
+msgstr "Scegli la tua organizzazione per vedere i suoi eventi e iscriverti."
+
+msgid "No organization yet."
+msgstr "Non c'è ancora nessuna organizzazione."
+
+msgid "Who is responsible for your data?"
+msgstr "Chi è responsabile dei tuoi dati?"
+
+msgid ""
+"The controller responsible for the processing of your data on this platform "
+"is:"
+msgstr "Il titolare del trattamento dei tuoi dati su questa piattaforma è:"
+
+msgid "What data do we collect?"
+msgstr "Quali dati raccogliamo?"
+
+msgid "Name and surname"
+msgstr "Nome e cognome"
+
+msgid "Phone contact number"
+msgstr "Numero di telefono"
+
+msgid "Social contact information"
+msgstr "Informazioni sui social"
+
+msgid "Nationality, birth date and place"
+msgstr "Nazionalità, data e luogo di nascita"
+
+msgid "ID numbers and documents"
+msgstr "Numeri di identificazione e documenti"
+
+msgid "Preferred pronouns and gender identity"
+msgstr "Pronomi preferiti e identità di genere"
+
+msgid "Languages spoken"
+msgstr "Lingue parlate"
+
+msgid "Information on diet, physical or mental health"
+msgstr "Informazioni sull'alimentazione, sulla salute fisica o mentale"
+
+msgid "Personal photos"
+msgstr "Foto personali"
+
+msgid "Historical information on event signups"
+msgstr "Informazioni storiche sulle iscrizioni agli eventi"
+
+msgid "Payment status on the event's tickets and additional services"
+msgstr ""
+"Stato del pagamento dei biglietti dell'evento e dei servizi aggiuntivi"
+
+msgid "Choices and preferences on event specific information and questions"
+msgstr ""
+"Scelte e preferenze relative alle informazioni e alle domande specifiche "
+"sull'evento"
+
+msgid "How do we collect your data?"
+msgstr "Come raccogliamo i tuoi dati?"
+
+msgid ""
+"You directly provide us with the data we collect. We collect and process "
+"data when you:"
+msgstr ""
+"I dati che raccogliamo ci vengono forniti direttamente da te. Raccogliamo e "
+"trattiamo i dati quando:"
+
+msgid "Register to the platform"
+msgstr "Registrati sulla piattaforma"
+
+msgid "Sign up to a LARP event"
+msgstr "Iscriviti a un evento LARP"
+
+msgid "How will we use your data?"
+msgstr "Come useremo i tuoi dati?"
+
+msgid "How do we store your data?"
+msgstr "Come conserviamo i tuoi dati?"
+
+msgid "Which service providers process your data?"
+msgstr "Quali fornitori di servizi trattano i tuoi dati?"
+
+msgid "Marketing"
+msgstr "Marketing"
+
+msgid "What are your data protection rights?"
+msgstr "Quali sono i tuoi diritti in materia di protezione dei dati?"
+
+msgid "You are entitled to the following rights:"
+msgstr "Hai diritto ai seguenti diritti:"
+
+msgid "The right of access to your personal data"
+msgstr "Il diritto di accesso ai tuoi dati personali"
+
+msgid "The right to rectification of inaccurate or incomplete data"
+msgstr "Il diritto alla rettifica dei dati inesatti o incompleti"
+
+msgid "The right to erasure of your personal data, under certain conditions"
+msgstr ""
+"Il diritto alla cancellazione dei tuoi dati personali, a determinate "
+"condizioni"
+
+msgid ""
+"The right to restrict the processing of your personal data, under certain "
+"conditions"
+msgstr ""
+"Il diritto di limitare il trattamento dei tuoi dati personali, a determinate"
+" condizioni"
+
+msgid ""
+"The right to object to the processing of your personal data, under certain "
+"conditions"
+msgstr ""
+"Il diritto di opporsi al trattamento dei tuoi dati personali, a determinate "
+"condizioni"
+
+msgid "The right to data portability, under certain conditions"
+msgstr "Il diritto alla portabilità dei dati, a determinate condizioni"
+
+msgid ""
+"The right to withdraw your consent at any time, with effect for the future"
+msgstr ""
+"Il diritto di revocare il tuo consenso in qualsiasi momento, con effetto per"
+" il futuro"
+
+msgid "How can I exercise my data protection rights?"
+msgstr ""
+"Come posso esercitare i miei diritti in materia di protezione dei dati?"
+
+msgid "Cookies"
+msgstr "Cookie"
+
+msgid "Privacy policies of other websites"
+msgstr "Informative sulla privacy di altri siti web"
+
+msgid "How to contact the appropriate authority"
+msgstr "Come contattare l'autorità competente"
+
+#, python-format
+msgid "%(controller)s collects the following data:"
+msgstr "%(controller)s collects the following data:"
+
+msgid ""
+"When you confirm the registration to a LARP event on our platform, you are "
+"giving us your permission to share your data with the organizers of that "
+"event. Your data is used to organize the events you sign up to, including "
+"invoicing and payments."
+msgstr ""
+"Quando confermi l'iscrizione a un evento LARP sulla nostra piattaforma, ci "
+"autorizzi a condividere i tuoi dati con gli organizzatori di quell'evento. I"
+" tuoi dati vengono utilizzati per organizzare gli eventi a cui ti iscrivi, "
+"comprese la fatturazione e i pagamenti."
+
+msgid ""
+"Your data is stored securely on servers located in the European Union. All "
+"passwords are encrypted and non-recoverable. The servers are kept updated "
+"with the latest security patches, and the database containing your data is "
+"not accessible from outside the servers."
+msgstr ""
+"I tuoi dati sono archiviati in modo sicuro su server situati nell'Unione "
+"Europea. Tutte le password sono crittografate e non recuperabili. I server "
+"vengono costantemente aggiornati con le ultime patch di sicurezza e il "
+"database contenente i tuoi dati non è accessibile dall'esterno dei server."
+
+msgid ""
+"The organizers of an event can access the data of only the participants that"
+" signed up to at least one of their events, never the data of participants "
+"that never signed up to any of their events."
+msgstr ""
+"Gli organizzatori di un evento possono accedere solo ai dati dei "
+"partecipanti che si sono iscritti ad almeno uno dei loro eventi, mai a "
+"quelli dei partecipanti che non si sono mai iscritti a nessuno dei loro "
+"eventi."
+
+msgid ""
+"To run the platform we use the following service providers, which process "
+"your data on our behalf and only as needed for their service:"
+msgstr ""
+"Per gestire la piattaforma ci avvaliamo dei seguenti fornitori di servizi, "
+"che trattano i tuoi dati per nostro conto e solo nella misura necessaria "
+"alla fornitura del loro servizio:"
+
+#, python-format
+msgid ""
+"When you register to the platform, you have the option to agree to receive "
+"marketing. You may always opt out at a later date, by updating the "
+"preference on <a href=\"%(profile_url)s\">your profile</a>."
+msgstr ""
+"Quando ti registri sulla piattaforma, puoi scegliere se accettare di "
+"ricevere comunicazioni di marketing. Puoi sempre revocare il consenso in un "
+"secondo momento, aggiornando le impostazioni su <a "
+"href=\"%(profile_url)s\">il tuo profilo</a>."
+
+#, python-format
+msgid ""
+"You can manage at any moment the sharing permissions of your data on <a "
+"href=\"%(privacy_url)s\">your privacy profile page</a>."
+msgstr ""
+"Puoi gestire in qualsiasi momento le autorizzazioni di condivisione dei tuoi"
+" dati su <a href=\"%(privacy_url)s\">nella pagina del tuo profilo "
+"privacy</a>."
+
+#, python-format
+msgid ""
+"For any other request, please write to <a "
+"href=\"mailto:%(email)s\">%(email)s</a>."
+msgstr ""
+"Per qualsiasi altra richiesta, scrivici all'indirizzo <a "
+"href=\"mailto:%(email)s\">%(email)s</a>."
+
+msgid ""
+"Cookies are text files placed on your computer. We use cookies for the sole "
+"purpose of keeping you signed in; you can set your browser not to accept "
+"cookies, but you will then not be able to sign in."
+msgstr ""
+"I cookie sono file di testo che vengono salvati sul tuo computer. Usiamo i "
+"cookie esclusivamente per mantenere attiva la tua sessione; puoi impostare "
+"il tuo browser in modo che non accetti i cookie, ma in tal caso non potrai "
+"effettuare l'accesso."
+
+msgid ""
+"This platform contains links to other websites. This privacy policy applies "
+"only to this platform: if you click on a link to another website, you should"
+" read its privacy policy."
+msgstr ""
+"Questa piattaforma contiene link ad altri siti web. La presente informativa "
+"sulla privacy si applica esclusivamente a questa piattaforma: se clicchi su "
+"un link che rimanda a un altro sito web, ti consigliamo di leggere la "
+"relativa informativa sulla privacy."
+
+#, python-format
+msgid ""
+"You have the right to lodge a complaint with a supervisory authority. The "
+"authority responsible for us is the %(name)s."
+msgstr ""
+"Hai il diritto di presentare un reclamo a un’autorità di controllo. "
+"L’autorità competente per noi è %(name)s."
+
+#, python-format
+msgid "This privacy policy was last updated on %(date)s."
+msgstr ""
+"L'ultima modifica alla presente informativa sulla privacy risale al "
+"%(date)s."

@@ -107,6 +107,8 @@ from larpmanager.utils.auth.permission import has_association_permission, has_ev
 from larpmanager.utils.core.base import get_context, get_event_context
 from larpmanager.utils.core.common import ensure_timezone_aware
 from larpmanager.utils.core.exceptions import UserPermissionError
+from larpmanager.utils.core.headers import get_url
+from larpmanager.utils.core.self_hosted import is_self_hosted, self_hosted_privacy, self_hosted_site
 from larpmanager.utils.larpmanager.chat import (
     CHAT_MAX_QUESTION_LENGTH,
     build_chat_context,
@@ -173,6 +175,9 @@ def lm_home(request: HttpRequest) -> Any:
     template_context = get_lm_contact(request)
     template_context["index"] = True
 
+    if is_self_hosted():
+        return self_hosted_home(template_context, request)
+
     if template_context["base_domain"] == "ludomanager.it":
         return ludomanager(template_context, request)
 
@@ -182,6 +187,16 @@ def lm_home(request: HttpRequest) -> Any:
     random.shuffle(template_context["partners"])
 
     return render(request, "larpmanager/landing/home.html", template_context)
+
+
+def self_hosted_home(template_context: dict, request: HttpRequest) -> HttpResponse:
+    """Render the main page of a self-hosted installation: the directory of its organizations."""
+    associations = Association.objects.filter(demo_type__isnull=True).order_by("name")
+    template_context["associations"] = [
+        {"name": association.name, "url": get_url("", association), "logo": association.profile}
+        for association in associations
+    ]
+    return render(request, "larpmanager/landing/self_hosted_home.html", template_context)
 
 
 def ludomanager(template_context: Any, http_request: Any) -> Any:
@@ -1112,6 +1127,14 @@ def privacy(request: HttpRequest) -> Any:
     context = get_lm_contact(request)
     context.update({"text": get_association_text(context["association_id"], AssociationTextType.PRIVACY)})
     set_seo_texts(context, "privacy")
+    # Self-hosted installations show their own policy, as controller of the data
+    self_hosted_policy = self_hosted_privacy()
+    if self_hosted_policy is not None and not context["text"]:
+        site = self_hosted_site() or {}
+        if site.get("privacy_url"):
+            return redirect(site["privacy_url"])
+        context["privacy"] = self_hosted_policy
+        return render(request, "larpmanager/landing/privacy_self_hosted.html", context)
     return render(request, "larpmanager/landing/privacy.html", context)
 
 

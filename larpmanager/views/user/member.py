@@ -103,6 +103,7 @@ from larpmanager.utils.auth.sso import safe_local_url
 from larpmanager.utils.core.base import get_context, get_optional_context
 from larpmanager.utils.core.common import get_badge, get_channel, get_contact, welcome_user
 from larpmanager.utils.core.exceptions import check_association_feature
+from larpmanager.utils.core.self_hosted import delegated_email_domain
 from larpmanager.utils.edit.autosave import (
     clear_draft,
     draft_element_key,
@@ -1167,7 +1168,7 @@ def delegated(request: HttpRequest) -> HttpResponse:
             data = form.cleaned_data
             # Generate unique username and email for delegated account
             username = f"{data['name']}_{data['surname']}".lower()
-            email = f"{username}@larpmanager.com"
+            email = f"{username}@{delegated_email_domain()}"
             password = generate_id(32)
             user = User.objects.create_user(username=username, email=email, password=password)
 

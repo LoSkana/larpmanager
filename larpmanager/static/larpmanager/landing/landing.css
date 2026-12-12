@@ -2656,4 +2656,28 @@ body.landing .classic-home .guide-video-modal h2 {
   color: #fff;
   font-size: 1.1rem;
   text-align: left;
+
+/* Directory of the organizations of a self-hosted installation */
+#self_hosted_associations {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.self-hosted-association a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.self-hosted-association img {
+  object-fit: contain;
 }

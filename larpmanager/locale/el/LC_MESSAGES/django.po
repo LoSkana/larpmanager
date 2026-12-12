@@ -17516,3 +17516,269 @@ msgstr ""
 "αποτελούν trigger («lines and veils», δεν μπορούμε να υποσχεθούμε ότι δεν θα"
 " τα συναντήσεις στην εκδήλωση, αλλά θα φροντίσουμε να μην αποτελούν μέρος "
 "των κύριων Quest σου). Άφησέ το κενό αν δεν έχεις κάτι να αναφέρεις!"
+
+msgid "Register a new organization"
+msgstr "Καταχώριση νέου οργανισμού"
+
+msgid "Imprint"
+msgstr "Στοιχεία έκδοσης"
+
+msgid "Powered by"
+msgstr "Με την υποστήριξη της"
+
+msgid "Thanks!"
+msgstr "Ευχαριστώ!"
+
+msgid "Thank you for getting in touch with us, we'll contact you very soon!"
+msgstr ""
+"Σας ευχαριστούμε που επικοινωνήσατε μαζί μας, θα επικοινωνήσουμε μαζί σας "
+"πολύ σύντομα!"
+
+msgid "Choose your organization to see its events and register."
+msgstr ""
+"Επιλέξτε τον οργανισμό σας για να δείτε τις εκδηλώσεις του και να "
+"εγγραφείτε."
+
+msgid "No organization yet."
+msgstr "Δεν έχει δημιουργηθεί ακόμη οργανισμός."
+
+msgid "Who is responsible for your data?"
+msgstr "Ποιος είναι υπεύθυνος για τα δεδομένα σας;"
+
+msgid ""
+"The controller responsible for the processing of your data on this platform "
+"is:"
+msgstr ""
+"Ο υπεύθυνος επεξεργασίας των δεδομένων σας σε αυτήν την πλατφόρμα είναι:"
+
+msgid "What data do we collect?"
+msgstr "Ποια δεδομένα συλλέγουμε;"
+
+msgid "Name and surname"
+msgstr "Όνομα και επώνυμο"
+
+msgid "Phone contact number"
+msgstr "Αριθμός τηλεφώνου επικοινωνίας"
+
+msgid "Social contact information"
+msgstr "Στοιχεία επικοινωνίας στα κοινωνικά δίκτυα"
+
+msgid "Nationality, birth date and place"
+msgstr "Υπηκοότητα, ημερομηνία και τόπος γέννησης"
+
+msgid "ID numbers and documents"
+msgstr "Αριθμοί ταυτότητας και έγγραφα"
+
+msgid "Preferred pronouns and gender identity"
+msgstr "Προτιμώμενες αντωνυμίες και ταυτότητα φύλου"
+
+msgid "Languages spoken"
+msgstr "Γλώσσες που μιλάει"
+
+msgid "Information on diet, physical or mental health"
+msgstr "Πληροφορίες σχετικά με τη διατροφή, τη σωματική ή την ψυχική υγεία"
+
+msgid "Personal photos"
+msgstr "Προσωπικές φωτογραφίες"
+
+msgid "Historical information on event signups"
+msgstr "Ιστορικά στοιχεκ για τις εγγραφές σε εκδηλώσεις"
+
+msgid "Payment status on the event's tickets and additional services"
+msgstr ""
+"Κατάσταση πληρωμής για τα εισιτήρια της εκδήλωσης και τις πρόσθετες "
+"υπηρεσίες"
+
+msgid "Choices and preferences on event specific information and questions"
+msgstr ""
+"Επιλογές και προτιμήσεις σχετικά με πληροφορίες και ερωτήσεις που αφορούν "
+"συγκεκριμένες εκδηλώσεις"
+
+msgid "How do we collect your data?"
+msgstr "Πώς συλλέγουμε τα δεδομένα σας;"
+
+msgid ""
+"You directly provide us with the data we collect. We collect and process "
+"data when you:"
+msgstr ""
+"Τα δεδομένα που συλλέγουμε μας τα παρέχετε απευθείας εσείς. Συλλέγουμε και "
+"επεξεργαζόμαστε δεδομένα όταν:"
+
+msgid "Register to the platform"
+msgstr "Εγγραφείτε στην πλατφόρμα"
+
+msgid "Sign up to a LARP event"
+msgstr "Εγγραφείτε σε μια εκδήλωση LARP"
+
+msgid "How will we use your data?"
+msgstr "Πώς θα χρησιμοποιήσουμε τα δεδομένα σας;"
+
+msgid "How do we store your data?"
+msgstr "Πώς αποθηκεύουμε τα δεδομένα σας;"
+
+msgid "Which service providers process your data?"
+msgstr "Ποιοι πάροχοι υπηρεσιών επεξεργάζονται τα δεδομένα σας;"
+
+msgid "Marketing"
+msgstr "Μάρκετινγκ"
+
+msgid "What are your data protection rights?"
+msgstr "Ποια είναι τα δικαιώματά σας όσον αφορά την προστασία των δεδομένων;"
+
+msgid "You are entitled to the following rights:"
+msgstr "Έχετε τα ακόλουθα δικαιώματα:"
+
+msgid "The right of access to your personal data"
+msgstr "Το δικαίωμα πρόσβασης στα προσωπικά σας δεδομένα"
+
+msgid "The right to rectification of inaccurate or incomplete data"
+msgstr "Το δικαίωμα διόρθωσης ανακριβών ή ελλιπών δεδομένων"
+
+msgid "The right to erasure of your personal data, under certain conditions"
+msgstr ""
+"Το δικαίωμα διαγραφής των προσωπικών σας δεδομένων, υπό ορισμένες "
+"προϋποθέσεις"
+
+msgid ""
+"The right to restrict the processing of your personal data, under certain "
+"conditions"
+msgstr ""
+"Το δικαίωμα περιορισμού της επεξεργασίας των προσωπικών σας δεδομένων, υπό "
+"ορισμένες προϋποθέσεις"
+
+msgid ""
+"The right to object to the processing of your personal data, under certain "
+"conditions"
+msgstr ""
+"Το δικαίωμα να αντιταχθείτε στην επεξεργασία των προσωπικών σας δεδομένων, "
+"υπό ορισμένες προϋποθέσεις"
+
+msgid "The right to data portability, under certain conditions"
+msgstr "Το δικαίωμα στη φορητότητα των δεδομένων, υπό ορισμένες προϋποθέσεις"
+
+msgid ""
+"The right to withdraw your consent at any time, with effect for the future"
+msgstr ""
+"Το δικαίωμα να ανακαλέσετε τη συγκατάθεσή σας ανά πάσα στιγμή, με ισχύ για "
+"το μέλλον"
+
+msgid "How can I exercise my data protection rights?"
+msgstr ""
+"Πώς μπορώ να ασκήσω τα δικαιώματά μου όσον αφορά την προστασία των "
+"δεδομένων;"
+
+msgid "Cookies"
+msgstr "Cookies"
+
+msgid "Privacy policies of other websites"
+msgstr "Πολιτικές απορρήτου άλλων ιστότοπων"
+
+msgid "How to contact the appropriate authority"
+msgstr "Πώς να επικοινωνήσετε με την αρμόδια αρχή"
+
+#, python-format
+msgid "%(controller)s collects the following data:"
+msgstr "%(controller)s collects the following data:"
+
+msgid ""
+"When you confirm the registration to a LARP event on our platform, you are "
+"giving us your permission to share your data with the organizers of that "
+"event. Your data is used to organize the events you sign up to, including "
+"invoicing and payments."
+msgstr ""
+"Όταν επιβεβαιώνετε την εγγραφή σας σε μια εκδήλωση LARP μέσω της πλατφόρμας "
+"μας, μας δίνετε τη συγκατάθεσή σας να κοινοποιήσουμε τα δεδομένα σας στους "
+"διοργανωτές της συγκεκριμένης εκδήλωσης. Τα δεδομένα σας χρησιμοποιούνται "
+"για τη διοργάνωση των εκδηλώσεων στις οποίες εγγράφεστε, συμπεριλαμβανομένης"
+" της τιμολόγησης και των πληρωμών."
+
+msgid ""
+"Your data is stored securely on servers located in the European Union. All "
+"passwords are encrypted and non-recoverable. The servers are kept updated "
+"with the latest security patches, and the database containing your data is "
+"not accessible from outside the servers."
+msgstr ""
+"Τα δεδομένα σας αποθηκεύονται με ασφάλεια σε διακομιστές που βρίσκονται στην"
+" Ευρωπαϊκή Ένωση. Όλοι οι κωδικοί πρόσβασης είναι κρυπτογραφημένοι και δεν "
+"είναι δυνατή η ανάκτησή τους. Οι διακομιστές ενημερώνονται συνεχώς με τις "
+"πιο πρόσφατες ενημερώσεις ασφαλείας, ενώ η βάση δεδομένων που περιέχει τα "
+"δεδομένα σας δεν είναι προσβάσιμη από έξω από τους διακομιστές."
+
+msgid ""
+"The organizers of an event can access the data of only the participants that"
+" signed up to at least one of their events, never the data of participants "
+"that never signed up to any of their events."
+msgstr ""
+"Οι διοργανωτές μιας εκδήλωσης έχουν πρόσβαση μόνο στα δεδομένα των "
+"συμμετεχόντων που έχουν εγγραφεί σε τουλάχιστον μία από τις εκδηλώσεις τους,"
+" και σε καμία περίπτωση στα δεδομένα των συμμετεχόντων που δεν έχουν "
+"εγγραφεί σε καμία από τις εκδηλώσεις τους."
+
+msgid ""
+"To run the platform we use the following service providers, which process "
+"your data on our behalf and only as needed for their service:"
+msgstr ""
+"Για τη λειτουργία της πλατφόρμας χρησιμοποιούμε τους ακόλουθους παρόχους "
+"υπηρεσιών, οι οποίοι επεξεργάζονται τα δεδομένα σας για λογαριασμό μας και "
+"μόνο στο βαθμό που απαιτείται για την παροχή των υπηρεσιών τους:"
+
+#, python-format
+msgid ""
+"When you register to the platform, you have the option to agree to receive "
+"marketing. You may always opt out at a later date, by updating the "
+"preference on <a href=\"%(profile_url)s\">your profile</a>."
+msgstr ""
+"Όταν εγγράφεστε στην πλατφόρμα, έχετε τη δυνατότητα να συναινέσετε στη λήψη "
+"διαφημιστικών μηνυμάτων. Μπορείτε πάντα να ανακαλέσετε τη συγκατάθεσή σας "
+"αργότερα, ενημερώνοντας τις προτιμήσεις σας στο <a "
+"href=\"%(profile_url)s\">προφίλ σας</a>."
+
+#, python-format
+msgid ""
+"You can manage at any moment the sharing permissions of your data on <a "
+"href=\"%(privacy_url)s\">your privacy profile page</a>."
+msgstr ""
+"Μπορείτε να διαχειριστείτε ανά πάσα στιγμή τα δικαιώματα κοινοποίησης των "
+"δεδομένων σας στη <a href=\"%(privacy_url)s\">σελίδα του προφίλ απορρήτου "
+"σας</a>."
+
+#, python-format
+msgid ""
+"For any other request, please write to <a "
+"href=\"mailto:%(email)s\">%(email)s</a>."
+msgstr ""
+"Για οποιοδήποτε άλλο αίτημα, παρακαλούμε να γράψετε στη διεύθυνση <a "
+"href=\"mailto:%(email)s\">%(email)s</a>."
+
+msgid ""
+"Cookies are text files placed on your computer. We use cookies for the sole "
+"purpose of keeping you signed in; you can set your browser not to accept "
+"cookies, but you will then not be able to sign in."
+msgstr ""
+"Τα cookies είναι αρχεία κειμένου που αποθηκεύονται στον υπολογιστή σας. "
+"Χρησιμοποιούμε cookies με μοναδικό σκοπό να διατηρούμε τη σύνδεσή σας· "
+"μπορείτε να ρυθμίσετε το πρόγραμμα περιήγησής σας ώστε να μην δέχεται "
+"cookies, αλλά σε αυτή την περίπτωση δεν θα μπορείτε να συνδεθείτε."
+
+msgid ""
+"This platform contains links to other websites. This privacy policy applies "
+"only to this platform: if you click on a link to another website, you should"
+" read its privacy policy."
+msgstr ""
+"Αυτή η πλατφόρμα περιέχει συνδέσμους προς άλλους ιστότοπους. Η παρούσα "
+"πολιτική απορρήτου ισχύει μόνο για την παρούσα πλατφόρμα: εάν κάνετε κλικ σε"
+" έναν σύνδεσμο προς έναν άλλο ιστότοπο, θα πρέπει να διαβάσετε την πολιτική "
+"απορρήτου του."
+
+#, python-format
+msgid ""
+"You have the right to lodge a complaint with a supervisory authority. The "
+"authority responsible for us is the %(name)s."
+msgstr ""
+"Έχετε το δικαίωμα να υποβάλετε καταγγελία σε εποπτική αρχή. Η αρμόδια για "
+"εμάς αρχή είναι η %(name)s."
+
+#, python-format
+msgid "This privacy policy was last updated on %(date)s."
+msgstr ""
+"Η παρούσα πολιτική απορρήτου ενημερώθηκε για τελευταία φορά στις %(date)s."

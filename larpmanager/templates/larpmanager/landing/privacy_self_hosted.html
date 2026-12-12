@@ -1,0 +1,104 @@
+{% extends "larpmanager/landing/base.html" %}
+{% load i18n %}
+{% block maintitle %}
+    {% trans "Privacy Policy" %}
+{% endblock maintitle %}
+{% block landing_eyebrow %}
+    {% trans "Privacy" %}
+{% endblock landing_eyebrow %}
+{% block landing_title %}
+    {% trans "Privacy Policy" %}
+{% endblock landing_title %}
+{% block landing_content %}
+    <div class="about-prose landing-prose" id="self_hosted_privacy">
+        <h3>{% trans "Who is responsible for your data?" %}</h3>
+        <p>{% trans "The controller responsible for the processing of your data on this platform is:" %}</p>
+        <p>{{ privacy.controller|linebreaksbr }}</p>
+        <h3>{% trans "What data do we collect?" %}</h3>
+        <p>{% blocktrans with controller=privacy.controller_name %}{{ controller }} collects the following data:{% endblocktrans %}</p>
+        <ul>
+            <li>{% trans "Email address" %}</li>
+            <li>{% trans "Name and surname" %}</li>
+            <li>{% trans "Phone contact number" %}</li>
+            <li>{% trans "Social contact information" %}</li>
+            <li>{% trans "Nationality, birth date and place" %}</li>
+            <li>{% trans "Residence address" %}</li>
+            <li>{% trans "ID numbers and documents" %}</li>
+            <li>{% trans "Preferred pronouns and gender identity" %}</li>
+            <li>{% trans "Languages spoken" %}</li>
+            <li>{% trans "Information on diet, physical or mental health" %}</li>
+            <li>{% trans "Personal photos" %}</li>
+            <li>{% trans "Historical information on event signups" %}</li>
+            <li>{% trans "Payment status on the event's tickets and additional services" %}</li>
+            <li>{% trans "Choices and preferences on event specific information and questions" %}</li>
+        </ul>
+        <h3>{% trans "How do we collect your data?" %}</h3>
+        <p>{% trans "You directly provide us with the data we collect. We collect and process data when you:" %}</p>
+        <ul>
+            <li>{% trans "Register to the platform" %}</li>
+            <li>{% trans "Sign up to a LARP event" %}</li>
+        </ul>
+        <h3>{% trans "How will we use your data?" %}</h3>
+        <p>
+            {% blocktrans %}When you confirm the registration to a LARP event on our platform, you are giving us your permission to share your data with the organizers of that event. Your data is used to organize the events you sign up to, including invoicing and payments.{% endblocktrans %}
+        </p>
+        <h3>{% trans "How do we store your data?" %}</h3>
+        <p>
+            {% blocktrans %}Your data is stored securely on servers located in the European Union. All passwords are encrypted and non-recoverable. The servers are kept updated with the latest security patches, and the database containing your data is not accessible from outside the servers.{% endblocktrans %}
+        </p>
+        <p>
+            {% blocktrans %}The organizers of an event can access the data of only the participants that signed up to at least one of their events, never the data of participants that never signed up to any of their events.{% endblocktrans %}
+        </p>
+        {% if privacy.processors %}
+            <h3>{% trans "Which service providers process your data?" %}</h3>
+            <p>
+                {% blocktrans %}To run the platform we use the following service providers, which process your data on our behalf and only as needed for their service:{% endblocktrans %}
+            </p>
+            <ul>
+                {% for processor in privacy.processors %}<li>{{ processor }}</li>{% endfor %}
+            </ul>
+        {% endif %}
+        <h3>{% trans "Marketing" %}</h3>
+        <p>
+            {% url 'profile' as profile_url %}
+            {% blocktrans %}When you register to the platform, you have the option to agree to receive marketing. You may always opt out at a later date, by updating the preference on <a href="{{ profile_url }}">your profile</a>.{% endblocktrans %}
+        </p>
+        <h3>{% trans "What are your data protection rights?" %}</h3>
+        <p>{% trans "You are entitled to the following rights:" %}</p>
+        <ul>
+            <li>{% trans "The right of access to your personal data" %}</li>
+            <li>{% trans "The right to rectification of inaccurate or incomplete data" %}</li>
+            <li>{% trans "The right to erasure of your personal data, under certain conditions" %}</li>
+            <li>{% trans "The right to restrict the processing of your personal data, under certain conditions" %}</li>
+            <li>{% trans "The right to object to the processing of your personal data, under certain conditions" %}</li>
+            <li>{% trans "The right to data portability, under certain conditions" %}</li>
+            <li>{% trans "The right to withdraw your consent at any time, with effect for the future" %}</li>
+        </ul>
+        <h3>{% trans "How can I exercise my data protection rights?" %}</h3>
+        <p>
+            {% url 'profile_privacy' as privacy_url %}
+            {% blocktrans %}You can manage at any moment the sharing permissions of your data on <a href="{{ privacy_url }}">your privacy profile page</a>.{% endblocktrans %}
+            {% if privacy.email %}
+                {% blocktrans with email=privacy.email %}For any other request, please write to <a href="mailto:{{ email }}">{{ email }}</a>.{% endblocktrans %}
+            {% endif %}
+        </p>
+        <h3>{% trans "Cookies" %}</h3>
+        <p>
+            {% blocktrans %}Cookies are text files placed on your computer. We use cookies for the sole purpose of keeping you signed in; you can set your browser not to accept cookies, but you will then not be able to sign in.{% endblocktrans %}
+        </p>
+        <h3>{% trans "Privacy policies of other websites" %}</h3>
+        <p>
+            {% blocktrans %}This platform contains links to other websites. This privacy policy applies only to this platform: if you click on a link to another website, you should read its privacy policy.{% endblocktrans %}
+        </p>
+        {% if privacy.authority_name %}
+            <h3>{% trans "How to contact the appropriate authority" %}</h3>
+            <p>
+                {% blocktrans with name=privacy.authority_name %}You have the right to lodge a complaint with a supervisory authority. The authority responsible for us is the {{ name }}.{% endblocktrans %}
+                {% if privacy.authority_url %}<a href="{{ privacy.authority_url }}">{{ privacy.authority_url }}</a>{% endif %}
+            </p>
+        {% endif %}
+        {% if privacy.updated %}
+            <p>{% blocktrans with date=privacy.updated %}This privacy policy was last updated on {{ date }}.{% endblocktrans %}</p>
+        {% endif %}
+    </div>
+{% endblock landing_content %}

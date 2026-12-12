@@ -15037,3 +15037,213 @@ msgstr ""
 
 msgid "Your gifted registration has been redeemed!"
 msgstr ""
+
+msgid "Register a new organization"
+msgstr ""
+
+msgid "Imprint"
+msgstr ""
+
+msgid "Powered by"
+msgstr ""
+
+msgid "Thanks!"
+msgstr ""
+
+msgid "Thank you for getting in touch with us, we'll contact you very soon!"
+msgstr ""
+
+msgid "Choose your organization to see its events and register."
+msgstr ""
+
+msgid "No organization yet."
+msgstr ""
+
+msgid "Who is responsible for your data?"
+msgstr ""
+
+msgid ""
+"The controller responsible for the processing of your data on this platform "
+"is:"
+msgstr ""
+
+msgid "What data do we collect?"
+msgstr ""
+
+msgid "Name and surname"
+msgstr ""
+
+msgid "Phone contact number"
+msgstr ""
+
+msgid "Social contact information"
+msgstr ""
+
+msgid "Nationality, birth date and place"
+msgstr ""
+
+msgid "ID numbers and documents"
+msgstr ""
+
+msgid "Preferred pronouns and gender identity"
+msgstr ""
+
+msgid "Languages spoken"
+msgstr ""
+
+msgid "Information on diet, physical or mental health"
+msgstr ""
+
+msgid "Personal photos"
+msgstr ""
+
+msgid "Historical information on event signups"
+msgstr ""
+
+msgid "Payment status on the event's tickets and additional services"
+msgstr ""
+
+msgid "Choices and preferences on event specific information and questions"
+msgstr ""
+
+msgid "How do we collect your data?"
+msgstr ""
+
+msgid ""
+"You directly provide us with the data we collect. We collect and process "
+"data when you:"
+msgstr ""
+
+msgid "Register to the platform"
+msgstr ""
+
+msgid "Sign up to a LARP event"
+msgstr ""
+
+msgid "How will we use your data?"
+msgstr ""
+
+msgid "How do we store your data?"
+msgstr ""
+
+msgid "Which service providers process your data?"
+msgstr ""
+
+msgid "Marketing"
+msgstr ""
+
+msgid "What are your data protection rights?"
+msgstr ""
+
+msgid "You are entitled to the following rights:"
+msgstr ""
+
+msgid "The right of access to your personal data"
+msgstr ""
+
+msgid "The right to rectification of inaccurate or incomplete data"
+msgstr ""
+
+msgid "The right to erasure of your personal data, under certain conditions"
+msgstr ""
+
+msgid ""
+"The right to restrict the processing of your personal data, under certain "
+"conditions"
+msgstr ""
+
+msgid ""
+"The right to object to the processing of your personal data, under certain "
+"conditions"
+msgstr ""
+
+msgid "The right to data portability, under certain conditions"
+msgstr ""
+
+msgid ""
+"The right to withdraw your consent at any time, with effect for the future"
+msgstr ""
+
+msgid "How can I exercise my data protection rights?"
+msgstr ""
+
+msgid "Cookies"
+msgstr ""
+
+msgid "Privacy policies of other websites"
+msgstr ""
+
+msgid "How to contact the appropriate authority"
+msgstr ""
+
+#, python-format
+msgid "%(controller)s collects the following data:"
+msgstr "%(controller)s collects the following data:"
+
+msgid ""
+"When you confirm the registration to a LARP event on our platform, you are "
+"giving us your permission to share your data with the organizers of that "
+"event. Your data is used to organize the events you sign up to, including "
+"invoicing and payments."
+msgstr ""
+
+msgid ""
+"Your data is stored securely on servers located in the European Union. All "
+"passwords are encrypted and non-recoverable. The servers are kept updated "
+"with the latest security patches, and the database containing your data is "
+"not accessible from outside the servers."
+msgstr ""
+
+msgid ""
+"The organizers of an event can access the data of only the participants that "
+"signed up to at least one of their events, never the data of participants "
+"that never signed up to any of their events."
+msgstr ""
+
+msgid ""
+"To run the platform we use the following service providers, which process "
+"your data on our behalf and only as needed for their service:"
+msgstr ""
+
+#, python-format
+msgid ""
+"When you register to the platform, you have the option to agree to receive "
+"marketing. You may always opt out at a later date, by updating the "
+"preference on <a href=\"%(profile_url)s\">your profile</a>."
+msgstr ""
+
+#, python-format
+msgid ""
+"You can manage at any moment the sharing permissions of your data on <a "
+"href=\"%(privacy_url)s\">your privacy profile page</a>."
+msgstr ""
+
+#, python-format
+msgid ""
+"For any other request, please write to <a href=\"mailto:"
+"%(email)s\">%(email)s</a>."
+msgstr ""
+"For any other request, please write to <a href=\"mailto:"
+"%(email)s\">%(email)s</a>."
+
+msgid ""
+"Cookies are text files placed on your computer. We use cookies for the sole "
+"purpose of keeping you signed in; you can set your browser not to accept "
+"cookies, but you will then not be able to sign in."
+msgstr ""
+
+msgid ""
+"This platform contains links to other websites. This privacy policy applies "
+"only to this platform: if you click on a link to another website, you should "
+"read its privacy policy."
+msgstr ""
+
+#, python-format
+msgid ""
+"You have the right to lodge a complaint with a supervisory authority. The "
+"authority responsible for us is the %(name)s."
+msgstr ""
+
+#, python-format
+msgid "This privacy policy was last updated on %(date)s."
+msgstr ""

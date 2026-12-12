@@ -17080,3 +17080,257 @@ msgstr ""
 "love at du ikke vil støte på dem i løpet av arrangementet, men vi vil sørge "
 "for at de ikke er en del av hoved-Questene dine). La feltet stå tomt hvis du"
 " ikke har noe å rapportere!"
+
+msgid "Register a new organization"
+msgstr "Registrer en ny organisasjon"
+
+msgid "Imprint"
+msgstr "Impressum"
+
+msgid "Powered by"
+msgstr "Drevet av"
+
+msgid "Thanks!"
+msgstr "Takk!"
+
+msgid "Thank you for getting in touch with us, we'll contact you very soon!"
+msgstr ""
+"Takk for at du tok kontakt med oss. Vi tar kontakt med deg veldig snart!"
+
+msgid "Choose your organization to see its events and register."
+msgstr "Velg din organisasjon for å se arrangementene og melde deg på."
+
+msgid "No organization yet."
+msgstr "Ingen organisasjon ennå."
+
+msgid "Who is responsible for your data?"
+msgstr "Hvem er ansvarlig for opplysningene dine?"
+
+msgid ""
+"The controller responsible for the processing of your data on this platform "
+"is:"
+msgstr ""
+"Den behandlingsansvarlige for behandlingen av dine opplysninger på denne "
+"plattformen er:"
+
+msgid "What data do we collect?"
+msgstr "Hvilke opplysninger samler vi inn?"
+
+msgid "Name and surname"
+msgstr "Fornavn og etternavn"
+
+msgid "Phone contact number"
+msgstr "Telefonnummer"
+
+msgid "Social contact information"
+msgstr "Kontaktopplysninger på sosiale medier"
+
+msgid "Nationality, birth date and place"
+msgstr "Nasjonalitet, fødselsdato og fødested"
+
+msgid "ID numbers and documents"
+msgstr "ID-nummer og dokumenter"
+
+msgid "Preferred pronouns and gender identity"
+msgstr "Foretrukne pronomen og kjønnsidentitet"
+
+msgid "Languages spoken"
+msgstr "Språk som snakkes"
+
+msgid "Information on diet, physical or mental health"
+msgstr "Informasjon om kosthold, fysisk eller psykisk helse"
+
+msgid "Personal photos"
+msgstr "Personlige bilder"
+
+msgid "Historical information on event signups"
+msgstr "Historisk informasjon om påmeldinger til arrangementer"
+
+msgid "Payment status on the event's tickets and additional services"
+msgstr "Betalingsstatus for billetter og tilleggstjenester til arrangementet"
+
+msgid "Choices and preferences on event specific information and questions"
+msgstr ""
+"Valg og preferanser knyttet til informasjon og spørsmål om bestemte "
+"arrangementer"
+
+msgid "How do we collect your data?"
+msgstr "Hvordan samler vi inn opplysningene dine?"
+
+msgid ""
+"You directly provide us with the data we collect. We collect and process "
+"data when you:"
+msgstr ""
+"Du gir oss selv opplysningene vi samler inn. Vi samler inn og behandler "
+"opplysninger når du:"
+
+msgid "Register to the platform"
+msgstr "Registrer deg på plattformen"
+
+msgid "Sign up to a LARP event"
+msgstr "Meld deg på et LARP-arrangement"
+
+msgid "How will we use your data?"
+msgstr "Hvordan vil vi bruke opplysningene dine?"
+
+msgid "How do we store your data?"
+msgstr "Hvordan lagrer vi opplysningene dine?"
+
+msgid "Which service providers process your data?"
+msgstr "Hvilke tjenesteleverandører behandler opplysningene dine?"
+
+msgid "Marketing"
+msgstr "Markedsføring"
+
+msgid "What are your data protection rights?"
+msgstr "Hvilke rettigheter har du når det gjelder personvern?"
+
+msgid "You are entitled to the following rights:"
+msgstr "Du har følgende rettigheter:"
+
+msgid "The right of access to your personal data"
+msgstr "Retten til innsyn i dine personopplysninger"
+
+msgid "The right to rectification of inaccurate or incomplete data"
+msgstr "Retten til å få rettet uriktige eller ufullstendige opplysninger"
+
+msgid "The right to erasure of your personal data, under certain conditions"
+msgstr ""
+"Retten til å få slettet dine personopplysninger, under visse forutsetninger"
+
+msgid ""
+"The right to restrict the processing of your personal data, under certain "
+"conditions"
+msgstr ""
+"Retten til å begrense behandlingen av dine personopplysninger, under visse "
+"forutsetninger"
+
+msgid ""
+"The right to object to the processing of your personal data, under certain "
+"conditions"
+msgstr ""
+"Retten til å gjøre innsigelse mot behandlingen av dine personopplysninger, "
+"under visse forutsetninger"
+
+msgid "The right to data portability, under certain conditions"
+msgstr "Retten til dataportabilitet, under visse forutsetninger"
+
+msgid ""
+"The right to withdraw your consent at any time, with effect for the future"
+msgstr ""
+"Retten til å trekke tilbake ditt samtykke når som helst, med virkning for "
+"fremtiden"
+
+msgid "How can I exercise my data protection rights?"
+msgstr "Hvordan kan jeg utøve mine rettigheter knyttet til personvern?"
+
+msgid "Cookies"
+msgstr "Informasjonskapsler"
+
+msgid "Privacy policies of other websites"
+msgstr "Personvernregler for andre nettsteder"
+
+msgid "How to contact the appropriate authority"
+msgstr "Hvordan ta kontakt med den aktuelle myndigheten"
+
+#, python-format
+msgid "%(controller)s collects the following data:"
+msgstr "%(controller)s collects the following data:"
+
+msgid ""
+"When you confirm the registration to a LARP event on our platform, you are "
+"giving us your permission to share your data with the organizers of that "
+"event. Your data is used to organize the events you sign up to, including "
+"invoicing and payments."
+msgstr ""
+"Når du bekrefter påmeldingen til et LARP-arrangement på vår plattform, gir "
+"du oss tillatelse til å dele opplysningene dine med arrangørene av det "
+"aktuelle arrangementet. Opplysningene dine brukes til å organisere "
+"arrangementene du melder deg på, herunder fakturering og betaling."
+
+msgid ""
+"Your data is stored securely on servers located in the European Union. All "
+"passwords are encrypted and non-recoverable. The servers are kept updated "
+"with the latest security patches, and the database containing your data is "
+"not accessible from outside the servers."
+msgstr ""
+"Opplysningene dine lagres sikkert på servere som befinner seg i Den "
+"europeiske unionen. Alle passord er kryptert og kan ikke gjenopprettes. "
+"Serverne holdes oppdatert med de nyeste sikkerhetsoppdateringene, og "
+"databasen som inneholder opplysningene dine er ikke tilgjengelig utenfor "
+"serverne."
+
+msgid ""
+"The organizers of an event can access the data of only the participants that"
+" signed up to at least one of their events, never the data of participants "
+"that never signed up to any of their events."
+msgstr ""
+"Arrangørene av et arrangement har kun tilgang til opplysningene om de "
+"deltakerne som har meldt seg på minst ett av deres arrangementer, og aldri "
+"til opplysningene om deltakere som aldri har meldt seg på noen av deres "
+"arrangementer."
+
+msgid ""
+"To run the platform we use the following service providers, which process "
+"your data on our behalf and only as needed for their service:"
+msgstr ""
+"For å drive plattformen benytter vi følgende tjenesteleverandører, som "
+"behandler opplysningene dine på våre vegne og kun i den grad det er "
+"nødvendig for å levere tjenesten deres:"
+
+#, python-format
+msgid ""
+"When you register to the platform, you have the option to agree to receive "
+"marketing. You may always opt out at a later date, by updating the "
+"preference on <a href=\"%(profile_url)s\">your profile</a>."
+msgstr ""
+"Når du registrerer deg på plattformen, har du muligheten til å samtykke til "
+"å motta markedsføring. Du kan når som helst melde deg av senere ved å "
+"oppdatere innstillingene på <a href=\"%(profile_url)s\">profilen din</a>."
+
+#, python-format
+msgid ""
+"You can manage at any moment the sharing permissions of your data on <a "
+"href=\"%(privacy_url)s\">your privacy profile page</a>."
+msgstr ""
+"Du kan når som helst administrere delingsrettighetene for dataene dine på <a"
+" href=\"%(privacy_url)s\">siden for personverninnstillinger</a>."
+
+#, python-format
+msgid ""
+"For any other request, please write to <a "
+"href=\"mailto:%(email)s\">%(email)s</a>."
+msgstr ""
+"For andre henvendelser kan du skrive til <a "
+"href=\"mailto:%(email)s\">%(email)s</a>."
+
+msgid ""
+"Cookies are text files placed on your computer. We use cookies for the sole "
+"purpose of keeping you signed in; you can set your browser not to accept "
+"cookies, but you will then not be able to sign in."
+msgstr ""
+"Informasjonskapsler er tekstfiler som lagres på datamaskinen din. Vi bruker "
+"informasjonskapsler utelukkende for å holde deg innlogget; du kan stille inn"
+" nettleseren din slik at den ikke godtar informasjonskapsler, men da vil du "
+"ikke kunne logge inn."
+
+msgid ""
+"This platform contains links to other websites. This privacy policy applies "
+"only to this platform: if you click on a link to another website, you should"
+" read its privacy policy."
+msgstr ""
+"Denne plattformen inneholder lenker til andre nettsteder. Denne "
+"personvernerklæringen gjelder kun for denne plattformen: hvis du klikker på "
+"en lenke til et annet nettsted, bør du lese personvernerklæringen der."
+
+#, python-format
+msgid ""
+"You have the right to lodge a complaint with a supervisory authority. The "
+"authority responsible for us is the %(name)s."
+msgstr ""
+"Du har rett til å inngi en klage til en tilsynsmyndighet. Den myndigheten "
+"som har ansvaret for oss, er %(name)s."
+
+#, python-format
+msgid "This privacy policy was last updated on %(date)s."
+msgstr "Denne personvernerklæringen ble sist oppdatert %(date)s."
