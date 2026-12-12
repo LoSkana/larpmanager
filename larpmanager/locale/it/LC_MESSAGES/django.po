@@ -17376,3 +17376,9 @@ msgstr ""
 "argomenti scatenanti ('linee e veli', non possiamo promettere che non li "
 "incontrerai durante l'evento, ma faremo in modo che non facciano parte delle"
 " tue Quest principali). Lascia vuoto se non hai cose da segnalare!"
+
+msgid "Open in new tab"
+msgstr "Apri in una nuova scheda"
+
+msgid "If checked, the link opens in a new browser tab"
+msgstr "Se selezionato, il link si apre in una nuova scheda del browser"

@@ -404,7 +404,8 @@
       <li><strong>Name:</strong> the name that will appear on the navigation bar;</li>
       <li><strong>Tooltip:</strong> the text that will appear as the user hovers on the button;</li>
       <li><strong>Link:</strong> the link where the button will redirect the user once pressed;</li>
-      <li><strong>Icon:</strong> the icon that is shown on the menu.</li>
+      <li><strong>Icon:</strong> the icon that is shown on the menu;</li>
+      <li><strong>Open in new tab:</strong> if checked, the link opens in a new browser tab instead of the current one.</li>
       </ul>
       <p>Here's an example:</p>
       <p><img src="/static/tutorials/080_event-appearance_04.webp" alt="Navigation button in the event menu" width="271" height="200"></p>

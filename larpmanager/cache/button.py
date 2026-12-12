@@ -29,16 +29,16 @@ def event_button_key(event_id: int) -> str:
     return f"event_button_{event_id}"
 
 
-def update_event_button(event_id: int) -> list[tuple[str, str, str, str]]:
+def update_event_button(event_id: int) -> list[tuple[str, str, str, str, bool]]:
     """Update event button cache from database."""
     return [
-        (button.name, button.tooltip, button.link, button.icon)
+        (button.name, button.tooltip, button.link, button.icon, button.new_tab)
         for button in EventButton.objects.filter(event_id=event_id).order_by("order")
         if button.link.startswith(("http://", "https://"))
     ]
 
 
-def get_event_button_cache(event_id: int) -> list[tuple[str, str, str, str]]:
+def get_event_button_cache(event_id: int) -> list[tuple[str, str, str, str, bool]]:
     """Get cached event buttons, updating if needed.
 
     Retrieves event buttons from cache. If not found in cache,
@@ -48,7 +48,7 @@ def get_event_button_cache(event_id: int) -> list[tuple[str, str, str, str]]:
         event_id: Event ID to get buttons for.
 
     Returns:
-        List of (name, tooltip, link, icon) tuples for event buttons.
+        List of (name, tooltip, link, icon, new_tab) tuples for event buttons.
 
     """
     # Check if buttons are already cached for this event
