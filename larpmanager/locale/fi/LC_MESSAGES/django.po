@@ -359,6 +359,9 @@ msgstr "Tapahtuma"
 msgid "Field"
 msgstr "Kenttä"
 
+msgid "Flags"
+msgstr "Liput"
+
 msgctxt "event"
 msgid "Genre"
 msgstr "Genre"
@@ -934,6 +937,9 @@ msgstr "Yksityiskohdat"
 
 msgid "Display"
 msgstr "Näyttö"
+
+msgid "Diverse"
+msgstr "Diversi"
 
 msgid "Element"
 msgstr "Elementti"
@@ -2538,6 +2544,9 @@ msgstr "Tapahtumasi"
 msgid "collections"
 msgstr "keräykset"
 
+msgid "unsubscribe"
+msgstr "peruuta tilaus"
+
 msgid "A4 landscape"
 msgstr "A4 vaaka"
 
@@ -2627,6 +2636,9 @@ msgstr "Lomake-osio"
 
 msgid "Full payment"
 msgstr "Koko maksu"
+
+msgid "Guild invite"
+msgstr "Killan kutsu"
 
 #, python-format
 msgid "Hi %(name)s,"
@@ -3600,6 +3612,9 @@ msgstr "Monirivinen teksti"
 msgid "Multiple choice"
 msgstr "Monivalinta"
 
+msgid "No gender entry"
+msgstr "Ei sukupuolimerkintää"
+
 msgid "Non-residential"
 msgstr "Ei-majoituksellinen"
 
@@ -4351,6 +4366,9 @@ msgstr "Lipun nimi"
 msgid "Total collection:"
 msgstr "Kokonaiskeräys:"
 
+msgid "Unknown character"
+msgstr "Tuntematon merkki"
+
 msgid "Your character is"
 msgstr "Hahmosi on"
 
@@ -4543,6 +4561,9 @@ msgstr "Ilmoittautumissähköposti"
 
 msgid "Registrations open"
 msgstr "Ilmoittautuminen avoinna"
+
+msgid "Removed from guild"
+msgstr "Poistettu kilta"
 
 msgid "Request submitted:"
 msgstr "Jätetty pyyntö:"

@@ -58,6 +58,8 @@ class GenderChoices(models.TextChoices):
 
     MALE = "m", _("Male")
     FEMALE = "f", _("Female")
+    DIVERSE = "d", _("Diverse")
+    UNSPECIFIED = "x", _("No gender entry")
 
 
 class FirstAidChoices(models.TextChoices):
