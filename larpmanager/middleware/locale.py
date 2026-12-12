@@ -74,8 +74,8 @@ class LocaleAdvMiddleware:
                     if browser_language == language_code:
                         is_language_supported = True
                         break
-                # Default to English if detected language is not supported
-                selected_language = "en" if not is_language_supported else browser_language
+                # Default to the installation language if detected language is not supported
+                selected_language = browser_language if is_language_supported else conf_settings.LANGUAGE_CODE
         else:
             # For anonymous users, rely on browser language detection
             selected_language = translation.get_language_from_request(request)
