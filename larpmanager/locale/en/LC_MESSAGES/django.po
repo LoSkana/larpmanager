@@ -97,6 +97,9 @@ msgstr ""
 msgid "Free donation"
 msgstr ""
 
+msgid "Available"
+msgstr ""
+
 msgid "Registrations on external link"
 msgstr ""
 
@@ -997,9 +1000,6 @@ msgid "You have exceeded the maximum number of selectable options"
 msgstr ""
 
 msgid "You have exceeded the maximum text length"
-msgstr ""
-
-msgid "Available"
 msgstr ""
 
 msgid "Option no longer available"
@@ -5094,6 +5094,20 @@ msgid "Male"
 msgstr ""
 
 msgid "Female"
+msgstr ""
+
+msgid "Diverse"
+msgstr ""
+
+msgctxt "legal gender"
+msgid "Inter"
+msgstr ""
+
+msgctxt "legal gender"
+msgid "Open"
+msgstr ""
+
+msgid "No gender entry"
 msgstr ""
 
 msgid "Yes"
@@ -12947,6 +12961,9 @@ msgstr ""
 msgid "No elements are currently available"
 msgstr ""
 
+msgid "Unknown character"
+msgstr ""
+
 msgid "Hidden character"
 msgstr ""
 
@@ -13617,6 +13634,9 @@ msgstr ""
 msgid "Plot Roles"
 msgstr ""
 
+msgid "unsubscribe"
+msgstr ""
+
 #, python-format
 msgid ""
 "If you are not interested in further communications from us, please %(link)s."
@@ -14243,6 +14263,9 @@ msgid "Symbols for date of birth do not match (check exact date)"
 msgstr ""
 
 msgid "Place of birth not included in the ISTAT list"
+msgstr ""
+
+msgid "Flags"
 msgstr ""
 
 msgid "Registration completed successfully!"
@@ -14890,6 +14913,9 @@ msgstr ""
 msgid "This character is already a member or has a pending invite"
 msgstr ""
 
+msgid "Guild invite"
+msgstr ""
+
 #, python-format
 msgid ""
 "You have been invited to join the guild %(guild)s with your character "
@@ -14930,6 +14956,9 @@ msgid "Invite declined"
 msgstr ""
 
 msgid "Cannot kick the last admin of the guild"
+msgstr ""
+
+msgid "Removed from guild"
 msgstr ""
 
 #, python-format
@@ -15165,25 +15194,4 @@ msgid "You cannot redeem a membership, you are already a member!"
 msgstr ""
 
 msgid "Your gifted registration has been redeemed!"
-msgstr ""
-
-msgid "Diverse"
-msgstr ""
-
-msgid "No gender entry"
-msgstr ""
-
-msgid "Unknown character"
-msgstr ""
-
-msgid "unsubscribe"
-msgstr ""
-
-msgid "Flags"
-msgstr ""
-
-msgid "Guild invite"
-msgstr ""
-
-msgid "Removed from guild"
 msgstr ""

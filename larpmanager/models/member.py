@@ -32,7 +32,7 @@ from django.db.models.constraints import UniqueConstraint
 from django.http import Http404
 from django.utils import timezone
 from django.utils.text import slugify
-from django.utils.translation import gettext_lazy as _
+from django.utils.translation import gettext_lazy as _, pgettext_lazy
 from imagekit.models import ImageSpecField
 from phonenumber_field.modelfields import PhoneNumberField
 from pilkit.processors import ResizeToFill
@@ -59,7 +59,45 @@ class GenderChoices(models.TextChoices):
     MALE = "m", _("Male")
     FEMALE = "f", _("Female")
     DIVERSE = "d", _("Diverse")
+    INTER = "i", pgettext_lazy("legal gender", "Inter")
+    OPEN = "u", pgettext_lazy("legal gender", "Open")
     UNSPECIFIED = "x", _("No gender entry")
+
+
+# Legal genders a country registers on official documents, by lowercase ISO 3166 code:
+# Austria (decree of the interior ministry, 2020): diverse, inter, open or no entry besides male and female;
+# Germany (Personenstandsgesetz, § 22 (3)): diverse or no entry besides male and female;
+# Italy and Switzerland: only male and female
+LEGAL_GENDERS_BY_COUNTRY = {
+    "at": [
+        GenderChoices.MALE,
+        GenderChoices.FEMALE,
+        GenderChoices.DIVERSE,
+        GenderChoices.INTER,
+        GenderChoices.OPEN,
+        GenderChoices.UNSPECIFIED,
+    ],
+    "ch": [GenderChoices.MALE, GenderChoices.FEMALE],
+    "de": [GenderChoices.MALE, GenderChoices.FEMALE, GenderChoices.DIVERSE, GenderChoices.UNSPECIFIED],
+    "it": [GenderChoices.MALE, GenderChoices.FEMALE],
+}
+
+# Legal genders of the countries not listed above
+DEFAULT_LEGAL_GENDERS = [GenderChoices.MALE, GenderChoices.FEMALE]
+
+
+def get_legal_genders(nationality: str | None) -> list[GenderChoices]:
+    """Return the legal genders registered on the official documents of a country (ISO 3166 code, any case)."""
+    return LEGAL_GENDERS_BY_COUNTRY.get((nationality or "").lower(), DEFAULT_LEGAL_GENDERS)
+
+
+def get_legal_genders_map() -> dict[str, list[str]]:
+    """Return the legal gender values of each listed country, and of the others under the empty key."""
+    genders_map = {
+        country: [str(gender) for gender in genders] for country, genders in LEGAL_GENDERS_BY_COUNTRY.items()
+    }
+    genders_map[""] = [str(gender) for gender in DEFAULT_LEGAL_GENDERS]
+    return genders_map
 
 
 class FirstAidChoices(models.TextChoices):

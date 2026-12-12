@@ -16,6 +16,6 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='member',
             name='gender',
-            field=models.CharField(choices=[('m', 'Male'), ('f', 'Female'), ('d', 'Diverse'), ('x', 'No gender entry')], default=None, help_text='Enter your legal gender as it appears on official documents. It will only be used for internal bureaucratic purposes, and will NEVER be displayed to other participants.', max_length=1, null=True, verbose_name='Legal Gender'),
+            field=models.CharField(choices=[('m', 'Male'), ('f', 'Female'), ('d', 'Diverse'), ('i', 'Inter'), ('u', 'Open'), ('x', 'No gender entry')], default=None, help_text='Enter your legal gender as it appears on official documents. It will only be used for internal bureaucratic purposes, and will NEVER be displayed to other participants.', max_length=1, null=True, verbose_name='Legal Gender'),
         ),
     ]
