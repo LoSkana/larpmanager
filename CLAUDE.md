@@ -184,7 +184,7 @@ The public tutorials (`/tutorials/`) are defined in `larpmanager/fixtures/tutori
 The public guides (`/guides/`) are defined in `larpmanager/fixtures/guide.yaml` (loaded by `import_features` on deploy, matched by `slug`) and each embeds a video recorded by a Playwright storyboard in `larpmanager/tests/playwright/guide_videos/<name>_storyboard.py`.
 - **If a branch changes a behaviour shown in a guide** (a page, a label, a button, a form field, a flow or a default listed below), in the same branch: update the storyboard so it still runs, update the steps of the guide `text` in `guide.yaml`, and state in the PR which guide videos need re-recording (with the `create-larpmanager-guide-video` skill). After the new upload, set the new YouTube `video_id` in `guide.yaml`.
 - Never rename a guide `slug`: it is the public URL `/guide/<slug>/`, linked by other guides.
-- Keep one `<h4>Step N</h4>` per `step()` of the storyboard.
+- Keep one `<h2>Step N</h2>` per `step()` of the storyboard (h2: the page h1 is the guide title).
 
 | Guide slug | Storyboard | Documented behaviour |
 |---|---|---|

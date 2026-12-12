@@ -3913,6 +3913,9 @@ msgstr "Privat melding:"
 msgid "Promote to admin"
 msgstr "Oppgrader til administrator"
 
+msgid "Publication date"
+msgstr "Publiseringsdato"
+
 msgid "Realized revenue"
 msgstr "Realiserte inntekter"
 
@@ -5373,9 +5376,6 @@ msgstr "Lodd som allerede er trukket:"
 msgid "Track event milestones"
 msgstr "Spor milepæler i arrangementet"
 
-msgid "Try it now with a demo"
-msgstr "Prøv det nå med en demo"
-
 msgid "give them this address"
 msgstr "gi dem denne adressen"
 
@@ -5570,7 +5570,7 @@ msgid "Create another character"
 msgstr "Opprett en annen karakter"
 
 msgid "Create your organization"
-msgstr "Opprett din organisasjon"
+msgstr "Opprett organisasjonen din"
 
 msgid "Debrief not yet compiled"
 msgstr "Debrief ennå ikke samlet"
@@ -8047,9 +8047,6 @@ msgstr "Korte guider som hjelper deg å sette opp arrangementene dine"
 msgid "Showing _START_ to _END_ of _TOTAL_ entries"
 msgstr "Viser _START_ til _END_ av _TOTAL_ oppføringer"
 
-msgid "Skip the demo, create your own organization"
-msgstr "Hopp over demoen, opprett din egen organisasjon"
-
 msgid "Tax identification code of the association."
 msgstr "Foreningens skatteidentifikasjonskode."
 
@@ -8755,6 +8752,9 @@ msgstr "Du kan nå gjennomgå e-postlister for nyhetsbrev."
 
 msgid "You can now set the external mail server settings"
 msgstr "Du kan nå angi innstillingene for ekstern e-postserver"
+
+msgid "A future date keeps the post hidden until that day"
+msgstr "En fremtidig dato holder innlegget skjult til den dagen"
 
 msgid "Browse all financial movements for a selected year"
 msgstr "Vis alle økonomiske transaksjoner for et valgt år"
@@ -9472,6 +9472,9 @@ msgstr "Innbetalte penger blir refundert til deltakerne som kreditter"
 
 msgid "Option name, displayed within the question (keep it short)"
 msgstr "Alternativets navn, vises i spørsmålet (hold det kort)"
+
+msgid "Ready to set up your own games? Your organization is free."
+msgstr "Klar til å sette opp dine egne spill? Organisasjonen din er gratis."
 
 msgid "Reduce the sidebar to gain more space, or enlarge it again"
 msgstr "Reduser sidepanelet for å få mer plass, eller gjør det større igjen"
@@ -15612,14 +15615,6 @@ msgid ""
 msgstr ""
 "Angi hvilke personopplysningsfelt som skal samles inn ved registrering, og "
 "merk hvert felt som obligatorisk, valgfritt eller utelatt"
-
-msgid ""
-"Explore our interactive demos to see specific features in action. Get your "
-"hands dirty and break things! No signup required."
-msgstr ""
-"Utforsk våre interaktive demoer for å se hvordan de ulike funksjonene "
-"fungerer i praksis. Prøv deg frem og prøv å ødelegge ting! Ingen påmelding "
-"nødvendig."
 
 msgid ""
 "Manage association memberships: review applicants, approve or reject "

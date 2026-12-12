@@ -17,6 +17,7 @@
 # commercial@larpmanager.com
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
+from datetime import date
 from io import StringIO
 from typing import Any
 
@@ -29,7 +30,7 @@ from django.views.decorators.cache import cache_page
 from larpmanager.cache.association import get_cache_association
 from larpmanager.models.association import Association
 from larpmanager.models.event import DevelopStatus, Run
-from larpmanager.models.larpmanager import LarpManagerBlog, LarpManagerGuide
+from larpmanager.models.larpmanager import LarpManagerBlog, LarpManagerGuide, LarpManagerTutorial
 
 
 @cache_page(60 * 60)
@@ -47,11 +48,11 @@ def manual_sitemap_view(request: HttpRequest) -> HttpResponse:
         return HttpResponse(stream.getvalue(), content_type="application/xml")
 
 
-def _render_sitemap(urls: list[str]) -> StringIO:
-    """Generate XML sitemap from a list of URLs.
+def _render_sitemap(urls: list[str | tuple[str, date | None]]) -> StringIO:
+    """Generate XML sitemap from a list of URLs, each optionally paired with its last modification date.
 
     Args:
-        urls: List of URL strings to include in the sitemap
+        urls: List of URL strings, or of (URL, last modification date) tuples
 
     Returns:
         StringIO object containing the generated XML sitemap
@@ -66,11 +67,16 @@ def _render_sitemap(urls: list[str]) -> StringIO:
     xml_generator.startElement("urlset", {"xmlns": "http://www.sitemaps.org/schemas/sitemap/0.9"})
 
     # Generate URL entries for each location
-    for location_url in urls:
+    for entry in urls:
+        location_url, last_modified = entry if isinstance(entry, tuple) else (entry, None)
         xml_generator.startElement("url", {})
         xml_generator.startElement("loc", {})
         xml_generator.characters(location_url)
         xml_generator.endElement("loc")
+        if last_modified:
+            xml_generator.startElement("lastmod", {})
+            xml_generator.characters(last_modified.isoformat())
+            xml_generator.endElement("lastmod")
         xml_generator.endElement("url")
 
     # Close root element and document
@@ -132,27 +138,46 @@ def _organization_sitemap(association_id: Any) -> list[str]:
     return urls
 
 
-def larpmanager_sitemap() -> list[str]:
+def larpmanager_sitemap() -> list[str | tuple[str, date | None]]:
     """Generate sitemap URLs for LarpManager website.
 
     Returns:
-        List of complete URLs for static pages, guides, and blog posts.
+        List of complete URLs for static pages, guides, tutorials and blog posts,
+        with their last modification date when known.
 
     """
-    # LLM context files
-    urls = ["https://larpmanager.com/llms.txt", "https://larpmanager.com/llms-full.txt"]
+    base_url = "https://larpmanager.com"
 
     # Static pages
-    urls.extend([f"https://larpmanager.com/{page_path}/" for page_path in ["", "usage", "about-us"]])
+    urls: list[str | tuple[str, date | None]] = [
+        f"{base_url}/{page_path}"
+        for page_path in ["", "pricing/", "about-us/", "guides/", "tutorials/", "concepts/", "discover/"]
+    ]
+    if LarpManagerBlog.visible().exists():
+        urls.append(f"{base_url}/blog/")
 
     # Guide posts
     urls.extend(
-        [f"https://larpmanager.com/guide/{guide.slug}/" for guide in LarpManagerGuide.objects.filter(published=True)]
+        [
+            (f"{base_url}/guide/{guide.slug}/", guide.updated.date())
+            for guide in LarpManagerGuide.objects.filter(published=True).order_by("number")
+        ]
+    )
+
+    # Tutorials
+    urls.extend(
+        [
+            (f"{base_url}/tutorials/{tutorial.slug}/", tutorial.updated.date())
+            for tutorial in LarpManagerTutorial.objects.exclude(slug="").order_by("order")
+        ]
     )
 
     # Blog posts
     urls.extend(
-        [f"https://larpmanager.com/blog/{blog.slug}/" for blog in LarpManagerBlog.objects.filter(published=True)]
+        [
+            (f"{base_url}/blog/{blog.slug}/", max(blog.publication_date, blog.updated.date()))
+            for blog in LarpManagerBlog.visible().order_by("-publication_date")
+        ]
     )
 
     return urls

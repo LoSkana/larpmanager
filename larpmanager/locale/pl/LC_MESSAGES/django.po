@@ -3913,6 +3913,9 @@ msgstr "Prywatna wiadomość:"
 msgid "Promote to admin"
 msgstr "Awansuj na administratora"
 
+msgid "Publication date"
+msgstr "Data publikacji"
+
 msgid "Realized revenue"
 msgstr "Zrealizowane przychody"
 
@@ -5373,9 +5376,6 @@ msgstr "Losy, które już wylosowano:"
 msgid "Track event milestones"
 msgstr "Śledź kamienie milowe wydarzenia"
 
-msgid "Try it now with a demo"
-msgstr "Wypróbuj to już teraz w wersji demo"
-
 msgid "give them this address"
 msgstr "podaj im ten adres"
 
@@ -5570,7 +5570,7 @@ msgid "Create another character"
 msgstr "Utwórz kolejną postać"
 
 msgid "Create your organization"
-msgstr "Załóż swoją organizację"
+msgstr "Utwórz swoją organizację"
 
 msgid "Debrief not yet compiled"
 msgstr "Podsumowanie nie zostało jeszcze opracowane"
@@ -8046,9 +8046,6 @@ msgstr "Krótkie poradniki, które pomogą Ci przygotować wydarzenia"
 msgid "Showing _START_ to _END_ of _TOTAL_ entries"
 msgstr "Wyświetlanie od _START_ do _END_ z _TOTAL_ wpisów"
 
-msgid "Skip the demo, create your own organization"
-msgstr "Pomiń demo, stwórz własną organizację"
-
 msgid "Tax identification code of the association."
 msgstr "Numer identyfikacji podatkowej stowarzyszenia."
 
@@ -8757,6 +8754,9 @@ msgstr "Możesz teraz przeglądać listy mailingowe newsletterów."
 
 msgid "You can now set the external mail server settings"
 msgstr "Możesz teraz ustawić konfigurację zewnętrznego serwera pocztowego"
+
+msgid "A future date keeps the post hidden until that day"
+msgstr "Data w przyszłości ukrywa wpis do tego dnia"
 
 msgid "Browse all financial movements for a selected year"
 msgstr "Przejrzyj wszystkie transakcje finansowe z wybranego roku"
@@ -9492,6 +9492,9 @@ msgstr "Wpłacone pieniądze zostaną zwrócone uczestnikom w formie kredytów"
 
 msgid "Option name, displayed within the question (keep it short)"
 msgstr "Nazwa opcji wyświetlana w pytaniu (powinna być krótka)"
+
+msgid "Ready to set up your own games? Your organization is free."
+msgstr "Chcesz zorganizować własne gry? Twoja organizacja jest za darmo."
 
 msgid "Reduce the sidebar to gain more space, or enlarge it again"
 msgstr ""
@@ -15692,14 +15695,6 @@ msgstr ""
 "Ustal, które pola danych osobowych mają być gromadzone podczas rejestracji, "
 "określając dla każdego pola, czy jest ono obowiązkowe, opcjonalne czy nie ma"
 " go w ogóle"
-
-msgid ""
-"Explore our interactive demos to see specific features in action. Get your "
-"hands dirty and break things! No signup required."
-msgstr ""
-"Zapoznaj się z naszymi interaktywnymi prezentacjami, żeby zobaczyć konkretne"
-" funkcje w akcji. Nie bój się eksperymentować i trochę namieszaj! Nie musisz"
-" się rejestrować."
 
 msgid ""
 "Manage association memberships: review applicants, approve or reject "

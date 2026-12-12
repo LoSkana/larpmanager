@@ -1,15 +1,5 @@
 {% extends "larpmanager/landing/base.html" %}
 {% load i18n static %}
-{% block maintitle %}
-    {{ texts.join_page_title }}
-{% endblock maintitle %}
-{% block meta %}
-    <meta name="keywords" content="{{ texts.join_meta_keywords }}">
-    <meta name="description" content="{{ texts.join_meta_description }}">
-{% endblock meta %}
-{% block landing_eyebrow %}
-    Get started
-{% endblock landing_eyebrow %}
 {% block landing_title %}
     {{ texts.join_title }}
 {% endblock landing_title %}
@@ -18,7 +8,6 @@
 {% endblock landing_subtitle %}
 {% block landing_content %}
     <div id="get-started-real">
-        <h2>{% trans "Create your organization" %}</h2>
         <div class="about-prose landing-prose">{{ texts.join_content | safe }}</div>
         <form class="contact-form"
               action="{% url 'get_started_real' %}"

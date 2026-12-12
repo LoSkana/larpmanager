@@ -3913,6 +3913,9 @@ msgstr "Yksityisviesti:"
 msgid "Promote to admin"
 msgstr "Nosta järjestelmänvalvojaksi"
 
+msgid "Publication date"
+msgstr "Julkaisupäivä"
+
 msgid "Realized revenue"
 msgstr "Toteutuneet tulot"
 
@@ -5372,9 +5375,6 @@ msgstr "Jo arvotut liput:"
 
 msgid "Track event milestones"
 msgstr "Seuraa tapahtuman virstanpylväitä"
-
-msgid "Try it now with a demo"
-msgstr "Kokeile sitä nyt demoversion avulla"
 
 msgid "give them this address"
 msgstr "anna heille tämä osoite"
@@ -8045,9 +8045,6 @@ msgstr "Lyhyitä oppaita tapahtumiesi järjestämiseen"
 msgid "Showing _START_ to _END_ of _TOTAL_ entries"
 msgstr "Näytetään _START_-_END_, yhteensä _TOTAL_ merkintää"
 
-msgid "Skip the demo, create your own organization"
-msgstr "Ohita demo ja luo oma organisaatiosi"
-
 msgid "Tax identification code of the association."
 msgstr "Yhdistyksen verotunniste."
 
@@ -8755,6 +8752,9 @@ msgstr "Voit nyt tarkistaa uutiskirjeiden postituslistoja."
 
 msgid "You can now set the external mail server settings"
 msgstr "Voit nyt määrittää ulkoisen sähköpostipalvelimen asetukset"
+
+msgid "A future date keeps the post hidden until that day"
+msgstr "Tulevaisuuden päivämäärä pitää julkaisun piilossa siihen päivään asti"
 
 msgid "Browse all financial movements for a selected year"
 msgstr "Tarkastele valitun vuoden kaikkia taloudellisia tapahtumia"
@@ -9479,6 +9479,9 @@ msgstr "Maksetut rahat hyvitetään osallistujille krediitteinä"
 
 msgid "Option name, displayed within the question (keep it short)"
 msgstr "Vaihtoehdon nimi, joka näkyy kysymyksessä (pidä se lyhyenä)"
+
+msgid "Ready to set up your own games? Your organization is free."
+msgstr "Valmis järjestämään omia pelejäsi? Organisaatiosi on ilmainen."
 
 msgid "Reduce the sidebar to gain more space, or enlarge it again"
 msgstr "Pienennä sivupalkkia saadaksesi lisää tilaa tai suurenna se uudelleen"
@@ -15605,14 +15608,6 @@ msgid ""
 msgstr ""
 "Määritä, mitkä henkilötietokentät kerätään rekisteröitymisen yhteydessä, ja "
 "määritä kukin kenttä pakolliseksi, valinnaiseksi tai poissaolevaksi"
-
-msgid ""
-"Explore our interactive demos to see specific features in action. Get your "
-"hands dirty and break things! No signup required."
-msgstr ""
-"Tutustu interaktiivisiin esittelyihimme ja katso, miten eri ominaisuudet "
-"toimivat käytännössä. Kokeile itse ja riko juttuja! Rekisteröitymistä ei "
-"tarvita."
 
 msgid ""
 "Manage association memberships: review applicants, approve or reject "

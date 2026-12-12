@@ -45,7 +45,8 @@ urlpatterns = [
     ),
     path(
         'llms.txt',
-        TemplateView.as_view(template_name='llms.txt', content_type='text/plain'),
+        views_lm.llms,
+        name='llms',
     ),
     path(
         'llms-full.txt',

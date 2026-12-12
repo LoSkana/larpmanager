@@ -3913,6 +3913,9 @@ msgstr "Ιδιωτικό μήνυμα:"
 msgid "Promote to admin"
 msgstr "Προαγωγή σε διαχειριστή"
 
+msgid "Publication date"
+msgstr "Ημερομηνία δημοσίευσης"
+
 msgid "Realized revenue"
 msgstr "Πραγματοποιημένα έσοδα"
 
@@ -5372,9 +5375,6 @@ msgstr "Εισιτήρια που έχουν ήδη κληρωθεί:"
 
 msgid "Track event milestones"
 msgstr "Παρακολούθηση ορόσημων εκδήλωσης"
-
-msgid "Try it now with a demo"
-msgstr "Δοκίμασέ το τώρα με ένα demo"
 
 msgid "give them this address"
 msgstr "δώσε τους αυτή τη διεύθυνση"
@@ -8047,9 +8047,6 @@ msgstr "Σύντομοι οδηγοί για να στήσεις τις εκδη
 msgid "Showing _START_ to _END_ of _TOTAL_ entries"
 msgstr "Εμφάνιση _START_ έως _END_ από _TOTAL_ εγγραφές"
 
-msgid "Skip the demo, create your own organization"
-msgstr "Παράλειψε το demo, δημιούργησε τον δικό σου οργανισμό"
-
 msgid "Tax identification code of the association."
 msgstr "Αριθμός φορολογικού μητρώου του συλλόγου."
 
@@ -8770,6 +8767,10 @@ msgstr ""
 
 msgid "You can now set the external mail server settings"
 msgstr "Τώρα μπορείς να ορίσεις τις ρυθμίσεις του εξωτερικού διακομιστή email"
+
+msgid "A future date keeps the post hidden until that day"
+msgstr ""
+"Μια μελλοντική ημερομηνία κρατά την ανάρτηση κρυφή μέχρι εκείνη την ημέρα"
 
 msgid "Browse all financial movements for a selected year"
 msgstr "Περιηγήσου σε όλες τις οικονομικές κινήσεις για ένα επιλεγμένο έτος"
@@ -9556,6 +9557,10 @@ msgstr ""
 msgid "Option name, displayed within the question (keep it short)"
 msgstr ""
 "Όνομα επιλογής, που εμφανίζεται μέσα στην ερώτηση (κράτησέ το σύντομο)"
+
+msgid "Ready to set up your own games? Your organization is free."
+msgstr ""
+"Έτοιμος να στήσεις τα δικά σου παιχνίδια; Ο οργανισμός σου είναι δωρεάν."
 
 msgid "Reduce the sidebar to gain more space, or enlarge it again"
 msgstr ""
@@ -16000,13 +16005,6 @@ msgid ""
 msgstr ""
 "Ρύθμισε ποια πεδία προσωπικών δεδομένων συλλέγονται κατά την εγγραφή, "
 "ορίζοντας κάθε πεδίο ως υποχρεωτικό, προαιρετικό ή απόν"
-
-msgid ""
-"Explore our interactive demos to see specific features in action. Get your "
-"hands dirty and break things! No signup required."
-msgstr ""
-"Εξερεύνησε τα διαδραστικά demo μας για να δεις συγκεκριμένες λειτουργίες σε "
-"δράση. Πειραματίσου και χάλασε πράγματα! Δεν απαιτείται εγγραφή."
 
 msgid ""
 "Manage association memberships: review applicants, approve or reject "

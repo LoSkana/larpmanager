@@ -72,15 +72,31 @@ FEATURE = "Waiting list"
 HELP_BUTTON = "#tv22-help summary"
 
 LANDING_TEXTS = {
-    "hero_brand": "The antidote to LARP organizer burnout",
-    "hero_title": "Spend time on the game,",
-    "hero_title_em": "not spreadsheets.",
-    "hero_description": (
-        "Manage registrations, ticketing, payments, and characters all in one platform, free and ready to go."
-    ),
+    "hero_title": "Free software for LARP organizers",
+    "hero_description": "Registrations, tickets, payments and characters in one place. "
+    "Used by LARP organizers since 2020.",
+    "demo_title": "Try a demo",
+    "demo_sub": "Pick a type of game: you get a demo organization with example events and characters, "
+    "where you can try every feature. No signup required.",
+    "whofor_title": "How do you run your larp?",
+    "whofor1_tab": "Campaigns",
+    "whofor1_text": "Characters carry over from one event to the next, with experience points and abilities.",
+    "whofor2_tab": "Battlegames",
+    "whofor2_text": "Hundreds of players write their own characters and join factions, "
+    "and your staff approves them before the game.",
+    "whofor3_tab": "Nordic and chamber larps",
+    "whofor3_text": "Your team writes characters and plots, and casting assigns them by player preferences.",
+    "whofor4_tab": "International runs",
+    "whofor4_text": "Several runs of the same game, with payments in instalments and automatic reminders.",
+    "whofor5_tab": "Associations",
+    "whofor5_text": "Membership requests, annual fees and accounting for the whole organization.",
+    "whofor6_tab": "Small collectives",
+    "whofor6_text": "Start with registrations and tickets only, and turn on more features when you need them.",
+    "cta_title": "Spend time on the game, not spreadsheets.",
+    "cta_description": "It's free. You can open registrations today.",
     "join_title": "Create your organization",
-    "join_sub": "Your organization gets its own space on LarpManager, where you and your team manage every event. "
-    "Free, no questions asked.",
+    "join_sub": "Your organization gets its own space on LarpManager, where you and your team manage your events. "
+    "It's free.",
 }
 LANDING_STATS = {"cnt_run": 210, "cnt_character": 12000, "cnt_registration": 16000, "cnt_paymentinvoice": 25000}
 DEMO_TYPES = {
@@ -155,10 +171,10 @@ def test_first_video(director: Director) -> None:
     director.say("Everything starts from the Get started button on larpmanager.com")
     director.hold(1.5)
     director.say("Try a demo, or skip it to create your own organization")
-    director.click(page.locator(".cta-row").get_by_role("link", name="Get started"), settle=1.0)
+    director.click(page.locator(".hero-cta").get_by_role("link", name="Get started"), settle=1.0)
     director.hold(1.0)
     director.say("Pick a name: the preview shows your address on LarpManager")
-    director.click(page.locator(".get-started-skip"), settle=1.0)
+    director.click(page.locator(".get-started-divider .btn"), settle=1.0)
     director.type(page.locator("#id_name"), ORGANIZATION)
     expect(page.locator("#slug")).not_to_have_value("")
     organization_slug = page.locator("#slug").input_value()
@@ -287,7 +303,7 @@ def test_first_video(director: Director) -> None:
     director.spotlight(
         page.locator("#sidebar").get_by_role("link", name="Features", exact=True, include_hidden=True).first, 2.0
     )
-    director.say("Over 100 features, activated only when you need them")
+    director.say("Every feature is now available: turn on only the ones you need")
     director.click(page.locator("#topbar").get_by_role("link", name=EVENT))
     open_menu(director, "Features")
     director.say("For example, let's activate the Waiting list feature")

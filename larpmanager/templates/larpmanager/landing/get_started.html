@@ -1,30 +1,16 @@
 {% extends "larpmanager/landing/base.html" %}
 {% load i18n static %}
-{% block maintitle %}
-    {{ texts.join_page_title }}
-{% endblock maintitle %}
-{% block meta %}
-    <meta name="keywords" content="{{ texts.join_meta_keywords }}">
-    <meta name="description" content="{{ texts.join_meta_description }}">
-{% endblock meta %}
-{% block landing_eyebrow %}
-    Get started
-{% endblock landing_eyebrow %}
 {% block landing_title %}
-    {{ texts.join_title }}
+    {{ texts.demo_title }}
 {% endblock landing_title %}
 {% block landing_subtitle %}
-    <p>{{ texts.join_sub | safe }}</p>
+    <p>{{ texts.demo_sub | safe }}</p>
 {% endblock landing_subtitle %}
 {% block landing_content %}
     <div id="lm_get_started">
         {% include "elements/member/my_hub.html" %}
         {% if demo_types %}
             <div class="get-started-demo">
-                <h2>{% trans "Try it now with a demo" %}</h2>
-                <p class="get-started-chaos">
-                    {% trans "Explore our interactive demos to see specific features in action. Get your hands dirty and break things! No signup required." %}
-                </p>
                 <div class="get-started-grid" id="get-started-grid">
                     {% for demo_type in demo_types %}
                         <form action="{% url 'get_started' %}"
@@ -67,9 +53,9 @@
                 </dialog>
             </div>
             <div class="get-started-divider">
-                <a href="{% url 'get_started_real' %}" class="get-started-skip">
-                    {% trans "Skip the demo, create your own organization" %} <i class="fa-solid fa-arrow-right"></i>
-                </a>
+                <p>{% trans "Ready to set up your own games? Your organization is free." %}</p>
+                <a href="{% url 'get_started_real' %}"
+                   class="btn btn-outline">{% trans "Create your organization" %}</a>
             </div>
         {% endif %}
     </div>

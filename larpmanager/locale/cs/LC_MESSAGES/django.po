@@ -3913,6 +3913,9 @@ msgstr "Soukromá zpráva:"
 msgid "Promote to admin"
 msgstr "Povýšit na správce"
 
+msgid "Publication date"
+msgstr "Datum zveřejnění"
+
 msgid "Realized revenue"
 msgstr "Realizované příjmy"
 
@@ -5373,9 +5376,6 @@ msgstr "Již vylosované lístky:"
 msgid "Track event milestones"
 msgstr "Sledování milníků události"
 
-msgid "Try it now with a demo"
-msgstr "Vyzkoušej si to hned v demo verzi"
-
 msgid "give them this address"
 msgstr "předej jim tuto adresu"
 
@@ -5570,7 +5570,7 @@ msgid "Create another character"
 msgstr "Vytvořit další postavu"
 
 msgid "Create your organization"
-msgstr "Vytvoř svou organizaci"
+msgstr "Vytvoř si organizaci"
 
 msgid "Debrief not yet compiled"
 msgstr "Debrief ještě nebyl sestaven"
@@ -8046,9 +8046,6 @@ msgstr "Krátké návody, které ti pomůžou nastavit tvoje akce"
 msgid "Showing _START_ to _END_ of _TOTAL_ entries"
 msgstr "Zobrazeno _START_ až _END_ z _TOTAL_ záznamů"
 
-msgid "Skip the demo, create your own organization"
-msgstr "Přeskočit ukázku a vytvořit vlastní organizaci"
-
 msgid "Tax identification code of the association."
 msgstr "Daňové identifikační číslo spolku."
 
@@ -8754,6 +8751,9 @@ msgstr "Nyní můžeš zkontrolovat mailing listy pro newslettery."
 
 msgid "You can now set the external mail server settings"
 msgstr "Nyní můžeš nastavit externí poštovní server"
+
+msgid "A future date keeps the post hidden until that day"
+msgstr "Pokud zadáš budoucí datum, příspěvek zůstane skrytý až do toho dne"
 
 msgid "Browse all financial movements for a selected year"
 msgstr "Prohlédnout si všechny finanční pohyby za vybraný rok"
@@ -9461,6 +9461,9 @@ msgstr "Zaplacené peníze budou účastníkům vráceny jako kredity"
 
 msgid "Option name, displayed within the question (keep it short)"
 msgstr "Název možnosti, zobrazený v otázce (ponech ho krátký)"
+
+msgid "Ready to set up your own games? Your organization is free."
+msgstr "Chceš pořádat vlastní hry? Tvoje organizace je zdarma."
 
 msgid "Reduce the sidebar to gain more space, or enlarge it again"
 msgstr "Zmenši postranní panel, abys získal víc místa, nebo ho znovu zvětši"
@@ -15399,14 +15402,6 @@ msgid ""
 msgstr ""
 "Nastav, která pole s osobními údaji se při registraci shromažďují, a urči, "
 "zda je každé pole povinné, volitelné nebo chybí."
-
-msgid ""
-"Explore our interactive demos to see specific features in action. Get your "
-"hands dirty and break things! No signup required."
-msgstr ""
-"Prohlédni si naše interaktivní ukázky a podívej se, jak konkrétní funkce "
-"fungují v praxi. Vyzkoušej si to na vlastní kůži a klidně něco rozbij! "
-"Registrace není nutná."
 
 msgid ""
 "Manage association memberships: review applicants, approve or reject "

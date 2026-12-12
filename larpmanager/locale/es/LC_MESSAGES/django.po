@@ -3913,6 +3913,9 @@ msgstr "Mensaje privado:"
 msgid "Promote to admin"
 msgstr "Ascender a administrador"
 
+msgid "Publication date"
+msgstr "Fecha de publicación"
+
 msgid "Realized revenue"
 msgstr "Ingresos realizados"
 
@@ -5372,9 +5375,6 @@ msgstr "Boletos ya sorteados:"
 
 msgid "Track event milestones"
 msgstr "Seguir los hitos del evento"
-
-msgid "Try it now with a demo"
-msgstr "Pruébalo ya con una versión de demostración"
 
 msgid "give them this address"
 msgstr "dales esta dirección"
@@ -8047,9 +8047,6 @@ msgstr "Guías breves para ayudarte a configurar tus eventos"
 msgid "Showing _START_ to _END_ of _TOTAL_ entries"
 msgstr "Mostrando de _START_ a _END_ de _TOTAL_ entradas"
 
-msgid "Skip the demo, create your own organization"
-msgstr "Omite la demostración y crea tu propia organización"
-
 msgid "Tax identification code of the association."
 msgstr "Código de identificación fiscal de la asociación."
 
@@ -8764,6 +8761,10 @@ msgstr "Ahora puedes revisar las listas de correo para boletines."
 
 msgid "You can now set the external mail server settings"
 msgstr "Ahora puedes configurar el servidor de correo externo"
+
+msgid "A future date keeps the post hidden until that day"
+msgstr ""
+"Si pones una fecha futura, la publicación permanece oculta hasta ese día"
 
 msgid "Browse all financial movements for a selected year"
 msgstr "Ver todos los movimientos financieros de un año determinado"
@@ -9514,6 +9515,9 @@ msgstr "El dinero pagado se reembolsará a los participantes como créditos"
 
 msgid "Option name, displayed within the question (keep it short)"
 msgstr "Nombre de la opción, que aparece en la pregunta (manténlo breve)"
+
+msgid "Ready to set up your own games? Your organization is free."
+msgstr "¿Listo para montar tus propias partidas? Tu organización es gratis."
 
 msgid "Reduce the sidebar to gain more space, or enlarge it again"
 msgstr "Reduce la barra lateral para ganar más espacio, o vuelve a ampliarla"
@@ -15864,14 +15868,6 @@ msgid ""
 msgstr ""
 "Configura qué campos de datos personales se recogen durante el registro, "
 "indicando si cada campo es obligatorio, opcional o no existe"
-
-msgid ""
-"Explore our interactive demos to see specific features in action. Get your "
-"hands dirty and break things! No signup required."
-msgstr ""
-"Echa un vistazo a nuestras demostraciones interactivas para ver cómo "
-"funcionan algunas funciones concretas. ¡Ponte manos a la obra y prueba a "
-"romper cosas! No hace falta registrarse."
 
 msgid ""
 "Manage association memberships: review applicants, approve or reject "

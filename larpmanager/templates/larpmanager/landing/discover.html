@@ -1,11 +1,5 @@
 {% extends "larpmanager/landing/base.html" %}
 {% load i18n static %}
-{% block maintitle %}
-    Discover
-{% endblock maintitle %}
-{% block landing_eyebrow %}
-    Discover
-{% endblock landing_eyebrow %}
 {% block landing_title %}
     Discover
 {% endblock landing_title %}
@@ -20,11 +14,16 @@
         {% for el in discover %}
             <hr id="mod_{{ el.id }}" />
             <div class="sh_{{ el.id }}">
-                {% if el.profile %}
-                    <img src="{{ el.profile_thumb.url }}"
-                         class="{% if el.order|divisibleby:"2" %}left{% else %}right{% endif %}"
-                         alt="profile" />
-                {% endif %}
+                {% with thumb_url=el.profile_thumb_url %}
+                    {% if thumb_url %}
+                        <img src="{{ thumb_url }}"
+                             class="{% if el.order|divisibleby:"2" %}left{% else %}right{% endif %}"
+                             alt="{{ el.name }}"
+                             width="500"
+                             height="500"
+                             loading="lazy" />
+                    {% endif %}
+                {% endwith %}
                 <h2>{{ el.name }}</h2>
                 {{ el.text | safe }}
             </div>

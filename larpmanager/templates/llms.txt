@@ -22,7 +22,7 @@
 
 ## Links
 - Docs: https://larpmanager.com/guides/
-- Demo: https://larpmanager.com/demo/
+- Demo: https://larpmanager.com/get-started/
 - GitHub: https://github.com/loskana/larpmanager
 - Contact: https://larpmanager.com/contact/
 

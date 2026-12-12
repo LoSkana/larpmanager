@@ -1,4 +1,4 @@
-{% load i18n static compress %}
+{% load i18n static compress show_tags %}
 <!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE|default:'en' }}">
     <head>
@@ -6,29 +6,43 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>
             {% block maintitle %}
-                {{ texts.page_title }}
+                {{ seo_title|default:texts.page_title }}
             {% endblock maintitle %}
         </title>
         {% block meta %}
-            <meta name="keywords" content="{{ texts.meta_keywords }}">
-            <meta name="description" content="{{ texts.meta_description }}">
+            <meta name="description"
+                  content="{{ seo_description|default:texts.meta_description }}">
         {% endblock meta %}
         {% block robots %}
             {% if staging or not index %}<meta name="robots" content="noindex, nofollow" />{% endif %}
         {% endblock robots %}
-        <link rel="canonical"
-              href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+        {% block canonical %}
+            <link rel="canonical"
+                  href="https://{{ base_domain|default:'larpmanager.com' }}{{ request.path }}">
+        {% endblock canonical %}
         {% block og %}
             <meta property="og:url"
-                  content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
-            <meta property="og:type" content="website">
-            <meta property="og:site_name" content="LarpManager">
-            <meta property="og:title" content="{{ texts.page_title }}">
-            <meta property="og:description" content="{{ texts.meta_description }}">
+                  content="https://{{ base_domain|default:'larpmanager.com' }}{{ request.path }}">
+            <meta property="og:type" content="{{ og_type|default:'website' }}">
+            <meta property="og:site_name"
+                  content="{{ platform|default:'LarpManager' }}">
+            <meta property="og:title"
+                  content="{{ seo_title|default:texts.page_title }}">
+            <meta property="og:description"
+                  content="{{ seo_description|default:texts.meta_description }}">
             <meta property="og:image"
-                  content="https://larpmanager.com/static/thumbnail.png">
+                  content="{{ og_image|default:'https://larpmanager.com/static/thumbnail.png' }}">
+            <meta name="twitter:card" content="summary_large_image">
+            <meta name="twitter:title"
+                  content="{{ seo_title|default:texts.page_title }}">
+            <meta name="twitter:description"
+                  content="{{ seo_description|default:texts.meta_description }}">
         {% endblock og %}
         <link rel="icon" href="{% static 'lm_logo.png' %}">
+        <link rel="alternate"
+              type="text/plain"
+              href="https://larpmanager.com/llms.txt"
+              title="LarpManager for AI agents">
         {% if google_tag %}
             <!-- Google Tag Manager -->
             <script nonce="{{ csp_nonce }}">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -52,10 +66,6 @@
                 })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
             </script>
         {% endif %}
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Karla:wght@400;500;600;700&display=swap"
-              rel="stylesheet">
         <link rel="preload"
               href="{% static 'node_modules/@fortawesome/fontawesome-free/css/all.min.css' %}"
               as="style"
@@ -93,13 +103,16 @@
             <!-- End Google Tag Manager (noscript) -->
         {% endif %}
         {% if staging %}<div id="staging">STAGING</div>{% endif %}
+        {% recent_blog_posts as recent_blogs %}
         {% if not iframe and not request.GET.in_iframe %}
             <nav class="site-nav">
                 <div class="wrap">
-                    <a class="nav-brand" href="{% url 'home' %}">
-                        <img src="{% static 'lm_logo.png' %}" alt="" width="28" height="28">
-                        {{ association.platform|default:"LarpManager" }}
-                    </a>
+                    {% block nav_brand %}
+                        <a class="nav-brand" href="{% url 'home' %}">
+                            <img src="{% static 'lm_logo.png' %}" alt="" width="28" height="28">
+                            {{ association.platform|default:"LarpManager" }}
+                        </a>
+                    {% endblock nav_brand %}
                     <a class="nav-link {% if request.resolver_match.url_name == 'guides' %}active{% endif %}"
                        href="{% url 'guides' %}"
                        title="See practical examples of the system">Guides</a>
@@ -109,53 +122,56 @@
                     <a class="nav-link {% if request.resolver_match.url_name == 'about_us' %}active{% endif %}"
                        href="{% url 'about_us' %}"
                        title="Learn about the project">About us</a>
+                    {% if recent_blogs %}
+                        <a class="nav-link {% if request.resolver_match.url_name == 'blogs' or request.resolver_match.url_name == 'blog' %}active{% endif %}"
+                           href="{% url 'blogs' %}"
+                           title="News and stories from LARP organizers">Blog</a>
+                    {% endif %}
                     <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}"
                        href="{% url 'contact' %}"
                        title="Contact us">Contact</a>
                     <a class="btn btn-primary"
                        href="{% url 'get_started' %}"
-                       title="Get Started">Get Started</a>
+                       title="Get started">Get started</a>
                 </div>
             </nav>
         {% endif %}
-        {% if messages %}
-            <div class="landing-messages wrap">
-                {% for message in messages %}<div class="landing-message {{ message.tags }}">{{ message }}</div>{% endfor %}
-            </div>
-        {% endif %}
-        {% block landing_body %}
-            <div class="page-head wrap">
-                <p class="eyebrow">
-                    {% block landing_eyebrow %}
-                    {% endblock landing_eyebrow %}
-                </p>
-                <h1>
-                    {% block landing_title %}
-                    {% endblock landing_title %}
-                </h1>
-                {% block landing_subtitle %}
-                {% endblock landing_subtitle %}
-            </div>
-            <section class="land">
-                <div class="wrap">
-                    {% block landing_content %}
-                    {% endblock landing_content %}
+        <main>
+            {% if messages %}
+                <div class="landing-messages wrap">
+                    {% for message in messages %}<div class="landing-message {{ message.tags }}">{{ message }}</div>{% endfor %}
                 </div>
-            </section>
-            {% block landing_final %}
-                {% if not iframe and not request.GET.in_iframe and texts.cta_title %}
-                    <section class="final">
-                        <div class="wrap">
-                            <h2>{{ texts.cta_title }}</h2>
-                            <p>{{ texts.cta_description | safe }}</p>
-                            <a class="btn btn-primary"
-                               href="{% url 'get_started' %}"
-                               title="Free trial">Try LarpManager now</a>
-                        </div>
-                    </section>
-                {% endif %}
-            {% endblock landing_final %}
-        {% endblock landing_body %}
+            {% endif %}
+            {% block landing_body %}
+                <div class="page-head wrap">
+                    <h1>
+                        {% block landing_title %}
+                        {% endblock landing_title %}
+                    </h1>
+                    {% block landing_subtitle %}
+                    {% endblock landing_subtitle %}
+                </div>
+                <section class="land">
+                    <div class="wrap">
+                        {% block landing_content %}
+                        {% endblock landing_content %}
+                    </div>
+                </section>
+                {% block landing_final %}
+                    {% if not iframe and not request.GET.in_iframe and texts.cta_title %}
+                        <section class="final">
+                            <div class="wrap">
+                                <h2>{{ texts.cta_title }}</h2>
+                                <p>{{ texts.cta_description | safe }}</p>
+                                <a class="btn btn-primary"
+                                   href="{% url 'get_started' %}"
+                                   title="Get started">Get started</a>
+                            </div>
+                        </section>
+                    {% endif %}
+                {% endblock landing_final %}
+            {% endblock landing_body %}
+        </main>
         {% if not iframe and not request.GET.in_iframe %}
             <footer class="site-footer">
                 <div class="wrap">
@@ -163,6 +179,7 @@
                         <a href="{% url 'about_us' %}">About us</a>
                         <a href="{% url 'guides' %}">Guides</a>
                         <a href="{% url 'usage' %}">Pricing</a>
+                        {% if recent_blogs %}<a href="{% url 'blogs' %}">Blog</a>{% endif %}
                         <a href="{% url 'contact' %}">Contact</a>
                         <a href="{% url 'privacy' %}">{% trans "Privacy Policy" %}</a>
                     </div>
