@@ -36,6 +36,32 @@ window.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+    // Strips with data-autoscroll advance by one item at a time, back to the start at the end,
+    // paused while hovered or focused or while a dialog is open, and never with reduced motion
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('.classic-strip[data-autoscroll]').forEach(function (strip) {
+            var wrap = strip.parentElement;
+            var paused = false;
+            ['mouseenter', 'focusin', 'touchstart'].forEach(function (name) {
+                wrap.addEventListener(name, function () { paused = true; }, { passive: true });
+            });
+            ['mouseleave', 'focusout'].forEach(function (name) {
+                wrap.addEventListener(name, function () { paused = false; });
+            });
+            setInterval(function () {
+                if (paused || document.hidden || document.querySelector('dialog[open]') || !strip.firstElementChild) {
+                    return;
+                }
+                var atEnd = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 5;
+                if (atEnd) {
+                    strip.scrollTo({ left: 0, behavior: 'smooth' });
+                } else {
+                    strip.scrollBy({ left: strip.firstElementChild.offsetWidth + 20, behavior: 'smooth' });
+                }
+            }, 4000);
+        });
+    }
+
     // Toggle helpers: a.my_toggle shows/hides elements carrying the class in its tog attribute
     document.querySelectorAll('a.my_toggle').forEach(function (toggle) {
         toggle.addEventListener('click', function (event) {
