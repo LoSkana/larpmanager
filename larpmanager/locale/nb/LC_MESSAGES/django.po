@@ -8743,9 +8743,6 @@ msgstr "Er du sikker? Elementene kan kanskje ikke gjenopprettes."
 msgid "Background image displayed across all event pages"
 msgstr "Bakgrunnsbildet vises på alle arrangementssidene"
 
-msgid "Blocked by an exclusive group you already filled."
-msgstr "Blokkert av en eksklusiv gruppe du allerede har fylt opp."
-
 msgid "Character not found, or not playing in this event"
 msgstr "Karakteren ble ikke funnet, eller spiller ikke i dette arrangementet"
 
@@ -9822,9 +9819,6 @@ msgstr "Lagt til nederst i e-posten som bekrefter påmeldingen til deltakerne"
 
 msgid "Assign the characters following the participants' preferences"
 msgstr "Tildel karakterene i tråd med deltakernes preferanser"
-
-msgid "Can be acquired only while the character is not yet approved."
-msgstr "Kan bare skaffes mens karakteren ennå ikke er godkjent."
 
 msgid "Cannot issue a refund: neither tokens nor credits are enabled"
 msgstr "Kan ikke utbetale refusjon: verken tokens eller kreditter er aktivert"
@@ -12440,6 +12434,13 @@ msgid ""
 msgstr ""
 "Denne avmeldingslenken er ikke lenger gyldig. Bruk lenken fra en nylig "
 "mottatt e-post."
+
+msgid ""
+"Acquiring it with its prerequisites would exceed the maximum of an exclusive"
+" group."
+msgstr ""
+"Å skaffe den sammen med forutsetningene ville overskride maksimum for en "
+"eksklusiv gruppe."
 
 msgid ""
 "All association members have already registered for a future session of this"

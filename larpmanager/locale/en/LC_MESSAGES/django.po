@@ -6027,10 +6027,9 @@ msgstr ""
 msgid "Not enough experience points, counting its prerequisites."
 msgstr ""
 
-msgid "Blocked by an exclusive group you already filled."
-msgstr ""
-
-msgid "Can be acquired only while the character is not yet approved."
+msgid ""
+"Acquiring it with its prerequisites would exceed the maximum of an exclusive "
+"group."
 msgstr ""
 
 msgid "Requires an ability that is not available."

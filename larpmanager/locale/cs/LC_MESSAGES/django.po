@@ -8742,9 +8742,6 @@ msgstr "Jsi si jistý/á? Položky nemusí být obnovitelné."
 msgid "Background image displayed across all event pages"
 msgstr "Obrázek na pozadí zobrazený na všech stránkách události"
 
-msgid "Blocked by an exclusive group you already filled."
-msgstr "Blokováno exkluzivní skupinou, kterou už máš zaplněnou."
-
 msgid "Character not found, or not playing in this event"
 msgstr "Postava nebyla nalezena nebo se této akce neúčastní"
 
@@ -9798,9 +9795,6 @@ msgstr "Přidáno na konec e-mailu potvrzujícího účastníkům přihlášení
 
 msgid "Assign the characters following the participants' preferences"
 msgstr "Přiřazovat postavy podle preferencí účastníků"
-
-msgid "Can be acquired only while the character is not yet approved."
-msgstr "Lze získat pouze dokud postava ještě není schválená."
 
 msgid "Cannot issue a refund: neither tokens nor credits are enabled"
 msgstr "Vrácení peněz není možné: nejsou povoleny ani tokeny, ani kredity"
@@ -12259,6 +12253,11 @@ msgid ""
 msgstr ""
 "Tento odkaz pro odhlášení již není platný. Použij prosím odkaz z některého z"
 " posledních e-mailů."
+
+msgid ""
+"Acquiring it with its prerequisites would exceed the maximum of an exclusive"
+" group."
+msgstr "Získání včetně předpokladů by překročilo maximum exkluzivní skupiny."
 
 msgid ""
 "All association members have already registered for a future session of this"

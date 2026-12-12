@@ -36,7 +36,11 @@ from larpmanager.models.form import (
 )
 from larpmanager.models.writing import CharacterStatus
 from larpmanager.tests.unit.base import BaseTestCase
-from larpmanager.utils.services.ability_tree import build_character_ability_tree, build_event_ability_tree
+from larpmanager.utils.services.ability_tree import (
+    BLOCKED_COST,
+    build_character_ability_tree,
+    build_event_ability_tree,
+)
 from larpmanager.utils.services.experience import build_exp_context, get_available_ability_exp
 
 
@@ -200,7 +204,7 @@ class TestAbilityTree(BaseTestCase):
         self.assertFalse(orga_nodes["Omelette"]["cycle"])
 
     def test_exclusive_group_on_path(self) -> None:
-        """A path that would exceed an exclusive group maximum is locked"""
+        """A path that would exceed an exclusive group maximum is locked, a filled group hides the others"""
         self._config("exp_exclusives")
         fire = self._ability("Fire school", 1)
         water = self._ability("Water school", 1)
@@ -215,21 +219,44 @@ class TestAbilityTree(BaseTestCase):
 
         self.character_obj.exp_ability_list.add(fire)
         nodes = self._tree(10)
-        self.assertEqual(nodes["Water school"]["state"], "locked")
-        self.assertEqual(nodes["Water school"]["reason"], "exclusive")
+        self.assertEqual(nodes["Fire school"]["state"], "owned")
+        self.assertNotIn("Water school", nodes)
+        self.assertNotIn("Steam", nodes)
 
     def test_creation_only_after_approval(self) -> None:
-        """Creation only abilities on the path lock it once the character is approved"""
+        """Creation only abilities not owned are hidden with their dependents once the character is approved"""
         self.event.features.add(self._feature("user_character"))
         self._config("user_character_approval")
         noble = self._ability("Noble birth", 1, creation_only=True)
         self._ability("Court intrigue", 1, prereqs=(noble,))
+        heritage = self._ability("Heritage", 1, creation_only=True)
+        self._ability("Ancestral call", 1, prereqs=(heritage,))
+
+        nodes = self._tree(10)
+        self.assertEqual(nodes["Noble birth"]["state"], "available")
+        self.assertEqual(nodes["Court intrigue"]["state"], "reachable")
+
+        self.character_obj.exp_ability_list.add(heritage)
         self.character_obj.status = CharacterStatus.APPROVED
         self.character_obj.save()
 
         nodes = self._tree(10)
-        self.assertEqual(nodes["Court intrigue"]["state"], "locked")
-        self.assertEqual(nodes["Court intrigue"]["reason"], "creation")
+        self.assertNotIn("Noble birth", nodes)
+        self.assertNotIn("Court intrigue", nodes)
+        self.assertEqual(nodes["Heritage"]["state"], "owned")
+        self.assertEqual(nodes["Ancestral call"]["state"], "available")
+
+    def test_blocked_cost_hidden_with_dependents(self) -> None:
+        """Abilities with the blocked cost are hidden with their dependents"""
+        forbidden = self._ability("Forbidden lore", BLOCKED_COST)
+        self._ability("Dark ritual", 1, prereqs=(forbidden,))
+        self._ability("Rare art", BLOCKED_COST - 1)
+
+        nodes = self._tree(10)
+        self.assertNotIn("Forbidden lore", nodes)
+        self.assertNotIn("Dark ritual", nodes)
+        self.assertEqual(nodes["Rare art"]["state"], "locked")
+        self.assertEqual(nodes["Rare art"]["reason"], "cost")
 
     def test_event_tree_lists_every_ability(self) -> None:
         """The organizer tree lists hidden abilities too, with requirements and edges"""
