@@ -2,6 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 19:14+0100\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
 msgid "Tokens"
@@ -95,6 +96,9 @@ msgid "Freely indicate the amount of your donation"
 msgstr ""
 
 msgid "Free donation"
+msgstr ""
+
+msgid "Available"
 msgstr ""
 
 msgid "Registrations on external link"
@@ -999,9 +1003,6 @@ msgstr ""
 msgid "You have exceeded the maximum text length"
 msgstr ""
 
-msgid "Available"
-msgstr ""
-
 msgid "Option no longer available"
 msgstr ""
 
@@ -1349,9 +1350,9 @@ msgid "Patron / Reduced"
 msgstr ""
 
 msgid ""
-"The ratio between reduced and patron tickets, multiplied by 10. Example: 10 -"
-"> 1 reduced ticket for 1 patron ticket. 20 -> 2 reduced tickets for 1 patron "
-"ticket. 5 -> 1 reduced ticket for 2 patron tickets"
+"The ratio between reduced and patron tickets, multiplied by 10. Example: 10 "
+"-> 1 reduced ticket for 1 patron ticket. 20 -> 2 reduced tickets for 1 "
+"patron ticket. 5 -> 1 reduced ticket for 2 patron tickets"
 msgstr ""
 
 msgid "Count unpaid tickets"
@@ -5057,6 +5058,12 @@ msgid "Male"
 msgstr ""
 
 msgid "Female"
+msgstr ""
+
+msgid "Diverse"
+msgstr ""
+
+msgid "No gender entry"
 msgstr ""
 
 msgid "Yes, keep me posted!"
@@ -12818,6 +12825,9 @@ msgstr ""
 msgid "No elements are currently available"
 msgstr ""
 
+msgid "Unknown character"
+msgstr ""
+
 msgid "Hidden character"
 msgstr ""
 
@@ -13488,6 +13498,9 @@ msgstr ""
 msgid "Plot Roles"
 msgstr ""
 
+msgid "unsubscribe"
+msgstr ""
+
 #, python-format
 msgid ""
 "If you are not interested in further communications from us, please %(link)s."
@@ -14114,6 +14127,9 @@ msgid "Symbols for date of birth do not match (check exact date)"
 msgstr ""
 
 msgid "Place of birth not included in the ISTAT list"
+msgstr ""
+
+msgid "Flags"
 msgstr ""
 
 msgid "Registration completed successfully!"
@@ -14761,6 +14777,9 @@ msgstr ""
 msgid "This character is already a member or has a pending invite"
 msgstr ""
 
+msgid "Guild invite"
+msgstr ""
+
 #, python-format
 msgid ""
 "You have been invited to join the guild %(guild)s with your character "
@@ -14801,6 +14820,9 @@ msgid "Invite declined"
 msgstr ""
 
 msgid "Cannot kick the last admin of the guild"
+msgstr ""
+
+msgid "Removed from guild"
 msgstr ""
 
 #, python-format
