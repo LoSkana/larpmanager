@@ -148,13 +148,7 @@ def registration_status_signed(
 
     # Signup request still awaiting organizer approval: nothing else to check yet
     if registration.pending:
-        run_status["text"] = _("Signup request pending")
-        run_status["status_type"] = "request_pending"
-        run_status["action"] = {
-            "label": _("Awaiting approval"),
-            "label_long": _("Your signup request is awaiting organizer approval"),
-        }
-        run_status["can_pay"] = False
+        _status_request_pending(run_status)
         return
 
     # Initialize character registration status for the run
@@ -199,6 +193,17 @@ def registration_status_signed(
     _status_profile_or_provisional(
         registration, user_membership, run_status, registration_text, is_provisional=is_provisional
     )
+
+
+def _status_request_pending(run_status: dict) -> None:
+    """Set status for a signup request awaiting approval."""
+    run_status["text"] = _("Signup request pending")
+    run_status["status_type"] = "request_pending"
+    run_status["action"] = {
+        "label": _("Awaiting approval"),
+        "label_long": _("Your signup request is awaiting organizer approval"),
+    }
+    run_status["can_pay"] = False
 
 
 def _status_membership_application(user_membership: Membership, run_status: dict) -> bool:
@@ -485,6 +490,7 @@ def registration_status(context: dict, run: Run, member: Member) -> dict:
             - character_rels_dict: Dictionary mapping registration IDs to lists of RegistrationCharacterRel objects
             - payment_invoices_dict: Dictionary mapping registration IDs to lists of PaymentInvoice objects
             - pre_registrations_dict: Dictionary mapping event IDs to PreRegistration objects
+            - request_covered_runs: Set of run IDs covered by a pending signup request held by a linked run
 
     Returns:
         Dict with run status informations
@@ -527,12 +533,7 @@ def registration_status(context: dict, run: Run, member: Member) -> dict:
         if membership.status == MembershipStatus.REWOKED:
             return run_status
 
-        if registration:
-            run_cache = get_run_basic_cache(run.id, context=context)
-            _set_membership_context(context, run, member, registration, run_cache)
-            registration_status_signed(
-                run, registration, member, features, register_url, run_status, context, run_cache
-            )
+        if _status_member_signup(context, run, member, registration, features, register_url, run_status):
             return run_status
 
     # Concluded and cancelled runs accept no new registrations
@@ -549,6 +550,32 @@ def registration_status(context: dict, run: Run, member: Member) -> dict:
         return run_status
 
     return _check_run_status(context, run, member, run_status, register_url)
+
+
+def _status_member_signup(
+    context: dict,
+    run: Run,
+    member: Member,
+    registration: Registration | None,
+    features: dict[str, Any],
+    register_url: str,
+    run_status: dict,
+) -> bool:
+    """Set the status of the registration of the member, or of a pending signup request held by a linked run.
+
+    Return True if the member has either of them for the run.
+    """
+    if registration:
+        run_cache = get_run_basic_cache(run.id, context=context)
+        _set_membership_context(context, run, member, registration, run_cache)
+        registration_status_signed(run, registration, member, features, register_url, run_status, context, run_cache)
+        return True
+
+    if run.id in context.get("request_covered_runs", set()):
+        _status_request_pending(run_status)
+        return True
+
+    return False
 
 
 def _check_run_status(context: dict, run: Run, member: Member, run_status: dict, register_url: str) -> dict:

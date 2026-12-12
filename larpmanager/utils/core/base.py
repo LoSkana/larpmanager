@@ -56,6 +56,7 @@ from larpmanager.utils.core.exceptions import (
 from larpmanager.utils.core.nav import build_main_nav_items
 from larpmanager.utils.larpmanager.versions import LATEST_AVAILABLE_VERSION, get_effective_version
 from larpmanager.utils.registrations.characters import check_signup, registration_find
+from larpmanager.utils.registrations.shared_requests import get_linked_covered_runs
 from larpmanager.utils.registrations.status import registration_status
 from larpmanager.utils.services.demo import add_demo_hint_context
 
@@ -292,6 +293,7 @@ def get_event_context(
     *,
     signup: bool = False,
     include_status: bool = False,
+    include_linked_request: bool = False,
     check_visibility: bool = True,
 ) -> dict:
     """Get comprehensive event run context with permissions and features.
@@ -305,6 +307,7 @@ def get_event_context(
         signup: Whether to check and validate signup eligibility for the user
         feature_slug: Optional feature slug to verify user access permissions
         include_status: Whether to include detailed registration status information
+        include_linked_request: Whether the status shows a pending signup request held by a linked run
         check_visibility: Whether to enforce visibility restrictions
 
     Returns:
@@ -346,7 +349,7 @@ def get_event_context(
 
     # Add registration status details to context
     if include_status:
-        context["run_status"] = registration_status(context, context["run"], context["member"])
+        _set_run_status(context, include_linked_request=include_linked_request)
 
     # Configure user permissions for authorized users
     if is_staff:
@@ -378,6 +381,13 @@ def get_event_context(
             raise RedirectError(event_view, kwargs=event_kwargs)
 
     return context
+
+
+def _set_run_status(context: dict, *, include_linked_request: bool) -> None:
+    """Add the registration status of the run, showing a pending signup request held by a linked run if asked."""
+    if include_linked_request and not context["registration"]:
+        context["request_covered_runs"] = get_linked_covered_runs(context["event"], context["member"], context=context)
+    context["run_status"] = registration_status(context, context["run"], context["member"])
 
 
 def prepare_run(context: Any) -> None:
