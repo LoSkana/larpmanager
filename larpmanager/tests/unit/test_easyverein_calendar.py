@@ -74,9 +74,9 @@ class TestEasyvereinCalendar(BaseTestCase):
         assert (payload["start"], payload["end"]) == ("2027-05-01T00:00:00", "2027-05-03T23:59:59")
         assert payload["allDay"]
         assert not payload["canceled"]
-        url = payload["description"].split('href="', 1)[1].split('"', 1)[0]
-        assert url.endswith(f"/{self.run.get_slug()}/")
-        assert payload["description"].endswith(f'<p><a href="{url}">{url}</a></p>')
+        assert payload["description"].startswith("<p>")
+        assert payload["description"].endswith(f"/{self.run.get_slug()}/</p>")
+        assert "href" not in payload["description"]
         assert EasyvereinLink.objects.get(kind=LINK_RUN, object_id=self.run.id).easyverein_id == "700"
 
         self._set(end=date(2027, 5, 4))
@@ -163,4 +163,5 @@ class TestEasyvereinCalendar(BaseTestCase):
         description = self.mocks["post"].call_args.args[2]["description"]
         assert description.startswith("<p>Ein <strong>Abenteuer</strong></p>")
         assert "<script>" not in description
-        assert description.endswith("</a></p>")
+        assert description.endswith(f"/{self.run.get_slug()}/</p>")
+        assert "href" not in description
