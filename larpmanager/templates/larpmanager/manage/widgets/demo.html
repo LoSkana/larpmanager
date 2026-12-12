@@ -4,5 +4,6 @@
         {% blocktranslate %}<b>Lite Mode</b>: {{ progress }}% complete.{% endblocktranslate %}
         {% trans "Complete the checklist to unlock all features:" %}
         <a href="{% url 'exe_activation' %}"><i class="fas fa-list-check"></i> {% trans "Activation" %}</a>
+        {% include "elements/guide_video_link.html" with video_id=first_guide_video_id %}
     </div>
 {% endif %}

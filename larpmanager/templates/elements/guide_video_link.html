@@ -1,0 +1,7 @@
+{% load i18n %}
+{% comment %}Link opening a guide video in the shared modal, when the guide has one.{% endcomment %}
+{% if video_id %}
+    <a href="#" class="guide-video-link" data-video-id="{{ video_id }}">
+        <i class="fa-solid fa-circle-play"></i> {% trans "Watch the video guide" %}
+    </a>
+{% endif %}

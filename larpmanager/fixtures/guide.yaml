@@ -1,7 +1,7 @@
 - model: larpmanager.larpmanagerguide
   fields:
     slug: first
-    video_id: pFaLVSFe-cI
+    video_id: jLY6h60JPDc
     number: 1
     group: Getting started
     title: Your first event
@@ -35,7 +35,7 @@
       <hr>
       <p><strong>Related resources</strong></p>
       <ul>
-      <li>Find your way around the <strong>organization</strong> and its management pages (<a href="/tutorials/create-organization/">read here</a>)</li>
+      <li>Find your way around the management pages and complete the <strong>activation checklist</strong> (<a href="/tutorials/first-steps/">read here</a>)</li>
       <li>Configure <strong>events</strong>, their status and what participants see (<a href="/tutorials/manage-events/">read here</a>)</li>
       <li>Manage <strong>registrations</strong> and assign characters to participants (<a href="/tutorials/registrations/">read here</a>)</li>
       <li>Create and edit <strong>characters</strong> (<a href="/tutorials/characters/">read here</a>)</li>

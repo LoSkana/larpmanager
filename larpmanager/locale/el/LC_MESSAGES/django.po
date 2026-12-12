@@ -5233,6 +5233,9 @@ msgstr "Επαλήθευση πληρωμών"
 msgid "Warehouse assignments"
 msgstr "Αναθέσεις αποθήκης"
 
+msgid "Watch the video guide"
+msgstr "Δες τον οδηγό"
+
 msgid "What you will unlock:"
 msgstr "Τι θα ξεκλειδώσεις:"
 

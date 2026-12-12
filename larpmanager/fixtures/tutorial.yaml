@@ -1,47 +1,99 @@
 - model: larpmanager.larpmanagertutorial
   fields:
-    slug: create-organization
-    order: 1
-    name: Create Organization
+    slug: first-steps
+    order: 0
+    name: First Steps
     descr: |-
-      <p>This tutorial explains how to create your organization, the space where all your events live, and how to find your way around the management interface: the top bar, the sidebar and the help links.</p>
-      <p>To set up your organization, go to the <a href="/get-started/#get-started-real" target="_blank" rel="noopener"><strong>Get started</strong></a> page and complete the creation form:</p>
-      <p><img src="/static/tutorials/001_create-organization_01.webp" alt="Create your organization form" width="942" height="1022"></p>
+      <p>This tutorial explains how to create your organization and its first event, how to find your way around the management interface on your first visit, and how to complete the activation checklist to unlock all the features of LarpManager.</p>
       <hr>
-      <h2>Organization settings</h2>
+      <h2>Create your organization</h2>
+      <p>Your organization is the space where all your events live. To create it, go to the <a href="/get-started/#get-started-real" target="_blank" rel="noopener"><strong>Get started</strong></a> page and complete the creation form:</p>
+      <p><img src="/static/tutorials/000_first-steps_01.webp" alt="Create your organization form" width="942" height="1022"></p>
       <ul>
       <li><strong>Name</strong>: The full name of your organization.</li>
       <li><strong>Logo</strong>: An optional image used as your organization's logo. You can upload any image format and size; it is scaled automatically.</li>
       <li><strong>Subdomain</strong>: The subdomain name for your organization. For example, if you choose "lp", all your pages are under <code>https://lp.larpmanager.com</code>. Use only letters and numbers - no spaces or symbols.</li>
       <li><strong>Payment currency</strong>: The currency used for all payments and pricing.</li>
       </ul>
+      <p>Click Submit to create your subdomain. You are redirected to <a href="/redirect/manage/" target="_blank" rel="noopener"><strong>Organization &gt; Dashboard</strong></a>.</p>
+      <p>You can change these settings at any time (see the <a href="/tutorials/create-organization/" target="_blank" rel="noopener"><em><strong>Organization Settings</strong></em></a> tutorial).</p>
       <hr>
-      <p>Click Submit to create your subdomain.</p>
-      <p>Upon submission, you are redirected to <a href="/redirect/manage/" target="_blank" rel="noopener"><strong>Organization &gt; Dashboard</strong></a>. From this hub, you can create events, configure sessions, and access all organization-level tools.</p>
-      <p><em>Note: On first creation, the organization is in Lite Mode, where only basic functions are available. Complete the Activation Checklist to unlock Full Mode and access all features.</em></p>
-      <p><em>Note: the screenshots in these tutorials show an example organization, "Test Organization", with one event, "Test Event". In your pages you will see the names of your own organization and events.</em></p>
+      <h2>Create your first event</h2>
+      <p>On your first visit, the dashboard asks for just one thing. Click "Create your first event":</p>
+      <p><img src="/static/tutorials/000_first-steps_10.webp" alt="Create your first event" width="983" height="210"></p>
+      <p>Enter the <strong>Event name</strong>, and the <strong>Start date</strong> and <strong>End date</strong> of the event. The other fields are optional, and you can fill them in later:</p>
+      <p><img src="/static/tutorials/000_first-steps_11.webp" alt="First event form" width="992" height="716"></p>
+      <p>Confirm to create the event. Your first event is visible on your home page, and its registrations open automatically. You can change both at any time from <a href="/redirect/event/manage/" target="_blank" rel="noopener"><strong>Event &gt; Dashboard</strong></a> (see <a href="/tutorials/manage-events/" target="_blank" rel="noopener"><em><strong>Manage Events</strong></em></a>).</p>
+      <hr>
+      <h2>Find your way around</h2>
+      <p><em>Note: the screenshots in these tutorials show an example organization, "Test Organization", with one event, "Test Event". In your pages you see the names of your own organization and events.</em></p>
       <p>At the top is the top bar, visible only to users with a management role in the organization or in one of its events. On the left, it shows the name of your organization and of the events you manage: click one to open its management pages.</p>
-      <p><img src="/static/tutorials/001_create-organization_02.webp" alt="Organization and event selector" width="304" height="49"></p>
+      <p><img src="/static/tutorials/000_first-steps_02.webp" alt="Organization and event selector" width="304" height="49"></p>
       <p>On the right, the <strong>User</strong> / <strong>Admin</strong> switch moves between the management pages and the pages seen by participants:</p>
-      <p><img src="/static/tutorials/001_create-organization_03.webp" alt="User and Admin switch" width="132" height="48"></p>
-      <p>On the left side of the page is the sidebar, with links to all the active functions of the organization or event you are managing:</p>
-      <p><img src="/static/tutorials/001_create-organization_04.webp" alt="Management sidebar" width="266" height="405"></p>
-      <p><em>On mobile, the left button opens the sidebar, and the right one the topbar:</em> </p>
-      <p><em><img src="/static/tutorials/001_create-organization_05.webp" alt="Mobile navigation bar" width="383" height="125"></em></p>
-      <hr>
-      <p>If in the future you need to update the Organization, go to <a href="/redirect/manage/organization/" target="_blank" rel="noopener"><strong>Organization &gt; Organization</strong></a>.</p>
-      <hr>
+      <p><img src="/static/tutorials/000_first-steps_03.webp" alt="User and Admin switch" width="132" height="48"></p>
+      <p>On the left side of the page is the sidebar, with links to all the active functions of the organization or event you are managing. On your first visit it shows only the essential pages:</p>
+      <p><img src="/static/tutorials/000_first-steps_04.webp" alt="Management sidebar in Lite Mode" width="260" height="198"></p>
+      <p><em>On mobile, the left button opens the sidebar, and the right one the topbar:</em></p>
+      <p><img src="/static/tutorials/000_first-steps_05.webp" alt="Mobile navigation bar" width="383" height="79"></p>
       <p>If you need any help, click the question mark in the top bar: it lists your roles, the tutorials, the guides and the other LarpManager help pages.</p>
-      <p><img src="/static/tutorials/001_create-organization_06b.webp" alt="Help menu" width="214" height="511"></p>
+      <p><img src="/static/tutorials/000_first-steps_06.webp" alt="Help menu" width="214" height="457"></p>
+      <hr>
+      <h2>Lite mode</h2>
+      <p>A new organization starts in Lite Mode, a simplified environment with only the essentials: events, tickets, registration form, registrations, payment methods and characters. The other management pages are not available: opening one shows a message asking you to complete the activation checklist.</p>
+      <p>The dashboard shows how much of the activation checklist you have completed:</p>
+      <p><img src="/static/tutorials/000_first-steps_07.webp" alt="Lite Mode progress on the dashboard" width="983" height="82"></p>
+      <p>Click "Watch the video guide", here or on the activation page, to watch the <a href="/guide/first/" target="_blank" rel="noopener"><em><strong>Your first event</strong></em></a> guide, which completes every step of the checklist.</p>
+      <hr>
+      <h2>Activation checklist</h2>
+      <p>Click the link on the dashboard, or go to <a href="/redirect/manage/activation/" target="_blank" rel="noopener"><strong>Organization &gt; Activation</strong></a>. The page lists what you unlock by completing the checklist:</p>
+      <p><img src="/static/tutorials/000_first-steps_08.webp" alt="Features unlocked by the activation" width="992" height="487"></p>
+      <p>Below is the checklist, with the status of each step:</p>
+      <p><img src="/static/tutorials/000_first-steps_09.webp" alt="Activation checklist" width="983" height="573"></p>
+      <ul>
+      <li><strong>Event creation</strong>: create your first event (see <a href="/tutorials/first-steps/#create-your-first-event" target="_blank" rel="noopener"><em><strong>Create your first event</strong></em></a>).</li>
+      <li><strong>Payment methods</strong>: choose how participants pay, and enter the details of each method (see <a href="/tutorials/payments/" target="_blank" rel="noopener"><em><strong>Payments</strong></em></a>).</li>
+      <li><strong>Registration tickets</strong>: set the price of the Standard ticket, or add other tickets (see <a href="/tutorials/manage-ticket/" target="_blank" rel="noopener"><em><strong>Tickets</strong></em></a>).</li>
+      <li><strong>Registration form</strong>: add at least one question for participants (see <a href="/tutorials/registration-form/" target="_blank" rel="noopener"><em><strong>Registration Form</strong></em></a>).</li>
+      <li><strong>First registration</strong>: register for your event, for example yourself, to try the whole flow.</li>
+      <li><strong>First character</strong>: create a character for your event (see <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a>).</li>
+      <li><strong>First character assignment</strong>: assign the character to a registration (see <a href="/tutorials/registrations/" target="_blank" rel="noopener"><em><strong>Registrations</strong></em></a>).</li>
+      </ul>
+      <p>Click "Go" to open the page of a pending step, or "Tutorial" to read how to complete it. A step is marked as done as soon as you complete it.</p>
+      <hr>
+      <h2>Advanced mode</h2>
+      <p>When every step is done, click "Activate advanced mode" at the bottom of <a href="/redirect/manage/activation/" target="_blank" rel="noopener"><strong>Organization &gt; Activation</strong></a>. All the management pages become available, including features, configuration, e-mails and appearance.</p>
+      <p>From now on, activate only the features you need: for the whole organization (see <a href="/tutorials/create-organization/#organization-features" target="_blank" rel="noopener"><em><strong>Organization features</strong></em></a>) or for a single event (see <a href="/tutorials/manage-events/#event-features" target="_blank" rel="noopener"><em><strong>Event features</strong></em></a>).</p>
+      <hr>
+      <p><em>Related tutorials: <a href="/tutorials/create-organization/" target="_blank" rel="noopener"><em><strong>Organization Settings</strong></em></a>, <a href="/tutorials/manage-events/" target="_blank" rel="noopener"><em><strong>Manage Events</strong></em></a>, <a href="/tutorials/registrations/" target="_blank" rel="noopener"><em><strong>Registrations</strong></em></a></em></p>
+- model: larpmanager.larpmanagertutorial
+  fields:
+    slug: create-organization
+    order: 1
+    name: Organization Settings
+    descr: |-
+      <p>This tutorial explains how to change the main settings of your organization, the space where all your events live, and how to activate the features shared by all its events. To create a new organization, see the <a href="/tutorials/first-steps/" target="_blank" rel="noopener"><em><strong>First Steps</strong></em></a> tutorial.</p>
+      <hr>
+      <h2>Organization settings</h2>
+      <p>To change the settings of your organization, go to <a href="/redirect/manage/organization/" target="_blank" rel="noopener"><strong>Organization &gt; Organization</strong></a>:</p>
+      <ul>
+      <li><strong>Organization name</strong>: The full name of your organization, shown throughout the platform.</li>
+      <li><strong>Logo</strong>: An optional image used as your organization's logo. You can upload any image format and size; it is scaled automatically.</li>
+      <li><strong>Contact email</strong>: The main email address participants can use to contact your organization.</li>
+      <li><strong>Payment currency</strong>: The currency used for all payments and pricing.</li>
+      <li><strong>Timezone</strong>: The timezone used to enter and display dates and times.</li>
+      <li><strong>Country</strong>: The country of your organization; it enables country-specific features.</li>
+      </ul>
+      <p><em>Note: the subdomain chosen when creating the organization cannot be changed here.</em></p>
       <hr>
       <h2>Organization features</h2>
+      <p><em>Note: features are available once the organization leaves Lite Mode (see <a href="/tutorials/first-steps/#activation-checklist" target="_blank" rel="noopener"><em><strong>Activation checklist</strong></em></a>).</em></p>
       <p>LarpManager includes over 100 features, activated only when you need them. Some have an organization-wide scope, and apply to all pages and events of the organization; others have an event scope, and are active only for a specific event (see <a href="/tutorials/manage-events/#event-features" target="_blank" rel="noopener"><em><strong>Manage Events</strong></em></a>).</p>
       <p>To activate features for the whole organization, go to <a href="/redirect/manage/features/" target="_blank" rel="noopener"><strong>Organization &gt; Features</strong></a>:</p>
       <p><img src="/static/tutorials/040_advanced-features_01.webp" alt="Organization features" width="992" height="576"></p>
       <p>Click a feature's name to open a popup with its description. Select the features you want to activate and confirm.</p>
       <p>Some features need further settings, in <a href="/redirect/manage/config/" target="_blank" rel="noopener"><strong>Organization &gt; Configuration</strong></a>.</p>
       <hr>
-      <p><em>Related tutorials: <a href="/tutorials/organization-roles/" target="_blank" rel="noopener"><em><strong>Organization Roles</strong></em></a>, <a href="/tutorials/organization-appearance/" target="_blank" rel="noopener"><em><strong>Organization Appearance</strong></em></a>, <a href="/tutorials/manage-events/" target="_blank" rel="noopener"><em><strong>Manage Events</strong></em></a>, <a href="/tutorials/player-information/" target="_blank" rel="noopener"><em><strong>Personal Data</strong></em></a></em></p>
+      <p><em>Related tutorials: <a href="/tutorials/first-steps/" target="_blank" rel="noopener"><em><strong>First Steps</strong></em></a>, <a href="/tutorials/organization-roles/" target="_blank" rel="noopener"><em><strong>Organization Roles</strong></em></a>, <a href="/tutorials/organization-appearance/" target="_blank" rel="noopener"><em><strong>Organization Appearance</strong></em></a>, <a href="/tutorials/manage-events/" target="_blank" rel="noopener"><em><strong>Manage Events</strong></em></a></em></p>
 - model: larpmanager.larpmanagertutorial
   fields:
     slug: player-information
@@ -103,7 +155,7 @@
       <p>Pending invitations are shown under the role, until they are accepted.</p>
       <p><em>Note: an invitation can be used only once, only by the email address it was sent to, and expires after some time.</em></p>
       <hr>
-      <p><em>Related tutorials: <a href="/tutorials/event-roles/" target="_blank" rel="noopener"><em><strong>Event Roles</strong></em></a>, <a href="/tutorials/create-organization/" target="_blank" rel="noopener"><em><strong>Create Organization</strong></em></a>, <a href="/tutorials/user-flags/" target="_blank" rel="noopener"><em><strong>User Flags</strong></em></a></em></p>
+      <p><em>Related tutorials: <a href="/tutorials/event-roles/" target="_blank" rel="noopener"><em><strong>Event Roles</strong></em></a>, <a href="/tutorials/create-organization/" target="_blank" rel="noopener"><em><strong>Organization Settings</strong></em></a>, <a href="/tutorials/user-flags/" target="_blank" rel="noopener"><em><strong>User Flags</strong></em></a></em></p>
 - model: larpmanager.larpmanagertutorial
   fields:
     slug: organization-appearance
@@ -172,7 +224,7 @@
       <li><strong>Active</strong>: uncheck to disable the translation without deleting it.</li>
       </ul>
       <hr>
-      <p><em>Related tutorials: <a href="/tutorials/event-appearance/" target="_blank" rel="noopener"><em><strong>Event Appearance</strong></em></a>, <a href="/tutorials/create-organization/" target="_blank" rel="noopener"><em><strong>Create Organization</strong></em></a>, <a href="/tutorials/manage-mails/" target="_blank" rel="noopener"><em><strong>Mail Settings</strong></em></a></em></p>
+      <p><em>Related tutorials: <a href="/tutorials/event-appearance/" target="_blank" rel="noopener"><em><strong>Event Appearance</strong></em></a>, <a href="/tutorials/create-organization/" target="_blank" rel="noopener"><em><strong>Organization Settings</strong></em></a>, <a href="/tutorials/manage-mails/" target="_blank" rel="noopener"><em><strong>Mail Settings</strong></em></a></em></p>
 - model: larpmanager.larpmanagertutorial
   fields:
     slug: manage-events
@@ -249,7 +301,7 @@
       <h2>Event features</h2>
       <p>To activate features for a specific event, go to <a href="/redirect/event/manage/features/" target="_blank" rel="noopener"><strong>Event &gt; Features</strong></a>:</p>
       <p><img src="/static/tutorials/040_advanced-features_02.webp" alt="Event features" width="992" height="576"></p>
-      <p>The page works like the organization one (see <a href="/tutorials/create-organization/#organization-features" target="_blank" rel="noopener"><em><strong>Create Organization</strong></em></a>). Some features need further settings, in <a href="/redirect/event/manage/config/" target="_blank" rel="noopener"><strong>Event &gt; Configuration</strong></a>.</p>
+      <p>The page works like the organization one (see <a href="/tutorials/create-organization/#organization-features" target="_blank" rel="noopener"><em><strong>Organization features</strong></em></a>). Some features need further settings, in <a href="/redirect/event/manage/config/" target="_blank" rel="noopener"><strong>Event &gt; Configuration</strong></a>.</p>
       <hr>
       <h2>Event sessions</h2>
       <p>An event can have multiple sessions (also called "runs" or "editions"), each with its own dates, registrations, and accounting, while sharing the main event configuration such as features, configurations, roles, tickets, forms, and other settings.</p>

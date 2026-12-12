@@ -615,6 +615,12 @@ body.floating_iframe .inner {
   background-color: rgba(var(--pri-rgb), 0.55);
 }
 
+/* Link opening a guide video, next to other links of a notice */
+.guide-video-link {
+  margin-left: 1em;
+  white-space: nowrap;
+}
+
 /* ---------------------------------------------------------------------------
    Manage
    --------------------------------------------------------------------------- */
