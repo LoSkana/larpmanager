@@ -92,6 +92,7 @@ from larpmanager.utils.core.exceptions import FeatureError
 from larpmanager.utils.core.paginate import exe_paginate
 from larpmanager.utils.edit.backend import save_log
 from larpmanager.utils.edit.exe import ExeAction, exe_delete, exe_edit, exe_new
+from larpmanager.utils.io.download.core import csv_response
 from larpmanager.utils.io.pdf import (
     get_membership_request,
     print_volunteer_registry,
@@ -1470,10 +1471,7 @@ def exe_newsletter_csv(request: HttpRequest, lang: str) -> HttpResponse:
     context = check_association_context(request, "exe_newsletter")
 
     # Set up CSV response with appropriate headers for file download
-    response = HttpResponse(
-        content_type="text/csv",
-        headers={"Content-Disposition": f'attachment; filename="Newsletter-{lang}.csv"'},
-    )
+    response = csv_response(f"Newsletter-{lang}.csv")
     writer = SanitizingCsvWriter(csv.writer(response))
 
     # Iterate through all memberships for the current association
