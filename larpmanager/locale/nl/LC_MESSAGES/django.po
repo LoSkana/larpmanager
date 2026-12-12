@@ -17386,3 +17386,53 @@ msgstr ""
 " en sluiers', we kunnen niet beloven dat je ze niet tegenkomt tijdens het "
 "evenement, maar we zullen ervoor zorgen dat ze geen deel uitmaken van je "
 "hoofdquests). Laat leeg als je niets te melden hebt!"
+
+msgid "A percentage is available for age discounts only"
+msgstr "Er geldt alleen een kortingspercentage voor leeftijdskortingen"
+
+msgid "Age discount on options"
+msgstr "Leeftijdskorting op opties"
+
+msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Alleen leeftijdskortingen: maximale leeftijd van de deelnemer op de eerste "
+"dag van het evenement"
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Alleen leeftijdskortingen: minimumleeftijd van de deelnemer op de eerste dag"
+" van het evenement"
+
+msgid "As percentage"
+msgstr "Als percentage"
+
+msgid ""
+"If checked, the age discounts apply to the ticket and to the paid options of"
+" the registration form; otherwise to the ticket only"
+msgstr ""
+"Als dit vakje is aangevinkt, gelden de leeftijdskortingen voor het ticket en"
+" voor de betaalde opties op het registratieformulier; anders gelden ze "
+"alleen voor het ticket"
+
+msgid ""
+"If checked, the value is a percentage of the fee instead of an amount (age "
+"discounts only)"
+msgstr ""
+"Als dit aangevinkt is, is de waarde een percentage van de vergoeding in "
+"plaats van een vast bedrag (alleen bij leeftijdskortingen)"
+
+msgid "Maximum age"
+msgstr "Maximale leeftijd"
+
+msgid "Minimum age"
+msgstr "Minimumleeftijd"
+
+msgid "The maximum age must not be lower than the minimum age"
+msgstr "De maximumleeftijd mag niet lager zijn dan de minimumleeftijd"
+
+msgid "The percentage cannot exceed 100"
+msgstr "Het percentage mag niet hoger zijn dan 100"

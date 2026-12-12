@@ -119,7 +119,7 @@ def get_registration_iscr(registration: Registration) -> int:
     if not registration.redeem_code:
         discount_items = AccountingItemDiscount.objects.filter(registration_id=registration.id)
         for discount_item in discount_items.select_related("disc"):
-            total_registration_fee -= discount_item.disc.value
+            total_registration_fee -= discount_item.deducted
 
     # Add any surcharges
     total_registration_fee += registration.surcharge

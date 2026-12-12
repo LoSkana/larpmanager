@@ -16826,3 +16826,49 @@ msgstr ""
 "fobií), spouštěcích témat ('čar a závojů', nemůžeme slíbit, že na ně během "
 "akce nenarazíš, ale zajistíme, aby nebyly součástí tvých hlavních Questů). "
 "Pokud nemáš věci k nahlášení, nech prázdné!"
+
+msgid "A percentage is available for age discounts only"
+msgstr "Procentní sleva se vztahuje pouze na věkové slevy"
+
+msgid "Age discount on options"
+msgstr "Věková sleva na opce"
+
+msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr "Pouze věkové slevy: maximální věk účastníka v první den akce"
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr "Pouze věkové slevy: minimální věk účastníka v první den akce"
+
+msgid "As percentage"
+msgstr "V procentech"
+
+msgid ""
+"If checked, the age discounts apply to the ticket and to the paid options of"
+" the registration form; otherwise to the ticket only"
+msgstr ""
+"Je-li toto políčko zaškrtnuto, věkové slevy se vztahují na vstupenku i na "
+"placené položky v registračním formuláři; v opačném případě se vztahují "
+"pouze na vstupenku"
+
+msgid ""
+"If checked, the value is a percentage of the fee instead of an amount (age "
+"discounts only)"
+msgstr ""
+"Je-li tato možnost zaškrtnuta, hodnota představuje procentuální podíl z "
+"poplatku namísto konkrétní částky (pouze u věkových slev)"
+
+msgid "Maximum age"
+msgstr "Maximální věk"
+
+msgid "Minimum age"
+msgstr "Minimální věk"
+
+msgid "The maximum age must not be lower than the minimum age"
+msgstr "Maximální věk nesmí být nižší než minimální věk"
+
+msgid "The percentage cannot exceed 100"
+msgstr "Tento procentní podíl nesmí překročit 100"

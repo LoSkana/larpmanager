@@ -17080,3 +17080,53 @@ msgstr ""
 "love at du ikke vil støte på dem i løpet av arrangementet, men vi vil sørge "
 "for at de ikke er en del av hoved-Questene dine). La feltet stå tomt hvis du"
 " ikke har noe å rapportere!"
+
+msgid "A percentage is available for age discounts only"
+msgstr "Prosentavslaget gjelder kun aldersrabatter"
+
+msgid "Age discount on options"
+msgstr "Aldersrabatt på opsjoner"
+
+msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Gjelder kun aldersrabatter: deltakerens maksimale alder på arrangementets "
+"første dag"
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Gjelder kun aldersrabatter: deltakerens minimumsalder på arrangementets "
+"første dag"
+
+msgid "As percentage"
+msgstr "I prosent"
+
+msgid ""
+"If checked, the age discounts apply to the ticket and to the paid options of"
+" the registration form; otherwise to the ticket only"
+msgstr ""
+"Hvis dette feltet er merket av, gjelder aldersrabattene både for billetten "
+"og for de betalte tilleggsvalgene i påmeldingsskjemaet; ellers gjelder de "
+"kun for billetten"
+
+msgid ""
+"If checked, the value is a percentage of the fee instead of an amount (age "
+"discounts only)"
+msgstr ""
+"Hvis dette feltet er merket av, angis verdien som en prosentandel av gebyret"
+" i stedet for et beløp (gjelder kun aldersrabatter)"
+
+msgid "Maximum age"
+msgstr "Maksimal alder"
+
+msgid "Minimum age"
+msgstr "Minimumsalder"
+
+msgid "The maximum age must not be lower than the minimum age"
+msgstr "Maksimalalderen må ikke være lavere enn minimumsalderen"
+
+msgid "The percentage cannot exceed 100"
+msgstr "Prosentandelen kan ikke overstige 100"
