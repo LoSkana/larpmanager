@@ -17064,3 +17064,221 @@ msgstr ""
 "inte kommer att stöta på dem under evenemanget, men vi kommer att se till "
 "att de inte är en del av dina huvudsakliga Quest). Lämna tomt om du inte har"
 " något att rapportera!"
+
+msgid "API URL"
+msgstr "API-URL"
+
+msgid "API token"
+msgstr "API-token"
+
+msgid "Association member groups"
+msgstr "Föreningens medlemsgrupper"
+
+msgid "Base URL of the EasyVerein API"
+msgstr "Basis-URL för EasyVerein-API:et"
+
+msgid "Department groups"
+msgstr "Avdelningsgrupper"
+
+msgid "EasyVerein"
+msgstr "EasyVerein"
+
+msgid ""
+"Integration with EasyVerein for members, discounts, invoices and calendar"
+msgstr ""
+"Integration med EasyVerein för medlemmar, rabatter, fakturor och kalender"
+
+msgid "Managed in EasyVerein"
+msgstr "Hanteras i EasyVerein"
+
+msgid ""
+"Names of the EasyVerein member groups of association members, separated by "
+"commas. If empty, every linked member who has not resigned is an association"
+" member"
+msgstr ""
+"Namnen på föreningens medlemsgrupper inom EasyVerein, åtskilda med "
+"kommatecken. Om fältet är tomt räknas alla kopplade medlemmar som inte har "
+"sagt upp sitt medlemskap som föreningsmedlemmar."
+
+msgid ""
+"Names of the EasyVerein member groups of this department, separated by "
+"commas"
+msgstr ""
+"Namnen på EasyVereins medlemsgrupper inom denna avdelning, åtskilda med "
+"kommatecken"
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr "Nu kan du konfigurera anslutningen till EasyVerein"
+
+msgid "Sign in with easyVerein"
+msgstr "Logga in med easyVerein"
+
+msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one. Without a token, the one of the "
+"installation is used, if configured"
+msgstr ""
+"Token som genererats i inställningarna för EasyVerein API. Det lagras i "
+"krypterad form. Lämna fältet tomt för att behålla det nuvarande tokenet. "
+"Utan ett token används installationens token, om detta har konfigurerats"
+
+msgid "Association member"
+msgstr "Föreningsmedlem"
+
+msgid ""
+"Association member and department member discounts are applied automatically"
+" to the members of the EasyVerein groups set in the organization "
+"configuration"
+msgstr ""
+"Rabatter för föreningsmedlemmar och avdelningsmedlemmar tillämpas "
+"automatiskt på medlemmarna i de EasyVerein-grupper som angetts i "
+"organisationens inställningar"
+
+msgid "Department member"
+msgstr "Medlem av avdelningen"
+
+msgid "0 EUR booking to settle an automatically cancelled invoice"
+msgstr "Bokning på 0 EUR för att reglera en automatiskt annullerad faktura"
+
+msgid "Amount to pay"
+msgstr "Belopp att betala"
+
+msgid "Asset management"
+msgstr "Kapitalförvaltning"
+
+msgid "Bank account"
+msgstr "Bankkonto"
+
+msgid "Billing account"
+msgstr "Faktureringskonto"
+
+#, python-format
+msgid "Change of the registration to %(event)s, correcting %(invoices)s"
+msgstr "Ändring av anmälan till %(event)s, korrigerar %(invoices)s"
+
+msgid "Collective item"
+msgstr "Sammanlagd post"
+
+msgid "Commercial business operation"
+msgstr "Kommersiell affärsverksamhet"
+
+msgid "Credit note"
+msgstr "Kreditnota"
+
+msgid "Credit note total"
+msgstr "Totalt belopp på kreditnotan"
+
+msgid "Download PDF"
+msgstr "Ladda ner PDF"
+
+msgid "IBAN, name or id of the EasyVerein bank account shown on the invoices"
+msgstr ""
+"IBAN, namn eller ID-nummer för EasyVereins bankkonto som anges på fakturorna"
+
+msgid ""
+"If checked, each registration gets an invoice in EasyVerein, and the "
+"payments reconciled there are booked on the registration. Do not activate "
+"payment methods in LarpManager"
+msgstr ""
+"Om denna ruta är markerad får varje anmälan en faktura i EasyVerein, och de "
+"betalningar som stäms av där bokförs på anmälan. Aktivera inte "
+"betalningssätt i LarpManager"
+
+#, python-brace-format
+msgid ""
+"Instructions shown to participants to pay their invoice: {number} is "
+"replaced by the invoice number, {amount} by the amount to pay, {iban}, {bic}"
+" and {account_holder} by the bank account and {epc_qr} by the QR code "
+"(GiroCode) for banking apps"
+msgstr ""
+"Anvisningar som visas för deltagarna om hur de ska betala sin faktura: "
+"{number} ersätts med fakturanumret, {amount} med det belopp som ska betalas,"
+" {iban}, {bic} och {account_holder} med bankkontouppgifterna och {epc_qr} "
+"med QR-koden (GiroCode) för bankappar"
+
+msgid "Invoice"
+msgstr "Faktura"
+
+msgid "Invoice number prefix"
+msgstr "Prefix för fakturanummer"
+
+msgid "Invoice total"
+msgstr "Fakturans totalsumma"
+
+msgid "Invoices"
+msgstr "Fakturor"
+
+msgid ""
+"Issuing the invoice takes longer than usual: please reload this page later."
+msgstr ""
+"Det tar längre tid än vanligt att skapa fakturan: försök ladda om sidan "
+"senare."
+
+msgid "Non-profit area"
+msgstr "Ideell sektor"
+
+msgid ""
+"Number of the EasyVerein billing account of the invoice items (e.g. 43010)"
+msgstr ""
+"Nummer på EasyVerein-faktureringskontot för fakturaposterna (t.ex. 43010)"
+
+msgid "Payment instructions"
+msgstr "Betalningsanvisningar"
+
+msgid ""
+"Payments are reconciled by the association and shown here within a day."
+msgstr "Betalningarna avstämmas av föreningen och visas här inom en dag."
+
+msgid "Prefix of the invoice numbers, unique for each organization"
+msgstr "Prefix för fakturanummer, unikt för varje organisation"
+
+msgid "Purpose operation"
+msgstr "Syfte och funktion"
+
+#, python-format
+msgid "Registration to %(event)s"
+msgstr "Anmälan till %(event)s"
+
+#, python-format
+msgid "Registration to %(event)s changed or cancelled"
+msgstr "Anmälan till %(event)s har ändrats eller avbokats"
+
+msgid "SKR42 tax sphere of the invoice items"
+msgstr "SKR42 – skatteområde för fakturaposterna"
+
+msgid "Show invoices"
+msgstr "Visa fakturor"
+
+msgid "Sphere"
+msgstr "Sfär"
+
+msgid "The invoice is not available yet, please try again later"
+msgstr "Fakturan är inte tillgänglig ännu. Vänligen försök igen senare."
+
+msgid "We will transfer the amount back to you."
+msgstr "Vi kommer att överföra beloppet tillbaka till dig."
+
+msgid ""
+"Your invoice is being issued, this page updates by itself in a few seconds."
+msgstr ""
+"Din faktura håller på att skapas. Den här sidan uppdateras automatiskt om "
+"några sekunder."
+
+msgid ""
+"If checked, the calendar events are visible to people outside the "
+"association"
+msgstr ""
+"Om denna ruta är markerad kan personer utanför föreningen se "
+"kalenderhändelserna"
+
+msgid ""
+"Name, short name or identifier of the EasyVerein calendar of the department."
+" If set, the visible sessions are published there, and updated or removed "
+"when they change"
+msgstr ""
+"Namn, kortnamn eller identifierare för avdelningens EasyVerein-kalender. Om "
+"detta anges publiceras de synliga tillfällena där och uppdateras eller tas "
+"bort när de ändras"
+
+msgid "Public calendar events"
+msgstr "Evenemang i den offentliga kalendern"

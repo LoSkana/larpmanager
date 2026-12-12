@@ -106,6 +106,36 @@
   width: 15em;
 }
 
+/* "Sign in with easyVerein" button, after github.com/SD-Software-Design-GmbH/easyVerein-oidc-example (MIT) */
+.easyverein_signin a.sign-in-eV-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 35px;
+  border: 1px solid #23985d;
+  border-radius: 10px;
+  background-color: white;
+  color: #23985d;
+  text-decoration: none;
+  overflow: hidden;
+}
+
+.easyverein_signin a.sign-in-eV-btn:hover {
+  background-color: #f0f0f0;
+}
+
+.easyverein_signin a.sign-in-eV-btn .logo {
+  width: 35px;
+  height: 100%;
+  margin-right: 10px;
+  border-radius: 7px 0 0 7px;
+}
+
+.easyverein_signin a.sign-in-eV-btn .eV-bn-text {
+  margin-right: 10px;
+  font-size: 16px;
+  font-weight: 100;
+}
+
 .login {
   max-width: 700px;
   margin: 0 auto;

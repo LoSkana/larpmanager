@@ -34,6 +34,19 @@
                 </a>
             </div>
         {% endif %}
+        {% oidc_provider_enabled "easyverein" as easyverein_login %}
+        {% if easyverein_login %}
+            <div class="allauth_signin easyverein_signin">
+                <a href="{% get_social_login_url 'easyverein' %}"
+                   id="easyverein_login"
+                   class="sign-in-eV-btn">
+                    <img src="https://easyverein.com/static/favicon/android-chrome-192x192.png"
+                         alt="easyVerein"
+                         class="logo" />
+                    <span class="eV-bn-text">{% trans "Sign in with easyVerein" %}</span>
+                </a>
+            </div>
+        {% endif %}
         <!--
 <i>The login using the Google account has been temporarily disable due to technical problems, we hope to get it working in few days.</i><br /><br />
 <i>In the meantime, you can login with this procedure: (1) perform a password reset, using your google email; (2) login with the new password</i>
@@ -66,8 +79,10 @@ $(function(){
     }
 
     if (isMobileNonChrome()) {
-        $('.allauth_signin a').hide();
-        $('.allauth_signin').append('<p>To use Google Single Sign On, please use a Chrome browser</p>');
+        // Only the Google login needs Chrome on mobile; other providers (e.g. EasyVerein) work everywhere
+        const googleSignin = $('.allauth_signin').not('.easyverein_signin');
+        googleSignin.find('a').hide();
+        googleSignin.append('<p>To use Google Single Sign On, please use a Chrome browser</p>');
     }
 
 });

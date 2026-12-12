@@ -1731,3 +1731,16 @@
     hidden: false
     module: users
     dependencies: []
+- model: larpmanager.feature
+  fields:
+    name: EasyVerein
+    descr: Integration with EasyVerein for members, discounts, invoices and calendar
+    slug: easyverein
+    overall: true
+    placeholder: false
+    order: 91
+    after_text: Now you can configure the connection to EasyVerein
+    after_link: config/easyverein
+    hidden: false
+    module: miscellany
+    dependencies: []

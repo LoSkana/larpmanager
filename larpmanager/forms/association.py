@@ -56,6 +56,7 @@ from larpmanager.models.association import (
 from larpmanager.models.member import Member
 from larpmanager.utils.larpmanager.versions import VERSIONS
 from larpmanager.utils.publication.radar import is_radar_available
+from larpmanager.utils.services.easyverein import EASYVEREIN_TOKEN_CONFIG, encrypt_easyverein_token
 
 RESERVED_SUBDOMAINS = frozenset({"admin", "api", "ftp", "mail", "smtp", "staging", "www"})
 NAME_WITHOUT_ALPHANUMERIC_ERROR = _("The name must contain letters or numbers")
@@ -429,6 +430,21 @@ class ExeConfigForm(ConfigForm):
         super().__init__(*args, **kwargs)
         self.prevent_canc = True
 
+        # The EasyVerein token is stored encrypted and never shown back
+        if EASYVEREIN_TOKEN_CONFIG in self.fields:
+            self.fields[EASYVEREIN_TOKEN_CONFIG].widget = forms.PasswordInput(render_value=False)
+            self.initial.pop(EASYVEREIN_TOKEN_CONFIG, None)
+
+    def _get_custom_field(self, field_definition: dict, result_dict: dict) -> None:
+        """Extract config values, encrypting the EasyVerein token and keeping it when left empty."""
+        if field_definition["key"] != EASYVEREIN_TOKEN_CONFIG:
+            super()._get_custom_field(field_definition, result_dict)
+            return
+
+        token = (self.cleaned_data.get(EASYVEREIN_TOKEN_CONFIG) or "").strip()
+        if token:
+            result_dict[EASYVEREIN_TOKEN_CONFIG] = encrypt_easyverein_token(self.instance.id, token)
+
     def set_configs(self) -> None:
         """Configure association-level settings."""
         # 1. Appearance
@@ -450,6 +466,7 @@ class ExeConfigForm(ConfigForm):
         # 5. Email and communications
         self.set_config_email()
         self.set_config_integration()
+        self.set_config_easyverein()
         self.set_config_publisher()
 
     def set_config_interface(self) -> None:
@@ -963,6 +980,121 @@ class ExeConfigForm(ConfigForm):
         field_label = _("Algorithm")
         field_help_text = _("Signing algorithm for the JWT token (default: HS256).")
         self.add_configs("app_integration_algorithm", ConfigType.CHAR, field_label, field_help_text)
+
+    def set_config_easyverein(self) -> None:
+        """Configure the connection to the EasyVerein API and the member groups."""
+        if "easyverein" not in self.params["features"]:
+            return
+
+        self.set_section("easyverein", _("EasyVerein"))
+
+        self.add_configs(
+            "easyverein_api_url",
+            ConfigType.CHAR,
+            _("API URL"),
+            _("Base URL of the EasyVerein API") + " (https://easyverein.com/api/v2.0)",
+        )
+
+        self.add_configs(
+            EASYVEREIN_TOKEN_CONFIG,
+            ConfigType.CHAR,
+            _("API token"),
+            _(
+                "Token generated in the EasyVerein API settings. It is stored encrypted, leave empty to keep the "
+                "current one. Without a token, the one of the installation is used, if configured"
+            ),
+        )
+
+        self.add_configs(
+            "easyverein_member_groups",
+            ConfigType.CHAR,
+            _("Association member groups"),
+            _(
+                "Names of the EasyVerein member groups of association members, separated by commas. If empty, "
+                "every linked member who has not resigned is an association member"
+            ),
+        )
+
+        self.add_configs(
+            "easyverein_department_groups",
+            ConfigType.CHAR,
+            _("Department groups"),
+            _("Names of the EasyVerein member groups of this department, separated by commas"),
+        )
+
+        self.add_configs(
+            "easyverein_invoices",
+            ConfigType.BOOL,
+            _("Invoices"),
+            _(
+                "If checked, each registration gets an invoice in EasyVerein, and the payments reconciled there "
+                "are booked on the registration. Do not activate payment methods in LarpManager"
+            ),
+        )
+
+        self.add_configs(
+            "easyverein_invoice_prefix",
+            ConfigType.CHAR,
+            _("Invoice number prefix"),
+            _("Prefix of the invoice numbers, unique for each organization") + " (LM-)",
+        )
+
+        self.add_configs(
+            "easyverein_billing_account",
+            ConfigType.CHAR,
+            _("Billing account"),
+            _("Number of the EasyVerein billing account of the invoice items (e.g. 43010)"),
+        )
+
+        sphere_choices = [
+            ("", _("Collective item")),
+            ("1", _("Non-profit area")),
+            ("2", _("Asset management")),
+            ("3", _("Purpose operation")),
+            ("4", _("Commercial business operation")),
+        ]
+        self.add_configs(
+            "easyverein_sphere",
+            ConfigType.CHOICE,
+            _("Sphere"),
+            _("SKR42 tax sphere of the invoice items"),
+            sphere_choices,
+        )
+
+        self.add_configs(
+            "easyverein_bank_account",
+            ConfigType.CHAR,
+            _("Bank account"),
+            _("IBAN, name or id of the EasyVerein bank account shown on the invoices"),
+        )
+
+        self.add_configs(
+            "easyverein_payment_info",
+            ConfigType.HTML,
+            _("Payment instructions"),
+            _(
+                "Instructions shown to participants to pay their invoice: {number} is replaced by the invoice "
+                "number, {amount} by the amount to pay, {iban}, {bic} and {account_holder} by the bank account "
+                "and {epc_qr} by the QR code (GiroCode) for banking apps"
+            ),
+        )
+
+        self.add_configs(
+            "easyverein_calendar_id",
+            ConfigType.CHAR,
+            _("Calendar"),
+            _(
+                "Name, short name or identifier of the EasyVerein calendar of the department. If set, the "
+                "visible sessions are published there, and updated or removed when they change"
+            ),
+        )
+
+        self.add_configs(
+            "easyverein_calendar_public",
+            ConfigType.BOOL,
+            _("Public calendar events"),
+            _("If checked, the calendar events are visible to people outside the association"),
+        )
 
     def set_config_receipts(self) -> None:
         """Configure APS non-fiscal receipt header fields."""

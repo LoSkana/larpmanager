@@ -15037,3 +15037,187 @@ msgstr ""
 
 msgid "Your gifted registration has been redeemed!"
 msgstr ""
+
+msgid "API URL"
+msgstr ""
+
+msgid "API token"
+msgstr ""
+
+msgid "Association member groups"
+msgstr ""
+
+msgid "Base URL of the EasyVerein API"
+msgstr ""
+
+msgid "Department groups"
+msgstr ""
+
+msgid "EasyVerein"
+msgstr ""
+
+msgid ""
+"Integration with EasyVerein for members, discounts, invoices and calendar"
+msgstr ""
+
+msgid "Managed in EasyVerein"
+msgstr ""
+
+msgid ""
+"Names of the EasyVerein member groups of association members, separated by "
+"commas. If empty, every linked member who has not resigned is an association "
+"member"
+msgstr ""
+
+msgid ""
+"Names of the EasyVerein member groups of this department, separated by commas"
+msgstr ""
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr ""
+
+msgid "Sign in with easyVerein"
+msgstr ""
+
+msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one. Without a token, the one of the "
+"installation is used, if configured"
+msgstr ""
+
+msgid "Association member"
+msgstr ""
+
+msgid ""
+"Association member and department member discounts are applied automatically "
+"to the members of the EasyVerein groups set in the organization configuration"
+msgstr ""
+
+msgid "Department member"
+msgstr ""
+
+msgid "0 EUR booking to settle an automatically cancelled invoice"
+msgstr ""
+
+msgid "Amount to pay"
+msgstr ""
+
+msgid "Asset management"
+msgstr ""
+
+msgid "Bank account"
+msgstr ""
+
+msgid "Billing account"
+msgstr ""
+
+#, python-format
+msgid "Change of the registration to %(event)s, correcting %(invoices)s"
+msgstr ""
+
+msgid "Collective item"
+msgstr ""
+
+msgid "Commercial business operation"
+msgstr ""
+
+msgid "Credit note"
+msgstr ""
+
+msgid "Credit note total"
+msgstr ""
+
+msgid "Download PDF"
+msgstr ""
+
+msgid "IBAN, name or id of the EasyVerein bank account shown on the invoices"
+msgstr ""
+
+msgid ""
+"If checked, each registration gets an invoice in EasyVerein, and the "
+"payments reconciled there are booked on the registration. Do not activate "
+"payment methods in LarpManager"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Instructions shown to participants to pay their invoice: {number} is "
+"replaced by the invoice number, {amount} by the amount to pay, {iban}, {bic} "
+"and {account_holder} by the bank account and {epc_qr} by the QR code "
+"(GiroCode) for banking apps"
+msgstr ""
+
+msgid "Invoice"
+msgstr ""
+
+msgid "Invoice number prefix"
+msgstr ""
+
+msgid "Invoice total"
+msgstr ""
+
+msgid "Invoices"
+msgstr ""
+
+msgid ""
+"Issuing the invoice takes longer than usual: please reload this page later."
+msgstr ""
+
+msgid "Non-profit area"
+msgstr ""
+
+msgid ""
+"Number of the EasyVerein billing account of the invoice items (e.g. 43010)"
+msgstr ""
+
+msgid "Payment instructions"
+msgstr ""
+
+msgid "Payments are reconciled by the association and shown here within a day."
+msgstr ""
+
+msgid "Prefix of the invoice numbers, unique for each organization"
+msgstr ""
+
+msgid "Purpose operation"
+msgstr ""
+
+#, python-format
+msgid "Registration to %(event)s"
+msgstr ""
+
+#, python-format
+msgid "Registration to %(event)s changed or cancelled"
+msgstr ""
+
+msgid "SKR42 tax sphere of the invoice items"
+msgstr ""
+
+msgid "Show invoices"
+msgstr ""
+
+msgid "Sphere"
+msgstr ""
+
+msgid "The invoice is not available yet, please try again later"
+msgstr ""
+
+msgid "We will transfer the amount back to you."
+msgstr ""
+
+msgid ""
+"Your invoice is being issued, this page updates by itself in a few seconds."
+msgstr ""
+
+msgid ""
+"If checked, the calendar events are visible to people outside the association"
+msgstr ""
+
+msgid ""
+"Name, short name or identifier of the EasyVerein calendar of the department. "
+"If set, the visible sessions are published there, and updated or removed "
+"when they change"
+msgstr ""
+
+msgid "Public calendar events"
+msgstr ""

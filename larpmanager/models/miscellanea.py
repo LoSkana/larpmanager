@@ -593,6 +593,32 @@ class WarehouseItemAssignment(UuidMixin, BaseModel):
         ]
 
 
+class EasyvereinLink(BaseModel):
+    """Links an object of an organization to its counterpart in EasyVerein."""
+
+    association = models.ForeignKey(Association, on_delete=models.CASCADE, related_name="easyverein_links")
+
+    kind = models.CharField(max_length=20)
+
+    object_id = models.IntegerField()
+
+    easyverein_id = models.CharField(max_length=100)
+
+    class Meta:
+        indexes: ClassVar[list] = [models.Index(fields=["association", "kind", "easyverein_id"])]
+        constraints: ClassVar[list] = [
+            UniqueConstraint(
+                fields=["association", "kind", "object_id"],
+                condition=Q(deleted=None),
+                name="unique_easyverein_link_object",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        """Return kind and both identifiers."""
+        return f"{self.kind} {self.object_id} - {self.easyverein_id}"
+
+
 class ShuttleStatus(models.TextChoices):
     """Represents ShuttleStatus model."""
 

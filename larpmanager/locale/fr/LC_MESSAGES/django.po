@@ -17521,3 +17521,227 @@ msgstr ""
 "les rencontreras pas lors de l'événement, mais nous nous assurerons qu'ils "
 "ne font pas partie de tes Quest principales). Laisse vide si tu n'as rien à "
 "signaler !"
+
+msgid "API URL"
+msgstr "URL de l'API"
+
+msgid "API token"
+msgstr "jeton API"
+
+msgid "Association member groups"
+msgstr "Groupes membres de l'association"
+
+msgid "Base URL of the EasyVerein API"
+msgstr "URL de base de l'API EasyVerein"
+
+msgid "Department groups"
+msgstr "Groupes de départements"
+
+msgid "EasyVerein"
+msgstr "EasyVerein"
+
+msgid ""
+"Integration with EasyVerein for members, discounts, invoices and calendar"
+msgstr ""
+"Intégration avec EasyVerein pour les membres, les réductions, les factures "
+"et le calendrier"
+
+msgid "Managed in EasyVerein"
+msgstr "Géré dans EasyVerein"
+
+msgid ""
+"Names of the EasyVerein member groups of association members, separated by "
+"commas. If empty, every linked member who has not resigned is an association"
+" member"
+msgstr ""
+"Noms des groupes membres d'EasyVerein, séparés par des virgules. Si ce champ"
+" est vide, tous les membres associés qui n'ont pas démissionné sont "
+"considérés comme membres de l'association."
+
+msgid ""
+"Names of the EasyVerein member groups of this department, separated by "
+"commas"
+msgstr ""
+"Les noms des groupes membres d'EasyVerein de ce département, séparés par des"
+" virgules"
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr "Tu peux maintenant configurer la connexion à EasyVerein"
+
+msgid "Sign in with easyVerein"
+msgstr "Se connecter avec easyVerein"
+
+msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one. Without a token, the one of the "
+"installation is used, if configured"
+msgstr ""
+"Jeton généré dans les paramètres de l'API EasyVerein. Il est stocké sous "
+"forme chiffrée ; laisse ce champ vide pour conserver le jeton actuel. En "
+"l'absence de jeton, c'est celui de l'installation qui est utilisé, s'il a "
+"été configuré."
+
+msgid "Association member"
+msgstr "Membre de l'association"
+
+msgid ""
+"Association member and department member discounts are applied automatically"
+" to the members of the EasyVerein groups set in the organization "
+"configuration"
+msgstr ""
+"Les réductions réservées aux membres de l'association et aux membres du "
+"service sont appliquées automatiquement aux membres des groupes EasyVerein "
+"définis dans la configuration de l'organisation"
+
+msgid "Department member"
+msgstr "Membre du département"
+
+msgid "0 EUR booking to settle an automatically cancelled invoice"
+msgstr "Réservation de 0 EUR pour régler une facture annulée automatiquement"
+
+msgid "Amount to pay"
+msgstr "Montant à payer"
+
+msgid "Asset management"
+msgstr "Gestion d'actifs"
+
+msgid "Bank account"
+msgstr "Compte bancaire"
+
+msgid "Billing account"
+msgstr "Compte de facturation"
+
+#, python-format
+msgid "Change of the registration to %(event)s, correcting %(invoices)s"
+msgstr "Modification de l'inscription à %(event)s, corrigeant %(invoices)s"
+
+msgid "Collective item"
+msgstr "Poste collectif"
+
+msgid "Commercial business operation"
+msgstr "Exploitation d'une entreprise commerciale"
+
+msgid "Credit note"
+msgstr "Note de crédit"
+
+msgid "Credit note total"
+msgstr "Montant total de l'avoir"
+
+msgid "Download PDF"
+msgstr "Télécharger le PDF"
+
+msgid "IBAN, name or id of the EasyVerein bank account shown on the invoices"
+msgstr ""
+"IBAN, nom ou numéro d'identification du compte bancaire EasyVerein indiqué "
+"sur les factures"
+
+msgid ""
+"If checked, each registration gets an invoice in EasyVerein, and the "
+"payments reconciled there are booked on the registration. Do not activate "
+"payment methods in LarpManager"
+msgstr ""
+"Si cette case est cochée, chaque inscription reçoit une facture dans "
+"EasyVerein, et les paiements rapprochés dans ce logiciel sont comptabilisés "
+"sur l'inscription. N'active pas les modes de paiement dans LarpManager"
+
+#, python-brace-format
+msgid ""
+"Instructions shown to participants to pay their invoice: {number} is "
+"replaced by the invoice number, {amount} by the amount to pay, {iban}, {bic}"
+" and {account_holder} by the bank account and {epc_qr} by the QR code "
+"(GiroCode) for banking apps"
+msgstr ""
+"Instructions données aux participants pour régler leur facture : {number} "
+"est remplacé par le numéro de facture, {amount} par le montant à payer, "
+"{iban}, {bic} et {account_holder} par les coordonnées bancaires et {epc_qr} "
+"par le code QR (GiroCode) pour les applications bancaires"
+
+msgid "Invoice"
+msgstr "Facture"
+
+msgid "Invoice number prefix"
+msgstr "Préfixe du numéro de facture"
+
+msgid "Invoice total"
+msgstr "Montant total de la facture"
+
+msgid "Invoices"
+msgstr "Factures"
+
+msgid ""
+"Issuing the invoice takes longer than usual: please reload this page later."
+msgstr ""
+"La création de la facture prend plus de temps que d'habitude : recharge "
+"cette page un peu plus tard."
+
+msgid "Non-profit area"
+msgstr "Secteur associatif"
+
+msgid ""
+"Number of the EasyVerein billing account of the invoice items (e.g. 43010)"
+msgstr ""
+"Numéro du compte de facturation EasyVerein correspondant aux lignes de "
+"facture (par ex. 43010)"
+
+msgid "Payment instructions"
+msgstr "Instructions de paiement"
+
+msgid ""
+"Payments are reconciled by the association and shown here within a day."
+msgstr ""
+"Les paiements sont validés par l'association et apparaissent ici dans la "
+"journée."
+
+msgid "Prefix of the invoice numbers, unique for each organization"
+msgstr "Préfixe des numéros de facture, unique pour chaque organisation"
+
+msgid "Purpose operation"
+msgstr "Fonctionnement prévu"
+
+#, python-format
+msgid "Registration to %(event)s"
+msgstr "Inscription aux %(event)s"
+
+#, python-format
+msgid "Registration to %(event)s changed or cancelled"
+msgstr "Les inscriptions à %(event)s ont été modifiées ou annulées"
+
+msgid "SKR42 tax sphere of the invoice items"
+msgstr "SKR42 : périmètre fiscal des lignes de facture"
+
+msgid "Show invoices"
+msgstr "Afficher les factures"
+
+msgid "Sphere"
+msgstr "Sphère"
+
+msgid "The invoice is not available yet, please try again later"
+msgstr "La facture n'est pas encore disponible, essaie plus tard"
+
+msgid "We will transfer the amount back to you."
+msgstr "On te remboursera ce montant."
+
+msgid ""
+"Your invoice is being issued, this page updates by itself in a few seconds."
+msgstr ""
+"Ta facture est en cours d'établissement ; cette page se rafraîchira "
+"automatiquement dans quelques secondes."
+
+msgid ""
+"If checked, the calendar events are visible to people outside the "
+"association"
+msgstr ""
+"Si cette case est cochée, les événements du calendrier sont visibles par les"
+" personnes extérieures à l'association"
+
+msgid ""
+"Name, short name or identifier of the EasyVerein calendar of the department."
+" If set, the visible sessions are published there, and updated or removed "
+"when they change"
+msgstr ""
+"Nom, nom abrégé ou identifiant du calendrier EasyVerein du département. Si "
+"ce champ est renseigné, les séances visibles y sont publiées, puis mises à "
+"jour ou supprimées en cas de modification."
+
+msgid "Public calendar events"
+msgstr "Événements du calendrier public"

@@ -17516,3 +17516,229 @@ msgstr ""
 "αποτελούν trigger («lines and veils», δεν μπορούμε να υποσχεθούμε ότι δεν θα"
 " τα συναντήσεις στην εκδήλωση, αλλά θα φροντίσουμε να μην αποτελούν μέρος "
 "των κύριων Quest σου). Άφησέ το κενό αν δεν έχεις κάτι να αναφέρεις!"
+
+msgid "API URL"
+msgstr "Διεύθυνση URL API"
+
+msgid "API token"
+msgstr "Διακριτικό API"
+
+msgid "Association member groups"
+msgstr "Ομάδες-μέλη του Συλλόγου"
+
+msgid "Base URL of the EasyVerein API"
+msgstr "Βασική διεύθυνση URL του API του EasyVerein"
+
+msgid "Department groups"
+msgstr "Ομάδες τμημάτων"
+
+msgid "EasyVerein"
+msgstr "EasyVerein"
+
+msgid ""
+"Integration with EasyVerein for members, discounts, invoices and calendar"
+msgstr ""
+"Ενσωμάτωση με το EasyVerein για μέλη, εκπτώσεις, τιμολόγια και ημερολόγιο"
+
+msgid "Managed in EasyVerein"
+msgstr "Διαχείριση μέσω του EasyVerein"
+
+msgid ""
+"Names of the EasyVerein member groups of association members, separated by "
+"commas. If empty, every linked member who has not resigned is an association"
+" member"
+msgstr ""
+"Ονόματα των ομάδων μελών του EasyVerein που ανήκουν στον σύλλογο, "
+"διαχωρισμένα με κόμματα. Εάν το πεδίο είναι κενό, κάθε συνδεδεμένο μέλος που"
+" δεν έχει παραιτηθεί θεωρείται μέλος του συλλόγου"
+
+msgid ""
+"Names of the EasyVerein member groups of this department, separated by "
+"commas"
+msgstr ""
+"Ονόματα των ομάδων-μελών του EasyVerein αυτού του τμήματος, διαχωρισμένα με "
+"κόμματα"
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr "Τώρα μπορείτε να ρυθμίσετε τη σύνδεση με το EasyVerein"
+
+msgid "Sign in with easyVerein"
+msgstr "Σύνδεση μέσω του easyVerein"
+
+msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one. Without a token, the one of the "
+"installation is used, if configured"
+msgstr ""
+"Διακριτικό που δημιουργήθηκε στις ρυθμίσεις του API του EasyVerein. "
+"Αποθηκεύεται κρυπτογραφημένο· αφήστε το πεδίο κενό για να διατηρήσετε το "
+"τρέχον. Εάν δεν υπάρχει διακριτικό, χρησιμοποιείται αυτό της εγκατάστασης, "
+"εφόσον έχει ρυθμιστεί"
+
+msgid "Association member"
+msgstr "Μέλος του συλλόγου"
+
+msgid ""
+"Association member and department member discounts are applied automatically"
+" to the members of the EasyVerein groups set in the organization "
+"configuration"
+msgstr ""
+"Οι εκπτώσεις για τα μέλη του συλλόγου και τα μέλη των τμημάτων εφαρμόζονται "
+"αυτόματα στα μέλη των ομάδων του EasyVerein που έχουν οριστεί στις ρυθμίσεις"
+" του οργανισμού"
+
+msgid "Department member"
+msgstr "Μέλος του Τμήματος"
+
+msgid "0 EUR booking to settle an automatically cancelled invoice"
+msgstr ""
+"Κράτηση ύψους 0 ευρώ για την εξόφληση ενός τιμολογίου που ακυρώθηκε αυτόματα"
+
+msgid "Amount to pay"
+msgstr "Ποσό προς πληρωμή"
+
+msgid "Asset management"
+msgstr "Διαχείριση περιουσιακών στοιχείων"
+
+msgid "Bank account"
+msgstr "Τραπεζικός λογαριασμός"
+
+msgid "Billing account"
+msgstr "Λογαριασμός χρέωσης"
+
+#, python-format
+msgid "Change of the registration to %(event)s, correcting %(invoices)s"
+msgstr "Αλλαγή της εγγραφής σε %(event)s, διόρθωση των %(invoices)s"
+
+msgid "Collective item"
+msgstr "Συλλογικό στοιχείο"
+
+msgid "Commercial business operation"
+msgstr "Εμπορική δραστηριότητα"
+
+msgid "Credit note"
+msgstr "Πιστωτικό σημείωμα"
+
+msgid "Credit note total"
+msgstr "Σύνολο πιστωτικού σημειώματος"
+
+msgid "Download PDF"
+msgstr "Λήψη PDF"
+
+msgid "IBAN, name or id of the EasyVerein bank account shown on the invoices"
+msgstr ""
+"IBAN, όνομα ή αριθμός ταυτότητας του τραπεζικού λογαριασμού της EasyVerein "
+"που αναγράφεται στα τιμολόγια"
+
+msgid ""
+"If checked, each registration gets an invoice in EasyVerein, and the "
+"payments reconciled there are booked on the registration. Do not activate "
+"payment methods in LarpManager"
+msgstr ""
+"Εάν είναι επιλεγμένο, κάθε εγγραφή λαμβάνει ένα τιμολόγιο στο EasyVerein, "
+"και οι πληρωμές που συμφωνούνται εκεί καταχωρούνται στην εγγραφή. Μην "
+"ενεργοποιείτε τρόπους πληρωμής στο LarpManager"
+
+#, python-brace-format
+msgid ""
+"Instructions shown to participants to pay their invoice: {number} is "
+"replaced by the invoice number, {amount} by the amount to pay, {iban}, {bic}"
+" and {account_holder} by the bank account and {epc_qr} by the QR code "
+"(GiroCode) for banking apps"
+msgstr ""
+"Οδηγίες που εμφανίζονται στους συμμετέχοντες για την εξόφληση του τιμολογίου"
+" τους: το {number} αντικαθίσταται από τον αριθμό του τιμολογίου, το {amount}"
+" από το ποσό προς πληρωμή, τα {iban}, {bic} και {account_holder} από τα "
+"στοιχεία του τραπεζικού λογαριασμού και το {epc_qr} από τον κωδικό QR "
+"(GiroCode) για τις τραπεζικές εφαρμογές"
+
+msgid "Invoice"
+msgstr "Τιμολόγιο"
+
+msgid "Invoice number prefix"
+msgstr "Πρόθεμα αριθμού τιμολογίου"
+
+msgid "Invoice total"
+msgstr "Σύνολο τιμολογίου"
+
+msgid "Invoices"
+msgstr "Τιμολόγια"
+
+msgid ""
+"Issuing the invoice takes longer than usual: please reload this page later."
+msgstr ""
+"Η έκδοση του τιμολογίου διαρκεί περισσότερο από το συνηθισμένο: παρακαλώ "
+"ανανεώστε αυτή τη σελίδα αργότερα."
+
+msgid "Non-profit area"
+msgstr "Τομέας μη κερδοσκοπικών οργανισμών"
+
+msgid ""
+"Number of the EasyVerein billing account of the invoice items (e.g. 43010)"
+msgstr ""
+"Αριθμός του λογαριασμού χρέωσης EasyVerein των στοιχείων του τιμολογίου "
+"(π.χ. 43010)"
+
+msgid "Payment instructions"
+msgstr "Οδηγίες πληρωμής"
+
+msgid ""
+"Payments are reconciled by the association and shown here within a day."
+msgstr ""
+"Οι πληρωμές ελέγχονται από τον σύλλογο και εμφανίζονται εδώ εντός μιας "
+"ημέρας."
+
+msgid "Prefix of the invoice numbers, unique for each organization"
+msgstr "Πρόθεμα των αριθμών τιμολογίων, μοναδικά για κάθε οργανισμό"
+
+msgid "Purpose operation"
+msgstr "Σκοπός λειτουργίας"
+
+#, python-format
+msgid "Registration to %(event)s"
+msgstr "Εγγραφή στις %(event)s"
+
+#, python-format
+msgid "Registration to %(event)s changed or cancelled"
+msgstr "Η εγγραφή στις εκδηλώσεις %(event)s έχει τροποποιηθεί ή ακυρωθεί"
+
+msgid "SKR42 tax sphere of the invoice items"
+msgstr "SKR42: φορολογική σφαίρα των στοιχείων του τιμολογίου"
+
+msgid "Show invoices"
+msgstr "Εμφάνιση τιμολογίων"
+
+msgid "Sphere"
+msgstr "Σφαίρα"
+
+msgid "The invoice is not available yet, please try again later"
+msgstr ""
+"Το τιμολόγιο δεν είναι ακόμα διαθέσιμο. Παρακαλώ, δοκιμάστε ξανά αργότερα."
+
+msgid "We will transfer the amount back to you."
+msgstr "Θα σας επιστρέψουμε το ποσό."
+
+msgid ""
+"Your invoice is being issued, this page updates by itself in a few seconds."
+msgstr ""
+"Το τιμολόγιό σας βρίσκεται σε διαδικασία έκδοσης. Αυτή η σελίδα θα ανανεωθεί"
+" αυτόματα σε λίγα δευτερόλεπτα."
+
+msgid ""
+"If checked, the calendar events are visible to people outside the "
+"association"
+msgstr ""
+"Εάν είναι επιλεγμένο, τα συμβάντα του ημερολογίου είναι ορατά σε άτομα εκτός"
+" του συλλόγου"
+
+msgid ""
+"Name, short name or identifier of the EasyVerein calendar of the department."
+" If set, the visible sessions are published there, and updated or removed "
+"when they change"
+msgstr ""
+"Όνομα, σύντομο όνομα ή αναγνωριστικό του ημερολογίου EasyVerein του "
+"τμήματος. Εάν έχει οριστεί, οι ορατές συνεδρίες δημοσιεύονται εκεί και "
+"ενημερώνονται ή διαγράφονται όταν αλλάζουν"
+
+msgid "Public calendar events"
+msgstr "Δημόσιες εκδηλώσεις ημερολογίου"

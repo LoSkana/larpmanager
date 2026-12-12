@@ -16826,3 +16826,219 @@ msgstr ""
 "fobií), spouštěcích témat ('čar a závojů', nemůžeme slíbit, že na ně během "
 "akce nenarazíš, ale zajistíme, aby nebyly součástí tvých hlavních Questů). "
 "Pokud nemáš věci k nahlášení, nech prázdné!"
+
+msgid "API URL"
+msgstr "URL rozhraní API"
+
+msgid "API token"
+msgstr "Token API"
+
+msgid "Association member groups"
+msgstr "Členské skupiny sdružení"
+
+msgid "Base URL of the EasyVerein API"
+msgstr "Základní URL rozhraní API EasyVerein"
+
+msgid "Department groups"
+msgstr "Skupiny oddělení"
+
+msgid "EasyVerein"
+msgstr "EasyVerein"
+
+msgid ""
+"Integration with EasyVerein for members, discounts, invoices and calendar"
+msgstr ""
+"Propojení s aplikací EasyVerein pro správu členů, slev, faktur a kalendáře"
+
+msgid "Managed in EasyVerein"
+msgstr "Spravováno v EasyVerein"
+
+msgid ""
+"Names of the EasyVerein member groups of association members, separated by "
+"commas. If empty, every linked member who has not resigned is an association"
+" member"
+msgstr ""
+"Názvy členských skupin EasyVerein, které jsou členy sdružení, oddělené "
+"čárkami. Je-li pole prázdné, je členem sdružení každý propojený člen, který "
+"nevystoupil."
+
+msgid ""
+"Names of the EasyVerein member groups of this department, separated by "
+"commas"
+msgstr "Názvy členských skupin EasyVerein tohoto oddělení, oddělené čárkami"
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr "Nyní můžete nastavit připojení k EasyVerein"
+
+msgid "Sign in with easyVerein"
+msgstr "Přihlaste se přes easyVerein"
+
+msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one. Without a token, the one of the "
+"installation is used, if configured"
+msgstr ""
+"Token vygenerovaný v nastavení API EasyVerein. Je uložen v zašifrované "
+"podobě; pokud chcete zachovat aktuální token, ponechte pole prázdné. Bez "
+"zadání tokenu se použije token instalace, pokud je nakonfigurován."
+
+msgid "Association member"
+msgstr "Člen sdružení"
+
+msgid ""
+"Association member and department member discounts are applied automatically"
+" to the members of the EasyVerein groups set in the organization "
+"configuration"
+msgstr ""
+"Slevy pro členy sdružení a členy oddělení se automaticky uplatňují na členy "
+"skupin EasyVerein nastavených v konfiguraci organizace"
+
+msgid "Department member"
+msgstr "Člen katedry"
+
+msgid "0 EUR booking to settle an automatically cancelled invoice"
+msgstr "Rezervace ve výši 0 EUR k vyrovnání automaticky zrušené faktury"
+
+msgid "Amount to pay"
+msgstr "Částka k zaplacení"
+
+msgid "Asset management"
+msgstr "Správa aktiv"
+
+msgid "Bank account"
+msgstr "Bankovní účet"
+
+msgid "Billing account"
+msgstr "Účet pro fakturaci"
+
+#, python-format
+msgid "Change of the registration to %(event)s, correcting %(invoices)s"
+msgstr "Změna registrace na %(event)s, oprava %(invoices)s"
+
+msgid "Collective item"
+msgstr "Souhrnná položka"
+
+msgid "Commercial business operation"
+msgstr "Obchodní činnost"
+
+msgid "Credit note"
+msgstr "Dobropis"
+
+msgid "Credit note total"
+msgstr "Celková částka dobropisu"
+
+msgid "Download PDF"
+msgstr "Stáhnout PDF"
+
+msgid "IBAN, name or id of the EasyVerein bank account shown on the invoices"
+msgstr ""
+"IBAN, název nebo identifikační číslo bankovního účtu EasyVerein uvedené na "
+"fakturách"
+
+msgid ""
+"If checked, each registration gets an invoice in EasyVerein, and the "
+"payments reconciled there are booked on the registration. Do not activate "
+"payment methods in LarpManager"
+msgstr ""
+"Je-li tato možnost zaškrtnuta, každá registrace obdrží fakturu v systému "
+"EasyVerein a platby, které jsou tam zaúčtovány, se přiřadí k dané "
+"registraci. Neaktivujte platební metody v LarpManageru"
+
+#, python-brace-format
+msgid ""
+"Instructions shown to participants to pay their invoice: {number} is "
+"replaced by the invoice number, {amount} by the amount to pay, {iban}, {bic}"
+" and {account_holder} by the bank account and {epc_qr} by the QR code "
+"(GiroCode) for banking apps"
+msgstr ""
+"Pokyny pro účastníky k úhradě faktury: {number} se nahradí číslem faktury, "
+"{amount} částkou k úhradě, {iban}, {bic} a {account_holder} údaji o "
+"bankovním účtu a {epc_qr} QR kódem (GiroCode) pro bankovní aplikace"
+
+msgid "Invoice"
+msgstr "Faktura"
+
+msgid "Invoice number prefix"
+msgstr "Předpona čísla faktury"
+
+msgid "Invoice total"
+msgstr "Celková částka faktury"
+
+msgid "Invoices"
+msgstr "Faktury"
+
+msgid ""
+"Issuing the invoice takes longer than usual: please reload this page later."
+msgstr ""
+"Vystavení faktury trvá déle než obvykle: prosím, stránku později znovu "
+"načtěte."
+
+msgid "Non-profit area"
+msgstr "Nezisková sféra"
+
+msgid ""
+"Number of the EasyVerein billing account of the invoice items (e.g. 43010)"
+msgstr ""
+"Číslo fakturačního účtu EasyVerein u jednotlivých položek faktury (např. "
+"43010)"
+
+msgid "Payment instructions"
+msgstr "Platební pokyny"
+
+msgid ""
+"Payments are reconciled by the association and shown here within a day."
+msgstr "Platby jsou sdružením zúčtovány a zde se zobrazí do jednoho dne."
+
+msgid "Prefix of the invoice numbers, unique for each organization"
+msgstr "Předpona čísel faktur, jedinečná pro každou organizaci"
+
+msgid "Purpose operation"
+msgstr "Účel provozu"
+
+#, python-format
+msgid "Registration to %(event)s"
+msgstr "Registrace na %(event)s"
+
+#, python-format
+msgid "Registration to %(event)s changed or cancelled"
+msgstr "Změna nebo zrušení registrace na %(event)s"
+
+msgid "SKR42 tax sphere of the invoice items"
+msgstr "Daňová sféra položek faktury SKR42"
+
+msgid "Show invoices"
+msgstr "Zobrazit faktury"
+
+msgid "Sphere"
+msgstr "Koule"
+
+msgid "The invoice is not available yet, please try again later"
+msgstr "Faktura zatím není k dispozici, zkuste to prosím později"
+
+msgid "We will transfer the amount back to you."
+msgstr "Částku vám převedeme zpět."
+
+msgid ""
+"Your invoice is being issued, this page updates by itself in a few seconds."
+msgstr ""
+"Vaše faktura se právě vystavuje, tato stránka se za několik sekund "
+"automaticky aktualizuje."
+
+msgid ""
+"If checked, the calendar events are visible to people outside the "
+"association"
+msgstr ""
+"Je-li tato možnost zaškrtnuta, jsou události v kalendáři viditelné i pro "
+"osoby mimo sdružení"
+
+msgid ""
+"Name, short name or identifier of the EasyVerein calendar of the department."
+" If set, the visible sessions are published there, and updated or removed "
+"when they change"
+msgstr ""
+"Název, zkrácený název nebo identifikátor kalendáře EasyVerein daného "
+"oddělení. Je-li tento údaj nastaven, jsou zde zveřejňovány viditelné akce a "
+"při jejich změnách se aktualizují nebo odstraňují."
+
+msgid "Public calendar events"
+msgstr "Události ve veřejném kalendáři"
