@@ -1407,6 +1407,9 @@ class OrgaWritingQuestionForm(BaseModelForm):
                 QuestionStatus.OPTIONAL: _("The question is shown, and can be filled by the player"),
                 QuestionStatus.MANDATORY: _("The question needs to be filled by the player"),
                 QuestionStatus.DISABLED: _("The question is shown read only, the player cannot change it"),
+                QuestionStatus.LOCKED: _(
+                    "The question can be filled when first saved, then the player cannot change it"
+                ),
                 QuestionStatus.HIDDEN: _("The question is not shown to the player"),
             }
 

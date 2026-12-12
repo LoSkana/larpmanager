@@ -17193,3 +17193,13 @@ msgstr ""
 "fobias), temas desencadeadores ('lines and veils', não podemos prometer que "
 "não os encontres no evento, mas garantiremos que não fazem parte das tuas "
 "quests principais). Deixa em branco se não tiveres nada a comunicar!"
+
+msgid "Read only once saved"
+msgstr "Só se lê depois de guardado"
+
+msgid ""
+"The question can be filled when first saved, then the player cannot change "
+"it"
+msgstr ""
+"A resposta pode ser preenchida quando guardares pela primeira vez; depois "
+"disso, já não podes alterá-la"

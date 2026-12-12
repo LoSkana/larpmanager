@@ -16984,3 +16984,13 @@ msgstr ""
 "forskellige fobier), trigger-emner ('lines and veils', vi kan ikke love, at "
 "du ikke møder dem under eventet, men vi sørger for, at de ikke er en del af "
 "dine hovedquests). Lad feltet stå tomt, hvis du ikke har noget at oplyse!"
+
+msgid "Read only once saved"
+msgstr "Kan kun læses, når den er gemt"
+
+msgid ""
+"The question can be filled when first saved, then the player cannot change "
+"it"
+msgstr ""
+"Spørgsmålet kan udfyldes, når det gemmes første gang, hvorefter spilleren "
+"ikke kan ændre det"

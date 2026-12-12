@@ -17080,3 +17080,13 @@ msgstr ""
 "love at du ikke vil støte på dem i løpet av arrangementet, men vi vil sørge "
 "for at de ikke er en del av hoved-Questene dine). La feltet stå tomt hvis du"
 " ikke har noe å rapportere!"
+
+msgid "Read only once saved"
+msgstr "Leses først etter at den er lagret"
+
+msgid ""
+"The question can be filled when first saved, then the player cannot change "
+"it"
+msgstr ""
+"Spørsmålet kan fylles ut når det lagres for første gang, og deretter kan "
+"ikke spilleren endre det"

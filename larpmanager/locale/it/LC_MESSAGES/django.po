@@ -17376,3 +17376,13 @@ msgstr ""
 "argomenti scatenanti ('linee e veli', non possiamo promettere che non li "
 "incontrerai durante l'evento, ma faremo in modo che non facciano parte delle"
 " tue Quest principali). Lascia vuoto se non hai cose da segnalare!"
+
+msgid "Read only once saved"
+msgstr "Si legge solo dopo averlo salvato"
+
+msgid ""
+"The question can be filled when first saved, then the player cannot change "
+"it"
+msgstr ""
+"La domanda può essere compilata al primo salvataggio, dopodiché il giocatore"
+" non potrà più modificarla"

@@ -1402,7 +1402,13 @@ class OrgaRegistrationQuestionForm(BaseModelForm):
         if self.instance.pk and self.instance.typ and len(self.instance.typ) > 1:
             self.delete_field("tickets")
             self.delete_field("factions")
-            self.delete_field("status")
+            if self.instance.typ == RegistrationQuestionType.TICKET:
+                # The ticket can be read only (chosen at registration, then not changeable), but never hidden
+                self.fields["status"].choices = [
+                    choice for choice in self.fields["status"].choices if choice[0] != QuestionStatus.HIDDEN
+                ]
+            else:
+                self.delete_field("status")
 
         self._init_feature_fields()
 
@@ -1457,6 +1463,7 @@ class OrgaRegistrationQuestionForm(BaseModelForm):
             QuestionStatus.OPTIONAL: _("The question is shown, and can be filled by the player"),
             QuestionStatus.MANDATORY: _("The question needs to be filled by the player"),
             QuestionStatus.DISABLED: _("The question is shown read only, the player cannot change it"),
+            QuestionStatus.LOCKED: _("The question can be filled when first saved, then the player cannot change it"),
             QuestionStatus.HIDDEN: _("The question is not shown to the player"),
         }
         self.fields["status"].help_text = ", ".join(

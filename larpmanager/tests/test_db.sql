@@ -5245,6 +5245,7 @@ INSERT INTO public.django_migrations VALUES (272, 'larpmanager', '0206_handout_t
 INSERT INTO public.django_migrations VALUES (273, 'larpmanager', '0207_association_text_payments', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (274, 'larpmanager', '0207_registrationsection_applicable_and_more', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (275, 'larpmanager', '0208_larpmanagerblog_publication_date', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (276, 'larpmanager', '0209_question_status_locked', '2025-01-01 00:00:00.000000+01');
 
 INSERT INTO public.larpmanager_association VALUES (1, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Test Orga', 'def', '2025-01-01 00:00:00.000000+01', 'association/d3f86006e94d41849dfd79d1172b9074.jpg', '', '', 'test@test.it', 'e', '', '', '', '', NULL, NULL, NULL, 'f', '', false, false, '\x5049644e665a4348497a436f4934724659396a76514c744f7254724c31564232717746464351364c566e343d', '', 1, false, 'u1', NULL, 'Europe/Rome');
 
@@ -13076,4 +13077,4 @@ ALTER TABLE ONLY public.socialaccount_socialaccount
     ADD CONSTRAINT socialaccount_socialaccount_user_id_8146e70c_fk_auth_user_id FOREIGN KEY (user_id) REFERENCES public.auth_user(id) DEFERRABLE INITIALLY DEFERRED;
 
 
--- LARPMANAGER_SCHEMA_VERSION: 0208_larpmanagerblog_publication_date
+-- LARPMANAGER_SCHEMA_VERSION: 0209_question_status_locked
