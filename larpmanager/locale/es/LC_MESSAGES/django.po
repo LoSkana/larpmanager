@@ -5233,6 +5233,9 @@ msgstr "Verificar pagos"
 msgid "Warehouse assignments"
 msgstr "Tareas de almacén"
 
+msgid "Watch the video guide"
+msgstr "Mira la guía en vídeo"
+
 msgid "What you will unlock:"
 msgstr "Lo que desbloquearás:"
 

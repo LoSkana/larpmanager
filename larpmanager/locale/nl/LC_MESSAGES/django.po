@@ -5233,6 +5233,9 @@ msgstr "Verificatie betalingen"
 msgid "Warehouse assignments"
 msgstr "Magazijn opdrachten"
 
+msgid "Watch the video guide"
+msgstr "Bekijk de videogids"
+
 msgid "What you will unlock:"
 msgstr "Wat je zult ontgrendelen:"
 

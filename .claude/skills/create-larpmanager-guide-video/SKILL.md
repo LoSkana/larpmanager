@@ -19,7 +19,7 @@ Target: English only, 1080p, 90 to 120 seconds, based on the steps of the guide 
 | Character fields, factions and plots | `/guide/writing/` | `64KylVvb6Zw` |
 | Casting | `/guide/assign/` | `YsFjWztbZOI` |
 | Payments | `/guide/payments/` | `2Ir2624xocg` |
-| Your first event | `/guide/first/` | Not uploaded yet |
+| Your first event | `/guide/first/` | `jLY6h60JPDc` |
 | Tickets and registration form | `/guide/tickets/` | Not uploaded yet |
 | Managing your event | `/guide/manage/` | Not uploaded yet |
 | Staff and roles | `/guide/roles/` | Not uploaded yet |

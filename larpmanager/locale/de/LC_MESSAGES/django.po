@@ -5233,6 +5233,9 @@ msgstr "Zahlungen zur Überprüfung"
 msgid "Warehouse assignments"
 msgstr "Lagerzuweisungen"
 
+msgid "Watch the video guide"
+msgstr "Sieh dir die Videoanleitung an"
+
 msgid "What you will unlock:"
 msgstr "Was du freischalten wirst:"
 

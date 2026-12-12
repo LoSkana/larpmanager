@@ -5233,6 +5233,9 @@ msgstr "Verifisering av betalinger"
 msgid "Warehouse assignments"
 msgstr "Lagertildelinger"
 
+msgid "Watch the video guide"
+msgstr "Se videoguiden"
+
 msgid "What you will unlock:"
 msgstr "Hva du vil låse opp:"
 

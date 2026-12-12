@@ -5233,6 +5233,9 @@ msgstr "Tarkistettavat maksut"
 msgid "Warehouse assignments"
 msgstr "Varastotehtävät"
 
+msgid "Watch the video guide"
+msgstr "Katso videoopas"
+
 msgid "What you will unlock:"
 msgstr "Mitä saat käyttöösi:"
 

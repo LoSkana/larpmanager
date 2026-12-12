@@ -42,6 +42,7 @@ from larpmanager.cache.wwyltd import reset_features_cache, reset_guides_cache, r
 from larpmanager.models.access import AssociationPermission, AssociationRole
 from larpmanager.models.association import Association, AssociationText
 from larpmanager.models.event import Event, Run
+from larpmanager.models.larpmanager import LarpManagerGuide
 from larpmanager.models.member import Membership
 from larpmanager.models.registration import Registration, RegistrationCharacterRel
 from larpmanager.utils.core.clone_guard import is_clone_active
@@ -250,6 +251,20 @@ def get_hint_for_slug(slug: str) -> str:
     """Return the translated hint text for a given activation checklist slug."""
     factory = ACTIVATION_HINTS.get(slug)
     return str(factory()) if factory else ""
+
+
+# Guide explaining the activation checklist, shown to organizations in lite mode
+FIRST_GUIDE_SLUG = "first"
+
+
+def get_first_guide_video_id() -> str:
+    """Return the YouTube id of the published first-event guide, or an empty string."""
+    return (
+        LarpManagerGuide.objects.filter(slug=FIRST_GUIDE_SLUG, published=True, video_id__gt="")
+        .values_list("video_id", flat=True)
+        .first()
+        or ""
+    )
 
 
 def get_activation_checklist(association_id: int) -> tuple[list[dict], int]:

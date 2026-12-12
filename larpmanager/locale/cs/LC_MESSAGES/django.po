@@ -5233,6 +5233,9 @@ msgstr "Ověření plateb"
 msgid "Warehouse assignments"
 msgstr "Přidělování skladových úkolů"
 
+msgid "Watch the video guide"
+msgstr "Podívej se na videonávod"
+
 msgid "What you will unlock:"
 msgstr "Co odemkneš:"
 
