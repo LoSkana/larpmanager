@@ -28,6 +28,7 @@ from unittest.mock import patch
 import pytest
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
+from django.utils import timezone
 
 from larpmanager.accounting.base import round_to_nearest_cent
 from larpmanager.accounting.member import get_membership_fee_for_reg
@@ -598,7 +599,7 @@ class TestRegistrationUtilityFunctions(BaseTestCase):
 
         # Create surcharge before registration date
         RegistrationSurcharge.objects.create(
-            event=run.event, date=registration.created.date() - timedelta(days=1), amount=Decimal("15.00")
+            event=run.event, date=timezone.localtime(registration.created).date() - timedelta(days=1), amount=Decimal("15.00")
         )
 
         result = get_date_surcharge(registration, run.event_id)
@@ -613,7 +614,7 @@ class TestRegistrationUtilityFunctions(BaseTestCase):
         registration = self.create_registration(member=member, run=run, ticket=ticket)
 
         RegistrationSurcharge.objects.create(
-            event=run.event, date=registration.created.date() - timedelta(days=1), amount=Decimal("15.00")
+            event=run.event, date=timezone.localtime(registration.created).date() - timedelta(days=1), amount=Decimal("15.00")
         )
 
         result = get_date_surcharge(registration, run.event_id)
@@ -918,7 +919,7 @@ class TestInstallmentFallbackLogic(BaseTestCase):
         RegistrationInstallment.objects.create(
             event=run.event,
             amount=Decimal("150.00"),
-            date_deadline=date.today() - timedelta(days=2),
+            date_deadline=timezone.localdate() - timedelta(days=2),
             order=2,
             number=2,
         )
@@ -926,7 +927,7 @@ class TestInstallmentFallbackLogic(BaseTestCase):
         RegistrationInstallment.objects.create(
             event=run.event,
             amount=Decimal("150.00"),
-            date_deadline=date.today() + timedelta(days=59),
+            date_deadline=timezone.localdate() + timedelta(days=59),
             order=3,
             number=3,
         )
@@ -968,7 +969,7 @@ class TestInstallmentExtrasFirst(BaseTestCase):
         RegistrationInstallment.objects.create(
             event=registration.run.event,
             amount=amount,
-            date_deadline=date.today() + timedelta(days=days),
+            date_deadline=timezone.localdate() + timedelta(days=days),
             order=order,
             number=order,
         )

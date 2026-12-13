@@ -359,6 +359,9 @@ msgstr "Εκδήλωση"
 msgid "Field"
 msgstr "Πεδίο"
 
+msgid "Flags"
+msgstr "Σημαίες"
+
 msgctxt "event"
 msgid "Genre"
 msgstr "Είδος"
@@ -2587,6 +2590,9 @@ msgstr "έρανοι"
 msgid "text length"
 msgstr "μήκος κειμένου"
 
+msgid "unsubscribe"
+msgstr "κατάργηση εγγραφής"
+
 msgid "A4 landscape"
 msgstr "A4 οριζόντιο"
 
@@ -2676,6 +2682,9 @@ msgstr "Ενότητα φόρμας"
 
 msgid "Full payment"
 msgstr "Πλήρης πληρωμή"
+
+msgid "Guild invite"
+msgstr "Πρόσκληση σε συντεχνία"
 
 #, python-format
 msgid "Hi %(name)s,"
@@ -4430,6 +4439,9 @@ msgstr "Το όνομα του εισιτηρίου"
 msgid "Total collection:"
 msgstr "Συνολική συλλογή:"
 
+msgid "Unknown character"
+msgstr "Άγνωστος χαρακτήρας"
+
 msgid "Your character is"
 msgstr "Ο χαρακτήρας σου είναι"
 
@@ -4625,6 +4637,9 @@ msgstr "Email εγγραφής"
 
 msgid "Registrations open"
 msgstr "Οι εγγραφές είναι ανοιχτές"
+
+msgid "Removed from guild"
+msgstr "Αποβλήθηκε από τη συντεχνία"
 
 msgid "Request submitted:"
 msgstr "Υποβλήθηκε αίτημα:"

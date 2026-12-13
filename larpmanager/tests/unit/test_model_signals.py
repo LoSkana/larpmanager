@@ -20,13 +20,13 @@
 
 """Tests for model signal receivers in larpmanager.models.signals"""
 
-from datetime import date
 from decimal import Decimal
 from typing import Any
 from unittest.mock import patch
 
 from django.contrib.auth.models import User
 from django.db import models
+from django.utils import timezone
 
 # Import signals module to register signal handlers
 import larpmanager.models.signals  # noqa: F401
@@ -149,7 +149,7 @@ class TestModelSignals(BaseTestCase):
 
         # Update the run
         original_start = run.start
-        run.start = date.today()
+        run.start = timezone.localdate()
         run.save()
 
         # Run should be updated
