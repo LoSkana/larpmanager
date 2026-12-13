@@ -174,6 +174,10 @@ LARP_RADAR_ORIGIN = os.environ.get('LARP_RADAR_ORIGIN', 'https://larpmanager.com
 # SELF_HOSTED = True
 # SELF_HOSTED_TITLE = 'Events of Example Association'
 # SELF_HOSTED_IMPRINT_URL = 'https://www.example.org/imprint/'
+# Logo next to the title in the navigation bar (dark background) and favicon of the main site:
+# a static file path, or a URL
+# SELF_HOSTED_LOGO = 'example/logo-dark-background.png'
+# SELF_HOSTED_FAVICON = 'example/favicon.png'
 # Sender of the mails of organizations without their own mail server, and of the installation mails
 # SELF_HOSTED_MAIL_SENDER = 'events@example.org'
 # SELF_HOSTED_MAIL_SENDER_NAME = 'Events - Example Association'

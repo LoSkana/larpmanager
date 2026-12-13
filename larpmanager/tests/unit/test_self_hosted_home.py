@@ -87,6 +87,28 @@ class TestSelfHostedHome(BaseTestCase):
             content = self.client.get("/").content.decode()
             assert 'id="self_hosted_events"' not in content
 
+    @override_settings(
+        SELF_HOSTED=True,
+        SELF_HOSTED_LOGO="example/logo.png",
+        SELF_HOSTED_FAVICON="https://cdn.example.org/favicon.png",
+    )
+    def test_logo_and_favicon(self) -> None:
+        """The installation's logo is shown next to its title, and its favicon replaces the LarpManager one."""
+        self._main_site()
+        content = self.client.get("/").content.decode()
+        assert '<img src="/static/example/logo.png"' in content
+        assert '<link rel="icon" href="https://cdn.example.org/favicon.png">' in content
+        assert "lm_logo.png" not in content
+
+    @override_settings(SELF_HOSTED=True)
+    def test_default_favicon(self) -> None:
+        """Without the settings the LarpManager favicon is kept and no logo is shown."""
+        self._main_site()
+        content = self.client.get("/").content.decode()
+        assert '<link rel="icon" href="/static/lm_logo.png">' in content
+        brand = content.split('class="nav-brand"')[1].split("</a>")[0]
+        assert "<img" not in brand
+
     def test_presentation_when_not_self_hosted(self) -> None:
         """Without the setting the LarpManager presentation page is shown."""
         self._main_site()

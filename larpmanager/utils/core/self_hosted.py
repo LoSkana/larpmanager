@@ -28,6 +28,7 @@ domain the directory of its organizations instead of the LarpManager presentatio
 from __future__ import annotations
 
 from django.conf import settings
+from django.templatetags.static import static
 
 
 def is_self_hosted() -> bool:
@@ -50,14 +51,25 @@ def delegated_email_domain() -> str:
 
 
 def self_hosted_site() -> dict | None:
-    """Return title and legal links of the main site of a self-hosted installation, or None."""
+    """Return title, logo, favicon and legal links of the main site of a self-hosted installation, or None."""
     if not is_self_hosted():
         return None
     return {
         "title": getattr(settings, "SELF_HOSTED_TITLE", "") or "LarpManager",
         "imprint_url": getattr(settings, "SELF_HOSTED_IMPRINT_URL", ""),
         "privacy_url": getattr(settings, "SELF_HOSTED_PRIVACY_URL", ""),
+        "logo": _asset_url(getattr(settings, "SELF_HOSTED_LOGO", "")),
+        "favicon": _asset_url(getattr(settings, "SELF_HOSTED_FAVICON", "")),
     }
+
+
+def _asset_url(value: str) -> str:
+    """Return the URL of an image setting: a URL or absolute path as is, otherwise a static file path."""
+    if not value:
+        return ""
+    if value.startswith(("http://", "https://", "/")):
+        return value
+    return static(value)
 
 
 def self_hosted_privacy() -> dict | None:

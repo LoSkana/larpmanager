@@ -48,8 +48,13 @@
             <meta name="twitter:description"
                   content="{% firstof seo_description texts.meta_description %}">
         {% endblock og %}
-        <link rel="icon" href="{% static 'lm_logo.png' %}">
-        <link rel="apple-touch-icon" href="{% static 'apple-touch-icon.png' %}">
+        {% if self_hosted.favicon %}
+            <link rel="icon" href="{{ self_hosted.favicon }}">
+            <link rel="apple-touch-icon" href="{{ self_hosted.favicon }}">
+        {% else %}
+            <link rel="icon" href="{% static 'lm_logo.png' %}">
+            <link rel="apple-touch-icon" href="{% static 'apple-touch-icon.png' %}">
+        {% endif %}
         <meta name="theme-color" content="#181818">
         <link rel="alternate"
               type="text/plain"
@@ -121,7 +126,10 @@
         {% if self_hosted and not iframe and not request.GET.in_iframe %}
             <nav class="site-nav">
                 <div class="wrap">
-                    <a class="nav-brand" href="{% url 'home' %}">{{ self_hosted.title }}</a>
+                    <a class="nav-brand" href="{% url 'home' %}">
+                        {% if self_hosted.logo %}<img src="{{ self_hosted.logo }}" alt="" height="48">{% endif %}
+                        {{ self_hosted.title }}
+                    </a>
                     <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}"
                        href="{% url 'contact' %}">{% trans "Contact" %}</a>
                     {% if not request.user.is_authenticated %}

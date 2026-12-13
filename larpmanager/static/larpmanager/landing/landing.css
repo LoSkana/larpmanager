@@ -2739,6 +2739,13 @@ body.landing .classic-home .guide-video-modal h2 {
   object-fit: contain;
 }
 
+/* Logo of a self-hosted installation, next to its title */
+body.landing .nav-brand img {
+  width: auto;
+  height: 48px;
+  margin-right: 0.6rem;
+}
+
 /* Coming events of every organization, as tiles scrolling sideways */
 #self_hosted_events {
   margin: 0 0 2.5rem;
