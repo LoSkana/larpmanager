@@ -19,6 +19,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 from __future__ import annotations
 
+import contextlib
 import json
 import logging
 import random
@@ -108,7 +109,7 @@ from larpmanager.utils.auth.permission import has_association_permission, has_ev
 from larpmanager.utils.auth.sso import safe_local_url
 from larpmanager.utils.core.base import get_context, get_event_context
 from larpmanager.utils.core.client_ip import get_client_ip
-from larpmanager.utils.core.common import ensure_timezone_aware
+from larpmanager.utils.core.common import ensure_timezone_aware, get_coming_runs
 from larpmanager.utils.core.exceptions import UserPermissionError
 from larpmanager.utils.core.headers import get_url
 from larpmanager.utils.core.self_hosted import is_self_hosted, self_hosted_privacy, self_hosted_site
@@ -200,7 +201,39 @@ def self_hosted_home(template_context: dict, request: HttpRequest) -> HttpRespon
         {"name": association.name, "url": get_url("", association), "logo": association.profile}
         for association in associations
     ]
+    template_context["coming_events"] = _self_hosted_coming_events()
     return render(request, "larpmanager/landing/self_hosted_home.html", template_context)
+
+
+def _self_hosted_coming_events() -> list[dict]:
+    """Return the coming runs of every organization, in date order, each linking to its event page."""
+    runs = (
+        get_coming_runs(None)
+        .filter(event__association__demo_type__isnull=True)
+        .select_related("event__association__skin")
+        .order_by("start", "end")
+    )
+    return [
+        {
+            "name": run.event.name,
+            "tagline": run.event.tagline,
+            "association": run.event.association.name,
+            "dates": run.pretty_dates(),
+            "image": _event_tile_image(run.event),
+            "url": get_url(f"{run.get_slug()}/", run.event.association),
+        }
+        for run in runs
+    ]
+
+
+def _event_tile_image(event: Event) -> str | None:
+    """Return the URL of the image shown on the tile of an event: its carousel image, otherwise its cover."""
+    if event.carousel_img:
+        # The thumbnail is generated on first access, a missing original falls back to the cover
+        with contextlib.suppress(OSError, ValueError):
+            # noinspection PyUnresolvedReferences
+            return event.carousel_thumb.url
+    return event.get_cover_thumb_url()
 
 
 def ludomanager(template_context: Any, http_request: Any) -> Any:

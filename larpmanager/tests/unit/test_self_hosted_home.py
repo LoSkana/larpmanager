@@ -20,7 +20,12 @@
 
 """Tests for the main page of self-hosted installations."""
 
+from datetime import timedelta
+
 from django.test import override_settings
+from django.utils import timezone
+
+from larpmanager.models.event import DevelopStatus
 
 from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.utils.core.self_hosted import delegated_email_domain
@@ -52,6 +57,35 @@ class TestSelfHostedHome(BaseTestCase):
         assert "https://example.org/imprint/" in content
         assert "/get-started-real/" in content
         assert "/usage/" not in content
+
+    @override_settings(SELF_HOSTED=True, SELF_HOSTED_TITLE="Events")
+    def test_coming_events(self) -> None:
+        """The coming events of the organizations are shown as tiles linking to the event in its organization."""
+        run = self.get_run()
+        today = timezone.localdate()
+        run.start = today + timedelta(days=30)
+        run.end = today + timedelta(days=32)
+        run.development = DevelopStatus.SHOW
+        run.save()
+        event = run.event
+        event.visible = True
+        event.save()
+
+        self._main_site()
+        content = self.client.get("/").content.decode()
+        assert 'id="self_hosted_events"' in content
+        assert f"/{run.get_slug()}/" in content
+        assert f"https://{event.association.slug}." in content
+        assert event.name in content
+
+        # Past and cancelled events are not shown
+        for start, development in ((today - timedelta(days=30), DevelopStatus.SHOW), (run.start, DevelopStatus.CANC)):
+            run.start = start
+            run.end = start + timedelta(days=2)
+            run.development = development
+            run.save()
+            content = self.client.get("/").content.decode()
+            assert 'id="self_hosted_events"' not in content
 
     def test_presentation_when_not_self_hosted(self) -> None:
         """Without the setting the LarpManager presentation page is shown."""

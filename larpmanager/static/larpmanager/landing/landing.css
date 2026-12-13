@@ -2712,6 +2712,7 @@ body.landing .classic-home .guide-video-modal h2 {
   color: #fff;
   font-size: 1.1rem;
   text-align: left;
+}
 
 /* Directory of the organizations of a self-hosted installation */
 #self_hosted_associations {
@@ -2736,4 +2737,112 @@ body.landing .classic-home .guide-video-modal h2 {
 
 .self-hosted-association img {
   object-fit: contain;
+}
+
+/* Coming events of every organization, as tiles scrolling sideways */
+#self_hosted_events {
+  margin: 0 0 2.5rem;
+}
+
+.self-hosted-events-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.self-hosted-events-nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.self-hosted-events-nav button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#self_hosted_events_track {
+  display: grid;
+  grid-auto-columns: minmax(240px, 300px);
+  grid-auto-flow: column;
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0 0 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  list-style: none;
+}
+
+.self-hosted-event {
+  scroll-snap-align: start;
+}
+
+.self-hosted-event a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.self-hosted-event a:hover,
+.self-hosted-event a:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.self-hosted-event-image {
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: var(--paper-soft);
+}
+
+.self-hosted-event-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.self-hosted-event-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem 1rem;
+}
+
+.self-hosted-event-name {
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.self-hosted-event-association,
+.self-hosted-event-dates {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.self-hosted-event-tagline {
+  font-size: 0.95rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .self-hosted-event a {
+    transition: none;
+  }
 }
