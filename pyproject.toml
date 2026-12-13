@@ -41,7 +41,7 @@ dependencies = [
   "django4-background-tasks==1.2.10",
   "django-compressor==4.7.0",
   "django-cors-headers==4.9.0",
-  "django-debug-toolbar==8.0.0",
+  "django-debug-toolbar==9.0.0",
   "django-imagekit==6.1.1",
   "django-paypal==2.1",
   "django-registration==5.2.1",
