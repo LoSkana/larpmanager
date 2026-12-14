@@ -26,7 +26,7 @@ python scripts/prepare_trans.py
 
 cd larpmanager
 
-django-admin makemessages --all --no-location
+django-admin makemessages --all --no-location -e html,txt,py,js
 
 # remove confusing translation indications
 find . -type f -name "*.po" -exec sed -i '/^#|/d' {} +

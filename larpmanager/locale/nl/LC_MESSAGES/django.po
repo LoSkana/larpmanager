@@ -932,6 +932,9 @@ msgstr "Standaard"
 msgid "Details"
 msgstr "Details"
 
+msgid "Dismiss"
+msgstr "Sluiten"
+
 msgid "Display"
 msgstr "Weergave"
 
@@ -2538,6 +2541,9 @@ msgstr "Je evenementen"
 msgid "collections"
 msgstr "inzamelingen"
 
+msgid "text length"
+msgstr "tekstlengte"
+
 msgid "A4 landscape"
 msgstr "A4 liggend"
 
@@ -3123,6 +3129,9 @@ msgstr "Weergave Selector"
 
 msgid "Will open at:"
 msgstr "Ze gaan open om:"
+
+msgid "Wire transfer"
+msgstr "Bankoverschrijving"
 
 msgid "Your messages"
 msgstr "Je berichten"
@@ -4036,6 +4045,9 @@ msgstr "hier downloaden"
 msgid "follow this link"
 msgstr "volg deze link"
 
+msgid "simple reference"
+msgstr "eenvoudige verwijzing"
+
 #, python-format
 msgid "%(name)s in debit"
 msgstr "%(name)s met een negatief saldo"
@@ -4546,6 +4558,9 @@ msgstr "Registraties geopend"
 
 msgid "Request submitted:"
 msgstr "Ingediend verzoek:"
+
+msgid "Search location..."
+msgstr "Locatie zoeken..."
 
 msgid "Set up quest types"
 msgstr "Questtypes instellen"
@@ -5167,6 +5182,9 @@ msgstr "Opties (max %(max)s)"
 msgid "Participant questions"
 msgstr "Vragen van deelnemers"
 
+msgid "Please select a value"
+msgstr "Selecteer een waarde"
+
 msgid "Pre-registration link"
 msgstr "Link voor voorinschrijving"
 
@@ -5524,6 +5542,9 @@ msgstr "Beheer de evenementquests"
 msgid "Minimum age: %(number)d"
 msgstr "Minimumleeftijd: %(number)d"
 
+msgid "Network or server error"
+msgstr "Netwerk- of serverfout"
+
 msgid "No registrations found."
 msgstr "Geen registraties gevonden."
 
@@ -5855,6 +5876,9 @@ msgstr "Betaling is al bevestigd"
 
 msgid "Payments pending approval"
 msgstr "Betalingen die nog moeten worden goedgekeurd"
+
+msgid "Please fill in this field"
+msgstr "Vul dit veld in"
 
 msgid "Read the writing elements"
 msgstr "Lees de schrijfelementen"
@@ -6189,6 +6213,9 @@ msgstr "Je kunt nu uitgaven maken"
 msgid "Your organization's country"
 msgstr "Het land van je organisatie"
 
+msgid "bidirectional relationships"
+msgstr "wederzijdse relaties"
+
 #, python-format
 msgid "%(credits_name)s to be used:"
 msgstr "Te gebruiken %(credits_name)s:"
@@ -6325,6 +6352,9 @@ msgstr "Wil je het veranderen?"
 msgid "You have used a friend code."
 msgstr "Je hebt een vriendencode gebruikt."
 
+msgid "unidirectional relationships"
+msgstr "eenzijdige relaties"
+
 #, python-format
 msgid "Approval %(user)s as %(role)s"
 msgstr "Goedkeuring %(user)s als %(role)s"
@@ -6411,6 +6441,9 @@ msgstr "Opening van de inschrijvingen niet ingesteld"
 
 msgid "Result of the bulk email send"
 msgstr "Resultaat van de massale e-mailverzending"
+
+msgid "Select at least one row first"
+msgstr "Selecteer eerst minstens één rij"
 
 msgid "The date when this event ends"
 msgstr "De datum waarop dit evenement eindigt"
@@ -7852,6 +7885,9 @@ msgstr "Beheer templates voor ervaringsvaardigheden"
 msgid "Manage the pre-registration of all events"
 msgstr "Beheer de voorinschrijving voor alle evenementen"
 
+msgid "Missing reply in the following questions:"
+msgstr "Ontbrekend antwoord bij de volgende vragen:"
+
 msgid "Name of the ticket into which to convert."
 msgstr "Naam van het ticket waarnaar moet worden omgezet."
 
@@ -8408,6 +8444,9 @@ msgstr "Vereist bedrag van de volgende betalingstermijn"
 
 msgid "An ability cannot be a prerequisite of itself."
 msgstr "Een vaardigheid kan geen voorwaarde voor zichzelf zijn."
+
+msgid "Apply this operation to the selected elements?"
+msgstr "Deze bewerking toepassen op de geselecteerde elementen?"
 
 msgid "Are you sure you want to approve this element?"
 msgstr "Weet je zeker dat je dit element wilt goedkeuren?"
@@ -15541,6 +15580,13 @@ msgid ""
 msgstr ""
 "Deelnemers kunnen collecties aanmaken en eraan bijdragen om een andere "
 "deelnemer te helpen met de kosten van het evenement"
+
+msgid ""
+"An unsaved draft was restored. You can submit the form to confirm the "
+"changes, or reload the page to discard them."
+msgstr ""
+"Er is een niet-opgeslagen concept hersteld. Je kunt het formulier verzenden "
+"om de wijzigingen te bevestigen, of de pagina herladen om ze te verwerpen."
 
 msgid ""
 "Enable or disable payment methods available at checkout, and configure "

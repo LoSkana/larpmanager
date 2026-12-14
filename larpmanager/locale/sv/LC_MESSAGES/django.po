@@ -932,6 +932,9 @@ msgstr "Standard"
 msgid "Details"
 msgstr "Detaljer"
 
+msgid "Dismiss"
+msgstr "Stäng"
+
 msgid "Display"
 msgstr "Visning"
 
@@ -2538,6 +2541,9 @@ msgstr "Dina evenemang"
 msgid "collections"
 msgstr "penninginsamlingar"
 
+msgid "text length"
+msgstr "textlängd"
+
 msgid "A4 landscape"
 msgstr "A4 liggande"
 
@@ -3123,6 +3129,9 @@ msgstr "Väljare för vy"
 
 msgid "Will open at:"
 msgstr "Öppnar kl:"
+
+msgid "Wire transfer"
+msgstr "Banköverföring"
 
 msgid "Your messages"
 msgstr "Dina meddelanden"
@@ -4036,6 +4045,9 @@ msgstr "ladda ner den här"
 msgid "follow this link"
 msgstr "följ denna länk"
 
+msgid "simple reference"
+msgstr "enkel referens"
+
 #, python-format
 msgid "%(name)s in debit"
 msgstr "%(name)s har ett underskott"
@@ -4546,6 +4558,9 @@ msgstr "Registreringar öppna"
 
 msgid "Request submitted:"
 msgstr "Begäran inlämnad:"
+
+msgid "Search location..."
+msgstr "Sök plats..."
 
 msgid "Set up quest types"
 msgstr "Ställ in Quest-typer"
@@ -5167,6 +5182,9 @@ msgstr "Alternativ (max %(max)s)"
 msgid "Participant questions"
 msgstr "Frågor från deltagarna"
 
+msgid "Please select a value"
+msgstr "Välj ett värde"
+
 msgid "Pre-registration link"
 msgstr "Länk för förhandsregistrering"
 
@@ -5524,6 +5542,9 @@ msgstr "Hantera evenemangets Quests"
 msgid "Minimum age: %(number)d"
 msgstr "Lägsta ålder: %(number)d"
 
+msgid "Network or server error"
+msgstr "Nätverks- eller serverfel"
+
 msgid "No registrations found."
 msgstr "Inga registreringar hittades."
 
@@ -5855,6 +5876,9 @@ msgstr "Betalning redan bekräftad"
 
 msgid "Payments pending approval"
 msgstr "Betalningar som väntar på godkännande"
+
+msgid "Please fill in this field"
+msgstr "Fyll i det här fältet"
 
 msgid "Read the writing elements"
 msgstr "Läs skrivelementen"
@@ -6189,6 +6213,9 @@ msgstr "Du kan nu skapa utbetalningar"
 msgid "Your organization's country"
 msgstr "Din organisations land"
 
+msgid "bidirectional relationships"
+msgstr "dubbelriktade relationer"
+
 #, python-format
 msgid "%(credits_name)s to be used:"
 msgstr "Följande %(credits_name)s ska användas:"
@@ -6325,6 +6352,9 @@ msgstr "Skulle du vilja ändra det?"
 msgid "You have used a friend code."
 msgstr "Du har använt en vänkod."
 
+msgid "unidirectional relationships"
+msgstr "enkelriktade relationer"
+
 #, python-format
 msgid "Approval %(user)s as %(role)s"
 msgstr "Godkännande av %(user)s som %(role)s"
@@ -6411,6 +6441,9 @@ msgstr "Registreringsöppning ej fastställd"
 
 msgid "Result of the bulk email send"
 msgstr "Resultat av massutskicket"
+
+msgid "Select at least one row first"
+msgstr "Välj minst en rad först"
 
 msgid "The date when this event ends"
 msgstr "Datum då händelsen avslutas"
@@ -7852,6 +7885,9 @@ msgstr "Hantera mallar för erfarenhetsförmågor"
 msgid "Manage the pre-registration of all events"
 msgstr "Hantera föranmälningar för alla evenemang"
 
+msgid "Missing reply in the following questions:"
+msgstr "Svar saknas på följande frågor:"
+
 msgid "Name of the ticket into which to convert."
 msgstr "Namnet på biljetten att konvertera till."
 
@@ -8404,6 +8440,9 @@ msgstr "Beloppet för nästa betalningsrat som krävs"
 
 msgid "An ability cannot be a prerequisite of itself."
 msgstr "En förmåga kan inte vara en förutsättning för sig själv."
+
+msgid "Apply this operation to the selected elements?"
+msgstr "Vill du utföra den här åtgärden på de valda elementen?"
 
 msgid "Are you sure you want to approve this element?"
 msgstr "Är du säker på att du vill godkänna detta element?"
@@ -15268,6 +15307,13 @@ msgid ""
 msgstr ""
 "Gör det möjligt för deltagare att skapa och bidra till insamlingar som "
 "syftar till att hjälpa en annan deltagare med evenemangsavgifter"
+
+msgid ""
+"An unsaved draft was restored. You can submit the form to confirm the "
+"changes, or reload the page to discard them."
+msgstr ""
+"Ett osparat utkast har återställts. Du kan skicka formuläret för att "
+"bekräfta ändringarna, eller ladda om sidan för att slänga dem."
 
 msgid ""
 "Enable or disable payment methods available at checkout, and configure "

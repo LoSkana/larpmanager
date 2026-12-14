@@ -75,11 +75,21 @@ class AssociationTranslationMiddleware(MiddlewareMixin):
         # Replace the thread-local active translation with our custom one
         trans_real._active.value = assoc_trans  # noqa: SLF001  # Django translation internal
 
-    def process_response(self, request: HttpRequest, response: HttpResponse) -> HttpResponse:  # noqa: ARG002
-        """Clean up translation overrides after processing the request."""
-        # Restore default translation behavior for the next request
+    def process_response(self, request: HttpRequest, response: HttpResponse) -> HttpResponse:
+        """Remove the translation overrides after processing the request, keeping the request language.
+
+        The queued messages are translated first, so they use the association overrides; the outer
+        middlewares still translate other lazy strings in the request language.
+        """
+        storage = getattr(request, "_messages", None)
+        if storage is not None:
+            storage._prepare_messages(storage._queued_messages)  # noqa: SLF001  # Django messages internal
         trans_real._active.value = None  # noqa: SLF001  # Django translation internal
-        dj_translation.deactivate_all()
+        language = getattr(request, "LANGUAGE_CODE", None)
+        if language:
+            dj_translation.activate(language)
+        else:
+            dj_translation.deactivate()
         return response
 
 

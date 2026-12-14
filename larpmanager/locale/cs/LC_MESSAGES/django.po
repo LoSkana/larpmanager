@@ -932,6 +932,9 @@ msgstr "Výchozí"
 msgid "Details"
 msgstr "Podrobnosti"
 
+msgid "Dismiss"
+msgstr "Zavřít"
+
 msgid "Display"
 msgstr "Zobrazit"
 
@@ -2538,6 +2541,9 @@ msgstr "Tvé události"
 msgid "collections"
 msgstr "sbírky"
 
+msgid "text length"
+msgstr "délka textu"
+
 msgid "A4 landscape"
 msgstr "A4 na šířku"
 
@@ -3123,6 +3129,9 @@ msgstr "Výběr zobrazení"
 
 msgid "Will open at:"
 msgstr "Otevírá se v:"
+
+msgid "Wire transfer"
+msgstr "Bankovní převod"
 
 msgid "Your messages"
 msgstr "Tvé zprávy"
@@ -4036,6 +4045,9 @@ msgstr "stáhni si ji zde"
 msgid "follow this link"
 msgstr "následuj tento odkaz"
 
+msgid "simple reference"
+msgstr "jednoduchý odkaz"
+
 #, python-format
 msgid "%(name)s in debit"
 msgstr "%(name)s v mínusu"
@@ -4546,6 +4558,9 @@ msgstr "Registrace jsou otevřeny"
 
 msgid "Request submitted:"
 msgstr "Odeslana žádost:"
+
+msgid "Search location..."
+msgstr "Hledat místo..."
 
 msgid "Set up quest types"
 msgstr "Nastavit typy Quest"
@@ -5167,6 +5182,9 @@ msgstr "Možnosti (max %(max)s)"
 msgid "Participant questions"
 msgstr "Otázky účastníků"
 
+msgid "Please select a value"
+msgstr "Vyber hodnotu"
+
 msgid "Pre-registration link"
 msgstr "Odkaz na předběžnou registraci"
 
@@ -5524,6 +5542,9 @@ msgstr "Spravovat Questy události"
 msgid "Minimum age: %(number)d"
 msgstr "Minimální věk: %(number)d"
 
+msgid "Network or server error"
+msgstr "Chyba sítě nebo serveru"
+
 msgid "No registrations found."
 msgstr "Nebyly nalezeny žádné registrace."
 
@@ -5855,6 +5876,9 @@ msgstr "Platba již potvrzena"
 
 msgid "Payments pending approval"
 msgstr "Platby čekající na schválení"
+
+msgid "Please fill in this field"
+msgstr "Vyplň toto pole"
 
 msgid "Read the writing elements"
 msgstr "Číst prvky psaní"
@@ -6189,6 +6213,9 @@ msgstr "Nyní můžeš vytvářet výdaje"
 msgid "Your organization's country"
 msgstr "Země tvé organizace"
 
+msgid "bidirectional relationships"
+msgstr "obousměrné vztahy"
+
 #, python-format
 msgid "%(credits_name)s to be used:"
 msgstr "K použití %(credits_name)s:"
@@ -6325,6 +6352,9 @@ msgstr "Chceš to změnit?"
 msgid "You have used a friend code."
 msgstr "Použil(a) jsi kód přítele."
 
+msgid "unidirectional relationships"
+msgstr "jednosměrné vztahy"
+
 #, python-format
 msgid "Approval %(user)s as %(role)s"
 msgstr "Schválení %(user)s jako %(role)s"
@@ -6411,6 +6441,9 @@ msgstr "Otevření registrací není nastaveno"
 
 msgid "Result of the bulk email send"
 msgstr "Výsledek hromadného rozesílání e-mailů"
+
+msgid "Select at least one row first"
+msgstr "Nejdřív vyber alespoň jeden řádek"
 
 msgid "The date when this event ends"
 msgstr "Datum ukončení této události"
@@ -7853,6 +7886,9 @@ msgstr "Spravovat šablony schopností za zkušenosti"
 msgid "Manage the pre-registration of all events"
 msgstr "Spravovat předregistrace všech událostí"
 
+msgid "Missing reply in the following questions:"
+msgstr "Chybí odpověď u následujících otázek:"
+
 msgid "Name of the ticket into which to convert."
 msgstr "Název vstupenky, na kterou převést."
 
@@ -8405,6 +8441,9 @@ msgstr "Výše další požadované splátky"
 
 msgid "An ability cannot be a prerequisite of itself."
 msgstr "Schopnost nemůže být předpokladem sama sebe."
+
+msgid "Apply this operation to the selected elements?"
+msgstr "Použít tuto operaci na vybrané prvky?"
 
 msgid "Are you sure you want to approve this element?"
 msgstr "Opravdu chceš tento prvek schválit?"
@@ -15069,6 +15108,13 @@ msgid ""
 msgstr ""
 "Umožňuje účastníkům vytvářet a přispívat do sbírek, jejichž cílem je pomoci "
 "jinému účastníkovi s poplatky za událost"
+
+msgid ""
+"An unsaved draft was restored. You can submit the form to confirm the "
+"changes, or reload the page to discard them."
+msgstr ""
+"Byl obnoven neuložený koncept. Můžeš odeslat formulář a potvrdit změny, nebo"
+" znovu načíst stránku a zahodit je."
 
 msgid ""
 "Enable or disable payment methods available at checkout, and configure "

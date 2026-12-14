@@ -932,6 +932,9 @@ msgstr "Predefinição"
 msgid "Details"
 msgstr "Detalhes"
 
+msgid "Dismiss"
+msgstr "Fechar"
+
 msgid "Display"
 msgstr "Apresentação"
 
@@ -2538,6 +2541,9 @@ msgstr "Os teus eventos"
 msgid "collections"
 msgstr "coletas"
 
+msgid "text length"
+msgstr "comprimento do texto"
+
 msgid "A4 landscape"
 msgstr "A4 horizontal"
 
@@ -3123,6 +3129,9 @@ msgstr "Seletor de vista"
 
 msgid "Will open at:"
 msgstr "Abrirão às:"
+
+msgid "Wire transfer"
+msgstr "Transferência bancária"
 
 msgid "Your messages"
 msgstr "As tuas mensagens"
@@ -4036,6 +4045,9 @@ msgstr "descarrega-o aqui"
 msgid "follow this link"
 msgstr "segue este link"
 
+msgid "simple reference"
+msgstr "referência simples"
+
 #, python-format
 msgid "%(name)s in debit"
 msgstr "%(name)s a débito"
@@ -4546,6 +4558,9 @@ msgstr "Inscrições abertas"
 
 msgid "Request submitted:"
 msgstr "Pedido enviado:"
+
+msgid "Search location..."
+msgstr "Pesquisar local..."
 
 msgid "Set up quest types"
 msgstr "Configura os tipos de quest"
@@ -5167,6 +5182,9 @@ msgstr "Opções (máx. %(max)s)"
 msgid "Participant questions"
 msgstr "Perguntas dos participantes"
 
+msgid "Please select a value"
+msgstr "Seleciona um valor"
+
 msgid "Pre-registration link"
 msgstr "Ligação de pré-inscrição"
 
@@ -5524,6 +5542,9 @@ msgstr "Gerir as Quests do evento"
 msgid "Minimum age: %(number)d"
 msgstr "Idade mínima: %(number)d"
 
+msgid "Network or server error"
+msgstr "Erro de rede ou do servidor"
+
 msgid "No registrations found."
 msgstr "Nenhuma inscrição encontrada."
 
@@ -5855,6 +5876,9 @@ msgstr "Pagamento já confirmado"
 
 msgid "Payments pending approval"
 msgstr "Pagamentos pendentes de aprovação"
+
+msgid "Please fill in this field"
+msgstr "Preenche este campo"
 
 msgid "Read the writing elements"
 msgstr "Ler os elementos de escrita"
@@ -6189,6 +6213,9 @@ msgstr "Agora podes criar saídas"
 msgid "Your organization's country"
 msgstr "O país da tua organização"
 
+msgid "bidirectional relationships"
+msgstr "relações bidirecionais"
+
 #, python-format
 msgid "%(credits_name)s to be used:"
 msgstr "%(credits_name)s a utilizar:"
@@ -6325,6 +6352,9 @@ msgstr "Gostarias de o alterar?"
 msgid "You have used a friend code."
 msgstr "Usaste um código de amigo."
 
+msgid "unidirectional relationships"
+msgstr "relações unidirecionais"
+
 #, python-format
 msgid "Approval %(user)s as %(role)s"
 msgstr "Aprovação de %(user)s como %(role)s"
@@ -6411,6 +6441,9 @@ msgstr "Abertura das inscrições não definida"
 
 msgid "Result of the bulk email send"
 msgstr "Resultado do envio de e-mail em massa"
+
+msgid "Select at least one row first"
+msgstr "Seleciona primeiro pelo menos uma linha"
 
 msgid "The date when this event ends"
 msgstr "A data em que este evento termina"
@@ -7852,6 +7885,9 @@ msgstr "Gerir modelos para habilidades de experiência"
 msgid "Manage the pre-registration of all events"
 msgstr "Gerir as pré-inscrições de todos os eventos"
 
+msgid "Missing reply in the following questions:"
+msgstr "Falta a resposta nas seguintes perguntas:"
+
 msgid "Name of the ticket into which to convert."
 msgstr "Nome do bilhete para o qual converter."
 
@@ -8404,6 +8440,9 @@ msgstr "Montante da próxima prestação de pagamento exigida"
 
 msgid "An ability cannot be a prerequisite of itself."
 msgstr "Uma habilidade não pode ser um pré-requisito de si própria."
+
+msgid "Apply this operation to the selected elements?"
+msgstr "Aplicar esta operação aos elementos selecionados?"
 
 msgid "Are you sure you want to approve this element?"
 msgstr "Tens a certeza de que queres aprovar este elemento?"
@@ -15390,6 +15429,13 @@ msgid ""
 msgstr ""
 "Permite aos participantes criar e contribuir para angariações destinadas a "
 "ajudar outro participante com as taxas do evento"
+
+msgid ""
+"An unsaved draft was restored. You can submit the form to confirm the "
+"changes, or reload the page to discard them."
+msgstr ""
+"Foi restaurado um rascunho não guardado. Podes enviar o formulário para "
+"confirmar as alterações ou recarregar a página para as descartar."
 
 msgid ""
 "Enable or disable payment methods available at checkout, and configure "

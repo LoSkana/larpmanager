@@ -932,6 +932,9 @@ msgstr "Domyślne"
 msgid "Details"
 msgstr "Szczegóły"
 
+msgid "Dismiss"
+msgstr "Zamknij"
+
 msgid "Display"
 msgstr "Display"
 
@@ -2538,6 +2541,9 @@ msgstr "Twoje wydarzenia"
 msgid "collections"
 msgstr "zbiórki"
 
+msgid "text length"
+msgstr "długość tekstu"
+
 msgid "A4 landscape"
 msgstr "A4 poziomo"
 
@@ -3123,6 +3129,9 @@ msgstr "Selektor widoku"
 
 msgid "Will open at:"
 msgstr "Otwarcie nastąpi o godzinie:"
+
+msgid "Wire transfer"
+msgstr "Przelew bankowy"
 
 msgid "Your messages"
 msgstr "Twoje wiadomości"
@@ -4036,6 +4045,9 @@ msgstr "pobierz tutaj"
 msgid "follow this link"
 msgstr "podążaj za tym linkiem"
 
+msgid "simple reference"
+msgstr "proste odniesienie"
+
 #, python-format
 msgid "%(name)s in debit"
 msgstr "%(name)s na minusie"
@@ -4546,6 +4558,9 @@ msgstr "Rejestracja otwarta"
 
 msgid "Request submitted:"
 msgstr "Wniosek przesłany:"
+
+msgid "Search location..."
+msgstr "Szukaj lokalizacji..."
 
 msgid "Set up quest types"
 msgstr "Skonfiguruj typy Quest"
@@ -5167,6 +5182,9 @@ msgstr "Opcje (maks. %(max)s)"
 msgid "Participant questions"
 msgstr "Pytania uczestników"
 
+msgid "Please select a value"
+msgstr "Wybierz wartość"
+
 msgid "Pre-registration link"
 msgstr "Link do rejestracji wstępnej"
 
@@ -5524,6 +5542,9 @@ msgstr "Zarządzaj Questami wydarzenia"
 msgid "Minimum age: %(number)d"
 msgstr "Minimalny wiek: %(number)d"
 
+msgid "Network or server error"
+msgstr "Błąd sieci lub serwera"
+
 msgid "No registrations found."
 msgstr "Nie znaleziono żadnych rejestracji."
 
@@ -5855,6 +5876,9 @@ msgstr "Płatność już potwierdzona"
 
 msgid "Payments pending approval"
 msgstr "Płatności oczekujące na zatwierdzenie"
+
+msgid "Please fill in this field"
+msgstr "Wypełnij to pole"
 
 msgid "Read the writing elements"
 msgstr "Czytaj elementy pisarskie"
@@ -6189,6 +6213,9 @@ msgstr "Możesz teraz tworzyć wydatki"
 msgid "Your organization's country"
 msgstr "Kraj twojej organizacji"
 
+msgid "bidirectional relationships"
+msgstr "relacje dwukierunkowe"
+
 #, python-format
 msgid "%(credits_name)s to be used:"
 msgstr "%(credits_name)s do wykorzystania:"
@@ -6325,6 +6352,9 @@ msgstr "Czy chciałbyś to zmienić?"
 msgid "You have used a friend code."
 msgstr "Użyłeś kodu znajomego."
 
+msgid "unidirectional relationships"
+msgstr "relacje jednokierunkowe"
+
 #, python-format
 msgid "Approval %(user)s as %(role)s"
 msgstr "Zatwierdzenie %(user)s jako %(role)s"
@@ -6411,6 +6441,9 @@ msgstr "Otwarcie rejestracji nie zostało ustawione"
 
 msgid "Result of the bulk email send"
 msgstr "Wynik masowej wysyłki e-maili"
+
+msgid "Select at least one row first"
+msgstr "Najpierw zaznacz co najmniej jeden wiersz"
 
 msgid "The date when this event ends"
 msgstr "Data zakończenia wydarzenia"
@@ -7852,6 +7885,9 @@ msgstr "Zarządzaj szablonami zdolności doświadczenia"
 msgid "Manage the pre-registration of all events"
 msgstr "Zarządzaj wstępnymi rejestracjami na wszystkie wydarzenia"
 
+msgid "Missing reply in the following questions:"
+msgstr "Brak odpowiedzi na następujące pytania:"
+
 msgid "Name of the ticket into which to convert."
 msgstr "Nazwa biletu, na który nastąpi konwersja."
 
@@ -8406,6 +8442,9 @@ msgstr "Wymagana kwota kolejnej raty płatności"
 
 msgid "An ability cannot be a prerequisite of itself."
 msgstr "Umiejętność nie może być warunkiem wstępnym samej siebie."
+
+msgid "Apply this operation to the selected elements?"
+msgstr "Zastosować tę operację do zaznaczonych elementów?"
 
 msgid "Are you sure you want to approve this element?"
 msgstr "Jesteś pewien, że chcesz zatwierdzić ten element?"
@@ -15354,6 +15393,13 @@ msgid ""
 msgstr ""
 "Umożliwia uczestnikom tworzenie zbiórek oraz wpłacanie na zbiórki mające "
 "pomóc innemu uczestnikowi opłacić udział w wydarzeniu"
+
+msgid ""
+"An unsaved draft was restored. You can submit the form to confirm the "
+"changes, or reload the page to discard them."
+msgstr ""
+"Przywrócono niezapisany szkic. Możesz wysłać formularz, aby potwierdzić "
+"zmiany, albo przeładować stronę, aby je odrzucić."
 
 msgid ""
 "Enable or disable payment methods available at checkout, and configure "
