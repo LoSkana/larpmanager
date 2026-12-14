@@ -20,8 +20,10 @@
 
 """Tests for the synchronization of member data from EasyVerein."""
 
-from datetime import date
+from datetime import date, timedelta
 from unittest.mock import MagicMock, patch
+
+from django.utils import timezone
 
 from larpmanager.cache.config import get_member_config, save_single_config
 from larpmanager.cache.feature import reset_association_features
@@ -29,7 +31,7 @@ from larpmanager.models.base import Feature
 from larpmanager.models.member import Member
 from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.utils.auth.adapter import MySocialAccountAdapter
-from larpmanager.utils.services.easyverein import save_easyverein_token
+from larpmanager.utils.services.easyverein import EasyvereinError, save_easyverein_token
 from larpmanager.utils.services.easyverein_member import (
     build_residence_address,
     get_easyverein_claims,
@@ -63,7 +65,12 @@ def _claims(**myself: object) -> dict:
         "private_phone": "+49 30 1234567",
     }
     data.update(myself)
-    return {"sub": "77", "email": "erika@example.com", "custom": {"nickname": "Eri", "Nationalit\u00e4t": "Deutsch"}, "myself": data}
+    return {
+        "sub": "77",
+        "email": "erika@example.com",
+        "custom": {"nickname": "Eri", "Nationalit\u00e4t": "Deutsch"},
+        "myself": data,
+    }
 
 
 class TestEasyvereinMember(BaseTestCase):
@@ -78,6 +85,13 @@ class TestEasyvereinMember(BaseTestCase):
         reset_association_features(self.association.id)
         save_easyverein_token(self.association.id, "token")
         self.member = self.get_member()
+        # The login loads the member from the API: unreachable unless a test says otherwise
+        patcher = patch(
+            "larpmanager.utils.services.easyverein_member.EasyvereinClient.get",
+            side_effect=EasyvereinError("offline"),
+        )
+        self.api_get = patcher.start()
+        self.addCleanup(patcher.stop)
 
     def test_claims_merge_keeps_id_token_values(self) -> None:
         """Empty UserInfo values do not override filled ID token claims."""
@@ -191,6 +205,55 @@ class TestEasyvereinMember(BaseTestCase):
         # Resigned members lose every status
         sync_member_from_login(self.member, {"userinfo": _claims(profile_picture="", resignation_date="2000-01-01")})
         assert not is_easyverein_association_member(self.member.id, self.association.id)
+
+    def test_dated_groups_and_membership(self) -> None:
+        """Groups and membership count from their start (included) until their end (excluded)."""
+        today = timezone.localdate()
+        yesterday, tomorrow = (today - timedelta(days=1)).isoformat(), (today + timedelta(days=1)).isoformat()
+        self.api_get.side_effect = None
+        self.api_get.return_value = {
+            "id": 77,
+            "joinDate": "2012-05-01",
+            "resignationDate": None,
+            "memberGroups": [
+                {"start": "2012-05-01", "end": None, "memberGroup": {"name": "Hauptverein"}},
+                {"start": today.isoformat(), "end": None, "memberGroup": {"name": "Abteilung A"}},
+                {"start": tomorrow, "end": None, "memberGroup": {"name": "Abteilung B"}},
+                {"start": "2012-05-01", "end": today.isoformat(), "memberGroup": {"name": "Abteilung C"}},
+                {"start": "2012-05-01", "end": tomorrow, "memberGroup": {"name": "Abteilung D"}},
+            ],
+            "contactDetails": {},
+        }
+        sync_member_from_login(self.member, {"userinfo": _claims(profile_picture="")})
+        assert self.api_get.call_args.args[0] == "member/77/"
+        assert get_easyverein_groups(self.member.id) == ["Abteilung A", "Abteilung D", "Hauptverein"]
+
+        save_single_config(self.association, "easyverein_member_groups", "Hauptverein")
+        save_single_config(self.association, "easyverein_department_groups", "Abteilung B")
+        assert is_easyverein_association_member(self.member.id, self.association.id)
+        assert not is_easyverein_department_member(self.member.id, self.association.id)
+
+        # Stored dates are checked when used: a group starting later counts from its start day
+        with patch("django.utils.timezone.localdate", return_value=today + timedelta(days=1)):
+            assert "Abteilung B" in get_easyverein_groups(self.member.id)
+            assert "Abteilung D" not in get_easyverein_groups(self.member.id)
+            assert is_easyverein_department_member(self.member.id, self.association.id)
+
+        # Membership: join date reached, resignation date still ahead
+        for join, resignation, active in [
+            (today.isoformat(), "", True),
+            (tomorrow, "", False),
+            (yesterday, today.isoformat(), False),
+            (yesterday, tomorrow, True),
+        ]:
+            save_single_config(self.member, "easyverein_join_date", join)
+            save_single_config(self.member, "easyverein_resignation_date", resignation)
+            assert is_easyverein_association_member(self.member.id, self.association.id) is active, (join, resignation)
+
+    def test_login_without_api_uses_claims(self) -> None:
+        """Without the API, the group names of the claims count without dates."""
+        sync_member_from_login(self.member, {"userinfo": _claims(profile_picture="")})
+        assert get_easyverein_groups(self.member.id) == ["Abteilung A", "Hauptverein", "Orga - Abteilung A"]
 
     def test_adapter_only_for_easyverein(self) -> None:
         """The adapter synchronizes only EasyVerein logins."""
