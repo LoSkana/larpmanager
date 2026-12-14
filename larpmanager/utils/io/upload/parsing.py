@@ -32,8 +32,15 @@ if TYPE_CHECKING:
 
 
 def _normalize_numeric(value: str) -> str:
-    """Normalize numeric string by replacing comma decimal separator with dot."""
-    return str(value).replace(",", ".")
+    """Normalize numeric string by replacing comma decimal separator with dot.
+
+    The upload escapes cells starting with a sign against formula injection ("-5" is read as "'-5"):
+    the escape is removed, so that negative numbers are read as such.
+    """
+    text = str(value).strip()
+    if text.startswith("'") and text[1:2] in ("-", "+"):
+        text = text[1:]
+    return text.replace(",", ".")
 
 
 def _to_int(value: str) -> int:
