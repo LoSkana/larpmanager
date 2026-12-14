@@ -31,7 +31,11 @@ from larpmanager.cache.config import get_association_config, get_event_config
 from larpmanager.cache.feature import get_event_features
 from larpmanager.cache.question import get_cached_registration_questions, skip_registration_question
 from larpmanager.cache.registration_counts import get_registration_counts
-from larpmanager.cache.registration_lookup import get_registration_tickets, get_ticket_form_text
+from larpmanager.cache.registration_lookup import (
+    get_registration_tickets,
+    get_registration_tickets_by_tier,
+    get_ticket_form_text,
+)
 from larpmanager.forms.base import BaseForm, BaseModelForm, BaseRegistrationForm, get_question_key
 from larpmanager.forms.utils import (
     AllowedS2WidgetMulti,
@@ -215,11 +219,23 @@ class RegistrationForm(BaseRegistrationForm):
         )
 
     def init_questions(self, event: Event, registration_counts: dict[str, Any]) -> None:
-        """Initialize registration questions and ticket mapping."""
+        """Initialize registration questions and ticket mapping.
+
+        On the waiting list, only questions mapped to a waiting ticket are shown.
+        """
         self.tickets_map = {}
-        if self.waiting_check:
+        if self.waiting_check and "reg_que_tickets" not in self.params["features"]:
             return
         self._init_registration_question(self.instance, event.id)
+        if self.waiting_check:
+            waiting_uuids = {
+                str(ticket["uuid"]) for ticket in get_registration_tickets_by_tier(event.id, TicketTier.WAITING)
+            }
+            self.questions = [
+                question
+                for question in self.questions
+                if waiting_uuids & {str(uuid) for uuid in question.get("tickets_map", []) if uuid is not None}
+            ]
         for question in self.questions:
             self.init_question(question, registration_counts)
         self.tickets_map = json.dumps(self.tickets_map)
