@@ -2044,6 +2044,9 @@ msgstr "A carregar..."
 msgid "Login page"
 msgstr "Página de início de sessão"
 
+msgid "Management"
+msgstr "Gestão"
+
 msgid "Matchmaker"
 msgstr "Matchmaker"
 
@@ -2196,6 +2199,9 @@ msgstr "SpeedLarps"
 
 msgid "Start date"
 msgstr "Data de início"
+
+msgid "Start here"
+msgstr "Começa aqui"
 
 msgid "Statistics"
 msgstr "Estatísticas"
@@ -6561,6 +6567,9 @@ msgstr "Ativa novas funcionalidades da plataforma"
 msgid "Already existing relationship!"
 msgstr "A relação já existe!"
 
+msgid "And here's where you manage it"
+msgstr "E é aqui que o geres"
+
 msgid "Character Inventory Pool Types"
 msgstr "Tipos de Pools de inventário de personagens"
 
@@ -6778,6 +6787,9 @@ msgstr "Configura a votação"
 
 msgid "Surcharge applied to the ticket"
 msgstr "Sobretaxa aplicada ao bilhete"
+
+msgid "Thanks for joining LarpManager!"
+msgstr "Obrigado por te juntares ao LarpManager!"
 
 msgid "The date when this event begins"
 msgstr "A data em que este evento começa"
@@ -7604,6 +7616,9 @@ msgstr "Preenche as relações da tua personagem"
 
 msgid "Font file (TTF) applied to the titles."
 msgstr "Arquivo de fonte (TTF) aplicado aos títulos."
+
+msgid "Here's your organization's public page"
+msgstr "Aqui está a página pública da tua organização"
 
 msgid "I confirm that I have made the payment"
 msgstr "Confirmo que efetuei o pagamento"
@@ -14621,6 +14636,14 @@ msgstr ""
 "Gere textos personalizados usados em toda a organização, como e-mails e "
 "páginas de inscrição, por idioma"
 
+#, python-format
+msgid ""
+"Need help or have ideas? Join our <a href=\"%(discord_url)s\">Discord</a>, "
+"or just reply to this email."
+msgstr ""
+"Precisas de ajuda ou tens ideias? Junta-te ao nosso <a "
+"href=\"%(discord_url)s\">Discord</a>, ou responde simplesmente a este email."
+
 msgid ""
 "No dietary preferences have been submitted yet. They will appear here once "
 "participants provide them."
@@ -17135,6 +17158,18 @@ msgstr ""
 "totalmente claro. <b>Eclipse</b>: tema totalmente escuro. <b>Halo</b>: "
 "personalizado (ativa CSS, cores e fundo personalizados).<b>---</b>: "
 "utilizará os valores predefinidos. "
+
+#, python-format
+msgid ""
+"watch <a href=\"%(guide_url)s\">Your first event</a>, a short video with the"
+" essential steps to create your first event and open registrations. "
+"Following it, you'll complete the \"Lite Mode\" path and unlock all the "
+"features."
+msgstr ""
+"vê <a href=\"%(guide_url)s\">O teu primeiro evento</a>, um vídeo curto com "
+"os passos essenciais para criares o teu primeiro evento e abrires as "
+"inscrições. Ao segui-lo, vais completar o percurso \"Lite Mode\" e "
+"desbloquear todas as funcionalidades."
 
 msgid ""
 "The text of the element on the left does NOT refer to the character whose "

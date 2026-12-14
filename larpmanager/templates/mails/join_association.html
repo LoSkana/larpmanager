@@ -1,31 +1,19 @@
 {% load i18n %}
-<p>Hi {{ member.name }},</p>
-<p>Thanks for joining LarpManager!</p>
+<p>{% blocktrans with name=member.name %}Hi {{ name }},{% endblocktrans %}</p>
+<p>{% trans "Thanks for joining LarpManager!" %}</p>
 <p>
-    Here's your organization's LarpManager page: <a href="https://{{ association.slug }}.larpmanager.com">{{ association.name }}</a>
+    {% trans "Here's your organization's public page" %}: <a href="https://{{ association.slug }}.larpmanager.com">{{ association.name }}</a>
 </p>
 <p>
-    And here's the link to manage your organization: <a href="https://{{ association.slug }}.larpmanager.com/manage">Management {{ association.name }}</a>
+    {% trans "And here's where you manage it" %}: <a href="https://{{ association.slug }}.larpmanager.com/manage">{% trans "Management" %} {{ association.name }}</a>
 </p>
-<p>(You might want to keep this email handy.)</p>
-<p>To get started, check these out:</p>
-<ul>
-    <li>
-        <a href="https://larpmanager.com/guide/first/">Your first event</a>: A short video guide that takes you from your new organization to your first participant
-    </li>
-    <li>
-        <a href="https://larpmanager.com/guides/">Guides</a>: We suggest watching all the videos in the "Getting started" section
-    </li>
-    <li>
-        <a href="https://{{ association.slug }}.larpmanager.com/tutorials">Tutorials</a>: Short guides to help you set up your events
-    </li>
-    <li>
-        <a href="https://discord.gg/C4KuyQbuft">Discord</a>: Join our Discord for help, ideas, or to report bugs
-    </li>
-</ul>
-<p>Got questions? Just reply to this email.</p>
-<p>Glad to have you with us!</p>
-<br />
 <p>
-    <i>The LarpManager team</i>
+    <b>{% trans "Start here" %}:</b> {% blocktrans with guide_url="https://larpmanager.com/guide/first/" %}watch <a href="{{ guide_url }}">Your first event</a>, a short video with the essential steps to create your first event and open registrations. Following it, you'll complete the "Lite Mode" path and unlock all the features.{% endblocktrans %}
+</p>
+<p>
+    {% blocktrans with discord_url="https://discord.gg/C4KuyQbuft" %}Need help or have ideas? Join our <a href="{{ discord_url }}">Discord</a>, or just reply to this email.{% endblocktrans %}
+</p>
+<p>{% trans "Glad to have you with us!" %}</p>
+<p>
+    <i>{% trans "The LarpManager team" %}</i>
 </p>
