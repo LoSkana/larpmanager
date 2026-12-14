@@ -1,4 +1,4 @@
-<SCRIPT TYPE="text/javascript">
+<script nonce="{{ csp_nonce }}">
 
   emailE = 'larpmanager.com';
 

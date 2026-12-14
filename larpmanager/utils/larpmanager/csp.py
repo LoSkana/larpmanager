@@ -17,7 +17,7 @@
 # commercial@larpmanager.com
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
-"""Aggregation of Content-Security-Policy violation reports into a daily admin digest."""
+"""Aggregation of Content-Security-Policy violation reports into a weekly admin digest."""
 
 from __future__ import annotations
 
@@ -37,8 +37,8 @@ CSP_INDEX_KEY = "csp_report_index"
 # Prefix of the per-signature hit counters
 CSP_COUNT_PREFIX = "csp_report_count:"
 
-# Reports are kept a bit longer than the daily digest interval
-CSP_REPORT_TIMEOUT = 2 * 24 * 60 * 60
+# Reports are kept a bit longer than the weekly digest interval
+CSP_REPORT_TIMEOUT = 9 * 24 * 60 * 60
 
 # Distinct violations tracked between two digests; further ones are only counted if already known
 CSP_MAX_SIGNATURES = 500
@@ -103,10 +103,11 @@ CSP_IGNORED_SOURCES = ("sandbox eval code", "iabjs")
 # Inline scripts injected by Cloudflare bot detection, which cannot carry the page nonce
 CSP_IGNORED_SAMPLES = ("(function(){function c(){var b=a.content",)
 
-# Resources injected by in-app browsers (Facebook/Instagram) or extensions (Scite), not by the page;
-# Google Ads remarketing redirects to country-specific google domains, which cannot be listed
+# Resources injected by in-app browsers (Facebook/Instagram, the site never loads their SDK) or
+# extensions (Scite), not by the page; Google Ads remarketing redirects to country-specific google
+# domains, which cannot be listed
 CSP_IGNORED_BLOCKED = (
-    "https://connect.facebook.net/en_US/pcm.js",
+    "https://connect.facebook.net",
     "https://cdn.scite.ai/",
     "https://www.google.com/rmkt/collect/",
 )
@@ -118,8 +119,12 @@ CSP_IGNORED_DIRECTIVES = ("frame-ancestors",)
 CSP_IGNORED_DOCUMENT_SCHEMES = ("about",)
 
 # Inline code and eval are always attributed to the page by the browser: without a source file
-# they come from extensions, browser features or automation tools injecting into the page
-CSP_SOURCELESS_BLOCKED = ("inline", "eval")
+# they come from extensions, browser features or automation tools injecting into the page;
+# with no blocked URL either (in-app browsers) there is nothing to locate
+CSP_SOURCELESS_BLOCKED = ("inline", "eval", "")
+
+# Plain text documents never run page scripts: violations there come from tools injecting a page
+CSP_IGNORED_DOCUMENT_SUFFIXES = (".txt",)
 
 
 def _strip_query(url: str) -> str:
@@ -185,6 +190,7 @@ def record_csp_report(payload: Any, user_agent: str = "") -> bool:
         directive in CSP_IGNORED_DIRECTIVES
         or blocked.startswith(CSP_IGNORED_BLOCKED)
         or any(value.startswith(CSP_IGNORED_DOCUMENT_SCHEMES) for value in (source, document))
+        or document.endswith(CSP_IGNORED_DOCUMENT_SUFFIXES)
         or (not source and blocked in CSP_SOURCELESS_BLOCKED)
         # Frames with no blocked URL are spawned by the browser itself (e.g. the built-in PDF viewer)
         or (directive == "frame-src" and not blocked)
@@ -266,4 +272,4 @@ def send_csp_digest() -> None:
         for sample in violation.get("samples", []):
             line += f"<br />sample <code>{escape(sample)}</code>"
         lines.append(line)
-    notify_admins("CSP violations daily digest", "<br /><br />".join(lines))
+    notify_admins("CSP violations weekly digest", "<br /><br />".join(lines))
