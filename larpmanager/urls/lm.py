@@ -75,6 +75,11 @@ urlpatterns = [
         name="guide",
     ),
     path(
+        "blog/",
+        views_lm.blogs,
+        name="blogs",
+    ),
+    path(
         "blog/<slug:slug>/",
         views_lm.blog,
         name="blog",
@@ -90,9 +95,14 @@ urlpatterns = [
         name="tutorials",
     ),
     path(
-        "usage/",
+        "pricing/",
         views_lm.usage,
         name="usage",
+    ),
+    path(
+        "usage/",
+        RedirectView.as_view(pattern_name="usage", permanent=True, query_string=True),
+        name="usage_redirect",
     ),
     path(
         "demo/",

@@ -2,20 +2,11 @@
 {% load i18n static %}
 {% block maintitle %}
     {% if form %}
-        Contact us
+        {{ block.super }}
     {% else %}
         Thanks!
     {% endif %}
 {% endblock maintitle %}
-{% block meta %}
-    <meta name="keywords"
-          content="contact larpmanager, larp support, larp help, event management support, larpmanager contact form">
-    <meta name="description"
-          content="Get in touch with the LarpManager team. We're here to help with questions, support, and feedback about our LARP event management platform.">
-{% endblock meta %}
-{% block landing_eyebrow %}
-    Contact
-{% endblock landing_eyebrow %}
 {% block landing_title %}
     {% if form %}
         Contact us

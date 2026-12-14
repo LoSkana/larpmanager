@@ -23,6 +23,7 @@ from typing import Any, ClassVar
 from colorfield.fields import ColorField
 from django.core.validators import RegexValidator
 from django.db import models
+from django.utils.timezone import localdate
 from django.utils.translation import gettext_lazy as _
 from imagekit.models import ImageSpecField
 from imagekit.processors import ResizeToFill, ResizeToFit
@@ -31,7 +32,7 @@ from tinymce.models import HTMLField
 from larpmanager.models.association import Association
 from larpmanager.models.base import AlphanumericValidator, BaseModel, OrderMixin, UuidMixin
 from larpmanager.models.member import Member
-from larpmanager.models.utils import UploadToPathAndRename, show_thumb
+from larpmanager.models.utils import UploadToPathAndRename, safe_image_size, safe_image_url, show_thumb
 
 
 class LarpManagerTutorial(OrderMixin, BaseModel):
@@ -150,25 +151,22 @@ class LarpManagerHighlight(BaseModel):
     reduced = ImageSpecField(
         source="photo",
         processors=[ResizeToFit(1000)],
-        format="JPEG",
+        format="WEBP",
         options={"quality": 80},
     )
 
     def show_reduced(self) -> Any:
         """Generate HTML for displaying reduced-size image."""
-        if self.reduced:
-            # noinspection PyUnresolvedReferences
-            return show_thumb(100, self.reduced.url)
-        return ""
+        image_url = safe_image_url(self.reduced)
+        return show_thumb(100, image_url) if image_url else ""
 
     def as_dict(self, *, many_to_many: bool = True) -> dict:
         """Convert model instance to dictionary with image URL."""
         result_dict = super().as_dict(many_to_many=many_to_many)
 
-        # Add reduced image URL if available
-        if self.reduced:
-            # noinspection PyUnresolvedReferences
-            result_dict["reduced_url"] = self.reduced.url
+        result_dict["reduced_url"] = safe_image_url(self.reduced)
+        if result_dict["reduced_url"]:
+            result_dict["reduced_width"], result_dict["reduced_height"] = safe_image_size(self.reduced)
 
         return result_dict
 
@@ -187,25 +185,22 @@ class LarpManagerScreenshot(OrderMixin, BaseModel):
     reduced = ImageSpecField(
         source="photo",
         processors=[ResizeToFit(1200)],
-        format="JPEG",
+        format="WEBP",
         options={"quality": 80},
     )
 
     def show_reduced(self) -> Any:
         """Generate HTML for displaying reduced-size image."""
-        if self.reduced:
-            # noinspection PyUnresolvedReferences
-            return show_thumb(100, self.reduced.url)
-        return ""
+        image_url = safe_image_url(self.reduced)
+        return show_thumb(100, image_url) if image_url else ""
 
     def as_dict(self, *, many_to_many: bool = True) -> dict:
         """Convert model instance to dictionary with image URL."""
         result_dict = super().as_dict(many_to_many=many_to_many)
 
-        # Add reduced image URL if available
-        if self.reduced:
-            # noinspection PyUnresolvedReferences
-            result_dict["reduced_url"] = self.reduced.url
+        result_dict["reduced_url"] = safe_image_url(self.reduced)
+        if result_dict["reduced_url"]:
+            result_dict["reduced_width"], result_dict["reduced_height"] = safe_image_size(self.reduced)
 
         return result_dict
 
@@ -294,10 +289,8 @@ class LarpManagerGuide(BaseModel):
 
     def show_thumb(self) -> Any:
         """Generate HTML for displaying thumbnail image."""
-        if self.thumb:
-            # noinspection PyUnresolvedReferences
-            return show_thumb(thumbnail_size=100, image_url=self.thumb.url)
-        return ""
+        image_url = safe_image_url(self.thumb)
+        return show_thumb(100, image_url) if image_url else ""
 
     def text_red(self) -> Any:
         """Get truncated version of text content."""
@@ -320,6 +313,17 @@ class LarpManagerBlog(BaseModel):
     text = HTMLField(blank=True, null=True)
 
     published = models.BooleanField(default=False)
+
+    publication_date = models.DateField(
+        default=localdate,
+        verbose_name=_("Publication date"),
+        help_text=_("A future date keeps the post hidden until that day"),
+    )
+
+    @classmethod
+    def visible(cls) -> models.QuerySet:
+        """Return the published posts whose publication date has come."""
+        return cls.objects.filter(published=True, publication_date__lte=localdate())
 
     def text_red(self) -> Any:
         """Get truncated version of showcase text."""
@@ -376,6 +380,10 @@ class LarpManagerDiscover(OrderMixin, BaseModel):
         options={"quality": 90},
     )
 
+    def profile_thumb_url(self) -> str:
+        """Return the thumbnail url, empty if the image file is missing."""
+        return safe_image_url(self.profile_thumb)
+
 
 class LarpManagerPartner(BaseModel):
     """Model for displaying partner organizations on the home page."""
@@ -403,18 +411,14 @@ class LarpManagerPartner(BaseModel):
 
     def show_thumb(self) -> Any:
         """Generate HTML for displaying thumbnail image."""
-        if self.profile_thumb:
-            # noinspection PyUnresolvedReferences
-            return show_thumb(100, self.profile_thumb.url)
-        return ""
+        image_url = safe_image_url(self.profile_thumb)
+        return show_thumb(100, image_url) if image_url else ""
 
     def as_dict(self, *, many_to_many: bool = True) -> dict:
         """Convert model instance to dictionary with image URL."""
         result_dict = super().as_dict(many_to_many=many_to_many)
 
-        if self.profile_thumb:
-            # noinspection PyUnresolvedReferences
-            result_dict["profile_thumb_url"] = self.profile_thumb.url
+        result_dict["profile_thumb_url"] = safe_image_url(self.profile_thumb)
 
         return result_dict
 
@@ -439,18 +443,14 @@ class LarpManagerCollaborator(BaseModel):
 
     def show_thumb(self) -> Any:
         """Generate HTML for displaying thumbnail image."""
-        if self.thumb:
-            # noinspection PyUnresolvedReferences
-            return show_thumb(100, self.thumb.url)
-        return ""
+        image_url = safe_image_url(self.thumb)
+        return show_thumb(100, image_url) if image_url else ""
 
     def as_dict(self, *, many_to_many: bool = True) -> dict:
         """Convert model instance to dictionary with image URL."""
         result_dict = super().as_dict(many_to_many=many_to_many)
 
-        if self.thumb:
-            # noinspection PyUnresolvedReferences
-            result_dict["thumb_url"] = self.thumb.url
+        result_dict["thumb_url"] = safe_image_url(self.thumb)
 
         return result_dict
 
@@ -537,10 +537,8 @@ class LarpManagerTicket(UuidMixin, BaseModel):
 
     def show_thumb(self) -> Any:
         """Generate HTML for displaying screenshot thumbnail."""
-        if self.screenshot_reduced:
-            # noinspection PyUnresolvedReferences
-            return show_thumb(100, self.screenshot_reduced.url)
-        return ""
+        image_url = safe_image_url(self.screenshot_reduced)
+        return show_thumb(100, image_url) if image_url else ""
 
     def __str__(self) -> str:
         """Return string representation of the ticket."""

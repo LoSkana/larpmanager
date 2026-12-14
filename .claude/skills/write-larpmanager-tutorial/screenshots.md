@@ -17,7 +17,7 @@ before them names the field instead):
 
 | Tutorial | Images | Reason |
 |---|---|---|
-| 1 create-organization | 1 | Main-site page, not reachable from the test server: keep the existing one |
+| 0 first-steps | 1 | Main-site page, not reachable from the test server: keep the existing one |
 | 90 registrations | 4, 6 | Single field: drop, the bold field name in the text is enough |
 | 100 manage-ticket | 5, 7, 9, 11 | Merged into 3 (tier list shows every enabled tier): drop |
 | 100 manage-ticket | 8, 10 | Single field: drop |
@@ -37,16 +37,25 @@ before them names the field instead):
 | 300 accounting | 1 | Topbar link: describe in text |
 
 
-## 1 create-organization
+## 0 first-steps
 
 | # | Page | Crop / what it shows |
 |---|---|---|
 | 1 | Landing "Get started" (`/debug`-free main site) | "Create your organization" form |
 | 2 | Manage, topbar | Context pills: organization + event |
 | 3 | Manage, topbar | User / Admin switch |
-| 4 | `manage/` | Sidebar: Home, Dashboard, Preferences, Organization, Roles, Configuration, Features, Events |
+| 4 | `manage/`, Lite Mode | Sidebar: Dashboard, Search, Organization, Events |
 | 5 | `manage/`, mobile viewport | Mobile bar: menu button, org name, context button |
-| 6 | `manage/`, topbar | Help menu open: role, search, tutorials, guides, key concepts, tour, Discord |
+| 6 | `manage/`, topbar | Help menu open: search, tutorials, guides, key concepts, tour, Discord |
+| 7 | `manage/`, Lite Mode | Lite Mode progress widget with the Activation link |
+| 8 | `manage/activation/` | Title, intro and "What you will unlock" list |
+| 9 | `manage/activation/` | Checklist table, first two steps done |
+| 10 | `manage/`, no events | "Create your first event" box |
+| 11 | `manage/events/new/`, no events | First event form (status fields hidden) |
+
+## 1 create-organization
+
+No screenshots of its own: the features image is `040_advanced-features_01.webp`.
 
 ## 10 player-information
 

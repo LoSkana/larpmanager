@@ -1,6 +1,8 @@
 User-Agent: *
+Disallow: /media/
+Disallow: /admin/
+Disallow: /login/
+Disallow: /redirect/
+Disallow: /activate/
 
 Sitemap: https://larpmanager.com/sitemap.xml
-
-Disallow: /media/*
-Disallow: /admin/*

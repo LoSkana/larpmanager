@@ -11,6 +11,7 @@
         <a href="{% url 'concepts' %}"
            target="_blank"
            rel="noopener">{% trans "New here? Start from the key concepts" %}</a>
+        {% include "elements/guide_video_link.html" with video_id=first_guide_video_id %}
     </p>
     <div class="features-grid">
         <h3>{% trans "What you will unlock:" %}</h3>

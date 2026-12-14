@@ -1,12 +1,5 @@
 {% extends "larpmanager/landing/base.html" %}
 {% load i18n static show_tags %}
-{% block maintitle %}
-    Tutorials
-    {% if not intro %}- {{ opened.name }}{% endif %}
-{% endblock maintitle %}
-{% block landing_eyebrow %}
-    Tutorials
-{% endblock landing_eyebrow %}
 {% block landing_title %}
     {% if intro %}
         Tutorials

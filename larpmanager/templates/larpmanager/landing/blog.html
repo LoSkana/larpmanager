@@ -1,20 +1,11 @@
 {% extends "larpmanager/landing/base.html" %}
 {% load i18n static %}
-{% block maintitle %}
-    {{ blog.title }} - LarpManager
-{% endblock maintitle %}
-{% block meta %}
-    <meta name="keywords" content="{{ blog.keywords }}">
-    <meta name="description" content="{{ blog.description }}">
-{% endblock meta %}
-{% block landing_eyebrow %}
-    Blog
-{% endblock landing_eyebrow %}
 {% block landing_title %}
     {{ blog.title }}
 {% endblock landing_title %}
 {% block landing_content %}
     <div id="article" class="about-prose">
+        <p class="blog-date">{{ blog.publication_date|date:"j F Y" }}</p>
         <div class="article-content">
             {% for section in sections %}
                 <{{ section.heading_level }}>{{ section.heading }}</{{ section.heading_level }}>
@@ -24,6 +15,8 @@
                         <div class="image-wrapper">
                             <img src="{{ section.image.reduced_url }}"
                                  alt="{{ section.image.info }}"
+                                 {% if section.image.reduced_width %}width="{{ section.image.reduced_width }}" height="{{ section.image.reduced_height }}"{% endif %}
+                                 {% if not forloop.first %}loading="lazy"{% endif %}
                                  class="img-responsive">
                         </div>
                         <div class="image-caption">{{ section.image.info }}</div>

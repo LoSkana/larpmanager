@@ -252,6 +252,55 @@ def find_group_registration(run: Run, member: Member, *, context: dict | None = 
     )
 
 
+def get_covered_runs(pending_requests: list[Registration], *, context: dict | None = None) -> set[int]:
+    """Return the ids of the runs covered by the pending signup requests of a member.
+
+    A request covers the other live runs of the linked events, hidden ones left out.
+    """
+    request_run_ids = {signup_request.run_id for signup_request in pending_requests}
+    covered_runs: set[int] = set()
+    for signup_request in pending_requests:
+        # Without the approval process the event has no active links
+        if not get_event_config(signup_request.run.event_id, "registration_approval_process", context=context):
+            continue
+
+        request_event = signup_request.run.event
+        owner = get_requests_owner(request_event, context=context) or request_event
+        pointing_events = get_pointing_events(owner, context=context)
+        if not pointing_events:
+            continue
+
+        group_runs = list(_get_group_runs(owner, pointing_events))
+        # A request in a run no longer live covers nothing
+        if signup_request.run_id not in {run.id for run in group_runs}:
+            continue
+        covered_runs.update(run.id for run in group_runs if run.development != DevelopStatus.START)
+
+    return covered_runs - request_run_ids
+
+
+def get_linked_covered_runs(event: Event, member: Member | None, *, context: dict | None = None) -> set[int]:
+    """Return the ids of the runs covered by the pending signup requests of the member, for an event pointing to another.
+
+    The events without the approval process, or that do not point to another, need no query.
+    """
+    if not member:
+        return set()
+    if not get_event_config(event.id, "registration_approval_process", context=context):
+        return set()
+    if not get_event_config(event.id, "signup_requests_owner", context=context):
+        return set()
+
+    pending_requests = Registration.objects.filter(
+        run__event__association_id=event.association_id,
+        member=member,
+        pending=True,
+        redeem_code__isnull=True,
+        cancellation_date__isnull=True,
+    ).select_related("run__event")
+    return get_covered_runs(list(pending_requests), context=context)
+
+
 def assign_request(registration_id: int, runs: list[Run]) -> bool:
     """Approve a pending signup request into the runs.
 

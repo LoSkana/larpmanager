@@ -1,0 +1,23 @@
+{% extends "larpmanager/landing/base.html" %}
+{% load i18n static %}
+{% block landing_title %}
+    Blog
+{% endblock landing_title %}
+{% block landing_subtitle %}
+    <p>News on LarpManager features, and stories from the LARP organizers who use it.</p>
+{% endblock landing_subtitle %}
+{% block landing_content %}
+    {% for post in blog_posts %}
+        <div class="guide-row">
+            <div class="guide-row-text">
+                <h3>
+                    <a href="{% url 'blog' post.slug %}">{{ post.title }}</a>
+                </h3>
+                <p class="blog-date">{{ post.publication_date|date:"j F Y" }}</p>
+                {% if post.description %}<p>{{ post.description }}</p>{% endif %}
+            </div>
+        </div>
+    {% empty %}
+        <p>No posts yet.</p>
+    {% endfor %}
+{% endblock landing_content %}

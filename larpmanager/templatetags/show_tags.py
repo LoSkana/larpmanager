@@ -38,6 +38,7 @@ from django.utils.http import urlencode
 from django.utils.translation import gettext_lazy as _
 
 from larpmanager.accounting.base import _format_decimal
+from larpmanager.cache.larpmanager import get_recent_blogs
 from larpmanager.models.casting import Trait
 from larpmanager.models.utils import display_filename, get_option_form_text
 from larpmanager.models.writing import Character, FactionType, get_event_elements
@@ -1120,3 +1121,9 @@ def module_badges(context: dict, module: dict) -> dict[str, int]:
     children = sum(badges.get(permission["slug"], 0) for permission in module["children"])
     head = badges.get(module["head"]["slug"], 0) if module["head"] else 0
     return {"children": children, "total": children + head}
+
+
+@register.simple_tag
+def recent_blog_posts() -> list[dict]:
+    """Return the recent blog posts, empty when the blog has no recent post."""
+    return get_recent_blogs()

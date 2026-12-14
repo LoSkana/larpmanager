@@ -323,6 +323,7 @@ SECURE_CSP = {
         'https://*.paypal.com',
         'https://gateway.sumup.com',
         'https://www.youtube.com',
+        'https://www.youtube-nocookie.com',
         'https://www.google.com',
         'https://www.googletagmanager.com',
         'https://larpmanager.com',

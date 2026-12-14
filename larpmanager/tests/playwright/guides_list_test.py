@@ -78,11 +78,11 @@ def test_guides_list(pw_page: Any) -> None:
     # Only guides with a video offer it, and the popup loads it on request
     expect(page.locator(".guide-watch")).to_have_count(1)
     frame = page.locator("#guide-video-frame")
-    expect(frame).not_to_have_attribute("src", "https://www.youtube.com/embed/abc-DEF_123?autoplay=1")
+    expect(frame).not_to_have_attribute("src", "https://www.youtube-nocookie.com/embed/abc-DEF_123?autoplay=1")
     page.locator(".guide-watch").click()
     expect(page.locator("#guide-video-modal")).to_be_visible()
     expect(page.locator("#guide-video-title")).to_have_text("Payments")
-    expect(frame).to_have_attribute("src", "https://www.youtube.com/embed/abc-DEF_123?autoplay=1")
+    expect(frame).to_have_attribute("src", "https://www.youtube-nocookie.com/embed/abc-DEF_123?autoplay=1")
 
     # Closing unloads the player
     page.locator("#guide-video-close").click()

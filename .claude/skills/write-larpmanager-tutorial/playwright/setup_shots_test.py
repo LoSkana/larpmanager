@@ -1,6 +1,7 @@
 """Tutorial screenshots: organization and event setup (tutorials 1-85)."""
 
 import pytest
+from django.utils import timezone
 from lm_shots import (
     NEWCOMER,
     ORGA,
@@ -18,9 +19,11 @@ from lm_shots import (
     seed_registrations,
     seed_template,
     seed_tickets,
+    set_config,
 )
 
-from larpmanager.models.event import Event, EventButton
+from larpmanager.models.association import Association
+from larpmanager.models.event import Event, EventButton, Run
 
 pytestmark = pytest.mark.e2e
 
@@ -30,9 +33,13 @@ def _real_editor(settings) -> None:
     settings.TINYMCE_DISABLED = False
 
 
-def test_create_organization(browser_type, live_server) -> None:
-    seed_base()
-    sh = Shooter(browser_type, live_server, 1, "create-organization")
+def test_first_steps(browser_type, live_server) -> None:
+    base = seed_base()
+    # A new organization in Lite Mode, with the first steps of the checklist done
+    association = base["association"]
+    Association.objects.filter(pk=association.pk).update(lite_mode=True)
+    set_config(association, "exe_methods_suggestion", value=True)
+    sh = Shooter(browser_type, live_server, 0, "first-steps")
 
     # 1: the get-started page lives on the main site, keep the existing screenshot
     page = sh.goto(sh.page(ORGA), "manage/")
@@ -44,11 +51,27 @@ def test_create_organization(browser_type, live_server) -> None:
     # close the menu, so it does not cover the sidebar
     page.locator("#tv22-help summary").click()
     sh.shot(
-        4, [page.locator("#sidebar .sidebar-start"), page.locator("#sidebar a[title='Texts']")], "Management sidebar"
+        4,
+        [page.locator("#sidebar .sidebar-start"), page.locator("#sidebar a[title='Events']")],
+        "Management sidebar in Lite Mode",
     )
+    sh.shot(7, page.locator("#lite-mode"), "Lite Mode progress on the dashboard")
+
+    page = sh.goto(sh.page(ORGA), "manage/activation/")
+    sh.shot(8, [banner(page), page.locator(".features-grid")], "Features unlocked by the activation")
+    sh.shot(9, page.locator(".dt-container").first, "Activation checklist")
 
     page = sh.goto(sh.page(ORGA, mobile=True), "manage/")
     sh.shot(5, page.locator("#menu-mobile"), "Mobile navigation bar")
+
+    # An organization without events: hide the event, last since it is not restored
+    Run.objects.filter(pk=base["run"].pk).update(deleted=timezone.now())
+    Event.objects.filter(pk=base["event"].pk).update(deleted=timezone.now())
+    refresh()
+    page = sh.goto(sh.page(ORGA), "manage/")
+    sh.shot(10, page.locator("#first_event"), "Create your first event")
+    page = sh.goto(sh.page(ORGA), "manage/events/new/")
+    sh.shot(11, [banner(page), content(page)], "First event form", max_height=700)
     sh.close()
 
 

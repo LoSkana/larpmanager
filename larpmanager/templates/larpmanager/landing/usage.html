@@ -1,15 +1,5 @@
 {% extends "larpmanager/landing/base.html" %}
 {% load i18n static %}
-{% block maintitle %}
-    {{ texts.usage_page_title }}
-{% endblock maintitle %}
-{% block meta %}
-    <meta name="keywords" content="{{ texts.usage_meta_keywords }}">
-    <meta name="description" content="{{ texts.usage_meta_description }}">
-{% endblock meta %}
-{% block landing_eyebrow %}
-    Pricing
-{% endblock landing_eyebrow %}
 {% block landing_title %}
     {{ texts.usage_title }}
 {% endblock landing_title %}
@@ -31,7 +21,7 @@
             </ul>
             <a class="btn btn-primary"
                href="{% url 'get_started' %}"
-               title="Get Started">Get started</a>
+               title="Get started">Get started</a>
         </div>
         <div class="plan featured">
             <h3>Support</h3>

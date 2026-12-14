@@ -67,6 +67,7 @@ def director(
     slug = request.node.path.stem.removesuffix("_storyboard")
     title = getattr(request.module, "TITLE", slug)
     vertical = getattr(request.module, "VERTICAL", False)
+    reel = getattr(request.module, "REEL", False)
     width, height = screen_size(vertical=vertical)
     scale = VERTICAL_UI_SCALE if vertical else UI_SCALE
 
@@ -95,7 +96,7 @@ def director(
     page = context.pages[0]
     page.set_default_timeout(ACTION_TIMEOUT_MS)
     pace = getattr(request.module, "PACE", 1.0)
-    guide = Director(page, live_server.url, output_root / slug, title, pace, vertical=vertical)
+    guide = Director(page, live_server.url, output_root / slug, title, pace, vertical=vertical, reel=reel)
     yield guide
 
     guide.abort()

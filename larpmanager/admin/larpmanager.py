@@ -141,8 +141,9 @@ class LarpManagerGuideAdmin(CSRFTinyMCEModelAdmin):
 class LarpManagerBlogAdmin(CSRFTinyMCEModelAdmin):
     """Admin interface for LarpManagerBlog model."""
 
-    list_display = ("title", "slug", "number", "published")
+    list_display = ("title", "slug", "publication_date", "published")
     list_filter = ("published",)
+    ordering = ("-publication_date",)
     search_fields = ("title", "description", "slug", "keywords")
 
 

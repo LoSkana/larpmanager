@@ -1,15 +1,22 @@
 {% extends "larpmanager/landing/base.html" %}
 {% load i18n static %}
-{% block maintitle %}
-    {{ guide.title }} - LarpManager
-{% endblock maintitle %}
-{% block meta %}
-    <meta name="keywords" content="{{ guide.keywords }}">
-    <meta name="description" content="{{ guide.description }}">
-{% endblock meta %}
-{% block landing_eyebrow %}
-    Guide
-{% endblock landing_eyebrow %}
+{% block og %}
+    {{ block.super }}
+    {% if guide.video_id %}
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            "name": "{{ guide.title|escapejs }}",
+            "description": "{{ seo_description|escapejs }}",
+            "thumbnailUrl": "https://i.ytimg.com/vi/{{ guide.video_id }}/hqdefault.jpg",
+            "uploadDate": "{{ guide.created|date:'c' }}",
+            "embedUrl": "https://www.youtube.com/embed/{{ guide.video_id }}",
+            "contentUrl": "https://www.youtube.com/watch?v={{ guide.video_id }}"
+        }
+        </script>
+    {% endif %}
+{% endblock og %}
 {% block landing_title %}
     {{ guide.title }}
 {% endblock landing_title %}

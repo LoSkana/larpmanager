@@ -667,6 +667,24 @@ function initFeatureModals() {
         window.openIframeModal($(this).data('iframe-url'), 'popup_tutorial');
     });
 
+    // Play a guide video in the shared modal, loading YouTube only on request.
+    $('a.guide-video-link').on('click', function(event) {
+        event.preventDefault();
+        const src = 'https://www.youtube-nocookie.com/embed/' +
+            encodeURIComponent($(this).data('video-id')) + '?autoplay=1';
+        window.openLmModal(
+            '<iframe class="guide-video-frame" src="' + src + '" allow="autoplay; fullscreen" allowfullscreen></iframe>',
+            'popup_video'
+        );
+        // Unload the player on close, so the audio stops
+        const dialog = document.getElementById('lm-modal');
+        dialog.addEventListener('close', function() {
+            dialog.querySelectorAll('iframe.guide-video-frame').forEach(function(frame) {
+                frame.src = 'about:blank';
+            });
+        }, { once: true });
+    });
+
     $(document).on('click', function(event) {
         if (!$(event.target).closest('#tv22-help summary').length) {
             $('#tv22-help').removeAttr('open');

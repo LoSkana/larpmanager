@@ -19,6 +19,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 from __future__ import annotations
 
+from http import HTTPStatus
 from typing import TYPE_CHECKING
 
 from django.contrib import messages
@@ -94,7 +95,10 @@ class ExceptionHandlingMiddleware:
         handlers = [
             # Permission-related errors - show appropriate error pages
             (UserPermissionError, lambda _ex: self._render_error(request, "exception/permission.html")),
-            (NotFoundError, lambda _ex: self._render_error(request, "exception/notfound.html")),
+            (
+                NotFoundError,
+                lambda _ex: self._render_error(request, "exception/notfound.html", status=HTTPStatus.NOT_FOUND),
+            ),
             (
                 MembershipError,
                 lambda ex: self._render_error(request, "exception/membership.html", {"assocs": ex.assocs}),
@@ -112,6 +116,7 @@ class ExceptionHandlingMiddleware:
                         .filter(event__association_id=request.association["id"])
                         .order_by("-end"),
                     },
+                    status=HTTPStatus.NOT_FOUND,
                 ),
             ),
             # Feature and access control errors - delegate to specialized handlers
@@ -178,11 +183,13 @@ class ExceptionHandlingMiddleware:
         return None
 
     @staticmethod
-    def _render_error(request: HttpRequest, template: str, extra: dict | None = None) -> HttpResponse:
+    def _render_error(
+        request: HttpRequest, template: str, extra: dict | None = None, status: int = HTTPStatus.OK
+    ) -> HttpResponse:
         """Render an error page with the base context, so the layout matches the interface version."""
         context = get_optional_context(request)
         context.update(extra or {})
-        return render(request, template, context)
+        return render(request, template, context, status=status)
 
     @staticmethod
     def _handle_redirect(request: HttpRequest, exception: RedirectError) -> HttpResponse:

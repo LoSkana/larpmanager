@@ -48,7 +48,11 @@ from larpmanager.utils.core.exceptions import RedirectError
 from larpmanager.utils.edit.backend import backend_edit
 from larpmanager.utils.edit.exe import ExeAction, exe_delete, exe_edit, exe_new
 from larpmanager.utils.larpmanager.versions import LATEST_AVAILABLE_VERSION, VERSIONS
-from larpmanager.utils.services.association import _reset_all_association, get_activation_checklist
+from larpmanager.utils.services.association import (
+    _reset_all_association,
+    get_activation_checklist,
+    get_first_guide_video_id,
+)
 from larpmanager.views.larpmanager import get_run_lm_payment
 from larpmanager.views.orga.event import prepare_roles_list
 
@@ -599,6 +603,7 @@ def exe_activation(request: HttpRequest) -> HttpResponse | HttpResponseRedirect:
     context["checklist"] = checklist
     context["progress"] = progress
     context["all_done"] = all_done
+    context["first_guide_video_id"] = get_first_guide_video_id()
 
     if request.method == "POST" and all_done:
         association = Association.objects.get(pk=association_id)

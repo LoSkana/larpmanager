@@ -195,11 +195,20 @@ class Director:
     """Runs one storyboard: moves a visible cursor, records the screen, logs caption timings."""
 
     def __init__(
-        self, page: Page, base_url: str, output_dir: Path, title: str, pace: float = 1.0, *, vertical: bool = False
+        self,
+        page: Page,
+        base_url: str,
+        output_dir: Path,
+        title: str,
+        pace: float = 1.0,
+        *,
+        vertical: bool = False,
+        reel: bool = False,
     ) -> None:
         """Bind to a browser page and prepare the output directory; a lower pace means quicker actions.
 
         A vertical director records a phone-sized screen for short social videos, opened by a hook instead of cards.
+        A reel director records a silent loop for web pages, with no cards at all.
         """
         self.page = page
         self.base_url = base_url
@@ -207,6 +216,7 @@ class Director:
         self.title = title
         self.pace = pace
         self.vertical = vertical
+        self.reel = reel
         self.caption_safe_area = VERTICAL_CAPTION_SAFE_AREA if vertical else CAPTION_SAFE_AREA
         self.width, self.height = screen_size(vertical=vertical)
         self.captions: list[dict[str, Any]] = []
@@ -263,6 +273,7 @@ class Director:
             "width": self.width,
             "height": self.height,
             "vertical": self.vertical,
+            "reel": self.reel,
         }
         (self.output_dir / "timeline.json").write_text(json.dumps(timeline, indent=2))
 

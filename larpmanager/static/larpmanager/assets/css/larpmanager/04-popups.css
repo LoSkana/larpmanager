@@ -456,6 +456,25 @@ body.floating_iframe #wrapper {
   height: 80vh;
 }
 
+/* Guide video: 16:9 player below the close button */
+.popup_video {
+  width: min(90vw, 1100px);
+  border-radius: 2em;
+  background-color: var(--sec-clr);
+  box-shadow: 0px 0px 39px 12px rgba(0, 0, 0, 0.75);
+}
+
+#lm-modal.popup_video {
+  padding: 3em 1em 1em;
+}
+
+.popup_video .guide-video-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
 .popup_tutorial iframe {
   height: calc(80vh - 2em) !important;
   overflow-y: auto;

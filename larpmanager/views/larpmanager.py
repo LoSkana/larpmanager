@@ -53,6 +53,8 @@ from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
+from django.utils.html import strip_tags
+from django.utils.text import Truncator
 from django.utils.translation import gettext_lazy as _, override
 from django.views.decorators.cache import cache_page
 from django.views.decorators.csrf import csrf_exempt
@@ -99,7 +101,7 @@ from larpmanager.models.larpmanager import (
 from larpmanager.models.member import Member, Membership, MembershipStatus, get_user_membership
 from larpmanager.models.miscellanea import EmailSuppression, SuppressionReason
 from larpmanager.models.registration import Registration, TicketTier
-from larpmanager.models.utils import my_uuid_short
+from larpmanager.models.utils import my_uuid_short, safe_image_url
 from larpmanager.utils.auth.admin import check_lm_admin
 from larpmanager.utils.auth.permission import has_association_permission, has_event_permission
 from larpmanager.utils.core.base import get_context, get_event_context
@@ -151,6 +153,9 @@ SUPPRESSIONS_PER_PAGE = 100
 # Window in which re-submitting the same demo type reuses the demo already created
 DEMO_SESSION_REUSE_SECONDS = 300
 
+# Length of the meta description shown in search results
+SEO_DESCRIPTION_LENGTH = 155
+
 # Seconds within which a repeated submit of the organization form leads to the organization already created
 JOIN_TOKEN_TIMEOUT_SECONDS = 300
 
@@ -172,7 +177,6 @@ def lm_home(request: HttpRequest) -> Any:
         return ludomanager(template_context, request)
 
     template_context.update(get_cache_lm_home())
-    template_context["texts"] = get_larpmanager_texts()
     # random.shuffle(template_context["promoters"]) # noqa: ERA001
     random.shuffle(template_context["reviews"])
     random.shuffle(template_context["partners"])
@@ -217,6 +221,7 @@ def contact(request: HttpRequest) -> Any:
     if not done:
         context["form"] = form
 
+    set_seo_texts(context, "contact")
     return render(request, "larpmanager/landing/contact.html", context)
 
 
@@ -785,7 +790,7 @@ def get_started(request: HttpRequest) -> Any:
         get_personal_area(context)
 
     context["demo_types"] = demo_types
-    context["texts"] = get_larpmanager_texts()
+    set_seo_texts(context, "join")
     return render(request, "larpmanager/landing/get_started.html", context)
 
 
@@ -825,7 +830,7 @@ def get_started_real(request: HttpRequest) -> Any:
         # redirect
         return redirect("after_login", subdomain=joined_association.slug, path="manage")
 
-    context["texts"] = get_larpmanager_texts()
+    set_seo_texts(context, "join")
     return render(request, "larpmanager/landing/get_started_real.html", context)
 
 
@@ -928,6 +933,7 @@ def discover(request: HttpRequest) -> Any:
     context = get_lm_contact(request)
     context["index"] = True
     context["discover"] = LarpManagerDiscover.objects.order_by("order")
+    set_seo_texts(context, "discover")
     return render(request, "larpmanager/landing/discover.html", context)
 
 
@@ -984,6 +990,11 @@ def tutorials(request: HttpRequest, slug: str | None = None) -> HttpResponse:
             if el[1] > order and not context["next"]:
                 context["next"] = el
 
+    if context.get("intro") or not tutorial:
+        set_seo_texts(context, "tutorials")
+    else:
+        set_seo(context, f"{tutorial.name} - LarpManager tutorial", tutorial.descr)
+
     # Check if page should be displayed in iframe
     context["iframe"] = request.GET.get("in_iframe") == "1"
     context["opened"] = tutorial
@@ -1000,7 +1011,7 @@ def guides(request: HttpRequest) -> Any:
     context["groups"] = groups
     context["index"] = True
     context["iframe"] = request.GET.get("in_iframe") == "1"
-    context["texts"] = get_larpmanager_texts()
+    set_seo_texts(context, "guides")
     return render(request, "larpmanager/landing/guides.html", context)
 
 
@@ -1010,7 +1021,10 @@ def concepts(request: HttpRequest) -> Any:
     context["lm"] = 1
     context["iframe"] = request.GET.get("in_iframe") == "1"
     if request.association["id"] == 0:
-        context["texts"] = get_larpmanager_texts()
+        context["index"] = True
+        set_seo_texts(context, "concepts")
+    else:
+        context["seo_title"] = _("Key concepts")
     return render(request, "larpmanager/landing/concepts.html", context)
 
 
@@ -1037,10 +1051,12 @@ def guide(request: HttpRequest, slug: Any) -> Any:
         msg = "guide not found"
         raise Http404(msg) from err
 
-    if context["guide"].photo:
-        context["og_image"] = context["guide"].thumb.url
-    context["og_title"] = f"{context['guide'].title} - LarpManager"
-    context["og_description"] = f"{context['guide'].description} - LarpManager"
+    guide_item = context["guide"]
+    if guide_item.photo:
+        thumb_url = safe_image_url(guide_item.thumb)
+        if thumb_url:
+            context["og_image"] = request.build_absolute_uri(thumb_url)
+    set_seo(context, f"{guide_item.title} - LarpManager guide", guide_item.description)
     context["iframe"] = request.GET.get("in_iframe") == "1"
 
     return render(request, "larpmanager/landing/guide.html", context)
@@ -1063,8 +1079,13 @@ def blog(request: HttpRequest, slug: Any) -> Any:
     context = get_lm_contact(request)
     context["index"] = True
 
+    # Superusers can preview posts scheduled for a future date
+    blog_posts = LarpManagerBlog.objects.filter(published=True)
+    if not request.user.is_superuser:
+        blog_posts = LarpManagerBlog.visible()
+
     try:
-        blog_post = LarpManagerBlog.objects.get(slug=slug, published=True)
+        blog_post = blog_posts.get(slug=slug)
     except ObjectDoesNotExist as err:
         msg = "blog not found"
         raise Http404(msg) from err
@@ -1072,16 +1093,25 @@ def blog(request: HttpRequest, slug: Any) -> Any:
     context["blog"] = blog_post
     context["sections"] = get_blog_content_with_images(blog_post.id, blog_post.text)
 
-    context["og_title"] = f"{context['blog'].title} - LarpManager"
-    context["og_description"] = f"{context['blog'].description} - LarpManager"
+    set_seo(context, f"{blog_post.title} - LarpManager", blog_post.description)
 
     return render(request, "larpmanager/landing/blog.html", context)
+
+
+def blogs(request: HttpRequest) -> Any:
+    """Display the list of published blog posts, newest first."""
+    context = get_lm_contact(request)
+    context["index"] = True
+    context["blog_posts"] = LarpManagerBlog.visible().order_by("-publication_date", "-id")
+    set_seo_texts(context, "blog")
+    return render(request, "larpmanager/landing/blog_list.html", context)
 
 
 def privacy(request: HttpRequest) -> Any:
     """Display privacy policy page."""
     context = get_lm_contact(request)
     context.update({"text": get_association_text(context["association_id"], AssociationTextType.PRIVACY)})
+    set_seo_texts(context, "privacy")
     return render(request, "larpmanager/landing/privacy.html", context)
 
 
@@ -1089,7 +1119,7 @@ def usage(request: HttpRequest) -> Any:
     """Display usage/terms page."""
     context = get_lm_contact(request)
     context["index"] = True
-    context["texts"] = get_larpmanager_texts()
+    set_seo_texts(context, "usage")
     return render(request, "larpmanager/landing/usage.html", context)
 
 
@@ -1097,7 +1127,7 @@ def about_us(request: HttpRequest) -> Any:
     """Display about us page."""
     context = get_lm_contact(request)
     context["index"] = True
-    context["texts"] = get_larpmanager_texts()
+    set_seo_texts(context, "team")
     context["collaborators"] = get_cache_lm_collaborators()
     return render(request, "larpmanager/landing/about_us.html", context)
 
@@ -1106,7 +1136,25 @@ def get_lm_contact(request: HttpRequest) -> Any:
     """Get base context for LarpManager contact pages."""
     context = get_context(request, check_main_site=True)
     context.update({"lm": 1, "contact_form": LarpManagerContact(request=request), "platform": "LarpManager"})
+    set_seo_texts(context, "")
     return context
+
+
+def set_seo_texts(context: dict, prefix: str) -> None:
+    """Set page title and meta description from the LarpManager texts named with the given prefix."""
+    if "texts" not in context:
+        context["texts"] = get_larpmanager_texts()
+    texts = context["texts"]
+    key_prefix = f"{prefix}_" if prefix else ""
+    context["seo_title"] = texts.get(f"{key_prefix}page_title", "")
+    context["seo_description"] = texts.get(f"{key_prefix}meta_description", "")
+
+
+def set_seo(context: dict, title: str, description: str) -> None:
+    """Set page title and meta description of an article page, trimmed to the length shown by search engines."""
+    context["seo_title"] = title
+    context["seo_description"] = Truncator(strip_tags(description or "").strip()).chars(SEO_DESCRIPTION_LENGTH)
+    context["og_type"] = "article"
 
 
 def get_personal_area(context: dict) -> None:
@@ -1939,6 +1987,18 @@ def _html_to_markdown(html: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
+def _llms_response(content: str) -> HttpResponse:
+    """Return a plain text file for AI agents, kept out of search engine results."""
+    response = HttpResponse(content, content_type="text/plain; charset=utf-8")
+    response["X-Robots-Tag"] = "noindex"
+    return response
+
+
+def llms(_request: HttpRequest) -> HttpResponse:
+    """Serve llms.txt with the summary of the platform."""
+    return _llms_response(render_to_string("llms.txt"))
+
+
 @cache_page(60 * 60)
 def llms_full(_request: HttpRequest) -> HttpResponse:
     """Serve llms-full.txt with complete guides and tutorials in markdown."""
@@ -1968,4 +2028,4 @@ def llms_full(_request: HttpRequest) -> HttpResponse:
             if d.descr:
                 lines.append(f"{d.descr}\n")
 
-    return HttpResponse("".join(lines), content_type="text/plain; charset=utf-8")
+    return _llms_response("".join(lines))

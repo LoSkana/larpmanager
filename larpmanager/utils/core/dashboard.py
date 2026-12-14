@@ -44,7 +44,7 @@ from larpmanager.models.access import AssociationPermission, EventPermission
 from larpmanager.models.association import AssociationTextType
 from larpmanager.models.event import RegistrationStatus
 from larpmanager.utils.auth.permission import has_association_permission, has_event_permission
-from larpmanager.utils.services.association import get_activation_checklist
+from larpmanager.utils.services.association import get_activation_checklist, get_first_guide_video_id
 
 if TYPE_CHECKING:
     from django.http import HttpRequest
@@ -169,6 +169,7 @@ def _exe_actions(
     # Add prompt to complete checklist and activate advanced mode when in demo/lite mode.
     if context.get("lite_mode"):
         _checklist, context["progress"] = get_activation_checklist(context["association_id"])
+        context["first_guide_video_id"] = get_first_guide_video_id()
 
     # Check if currency configuration suggestion has been dismissed
     _check_currency_priority(request, context, association_features)

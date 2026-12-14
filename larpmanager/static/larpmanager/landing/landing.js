@@ -24,7 +24,7 @@ window.addEventListener('DOMContentLoaded', function () {
     });
 
     // Scroll-snap strip navigation
-    document.querySelectorAll('.strip-nav button[data-strip]').forEach(function (button) {
+    document.querySelectorAll('.strip-nav button[data-strip], .classic-strip-btn[data-strip]').forEach(function (button) {
         button.addEventListener('click', function () {
             var strip = document.getElementById(button.dataset.strip);
             if (!strip || !strip.firstElementChild) {
@@ -36,17 +36,31 @@ window.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // Who-is-this-for tabs: switch the visible description per game style
-    document.querySelectorAll('.whofor-tabs button[data-whofor]').forEach(function (tab) {
-        tab.addEventListener('click', function () {
-            document.querySelectorAll('.whofor-tabs button[data-whofor]').forEach(function (other) {
-                other.setAttribute('aria-pressed', other === tab ? 'true' : 'false');
+    // Strips with data-autoscroll advance by one item at a time, back to the start at the end,
+    // paused while hovered or focused or while a dialog is open, and never with reduced motion
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('.classic-strip[data-autoscroll]').forEach(function (strip) {
+            var wrap = strip.parentElement;
+            var paused = false;
+            ['mouseenter', 'focusin', 'touchstart'].forEach(function (name) {
+                wrap.addEventListener(name, function () { paused = true; }, { passive: true });
             });
-            document.querySelectorAll('.whofor-desc').forEach(function (desc) {
-                desc.classList.toggle('active', desc.dataset.whofor === tab.dataset.whofor);
+            ['mouseleave', 'focusout'].forEach(function (name) {
+                wrap.addEventListener(name, function () { paused = false; });
             });
+            setInterval(function () {
+                if (paused || document.hidden || document.querySelector('dialog[open]') || !strip.firstElementChild) {
+                    return;
+                }
+                var atEnd = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 5;
+                if (atEnd) {
+                    strip.scrollTo({ left: 0, behavior: 'smooth' });
+                } else {
+                    strip.scrollBy({ left: strip.firstElementChild.offsetWidth + 20, behavior: 'smooth' });
+                }
+            }, 4000);
         });
-    });
+    }
 
     // Toggle helpers: a.my_toggle shows/hides elements carrying the class in its tog attribute
     document.querySelectorAll('a.my_toggle').forEach(function (toggle) {
@@ -150,6 +164,38 @@ window.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    // Home photo strips: open a photo enlarged, with its caption
+    var photoLightbox = document.getElementById('photoLightbox');
+
+    if (photoLightbox) {
+        // Image created on first use, so the page holds no image without source
+        var lightboxImage = null;
+        var lightboxCaption = photoLightbox.querySelector('.image-caption');
+
+        document.querySelectorAll('.classic-zoom').forEach(function (button) {
+            button.addEventListener('click', function () {
+                var image = button.querySelector('img');
+                var caption = button.parentElement.querySelector('.image-caption');
+                if (!image) {
+                    return;
+                }
+                if (!lightboxImage) {
+                    lightboxImage = document.createElement('img');
+                    photoLightbox.insertBefore(lightboxImage, lightboxCaption);
+                }
+                lightboxImage.src = image.src;
+                lightboxImage.alt = image.alt;
+                lightboxCaption.textContent = caption ? caption.textContent : '';
+                photoLightbox.showModal();
+            });
+        });
+
+        // Close on any click, on the photo or on the backdrop
+        photoLightbox.addEventListener('click', function () {
+            photoLightbox.close();
+        });
+    }
+
     // Guides list: filter rows by search terms, hiding the groups left empty.
     var guideSearch = document.getElementById('guide-search');
     var guideNoResults = document.getElementById('guide-no-results');
@@ -179,14 +225,19 @@ window.addEventListener('DOMContentLoaded', function () {
     var guideVideoFrame = document.getElementById('guide-video-frame');
     var guideVideoTitle = document.getElementById('guide-video-title');
     var guideVideoClose = document.getElementById('guide-video-close');
+    var guideVideoLink = document.getElementById('guide-video-link');
 
     if (guideVideoModal && guideVideoFrame && guideVideoTitle && guideVideoClose) {
         document.querySelectorAll('.guide-watch').forEach(function (button) {
             button.addEventListener('click', function () {
                 guideVideoTitle.textContent = button.dataset.title;
                 guideVideoFrame.title = button.dataset.title;
-                guideVideoFrame.src = 'https://www.youtube.com/embed/' +
+                guideVideoFrame.src = 'https://www.youtube-nocookie.com/embed/' +
                     encodeURIComponent(button.dataset.videoId) + '?autoplay=1';
+                if (guideVideoLink) {
+                    guideVideoLink.hidden = !button.dataset.url;
+                    guideVideoLink.href = button.dataset.url || '#';
+                }
                 guideVideoModal.showModal();
             });
         });
@@ -208,6 +259,28 @@ window.addEventListener('DOMContentLoaded', function () {
         guideVideoModal.addEventListener('close', function () {
             guideVideoFrame.src = 'about:blank';
         });
+    }
+
+    // Home reel: play the silent loop only while it is on screen, unless the user prefers less motion
+    var homeReel = document.querySelector('.home-reel');
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (homeReel) {
+        if (reducedMotion || !('IntersectionObserver' in window)) {
+            homeReel.controls = true;
+        } else {
+            new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        homeReel.play().catch(function () {
+                            homeReel.controls = true;
+                        });
+                    } else {
+                        homeReel.pause();
+                    }
+                });
+            }, {threshold: 0.4}).observe(homeReel);
+        }
     }
 
     // Coming back with the browser back button may restore the frozen page from
