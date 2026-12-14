@@ -28,11 +28,19 @@ from larpmanager.utils.larpmanager.versions import LATEST_AVAILABLE_VERSION
 SKIN_DOMAINS_KEY = "skin_domains"
 
 
-def clear_skin_cache(skin: AssociationSkin) -> None:
-    """Clear cached skin data."""
-    key = cache_skin_key(skin)
-    cache.delete(key)
+def clear_skin_cache(domain: str) -> None:
+    """Clear cached skin data of a domain and the list of skin domains."""
+    cache.delete(cache_skin_key(domain))
     cache.delete(SKIN_DOMAINS_KEY)
+
+
+def on_association_skin_pre_save_clear_old_domain(instance: AssociationSkin) -> None:
+    """Clear the cached skin data of the previous domain when it changes."""
+    if not instance.pk:
+        return
+    previous_domain = AssociationSkin.objects.filter(pk=instance.pk).values_list("domain", flat=True).first()
+    if previous_domain is not None and previous_domain != instance.domain:
+        clear_skin_cache(previous_domain)
 
 
 def get_skin_domains() -> list[str]:
@@ -61,9 +69,16 @@ def split_host(host: str) -> tuple[str, str]:
     return subdomain, ".".join(host.split(".")[-2:])
 
 
-def cache_skin_key(skin_id: int) -> str:
+def get_host_base_domain(host: str) -> str:
+    """Return the base domain of a host (see ``split_host``), keeping its port."""
+    host_without_port, _sep, port = host.partition(":")
+    base_domain = split_host(host_without_port)[1] if "." in host_without_port else host_without_port
+    return f"{base_domain}:{port}" if port else base_domain
+
+
+def cache_skin_key(domain: str) -> str:
     """Return cache key for skin."""
-    return f"skin_{skin_id}"
+    return f"skin_{domain}"
 
 
 def get_cache_skin(skin_identifier: str) -> dict | None:

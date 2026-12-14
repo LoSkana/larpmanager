@@ -27,7 +27,7 @@ from django.db.models import Max
 from django.test import RequestFactory, override_settings
 
 from larpmanager.cache.association import clear_association_cache
-from larpmanager.cache.skin import split_host
+from larpmanager.cache.skin import cache_skin_key, get_cache_skin, get_host_base_domain, split_host
 from larpmanager.middleware.association import AssociationIdentifyMiddleware
 from larpmanager.models.association import AssociationSkin
 from larpmanager.tests.unit.base import BaseTestCase
@@ -89,3 +89,19 @@ class TestNestedSkinDomain(BaseTestCase):
             assert get_base_domain(request) == "other.org"
             request = RequestFactory().get("/", HTTP_HOST="localhost:8000")
             assert get_base_domain(request) == "localhost:8000"
+
+    def test_host_base_domain_keeps_port(self) -> None:
+        """The base domain keeps the port of the host."""
+        assert get_host_base_domain("fantasy.events.example.org:8000") == "events.example.org:8000"
+        assert get_host_base_domain("fantasy.other.org:8000") == "other.org:8000"
+        assert get_host_base_domain("localhost:8000") == "localhost:8000"
+
+    def test_skin_domain_rename_clears_old_cache(self) -> None:
+        """Renaming a skin domain drops the cached skin of the old domain."""
+        assert get_cache_skin("events.example.org") is not None
+        self.skin.domain = "games.example.org"
+        self.skin.save()
+        assert cache.get(cache_skin_key("events.example.org")) is None
+        assert get_cache_skin("events.example.org") is None
+        assert get_cache_skin("games.example.org")["skin_id"] == self.skin.id
+        assert split_host("a.games.example.org") == ("a", "games.example.org")
