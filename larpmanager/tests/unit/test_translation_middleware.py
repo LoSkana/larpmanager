@@ -25,12 +25,13 @@ from __future__ import annotations
 from django.contrib import messages
 from django.contrib.messages.middleware import MessageMiddleware
 from django.contrib.sessions.middleware import SessionMiddleware
-from django.http import HttpResponse
+from django.http import HttpRequest, HttpResponse
 from django.test import RequestFactory
 from django.utils import translation
 from django.utils.translation import gettext_lazy
 
 from larpmanager.middleware.translation import AssociationTranslationMiddleware
+from larpmanager.models.association import AssociationTranslation
 from larpmanager.tests.unit.base import BaseTestCase
 
 MESSAGE = "You must be registered to view this page"
@@ -44,7 +45,7 @@ class TestAssociationTranslationMiddleware(BaseTestCase):
         translation.deactivate()
         super().tearDown()
 
-    def _request(self, language: str) -> object:
+    def _request(self, language: str) -> HttpRequest:
         """Return a request in the given language, with session and message storage."""
         request = RequestFactory().get("/")
         SessionMiddleware(lambda _request: HttpResponse()).process_request(request)
@@ -75,3 +76,19 @@ class TestAssociationTranslationMiddleware(BaseTestCase):
         translation.activate("en")
         stored = [str(message) for message in messages.get_messages(request)]
         assert stored == ["Du musst registriert sein, um diese Seite zu sehen"]
+
+    def test_lazy_message_stored_with_association_override(self) -> None:
+        """A message added with a lazy string is stored with the association custom translation."""
+        AssociationTranslation.objects.create(
+            association=self.get_association(), language="de", msgid=MESSAGE, msgstr="Eigene Meldung"
+        )
+        request = self._request("de")
+        messages.warning(request, gettext_lazy(MESSAGE))
+        middleware = AssociationTranslationMiddleware(lambda _request: HttpResponse())
+        middleware.process_request(request)
+        response = middleware.process_response(request, HttpResponse())
+        MessageMiddleware(lambda _request: HttpResponse()).process_response(request, response)
+
+        translation.activate("en")
+        stored = [str(message) for message in messages.get_messages(request)]
+        assert stored == ["Eigene Meldung"]

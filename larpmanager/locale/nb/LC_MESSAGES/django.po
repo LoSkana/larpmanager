@@ -932,6 +932,9 @@ msgstr "Standardinnstilling"
 msgid "Details"
 msgstr "Detaljer"
 
+msgid "Dismiss"
+msgstr "Lukk"
+
 msgid "Display"
 msgstr "Visning"
 
@@ -2538,6 +2541,9 @@ msgstr "Dine arrangementer"
 msgid "collections"
 msgstr "innsamlinger"
 
+msgid "text length"
+msgstr "tekstlengde"
+
 msgid "A4 landscape"
 msgstr "A4 liggende"
 
@@ -3123,6 +3129,9 @@ msgstr "Visningsvelger"
 
 msgid "Will open at:"
 msgstr "De åpner kl:"
+
+msgid "Wire transfer"
+msgstr "Bankoverføring"
 
 msgid "Your messages"
 msgstr "Dine meldinger"
@@ -4033,6 +4042,9 @@ msgstr "last den ned her"
 msgid "follow this link"
 msgstr "følg denne lenken"
 
+msgid "simple reference"
+msgstr "enkel referanse"
+
 #, python-format
 msgid "%(name)s in debit"
 msgstr "%(name)s har et underskudd"
@@ -4543,6 +4555,9 @@ msgstr "Registreringene er åpne"
 
 msgid "Request submitted:"
 msgstr "Innsendt forespørsel:"
+
+msgid "Search location..."
+msgstr "Søk etter sted..."
 
 msgid "Set up quest types"
 msgstr "Sett opp Quest-typer"
@@ -5164,6 +5179,9 @@ msgstr "Alternativer (maks. %(max)s)"
 msgid "Participant questions"
 msgstr "Spørsmål fra deltakerne"
 
+msgid "Please select a value"
+msgstr "Velg en verdi"
+
 msgid "Pre-registration link"
 msgstr "Lenke til forhåndsregistrering"
 
@@ -5521,6 +5539,9 @@ msgstr "Administrer arrangementets Quests"
 msgid "Minimum age: %(number)d"
 msgstr "Minimumsalder: %(number)d"
 
+msgid "Network or server error"
+msgstr "Nettverks- eller serverfeil"
+
 msgid "No registrations found."
 msgstr "Ingen registreringer funnet."
 
@@ -5852,6 +5873,9 @@ msgstr "Betaling allerede bekreftet"
 
 msgid "Payments pending approval"
 msgstr "Betalinger som venter på godkjenning"
+
+msgid "Please fill in this field"
+msgstr "Fyll ut dette feltet"
 
 msgid "Read the writing elements"
 msgstr "Les skriveelementene"
@@ -6186,6 +6210,9 @@ msgstr "Du kan nå opprette utbetalinger"
 msgid "Your organization's country"
 msgstr "Organisasjonens land"
 
+msgid "bidirectional relationships"
+msgstr "toveis relasjoner"
+
 #, python-format
 msgid "%(credits_name)s to be used:"
 msgstr "%(credits_name)s som skal brukes:"
@@ -6322,6 +6349,9 @@ msgstr "Ønsker du å endre det?"
 msgid "You have used a friend code."
 msgstr "Du har brukt en vennekode."
 
+msgid "unidirectional relationships"
+msgstr "enveis relasjoner"
+
 #, python-format
 msgid "Approval %(user)s as %(role)s"
 msgstr "Godkjenning %(user)s som %(role)s"
@@ -6408,6 +6438,9 @@ msgstr "Registreringsåpning ikke satt"
 
 msgid "Result of the bulk email send"
 msgstr "Resultat av masseutsendelsen av e-post"
+
+msgid "Select at least one row first"
+msgstr "Velg minst én rad først"
 
 msgid "The date when this event ends"
 msgstr "Datoen da denne hendelsen avsluttes"
@@ -7850,6 +7883,9 @@ msgstr "Administrer maler for erfaringsevner"
 msgid "Manage the pre-registration of all events"
 msgstr "Administrer forhåndspåmeldingene for alle arrangementer"
 
+msgid "Missing reply in the following questions:"
+msgstr "Mangler svar på følgende spørsmål:"
+
 msgid "Name of the ticket into which to convert."
 msgstr "Navn på billetten det skal konverteres til."
 
@@ -8406,6 +8442,9 @@ msgstr "Beløpet på neste betalingsrate som kreves"
 
 msgid "An ability cannot be a prerequisite of itself."
 msgstr "En evne kan ikke være en forutsetning i seg selv."
+
+msgid "Apply this operation to the selected elements?"
+msgstr "Vil du bruke denne handlingen på de valgte elementene?"
 
 msgid "Are you sure you want to approve this element?"
 msgstr "Er du sikker på at du vil godkjenne dette elementet?"
@@ -15272,6 +15311,13 @@ msgid ""
 msgstr ""
 "Gjør det mulig for deltakerne å opprette og bidra til innsamlinger for å "
 "hjelpe en annen deltaker med å betale arrangementsavgiften"
+
+msgid ""
+"An unsaved draft was restored. You can submit the form to confirm the "
+"changes, or reload the page to discard them."
+msgstr ""
+"Et ulagret utkast ble gjenopprettet. Du kan sende inn skjemaet for å "
+"bekrefte endringene, eller laste inn siden på nytt for å forkaste dem."
 
 msgid ""
 "Enable or disable payment methods available at checkout, and configure "

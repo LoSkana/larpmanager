@@ -6326,6 +6326,15 @@ msgstr ""
 msgid "Enter an element name to insert its reference code"
 msgstr ""
 
+msgid "bidirectional relationships"
+msgstr ""
+
+msgid "unidirectional relationships"
+msgstr ""
+
+msgid "simple reference"
+msgstr ""
+
 msgid "Select a character to add a new relationship"
 msgstr ""
 
@@ -6390,6 +6399,15 @@ msgstr ""
 msgid "The form is saved every 30 seconds."
 msgstr ""
 
+msgid "Please select a value"
+msgstr ""
+
+msgid "Please fill in this field"
+msgstr ""
+
+msgid "Missing reply in the following questions:"
+msgstr ""
+
 msgid "Your updated registration total is"
 msgstr ""
 
@@ -6424,10 +6442,30 @@ msgstr ""
 msgid "Configure form:"
 msgstr ""
 
+msgid "Network or server error"
+msgstr ""
+
+msgid ""
+"An unsaved draft was restored. You can submit the form to confirm the "
+"changes, or reload the page to discard them."
+msgstr ""
+
+msgid "Dismiss"
+msgstr ""
+
 msgid "Select year"
 msgstr ""
 
 msgid "Select"
+msgstr ""
+
+msgid "text length"
+msgstr ""
+
+msgid "Search location..."
+msgstr ""
+
+msgid "Wire transfer"
 msgstr ""
 
 msgid "Instructions"
@@ -6956,6 +6994,12 @@ msgid "Scroll right"
 msgstr ""
 
 msgid "Manage"
+msgstr ""
+
+msgid "Select at least one row first"
+msgstr ""
+
+msgid "Apply this operation to the selected elements?"
 msgstr ""
 
 msgid "Select the table rows and choose the operation to apply"

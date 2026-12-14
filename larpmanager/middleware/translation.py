@@ -78,8 +78,12 @@ class AssociationTranslationMiddleware(MiddlewareMixin):
     def process_response(self, request: HttpRequest, response: HttpResponse) -> HttpResponse:
         """Remove the translation overrides after processing the request, keeping the request language.
 
-        The outer middlewares still translate lazy strings, e.g. the messages stored for the next page.
+        The queued messages are translated first, so they use the association overrides; the outer
+        middlewares still translate other lazy strings in the request language.
         """
+        storage = getattr(request, "_messages", None)
+        if storage is not None:
+            storage._prepare_messages(storage._queued_messages)  # noqa: SLF001  # Django messages internal
         trans_real._active.value = None  # noqa: SLF001  # Django translation internal
         language = getattr(request, "LANGUAGE_CODE", None)
         if language:

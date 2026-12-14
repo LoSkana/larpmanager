@@ -932,6 +932,9 @@ msgstr "Standard"
 msgid "Details"
 msgstr "Detaljer"
 
+msgid "Dismiss"
+msgstr "Luk"
+
 msgid "Display"
 msgstr "Visning"
 
@@ -2538,6 +2541,9 @@ msgstr "Dine events"
 msgid "collections"
 msgstr "indsamlinger"
 
+msgid "text length"
+msgstr "tekstlængde"
+
 msgid "A4 landscape"
 msgstr "A4 liggende"
 
@@ -3123,6 +3129,9 @@ msgstr "Visningsvælger"
 
 msgid "Will open at:"
 msgstr "Åbner kl.:"
+
+msgid "Wire transfer"
+msgstr "Bankoverførsel"
 
 msgid "Your messages"
 msgstr "Dine beskeder"
@@ -4033,6 +4042,9 @@ msgstr "download den her"
 msgid "follow this link"
 msgstr "følg dette link"
 
+msgid "simple reference"
+msgstr "simpel reference"
+
 #, python-format
 msgid "%(name)s in debit"
 msgstr "%(name)s i debet"
@@ -4543,6 +4555,9 @@ msgstr "Tilmeldinger åbne"
 
 msgid "Request submitted:"
 msgstr "Anmodning indsendt:"
+
+msgid "Search location..."
+msgstr "Søg efter sted..."
 
 msgid "Set up quest types"
 msgstr "Opsæt Quest-typer"
@@ -5164,6 +5179,9 @@ msgstr "Valgmuligheder (maks. %(max)s)"
 msgid "Participant questions"
 msgstr "Deltagerspørgsmål"
 
+msgid "Please select a value"
+msgstr "Vælg en værdi"
+
 msgid "Pre-registration link"
 msgstr "Link til forhåndstilmelding"
 
@@ -5521,6 +5539,9 @@ msgstr "Administrer arrangementets quests"
 msgid "Minimum age: %(number)d"
 msgstr "Minimumsalder: %(number)d"
 
+msgid "Network or server error"
+msgstr "Netværks- eller serverfejl"
+
 msgid "No registrations found."
 msgstr "Ingen tilmeldinger fundet."
 
@@ -5852,6 +5873,9 @@ msgstr "Betaling allerede bekræftet"
 
 msgid "Payments pending approval"
 msgstr "Betalinger afventer godkendelse"
+
+msgid "Please fill in this field"
+msgstr "Udfyld dette felt"
 
 msgid "Read the writing elements"
 msgstr "Læs skriveelementerne"
@@ -6186,6 +6210,9 @@ msgstr "Du kan nu oprette udgående betalinger"
 msgid "Your organization's country"
 msgstr "Din organisations land"
 
+msgid "bidirectional relationships"
+msgstr "tovejsrelationer"
+
 #, python-format
 msgid "%(credits_name)s to be used:"
 msgstr "%(credits_name)s til brug:"
@@ -6322,6 +6349,9 @@ msgstr "Vil du ændre den?"
 msgid "You have used a friend code."
 msgstr "Du har brugt en vennekode."
 
+msgid "unidirectional relationships"
+msgstr "envejsrelationer"
+
 #, python-format
 msgid "Approval %(user)s as %(role)s"
 msgstr "Godkendelse af %(user)s som %(role)s"
@@ -6408,6 +6438,9 @@ msgstr "Åbning af tilmeldinger er ikke angivet"
 
 msgid "Result of the bulk email send"
 msgstr "Resultat af udsendelse af masse-e-mail"
+
+msgid "Select at least one row first"
+msgstr "Vælg mindst én række først"
 
 msgid "The date when this event ends"
 msgstr "Datoen, hvor dette event slutter"
@@ -7849,6 +7882,9 @@ msgstr "Administrer skabeloner for erfaringsbaserede evner"
 msgid "Manage the pre-registration of all events"
 msgstr "Administrer forhåndstilmelding til alle arrangementer"
 
+msgid "Missing reply in the following questions:"
+msgstr "Manglende svar på følgende spørgsmål:"
+
 msgid "Name of the ticket into which to convert."
 msgstr "Navn på den billet, der skal konverteres til."
 
@@ -8404,6 +8440,9 @@ msgstr "Beløb for den næste påkrævede betalingsrate"
 
 msgid "An ability cannot be a prerequisite of itself."
 msgstr "En evne kan ikke være en forudsætning for sig selv."
+
+msgid "Apply this operation to the selected elements?"
+msgstr "Vil du anvende denne handling på de valgte elementer?"
 
 msgid "Are you sure you want to approve this element?"
 msgstr "Er du sikker på, at du vil godkende dette element?"
@@ -15198,6 +15237,13 @@ msgid ""
 msgstr ""
 "Giver deltagerne mulighed for at oprette og bidrage til indsamlinger, der "
 "har til formål at hjælpe en anden deltager med eventgebyrer"
+
+msgid ""
+"An unsaved draft was restored. You can submit the form to confirm the "
+"changes, or reload the page to discard them."
+msgstr ""
+"En ikke-gemt kladde blev gendannet. Du kan indsende formularen for at "
+"bekræfte ændringerne eller genindlæse siden for at kassere dem."
 
 msgid ""
 "Enable or disable payment methods available at checkout, and configure "
