@@ -672,68 +672,78 @@ body.landing .page-head p {
   margin: 1rem auto 0;
 }
 
-body.landing .plan-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.2rem;
-  align-items: stretch;
+body.landing section.land:has(.usage-free) {
+  padding-top: 1.4rem;
 }
 
-body.landing .plan {
-  background: var(--card);
-  border: 1px solid var(--line);
-  padding: 2rem 1.8rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
+body.landing .usage-free {
+  text-align: center;
+  margin: 0 auto 2.5rem;
 }
 
-body.landing .plan.featured {
-  border-color: var(--teal-deep);
-  border-width: 2px;
-}
-
-body.landing .plan h3 {
-  font-size: 1.3rem;
-}
-
-body.landing .plan .price {
-  font-family: inherit;
-  font-size: 1.9rem;
-  color: var(--teal-deep);
-  margin: 0.4rem 0 0.1rem;
-  font-variant-numeric: tabular-nums;
-}
-
-body.landing .plan .price-note {
-  font-size: 0.82rem;
-  color: var(--text-dim);
-  margin: 0 0 1rem;
-}
-
-body.landing .plan ul {
+body.landing .usage-points {
   list-style: none;
   padding: 0;
-  margin: 0 0 1.5rem;
-  flex: 1;
+  margin: 0 auto 1.2rem;
+  max-width: 34rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.8rem 2rem;
+  text-align: left;
 }
 
-body.landing .plan li {
-  padding: 0.35rem 0;
-  font-size: 0.92rem;
-  color: var(--text-dim);
+body.landing .usage-points li {
+  color: var(--text);
+  font-weight: 600;
   display: flex;
+  align-items: center;
   gap: 0.6rem;
 }
 
-body.landing .plan li::before {
-  content: "\2713";
+body.landing .usage-points i {
+  width: 1.2em;
+  text-align: center;
   color: var(--teal-deep);
-  font-weight: 700;
 }
 
-body.landing .plan .btn {
-  text-align: center;
+body.landing .usage-nocut {
+  color: var(--text-dim);
+  max-width: 34rem;
+  margin: 0 auto 1.5rem;
+}
+
+body.landing .usage-sections {
+  max-width: 46rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+body.landing .usage-section {
+  padding-top: 1.2rem;
+  border-top: 2px solid var(--teal-deep);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+body.landing .usage-section h3 {
+  font-size: 1.15rem;
+}
+
+body.landing .usage-section h3 i {
+  color: var(--teal-deep);
+  margin-right: 0.4rem;
+}
+
+body.landing .usage-section p {
+  color: var(--text-dim);
+  margin: 0.6rem 0 0;
+}
+
+body.landing .usage-section .btn {
+  margin-top: 1.2rem;
 }
 
 body.landing .guide-search {
