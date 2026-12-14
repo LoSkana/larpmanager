@@ -6895,9 +6895,6 @@ msgstr ""
 msgid "This event also handles the signup requests of %(events)s"
 msgstr ""
 
-msgid "Total"
-msgstr ""
-
 msgid "Hide descriptions"
 msgstr ""
 
@@ -6905,6 +6902,9 @@ msgid "Remove"
 msgstr ""
 
 msgid "Awards"
+msgstr ""
+
+msgid "Total"
 msgstr ""
 
 msgid "Player:"

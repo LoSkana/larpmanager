@@ -5,6 +5,7 @@
 {% endblock title %}
 {% block content %}
     <div class="sheet">
+        {% include "elements/sheet/experience_points.html" %}
         {% if exp_tree %}
             <div class="ability-view-toggle" id="ability_view_toggle">
                 <button type="button" class="ability-tab-btn active" data-view="cards">
@@ -65,7 +66,7 @@
                 </form>
             </div>
         {% endif %}
-        {% include "elements/sheet/experience.html" %}
+        {% include "elements/sheet/experience.html" with exp_points_shown=True %}
     </div>
 {% endblock content %}
 {% block js2 %}

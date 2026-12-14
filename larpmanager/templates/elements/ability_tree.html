@@ -35,6 +35,11 @@
             <span class="ability-tree-legend-item state-cycle"><i class="fa-solid fa-rotate"></i> {% trans "Prerequisite cycle" %}</span>
         {% endif %}
     </div>
+    <div class="ability-tree-standalone hide" id="ability_tree_standalone">
+        <h2 class="c title">{% trans "Standalone abilities" %}</h2>
+        <div class="ability-tree-standalone-grid"
+             id="ability_tree_standalone_grid"></div>
+    </div>
     <div class="ability-tree-body">
         <div class="ability-tree-canvas" id="ability_tree_canvas">
             <svg id="ability_tree_svg" xmlns="http://www.w3.org/2000/svg">
@@ -48,11 +53,6 @@
             </svg>
         </div>
         <div class="ability-tree-panel hide" id="ability_tree_panel"></div>
-    </div>
-    <div class="ability-tree-standalone hide" id="ability_tree_standalone">
-        <h2 class="c title">{% trans "Standalone abilities" %}</h2>
-        <div class="ability-tree-standalone-grid"
-             id="ability_tree_standalone_grid"></div>
     </div>
     <p class="ability-empty-msg hide" id="ability_tree_empty">{% trans "No abilities found." %}</p>
 </div>
