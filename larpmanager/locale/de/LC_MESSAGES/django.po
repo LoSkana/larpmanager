@@ -2044,6 +2044,9 @@ msgstr "Wird geladen..."
 msgid "Login page"
 msgstr "Anmeldeseite"
 
+msgid "Management"
+msgstr "Verwaltung"
+
 msgid "Matchmaker"
 msgstr "Matchmaker"
 
@@ -2196,6 +2199,9 @@ msgstr "SpeedLarps"
 
 msgid "Start date"
 msgstr "Startdatum"
+
+msgid "Start here"
+msgstr "Starte hier"
 
 msgid "Statistics"
 msgstr "Statistiken"
@@ -6561,6 +6567,9 @@ msgstr "Aktiviere neue Plattformfunktionen"
 msgid "Already existing relationship!"
 msgstr "Bereits bestehende Beziehung!"
 
+msgid "And here's where you manage it"
+msgstr "Und hier verwaltest du sie"
+
 msgid "Character Inventory Pool Types"
 msgstr "Typen von Charakterinventar-Pools"
 
@@ -6778,6 +6787,9 @@ msgstr "Einrichten der Abstimmungskonfiguration"
 
 msgid "Surcharge applied to the ticket"
 msgstr "Aufpreis zum Ticket"
+
+msgid "Thanks for joining LarpManager!"
+msgstr "Danke, dass du LarpManager beigetreten bist!"
 
 msgid "The date when this event begins"
 msgstr "Das Datum, an dem das Ereignis beginnt"
@@ -7604,6 +7616,9 @@ msgstr "Fülle die Beziehungen deines Charakters aus"
 
 msgid "Font file (TTF) applied to the titles."
 msgstr "Schriftdatei (TTF) für die Titel."
+
+msgid "Here's your organization's public page"
+msgstr "Hier ist die öffentliche Seite deiner Organisation"
 
 msgid "I confirm that I have made the payment"
 msgstr "Ich bestätige, dass ich die Zahlung geleistet habe"
@@ -14912,6 +14927,14 @@ msgstr ""
 "Verwalte benutzerdefinierte Texte, die in deiner gesamten Organisation "
 "verwendet werden, wie E-Mails und Registrierungsseiten, nach Sprache"
 
+#, python-format
+msgid ""
+"Need help or have ideas? Join our <a href=\"%(discord_url)s\">Discord</a>, "
+"or just reply to this email."
+msgstr ""
+"Brauchst du Hilfe oder hast du Ideen? Komm in unseren <a "
+"href=\"%(discord_url)s\">Discord</a> oder antworte einfach auf diese E-Mail."
+
 msgid ""
 "No dietary preferences have been submitted yet. They will appear here once "
 "participants provide them."
@@ -17494,6 +17517,18 @@ msgstr ""
 "<b>Aurora</b>: vollständig helles Thema. <b>Eclipse</b>: vollständig dunkles"
 " Thema. <b>Halo</b>: benutzerdefiniert (ermöglicht benutzerdefiniertes CSS, "
 "Farben und Hintergrund).<b>---</b>: verwendet Standardwerte"
+
+#, python-format
+msgid ""
+"watch <a href=\"%(guide_url)s\">Your first event</a>, a short video with the"
+" essential steps to create your first event and open registrations. "
+"Following it, you'll complete the \"Lite Mode\" path and unlock all the "
+"features."
+msgstr ""
+"schau dir <a href=\"%(guide_url)s\">Your first event</a> an, ein kurzes "
+"Video mit den wichtigsten Schritten, um dein erstes Event zu erstellen und "
+"die Anmeldungen zu öffnen. Danach schließt du den \"Lite Mode\"-Pfad ab und "
+"schaltest alle Funktionen frei."
 
 msgid ""
 "The text of the element on the left does NOT refer to the character whose "

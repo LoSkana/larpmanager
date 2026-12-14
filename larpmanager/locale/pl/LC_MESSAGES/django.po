@@ -2044,6 +2044,9 @@ msgstr "Ładowanie..."
 msgid "Login page"
 msgstr "Strona logowania"
 
+msgid "Management"
+msgstr "Zarządzanie"
+
 msgid "Matchmaker"
 msgstr "Matchmaker"
 
@@ -2196,6 +2199,9 @@ msgstr "Speed larpy"
 
 msgid "Start date"
 msgstr "Data rozpoczęcia"
+
+msgid "Start here"
+msgstr "Zacznij tutaj"
 
 msgid "Statistics"
 msgstr "Statystyki"
@@ -6561,6 +6567,9 @@ msgstr "Aktywuj nowe funkcje platformy"
 msgid "Already existing relationship!"
 msgstr "Taka relacja już istnieje!"
 
+msgid "And here's where you manage it"
+msgstr "A tutaj nim zarządzasz"
+
 msgid "Character Inventory Pool Types"
 msgstr "Typy Pool ekwipunku postaci"
 
@@ -6778,6 +6787,9 @@ msgstr "Skonfiguruj głosowanie"
 
 msgid "Surcharge applied to the ticket"
 msgstr "Dopłata zastosowana do biletu"
+
+msgid "Thanks for joining LarpManager!"
+msgstr "Dzięki, że dołączasz do LarpManager!"
 
 msgid "The date when this event begins"
 msgstr "Data rozpoczęcia wydarzenia"
@@ -7604,6 +7616,9 @@ msgstr "Uzupełnij relacje swojej postaci"
 
 msgid "Font file (TTF) applied to the titles."
 msgstr "Plik czcionki (TTF) używany w tytułach."
+
+msgid "Here's your organization's public page"
+msgstr "Oto publiczna strona twojej organizacji"
 
 msgid "I confirm that I have made the payment"
 msgstr "Potwierdzam, że dokonałem płatności"
@@ -14583,6 +14598,15 @@ msgstr ""
 "Zarządzaj niestandardowymi tekstami używanymi w całej organizacji, takimi "
 "jak wiadomości e-mail i strony rejestracji, w poszczególnych językach"
 
+#, python-format
+msgid ""
+"Need help or have ideas? Join our <a href=\"%(discord_url)s\">Discord</a>, "
+"or just reply to this email."
+msgstr ""
+"Potrzebujesz pomocy albo masz pomysły? Dołącz do naszego <a "
+"href=\"%(discord_url)s\">Discorda</a> albo po prostu odpowiedz na tego "
+"maila."
+
 msgid ""
 "No dietary preferences have been submitted yet. They will appear here once "
 "participants provide them."
@@ -17109,6 +17133,18 @@ msgstr ""
 "pełni jasny motyw. <b>Eclipse</b>: w pełni ciemny motyw. <b>Halo</b>: "
 "niestandardowy (włącza niestandardowy CSS, kolory i tło).<b>---</b>: użyje "
 "wartości domyślnych"
+
+#, python-format
+msgid ""
+"watch <a href=\"%(guide_url)s\">Your first event</a>, a short video with the"
+" essential steps to create your first event and open registrations. "
+"Following it, you'll complete the \"Lite Mode\" path and unlock all the "
+"features."
+msgstr ""
+"obejrzyj <a href=\"%(guide_url)s\">Twoje pierwsze wydarzenie</a>, krótki "
+"film z najważniejszymi krokami, by utworzyć swoje pierwsze wydarzenie i "
+"otworzyć zapisy. Dzięki niemu ukończysz ścieżkę \"Lite Mode\" i odblokujesz "
+"wszystkie funkcje."
 
 msgid ""
 "The text of the element on the left does NOT refer to the character whose "

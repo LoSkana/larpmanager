@@ -2044,6 +2044,9 @@ msgstr "Načítání..."
 msgid "Login page"
 msgstr "Přihlašovací stránka"
 
+msgid "Management"
+msgstr "Správa"
+
 msgid "Matchmaker"
 msgstr "Matchmaker"
 
@@ -2196,6 +2199,9 @@ msgstr "Speed larpy"
 
 msgid "Start date"
 msgstr "Datum zahájení"
+
+msgid "Start here"
+msgstr "Začni tady"
 
 msgid "Statistics"
 msgstr "Statistiky"
@@ -6561,6 +6567,9 @@ msgstr "Aktivuj nové funkce platformy"
 msgid "Already existing relationship!"
 msgstr "Již existující vztah!"
 
+msgid "And here's where you manage it"
+msgstr "A tady ji spravuješ"
+
 msgid "Character Inventory Pool Types"
 msgstr "Typy Poolů inventáře postav"
 
@@ -6778,6 +6787,9 @@ msgstr "Nastav konfiguraci hlasování"
 
 msgid "Surcharge applied to the ticket"
 msgstr "Příplatek k lístku"
+
+msgid "Thanks for joining LarpManager!"
+msgstr "Díky, že ses přidal k LarpManageru!"
 
 msgid "The date when this event begins"
 msgstr "Datum zahájení této události"
@@ -7604,6 +7616,9 @@ msgstr "Vyplň vztahy své postavy"
 
 msgid "Font file (TTF) applied to the titles."
 msgstr "Soubor písma (TTF) použitý pro nadpisy."
+
+msgid "Here's your organization's public page"
+msgstr "Tady je veřejná stránka tvé organizace"
 
 msgid "I confirm that I have made the payment"
 msgstr "Potvrzuji, že jsem provedl/a platbu"
@@ -14302,6 +14317,14 @@ msgstr ""
 "Spravuj vlastní texty používané v celé organizaci, jako jsou e-maily a "
 "registrační stránky, podle jednotlivých jazyků"
 
+#, python-format
+msgid ""
+"Need help or have ideas? Join our <a href=\"%(discord_url)s\">Discord</a>, "
+"or just reply to this email."
+msgstr ""
+"Potřebuješ pomoc nebo máš nápady? Přidej se na náš <a "
+"href=\"%(discord_url)s\">Discord</a>, nebo prostě odpověz na tento e-mail."
+
 msgid ""
 "No dietary preferences have been submitted yet. They will appear here once "
 "participants provide them."
@@ -16773,6 +16796,18 @@ msgstr ""
 "<b>Nebula</b>: smíšené tmavé a světlé téma (výchozí). <b>Aurora</b>: plně "
 "světlé téma. <b>Eclipse</b>: plně tmavé téma. <b>Halo</b>: vlastní (umožňuje"
 " vlastní CSS, barvy a pozadí). <b>---</b>: použije výchozí hodnoty"
+
+#, python-format
+msgid ""
+"watch <a href=\"%(guide_url)s\">Your first event</a>, a short video with the"
+" essential steps to create your first event and open registrations. "
+"Following it, you'll complete the \"Lite Mode\" path and unlock all the "
+"features."
+msgstr ""
+"podívej se na <a href=\"%(guide_url)s\">Tvoje první akce</a>, krátké video "
+"se základními kroky, jak vytvořit svou první akci a otevřít registrace. Když"
+" ho budeš následovat, dokončíš cestu \"Lite Mode\" a odemkneš všechny "
+"funkce."
 
 msgid ""
 "The text of the element on the left does NOT refer to the character whose "

@@ -2044,6 +2044,9 @@ msgstr "Chargement..."
 msgid "Login page"
 msgstr "Page de connexion"
 
+msgid "Management"
+msgstr "Gestion"
+
 msgid "Matchmaker"
 msgstr "Matchmaker"
 
@@ -2196,6 +2199,9 @@ msgstr "SpeedLarps"
 
 msgid "Start date"
 msgstr "Date de début"
+
+msgid "Start here"
+msgstr "Commence ici"
 
 msgid "Statistics"
 msgstr "Statistiques"
@@ -6561,6 +6567,9 @@ msgstr "Active les nouvelles fonctionnalités de la plateforme"
 msgid "Already existing relationship!"
 msgstr "Relation déjà existante!"
 
+msgid "And here's where you manage it"
+msgstr "Et voici où tu la gères"
+
 msgid "Character Inventory Pool Types"
 msgstr "Types de pools d'inventaire de personnages"
 
@@ -6778,6 +6787,9 @@ msgstr "Configure les paramètres de vote"
 
 msgid "Surcharge applied to the ticket"
 msgstr "Supplément appliqué au billet"
+
+msgid "Thanks for joining LarpManager!"
+msgstr "Merci d'avoir rejoint LarpManager !"
 
 msgid "The date when this event begins"
 msgstr "Date de début de l'événement"
@@ -7604,6 +7616,9 @@ msgstr "Complète les relations de ton personnage"
 
 msgid "Font file (TTF) applied to the titles."
 msgstr "Fichier de police (TTF) appliqué aux titres."
+
+msgid "Here's your organization's public page"
+msgstr "Voici la page publique de ton organisation"
 
 msgid "I confirm that I have made the payment"
 msgstr "Je confirme que j'ai effectué le paiement"
@@ -14877,6 +14892,14 @@ msgstr ""
 "Gère les textes personnalisés utilisés dans toute l'organisation, comme les "
 "e-mails et les pages d'inscription, par langue"
 
+#, python-format
+msgid ""
+"Need help or have ideas? Join our <a href=\"%(discord_url)s\">Discord</a>, "
+"or just reply to this email."
+msgstr ""
+"Besoin d'aide ou des idées à partager ? Rejoins notre <a "
+"href=\"%(discord_url)s\">Discord</a>, ou réponds simplement à cet e-mail."
+
 msgid ""
 "No dietary preferences have been submitted yet. They will appear here once "
 "participants provide them."
@@ -17454,6 +17477,18 @@ msgstr ""
 "thème clair complet. <b>Eclipse</b> : thème sombre complet. <b>Halo</b> : "
 "personnalisé (permet de personnaliser le CSS, les couleurs et l'arrière-"
 "plan).<b>---</b> : utilise les valeurs par défaut"
+
+#, python-format
+msgid ""
+"watch <a href=\"%(guide_url)s\">Your first event</a>, a short video with the"
+" essential steps to create your first event and open registrations. "
+"Following it, you'll complete the \"Lite Mode\" path and unlock all the "
+"features."
+msgstr ""
+"regarde <a href=\"%(guide_url)s\">Ton premier événement</a>, une courte "
+"vidéo avec les étapes essentielles pour créer ton premier événement et "
+"ouvrir les inscriptions. En la suivant, tu termineras le parcours \"Lite "
+"Mode\" et débloqueras toutes les fonctionnalités."
 
 msgid ""
 "The text of the element on the left does NOT refer to the character whose "

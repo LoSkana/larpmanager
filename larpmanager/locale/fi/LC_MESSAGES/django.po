@@ -2044,6 +2044,9 @@ msgstr "Ladataan..."
 msgid "Login page"
 msgstr "Kirjautumissivu"
 
+msgid "Management"
+msgstr "Hallinta"
+
 msgid "Matchmaker"
 msgstr "Matchmaker"
 
@@ -2196,6 +2199,9 @@ msgstr "Speed larps"
 
 msgid "Start date"
 msgstr "Aloituspäivä"
+
+msgid "Start here"
+msgstr "Aloita tästä"
 
 msgid "Statistics"
 msgstr "Tilastot"
@@ -6561,6 +6567,9 @@ msgstr "Aktivoi uudet alustan ominaisuudet"
 msgid "Already existing relationship!"
 msgstr "Jo olemassa oleva suhde!"
 
+msgid "And here's where you manage it"
+msgstr "Ja täällä hallinnoit sitä"
+
 msgid "Character Inventory Pool Types"
 msgstr "Hahmojen inventaariopoolien tyypit"
 
@@ -6778,6 +6787,9 @@ msgstr "Äänestysasetusten määrittäminen"
 
 msgid "Surcharge applied to the ticket"
 msgstr "Lippuun sovellettu lisämaksu"
+
+msgid "Thanks for joining LarpManager!"
+msgstr "Kiitos, että liityit LarpManageriin!"
 
 msgid "The date when this event begins"
 msgstr "Päivämäärä, jolloin tapahtuma alkaa"
@@ -7604,6 +7616,9 @@ msgstr "Täytä hahmosi suhteet"
 
 msgid "Font file (TTF) applied to the titles."
 msgstr "Otsikoihin käytettävä fonttitiedosto (TTF)."
+
+msgid "Here's your organization's public page"
+msgstr "Tässä on organisaatiosi julkinen sivu"
 
 msgid "I confirm that I have made the payment"
 msgstr "Vahvistan, että olen suorittanut maksun"
@@ -14503,6 +14518,14 @@ msgstr ""
 "Hallitse organisaatiossa käytettäviä mukautettuja tekstejä, kuten "
 "sähköposteja ja rekisteröintisivuja, kielikohtaisesti"
 
+#, python-format
+msgid ""
+"Need help or have ideas? Join our <a href=\"%(discord_url)s\">Discord</a>, "
+"or just reply to this email."
+msgstr ""
+"Tarvitsetko apua tai onko sinulla ideoita? Liity <a "
+"href=\"%(discord_url)s\">Discordiimme</a> tai vastaa tähän sähköpostiin."
+
 msgid ""
 "No dietary preferences have been submitted yet. They will appear here once "
 "participants provide them."
@@ -17017,6 +17040,18 @@ msgstr ""
 "täysin vaalea teema. <b>Eclipse</b>: täysin tumma teema. <b>Halo</b>: "
 "mukautettu (mahdollistaa mukautetun CSS:n, värit ja taustan). <b>---</b>: "
 "käyttää oletusarvoja"
+
+#, python-format
+msgid ""
+"watch <a href=\"%(guide_url)s\">Your first event</a>, a short video with the"
+" essential steps to create your first event and open registrations. "
+"Following it, you'll complete the \"Lite Mode\" path and unlock all the "
+"features."
+msgstr ""
+"katso <a href=\"%(guide_url)s\">Ensimmäinen tapahtumasi</a>, lyhyt video, "
+"jossa käydään läpi tärkeimmät vaiheet ensimmäisen tapahtumasi luomiseen ja "
+"ilmoittautumisten avaamiseen. Sen avulla suoritat \"Lite Mode\" -polun ja "
+"avaat kaikki ominaisuudet."
 
 msgid ""
 "The text of the element on the left does NOT refer to the character whose "

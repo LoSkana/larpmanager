@@ -2044,6 +2044,9 @@ msgstr "Indlæser..."
 msgid "Login page"
 msgstr "Login-side"
 
+msgid "Management"
+msgstr "Administration"
+
 msgid "Matchmaker"
 msgstr "Matchmaker"
 
@@ -2196,6 +2199,9 @@ msgstr "SpeedLarps"
 
 msgid "Start date"
 msgstr "Startdato"
+
+msgid "Start here"
+msgstr "Start her"
 
 msgid "Statistics"
 msgstr "Statistik"
@@ -6561,6 +6567,9 @@ msgstr "Aktivér nye platformfunktioner"
 msgid "Already existing relationship!"
 msgstr "Relationen findes allerede!"
 
+msgid "And here's where you manage it"
+msgstr "Og her administrerer du den"
+
 msgid "Character Inventory Pool Types"
 msgstr "Pool-typer for karakterinventar"
 
@@ -6778,6 +6787,9 @@ msgstr "Opsæt stemmekonfigurationen"
 
 msgid "Surcharge applied to the ticket"
 msgstr "Tillæg anvendt på billetten"
+
+msgid "Thanks for joining LarpManager!"
+msgstr "Tak, fordi du har tilmeldt dig LarpManager!"
 
 msgid "The date when this event begins"
 msgstr "Datoen, hvor dette event begynder"
@@ -7604,6 +7616,9 @@ msgstr "Udfyld din karakters relationer"
 
 msgid "Font file (TTF) applied to the titles."
 msgstr "Skrifttypefil (TTF), der bruges til overskrifterne."
+
+msgid "Here's your organization's public page"
+msgstr "Her er din organisations offentlige side"
 
 msgid "I confirm that I have made the payment"
 msgstr "Jeg bekræfter, at jeg har foretaget betalingen"
@@ -14436,6 +14451,14 @@ msgstr ""
 "Administrer tilpassede tekster, der bruges på tværs af organisationen, såsom"
 " e-mails og tilmeldingssider, for hvert sprog"
 
+#, python-format
+msgid ""
+"Need help or have ideas? Join our <a href=\"%(discord_url)s\">Discord</a>, "
+"or just reply to this email."
+msgstr ""
+"Brug for hjælp, eller har du idéer? Join vores <a "
+"href=\"%(discord_url)s\">Discord</a>, eller svar bare på denne e-mail."
+
 msgid ""
 "No dietary preferences have been submitted yet. They will appear here once "
 "participants provide them."
@@ -16927,6 +16950,18 @@ msgstr ""
 "lyst tema. <b>Eclipse</b>: helt mørkt tema. <b>Halo</b>: tilpasset "
 "(aktiverer tilpasset CSS, farver og baggrund).<b>---</b>: bruger "
 "standardværdier. "
+
+#, python-format
+msgid ""
+"watch <a href=\"%(guide_url)s\">Your first event</a>, a short video with the"
+" essential steps to create your first event and open registrations. "
+"Following it, you'll complete the \"Lite Mode\" path and unlock all the "
+"features."
+msgstr ""
+"se <a href=\"%(guide_url)s\">Dit første event</a>, en kort video med de "
+"vigtigste trin til at oprette dit første event og åbne for tilmeldinger. Når"
+" du følger den, gennemfører du \"Lite Mode\"-forløbet og låser op for alle "
+"funktionerne."
 
 msgid ""
 "The text of the element on the left does NOT refer to the character whose "
