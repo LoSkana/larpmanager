@@ -174,7 +174,7 @@ from larpmanager.cache.run import (
     reset_event_run_ids_cache,
     update_visible_factions,
 )
-from larpmanager.cache.skin import clear_skin_cache
+from larpmanager.cache.skin import clear_skin_cache, on_association_skin_pre_save_clear_old_domain
 from larpmanager.cache.text_fields import update_text_fields_cache
 from larpmanager.cache.warehouse import on_warehouse_item_assignment_changed, on_warehouse_item_tags_m2m_changed
 from larpmanager.cache.widget import (
@@ -748,8 +748,14 @@ def post_save_reset_association_config(sender: type, instance: object, **kwargs:
         publish_association_radar(instance.association_id)
 
 
+@receiver(pre_save, sender=AssociationSkin)
+def pre_save_association_skin_clear_old_domain(sender: type, instance: AssociationSkin, **kwargs: Any) -> None:
+    """Clear skin cache of the previous domain when it changes."""
+    on_association_skin_pre_save_clear_old_domain(instance)
+
+
 @receiver(post_save, sender=AssociationSkin)
-def post_save_association_skin_reset_cache(sender: type, instance: Association, **kwargs: Any) -> None:
+def post_save_association_skin_reset_cache(sender: type, instance: AssociationSkin, **kwargs: Any) -> None:
     """Clear skin cache when association is saved."""
     clear_skin_cache(instance.domain)
     for association_id in instance.association_set.values_list("id", flat=True):
