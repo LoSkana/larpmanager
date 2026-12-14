@@ -602,6 +602,9 @@ msgstr "Μετρήσεις"
 msgid "Create"
 msgstr "Δημιουργία"
 
+msgid "Credit"
+msgstr "Credits"
+
 msgid "Delete"
 msgstr "Διαγραφή"
 
@@ -842,6 +845,9 @@ msgstr "Ψηφοφορία"
 msgid "member"
 msgstr "μέλος"
 
+msgid "1 - RED"
+msgstr "1 - ΚΟΚΚΙΝΟ"
+
 msgid "Ability"
 msgstr "Ικανότητα"
 
@@ -886,6 +892,10 @@ msgstr "Casting"
 
 msgid "Checked"
 msgstr "Ελεγμένες"
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Ελέγχθηκε"
 
 msgid "Closing"
 msgstr "Κλείσιμο"
@@ -1187,6 +1197,9 @@ msgstr "Γραφή"
 
 msgid "Zoom in"
 msgstr "Μεγέθυνση"
+
+msgid "1 - OPEN"
+msgstr "1 - ΑΝΟΙΧΤΟ"
 
 msgid "Accepted"
 msgstr "Έγινε αποδεκτό"
@@ -1536,6 +1549,9 @@ msgstr "Εργαστήριο"
 msgid "Zoom out"
 msgstr "Σμίκρυνση"
 
+msgid "donation"
+msgstr "δωρεά"
+
 msgid "download"
 msgstr "λήψη"
 
@@ -1550,6 +1566,9 @@ msgstr "πληρωμές"
 
 msgid "--- Empty"
 msgstr "--- Κενό"
+
+msgid "4 - GREEN"
+msgstr "4 - ΠΡΑΣΙΝΟ"
 
 msgid "Abilities"
 msgstr "Ικανότητες"
@@ -1592,6 +1611,9 @@ msgstr "Ολοκληρώθηκε"
 
 msgid "Concluded"
 msgstr "Ολοκληρώθηκε"
+
+msgid "Confirmed"
+msgstr "Επιβεβαιώθηκε"
 
 msgid "Container"
 msgstr "Δοχείο"
@@ -1854,8 +1876,17 @@ msgstr "δωρεές"
 msgid "1st choice"
 msgstr "1η επιλογή"
 
+msgid "2 - ORANGE"
+msgstr "2 - ΠΟΡΤΟΚΑΛΙ"
+
 msgid "2nd choice"
 msgstr "2η επιλογή"
+
+msgid "3 - CLOSED"
+msgstr "3 - ΚΛΕΙΣΤΟ"
+
+msgid "3 - YELLOW"
+msgstr "3 - ΚΙΤΡΙΝΟ"
 
 msgid "3rd choice"
 msgstr "3η επιλογή"
@@ -2061,6 +2092,9 @@ msgstr "Χωρίς παράταξη"
 msgid "No results"
 msgstr "Δεν υπάρχουν αποτελέσματα"
 
+msgid "Non active"
+msgstr "Μη ενεργό"
+
 msgid "Organizers"
 msgstr "Διοργανωτές"
 
@@ -2226,8 +2260,17 @@ msgstr "χρονολογία"
 msgid "click here"
 msgstr "πάτησε εδώ"
 
+msgid "collection"
+msgstr "έρανος"
+
+msgid "membership"
+msgstr "ιδιότητα μέλους"
+
 msgid "reply here"
 msgstr "απάντησε εδώ"
+
+msgid "2 - WORKING"
+msgstr "2 - ΣΕ ΕΞΕΛΙΞΗ"
 
 msgid "Access Link"
 msgstr "Σύνδεσμος πρόσβασης"
@@ -2827,6 +2870,9 @@ msgstr "Ερχόμαστε"
 msgid "Wrong length"
 msgstr "Λανθασμένο μήκος"
 
+msgid "registration"
+msgstr "εγγραφή"
+
 #, python-format
 msgid " for %(user)s"
 msgstr " για %(user)s"
@@ -2950,6 +2996,9 @@ msgstr "Ενότητες φόρμας"
 msgid "Free donation"
 msgstr "Ελεύθερη δωρεά"
 
+msgid "Help Question"
+msgstr "Ερώτηση για βοήθεια"
+
 msgid "High contrast"
 msgstr "Υψηλή αντίθεση"
 
@@ -2988,6 +3037,9 @@ msgstr "Το μήνυμα στάλθηκε!"
 
 msgid "Minimum votes"
 msgstr "Ελάχιστες ψήφοι"
+
+msgid "Money Payment"
+msgstr "Χρηματική πληρωμή"
 
 msgid "Name of quest"
 msgstr "Όνομα Quest"
@@ -3106,6 +3158,9 @@ msgstr "Επιλεγμένο εισιτήριο"
 msgid "Tickets sold:"
 msgstr "Εισιτήρια που πουλήθηκαν:"
 
+msgid "Token Payment"
+msgstr "Πληρωμή με token"
+
 msgid "Token balance"
 msgstr "Υπόλοιπο token"
 
@@ -3192,6 +3247,9 @@ msgstr "Συλλογή χρημάτων για"
 
 msgid "Communications"
 msgstr "Επικοινωνίες"
+
+msgid "Credit Payment"
+msgstr "Πληρωμή με credits"
 
 msgid "Credit balance"
 msgstr "Υπόλοιπο πίστωσης"
@@ -3342,6 +3400,9 @@ msgstr "Βήματα προόδου"
 
 msgid "Prologue types"
 msgstr "Τύποι προλόγου"
+
+msgid "Refund Request"
+msgstr "Αίτημα επιστροφής χρημάτων"
 
 msgid "Remove consent"
 msgstr "Αφαίρεση συγκατάθεσης"
@@ -3889,6 +3950,9 @@ msgstr "Λείπει ερώτηση"
 msgid "Multiple systems"
 msgstr "Πολλαπλά συστήματα"
 
+msgid "New Registration"
+msgstr "Νέα εγγραφή"
+
 msgid "Number not found"
 msgstr "Δεν βρέθηκε αριθμός"
 
@@ -4227,6 +4291,9 @@ msgstr "Περιεχόμενα μίας χρήσης"
 msgid "Organization name"
 msgstr "Όνομα οργανισμού"
 
+msgid "Password Reminder"
+msgstr "Υπενθύμιση κωδικού πρόσβασης"
+
 msgid "Pay what you want"
 msgstr "Πλήρωσε ό,τι θέλεις"
 
@@ -4492,6 +4559,9 @@ msgstr "Όνομα περιοχής εκδήλωσης"
 
 msgid "Name of quest type"
 msgstr "Όνομα τύπου Quest"
+
+msgid "New Signup Request"
+msgstr "Αίτημα νέας εγγραφής"
 
 msgid "New refund request"
 msgstr "Νέο αίτημα επιστροφής εξόδων"
@@ -5028,6 +5098,9 @@ msgstr "Υπεύθυνοι ταμείου."
 msgid "Type to search users"
 msgstr "Πληκτρολόγησε για αναζήτηση χρηστών"
 
+msgid "Updated Registration"
+msgstr "Ενημερωμένη εγγραφή"
+
 msgid "Warehouse containers"
 msgstr "Δοχεία αποθήκης"
 
@@ -5069,6 +5142,9 @@ msgstr "Άλλαξε τον χαρακτήρα σου"
 
 msgid "Character Inventories"
 msgstr "Αποθέματα χαρακτήρων"
+
+msgid "Character Option Full"
+msgstr "Η επιλογή χαρακτήρα εξαντλήθηκε"
 
 msgid "Character not visible"
 msgstr "Ο χαρακτήρας δεν είναι ορατός"
@@ -5269,6 +5345,9 @@ msgstr "Φτάσαμε σώοι και ασφαλείς"
 
 msgid "Browse upcoming events"
 msgstr "Περιηγήσου στα επερχόμενα event"
+
+msgid "Cancelled Registration"
+msgstr "Ακύρωση εγγραφής"
 
 msgid "Change your character!"
 msgstr "Άλλαξε τον χαρακτήρα σου!"
@@ -5819,6 +5898,9 @@ msgstr "Αρχικοί πόντοι εμπειρίας"
 msgid "Invalid version selected."
 msgstr "Επιλέχθηκε μη έγκυρη έκδοση."
 
+msgid "Invoice Awaiting Approval"
+msgstr "Τιμολόγιο σε αναμονή έγκρισης"
+
 msgid "Manage experience systems"
 msgstr "Διαχείριση συστημάτων εμπειρίας"
 
@@ -6253,6 +6335,9 @@ msgstr "Μετάβαση στον πίνακα οργανισμού"
 #, python-format
 msgid "Invitation sent to %(email)s"
 msgstr "Η πρόσκληση στάλθηκε στο %(email)s"
+
+msgid "Invoice Approval (Executive)"
+msgstr "Έγκριση τιμολογίων (Διοικητικό)"
 
 msgid "Manage modules for workshops"
 msgstr "Διαχείριση ενοτήτων για εργαστήρια"
@@ -17515,88 +17600,3 @@ msgstr ""
 "αποτελούν trigger («lines and veils», δεν μπορούμε να υποσχεθούμε ότι δεν θα"
 " τα συναντήσεις στην εκδήλωση, αλλά θα φροντίσουμε να μην αποτελούν μέρος "
 "των κύριων Quest σου). Άφησέ το κενό αν δεν έχεις κάτι να αναφέρεις!"
-
-msgid "registration"
-msgstr "εγγραφή"
-
-msgid "membership"
-msgstr "ιδιότητα μέλους"
-
-msgid "donation"
-msgstr "δωρεά"
-
-msgid "collection"
-msgstr "συλλογή"
-
-msgid "Confirmed"
-msgstr "Επιβεβαιώθηκε"
-
-msgid "Credit"
-msgstr "Πηγή"
-
-msgid "Non active"
-msgstr "Μη ενεργό"
-
-msgid "New Registration"
-msgstr "Νέα εγγραφή"
-
-msgid "Updated Registration"
-msgstr "Ενημερωμένη εγγραφή"
-
-msgid "Cancelled Registration"
-msgstr "Ακύρωση εγγραφής"
-
-msgid "New Signup Request"
-msgstr "Αίτημα νέας εγγραφής"
-
-msgid "Money Payment"
-msgstr "Πληρωμή με μετρητά"
-
-msgid "Credit Payment"
-msgstr "Πληρωμή μέσω πιστωτικής κάρτας"
-
-msgid "Token Payment"
-msgstr "Πληρωμή με token"
-
-msgid "Invoice Awaiting Approval"
-msgstr "Τιμολόγιο σε αναμονή έγκρισης"
-
-msgid "Character Option Full"
-msgstr "Πλήρης επιλογή χαρακτήρα"
-
-msgid "Help Question"
-msgstr "Ερώτηση για βοήθεια"
-
-msgid "Password Reminder"
-msgstr "Υπενθύμιση κωδικού πρόσβασης"
-
-msgid "Refund Request"
-msgstr "Αίτημα επιστροφής χρημάτων"
-
-msgid "Invoice Approval (Executive)"
-msgstr "Έγκριση τιμολογίων (Διοικητικό)"
-
-msgid "1 - OPEN"
-msgstr "1 - ΑΝΟΙΧΤΟ"
-
-msgid "2 - WORKING"
-msgstr "2 - ΕΡΓΑΣΙΑ"
-
-msgid "3 - CLOSED"
-msgstr "3 - ΚΛΕΙΣΤΟ"
-
-msgid "1 - RED"
-msgstr "1 - ΚΟΚΚΙΝΟ"
-
-msgid "2 - ORANGE"
-msgstr "2 - ΠΟΡΤΟΚΑΛΙ"
-
-msgid "3 - YELLOW"
-msgstr "3 - ΚΙΤΡΙΝΟ"
-
-msgid "4 - GREEN"
-msgstr "4 - ΠΡΑΣΙΝΟ"
-
-msgctxt "payment status"
-msgid "Checked"
-msgstr "Ελεγμένες"

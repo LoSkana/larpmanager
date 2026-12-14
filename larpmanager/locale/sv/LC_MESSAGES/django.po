@@ -602,6 +602,9 @@ msgstr "Antal"
 msgid "Create"
 msgstr "Skapa"
 
+msgid "Credit"
+msgstr "Krediter"
+
 msgid "Delete"
 msgstr "Radera"
 
@@ -842,6 +845,9 @@ msgstr "Omröstning"
 msgid "member"
 msgstr "medlem"
 
+msgid "1 - RED"
+msgstr "1 – RÖD"
+
 msgid "Ability"
 msgstr "Förmåga"
 
@@ -886,6 +892,10 @@ msgstr "Casting"
 
 msgid "Checked"
 msgstr "Markerat"
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Kontrollerad"
 
 msgid "Closing"
 msgstr "Stänger"
@@ -1187,6 +1197,9 @@ msgstr "Skrivande"
 
 msgid "Zoom in"
 msgstr "Zooma in"
+
+msgid "1 - OPEN"
+msgstr "1 – ÖPPET"
 
 msgid "Accepted"
 msgstr "Godkänd"
@@ -1536,6 +1549,9 @@ msgstr "Workshop"
 msgid "Zoom out"
 msgstr "Zooma ut"
 
+msgid "donation"
+msgstr "donation"
+
 msgid "download"
 msgstr "ladda ned"
 
@@ -1550,6 +1566,9 @@ msgstr "betalningar"
 
 msgid "--- Empty"
 msgstr "--- Tom"
+
+msgid "4 - GREEN"
+msgstr "4 – GRÖNT"
 
 msgid "Abilities"
 msgstr "Förmågor"
@@ -1592,6 +1611,9 @@ msgstr "Färdigställd"
 
 msgid "Concluded"
 msgstr "Avslutad"
+
+msgid "Confirmed"
+msgstr "Bekräftat"
 
 msgid "Container"
 msgstr "Behållare"
@@ -1854,8 +1876,17 @@ msgstr "donationer"
 msgid "1st choice"
 msgstr "Första valet"
 
+msgid "2 - ORANGE"
+msgstr "2 – ORANGE"
+
 msgid "2nd choice"
 msgstr "Andra valet"
+
+msgid "3 - CLOSED"
+msgstr "3 – STÄNGT"
+
+msgid "3 - YELLOW"
+msgstr "3 – GULT"
 
 msgid "3rd choice"
 msgstr "Tredje valet"
@@ -2061,6 +2092,9 @@ msgstr "Ingen fraktion"
 msgid "No results"
 msgstr "Inga resultat"
 
+msgid "Non active"
+msgstr "Inaktiv"
+
 msgid "Organizers"
 msgstr "Arrangörer"
 
@@ -2226,8 +2260,17 @@ msgstr "kronologi"
 msgid "click here"
 msgstr "klicka här"
 
+msgid "collection"
+msgstr "penninginsamling"
+
+msgid "membership"
+msgstr "medlemskap"
+
 msgid "reply here"
 msgstr "svara här"
+
+msgid "2 - WORKING"
+msgstr "2 - PÅGÅR"
 
 msgid "Access Link"
 msgstr "Länk till åtkomst"
@@ -2827,6 +2870,9 @@ msgstr "Vi är på väg"
 msgid "Wrong length"
 msgstr "Fel längd"
 
+msgid "registration"
+msgstr "registrering"
+
 #, python-format
 msgid " for %(user)s"
 msgstr " för %(user)s"
@@ -2950,6 +2996,9 @@ msgstr "Formuläravsnitt"
 msgid "Free donation"
 msgstr "Frivillig donation"
 
+msgid "Help Question"
+msgstr "Fråga om hjälp"
+
 msgid "High contrast"
 msgstr "Hög kontrast"
 
@@ -2988,6 +3037,9 @@ msgstr "Meddelande skickat!"
 
 msgid "Minimum votes"
 msgstr "Minsta antal röster"
+
+msgid "Money Payment"
+msgstr "Betalning med pengar"
 
 msgid "Name of quest"
 msgstr "Namn på Quest"
@@ -3106,6 +3158,9 @@ msgstr "Biljett vald"
 msgid "Tickets sold:"
 msgstr "Sålda biljetter:"
 
+msgid "Token Payment"
+msgstr "Betalning med token"
+
 msgid "Token balance"
 msgstr "Token-saldo"
 
@@ -3192,6 +3247,9 @@ msgstr "Insamling för"
 
 msgid "Communications"
 msgstr "Kommunikation"
+
+msgid "Credit Payment"
+msgstr "Betalning med krediter"
 
 msgid "Credit balance"
 msgstr "Kreditbalans"
@@ -3342,6 +3400,9 @@ msgstr "Framstegssteg"
 
 msgid "Prologue types"
 msgstr "Prologtyper"
+
+msgid "Refund Request"
+msgstr "Begäran om återbetalning"
 
 msgid "Remove consent"
 msgstr "Ta bort samtycke"
@@ -3889,6 +3950,9 @@ msgstr "Frågan saknas"
 msgid "Multiple systems"
 msgstr "Flera system"
 
+msgid "New Registration"
+msgstr "Ny registrering"
+
 msgid "Number not found"
 msgstr "Numret hittades inte"
 
@@ -4227,6 +4291,9 @@ msgstr "Innehåll av engångskaraktär"
 msgid "Organization name"
 msgstr "Organisationens namn"
 
+msgid "Password Reminder"
+msgstr "Lösenordspåminnelse"
+
 msgid "Pay what you want"
 msgstr "Betala vad du vill"
 
@@ -4492,6 +4559,9 @@ msgstr "Namn på evenemangsområdet"
 
 msgid "Name of quest type"
 msgstr "Namn på Quest-typ"
+
+msgid "New Signup Request"
+msgstr "Begäran om ny registrering"
 
 msgid "New refund request"
 msgstr "Ny begäran om återbetalning"
@@ -5028,6 +5098,9 @@ msgstr "Kassörer."
 msgid "Type to search users"
 msgstr "Skriv för att söka efter användare"
 
+msgid "Updated Registration"
+msgstr "Uppdaterad registrering"
+
 msgid "Warehouse containers"
 msgstr "Lagercontainrar"
 
@@ -5069,6 +5142,9 @@ msgstr "Byt din karaktär"
 
 msgid "Character Inventories"
 msgstr "Karaktärsinventeringar"
+
+msgid "Character Option Full"
+msgstr "Karaktärsval fullt"
 
 msgid "Character not visible"
 msgstr "Karaktär inte synlig"
@@ -5269,6 +5345,9 @@ msgstr "Anlände säkra och oskadda"
 
 msgid "Browse upcoming events"
 msgstr "Se kommande evenemang"
+
+msgid "Cancelled Registration"
+msgstr "Avregistrering"
 
 msgid "Change your character!"
 msgstr "Byt din karaktär!"
@@ -5819,6 +5898,9 @@ msgstr "Initiala erfarenhetspoäng"
 msgid "Invalid version selected."
 msgstr "Ogiltig version vald."
 
+msgid "Invoice Awaiting Approval"
+msgstr "Faktura väntar på godkännande"
+
 msgid "Manage experience systems"
 msgstr "Hantera erfarenhetssystem"
 
@@ -6253,6 +6335,9 @@ msgstr "Gå till organisationens instrumentpanel"
 #, python-format
 msgid "Invitation sent to %(email)s"
 msgstr "Inbjudan skickad till %(email)s"
+
+msgid "Invoice Approval (Executive)"
+msgstr "Fakturagodkännande (ledningsnivå)"
 
 msgid "Manage modules for workshops"
 msgstr "Hantera moduler för workshops"
@@ -17066,88 +17151,3 @@ msgstr ""
 "inte kommer att stöta på dem under evenemanget, men vi kommer att se till "
 "att de inte är en del av dina huvudsakliga Quest). Lämna tomt om du inte har"
 " något att rapportera!"
-
-msgid "registration"
-msgstr "registrering"
-
-msgid "membership"
-msgstr "medlemskap"
-
-msgid "donation"
-msgstr "donation"
-
-msgid "collection"
-msgstr "samling"
-
-msgid "Confirmed"
-msgstr "Bekräftat"
-
-msgid "Credit"
-msgstr "Källa"
-
-msgid "Non active"
-msgstr "Inaktiv"
-
-msgid "New Registration"
-msgstr "Ny registrering"
-
-msgid "Updated Registration"
-msgstr "Uppdaterad registrering"
-
-msgid "Cancelled Registration"
-msgstr "Avregistrering"
-
-msgid "New Signup Request"
-msgstr "Begäran om ny registrering"
-
-msgid "Money Payment"
-msgstr "Kontantbetalning"
-
-msgid "Credit Payment"
-msgstr "Kreditbetalning"
-
-msgid "Token Payment"
-msgstr "Betalning med token"
-
-msgid "Invoice Awaiting Approval"
-msgstr "Faktura väntar på godkännande"
-
-msgid "Character Option Full"
-msgstr "Karaktärsval – Fullständig"
-
-msgid "Help Question"
-msgstr "Fråga om hjälp"
-
-msgid "Password Reminder"
-msgstr "Lösenordspåminnelse"
-
-msgid "Refund Request"
-msgstr "Begäran om återbetalning"
-
-msgid "Invoice Approval (Executive)"
-msgstr "Fakturagodkännande (ledningsnivå)"
-
-msgid "1 - OPEN"
-msgstr "1 – ÖPPET"
-
-msgid "2 - WORKING"
-msgstr "2 – ARBETE"
-
-msgid "3 - CLOSED"
-msgstr "3 – STÄNGT"
-
-msgid "1 - RED"
-msgstr "1 – RÖD"
-
-msgid "2 - ORANGE"
-msgstr "2 – ORANGE"
-
-msgid "3 - YELLOW"
-msgstr "3 – GULT"
-
-msgid "4 - GREEN"
-msgstr "4 – GRÖNT"
-
-msgctxt "payment status"
-msgid "Checked"
-msgstr "Markerat"

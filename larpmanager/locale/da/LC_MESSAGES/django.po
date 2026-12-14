@@ -602,6 +602,9 @@ msgstr "Antal"
 msgid "Create"
 msgstr "Opret"
 
+msgid "Credit"
+msgstr "Kreditter"
+
 msgid "Delete"
 msgstr "Slet"
 
@@ -842,6 +845,9 @@ msgstr "Afstemning"
 msgid "member"
 msgstr "medlem"
 
+msgid "1 - RED"
+msgstr "1 – RØD"
+
 msgid "Ability"
 msgstr "Evne"
 
@@ -884,6 +890,10 @@ msgstr "Camping"
 msgid "Casting"
 msgstr "Casting"
 
+msgid "Checked"
+msgstr "Kontrolleret"
+
+msgctxt "payment status"
 msgid "Checked"
 msgstr "Kontrolleret"
 
@@ -1187,6 +1197,9 @@ msgstr "Skrivning"
 
 msgid "Zoom in"
 msgstr "Zoom ind"
+
+msgid "1 - OPEN"
+msgstr "1 – ÅBEN"
 
 msgid "Accepted"
 msgstr "Accepteret"
@@ -1536,6 +1549,9 @@ msgstr "Workshop"
 msgid "Zoom out"
 msgstr "Zoom ud"
 
+msgid "donation"
+msgstr "donation"
+
 msgid "download"
 msgstr "download"
 
@@ -1550,6 +1566,9 @@ msgstr "betalinger"
 
 msgid "--- Empty"
 msgstr "--- Tom"
+
+msgid "4 - GREEN"
+msgstr "4 – GRØNT"
 
 msgid "Abilities"
 msgstr "Evner"
@@ -1592,6 +1611,9 @@ msgstr "Fuldført"
 
 msgid "Concluded"
 msgstr "Afsluttet"
+
+msgid "Confirmed"
+msgstr "Bekræftet"
 
 msgid "Container"
 msgstr "Beholder"
@@ -1854,8 +1876,17 @@ msgstr "donationer"
 msgid "1st choice"
 msgstr "1. valg"
 
+msgid "2 - ORANGE"
+msgstr "2 – ORANGE"
+
 msgid "2nd choice"
 msgstr "2. valg"
+
+msgid "3 - CLOSED"
+msgstr "3 – LUKKET"
+
+msgid "3 - YELLOW"
+msgstr "3 – GUL"
 
 msgid "3rd choice"
 msgstr "3. valg"
@@ -2061,6 +2092,9 @@ msgstr "Ingen fraktion"
 msgid "No results"
 msgstr "Ingen resultater"
 
+msgid "Non active"
+msgstr "Ikke aktiv"
+
 msgid "Organizers"
 msgstr "Arrangører"
 
@@ -2226,8 +2260,17 @@ msgstr "kronologi"
 msgid "click here"
 msgstr "klik her"
 
+msgid "collection"
+msgstr "indsamling"
+
+msgid "membership"
+msgstr "medlemskab"
+
 msgid "reply here"
 msgstr "svar her"
+
+msgid "2 - WORKING"
+msgstr "2 - I GANG"
 
 msgid "Access Link"
 msgstr "Adgangslink"
@@ -2827,6 +2870,9 @@ msgstr "Vi er på vej"
 msgid "Wrong length"
 msgstr "Forkert længde"
 
+msgid "registration"
+msgstr "registrering"
+
 #, python-format
 msgid " for %(user)s"
 msgstr " for %(user)s"
@@ -2950,6 +2996,9 @@ msgstr "Formularafsnit"
 msgid "Free donation"
 msgstr "Fri donation"
 
+msgid "Help Question"
+msgstr "Spørgsmål om hjælp"
+
 msgid "High contrast"
 msgstr "Høj kontrast"
 
@@ -2988,6 +3037,9 @@ msgstr "Besked sendt!"
 
 msgid "Minimum votes"
 msgstr "Minimum stemmer"
+
+msgid "Money Payment"
+msgstr "Pengebetaling"
 
 msgid "Name of quest"
 msgstr "Navn på quest"
@@ -3106,6 +3158,9 @@ msgstr "Valgt billet"
 msgid "Tickets sold:"
 msgstr "Solgte billetter:"
 
+msgid "Token Payment"
+msgstr "Betaling med token"
+
 msgid "Token balance"
 msgstr "Tokensaldo"
 
@@ -3192,6 +3247,9 @@ msgstr "Indsamling for"
 
 msgid "Communications"
 msgstr "Kommunikation"
+
+msgid "Credit Payment"
+msgstr "Betaling med kreditter"
 
 msgid "Credit balance"
 msgstr "Kreditsaldo"
@@ -3342,6 +3400,9 @@ msgstr "Fremskridtstrin"
 
 msgid "Prologue types"
 msgstr "Prologtyper"
+
+msgid "Refund Request"
+msgstr "Anmodning om refusion"
 
 msgid "Remove consent"
 msgstr "Fjern samtykke"
@@ -3889,6 +3950,9 @@ msgstr "Manglende spørgsmål"
 msgid "Multiple systems"
 msgstr "Flere systemer"
 
+msgid "New Registration"
+msgstr "Ny registrering"
+
 msgid "Number not found"
 msgstr "Nummer ikke fundet"
 
@@ -4227,6 +4291,9 @@ msgstr "Engangsindhold"
 msgid "Organization name"
 msgstr "Organisationens navn"
 
+msgid "Password Reminder"
+msgstr "Adgangskode-påmindelse"
+
 msgid "Pay what you want"
 msgstr "Betal, hvad du vil"
 
@@ -4492,6 +4559,9 @@ msgstr "Navn på eventområde"
 
 msgid "Name of quest type"
 msgstr "Navn på questtype"
+
+msgid "New Signup Request"
+msgstr "Anmodning om ny tilmelding"
 
 msgid "New refund request"
 msgstr "Ny refusionsanmodning"
@@ -5028,6 +5098,9 @@ msgstr "Kasseansvarlige."
 msgid "Type to search users"
 msgstr "Skriv for at søge efter brugere"
 
+msgid "Updated Registration"
+msgstr "Opdateret registrering"
+
 msgid "Warehouse containers"
 msgstr "Lagerbeholdere"
 
@@ -5069,6 +5142,9 @@ msgstr "Skift din karakter"
 
 msgid "Character Inventories"
 msgstr "Karakterinventarer"
+
+msgid "Character Option Full"
+msgstr "Karaktermulighed fyldt op"
 
 msgid "Character not visible"
 msgstr "Karakter ikke synlig"
@@ -5269,6 +5345,9 @@ msgstr "Ankommet sikkert frem"
 
 msgid "Browse upcoming events"
 msgstr "Gennemse kommende events"
+
+msgid "Cancelled Registration"
+msgstr "Annulleret tilmelding"
 
 msgid "Change your character!"
 msgstr "Skift din karakter!"
@@ -5819,6 +5898,9 @@ msgstr "Indledende erfaringspoint"
 msgid "Invalid version selected."
 msgstr "Ugyldig version valgt."
 
+msgid "Invoice Awaiting Approval"
+msgstr "Faktura, der afventer godkendelse"
+
 msgid "Manage experience systems"
 msgstr "Administrer erfaringssystemer"
 
@@ -6253,6 +6335,9 @@ msgstr "Gå til organisationsoversigten"
 #, python-format
 msgid "Invitation sent to %(email)s"
 msgstr "Invitation sendt til %(email)s"
+
+msgid "Invoice Approval (Executive)"
+msgstr "Godkendelse af fakturaer (ledelse)"
 
 msgid "Manage modules for workshops"
 msgstr "Administrer moduler til workshops"
@@ -16985,88 +17070,3 @@ msgstr ""
 "forskellige fobier), trigger-emner ('lines and veils', vi kan ikke love, at "
 "du ikke møder dem under eventet, men vi sørger for, at de ikke er en del af "
 "dine hovedquests). Lad feltet stå tomt, hvis du ikke har noget at oplyse!"
-
-msgid "registration"
-msgstr "registrering"
-
-msgid "membership"
-msgstr "medlemskab"
-
-msgid "donation"
-msgstr "donation"
-
-msgid "collection"
-msgstr "samling"
-
-msgid "Confirmed"
-msgstr "Bekræftet"
-
-msgid "Credit"
-msgstr "Kildeangivelse"
-
-msgid "Non active"
-msgstr "Ikke aktiv"
-
-msgid "New Registration"
-msgstr "Ny registrering"
-
-msgid "Updated Registration"
-msgstr "Opdateret registrering"
-
-msgid "Cancelled Registration"
-msgstr "Annulleret tilmelding"
-
-msgid "New Signup Request"
-msgstr "Anmodning om ny tilmelding"
-
-msgid "Money Payment"
-msgstr "Betaling med kontanter"
-
-msgid "Credit Payment"
-msgstr "Kreditbetaling"
-
-msgid "Token Payment"
-msgstr "Betaling med token"
-
-msgid "Invoice Awaiting Approval"
-msgstr "Faktura, der afventer godkendelse"
-
-msgid "Character Option Full"
-msgstr "Fuld karaktervalg"
-
-msgid "Help Question"
-msgstr "Spørgsmål om hjælp"
-
-msgid "Password Reminder"
-msgstr "Adgangskode-påmindelse"
-
-msgid "Refund Request"
-msgstr "Anmodning om refusion"
-
-msgid "Invoice Approval (Executive)"
-msgstr "Godkendelse af fakturaer (ledelse)"
-
-msgid "1 - OPEN"
-msgstr "1 – ÅBEN"
-
-msgid "2 - WORKING"
-msgstr "2 – ARBEJDE"
-
-msgid "3 - CLOSED"
-msgstr "3 – LUKKET"
-
-msgid "1 - RED"
-msgstr "1 – RØD"
-
-msgid "2 - ORANGE"
-msgstr "2 – ORANGE"
-
-msgid "3 - YELLOW"
-msgstr "3 – GUL"
-
-msgid "4 - GREEN"
-msgstr "4 – GRØNT"
-
-msgctxt "payment status"
-msgid "Checked"
-msgstr "Kontrolleret"

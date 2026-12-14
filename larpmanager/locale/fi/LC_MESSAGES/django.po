@@ -602,6 +602,9 @@ msgstr "Lukumäärät"
 msgid "Create"
 msgstr "Luo"
 
+msgid "Credit"
+msgstr "Krediitit"
+
 msgid "Delete"
 msgstr "Poista"
 
@@ -842,6 +845,9 @@ msgstr "Äänestys"
 msgid "member"
 msgstr "jäsen"
 
+msgid "1 - RED"
+msgstr "1 – PUNAINEN"
+
 msgid "Ability"
 msgstr "Taito"
 
@@ -886,6 +892,10 @@ msgstr "Casting"
 
 msgid "Checked"
 msgstr "Valittu"
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Tarkistettu"
 
 msgid "Closing"
 msgstr "Sulkeminen"
@@ -1187,6 +1197,9 @@ msgstr "Kirjoittaminen"
 
 msgid "Zoom in"
 msgstr "Lähennä"
+
+msgid "1 - OPEN"
+msgstr "1 – AUKI"
 
 msgid "Accepted"
 msgstr "Hyväksytty"
@@ -1536,6 +1549,9 @@ msgstr "Työpaja"
 msgid "Zoom out"
 msgstr "Loitonna"
 
+msgid "donation"
+msgstr "lahjoitus"
+
 msgid "download"
 msgstr "lataa"
 
@@ -1550,6 +1566,9 @@ msgstr "maksut"
 
 msgid "--- Empty"
 msgstr "--- Tyhjä"
+
+msgid "4 - GREEN"
+msgstr "4 – VIHREÄ"
 
 msgid "Abilities"
 msgstr "Taidot"
@@ -1592,6 +1611,9 @@ msgstr "Valmistunut"
 
 msgid "Concluded"
 msgstr "Päätetty"
+
+msgid "Confirmed"
+msgstr "Vahvistettu"
 
 msgid "Container"
 msgstr "Kontti"
@@ -1854,8 +1876,17 @@ msgstr "lahjoitukset"
 msgid "1st choice"
 msgstr "Ensimmäinen valinta"
 
+msgid "2 - ORANGE"
+msgstr "2 – ORANSSI"
+
 msgid "2nd choice"
 msgstr "Toinen vaihtoehto"
+
+msgid "3 - CLOSED"
+msgstr "3 – SULJETTU"
+
+msgid "3 - YELLOW"
+msgstr "3 – KELTAINEN"
 
 msgid "3rd choice"
 msgstr "3. vaihtoehto"
@@ -2061,6 +2092,9 @@ msgstr "Ei fraktiota"
 msgid "No results"
 msgstr "Ei tuloksia"
 
+msgid "Non active"
+msgstr "Ei aktiivinen"
+
 msgid "Organizers"
 msgstr "Järjestäjät"
 
@@ -2226,8 +2260,17 @@ msgstr "kronologia"
 msgid "click here"
 msgstr "klikkaa tästä"
 
+msgid "collection"
+msgstr "keräys"
+
+msgid "membership"
+msgstr "jäsenyys"
+
 msgid "reply here"
 msgstr "vastaa täällä"
+
+msgid "2 - WORKING"
+msgstr "2 - TYÖN ALLA"
 
 msgid "Access Link"
 msgstr "Pääsylinkki"
@@ -2827,6 +2870,9 @@ msgstr "Olemme tulossa"
 msgid "Wrong length"
 msgstr "Väärä pituus"
 
+msgid "registration"
+msgstr "rekisteröinti"
+
 #, python-format
 msgid " for %(user)s"
 msgstr " %(user)s:lle"
@@ -2950,6 +2996,9 @@ msgstr "Lomakkeen osiot"
 msgid "Free donation"
 msgstr "Vapaaehtoinen lahjoitus"
 
+msgid "Help Question"
+msgstr "Apua - Kysymys"
+
 msgid "High contrast"
 msgstr "Korkea kontrasti"
 
@@ -2988,6 +3037,9 @@ msgstr "Viesti lähetetty!"
 
 msgid "Minimum votes"
 msgstr "Vähimmäisäänet"
+
+msgid "Money Payment"
+msgstr "Rahamaksu"
 
 msgid "Name of quest"
 msgstr "Questin nimi"
@@ -3106,6 +3158,9 @@ msgstr "Valittu lippu"
 msgid "Tickets sold:"
 msgstr "Myydyt liput:"
 
+msgid "Token Payment"
+msgstr "Token-maksu"
+
 msgid "Token balance"
 msgstr "Tokenin saldo"
 
@@ -3192,6 +3247,9 @@ msgstr "Keräys kohteelle"
 
 msgid "Communications"
 msgstr "Viestintä"
+
+msgid "Credit Payment"
+msgstr "Maksu krediiteillä"
 
 msgid "Credit balance"
 msgstr "Luottosaldo"
@@ -3342,6 +3400,9 @@ msgstr "Edistymisen vaiheet"
 
 msgid "Prologue types"
 msgstr "Prologityypit"
+
+msgid "Refund Request"
+msgstr "Palautuspyyntö"
 
 msgid "Remove consent"
 msgstr "Poista suostumus"
@@ -3889,6 +3950,9 @@ msgstr "Puuttuva kysymys"
 msgid "Multiple systems"
 msgstr "Useita järjestelmiä"
 
+msgid "New Registration"
+msgstr "Uusi rekisteröityminen"
+
 msgid "Number not found"
 msgstr "Numeroa ei löydy"
 
@@ -4227,6 +4291,9 @@ msgstr "Kertaluonteiset sisällöt"
 msgid "Organization name"
 msgstr "Organisaation nimi"
 
+msgid "Password Reminder"
+msgstr "Salasanan muistutus"
+
 msgid "Pay what you want"
 msgstr "Maksa mitä haluat"
 
@@ -4492,6 +4559,9 @@ msgstr "Tapahtuma-alueen nimi"
 
 msgid "Name of quest type"
 msgstr "Quest-tyypin nimi"
+
+msgid "New Signup Request"
+msgstr "Uuden käyttäjän rekisteröintipyyntö"
 
 msgid "New refund request"
 msgstr "Uusi palautuspyyntö"
@@ -5028,6 +5098,9 @@ msgstr "Rahastonhoitajat."
 msgid "Type to search users"
 msgstr "Kirjoita etsiäksesi käyttäjiä"
 
+msgid "Updated Registration"
+msgstr "Päivitetty rekisteröinti"
+
 msgid "Warehouse containers"
 msgstr "Varastokontit"
 
@@ -5069,6 +5142,9 @@ msgstr "Vaihda hahmoasi"
 
 msgid "Character Inventories"
 msgstr "Hahmojen inventaariot"
+
+msgid "Character Option Full"
+msgstr "Hahmovaihtoehto täynnä"
 
 msgid "Character not visible"
 msgstr "Hahmoa ei näy"
@@ -5269,6 +5345,9 @@ msgstr "Saapuivat ehjinä ja terveinä"
 
 msgid "Browse upcoming events"
 msgstr "Selaa tulevia tapahtumia"
+
+msgid "Cancelled Registration"
+msgstr "Peruutettu rekisteröinti"
 
 msgid "Change your character!"
 msgstr "Vaihda hahmoasi!"
@@ -5819,6 +5898,9 @@ msgstr "Alkuperäiset kokemuspisteet"
 msgid "Invalid version selected."
 msgstr "Valittu virheellinen versio."
 
+msgid "Invoice Awaiting Approval"
+msgstr "Lasku odottaa hyväksyntää"
+
 msgid "Manage experience systems"
 msgstr "Hallitse kokemusjärjestelmiä"
 
@@ -6253,6 +6335,9 @@ msgstr "Siirry organisaation kojelautaan"
 #, python-format
 msgid "Invitation sent to %(email)s"
 msgstr "Kutsu lähetetty osoitteeseen %(email)s"
+
+msgid "Invoice Approval (Executive)"
+msgstr "Laskujen hyväksyntä (johto)"
 
 msgid "Manage modules for workshops"
 msgstr "Hallitse työpajojen moduuleja"
@@ -17078,88 +17163,3 @@ msgstr ""
 "verhot' – emme voi luvata, ettei törmää niihin tapahtumassa, mutta "
 "varmistamme, etteivät ne ole osa pää-Questejasi). Jätä tyhjäksi, jos sinulla"
 " ei ole raportoitavaa!"
-
-msgid "registration"
-msgstr "rekisteröinti"
-
-msgid "membership"
-msgstr "jäsenyys"
-
-msgid "donation"
-msgstr "lahjoitus"
-
-msgid "collection"
-msgstr "kokoelma"
-
-msgid "Confirmed"
-msgstr "Vahvistettu"
-
-msgid "Credit"
-msgstr "Lähde"
-
-msgid "Non active"
-msgstr "Ei aktiivinen"
-
-msgid "New Registration"
-msgstr "Uusi rekisteröityminen"
-
-msgid "Updated Registration"
-msgstr "Päivitetty rekisteröinti"
-
-msgid "Cancelled Registration"
-msgstr "Peruutettu rekisteröinti"
-
-msgid "New Signup Request"
-msgstr "Uuden käyttäjän rekisteröintipyyntö"
-
-msgid "Money Payment"
-msgstr "Rahamaksu"
-
-msgid "Credit Payment"
-msgstr "Luottomaksu"
-
-msgid "Token Payment"
-msgstr "Token-maksu"
-
-msgid "Invoice Awaiting Approval"
-msgstr "Lasku odottaa hyväksyntää"
-
-msgid "Character Option Full"
-msgstr "Hahmovalinnat – Täydellinen"
-
-msgid "Help Question"
-msgstr "Apua - Kysymys"
-
-msgid "Password Reminder"
-msgstr "Salasanan muistutus"
-
-msgid "Refund Request"
-msgstr "Palautuspyyntö"
-
-msgid "Invoice Approval (Executive)"
-msgstr "Laskujen hyväksyntä (johto)"
-
-msgid "1 - OPEN"
-msgstr "1 – AUKI"
-
-msgid "2 - WORKING"
-msgstr "2 – TYÖSKENTELY"
-
-msgid "3 - CLOSED"
-msgstr "3 – SULJETTU"
-
-msgid "1 - RED"
-msgstr "1 – PUNAINEN"
-
-msgid "2 - ORANGE"
-msgstr "2 – ORANSSI"
-
-msgid "3 - YELLOW"
-msgstr "3 – KELTAINEN"
-
-msgid "4 - GREEN"
-msgstr "4 – VIHREÄ"
-
-msgctxt "payment status"
-msgid "Checked"
-msgstr "Valittu"
