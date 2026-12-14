@@ -554,6 +554,7 @@
       <p>Also in <a href="/redirect/event/manage/event/" target="_blank" rel="noopener"><strong>Event &gt; Event</strong></a> you can set the total number of waiting list spots in the <strong>Maximum waiting list</strong> field.</p>
 
       <p>When the number of registrations is below the <strong>Maximum participants</strong>, the <em>Waiting ticket</em> is not shown. Once the maximum is reached, all ticket types are disabled except for the <em>Waiting tickets</em>. When Waiting registrations also reach the <strong>Maximum Waiting List</strong>, registrations are closed.</p>
+      <p>Participants on the waiting list are not asked the registration questions. With the <strong>Ticket Selection</strong> feature of the registration form, they are asked only the questions linked to a <em>Waiting</em> ticket.</p>
       <hr>
       <p>Note: If both <strong>Reserve</strong> and <strong>Waiting</strong> tickets are activated, the order is as follows:</p>
       <p><em>Up to the Maximum participants:</em> all tickets are available, except Reserve and Waiting.<br><em>Between Participants and Reserve limits:</em> only Reserve tickets are available.<br><em>Between Reserve and Waiting limits:</em> only Waiting tickets are available.</p>
@@ -638,7 +639,7 @@
       <li><strong>Allowed:</strong> When enabled, each registration question gets a field where you choose which staff members can see the participants' answers to it.</li>
       <li><strong>Hide Not Available:</strong> By default, options that have reached their selection limit appear disabled. If this option is enabled, they are hidden entirely.</li>
       <li><strong>Faction Selection:</strong> Adds a "Factions" field to each registration question. If filled, the question is shown only to participants assigned a character from one of the selected factions.</li>
-      <li><strong>Ticket Selection:</strong> Adds a "Tickets" field to each registration question. If filled, the question is shown only to participants who selected one of the specified ticket types.</li>
+      <li><strong>Ticket Selection:</strong> Adds a "Tickets" field to each registration question. If filled, the question is shown only to participants who selected one of the specified ticket types. Participants on the waiting list see only the questions with a <em>Waiting</em> ticket in this field.</li>
       <li><strong>Age Selection:</strong> Adds a "Minimum Age" field to each registration question. If set, the question is shown only to participants who meet or exceed the specified age.</li>
       <li><strong>Disable cancellation</strong>: If enabled, participants cannot directly cancel their own registration; if they press than button, a request will instead be sent to the organizers, that can manually cancel it.</li>
       <li><strong>Approval process:</strong> see next paragraph.</li>

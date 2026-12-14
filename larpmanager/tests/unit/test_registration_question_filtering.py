@@ -25,8 +25,10 @@ import uuid
 import pytest
 
 from larpmanager.cache.question import get_cached_registration_questions, skip_registration_question
+from larpmanager.forms.base import get_question_key
 from larpmanager.forms.registration import RegistrationForm
 from larpmanager.models.form import QuestionStatus
+from larpmanager.models.registration import TicketTier
 from larpmanager.models.writing import Faction
 from larpmanager.tests.unit.base import BaseTestCase
 
@@ -187,6 +189,47 @@ class TestRegistrationQuestionTicketFiltering(BaseTestCase):
         field_name = f"que_{question.uuid}_tr"
         if field_name in form.fields:
             self.assertFalse(form.fields[field_name].required)
+
+
+class TestRegistrationQuestionWaitingTicket(BaseTestCase):
+    """Test cases for registration questions shown on a waiting ticket"""
+
+    def _waiting_form(self, features: list) -> tuple:
+        event = self.get_event()
+        run = self.get_run()
+        member = self.get_member()
+        waiting = self.ticket(event=event, name="Waitlist", tier=TicketTier.WAITING, number=1)
+        standard = self.ticket(event=event, name="Standard", number=2)
+
+        waiting_question = self.question(event=event, name="waiting_question", order=1)
+        waiting_question.tickets.add(waiting)
+        standard_question = self.question(event=event, name="standard_question", order=2)
+        standard_question.tickets.add(standard)
+        unmapped_question = self.question(event=event, name="unmapped_question", order=3)
+
+        registration = self.create_registration(member=member, run=run, ticket=waiting)
+        context = {"event": event, "run": run, "member": member, "currency_symbol": "$", "features": features}
+        form = RegistrationForm(context=context, instance=registration)
+        question_ids = {question["id"] for question in form.questions}
+        return form, question_ids, waiting_question, standard_question, unmapped_question
+
+    def test_waiting_ticket_shows_only_questions_mapped_to_waiting_ticket(self) -> None:
+        """Test waiting registration sees questions mapped to a waiting ticket, not the others"""
+        form, question_ids, waiting_question, standard_question, unmapped_question = self._waiting_form(
+            ["reg_que_tickets"]
+        )
+
+        self.assertIn(waiting_question.id, question_ids)
+        self.assertNotIn(standard_question.id, question_ids)
+        self.assertNotIn(unmapped_question.id, question_ids)
+        waiting_key = get_question_key(get_question(form.questions, waiting_question.id))
+        self.assertIn(waiting_key, form.fields)
+
+    def test_waiting_ticket_shows_no_questions_without_ticket_mapping(self) -> None:
+        """Test waiting registration sees no question when reg_que_tickets is disabled"""
+        form, question_ids, *_unused = self._waiting_form([])
+
+        self.assertEqual(question_ids, set())
 
 
 class TestRegistrationQuestionFactionFiltering(BaseTestCase):
