@@ -335,7 +335,7 @@ SECURE_CSP = {
 }
 
 # Stricter policy only reported, never enforced: inline scripts need the request nonce
-# and eval is forbidden. Violations are collected by /csp-report/ and mailed daily.
+# and eval is forbidden. Violations are collected by /csp-report/ and mailed weekly.
 SECURE_CSP_REPORT_ONLY = {
     **SECURE_CSP,
     'script-src': [

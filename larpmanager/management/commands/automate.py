@@ -180,8 +180,9 @@ class Command(BaseCommand):
         # Warn admins when SES bounce or complaint rates approach AWS thresholds
         self.check_email_reputation()
 
-        # Send admins the Content-Security-Policy violations collected since yesterday
-        send_csp_digest()
+        # Send admins weekly the Content-Security-Policy violations collected since the last digest
+        if timezone.now().weekday() == 0:
+            send_csp_digest()
 
         # Persist to the database the sidebar usage collected in cache
         flush_sidebar_usage()

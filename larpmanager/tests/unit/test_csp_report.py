@@ -18,7 +18,7 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 
-"""Unit tests for the CSP violation report endpoint and the daily digest."""
+"""Unit tests for the CSP violation report endpoint and the weekly digest."""
 
 import json
 import re
@@ -89,6 +89,21 @@ class TestCspAggregation(BaseTestCase):
         assert not record_csp_report(build_report(**{"source-file": "sandbox eval code"}))
         assert not record_csp_report(build_report(**{"blocked-uri": "https://connect.facebook.net/en_US/pcm.js"}))
         assert not record_csp_report(
+            build_report(**{"blocked-uri": "https://connect.facebook.net/en_US/iab.autofill.enhanced.js"})
+        )
+        assert not record_csp_report(
+            build_report(**{"document-uri": "https://test.larpmanager.com/robots.txt", "source-file": ""})
+        )
+        assert not record_csp_report(
+            build_report(
+                **{
+                    "document-uri": "https://test.larpmanager.com/robots.txt",
+                    "source-file": "https://test.larpmanager.com/robots.txt",
+                    "line-number": 1,
+                }
+            )
+        )
+        assert not record_csp_report(
             build_report(**{"effective-directive": "font-src", "blocked-uri": "https://cdn.scite.ai/assets/a.woff2"})
         )
         assert not record_csp_report(build_report(**{"effective-directive": "frame-ancestors"}))
@@ -113,6 +128,9 @@ class TestCspAggregation(BaseTestCase):
         assert not record_csp_report(build_report(**{"source-file": "", "line-number": 5}))
         assert not record_csp_report(build_report(**{"blocked-uri": "eval", "source-file": "", "line-number": 4}))
         assert not record_csp_report(build_report(**{"effective-directive": "frame-src", "blocked-uri": ""}))
+        assert not record_csp_report(
+            build_report(**{"effective-directive": "script-src", "blocked-uri": "", "source-file": ""})
+        )
 
         # Page code and blocked external resources are still reported
         assert record_csp_report(build_report(**{"blocked-uri": "eval"}))
