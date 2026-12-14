@@ -3,6 +3,7 @@
 import django.db.models.deletion
 import django.utils.timezone
 import model_clone.mixin
+import larpmanager.models.member
 from django.db import migrations, models
 
 
@@ -36,5 +37,10 @@ class Migration(migrations.Migration):
                 'constraints': [models.UniqueConstraint(condition=models.Q(('deleted', None)), fields=('association', 'kind', 'object_id'), name='unique_easyverein_link_object')],
             },
             bases=(model_clone.mixin.CloneMixin, models.Model),
+        ),
+        migrations.AlterField(
+            model_name='member',
+            name='language',
+            field=models.CharField(choices=[('en', 'English'), ('it', 'Italiano'), ('es', 'Español'), ('de', 'Deutsch'), ('fr', 'Français'), ('cs', 'Čeština'), ('pl', 'Polski'), ('nl', 'Nederlands'), ('nb', 'Norsk'), ('sv', 'Svenska'), ('fi', 'suomi'), ('pt', 'Português'), ('el', 'Ελληνικά'), ('da', 'Dansk')], default=larpmanager.models.member.default_member_language, help_text='Preferred navigation language', max_length=3, null=True, verbose_name='Navigation language'),
         ),
     ]

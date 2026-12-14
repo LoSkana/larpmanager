@@ -137,7 +137,7 @@ NATIONALITY_ADJECTIVES = {
 }
 
 EASYVEREIN_MEMBER_QUERY = (
-    "{id,resignationDate,_profilePicture,memberGroups{memberGroup{name}},"
+    "{id,joinDate,resignationDate,_profilePicture,memberGroups{start,end,memberGroup{name}},"
     "contactDetails{firstName,familyName,dateOfBirth,street,zip,city,state,country,mobilePhone,privatePhone}}"
 )
 
@@ -159,21 +159,66 @@ def get_easyverein_claims(extra_data: dict) -> dict:
     return merged
 
 
-def _group_names(value: Any) -> list[str]:
-    """Extract group names from a claim or API value (names, objects or group assignments)."""
-    names: list[str] = []
+# Profile values that the API provides with their dates, while the login claims do not
+EASYVEREIN_DATED_FIELDS = ("groups", "group_assignments", "join_date", "resignation_date", "resigned")
+
+
+def _iso_date(value: Any) -> str:
+    """Return a date as ISO string, or an empty string."""
+    parsed = _parse_date(value)
+    return parsed.isoformat() if parsed else ""
+
+
+def _is_current_period(start: Any, end: Any, today: date | None = None) -> bool:
+    """Return whether a period is valid today: start empty or not after today, end empty or after today."""
+    today = today or timezone.localdate()
+    start_date = _parse_date(start)
+    end_date = _parse_date(end)
+    return (start_date is None or start_date <= today) and (end_date is None or end_date > today)
+
+
+def _group_assignments(value: Any) -> list[dict]:
+    """Extract the group assignments (name, start, end) from a claim or API value.
+
+    Accepts names, group objects and group assignments. Plain names (as in the login
+    claims) carry no dates and count as valid at any time. A member may hold several
+    assignments of the same group (e.g. an ended and a new one), so all are kept.
+    """
+    found: list[dict] = []
     if isinstance(value, str):
         if value.strip():
-            names.append(value.strip())
+            found.append({"name": value.strip(), "start": "", "end": ""})
     elif isinstance(value, dict):
+        dates = {"start": _iso_date(value.get("start")), "end": _iso_date(value.get("end"))}
         if isinstance(value.get("memberGroup"), dict):
-            names.extend(_group_names(value["memberGroup"]))
+            found.extend({**assignment, **dates} for assignment in _group_assignments(value["memberGroup"]))
         elif value.get("name"):
-            names.append(str(value["name"]).strip())
+            found.append({"name": str(value["name"]).strip(), **dates})
     elif isinstance(value, list):
         for entry in value:
-            names.extend(_group_names(entry))
-    return sorted(set(names))
+            found.extend(_group_assignments(entry))
+    unique = {(item["name"], item["start"], item["end"]): item for item in found}
+    return [unique[key] for key in sorted(unique)]
+
+
+def _current_group_names(assignments: list) -> list[str]:
+    """Return the names of the group assignments valid today (legacy entries are plain names)."""
+    names = set()
+    for assignment in assignments:
+        if isinstance(assignment, str):
+            names.add(assignment)
+        elif (
+            isinstance(assignment, dict)
+            and assignment.get("name")
+            and _is_current_period(assignment.get("start"), assignment.get("end"))
+        ):
+            names.add(str(assignment["name"]))
+    return sorted(names)
+
+
+def _group_names(value: Any) -> list[str]:
+    """Extract the names of the groups valid today from a claim or API value."""
+    return _current_group_names(_group_assignments(value))
 
 
 @cache
@@ -344,6 +389,9 @@ def profile_from_claims(claims: dict) -> dict:
         "residence_address": build_residence_address(myself),
         "phone_contact": _phone_number(myself.get("mobile_phone"), myself.get("private_phone")),
         "groups": _group_names(myself.get("member_groups") or claims.get("groups")),
+        "group_assignments": _group_assignments(myself.get("member_groups") or claims.get("groups")),
+        "join_date": _iso_date(myself.get("join_date")),
+        "resignation_date": _iso_date(myself.get("resignation_date")),
         "resigned": _is_resigned(myself.get("resignation_date")),
         "picture": myself.get("profile_picture") or "",
     }
@@ -362,6 +410,9 @@ def profile_from_api(data: dict) -> dict:
         "residence_address": build_residence_address(contact),
         "phone_contact": _phone_number(contact.get("mobilePhone"), contact.get("privatePhone")),
         "groups": _group_names(data.get("memberGroups")),
+        "group_assignments": _group_assignments(data.get("memberGroups")),
+        "join_date": _iso_date(data.get("joinDate")),
+        "resignation_date": _iso_date(data.get("resignationDate")),
         "resigned": _is_resigned(data.get("resignationDate")),
         "picture": data.get("_profilePicture") or "",
     }
@@ -390,7 +441,11 @@ def apply_easyverein_profile(member: Member, profile: dict) -> None:
         save_single_config(member, "easyverein_member_id", profile["member_id"])
     if profile.get("contact_id"):
         save_single_config(member, "easyverein_contact_id", profile["contact_id"])
-    save_single_config(member, "easyverein_groups", json.dumps(profile.get("groups", [])))
+    # Groups and membership are stored with their dates and checked against the current day when used,
+    # so that assignments starting or ending later take effect without a new sync
+    save_single_config(member, "easyverein_groups", json.dumps(profile.get("group_assignments", [])))
+    save_single_config(member, "easyverein_join_date", profile.get("join_date") or "")
+    save_single_config(member, "easyverein_resignation_date", profile.get("resignation_date") or "")
     save_single_config(member, "easyverein_resigned", str(bool(profile.get("resigned"))))
 
 
@@ -405,13 +460,29 @@ def is_easyverein_linked(member_id: int) -> bool:
 
 
 def get_easyverein_groups(member_id: int) -> list[str]:
-    """Return the EasyVerein group names of a linked member."""
+    """Return the EasyVerein group names of a linked member valid today.
+
+    An assignment counts from its start date (included) until its end date (excluded).
+    """
     raw = get_member_config(member_id, "easyverein_groups")
     try:
         groups = json.loads(raw) if raw else []
     except (TypeError, ValueError):
         return []
-    return groups if isinstance(groups, list) else []
+    return _current_group_names(groups) if isinstance(groups, list) else []
+
+
+def is_easyverein_active_member(member_id: int) -> bool:
+    """Return whether a linked member is a member of the club today.
+
+    The join date must be reached and the resignation date (if any) still ahead.
+    """
+    if not is_easyverein_linked(member_id) or get_member_config(member_id, "easyverein_resigned"):
+        return False
+    return _is_current_period(
+        get_member_config(member_id, "easyverein_join_date"),
+        get_member_config(member_id, "easyverein_resignation_date"),
+    )
 
 
 def _configured_groups(association_id: int, config_name: str) -> set[str]:
@@ -423,9 +494,9 @@ def _configured_groups(association_id: int, config_name: str) -> set[str]:
 def is_easyverein_association_member(member_id: int, association_id: int) -> bool:
     """Return whether the member is an active member of the association in EasyVerein.
 
-    Without configured member groups, every linked and not resigned member counts.
+    Without configured member groups, every active member counts.
     """
-    if not is_easyverein_linked(member_id) or get_member_config(member_id, "easyverein_resigned"):
+    if not is_easyverein_active_member(member_id):
         return False
     required = _configured_groups(association_id, "easyverein_member_groups")
     if not required:
@@ -435,7 +506,7 @@ def is_easyverein_association_member(member_id: int, association_id: int) -> boo
 
 def is_easyverein_department_member(member_id: int, association_id: int) -> bool:
     """Return whether the member belongs to one of the department groups of the organization."""
-    if not is_easyverein_linked(member_id) or get_member_config(member_id, "easyverein_resigned"):
+    if not is_easyverein_active_member(member_id):
         return False
     required = _configured_groups(association_id, "easyverein_department_groups")
     return bool(required & {name.lower() for name in get_easyverein_groups(member_id)})
@@ -485,13 +556,33 @@ def sync_member_from_login(member: Member, extra_data: dict) -> None:
     if not profile["member_id"]:
         logger.warning("EasyVerein login of member %s without member id claim", member.id)
         return
+    client = get_sync_client()
+    # The login claims list the group names without start and end dates: take groups and
+    # membership dates from the API when available
+    api_data = fetch_easyverein_member(client, profile["member_id"])
+    if api_data:
+        api_profile = profile_from_api(api_data)
+        for field in EASYVEREIN_DATED_FIELDS:
+            profile[field] = api_profile[field]
     apply_easyverein_profile(member, profile)
-    download_easyverein_picture(member, profile.get("picture", ""), get_sync_client())
+    download_easyverein_picture(member, profile.get("picture", ""), client)
 
     # Invoices that could not be issued before (e.g. EasyVerein unreachable) are retried at login
     from larpmanager.utils.services.easyverein_invoice import sync_member_missing_invoices  # noqa: PLC0415  # circular
 
     sync_member_missing_invoices(member.id)
+
+
+def fetch_easyverein_member(client: EasyvereinClient | None, easyverein_id: str) -> dict | None:
+    """Return a member from the EasyVerein API, or None if not available."""
+    if client is None or not easyverein_id:
+        return None
+    try:
+        data = client.get(f"member/{easyverein_id}/", {"query": EASYVEREIN_MEMBER_QUERY})
+    except EasyvereinError as err:
+        logger.warning("Cannot load EasyVerein member %s: %s", easyverein_id, err)
+        return None
+    return data if isinstance(data, dict) else None
 
 
 def get_sync_client() -> EasyvereinClient | None:
