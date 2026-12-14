@@ -602,6 +602,9 @@ msgstr "Tellinger"
 msgid "Create"
 msgstr "Opprett"
 
+msgid "Credit"
+msgstr "Kreditter"
+
 msgid "Delete"
 msgstr "Slett"
 
@@ -842,6 +845,9 @@ msgstr "Stemmegivning"
 msgid "member"
 msgstr "medlem"
 
+msgid "1 - RED"
+msgstr "1 – RØDT"
+
 msgid "Ability"
 msgstr "Evne"
 
@@ -886,6 +892,10 @@ msgstr "Casting"
 
 msgid "Checked"
 msgstr "Avkrysset"
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Kontrollert"
 
 msgid "Closing"
 msgstr "Stengning"
@@ -1190,6 +1200,9 @@ msgstr "Skriving"
 
 msgid "Zoom in"
 msgstr "Zoom inn"
+
+msgid "1 - OPEN"
+msgstr "1 – ÅPEN"
 
 msgid "Accepted"
 msgstr "Akseptert"
@@ -1539,6 +1552,9 @@ msgstr "Verksted"
 msgid "Zoom out"
 msgstr "Zoom ut"
 
+msgid "donation"
+msgstr "donasjon"
+
 msgid "download"
 msgstr "last ned"
 
@@ -1553,6 +1569,9 @@ msgstr "betalinger"
 
 msgid "--- Empty"
 msgstr "--- Tom"
+
+msgid "4 - GREEN"
+msgstr "4 – GRØNT"
 
 msgid "Abilities"
 msgstr "Evner"
@@ -1595,6 +1614,9 @@ msgstr "Ferdigstilt"
 
 msgid "Concluded"
 msgstr "Avsluttet"
+
+msgid "Confirmed"
+msgstr "Bekreftet"
 
 msgid "Container"
 msgstr "Container"
@@ -1857,8 +1879,17 @@ msgstr "donasjoner"
 msgid "1st choice"
 msgstr "Førstevalg"
 
+msgid "2 - ORANGE"
+msgstr "2 – ORANSJE"
+
 msgid "2nd choice"
 msgstr "2. valg"
+
+msgid "3 - CLOSED"
+msgstr "3 – STENGT"
+
+msgid "3 - YELLOW"
+msgstr "3 – GUL"
 
 msgid "3rd choice"
 msgstr "3. valg"
@@ -2064,6 +2095,9 @@ msgstr "Ingen fraksjon"
 msgid "No results"
 msgstr "Ingen resultater"
 
+msgid "Non active"
+msgstr "Ikke aktiv"
+
 msgid "Organizers"
 msgstr "Arrangører"
 
@@ -2229,8 +2263,17 @@ msgstr "kronologi"
 msgid "click here"
 msgstr "klikk her"
 
+msgid "collection"
+msgstr "innsamling"
+
+msgid "membership"
+msgstr "medlemskap"
+
 msgid "reply here"
 msgstr "svar her"
+
+msgid "2 - WORKING"
+msgstr "2 - PÅGÅR"
 
 msgid "Access Link"
 msgstr "Tilgangslenke"
@@ -2833,6 +2876,9 @@ msgstr "Vi er på vei"
 msgid "Wrong length"
 msgstr "Feil lengde"
 
+msgid "registration"
+msgstr "registrering"
+
 #, python-format
 msgid " for %(user)s"
 msgstr " for %(user)s"
@@ -2956,6 +3002,9 @@ msgstr "Skjemaavsnitt"
 msgid "Free donation"
 msgstr "Frivillig donasjon"
 
+msgid "Help Question"
+msgstr "Spørsmål om hjelp"
+
 msgid "High contrast"
 msgstr "Høy kontrast"
 
@@ -2994,6 +3043,9 @@ msgstr "Melding sendt!"
 
 msgid "Minimum votes"
 msgstr "Minimum antall stemmer"
+
+msgid "Money Payment"
+msgstr "Pengebetaling"
 
 msgid "Name of quest"
 msgstr "Navn på Quest"
@@ -3112,6 +3164,9 @@ msgstr "Billett valgt"
 msgid "Tickets sold:"
 msgstr "Solgte billetter:"
 
+msgid "Token Payment"
+msgstr "Betaling med token"
+
 msgid "Token balance"
 msgstr "Tokensaldo"
 
@@ -3201,6 +3256,9 @@ msgstr "Innsamling til"
 
 msgid "Communications"
 msgstr "Kommunikasjon"
+
+msgid "Credit Payment"
+msgstr "Betaling med kreditter"
 
 msgid "Credit balance"
 msgstr "Kredittsaldo"
@@ -3351,6 +3409,9 @@ msgstr "Fremdriftstrinn"
 
 msgid "Prologue types"
 msgstr "Prologtyper"
+
+msgid "Refund Request"
+msgstr "Forespørsel om refusjon"
 
 msgid "Remove consent"
 msgstr "Fjern samtykke"
@@ -3898,6 +3959,9 @@ msgstr "Manglende spørsmål"
 msgid "Multiple systems"
 msgstr "Flere systemer"
 
+msgid "New Registration"
+msgstr "Ny registrering"
+
 msgid "Number not found"
 msgstr "Nummer ikke funnet"
 
@@ -4242,6 +4306,9 @@ msgstr "Engangsinnhold"
 msgid "Organization name"
 msgstr "Organisasjonens navn"
 
+msgid "Password Reminder"
+msgstr "Påminnelse om passord"
+
 msgid "Pay what you want"
 msgstr "Betal det du vil"
 
@@ -4507,6 +4574,9 @@ msgstr "Navn på arrangementsområdet"
 
 msgid "Name of quest type"
 msgstr "Navn på Quest-type"
+
+msgid "New Signup Request"
+msgstr "Forespørsel om ny registrering"
 
 msgid "New refund request"
 msgstr "Ny forespørsel om refusjon"
@@ -5046,6 +5116,9 @@ msgstr "Kasserere."
 msgid "Type to search users"
 msgstr "Skriv for å søke etter brukere"
 
+msgid "Updated Registration"
+msgstr "Oppdatert registrering"
+
 msgid "Warehouse containers"
 msgstr "Lagercontainere"
 
@@ -5087,6 +5160,9 @@ msgstr "Bytt karakteren din"
 
 msgid "Character Inventories"
 msgstr "Karakterinventarer"
+
+msgid "Character Option Full"
+msgstr "Karaktervalg fullt"
 
 msgid "Character not visible"
 msgstr "Karakter ikke synlig"
@@ -5293,6 +5369,9 @@ msgstr "Kommet trygt frem"
 
 msgid "Browse upcoming events"
 msgstr "Se kommende arrangementer"
+
+msgid "Cancelled Registration"
+msgstr "Avmelding"
 
 msgid "Change your character!"
 msgstr "Bytt karakteren din!"
@@ -5843,6 +5922,9 @@ msgstr "Innledende erfaringspoeng"
 msgid "Invalid version selected."
 msgstr "Ugyldig versjon valgt."
 
+msgid "Invoice Awaiting Approval"
+msgstr "Faktura som venter på godkjenning"
+
 msgid "Manage experience systems"
 msgstr "Administrer erfaringssystemer"
 
@@ -6283,6 +6365,9 @@ msgstr "Gå til organisasjonens dashbord"
 #, python-format
 msgid "Invitation sent to %(email)s"
 msgstr "Invitasjon sendt til %(email)s"
+
+msgid "Invoice Approval (Executive)"
+msgstr "Fakturagodkjenning (ledelse)"
 
 msgid "Manage modules for workshops"
 msgstr "Administrer moduler for workshoper"

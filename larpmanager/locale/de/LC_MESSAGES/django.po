@@ -602,6 +602,9 @@ msgstr "Zählungen"
 msgid "Create"
 msgstr "Erstellen"
 
+msgid "Credit"
+msgstr "Kredite"
+
 msgid "Delete"
 msgstr "Löschen"
 
@@ -842,6 +845,9 @@ msgstr "Abstimmung"
 msgid "member"
 msgstr "Mitglied"
 
+msgid "1 - RED"
+msgstr "1 - ROT"
+
 msgid "Ability"
 msgstr "Fähigkeit"
 
@@ -886,6 +892,10 @@ msgstr "Casting"
 
 msgid "Checked"
 msgstr "Angekreuzt"
+
+msgctxt "payment status"
+msgid "Checked"
+msgstr "Geprüft"
 
 msgid "Closing"
 msgstr "Schließung"
@@ -1190,6 +1200,9 @@ msgstr "Schreiben"
 
 msgid "Zoom in"
 msgstr "Vergrößern"
+
+msgid "1 - OPEN"
+msgstr "1 - OFFEN"
 
 msgid "Accepted"
 msgstr "Angenommen"
@@ -1539,6 +1552,9 @@ msgstr "Workshop"
 msgid "Zoom out"
 msgstr "Verkleinern"
 
+msgid "donation"
+msgstr "Spende"
+
 msgid "download"
 msgstr "herunterladen"
 
@@ -1553,6 +1569,9 @@ msgstr "Zahlungen"
 
 msgid "--- Empty"
 msgstr "--- Leer"
+
+msgid "4 - GREEN"
+msgstr "4 - GRÜN"
 
 msgid "Abilities"
 msgstr "Fähigkeiten"
@@ -1595,6 +1614,9 @@ msgstr "Abgeschlossen"
 
 msgid "Concluded"
 msgstr "Beendet"
+
+msgid "Confirmed"
+msgstr "Bestätigt"
 
 msgid "Container"
 msgstr "Container"
@@ -1857,8 +1879,17 @@ msgstr "Spenden"
 msgid "1st choice"
 msgstr "1. Wahl"
 
+msgid "2 - ORANGE"
+msgstr "2 - ORANGE"
+
 msgid "2nd choice"
 msgstr "zweite Wahl"
+
+msgid "3 - CLOSED"
+msgstr "3 - ERLEDIGT"
+
+msgid "3 - YELLOW"
+msgstr "3 - GELB"
 
 msgid "3rd choice"
 msgstr "3. Wahl"
@@ -2064,6 +2095,9 @@ msgstr "Keine Fraktion"
 msgid "No results"
 msgstr "Keine Ergebnisse"
 
+msgid "Non active"
+msgstr "Inaktiv"
+
 msgid "Organizers"
 msgstr "Veranstalter"
 
@@ -2229,8 +2263,17 @@ msgstr "Chronologie"
 msgid "click here"
 msgstr "hier klicken"
 
+msgid "collection"
+msgstr "Geldsammlung"
+
+msgid "membership"
+msgstr "Mitgliedschaft"
+
 msgid "reply here"
 msgstr "hier antworten"
+
+msgid "2 - WORKING"
+msgstr "2 - IN ARBEIT"
 
 msgid "Access Link"
 msgstr "Zugriffslink"
@@ -2833,6 +2876,9 @@ msgstr "Wir kommen"
 msgid "Wrong length"
 msgstr "Falsche Länge"
 
+msgid "registration"
+msgstr "Anmeldung"
+
 #, python-format
 msgid " for %(user)s"
 msgstr " für %(user)s"
@@ -2956,6 +3002,9 @@ msgstr "Formularabschnitte"
 msgid "Free donation"
 msgstr "Spende nach freiem Ermessen"
 
+msgid "Help Question"
+msgstr "Hilfe-Frage"
+
 msgid "High contrast"
 msgstr "Hoher Kontrast"
 
@@ -2994,6 +3043,9 @@ msgstr "Nachricht gesendet!"
 
 msgid "Minimum votes"
 msgstr "Mindeststimmen"
+
+msgid "Money Payment"
+msgstr "Geldzahlung"
 
 msgid "Name of quest"
 msgstr "Name der Quest"
@@ -3112,6 +3164,9 @@ msgstr "Ticket ausgewählt"
 msgid "Tickets sold:"
 msgstr "Verkaufte Tickets:"
 
+msgid "Token Payment"
+msgstr "Bezahlung mit Token"
+
 msgid "Token balance"
 msgstr "Token-Guthaben"
 
@@ -3201,6 +3256,9 @@ msgstr "Sammlung für"
 
 msgid "Communications"
 msgstr "Kommunikation"
+
+msgid "Credit Payment"
+msgstr "Zahlung mit Krediten"
 
 msgid "Credit balance"
 msgstr "Guthaben"
@@ -3351,6 +3409,9 @@ msgstr "Fortschrittsschritte"
 
 msgid "Prologue types"
 msgstr "Prologtypen"
+
+msgid "Refund Request"
+msgstr "Rückerstattungsantrag"
 
 msgid "Remove consent"
 msgstr "Zustimmung aufheben"
@@ -3898,6 +3959,9 @@ msgstr "Fehlende Frage"
 msgid "Multiple systems"
 msgstr "Mehrere Systeme"
 
+msgid "New Registration"
+msgstr "Neuanmeldung"
+
 msgid "Number not found"
 msgstr "Nummer nicht gefunden"
 
@@ -4242,6 +4306,9 @@ msgstr "Einmalige Inhalte"
 msgid "Organization name"
 msgstr "Name der Organisation"
 
+msgid "Password Reminder"
+msgstr "Passwort-Erinnerung"
+
 msgid "Pay what you want"
 msgstr "Zahl, was du willst"
 
@@ -4507,6 +4574,9 @@ msgstr "Name des Veranstaltungsbereichs"
 
 msgid "Name of quest type"
 msgstr "Name des Quest-Typs"
+
+msgid "New Signup Request"
+msgstr "Antrag auf Neuanmeldung"
 
 msgid "New refund request"
 msgstr "Neuer Erstattungsantrag"
@@ -5046,6 +5116,9 @@ msgstr "Kassenbeauftragte."
 msgid "Type to search users"
 msgstr "Tippe, um nach Nutzern zu suchen"
 
+msgid "Updated Registration"
+msgstr "Anmeldung geändert"
+
 msgid "Warehouse containers"
 msgstr "Lagercontainer"
 
@@ -5087,6 +5160,9 @@ msgstr "Ändere deinen Charakter"
 
 msgid "Character Inventories"
 msgstr "Charakter-Inventare"
+
+msgid "Character Option Full"
+msgstr "Charakter-Option ausgebucht"
 
 msgid "Character not visible"
 msgstr "Charakter nicht sichtbar"
@@ -5293,6 +5369,9 @@ msgstr "Sicher angekommen"
 
 msgid "Browse upcoming events"
 msgstr "Kommende Veranstaltungen ansehen"
+
+msgid "Cancelled Registration"
+msgstr "Anmeldung storniert"
 
 msgid "Change your character!"
 msgstr "Ändere deinen Charakter!"
@@ -5843,6 +5922,9 @@ msgstr "Erfahrungspunkte zu Beginn"
 msgid "Invalid version selected."
 msgstr "Ungültige Version ausgewählt."
 
+msgid "Invoice Awaiting Approval"
+msgstr "Rechnung wartet auf Genehmigung"
+
 msgid "Manage experience systems"
 msgstr "Verwalte Erfahrungssysteme"
 
@@ -6283,6 +6365,9 @@ msgstr "Zum Dashboard der Organisation gehen"
 #, python-format
 msgid "Invitation sent to %(email)s"
 msgstr "Einladung an %(email)s gesendet"
+
+msgid "Invoice Approval (Executive)"
+msgstr "Rechnungsfreigabe (Vorstand)"
 
 msgid "Manage modules for workshops"
 msgstr "Verwalte Module für Workshops"

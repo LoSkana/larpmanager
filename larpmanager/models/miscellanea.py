@@ -659,18 +659,18 @@ class ShuttleService(UuidMixin, BaseModel):
 class ProblemStatus(models.TextChoices):
     """Represents ProblemStatus model."""
 
-    OPEN = "o", "1 - OPEN"
-    WORKING = "w", "2 - WORKING"
-    CLOSED = "c", "3 - CLOSED"
+    OPEN = "o", _("1 - OPEN")
+    WORKING = "w", _("2 - WORKING")
+    CLOSED = "c", _("3 - CLOSED")
 
 
 class ProblemSeverity(models.TextChoices):
     """Represents ProblemSeverity model."""
 
-    RED = "r", "1 - RED"
-    ORANGE = "o", "2 - ORANGE"
-    YELLOW = "y", "3 - YELLOW"
-    GREEN = "g", "4 - GREEN"
+    RED = "r", _("1 - RED")
+    ORANGE = "o", _("2 - ORANGE")
+    YELLOW = "y", _("3 - YELLOW")
+    GREEN = "g", _("4 - GREEN")
 
 
 class Problem(UuidMixin, BaseModel):
