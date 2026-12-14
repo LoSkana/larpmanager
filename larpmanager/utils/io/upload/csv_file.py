@@ -28,7 +28,7 @@ import pandas as pd
 
 from larpmanager.utils.io.download import _get_column_names
 from larpmanager.utils.io.upload.constants import MAX_CSV_FILE_SIZE
-from larpmanager.utils.security import FileSecurityError, sanitize_dataframe, validate_file_size
+from larpmanager.utils.security import FileSecurityError, unescape_dataframe, validate_file_size
 
 logger = logging.getLogger(__name__)
 
@@ -101,8 +101,8 @@ def _read_uploaded_csv(uploaded_file: Any) -> pd.DataFrame | None:
             delimiter = _detect_delimiter(decoded_content)
             df = pd.read_csv(string_buffer, encoding=encoding, sep=delimiter, engine="python", dtype=str)
 
-            # Sanitize all values to prevent formula injection
-            return sanitize_dataframe(df)
+            # Remove the formula escape added by the exports, so cells are stored as typed
+            return unescape_dataframe(df)
 
         except Exception as parsing_error:  # noqa: BLE001 - Must try all encodings on any parsing error
             # Log error and continue to next encoding
