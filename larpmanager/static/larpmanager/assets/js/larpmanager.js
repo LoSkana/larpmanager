@@ -1446,18 +1446,36 @@ function data_tables() {
         if (is_reorder) {
             var reorderUrl = $table.data('reorder-url');
             var reorderModel = $table.data('reorder-model');
+            // One request in flight per table; drops made meanwhile only send the latest order
+            var reorderInFlight = false;
+            var reorderPending = null;
+            var sendReorder = function(uuids) {
+                reorderInFlight = true;
+                $.ajax({
+                    url: reorderUrl,
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({ model: reorderModel, uuids: uuids })
+                }).always(function() {
+                    reorderInFlight = false;
+                    if (reorderPending) {
+                        var next = reorderPending;
+                        reorderPending = null;
+                        sendReorder(next);
+                    }
+                });
+            };
             table.on('row-reorder', function() {
                 var uuids = [];
                 $table.find('tbody tr[id]').each(function() {
                     uuids.push($(this).attr('id'));
                 });
                 if (uuids.length && reorderUrl && reorderModel) {
-                    $.ajax({
-                        url: reorderUrl,
-                        type: 'POST',
-                        contentType: 'application/json',
-                        data: JSON.stringify({ model: reorderModel, uuids: uuids })
-                    });
+                    if (reorderInFlight) {
+                        reorderPending = uuids;
+                    } else {
+                        sendReorder(uuids);
+                    }
                 }
             });
         }

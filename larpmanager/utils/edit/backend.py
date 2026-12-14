@@ -26,6 +26,7 @@ from typing import TYPE_CHECKING, Any
 from django.conf import settings as conf_settings
 from django.contrib import messages
 from django.core.cache import cache
+from django.db import transaction
 from django.db.models import Max, Prefetch
 from django.http import Http404, HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import render
@@ -992,14 +993,21 @@ def backend_order(
 
 
 def backend_set_order(context: dict, model_class: type, uuids: list[str]) -> None:
-    """Bulk-set order field from a UUID list using index * 10 spacing."""
+    """Bulk-set order field from a UUID list using index * 10 spacing.
+
+    Rows are locked in primary key order so concurrent reorders of the same list
+    are serialized instead of deadlocking; only rows whose order changes are written.
+    """
     event = get_event_class_parent(context["event"].id, model_class, context=context)
-    objects = {str(obj.uuid): obj for obj in model_class.objects.filter(event=event, uuid__in=uuids)}
-    to_update = []
-    for i, uuid in enumerate(uuids):
-        obj = objects.get(uuid)
-        if obj:
-            obj.order = (i + 1) * 10
-            to_update.append(obj)
-    if to_update:
-        model_class.objects.bulk_update(to_update, ["order"])
+    with transaction.atomic():
+        locked = model_class.objects.select_for_update().filter(event=event, uuid__in=uuids).order_by("pk")
+        objects = {str(obj.uuid): obj for obj in locked}
+        to_update = []
+        for i, uuid in enumerate(uuids):
+            obj = objects.get(uuid)
+            new_order = (i + 1) * 10
+            if obj and obj.order != new_order:
+                obj.order = new_order
+                to_update.append(obj)
+        if to_update:
+            model_class.objects.bulk_update(to_update, ["order"])
