@@ -22,9 +22,9 @@
 
 from decimal import Decimal
 from typing import Any
-from unittest.mock import MagicMock, patch
+from unittest.mock import patch
 
-from larpmanager.accounting.invoice import invoice_received_money
+from larpmanager.accounting.invoice import get_gateway_invoice, invoice_received_money
 from larpmanager.accounting.payment import (
     get_payment_fee,
     round_up_to_two_decimals,
@@ -125,57 +125,74 @@ class TestPaymentFunctions(BaseTestCase):
 class TestInvoiceFunctions(BaseTestCase):
     """Test cases for invoice processing functions"""
 
-    @patch("larpmanager.accounting.invoice.PaymentInvoice.objects.get")
-    def test_invoice_received_money_basic(self, mock_get: Any) -> None:
+    def _saved_invoice(self, **kwargs: Any) -> Any:
+        invoice = self.payment_invoice(status=PaymentStatus.SUBMITTED, **kwargs)
+        invoice.save()
+        return invoice
+
+    def test_invoice_received_money_basic(self) -> None:
         """Test invoice_received_money processes payment"""
-        mock_invoice = MagicMock()
-        mock_invoice.status = PaymentStatus.SUBMITTED
-        mock_get.return_value = mock_invoice
+        invoice = self._saved_invoice()
 
-        result = invoice_received_money("TEST123", gross_amount=100.0, processing_fee=2.5)
+        result = invoice_received_money(invoice, gross_amount=100.0, processing_fee=2.5)
 
         self.assertTrue(result)
-        mock_invoice.save.assert_called_once()
-        self.assertEqual(mock_invoice.status, PaymentStatus.CHECKED)
-        self.assertEqual(mock_invoice.mc_gross, 100.0)
-        self.assertEqual(mock_invoice.mc_fee, 2.5)
+        invoice.refresh_from_db()
+        self.assertEqual(invoice.status, PaymentStatus.CHECKED)
+        self.assertEqual(invoice.mc_gross, Decimal("100.00"))
+        self.assertEqual(invoice.mc_fee, Decimal("2.50"))
 
-    @patch("larpmanager.accounting.invoice.PaymentInvoice.objects.get")
-    def test_invoice_received_money_with_txn_id(self, mock_get: Any) -> None:
+    def test_invoice_received_money_with_txn_id(self) -> None:
         """Test invoice_received_money with transaction ID"""
-        mock_invoice = MagicMock()
-        mock_invoice.status = PaymentStatus.SUBMITTED
-        mock_get.return_value = mock_invoice
+        invoice = self._saved_invoice()
 
-        result = invoice_received_money("TEST123", gross_amount=100.0, transaction_id="TXN789")
+        result = invoice_received_money(invoice, gross_amount=100.0, transaction_id="TXN789")
 
         self.assertTrue(result)
-        self.assertEqual(mock_invoice.txn_id, "TXN789")
+        invoice.refresh_from_db()
+        self.assertEqual(invoice.txn_id, "TXN789")
 
-    @patch("larpmanager.accounting.invoice.PaymentInvoice.objects.get")
-    def test_invoice_received_money_not_found(self, mock_get: Any) -> None:
-        """Test invoice_received_money when invoice not found"""
-        from django.core.exceptions import ObjectDoesNotExist
+    def test_invoice_received_money_missing_amount(self) -> None:
+        """Test invoice_received_money rejects a payment without amount"""
+        invoice = self._saved_invoice()
 
-        mock_get.side_effect = ObjectDoesNotExist()
+        result = invoice_received_money(invoice, gross_amount=None)
 
-        result = invoice_received_money("NOTFOUND")
+        self.assertIsNone(result)
+        invoice.refresh_from_db()
+        self.assertEqual(invoice.status, PaymentStatus.SUBMITTED)
 
-        self.assertFalse(result)
+    def test_invoice_received_money_insufficient_amount(self) -> None:
+        """Test invoice_received_money rejects an underpayment"""
+        invoice = self._saved_invoice()
 
-    @patch("larpmanager.accounting.invoice.PaymentInvoice.objects.get")
-    def test_invoice_received_money_already_confirmed(self, mock_get: Any) -> None:
+        result = invoice_received_money(invoice, gross_amount=10.0)
+
+        self.assertIsNone(result)
+        invoice.refresh_from_db()
+        self.assertEqual(invoice.status, PaymentStatus.SUBMITTED)
+
+    def test_invoice_received_money_already_confirmed(self) -> None:
         """Test invoice_received_money skips already confirmed"""
-        mock_invoice = MagicMock()
-        mock_invoice.status = PaymentStatus.CONFIRMED
-        mock_get.return_value = mock_invoice
+        invoice = self.payment_invoice(status=PaymentStatus.CONFIRMED)
+        invoice.save()
 
-        result = invoice_received_money("TEST123", gross_amount=100.0)
+        result = invoice_received_money(invoice, gross_amount=150.0)
 
-        # Should return True but not update
         self.assertTrue(result)
-        # Status should remain CONFIRMED
-        self.assertEqual(mock_invoice.status, PaymentStatus.CONFIRMED)
+        invoice.refresh_from_db()
+        self.assertEqual(invoice.status, PaymentStatus.CONFIRMED)
+        self.assertEqual(invoice.mc_gross, Decimal("100.00"))
+
+    def test_get_gateway_invoice_scoped(self) -> None:
+        """Test gateway invoice lookup is limited to the association and payment method"""
+        invoice = self._saved_invoice(method=self.payment_method(slug="sumup", name="SumUp"))
+        other_association = self.create_association(slug="other-assoc", name="Other")
+
+        self.assertEqual(get_gateway_invoice({"association_id": invoice.association_id}, "TEST123", "sumup"), invoice)
+        self.assertIsNone(get_gateway_invoice({"association_id": other_association.id}, "TEST123", "sumup"))
+        self.assertIsNone(get_gateway_invoice({"association_id": invoice.association_id}, "TEST123", "redsys"))
+        self.assertIsNone(get_gateway_invoice({"association_id": invoice.association_id}, "", "sumup"))
 
 
 class TestVATFunctions(BaseTestCase):
@@ -188,7 +205,11 @@ class TestVATFunctions(BaseTestCase):
         registration = self.create_registration(member=member)
 
         payment = AccountingItemPayment.objects.create(
-            member=member, association=association, registration=registration, pay=PaymentChoices.MONEY, value=Decimal("100.00")
+            member=member,
+            association=association,
+            registration=registration,
+            pay=PaymentChoices.MONEY,
+            value=Decimal("100.00"),
         )
 
         # calculate_payment_vat doesn't return a value, it updates DB
@@ -219,7 +240,11 @@ class TestVATFunctions(BaseTestCase):
         registration.save()
 
         payment = AccountingItemPayment.objects.create(
-            member=member, association=association, registration=registration, pay=PaymentChoices.MONEY, value=Decimal("100.00")
+            member=member,
+            association=association,
+            registration=registration,
+            pay=PaymentChoices.MONEY,
+            value=Decimal("100.00"),
         )
 
         # calculate_payment_vat doesn't return value, updates DB
@@ -239,7 +264,11 @@ class TestVATFunctions(BaseTestCase):
         registration = self.create_registration(member=member)
 
         payment = AccountingItemPayment.objects.create(
-            member=member, association=association, registration=registration, pay=PaymentChoices.MONEY, value=Decimal("100.00")
+            member=member,
+            association=association,
+            registration=registration,
+            pay=PaymentChoices.MONEY,
+            value=Decimal("100.00"),
         )
 
         # Pass the MODEL class, not the Choice
@@ -257,7 +286,11 @@ class TestVATFunctions(BaseTestCase):
 
         # Create earlier payment
         payment1 = AccountingItemPayment.objects.create(
-            member=member, association=association, registration=registration, pay=PaymentChoices.MONEY, value=Decimal("50.00")
+            member=member,
+            association=association,
+            registration=registration,
+            pay=PaymentChoices.MONEY,
+            value=Decimal("50.00"),
         )
 
         # Wait a moment to ensure different timestamps
@@ -267,7 +300,11 @@ class TestVATFunctions(BaseTestCase):
 
         # Create another payment
         payment2 = AccountingItemPayment.objects.create(
-            member=member, association=association, registration=registration, pay=PaymentChoices.MONEY, value=Decimal("30.00")
+            member=member,
+            association=association,
+            registration=registration,
+            pay=PaymentChoices.MONEY,
+            value=Decimal("30.00"),
         )
 
         result = get_previous_sum(payment2, AccountingItemPayment)
