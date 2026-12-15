@@ -17,7 +17,7 @@
             <hr />
         {% endif %}
         {% if custom_text %}
-            {{ custom_text | safe }}
+            {{ custom_text | sanitize_html }}
             <hr />
         {% endif %}
         <div class="centerized">
