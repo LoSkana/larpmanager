@@ -22,14 +22,27 @@ from __future__ import annotations
 import logging
 from typing import TYPE_CHECKING
 
+from larpmanager.cache.config import is_event_config_own_child
 from larpmanager.models.base import Feature
-from larpmanager.models.event import EventConfig
+from larpmanager.models.event import Event, EventConfig
 from larpmanager.models.form import WritingQuestionType
 
 if TYPE_CHECKING:
     from django.db.models import QuerySet
 
 logger = logging.getLogger(__name__)
+
+
+def features_event(event: Event) -> Event:
+    """Return the event holding the features: the campaign parent for a child event."""
+    return event.parent if event.parent_id else event
+
+
+def config_event(event: Event, name: str) -> Event:
+    """Return the event holding the config: the campaign parent for a child event, except own-child configs."""
+    if is_event_config_own_child(name):
+        return event
+    return features_event(event)
 
 
 def _get_feature_from_question_type(question_type: str) -> str | None:
@@ -99,8 +112,10 @@ def activate_features(context: dict, features_to_activate: set) -> None:
     if not features_to_activate:
         return
 
+    event = features_event(context["event"])
+
     # Get currently enabled features
-    enabled_features = set(context["event"].features.values_list("slug", flat=True))
+    enabled_features = set(event.features.values_list("slug", flat=True))
 
     # Find features that need to be activated
     features_to_add = features_to_activate - enabled_features
@@ -111,8 +126,11 @@ def activate_features(context: dict, features_to_activate: set) -> None:
 
         # Add features to the event
         for feature in features:
-            context["event"].features.add(feature)
-            logger.info("Auto-activated feature '%s' for event %s", feature.slug, context["event"])
+            event.features.add(feature)
+            logger.info("Auto-activated feature '%s' for event %s", feature.slug, event)
+
+        # Saving the event resets the caches derived from features and sets up the new features
+        event.save()
 
 
 def activate_configs(context: dict, configs_to_activate: set) -> None:
@@ -120,16 +138,9 @@ def activate_configs(context: dict, configs_to_activate: set) -> None:
     if not configs_to_activate:
         return
 
-    # Get currently enabled configs
-    enabled_configs = set(
-        EventConfig.objects.filter(event=context["event"], name__in=configs_to_activate).values_list("name", flat=True)
-    )
-
-    # Find configs that need to be activated
-    configs_to_add = configs_to_activate - enabled_configs
-
-    if configs_to_add:
-        # Create config entries with True value
-        for config_name in configs_to_add:
-            EventConfig.objects.create(event=context["event"], name=config_name, value="True")
-            logger.info("Auto-activated config '%s' for event %s", config_name, context["event"])
+    for config_name in configs_to_activate:
+        target = config_event(context["event"], config_name)
+        if EventConfig.objects.filter(event=target, name=config_name, deleted__isnull=True).exists():
+            continue
+        EventConfig.objects.create(event=target, name=config_name, value="True")
+        logger.info("Auto-activated config '%s' for event %s", config_name, target)
