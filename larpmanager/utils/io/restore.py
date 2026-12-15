@@ -76,6 +76,7 @@ from larpmanager.utils.io.upload import (
     tickets_load,
     writing_load,
 )
+from larpmanager.utils.io.upload.features import config_event, features_event
 
 logger = logging.getLogger(__name__)
 
@@ -179,7 +180,12 @@ def _preview_configuration(context: dict, df: pd.DataFrame) -> dict:
     if "source" not in df.columns:
         df["source"] = "event"
 
-    event_names = set(EventConfig.objects.filter(event=event, deleted__isnull=True).values_list("name", flat=True))
+    event_names = {
+        (config.event_id, config.name)
+        for config in EventConfig.objects.filter(
+            event_id__in={event.id, features_event(event).id}, deleted__isnull=True
+        ).only("event_id", "name")
+    }
     run_names = set(RunConfig.objects.filter(run=run, deleted__isnull=True).values_list("name", flat=True))
 
     creates, updates, skips = [], [], []
@@ -189,7 +195,8 @@ def _preview_configuration(context: dict, df: pd.DataFrame) -> dict:
         if not name:
             continue
         if source == "event":
-            (updates if name in event_names else creates).append(f"event / {name}")
+            exists = (config_event(event, name).id, name) in event_names
+            (updates if exists else creates).append(f"event / {name}")
         elif source == "run":
             (updates if name in run_names else creates).append(f"run / {name}")
         else:
@@ -203,7 +210,7 @@ def _preview_features(context: dict, df: pd.DataFrame) -> dict:
     if "source" not in df.columns:
         df["source"] = "event"
 
-    existing = set(event.features.values_list("slug", flat=True))
+    existing = set(features_event(event).features.values_list("slug", flat=True))
     known_slugs = set(Feature.objects.values_list("slug", flat=True))
 
     creates, updates, skips = [], [], []
@@ -508,13 +515,14 @@ def _exec_configuration(context: dict, df: pd.DataFrame) -> list[str]:
         if not name:
             continue
         if source == "event":
+            target = config_event(event, name)
             try:
-                cfg = EventConfig.objects.get(event=event, name=name, deleted__isnull=True)
+                cfg = EventConfig.objects.get(event=target, name=name, deleted__isnull=True)
                 cfg.value = value
                 cfg.save()
                 logs.append(f"OK - Updated event config: {name}")
             except EventConfig.DoesNotExist:
-                EventConfig.objects.create(event=event, name=name, value=value)
+                EventConfig.objects.create(event=target, name=name, value=value)
                 logs.append(f"OK - Created event config: {name}")
         elif source == "run":
             try:
@@ -531,11 +539,12 @@ def _exec_configuration(context: dict, df: pd.DataFrame) -> list[str]:
 
 
 def _exec_features(context: dict, df: pd.DataFrame) -> list[str]:
-    event = context["event"]
+    event = features_event(context["event"])
     if "source" not in df.columns:
         df["source"] = "event"
 
     existing = set(event.features.values_list("slug", flat=True))
+    added = False
     logs: list[str] = []
     for _idx, row in df.iterrows():
         source = str(row.get("source", "event")).strip()
@@ -551,9 +560,14 @@ def _exec_features(context: dict, df: pd.DataFrame) -> list[str]:
         try:
             feature = Feature.objects.get(slug=slug)
             event.features.add(feature)
+            added = True
             logs.append(f"OK - Added feature: {slug}")
         except Feature.DoesNotExist:
             logs.append(f"ERR - Feature not found in system: {slug}")
+
+    # Saving the event resets the caches derived from features and sets up the new features
+    if added:
+        event.save()
     return logs
 
 
