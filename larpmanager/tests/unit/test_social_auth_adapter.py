@@ -579,6 +579,18 @@ class TestAfterLogin:
         assert target.path == "/event/test/register/"
         assert parse_qs(target.query, keep_blank_values=True) == {"ticket": [""], "step": ["2"]}
 
+    @pytest.mark.parametrize("path", ["//evil.com/", "///evil.com/", "/\\evil.com/"])
+    def test_token_middleware_stays_on_site(self, path: str) -> None:
+        """A path shaped like a network location never redirects to another host."""
+        landing = RequestFactory().get("/", {"token": "x", "a": "1"}, HTTP_HOST="larpmanager.com")
+        landing.path = landing.path_info = path
+        response = TokenAuthMiddleware(lambda _request: HttpResponse())(landing)
+
+        target = urlparse(response.url)
+        assert not target.netloc
+        assert not response.url.startswith(("//", "/\\"))
+        assert parse_qs(target.query) == {"a": ["1"]}
+
     def test_anonymous_keeps_destination(self) -> None:
         """An anonymous hit is sent to login, coming back here afterwards."""
         request = self._request("/after_login/test-org/")

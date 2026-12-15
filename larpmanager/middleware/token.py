@@ -19,14 +19,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 import logging
 from collections.abc import Callable
-from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 
 from django.contrib.auth import get_user_model, login
 from django.core.cache import cache
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect
 
-from larpmanager.utils.auth.sso import session_token_key
+from larpmanager.utils.auth.sso import safe_local_url, session_token_key
 from larpmanager.utils.core.common import welcome_user
 from larpmanager.views.user.member import get_user_backend
 
@@ -87,14 +86,12 @@ class TokenAuthMiddleware:
                     request.path,
                 )
 
-            # Parse current URL to remove token parameter
-            parsed = urlparse(request.get_full_path())
-            query = parse_qs(parsed.query, keep_blank_values=True)
-
-            # Remove token from query parameters and rebuild URL
+            # Rebuild the URL from the local path only, so it can never point to another host
+            query = request.GET.copy()
             query.pop("token", None)
-            cleaned_query = urlencode(query, doseq=True)
-            clean_url = urlunparse(parsed._replace(query=cleaned_query))
+            clean_url = safe_local_url(request.path) or "/"
+            if query:
+                clean_url = f"{clean_url}?{query.urlencode()}"
 
             # Redirect to clean URL without token exposure
             return redirect(clean_url)
