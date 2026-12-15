@@ -30,7 +30,6 @@ from decimal import Decimal
 from io import StringIO
 from typing import TYPE_CHECKING
 
-from django.core.exceptions import ObjectDoesNotExist
 from django.db import transaction
 
 from larpmanager.models.accounting import PaymentInvoice, PaymentStatus
@@ -213,102 +212,97 @@ def invoice_verify(context: dict, csv_upload: InMemoryUploadedFile) -> int:
     return verified_payments_count
 
 
+def get_gateway_invoice(context: dict, invoice_code: str, method_slug: str) -> PaymentInvoice | None:
+    """Return the invoice with the code of the context association and payment method, or None."""
+    if not invoice_code:
+        return None
+    return PaymentInvoice.objects.filter(
+        cod=invoice_code,
+        association_id=context["association_id"],
+        method__slug=method_slug,
+    ).first()
+
+
 def invoice_received_money(
-    invoice_code: str,
-    gross_amount: float | Decimal | None = None,
+    invoice: PaymentInvoice,
+    gross_amount: float | Decimal | None,
     processing_fee: float | Decimal | None = None,
     transaction_id: str | None = None,
-    expected_amount: float | Decimal | None = None,
     payment_method: str | None = None,
 ) -> bool | None:
-    """Process received payment for a payment invoice.
-
-    Updates payment invoice status and financial details when money is received
-    from payment processors like PayPal or bank transfers.
+    """Mark an invoice as paid after checking the amount received from the payment processor.
 
     Args:
-        invoice_code: Invoice code to identify the payment
-        gross_amount: Optional gross amount received from payment processor
+        invoice: Invoice the payment refers to
+        gross_amount: Gross amount received, required: the payment is rejected without it
         processing_fee: Optional processing fee charged by payment processor
         transaction_id: Optional transaction ID from payment processor
-        expected_amount: Optional expected payment amount for verification
         payment_method: Optional payment method name for logging
 
     Returns:
-        True if payment was processed successfully, None if invalid invoice code
-        or verification fails
-
-    Raises:
-        No exceptions are raised - invalid invoices are handled gracefully
-        with admin notifications.
-
-    Side Effects:
-        - Updates invoice status to CHECKED
-        - Saves financial details (gross amount, fees, transaction ID)
-        - Sends admin notification for invalid payment codes or amount mismatches
+        True if the payment was registered (or already was), None if the amount is missing or too low
 
     """
-    # Attempt to retrieve the payment invoice by code
-    try:
-        invoice = PaymentInvoice.objects.get(cod=invoice_code)
-    except ObjectDoesNotExist:
-        # Notify administrators of invalid payment attempt
-        logger.exception("Invalid payment: Invoice not found: %s", invoice_code)
+    method_name = payment_method or invoice.method.slug
+    if gross_amount is None:
+        logger.error(
+            "Payment alert: Missing Amount - Invoice: %s, TxnID: %s, Method: %s",
+            invoice.cod,
+            transaction_id,
+            method_name,
+        )
         return None
 
-    # Verify payment amount if provided and expected amount is available
-    if gross_amount is not None and expected_amount is not None:
-        received_amount = Decimal(str(gross_amount)) if not isinstance(gross_amount, Decimal) else gross_amount
-        expected = Decimal(str(expected_amount)) if not isinstance(expected_amount, Decimal) else expected_amount
+    received_amount = gross_amount if isinstance(gross_amount, Decimal) else Decimal(str(gross_amount))
+    expected = invoice.mc_gross if isinstance(invoice.mc_gross, Decimal) else Decimal(str(invoice.mc_gross))
 
-        # Allow small rounding differences (1 cent tolerance)
-        amount_tolerance = Decimal("0.01")
+    # Allow small rounding differences (1 cent tolerance)
+    amount_tolerance = Decimal("0.01")
 
-        # Reject if received amount is less than expected (underpayment)
-        if received_amount < (expected - amount_tolerance):
-            method_name = payment_method or invoice.method.slug
-            logger.error(
-                "Payment alert: Insufficient Amount - Expected: %s, Received: %s, Invoice: %s, TxnID: %s, Method: %s, Association: %s",
-                expected,
-                received_amount,
-                invoice_code,
-                transaction_id,
-                method_name,
-                invoice.association.slug,
-            )
-            return None
+    # Reject if received amount is less than expected (underpayment)
+    if received_amount < (expected - amount_tolerance):
+        logger.error(
+            "Payment alert: Insufficient Amount - Expected: %s, Received: %s, Invoice: %s, TxnID: %s, Method: %s, Association: %s",
+            expected,
+            received_amount,
+            invoice.cod,
+            transaction_id,
+            method_name,
+            invoice.association_id,
+        )
+        return None
 
-        # Log warning for overpayment (but still accept)
-        if received_amount > (expected + amount_tolerance):
-            method_name = payment_method or invoice.method.slug
-            logger.warning(
-                "Payment overpayment detected. Expected: %s, Received: %s, Invoice: %s, Method: %s",
-                expected,
-                received_amount,
-                invoice_code,
-                method_name,
-            )
+    # Log warning for overpayment (but still accept)
+    if received_amount > (expected + amount_tolerance):
+        logger.warning(
+            "Payment overpayment detected. Expected: %s, Received: %s, Invoice: %s, Method: %s",
+            expected,
+            received_amount,
+            invoice.cod,
+            method_name,
+        )
 
-    # Process payment updates within atomic transaction
     with transaction.atomic():
-        # Update gross amount if provided
-        if gross_amount is not None:
-            invoice.mc_gross = Decimal(str(gross_amount)) if not isinstance(gross_amount, Decimal) else gross_amount
-
-        # Update processing fee if provided
-        if processing_fee is not None:
-            invoice.mc_fee = Decimal(str(processing_fee)) if not isinstance(processing_fee, Decimal) else processing_fee
-
-        # Update transaction ID if provided
-        if transaction_id:
-            invoice.txn_id = transaction_id
+        locked_invoice = PaymentInvoice.objects.select_for_update().get(pk=invoice.pk)
 
         # Skip processing if already checked or confirmed
-        if invoice.status in (PaymentStatus.CHECKED, PaymentStatus.CONFIRMED):
+        if locked_invoice.status in (PaymentStatus.CHECKED, PaymentStatus.CONFIRMED):
             return True
 
-        # Mark invoice as checked and save changes
-        invoice.status = PaymentStatus.CHECKED
-        invoice.save()
+        locked_invoice.mc_gross = received_amount
+        if processing_fee is not None:
+            locked_invoice.mc_fee = (
+                processing_fee if isinstance(processing_fee, Decimal) else Decimal(str(processing_fee))
+            )
+        if transaction_id:
+            locked_invoice.txn_id = transaction_id
 
+        locked_invoice.status = PaymentStatus.CHECKED
+        locked_invoice.save()
+
+    # Keep the caller instance in sync with the saved values
+    invoice.mc_gross = locked_invoice.mc_gross
+    invoice.mc_fee = locked_invoice.mc_fee
+    invoice.txn_id = locked_invoice.txn_id
+    invoice.status = locked_invoice.status
     return True

@@ -34,11 +34,10 @@ from typing import TYPE_CHECKING, Any, ClassVar
 
 from cryptography.hazmat.decrepit.ciphers.algorithms import TripleDES
 from cryptography.hazmat.primitives.ciphers import Cipher, modes
-from django.core.exceptions import ObjectDoesNotExist
 from django.urls import reverse
 
 from larpmanager.accounting.gateway import CURRENCY_TO_CENTS_MULTIPLIER
-from larpmanager.accounting.invoice import invoice_received_money
+from larpmanager.accounting.invoice import get_gateway_invoice, invoice_received_money
 from larpmanager.models.accounting import PaymentInvoice
 from larpmanager.models.association import Association
 from larpmanager.models.utils import generate_id
@@ -183,26 +182,21 @@ def redsys_webhook(request: HttpRequest) -> bool:
     # Process successful payment if signature validation passed
     if order_code:
         # Get invoice to verify amount
-        try:
-            invoice = PaymentInvoice.objects.get(cod=order_code)
-        except ObjectDoesNotExist:
-            logger.exception("Redsys webhook: Invoice not found: %s", order_code)
+        invoice = get_gateway_invoice(context, order_code, "redsys")
+        if not invoice:
+            logger.error("Redsys webhook: Invoice not found: %s", order_code)
             return False
 
         # Decode merchant parameters to get payment details
         try:
             payment_data = json.loads(base64.b64decode(merchant_parameters).decode())
             # Redsys amount is in cents
-            redsys_amount = Decimal(str(int(payment_data.get("Ds_Amount", 0)))) / Decimal(
-                str(CURRENCY_TO_CENTS_MULTIPLIER)
-            )
+            redsys_amount = Decimal(str(int(payment_data["Ds_Amount"]))) / Decimal(str(CURRENCY_TO_CENTS_MULTIPLIER))
         except (json.JSONDecodeError, ValueError, KeyError):
             logger.exception("Redsys webhook: Failed to parse payment amount from merchant parameters")
             redsys_amount = None
 
-        return invoice_received_money(
-            order_code, expected_amount=invoice.mc_gross, gross_amount=redsys_amount, payment_method="redsys"
-        )
+        return invoice_received_money(invoice, redsys_amount, payment_method="redsys")
 
     return False
 

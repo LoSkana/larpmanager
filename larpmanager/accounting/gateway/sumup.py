@@ -22,54 +22,32 @@
 
 from __future__ import annotations
 
-import hashlib
-import hmac
 import json
 import logging
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 import requests
-from django.core.exceptions import ObjectDoesNotExist
 from django.urls import reverse
 
 from larpmanager.accounting.gateway import GatewayError
-from larpmanager.accounting.invoice import invoice_received_money
-from larpmanager.models.accounting import PaymentInvoice
+from larpmanager.accounting.invoice import get_gateway_invoice, invoice_received_money
 from larpmanager.utils.core.base import get_context, update_payment_details
 from larpmanager.utils.larpmanager.tasks import notify_admins
 
 if TYPE_CHECKING:
     from django.http import HttpRequest
 
+    from larpmanager.models.accounting import PaymentInvoice
+
 logger = logging.getLogger(__name__)
 
 
-def get_sumup_form(
-    request: HttpRequest,
-    context: dict,
-    invoice: PaymentInvoice,
-    amount: Decimal,
-) -> None:
-    """Generate SumUp payment form for invoice processing.
-
-    Creates a SumUp checkout session by first authenticating with the SumUp API
-    to obtain an access token, then creating a checkout with the invoice details.
-    Updates the invoice code with the checkout ID for tracking purposes.
-
-    Args:
-        request: Django HTTP request object containing request metadata
-        context: Context dictionary containing SumUp payment configuration:
-            - sumup_client_id: SumUp API client ID
-            - sumup_client_secret: SumUp API client secret
-            - sumup_merchant_id: SumUp merchant identifier
-            - payment_currency: Currency code for the payment
-        invoice: Invoice instance to process payment for
-        amount: Payment amount to charge (will be converted to float)
+def _sumup_access_token(context: dict) -> str:
+    """Return an access token for the SumUp API with the association client credentials.
 
     Raises:
-        KeyError: If required configuration keys are missing from context
-        GatewayError: If SumUp cannot be reached or refuses the authentication or the checkout
+        GatewayError: If SumUp cannot be reached or refuses the authentication
 
     """
     # Authenticate with SumUp API to obtain access token
@@ -106,6 +84,62 @@ def get_sumup_form(
     except (json.JSONDecodeError, KeyError) as e:
         msg = f"Failed to parse SumUp authentication response: {e}\nResponse: {authentication_response.text}"
         raise GatewayError(msg) from e
+    return access_token
+
+
+def _fetch_sumup_checkout(context: dict, checkout_id: str) -> dict | None:
+    """Read the checkout from the SumUp API with the association credentials, or None if it cannot be read."""
+    try:
+        access_token = _sumup_access_token(context)
+        response = requests.get(
+            f"https://api.sumup.com/v0.1/checkouts/{checkout_id}",
+            headers={"Accept": "application/json", "Authorization": f"Bearer {access_token}"},
+            timeout=30,
+        )
+    except (GatewayError, KeyError, requests.RequestException):
+        logger.exception("SumUp webhook: cannot read checkout %s", checkout_id)
+        return None
+
+    expected_success_code = 200
+    if response.status_code != expected_success_code:
+        logger.error("SumUp webhook: checkout %s read failed with status %s", checkout_id, response.status_code)
+        return None
+
+    try:
+        return json.loads(response.text)
+    except json.JSONDecodeError:
+        logger.exception("SumUp webhook: invalid checkout response for %s", checkout_id)
+        return None
+
+
+def get_sumup_form(
+    request: HttpRequest,
+    context: dict,
+    invoice: PaymentInvoice,
+    amount: Decimal,
+) -> None:
+    """Generate SumUp payment form for invoice processing.
+
+    Creates a SumUp checkout session by first authenticating with the SumUp API
+    to obtain an access token, then creating a checkout with the invoice details.
+    Updates the invoice code with the checkout ID for tracking purposes.
+
+    Args:
+        request: Django HTTP request object containing request metadata
+        context: Context dictionary containing SumUp payment configuration:
+            - sumup_client_id: SumUp API client ID
+            - sumup_client_secret: SumUp API client secret
+            - sumup_merchant_id: SumUp merchant identifier
+            - payment_currency: Currency code for the payment
+        invoice: Invoice instance to process payment for
+        amount: Payment amount to charge (will be converted to float)
+
+    Raises:
+        KeyError: If required configuration keys are missing from context
+        GatewayError: If SumUp cannot be reached or refuses the authentication or the checkout
+
+    """
+    access_token = _sumup_access_token(context)
 
     # Prepare checkout creation request with invoice details
     checkout_url = "https://api.sumup.com/v0.1/checkouts"
@@ -162,84 +196,67 @@ def get_sumup_form(
     invoice.save()
 
 
-def _valid_sumup_signature(request: HttpRequest, webhook_secret: str) -> bool:
-    """Check the webhook HMAC-SHA256 signature header against the request body."""
-    signature_header = request.META.get("HTTP_X_SUMUP_SIGNATURE")
-    if not signature_header:
-        logger.error("SumUp webhook: Missing signature header")
-        return False
+def _sumup_checkout_amount(context: dict, checkout: dict, checkout_id: str) -> Decimal | None:
+    """Return the amount of a paid checkout of the association merchant, or None if it is not one."""
+    if checkout.get("id") != checkout_id or checkout.get("status") != "PAID":
+        logger.info("SumUp webhook: checkout %s not paid: %s", checkout_id, checkout.get("status"))
+        return None
 
-    expected_signature = hmac.new(webhook_secret.encode("utf-8"), request.body, hashlib.sha256).hexdigest()
-    if not hmac.compare_digest(signature_header, expected_signature):
-        logger.error("SumUp webhook: Invalid signature. Expected: %s, Got: %s", expected_signature, signature_header)
-        return False
+    if checkout.get("merchant_code") != context.get("sumup_merchant_id"):
+        logger.error("SumUp webhook: merchant mismatch for checkout %s", checkout_id)
+        return None
 
-    return True
+    expected_currency = context.get("payment_currency")
+    if expected_currency and checkout.get("currency") != expected_currency:
+        logger.error(
+            "SumUp webhook: Currency mismatch. Expected: %s, Got: %s, Invoice: %s",
+            expected_currency,
+            checkout.get("currency"),
+            checkout_id,
+        )
+        return None
+
+    amount = checkout.get("amount")
+    return Decimal(str(amount)) if amount is not None else None
 
 
 def sumup_webhook(request: HttpRequest) -> bool:
     """Handle SumUp webhook notifications for payment processing.
 
-    Processes incoming webhook requests from SumUp payment gateway,
-    validates the HMAC signature, payment status, and triggers invoice
-    payment processing for successful transactions.
+    The notification only carries the checkout id: status, merchant, currency and amount
+    are read from the SumUp API with the association credentials, so a forged payload
+    cannot mark an invoice as paid.
 
     Args:
         request: HTTP request object containing webhook payload from SumUp
 
     Returns:
-        bool: True if payment was processed successfully, False if payment
-              failed, signature invalid, or was not successful
+        bool: True if payment was processed successfully, False otherwise
 
     """
-    # Get context and payment configuration
     context = get_context(request)
     update_payment_details(context)
 
-    # Verify HMAC signature if configured
-    sumup_webhook_secret = context.get("sumup_webhook_secret")
-    if sumup_webhook_secret and not _valid_sumup_signature(request, sumup_webhook_secret):
-        return False
-
     # Parse the JSON payload from the webhook request body
     try:
-        webhook_payload = json.loads(request.body)
-        payment_status = webhook_payload["status"]
-        payment_id = webhook_payload["id"]
-    except (json.JSONDecodeError, KeyError) as e:
+        checkout_id = json.loads(request.body)["id"]
+    except (json.JSONDecodeError, KeyError, TypeError) as e:
         error_msg = f"Failed to parse SumUp webhook payload: {e}\nBody: {request.body}"
         logger.exception(error_msg)
         notify_admins("SumUp webhook JSON error", error_msg)
         return False
 
-    # Check if the payment status indicates failure or non-success
-    if payment_status != "SUCCESSFUL":
+    invoice = get_gateway_invoice(context, str(checkout_id), "sumup")
+    if not invoice:
+        logger.error("SumUp webhook: Invoice not found: %s", checkout_id)
         return False
 
-    # Get invoice to verify amount and currency
-    try:
-        invoice = PaymentInvoice.objects.get(cod=payment_id)
-    except ObjectDoesNotExist:
-        logger.exception("SumUp webhook: Invoice not found: %s", payment_id)
+    checkout = _fetch_sumup_checkout(context, invoice.cod)
+    if not checkout:
         return False
 
-    # Extract amount and currency from webhook payload
-    sumup_amount = webhook_payload.get("amount")
-    sumup_currency = webhook_payload.get("currency")
-
-    # Verify currency if available
-    expected_currency = context.get("payment_currency")
-    if expected_currency and sumup_currency and sumup_currency != expected_currency:
-        logger.error(
-            "SumUp webhook: Currency mismatch. Expected: %s, Got: %s, Invoice: %s",
-            expected_currency,
-            sumup_currency,
-            payment_id,
-        )
+    amount = _sumup_checkout_amount(context, checkout, invoice.cod)
+    if amount is None:
         return False
 
-    # Process the successful payment using the transaction ID
-    sumup_amount_decimal = Decimal(str(sumup_amount)) if sumup_amount is not None else None
-    return invoice_received_money(
-        payment_id, expected_amount=invoice.mc_gross, gross_amount=sumup_amount_decimal, payment_method="sumup"
-    )
+    return bool(invoice_received_money(invoice, amount, payment_method="sumup"))
