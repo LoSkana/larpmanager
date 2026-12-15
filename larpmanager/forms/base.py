@@ -66,10 +66,11 @@ from larpmanager.models.utils import (
     get_attr,
     get_option_form_text as util_get_option_form_text,
     strip_tags,
+    upload_storage_name,
 )
 from larpmanager.models.writing import Faction, get_event_class_parent, get_event_elements
+from larpmanager.utils.core.validators import upload_file_validator
 from larpmanager.utils.registrations.questions import sanitize_ranking
-from larpmanager.utils.security.file_validation import normalize_filename
 
 if TYPE_CHECKING:
     from django.db.models import QuerySet
@@ -1270,6 +1271,7 @@ class BaseRegistrationForm(BaseModelFormRun):
             widget=widget,
             label=question["name"],
             help_text=help_text,
+            validators=[upload_file_validator()],
         )
 
         # Fall back to the stored path when no new file is submitted
@@ -1687,7 +1689,7 @@ class BaseRegistrationForm(BaseModelFormRun):
             return
 
         # New upload: store the file and keep its path in the answer text
-        path = default_storage.save(f"writing_answer/{generate_id(16)}_{normalize_filename(value.name)}", value)
+        path = default_storage.save(upload_storage_name("writing_answer", value.name), value)
 
         if question_id in self.answers:
             self.answers[question_id].text = path

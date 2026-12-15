@@ -63,6 +63,23 @@ def generate_id(id_length: Any) -> Any:
 _UPLOAD_ID_PREFIX = re.compile(r"^[a-z0-9]{16}_")
 
 
+_UPLOAD_STEM_UNSAFE = re.compile(r"[^A-Za-z0-9_-]+")
+
+
+def upload_storage_name(folder: str, filename: str) -> str:
+    """Return a random storage path for an uploaded file, keeping a sanitized stem and lowercase extension.
+
+    The extension must have been checked by the form validators; the stem is kept only for display.
+    """
+    path = Path(normalize_filename(filename))
+    stem = _UPLOAD_STEM_UNSAFE.sub("-", path.stem).strip("-")[:80] or "file"
+    extension = _UPLOAD_STEM_UNSAFE.sub("", path.suffix.lower())
+    name = f"{generate_id(16)}_{stem}"
+    if extension:
+        name = f"{name}.{extension}"
+    return f"{folder}/{name}"
+
+
 def display_filename(stored_path: str) -> str:
     """Return the original filename for a stored path, stripping the random id prefix.
 

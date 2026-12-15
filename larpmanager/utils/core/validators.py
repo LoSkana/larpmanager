@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Any
 
 import magic
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.utils.deconstruct import deconstructible
 
@@ -42,7 +43,7 @@ class FileTypeValidator:
     type_message = "File type '%(detected_type)s' is not allowed.Allowed types are: '%(allowed_types)s'."
 
     extension_message = (
-        "File extension '%(extension)s' is not allowed. Allowed extensions are: '%(allowed_extensions)s'.",
+        "File extension '%(extension)s' is not allowed. Allowed extensions are: '%(allowed_extensions)s'."
     )
 
     invalid_message = """
@@ -187,3 +188,11 @@ class FileTypeValidator:
                 detected_mime_type = "application/vnd.ms-excel"
 
         return detected_mime_type
+
+
+def upload_file_validator() -> FileTypeValidator:
+    """Return a validator accepting only the extensions and content types allowed for user uploads."""
+    return FileTypeValidator(
+        sorted(settings.ALLOWED_MIME_TYPES),
+        allowed_extensions=tuple(sorted(settings.ALLOWED_UPLOAD_EXTENSIONS)),
+    )
