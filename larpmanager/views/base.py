@@ -55,6 +55,7 @@ from larpmanager.utils.auth.sso import (
     issue_session_token,
     login_binding_cookie_domain,
     pop_pending_next_url,
+    protect_token_response,
     safe_local_url,
 )
 from larpmanager.utils.core.base import get_context
@@ -199,7 +200,7 @@ def after_login(request: HttpRequest, subdomain: str, path: str = "") -> HttpRes
         httponly=True,
         samesite="Lax",
     )
-    return response
+    return protect_token_response(response)
 
 
 def get_base_domain(request: HttpRequest) -> str:

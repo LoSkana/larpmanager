@@ -21,18 +21,18 @@ import logging
 from collections.abc import Callable
 
 from django.contrib.auth import get_user, get_user_model, login
-from django.core.cache import cache
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect
 
 from larpmanager.utils.auth.sso import (
     LOGIN_BINDING_COOKIE,
     PENDING_LOGIN_TOKEN_SESSION_KEY,
+    consume_session_token,
     is_bound_session_token,
     login_binding_cookie_domain,
+    protect_token_response,
     read_session_token,
     safe_local_url,
-    session_token_key,
 )
 from larpmanager.utils.core.common import welcome_user
 from larpmanager.views.user.member import get_user_backend
@@ -91,7 +91,7 @@ class TokenAuthMiddleware:
                 request.get_host(),
                 request.path,
             )
-            return redirect(clean_url)
+            return protect_token_response(redirect(clean_url))
 
         user_id, binding = stored
         if is_bound_session_token(request, binding):
@@ -99,23 +99,28 @@ class TokenAuthMiddleware:
 
         # A visitor already logged in keeps their session, whoever the token belongs to
         if get_user(request).is_authenticated:
-            return redirect(clean_url)
+            return protect_token_response(redirect(clean_url))
 
         # Ask the anonymous visitor to confirm the account before logging in
         request.session[PENDING_LOGIN_TOKEN_SESSION_KEY] = [token, clean_url]
-        return redirect("login_token_confirm")
+        return protect_token_response(redirect("login_token_confirm"))
 
     @staticmethod
     def _login_bound(request: HttpRequest, token: str, user_id: int, clean_url: str) -> HttpResponse:
-        """Log in the browser that requested the token, consuming token and binding cookie."""
-        cache.delete(session_token_key(token))
-        try:
-            user = get_user_model().objects.get(pk=user_id)
-            welcome_user(request, user)
-            login(request, user, backend=get_user_backend())
-        except get_user_model().DoesNotExist:
-            logger.warning("Cross-subdomain login token referenced missing user %s", user_id)
+        """Log in the browser that requested the token, consuming token and binding cookie.
+
+        Only the request that actually removes the token from the cache logs in.
+        """
+        if not consume_session_token(token):
+            logger.info("Cross-subdomain login token already consumed for host %s", request.get_host())
+        else:
+            try:
+                user = get_user_model().objects.get(pk=user_id)
+                welcome_user(request, user)
+                login(request, user, backend=get_user_backend())
+            except get_user_model().DoesNotExist:
+                logger.warning("Cross-subdomain login token referenced missing user %s", user_id)
 
         response = redirect(clean_url)
         response.delete_cookie(LOGIN_BINDING_COOKIE, domain=login_binding_cookie_domain(request))
-        return response
+        return protect_token_response(response)

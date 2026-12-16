@@ -40,7 +40,7 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from larpmanager.cache.skin import get_host_base_domain
 
 if TYPE_CHECKING:
-    from django.http import HttpRequest
+    from django.http import HttpRequest, HttpResponse
 
 # Session key holding (slug, timestamp) of the subdomain the login started from
 SSO_SLUG_SESSION_KEY = "sso_login_slug"
@@ -112,6 +112,22 @@ def read_session_token(token: str) -> tuple[int, str] | None:
     except (TypeError, ValueError):
         return None
     return user_id, binding
+
+
+def consume_session_token(token: str) -> bool:
+    """Delete a cross-subdomain token, True only for the one caller that actually removed it.
+
+    The cache delete is atomic, so of concurrent requests carrying the same token
+    only one gets True and may log in.
+    """
+    return bool(cache.delete(session_token_key(token)))
+
+
+def protect_token_response(response: HttpResponse) -> HttpResponse:
+    """Keep a response handling a login token out of Referer headers and caches."""
+    response["Referrer-Policy"] = "no-referrer"
+    response["Cache-Control"] = "no-store"
+    return response
 
 
 def is_bound_session_token(request: HttpRequest, binding: str) -> bool:

@@ -18,6 +18,7 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 
+import secrets
 from argparse import ArgumentParser
 from pathlib import Path
 
@@ -28,6 +29,9 @@ from larpmanager.cache.feature import get_event_features
 from larpmanager.models.event import DevelopStatus, Run
 from larpmanager.utils.core.base import prepare_run
 from larpmanager.utils.io.download import prepare_backup
+
+# Bytes of randomness in the suffix of a backup file name (hex encoded: twice as many chars)
+BACKUP_SUFFIX_BYTES = 16
 
 
 class Command(BaseCommand):
@@ -55,6 +59,7 @@ class Command(BaseCommand):
 
         Side Effects:
             - Creates directory structure: {path}/{event_id}/{year}/{month}/{day}/
+            - Names each file after the run slug plus a random suffix
             - Writes compressed ZIP backup files for each active run
             - Creates intermediate directories as needed
 
@@ -75,14 +80,15 @@ class Command(BaseCommand):
             # Generate the backup content
             resp = prepare_backup(context)
 
-            # Build hierarchical path: base_path/event_id/year/month/day/run_slug.zip
+            # Build hierarchical path: base_path/event_id/year/month/day/run_slug_suffix.zip,
+            # with a random suffix so the file name cannot be guessed
             path = Path(
                 options["path"],
                 str(run.event_id),
                 str(now_date.year),
                 str(now_date.month).zfill(2),
                 str(now_date.day).zfill(2),
-                f"{run.get_slug()}.zip",
+                f"{run.get_slug()}_{secrets.token_hex(BACKUP_SUFFIX_BYTES)}.zip",
             )
 
             # Create directory structure if it doesn't exist

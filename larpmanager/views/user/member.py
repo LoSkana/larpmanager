@@ -39,7 +39,6 @@ from django.contrib.auth.models import User, update_last_login
 from django.contrib.auth.signals import user_login_failed
 from django.contrib.auth.views import redirect_to_login
 from django.core import signing
-from django.core.cache import cache
 from django.core.exceptions import ObjectDoesNotExist, ValidationError
 from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
@@ -104,9 +103,9 @@ from larpmanager.models.utils import generate_id
 from larpmanager.models.writing import CharacterConfig
 from larpmanager.utils.auth.sso import (
     PENDING_LOGIN_TOKEN_SESSION_KEY,
+    consume_session_token,
     read_session_token,
     safe_local_url,
-    session_token_key,
 )
 from larpmanager.utils.core.base import get_context, get_optional_context
 from larpmanager.utils.core.common import get_badge, get_channel, get_contact, welcome_user
@@ -1467,9 +1466,12 @@ def login_token_confirm(request: HttpRequest) -> HttpResponse:
 
     if request.method == "POST":
         request.session.pop(PENDING_LOGIN_TOKEN_SESSION_KEY, None)
-        cache.delete(session_token_key(token))
+        consumed = consume_session_token(token)
         if "cancel" in request.POST:
             return redirect_to_login(next_url, reverse("login"))
+        # Another request already used the token: only the one that consumed it logs in
+        if not consumed:
+            return redirect(next_url)
         welcome_user(request, user)
         login(request, user, backend=get_user_backend())
         return redirect(next_url)
