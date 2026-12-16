@@ -90,15 +90,15 @@ class AssociationIdentifyMiddleware:
             request.enviro = "prod"
         elif "xyz" in request_host:
             request.enviro = "staging"
-        else:
-            # Handle dev/test environment detection
-            if not os.getenv("PYTEST_CURRENT_TEST"):
-                request.enviro = "dev"
-            else:
-                request.enviro = "test"
-
-            # Override base domain for development environments
+        elif os.getenv("PYTEST_CURRENT_TEST"):
+            request.enviro = "test"
             base_domain = "larpmanager.com"
+        elif conf_settings.DEBUG:
+            request.enviro = "dev"
+            base_domain = "larpmanager.com"
+        else:
+            # Without an explicit environment, never enable dev-only behaviour
+            request.enviro = "prod"
 
         # Resolve association slug from multiple sources
         configured_slug = getattr(conf_settings, "SLUG_ASSOC", None)

@@ -23,16 +23,13 @@
             </a>
         </p>
     {% endif %}
-    <p>
-        {% if permission %}
+    {% if permission %}
+        <form method="post" action="{{ activate_url }}">
+            {% csrf_token %}
             {% trans "Do you want to proceed?" %}
-            {% if run %}
-                <a href="{% url 'activate_feature_event' run.get_slug exe.feature exe.path %}">{% trans "Activate" %}</a>
-            {% else %}
-                <a href="{% url 'activate_feature_assoc' exe.feature exe.path %}">{% trans "Activate" %}</a>
-            {% endif %}
-        {% else %}
-            {% trans "Ask the organisers to activate it." %}
-        {% endif %}
-    </p>
+            <button type="submit">{% trans "Activate" %}</button>
+        </form>
+    {% else %}
+        <p>{% trans "Ask the organisers to activate it." %}</p>
+    {% endif %}
 {% endblock content %}
