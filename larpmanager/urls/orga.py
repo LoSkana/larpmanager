@@ -1506,16 +1506,6 @@ urlpatterns = [
         name="orga_character_search",
     ),
     path(
-        "<slug:event_slug>/manage/form/available/",
-        views_ow.orga_form_available,
-        name="orga_form_available",
-    ),
-    path(
-        "<slug:event_slug>/manage/members/available/",
-        views_ow.orga_members_available,
-        name="orga_members_available",
-    ),
-    path(
         "<slug:event_slug>/manage/casting/edit/<str:member_uuid>/",
         views_oca.orga_casting_edit,
         name="orga_casting_edit",
@@ -1919,11 +1909,6 @@ urlpatterns = [
         "<slug:event_slug>/manage/sensitive/",
         views_om.orga_sensitive,
         name="orga_sensitive",
-    ),
-    path(
-        "<slug:event_slug>/manage/factions/available",
-        views_ow.orga_factions_available,
-        name="orga_factions_available",
     ),
     path(
         "<slug:event_slug>/manage/export/<slug:export_name>/",
