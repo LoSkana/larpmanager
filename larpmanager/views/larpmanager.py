@@ -104,6 +104,7 @@ from larpmanager.models.registration import Registration, TicketTier
 from larpmanager.models.utils import my_uuid_short, safe_image_url
 from larpmanager.utils.auth.admin import check_lm_admin
 from larpmanager.utils.auth.permission import has_association_permission, has_event_permission
+from larpmanager.utils.auth.sso import safe_local_url
 from larpmanager.utils.core.base import get_context, get_event_context
 from larpmanager.utils.core.common import ensure_timezone_aware
 from larpmanager.utils.core.exceptions import UserPermissionError
@@ -362,6 +363,20 @@ def redr(request: HttpRequest, path: Any) -> Any:
     return choose_run(request, path, list(event_ids), hint_slug=hint_slug)
 
 
+def _feature_activation_next(path: str | None) -> str | None:
+    """Return the local URL to land on after activating a feature, or None if missing or off-site."""
+    path = (path or "").strip("/")
+    if not path:
+        return None
+    return safe_local_url(f"/{path}/")
+
+
+def _render_feature_activation(request: HttpRequest, context: dict, feature: Feature) -> HttpResponse:
+    """Render the confirmation page that activates the feature by posting to the current URL."""
+    context.update({"feature": feature, "permission": True, "activate_url": request.path})
+    return render(request, "exception/feature.html", context)
+
+
 def activate_feature_association(
     request: HttpRequest,
     feature_slug: str,
@@ -399,6 +414,10 @@ def activate_feature_association(
     if not has_association_permission(request, context, "exe_features"):
         raise UserPermissionError
 
+    # Ask for confirmation: the feature is activated only on POST
+    if request.method != "POST":
+        return _render_feature_activation(request, context, feature)
+
     # Get the association from request context and activate the feature
     association = get_object_or_404(Association, pk=context["association_id"])
     association.features.add(feature)
@@ -408,8 +427,9 @@ def activate_feature_association(
     messages.success(request, _("Feature activated:") + feature.name)
 
     # Redirect to specified path or feature's default view
-    if path:
-        return redirect("/" + path)
+    next_url = _feature_activation_next(path)
+    if next_url:
+        return redirect(next_url)
 
     # Use the first associated permission's slug as the default view
     first_permission = feature.association_permissions.first()
@@ -460,6 +480,10 @@ def activate_feature_event(
     if not has_event_permission(request, context, context["event"].slug, "orga_features"):
         raise UserPermissionError
 
+    # Ask for confirmation: the feature is activated only on POST
+    if request.method != "POST":
+        return _render_feature_activation(request, context, feature)
+
     # Add the feature to the event's feature set and persist changes
     context["event"].features.add(feature)
     context["event"].save()
@@ -468,8 +492,9 @@ def activate_feature_event(
     messages.success(request, _("Feature activated:") + feature.name)
 
     # Redirect to custom path if provided, otherwise use feature's default view
-    if path:
-        return redirect("/" + path)
+    next_url = _feature_activation_next(path)
+    if next_url:
+        return redirect(next_url)
 
     # Get the first event permission's slug as the default view name
     first_permission = feature.event_permissions.first()

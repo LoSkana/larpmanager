@@ -266,6 +266,9 @@ class ExceptionHandlingMiddleware:
         if feature.overall:
             # For organization-wide features, check association permissions
             context["permission"] = has_association_permission(request, context, "exe_features")
+            context["activate_url"] = reverse(
+                "activate_feature_assoc", args=[exception.feature, exception.path.strip("/")]
+            )
         else:
             # For event-specific features, retrieve run and check event permissions
             try:
@@ -277,6 +280,9 @@ class ExceptionHandlingMiddleware:
             # Add run context and check event-level permissions
             context["run"] = run
             context["permission"] = has_event_permission(request, context, run.event.slug, "orga_features")
+            context["activate_url"] = reverse(
+                "activate_feature_event", args=[run.get_slug(), exception.feature, exception.path.strip("/")]
+            )
 
         # Render the feature error template with assembled context
         return render(request, "exception/feature.html", context)
