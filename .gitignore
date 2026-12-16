@@ -3,6 +3,7 @@
 .claude/settings.json
 
 media/
+media_bkp/
 static-prod/
 .idea/
 deploy

@@ -310,6 +310,7 @@ from larpmanager.models.registration import (
     RegistrationSection,
     RegistrationTicket,
 )
+from larpmanager.models.utils import delete_replaced_media_files
 from larpmanager.models.writing import (
     Character,
     CharacterConfig,
@@ -444,6 +445,9 @@ def pre_save_callback(sender: type, instance: object, *args: Any, **kwargs: Any)
 def post_save_callback(sender: type, instance: object, created: bool, **kwargs: Any) -> None:
     """Handle post-save operations for all models."""
     debug_set_uuid(instance, created=created)
+
+    # Delete files replaced by new uploads, now that the new ones are saved
+    delete_replaced_media_files(instance)
 
     # Update text fields cache after model instance is saved
     update_text_fields_cache(instance)

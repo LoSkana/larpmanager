@@ -5245,6 +5245,7 @@ INSERT INTO public.django_migrations VALUES (272, 'larpmanager', '0206_handout_t
 INSERT INTO public.django_migrations VALUES (273, 'larpmanager', '0207_association_text_payments', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (274, 'larpmanager', '0207_registrationsection_applicable_and_more', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (275, 'larpmanager', '0208_larpmanagerblog_publication_date', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (278, 'larpmanager', '0209_secure_media_paths', '2025-01-01 00:00:00.000000+01');
 
 INSERT INTO public.larpmanager_association VALUES (1, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Test Orga', 'def', '2025-01-01 00:00:00.000000+01', 'association/d3f86006e94d41849dfd79d1172b9074.jpg', '', '', 'test@test.it', 'e', '', '', '', '', NULL, NULL, NULL, 'f', '', false, false, '\x5049644e665a4348497a436f4934724659396a76514c744f7254724c31564232717746464351364c566e343d', '', 1, false, 'u1', NULL, 'Europe/Rome');
 
@@ -5585,30 +5586,30 @@ INSERT INTO public.larpmanager_inventory_owners VALUES (1, 1, 1);
 
 INSERT INTO public.larpmanager_larpmanagerguide VALUES (1, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 1, 'Your first event', 'How to create your organization, complete the activation checklist and open your first event to participants', 'first', '<p>LarpManager takes you from an empty account to a live event in nine steps: create your organization, set up your first event, follow the activation checklist, and unlock the full platform.</p>
 <hr>
-<h4>Step 1 &ndash; Create Your Organization</h4>
+<h2>Step 1 &ndash; Create Your Organization</h2>
 <p>On larpmanager.com, click Get started and skip the demo. Enter the name of your organization: the preview shows the address of your pages. Choose your payment currency and submit. You land on the dashboard of your new organization.</p>
-<h4>Step 2 &ndash; Create Your First Event</h4>
+<h2>Step 2 &ndash; Create Your First Event</h2>
 <p>Click Create your first event, then enter its name and dates. Your first event opens its registrations automatically, and you can change their status at any time from the <a href="/guide/manage/">event dashboard</a>.</p>
 <p>The pills in the top bar move between your two workspaces: the organization pill manages what all your events share, and the event pill manages that single event.</p>
-<h4>Step 3 &ndash; Follow the Activation Checklist</h4>
+<h2>Step 3 &ndash; Follow the Activation Checklist</h2>
 <p>New organizations start in Lite Mode, with only the essentials. Open <a href="/redirect/manage/activation/" target="_blank" rel="noopener"><strong>Organization &gt; Activation</strong></a> from the dashboard to see the checklist: each completed step brings you closer to all the features of the platform. Start with the <a href="/tutorials/payments/">payment methods</a>, choosing how participants will pay and entering the details of each method.</p>
-<h4>Step 4 &ndash; Set Your Ticket Price</h4>
+<h2>Step 4 &ndash; Set Your Ticket Price</h2>
 <p>Every event starts with a Standard ticket. Open <a href="/redirect/event/manage/tickets/" target="_blank" rel="noopener"><strong>Event &gt; Tickets</strong></a> and set its price, or add other tickets.</p>
-<h4>Step 5 &ndash; Set Up the Registration Form</h4>
+<h2>Step 5 &ndash; Set Up the Registration Form</h2>
 <p>Open <a href="/redirect/event/manage/form/" target="_blank" rel="noopener"><strong>Event &gt; Form</strong></a> to add the questions participants answer when they register, such as dietary restrictions. Each question can be text, or a choice among options with their own price.</p>
-<h4>Step 6 &ndash; Reach Your Event Page</h4>
+<h2>Step 6 &ndash; Reach Your Event Page</h2>
 <p>The switch in the top bar moves between Admin, where you manage, and User, what participants see. Click User to see the site as participants do. The home page of your organization lists the upcoming events: click one to open its event page, the page to share with your participants.</p>
-<h4>Step 7 &ndash; Register for Your Event</h4>
+<h2>Step 7 &ndash; Register for Your Event</h2>
 <p>Complete a registration yourself to try the whole flow. Choose a ticket, answer the questions and confirm. A registration stays provisional until its ticket is paid.</p>
-<h4>Step 8 &ndash; Add a Character and Assign It</h4>
+<h2>Step 8 &ndash; Add a Character and Assign It</h2>
 <p>Switch back to Admin. Open <a href="/redirect/event/manage/characters/" target="_blank" rel="noopener"><strong>Event &gt; Characters</strong></a> to create a character, then open <a href="/redirect/event/manage/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Registrations</strong></a>, edit your registration and assign the character to it.</p>
-<h4>Step 9 &ndash; Unlock All Features</h4>
+<h2>Step 9 &ndash; Unlock All Features</h2>
 <p>With every step of the checklist done, click Activate advanced mode. Features, configuration, e-mails and appearance all become available, and you can activate only the <a href="/tutorials/manage-events/#event-features">features</a> you need, for the whole organization or for a single event.</p>
 <p>If you need help at any time, use the help button in the top bar.</p>
 <hr>
 <p><strong>Related resources</strong></p>
 <ul>
-<li>Find your way around the <strong>organization</strong> and its management pages (<a href="/tutorials/create-organization/">read here</a>)</li>
+<li>Find your way around the management pages and complete the <strong>activation checklist</strong> (<a href="/tutorials/first-steps/">read here</a>)</li>
 <li>Configure <strong>events</strong>, their status and what participants see (<a href="/tutorials/manage-events/">read here</a>)</li>
 <li>Manage <strong>registrations</strong> and assign characters to participants (<a href="/tutorials/registrations/">read here</a>)</li>
 <li>Create and edit <strong>characters</strong> (<a href="/tutorials/characters/">read here</a>)</li>
@@ -5618,18 +5619,18 @@ INSERT INTO public.larpmanager_larpmanagerguide VALUES (1, NULL, false, '2025-01
 <li>Write <strong>characters, factions and plots</strong> (<a href="/guide/writing/">read here</a>)</li>
 <li>Give your public pages <strong>your own look</strong> (<a href="/guide/appearance/">read here</a>)</li>
 </ul>
-', '', true, 'first event, organization, activation checklist, getting started, setup', 'flag-checkered', 'Getting started', 'pFaLVSFe-cI');
+', '', true, 'first event, organization, activation checklist, getting started, setup', 'flag-checkered', 'Getting started', 'jLY6h60JPDc');
 INSERT INTO public.larpmanager_larpmanagerguide VALUES (2, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 2, 'Managing your event', 'How to control event visibility and registrations, change them from the dashboard, add new sessions and set up organization features and configuration', 'manage', '<p>Once your event exists, a few settings decide everything participants see. LarpManager lets you control its <strong>visibility</strong> and its <strong>registrations</strong>, add new <strong>sessions</strong>, and set up what your whole organization shares.</p>
 <hr>
-<h4>Step 1 &ndash; Choose Who Sees Your Event</h4>
+<h2>Step 1 &ndash; Choose Who Sees Your Event</h2>
 <p>Open <a href="/redirect/event/manage/event/" target="_blank" rel="noopener"><strong>Event &gt; Event</strong></a> and click Show other options next to <a href="/tutorials/manage-events/#event-settings">Status</a>. Hidden keeps the event in preparation, open only to staff and already registered participants. Visible publishes it on the homepage and calendar. Cancelled hides it from users and excludes it from accounting. Concluded archives it among past events and freezes registrations.</p>
-<h4>Step 2 &ndash; Publish It from the Dashboard</h4>
+<h2>Step 2 &ndash; Publish It from the Dashboard</h2>
 <p>Switching to User and clicking the organization name opens your public calendar, where a Hidden event does not appear. Back on the event dashboard, the pencil next to Status, Registrations and Dates changes each value without opening the full form. Choose Visible to publish the event.</p>
-<h4>Step 3 &ndash; Choose When People Register</h4>
+<h2>Step 3 &ndash; Choose When People Register</h2>
 <p>Registrations have their own status, on the dashboard and in <a href="/redirect/event/manage/event/" target="_blank" rel="noopener"><strong>Event &gt; Event</strong></a>. Closed stops signups, and Open accepts them right away. <a href="/tutorials/registrations/#pre-registration">Pre-registration</a> collects interest before you open, once its feature is active. External site sends new participants to your link. Open on date and Close on date switch by themselves at the date you set.</p>
-<h4>Step 4 &ndash; Add a New Session</h4>
+<h2>Step 4 &ndash; Add a New Session</h2>
 <p>A session repeats the event on new dates. In <a href="/redirect/manage/events/" target="_blank" rel="noopener"><strong>Organization &gt; Events</strong></a>, click New session, pick the event and set the dates. It shares tickets, form and features with the event, while dates, registrations and accounting are its own. See <a href="/tutorials/manage-events/#event-sessions">Event sessions</a>.</p>
-<h4>Step 5 &ndash; Set Up Your Organization</h4>
+<h2>Step 5 &ndash; Set Up Your Organization</h2>
 <p>Features add tools for your whole organization: activate <a href="/tutorials/promotion/">Promotion</a> to publish your events on external sites, and its settings open next, to choose what is shared. <a href="/redirect/manage/config/interface/" target="_blank" rel="noopener"><strong>Organization &gt; Configuration &gt; Interface</strong></a> chooses what the calendar shows for each event: with Website active, <a href="/redirect/event/manage/event/" target="_blank" rel="noopener"><strong>Event &gt; Event</strong></a> gains the External website field, and every session links it on the calendar. <a href="/redirect/manage/appearance/" target="_blank" rel="noopener"><strong>Organization &gt; Appearance</strong></a> and <a href="/redirect/manage/texts/" target="_blank" rel="noopener"><strong>Organization &gt; Texts</strong></a> shape your public pages.</p>
 <hr>
 <p><strong>Related resources</strong></p>
@@ -5648,15 +5649,15 @@ INSERT INTO public.larpmanager_larpmanagerguide VALUES (2, NULL, false, '2025-01
 ', '', true, 'manage event, visibility, registrations, sessions, dashboard, configuration', 'sliders', 'Getting started', 'uPSfBRU2F0Y');
 INSERT INTO public.larpmanager_larpmanagerguide VALUES (3, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 3, 'Staff and roles', 'How to create a staff role with its permissions, invite a collaborator by email, and give organization wide access', 'roles', '<p>Most teams share the work of an event. LarpManager lets you create <strong>roles</strong>, each with only the permissions a job needs, and <strong>invite</strong> collaborators by email, for a single event or for your whole organization.</p>
 <hr>
-<h4>Step 1 &ndash; Open the Event Roles</h4>
+<h2>Step 1 &ndash; Open the Event Roles</h2>
 <p>Open <a href="/redirect/event/manage/roles/" target="_blank" rel="noopener"><strong>Event &gt; Roles</strong></a>. The Organizer role is created automatically, is assigned to whoever created the event, and has every permission.</p>
-<h4>Step 2 &ndash; Create a Role and Pick Its Permissions</h4>
+<h2>Step 2 &ndash; Create a Role and Pick Its Permissions</h2>
 <p>Click New, name the role after the job it covers, and check only the pages its members need, such as Registrations, Tickets and Form. More permissions appear as you activate new features. A member of several roles gets the permissions of all of them.</p>
-<h4>Step 3 &ndash; Invite a Collaborator by Email</h4>
+<h2>Step 3 &ndash; Invite a Collaborator by Email</h2>
 <p>Members can only be picked once they have shared their data with your organization. For anyone else, click the envelope icon on the role row and enter their email address. The invite is listed as pending under the role until it is accepted.</p>
-<h4>Step 4 &ndash; The Collaborator Accepts</h4>
+<h2>Step 4 &ndash; The Collaborator Accepts</h2>
 <p>The collaborator opens the link in the email and logs in, or creates an account, with that same email address. They agree to share their profile with your organization and accept the invitation. From then on they see only the management pages of their role. An invitation works once, only for the address it was sent to, and expires after a few days.</p>
-<h4>Step 5 &ndash; Give Organization Wide Access</h4>
+<h2>Step 5 &ndash; Give Organization Wide Access</h2>
 <p>For work that spans every event, such as accounting, open <a href="/redirect/manage/roles/" target="_blank" rel="noopener"><strong>Organization &gt; Roles</strong></a> and create a role the same way. Anyone who already shares their data can be added directly in <a href="/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Organization &gt; Users</strong></a>, without a new invite.</p>
 <hr>
 <p><strong>Related resources</strong></p>
@@ -5670,19 +5671,19 @@ INSERT INTO public.larpmanager_larpmanagerguide VALUES (3, NULL, false, '2025-01
 ', '', true, 'roles, staff, permissions, invite, collaborator', 'user-shield', 'Getting started', 'gs-MLZdwlig');
 INSERT INTO public.larpmanager_larpmanagerguide VALUES (4, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 4, 'Your event''s look', 'How to add your logo, pick a theme, set your own background and colors, give each event its cover and title font, and add custom texts and navigation buttons', 'appearance', '<p>Your public pages are the first thing participants see. LarpManager lets you add your <strong>logo</strong>, choose a <strong>theme</strong> or your own <strong>colors and background</strong>, give each event its own <strong>cover and title font</strong>, and add your own <strong>texts</strong> and <strong>navigation buttons</strong>.</p>
 <hr>
-<h4>Step 1 &ndash; Add Your Logo</h4>
+<h2>Step 1 &ndash; Add Your Logo</h2>
 <p>Open <a href="/redirect/manage/organization/" target="_blank" rel="noopener"><strong>Organization &gt; Organization</strong></a> and upload your logo in the Logo field, then confirm. It marks your organization in the top bar and in the browser tab. Square images work best.</p>
-<h4>Step 2 &ndash; Pick a Theme</h4>
+<h2>Step 2 &ndash; Pick a Theme</h2>
 <p>Open <a href="/redirect/manage/appearance/" target="_blank" rel="noopener"><strong>Organization &gt; Appearance</strong></a>, which styles every page of your organization. The page previews each theme as you choose it: Aurora is fully light, Eclipse fully dark, and Nebula, the default, mixes dark and light.</p>
-<h4>Step 3 &ndash; Make It Yours with Halo</h4>
+<h2>Step 3 &ndash; Make It Yours with Halo</h2>
 <p>Choose Halo to unlock your own background image and colors. Pick a calm background with little detail, then set the text, highlight and link colors, checking that they contrast well. Advanced users can also add their own CSS.</p>
-<h4>Step 4 &ndash; Give the Event Its Own Look</h4>
+<h2>Step 4 &ndash; Give the Event Its Own Look</h2>
 <p>Open <a href="/redirect/event/manage/appearance/" target="_blank" rel="noopener"><strong>Event &gt; Appearance</strong></a>. Upload a cover, shown on the calendar and on the event page, and a title font file (TTF, OTF or WOFF) for the page titles. Event settings override the organization ones, so each event can have its own theme, background and colors.</p>
-<h4>Step 5 &ndash; Write Your Own Texts</h4>
+<h2>Step 5 &ndash; Write Your Own Texts</h2>
 <p><a href="/redirect/event/manage/texts/" target="_blank" rel="noopener"><strong>Event &gt; Texts</strong></a> adds your words to pages and emails. Click New, write the text, and choose its type, which sets where it appears: a Registration form text is shown on the registration page, before the form. Add one version per language.</p>
-<h4>Step 6 &ndash; Add a Navigation Button</h4>
+<h2>Step 6 &ndash; Add a Navigation Button</h2>
 <p><a href="/redirect/event/manage/buttons/" target="_blank" rel="noopener"><strong>Event &gt; Navigation</strong></a> adds your own links for participants. Click New and enter a name, a tooltip shown on hover, the link (starting with https://) and an icon.</p>
-<h4>Step 7 &ndash; See Your Public Pages</h4>
+<h2>Step 7 &ndash; See Your Public Pages</h2>
 <p>The public calendar shows the event card with its cover. The event page has the cover, the colors and the title font, and your button joins its sidebar. Your text welcomes people as they register.</p>
 <hr>
 <p><strong>Related resources</strong></p>
@@ -5695,19 +5696,19 @@ INSERT INTO public.larpmanager_larpmanagerguide VALUES (4, NULL, false, '2025-01
 ', '', true, 'appearance, theme, logo, colors, background, custom texts', 'palette', 'Getting started', 'iYGVMqXyV2k');
 INSERT INTO public.larpmanager_larpmanagerguide VALUES (5, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 5, 'Tickets and registration form', 'How to set ticket prices and availability, add hidden staff tickets with a direct link, limit participants and build the registration form', 'tickets', '<p>Before opening registrations, decide what participants can buy and what you need to know about them. LarpManager lets you set <strong>tickets</strong> with their price and availability, limit the event, and build a <strong>registration form</strong> with your own questions.</p>
 <hr>
-<h4>Step 1 &ndash; Set Price and Availability</h4>
+<h2>Step 1 &ndash; Set Price and Availability</h2>
 <p>Every event starts with a Standard ticket. Open <a href="/redirect/event/manage/tickets/" target="_blank" rel="noopener"><strong>Event &gt; Tickets</strong></a> and edit it: add a description of what it includes, its price and how many are for sale in Total availability.</p>
-<h4>Step 2 &ndash; Unlock the Staff Tier</h4>
+<h2>Step 2 &ndash; Unlock the Staff Tier</h2>
 <p>Tiers beyond Standard come from the event configuration. Open <a href="/redirect/event/manage/config/tickets/" target="_blank" rel="noopener"><strong>Event &gt; Configuration &gt; Tickets</strong></a> and enable Staff.</p>
-<h4>Step 3 &ndash; Add a Hidden Staff Ticket</h4>
+<h2>Step 3 &ndash; Add a Hidden Staff Ticket</h2>
 <p>In <a href="/redirect/event/manage/tickets/" target="_blank" rel="noopener"><strong>Event &gt; Tickets</strong></a>, click New and pick the Staff tier. Leave the price at zero and untick Visible: participants will not see this ticket in the form. Each ticket has its own direct link in the list, to share with the people who should use it.</p>
-<h4>Step 4 &ndash; Cap the Whole Event</h4>
+<h2>Step 4 &ndash; Cap the Whole Event</h2>
 <p>Open <a href="/redirect/event/manage/event/" target="_blank" rel="noopener"><strong>Event &gt; Event</strong></a> and set Maximum participants, the limit for the whole event. It does not include Staff tickets.</p>
-<h4>Step 5 &ndash; Add Custom Questions</h4>
+<h2>Step 5 &ndash; Add Custom Questions</h2>
 <p>Open <a href="/redirect/event/manage/form/" target="_blank" rel="noopener"><strong>Event &gt; Form</strong></a> and click New. A text question collects free answers, and its status can make it mandatory. A choice question has <a href="/tutorials/registration-form/#manage-options">options</a>, each with an optional price and a maximum number of selections. Drag a question by its handle to change its position.</p>
-<h4>Step 6 &ndash; See the Form as a Player</h4>
+<h2>Step 6 &ndash; See the Form as a Player</h2>
 <p>Participants register from the event page. The form offers only the visible tickets, with their price and the spots left, followed by your questions. The summary adds up the ticket and the selected options before the final confirmation.</p>
-<h4>Step 7 &ndash; Use the Direct Link</h4>
+<h2>Step 7 &ndash; Use the Direct Link</h2>
 <p>The Signup link of a hidden ticket opens the form with that ticket selected. A free ticket is confirmed at once. Every signup lands in <a href="/redirect/event/manage/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Registrations</strong></a>, listed with its ticket.</p>
 <hr>
 <p><strong>Related resources</strong></p>
@@ -5725,21 +5726,21 @@ INSERT INTO public.larpmanager_larpmanagerguide VALUES (5, NULL, false, '2025-01
 ', '', true, 'tickets, prices, availability, registration form, questions, staff ticket', 'ticket', 'Registrations', 'HFOjfQ1BdCg');
 INSERT INTO public.larpmanager_larpmanagerguide VALUES (6, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 6, 'Secret links, discounts and waiting list', 'How to share a secret registration link, create discount codes, run a waiting list and keep freed spots for the people already waiting', 'advanced-registration', '<p>Once the basics are in place, a few options give you more control over who signs up and when. You can open a <strong>private signup</strong> through a secret link, reward people with <strong>discount codes</strong>, and handle a sold out event with a <strong>waiting list</strong> that keeps freed spots for the people already in line.</p>
 <hr>
-<h4>Step 1 &ndash; Turn On the Advanced Options</h4>
+<h2>Step 1 &ndash; Turn On the Advanced Options</h2>
 <p>Each option is a feature of the event. Open <a href="/redirect/event/manage/features/" target="_blank" rel="noopener"><strong>Event &gt; Features</strong></a> and enable <a href="/tutorials/registrations/#secret-registration-link">Secret link</a>, <a href="/tutorials/registration-accounting/#discount">Discount</a> and <a href="/tutorials/manage-ticket/#waiting-list">Waiting list</a>, then confirm.</p>
-<h4>Step 2 &ndash; Open a Private Signup</h4>
+<h2>Step 2 &ndash; Open a Private Signup</h2>
 <p>Open <a href="/redirect/event/manage/event/" target="_blank" rel="noopener"><strong>Event &gt; Event</strong></a> and keep the registration status Closed, so the public cannot sign up. The Secret registration code is already filled in; you can replace it with your own, using only English letters and digits. After saving, the dashboard shows the Secret registration link with a button to copy it: share it with the people you want to invite.</p>
-<h4>Step 3 &ndash; Create a Discount Code</h4>
+<h2>Step 3 &ndash; Create a Discount Code</h2>
 <p>Open <a href="/redirect/event/manage/discounts/" target="_blank" rel="noopener"><strong>Event &gt; Discounts</strong></a> and click New. Give it an internal name, the amount to take off the registration fee, the maximum number of uses and the code players will type. Choose the Standard type and tick Visible, so participants can use it.</p>
-<h4>Step 4 &ndash; Sign Up with the Link</h4>
+<h2>Step 4 &ndash; Sign Up with the Link</h2>
 <p>The secret link opens the registration form even while registrations are closed. Players enter the code in the Discounts section of the form: it is reserved for them for 15 minutes, and the summary shows the total with the discount already taken off. You can also share a link that applies the code by itself, by adding <code>discount/CODE/</code> to the secret link, for example <code>/event/register/secret/discount/CODE/</code>.</p>
-<h4>Step 5 &ndash; Set Up the Waiting List</h4>
+<h2>Step 5 &ndash; Set Up the Waiting List</h2>
 <p>The Waiting list feature adds its own Waiting ticket in <a href="/redirect/event/manage/tickets/" target="_blank" rel="noopener"><strong>Event &gt; Tickets</strong></a>, which you can edit like any other. It is offered only once the event is full. In <a href="/redirect/event/manage/event/" target="_blank" rel="noopener"><strong>Event &gt; Event</strong></a>, set Maximum participants and Maximum waiting list (0 means unlimited), then open registrations to everyone.</p>
-<h4>Step 6 &ndash; Join the Waiting List</h4>
+<h2>Step 6 &ndash; Join the Waiting List</h2>
 <p>When every spot is taken, the event page says the event is sold out and invites players to join the waiting list. The registration form then offers only the Waiting ticket. Discount codes are not available on the waiting list.</p>
-<h4>Step 7 &ndash; Keep Freed Spots for the Waiting List</h4>
+<h2>Step 7 &ndash; Keep Freed Spots for the Waiting List</h2>
 <p>If a participant cancels, the freed spot would go to whoever signs up first, ahead of the people already waiting. To prevent it, once the event is full set Maximum participants to 1: since at least one participant is registered, the regular tickets stay closed, and new players can only join the waiting list, even after a cancellation.</p>
-<h4>Step 8 &ndash; Move Up from the Waiting List</h4>
+<h2>Step 8 &ndash; Move Up from the Waiting List</h2>
 <p>You decide who takes a freed spot. In <a href="/redirect/event/manage/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Registrations</strong></a>, waiting list signups are listed in their own group: edit the registration and switch its ticket to a regular one. The participant moves to the main list.</p>
 <hr>
 <p><strong>Related resources</strong></p>
@@ -5754,23 +5755,23 @@ INSERT INTO public.larpmanager_larpmanagerguide VALUES (6, NULL, false, '2025-01
 ', '', true, 'secret link, discount code, waiting list, sold out, private signup', 'user-clock', 'Registrations', 'zznZOyPT0-4');
 INSERT INTO public.larpmanager_larpmanagerguide VALUES (7, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 7, 'Signup approval, matchmaker and debrief', 'How to approve signup requests before players can register, then collect matchmaker preferences and debrief feedback', 'approval', '<p>Some events need to choose their players before letting them in. With the <strong>approval process</strong>, players send a signup request with their answers to your questions, and only those you approve can complete the registration. The <strong>matchmaker</strong> then asks participants what they would like to play, and the <strong>debrief</strong> collects their feedback after the event.</p>
 <hr>
-<h4>Step 1 &ndash; Require Approval to Sign Up</h4>
+<h2>Step 1 &ndash; Require Approval to Sign Up</h2>
 <p>Open <a href="/redirect/event/manage/config/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Configuration &gt; Registrations</strong></a> and enable Approval process. Players can no longer sign up directly: the registration page sends them a signup request instead. A new <a href="/redirect/event/manage/registrations/requests/" target="_blank" rel="noopener"><strong>Event &gt; Requests</strong></a> page appears in the sidebar.</p>
-<h4>Step 2 &ndash; Ask Questions with the Request</h4>
+<h2>Step 2 &ndash; Ask Questions with the Request</h2>
 <p>Open <a href="/redirect/event/manage/form/" target="_blank" rel="noopener"><strong>Event &gt; Form</strong></a>: it now has a Request form next to the Registration one. Add the questions you need to choose your players, such as their motivation or their larp experience. These questions are asked only with the request, never in the registration form.</p>
-<h4>Step 3 &ndash; Add Matchmaker and Debrief Questions</h4>
+<h2>Step 3 &ndash; Add Matchmaker and Debrief Questions</h2>
 <p>Open <a href="/redirect/event/manage/features/" target="_blank" rel="noopener"><strong>Event &gt; Features</strong></a> and enable <a href="/tutorials/matchmaker/">Matchmaker</a> and <a href="/tutorials/debrief/">Debrief</a>. <a href="/redirect/event/manage/form/" target="_blank" rel="noopener"><strong>Event &gt; Form</strong></a> gets a tab for each of them. The Matchmaker form already contains a Faction preference question, where participants rank the <a href="/tutorials/factions/">factions</a> of the event; add your own questions next to it. On the Debrief form, add the questions participants answer after the event.</p>
-<h4>Step 4 &ndash; Send a Signup Request</h4>
+<h2>Step 4 &ndash; Send a Signup Request</h2>
 <p>Players click Register as usual, and find the request form: they answer your questions and confirm. The event page then shows that the request is awaiting organizer approval, and you are notified of the new request.</p>
-<h4>Step 5 &ndash; Approve the Request</h4>
+<h2>Step 5 &ndash; Approve the Request</h2>
 <p>The event dashboard counts the signup requests to approve. Open <a href="/redirect/event/manage/registrations/requests/" target="_blank" rel="noopener"><strong>Event &gt; Requests</strong></a> to see everyone waiting, side by side with their answers, and Approve or Reject each player. Approved players receive an email. If the event also handles the <a href="/tutorials/registration-form/#approval-process">signup requests of other events</a>, you choose one or more events for each player you approve.</p>
-<h4>Step 6 &ndash; Complete the Registration</h4>
+<h2>Step 6 &ndash; Complete the Registration</h2>
 <p>Once approved, the player opens the registration form, picks a ticket and continues, like any other <a href="/tutorials/registrations/">registration</a>.</p>
-<h4>Step 7 &ndash; Answer the Matchmaker</h4>
+<h2>Step 7 &ndash; Answer the Matchmaker</h2>
 <p>Registered participants find Matchmaker in the event menu. They order the factions with the arrows, from the favourite down, answer your questions and save. They can come back and change their answers.</p>
-<h4>Step 8 &ndash; Fill the Debrief</h4>
+<h2>Step 8 &ndash; Fill the Debrief</h2>
 <p>Debrief is in the same menu. After the event, participants use it to share their feedback, and save their answers.</p>
-<h4>Step 9 &ndash; Review the Answers</h4>
+<h2>Step 9 &ndash; Review the Answers</h2>
 <p><a href="/redirect/event/manage/matchmaker/" target="_blank" rel="noopener"><strong>Event &gt; Matchmaker answers</strong></a> lists every participant with their answers, and shows the average rank of each faction, to help you assign characters. <a href="/redirect/event/manage/debrief/" target="_blank" rel="noopener"><strong>Event &gt; Debrief answers</strong></a> collects all the feedback on the event.</p>
 <hr>
 <p><strong>Related resources</strong></p>
@@ -5786,19 +5787,19 @@ INSERT INTO public.larpmanager_larpmanagerguide VALUES (7, NULL, false, '2025-01
 ', '', true, 'approval, signup request, matchmaker, debrief, feedback, faction preference', 'user-check', 'Registrations', 'aRwfsvPZo9c');
 INSERT INTO public.larpmanager_larpmanagerguide VALUES (8, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 8, 'Payments', 'How to manage player dues, configure payment methods and keep the event accounting up to date', 'payments', '<p>LarpManager makes it simple to collect payments from participants, track how much each player owes, process payments securely, and keep your accounting records accurate and up to date.</p>
 <hr>
-<h4>Step 1 &ndash; Enable Payments</h4>
+<h2>Step 1 &ndash; Enable Payments</h2>
 <p>Activate the <a href="/tutorials/payments/">Payments</a> feature for the organization. This unlocks ticket prices, fees and accounting tracking.</p>
-<h4>Step 2 &ndash; Configure Payment Methods</h4>
+<h2>Step 2 &ndash; Configure Payment Methods</h2>
 <p>Choose which payment gateways will be available to players, and enter the details of each one. Follow the <a href="/tutorials/payments/">setup tutorials</a> to retrieve the credentials required by each gateway.</p>
-<h4>Step 3 &ndash; Create the Event and Set Ticket Prices</h4>
+<h2>Step 3 &ndash; Create the Event and Set Ticket Prices</h2>
 <p>Create your event, then open <a href="/redirect/event/manage/tickets/" target="_blank" rel="noopener"><strong>Event &gt; Tickets</strong></a> and set the price of each ticket.</p>
-<h4>Step 4 &ndash; Add Paid Registration Options</h4>
+<h2>Step 4 &ndash; Add Paid Registration Options</h2>
 <p>Open <a href="/redirect/event/manage/form/" target="_blank" rel="noopener"><strong>Event &gt; Form</strong></a> to add <a href="/tutorials/registration-form/#manage-options">registration options</a>. Assign a price to any option that should affect the total amount due.</p>
-<h4>Step 5 &ndash; Player Registration</h4>
+<h2>Step 5 &ndash; Player Registration</h2>
 <p>Players register through the event page. The total is calculated automatically, including the ticket and the selected options.</p>
-<h4>Step 6 &ndash; Process Payment</h4>
+<h2>Step 6 &ndash; Process Payment</h2>
 <p>After registration, players choose one of the configured gateways. With a bank transfer, they notify the organizer once it is done, and you confirm it from <a href="/redirect/event/manage/payments/" target="_blank" rel="noopener"><strong>Event &gt; Payments</strong></a> after receiving it.</p>
-<h4>Step 7 &ndash; Accurate, Real-Time Accounting</h4>
+<h2>Step 7 &ndash; Accurate, Real-Time Accounting</h2>
 <p>Open <a href="/redirect/event/manage/accounting/" target="_blank" rel="noopener"><strong>Event &gt; Accounting</strong></a> for an always up-to-date overview of the finances of your event, including revenue and balances.</p>
 <hr>
 <p><strong>Related resources</strong></p>
@@ -5816,19 +5817,19 @@ INSERT INTO public.larpmanager_larpmanagerguide VALUES (8, NULL, false, '2025-01
 ', '', true, 'payments, payment methods, dues, fees, registration accounting', 'coins', 'Accounting', 'CGvtcY3Jato');
 INSERT INTO public.larpmanager_larpmanagerguide VALUES (9, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 9, 'Payment plans and deadlines', 'How to split the registration fee into instalments, add late surcharges, track overdue payments and send automatic reminders', 'payment-plans', '<p>Most paid events need more than a single payment. With LarpManager you can split the fee into instalments, make late registrations cost more, see at a glance who is behind on their payments, and let automatic emails remind them.</p>
 <hr>
-<h4>Step 1 &ndash; Turn On Fixed Instalments</h4>
+<h2>Step 1 &ndash; Turn On Fixed Instalments</h2>
 <p>In <a href="/redirect/event/manage/features/" target="_blank" rel="noopener"><strong>Event &gt; Features</strong></a>, activate <strong>Fixed instalments</strong> to give everyone the same payment schedule. As an alternative, <strong>Dynamic rates</strong> let players choose how many rates to pay, spread until the event: when both are active, fixed instalments take precedence.</p>
-<h4>Step 2 &ndash; Split the Fee Into Instalments</h4>
+<h2>Step 2 &ndash; Split the Fee Into Instalments</h2>
 <p>Add one instalment for each deadline. Set the amount to be paid by then, a deadline in days from registration or a fixed date, and the tickets it applies to. An amount of 0 asks for whatever is still outstanding, which is handy for the last instalment.</p>
-<h4>Step 3 &ndash; Charge Late Registrations More</h4>
+<h2>Step 3 &ndash; Charge Late Registrations More</h2>
 <p>Activate the <strong>Surcharge</strong> feature and add a surcharge with its starting date. Every registration made after that date pays the extra amount, which rewards those who sign up early.</p>
-<h4>Step 4 &ndash; The Player Signs Up</h4>
+<h2>Step 4 &ndash; The Player Signs Up</h2>
 <p>The registration form adds the surcharge to the ticket price. Once registered, players see only the instalment currently due, with its amount and deadline, on the event page.</p>
-<h4>Step 5 &ndash; Track Deadlines and Send Reminders</h4>
+<h2>Step 5 &ndash; Track Deadlines and Send Reminders</h2>
 <p>In <a href="/redirect/manage/features/" target="_blank" rel="noopener"><strong>Organization &gt; Features</strong></a>, activate <strong>Deadlines</strong> and <strong>Reminder</strong>. In <a href="/redirect/manage/config/deadlines/" target="_blank" rel="noopener"><strong>Organization &gt; Configuration &gt; Deadline</strong></a>, set the tolerance (the days of delay before a registration is marked for cancellation) and how often organizers receive a summary of missed deadlines; in <a href="/redirect/manage/config/remind/" target="_blank" rel="noopener"><strong>Organization &gt; Configuration &gt; Reminder</strong></a>, set how often players receive their reminders.</p>
-<h4>Step 6 &ndash; Review the Deadlines Dashboard</h4>
+<h2>Step 6 &ndash; Review the Deadlines Dashboard</h2>
 <p>Open <a href="/redirect/manage/deadlines/" target="_blank" rel="noopener"><strong>Organization &gt; Deadlines</strong></a> to see who is late on every upcoming event, grouped by problem, with names and emails. Players past the tolerance are listed for cancellation: LarpManager never cancels a registration by itself, so you decide what to do.</p>
-<h4>Step 7 &ndash; Players Are Reminded Automatically</h4>
+<h2>Step 7 &ndash; Players Are Reminded Automatically</h2>
 <p>Every few days, each player late on a payment receives an email with the amount due and a link to pay. Every message sent is listed in <a href="/redirect/manage/mail/archive/" target="_blank" rel="noopener"><strong>Organization &gt; Archive</strong></a>.</p>
 <hr>
 <p><strong>Related resources</strong></p>
@@ -5842,19 +5843,19 @@ INSERT INTO public.larpmanager_larpmanagerguide VALUES (9, NULL, false, '2025-01
 ', '', true, 'instalments, installments, quotas, surcharge, deadlines, reminders, overdue', 'calendar-check', 'Accounting', '1BQgwgk4lxw');
 INSERT INTO public.larpmanager_larpmanagerguide VALUES (19, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 19, 'Inventory', 'How to track props and their quantities in numbered boxes on your shelves, assign them to event areas and load them from the manifest', 'inventory', '<p>Props, costumes and set dressing live in boxes on shelves between events. LarpManager keeps an <strong>inventory</strong> of every box, where it sits and what it holds, then turns the props each event needs into a <strong>manifest</strong> your crew can load from and check on site.</p>
 <hr>
-<h4>Step 1 &ndash; Turn On the Warehouse</h4>
+<h2>Step 1 &ndash; Turn On the Warehouse</h2>
 <p>In <a href="/redirect/manage/features/" target="_blank" rel="noopener"><strong>Organization &gt; Features</strong></a>, check Warehouse and confirm. The warehouse belongs to the organization, so every event shares the same boxes and items. Then open <a href="/redirect/manage/config/warehouse/" target="_blank" rel="noopener"><strong>Organization &gt; Configuration &gt; Warehouse</strong></a> and check Quantity to count how many of each prop you own.</p>
-<h4>Step 2 &ndash; Number Your Boxes</h4>
+<h2>Step 2 &ndash; Number Your Boxes</h2>
 <p>Each container is a physical box. Click New, give it the number written on the box, such as Box 12, and in Position note where it sits: the shelf and the height, such as Shelf A, height 3. Add a short description of its content, then repeat for every box on your shelves.</p>
-<h4>Step 3 &ndash; Add Items with a Photo</h4>
+<h2>Step 3 &ndash; Add Items with a Photo</h2>
 <p>Open <a href="/redirect/manage/warehouse/items/" target="_blank" rel="noopener"><strong>Organization &gt; Items</strong></a> and click New. Name the prop, set in Quantity how many you own in total, choose the box it is stored in, add tags to group similar props, such as Lighting, and upload a photo so whoever packs or unpacks the box knows what to look for.</p>
-<h4>Step 4 &ndash; Create the Event Areas</h4>
+<h2>Step 4 &ndash; Create the Event Areas</h2>
 <p>Switch to your event and open <a href="/redirect/event/manage/warehouse/area/" target="_blank" rel="noopener"><strong>Event &gt; Area</strong></a>. Areas are the places of the event where props are set up, such as the Tavern or the Camp. Give each one a name and a position on site.</p>
-<h4>Step 5 &ndash; Assign the Props to Each Area</h4>
+<h2>Step 5 &ndash; Assign the Props to Each Area</h2>
 <p>Click Item assignments on an area, then type in Quantity how many of each prop it needs. Available shows what is left once the other areas of the event have taken their share, so you never assign more than you own. Add a note for the crew, such as how to set them up. Changes are saved as you type.</p>
-<h4>Step 6 &ndash; Load the Boxes from the Manifest</h4>
+<h2>Step 6 &ndash; Load the Boxes from the Manifest</h2>
 <p><a href="/redirect/event/manage/warehouse/manifest/" target="_blank" rel="noopener"><strong>Event &gt; Manifest</strong></a> lists every prop of the event with its area, how many to bring, its box and the shelf the box sits on. Sort it by container to walk the shelves box by box, and mark each prop as Loaded when it goes on the van.</p>
-<h4>Step 7 &ndash; Check What Is Set Up on Site</h4>
+<h2>Step 7 &ndash; Check What Is Set Up on Site</h2>
 <p>On site, mark each prop as Deployed once it is in its area. With both columns ticked, nothing gets left behind in the warehouse or on site.</p>
 <hr>
 <p><strong>Related resources</strong></p>
@@ -5867,21 +5868,21 @@ INSERT INTO public.larpmanager_larpmanagerguide VALUES (19, NULL, false, '2025-0
 ', '', true, 'inventory, warehouse, props, boxes, quantities, manifest', 'boxes-stacked', 'Organization', 'vuP01x3PVJQ');
 INSERT INTO public.larpmanager_larpmanagerguide VALUES (10, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 10, 'Event accounting', 'How to track staff expenses, outflows and inflows, read the final balance of your event, and refund staff credits', 'accounting', '<p>Beyond registration fees, every event has its own costs and extra income. LarpManager collects staff expenses, payments made by the organization and other income in one place, and computes the final balance of each event.</p>
 <hr>
-<h4>Step 1 &ndash; Enable the Accounting Tools</h4>
+<h2>Step 1 &ndash; Enable the Accounting Tools</h2>
 <p>In <a href="/redirect/manage/features/" target="_blank" rel="noopener"><strong>Organization &gt; Features</strong></a>, activate <a href="/tutorials/accounting/">Expenses, Inflows, Outflows and Refunds</a>. Expenses also activates Credits, used to pay back the staff.</p>
-<h4>Step 2 &ndash; Staff Upload Their Receipts</h4>
+<h2>Step 2 &ndash; Staff Upload Their Receipts</h2>
 <p>Staff members with the Upload Expenses permission open <a href="/redirect/event/manage/upload_expenses/" target="_blank" rel="noopener"><strong>Event &gt; Upload Expenses</strong></a> and click "New". They enter the amount, the receipt, the type and a short description of what they paid out of pocket, with one request for each receipt.</p>
-<h4>Step 3 &ndash; Approve the Expenses</h4>
+<h2>Step 3 &ndash; Approve the Expenses</h2>
 <p>Review each receipt in <a href="/redirect/event/manage/expenses/" target="_blank" rel="noopener"><strong>Event &gt; Expenses</strong></a> and click "Approve". The amounts are issued as credits to the staff member, who can use them for future registrations or ask for a refund.</p>
-<h4>Step 4 &ndash; Staff Request a Refund of Their Credits</h4>
+<h2>Step 4 &ndash; Staff Request a Refund of Their Credits</h2>
 <p>Staff members find their credits in Accounting, from the sidebar of the home page. They click "Submit a new refund request", enter the payment details and the amount, up to their credits. The organization reviews the request in <a href="/redirect/manage/refunds/" target="_blank" rel="noopener"><strong>Organization &gt; Refunds</strong></a> and marks it as done after the transfer.</p>
-<h4>Step 5 &ndash; Record the Outflows</h4>
+<h2>Step 5 &ndash; Record the Outflows</h2>
 <p>Payments made from the organization accounts, such as the venue rent, go in <a href="/redirect/event/manage/outflows/" target="_blank" rel="noopener"><strong>Event &gt; Outflows</strong></a>. Add the amount, a description, the invoice and the type of cost.</p>
-<h4>Step 6 &ndash; Record the Inflows</h4>
+<h2>Step 6 &ndash; Record the Inflows</h2>
 <p>Income that does not come from registration fees, such as a sponsorship, goes in <a href="/redirect/event/manage/inflows/" target="_blank" rel="noopener"><strong>Event &gt; Inflows</strong></a>, with its amount, description and document.</p>
-<h4>Step 7 &ndash; Read the Event Balance</h4>
+<h2>Step 7 &ndash; Read the Event Balance</h2>
 <p><a href="/redirect/event/manage/accounting/" target="_blank" rel="noopener"><strong>Event &gt; Accounting</strong></a> adds everything up: realized revenue (registration fees plus inflows), total costs (expenses plus outflows) and the net profit of the event, with a breakdown of each entry.</p>
-<h4>Step 8 &ndash; Close the Event</h4>
+<h2>Step 8 &ndash; Close the Event</h2>
 <p>Once the event is over, set its status to Concluded from the dashboard. Its net profit then joins the Global balance in <a href="/redirect/manage/accounting/" target="_blank" rel="noopener"><strong>Organization &gt; Accounting</strong></a>.</p>
 <hr>
 <p><strong>Related resources</strong></p>
@@ -5895,17 +5896,17 @@ INSERT INTO public.larpmanager_larpmanagerguide VALUES (10, NULL, false, '2025-0
 ', '', true, 'accounting, expenses, inflows, outflows, balance, refunds, credits', 'calculator', 'Accounting', 'XDQD15lDAZs');
 INSERT INTO public.larpmanager_larpmanagerguide VALUES (11, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 11, 'Character creation', 'How players create and submit characters, with staff able to review, request changes, and approve submissions', 'creation', '<p>With LarpManager, you can manage player-created characters with a clear approval process. Players propose their characters; staff can request changes or approve them.</p>
 <hr>
-<h4>Step 1 &ndash; Create the Event</h4>
+<h2>Step 1 &ndash; Create the Event</h2>
 <p>Create a new event, then enable <a href="/tutorials/character-creation/">character creation</a> to allow players to create and manage their own characters.</p>
-<h4>Step 2 &ndash; Configure the Event</h4>
+<h2>Step 2 &ndash; Configure the Event</h2>
 <p>In the event configuration, turn on the <a href="/tutorials/character-creation/#approval">approval process</a>.</p>
-<h4>Step 3 &ndash; Define Character Fields</h4>
+<h2>Step 3 &ndash; Define Character Fields</h2>
 <p>Add the <a href="/tutorials/character-form/#manage-fields">fields</a> players fill in, such as background, class or origin. Choose which fields lock once the character is approved, and which stay editable by the player after approval.</p>
-<h4>Step 4 &ndash; Test the Player View</h4>
+<h2>Step 4 &ndash; Test the Player View</h2>
 <p>Sign up for the event as a player, then open the character creation form and fill in the requested data.</p>
-<h4>Step 5 &ndash; Propose the Character</h4>
+<h2>Step 5 &ndash; Propose the Character</h2>
 <p>The player confirms and submits the character. Staff see it waiting for approval, and can either request changes or approve it.</p>
-<h4>Step 6 &ndash; Approval and Publishing</h4>
+<h2>Step 6 &ndash; Approval and Publishing</h2>
 <p>Once approved, the character appears in the <a href="/tutorials/characters/#gallery-and-search">gallery</a>. The player can now edit only the fields you allowed to stay editable after approval.</p>
 <hr>
 <p><strong>Related resources</strong></p>
@@ -5920,17 +5921,17 @@ INSERT INTO public.larpmanager_larpmanagerguide VALUES (11, NULL, false, '2025-0
 ', '', true, 'character creation, player characters, approval, character form', 'pen-nib', 'Characters', 'XyhQnXqRiLo');
 INSERT INTO public.larpmanager_larpmanagerguide VALUES (12, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 12, 'Character progression', 'How to manage character progression with XP tracking, abilities / skills tree, and a player-friendly interface', 'xp', '<p>LarpManager makes character progression easy and structured: organizers can assign XP, define abilities with detailed constraints, and give players a clean interface to choose them. Everything stays transparent, letting organizers keep full oversight of character growth.</p>
 <hr>
-<h4>Step 1 &ndash; Create the Event</h4>
+<h2>Step 1 &ndash; Create the Event</h2>
 <p>Create a new event, then enable its features: <a href="/guide/creation/">character creation</a> and Experience points.</p>
-<h4>Step 2 &ndash; Configure the Event</h4>
+<h2>Step 2 &ndash; Configure the Event</h2>
 <p>In the <a href="/tutorials/xp/#configurations">event configuration</a>, set the starting XP and let players pick abilities themselves.</p>
-<h4>Step 3 &ndash; Define Ability Types</h4>
+<h2>Step 3 &ndash; Define Ability Types</h2>
 <p>Create broad categories for abilities, such as Skills, Powers or Perks. Types organize abilities for players.</p>
-<h4>Step 4 &ndash; Create Abilities</h4>
+<h2>Step 4 &ndash; Create Abilities</h2>
 <p>Add individual <a href="/tutorials/xp/#abilities">abilities</a>, each with a name, a type and an XP cost. An ability can require others as prerequisites, letting you build progression trees.</p>
-<h4>Step 5 &ndash; Test the Player View</h4>
+<h2>Step 5 &ndash; Test the Player View</h2>
 <p>Sign up and create a character, then spend XP on an ability. Players only see abilities they can afford, so an ability costing more than the available XP stays hidden.</p>
-<h4>Step 6 &ndash; Award Experience Points</h4>
+<h2>Step 6 &ndash; Award Experience Points</h2>
 <p><a href="/tutorials/xp/#awards">Give XP</a> to any group of characters. With the award, new abilities can be bought, and the bought ones are listed on the character.</p>
 <hr>
 <p><strong>Related resources</strong></p>
@@ -5944,17 +5945,17 @@ INSERT INTO public.larpmanager_larpmanagerguide VALUES (12, NULL, false, '2025-0
 ', '', true, 'character progression, experience points, xp, abilities, skills', 'star', 'Characters', 'eFpxNMqGq1c');
 INSERT INTO public.larpmanager_larpmanagerguide VALUES (13, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 13, 'Campaigns', 'How to configure LARP campaign events, connecting multiple sessions so players can keep and develop the same character across events', 'campaign', '<p>LarpManager makes it simple to run LARP <strong>campaigns</strong>: a series of connected events set in the same narrative universe, where players create a character and continue their story across multiple sessions.</p>
 <hr>
-<h4>Step 1 &ndash; Create the First Event</h4>
+<h2>Step 1 &ndash; Create the First Event</h2>
 <p>Start from a <a href="/guide/first/">regular event</a>: no special settings are needed at this stage.</p>
-<h4>Step 2 &ndash; Enable Character Creation</h4>
+<h2>Step 2 &ndash; Enable Character Creation</h2>
 <p>In the first event, enable <a href="/guide/creation/">character creation</a> to let players create their own characters, and allow each player one character.</p>
-<h4>Step 3 &ndash; The Player Registers</h4>
+<h2>Step 3 &ndash; The Player Registers</h2>
 <p>The player signs up for the event, then creates their character.</p>
-<h4>Step 4 &ndash; Enable Campaigns</h4>
+<h2>Step 4 &ndash; Enable Campaigns</h2>
 <p>In the organization features, turn on <a href="/tutorials/manage-events/#campaign">Campaign</a>.</p>
-<h4>Step 5 &ndash; Create the Next Event</h4>
+<h2>Step 5 &ndash; Create the Next Event</h2>
 <p>Create the next event and link it to the first one. Features and configuration are imported automatically. Repeat this for every event of the series. To repeat the same event on new dates instead, <a href="/guide/manage/">add a session</a>.</p>
-<h4>Step 6 &ndash; Characters Carry Over</h4>
+<h2>Step 6 &ndash; Characters Carry Over</h2>
 <p>The player registers for the next event and already has the same character.</p>
 <hr>
 <p><strong>Related resources</strong></p>
@@ -5967,7 +5968,7 @@ INSERT INTO public.larpmanager_larpmanagerguide VALUES (13, NULL, false, '2025-0
 <li>Configure <strong>abilities</strong> and assign <strong>experience points</strong> across the campaign (<a href="/guide/xp/">read here</a>)</li>
 </ul>
 ', '', true, 'campaign, sessions, recurring characters, continuity', 'calendar-days', 'Characters', 'ZvKKQxJkrF8');
-INSERT INTO public.larpmanager_larpmanagerguide VALUES (20, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 20, 'Character sheet PDFs', 'How to generate character sheet PDFs, set page layout, header and footer, sizes and colors, and customize them with a background, your fonts and CSS', 'pdf', '<p>LarpManager turns every character into a printable <strong>PDF sheet</strong>, ready for players and for your printed materials. The standard layout works out of the box, and a few options give it the look of your event: page format, header and footer, sizes and colors, a <strong>background image</strong>, your own <strong>fonts</strong>, and custom <strong>CSS</strong> for anything else.</p><hr><h4>Step 1 &ndash; Turn on PDF generation</h4><p>Go to <a href="/redirect/event/manage/features/" target="_blank" rel="noopener"><strong>Event &gt; Features</strong></a> and activate <em>PDF generation</em>, which needs <em>Characters</em>. You land on <a href="/redirect/event/manage/pdf/" target="_blank" rel="noopener"><strong>Event &gt; PDF</strong></a>, where sheets, gallery and profiles are generated for you.</p><h4>Step 2 &ndash; Try the standard sheet</h4><p>Under <em>Try the sheet generation</em>, pick a character and open the <em>Complete sheet</em>: it holds everything the player should read, from presentation and text to factions and relationships. Without any option, it uses a clean standard layout.</p><h4>Step 3 &ndash; Set the page layout</h4><p>Choose the <em>Page size</em> (A4, A5 or Letter, also landscape) and the <em>Page margin</em> in centimeters. <em>Header</em> adds the names of organization, character and event on top of each page; <em>Footer</em> adds the event name and the page number. <em>Title size</em> and <em>Text size</em> are in percent of the standard one, and the colors set titles, text, links, bold text and separator lines. Every change is saved right away, so you can open the sheet again and see the result without confirming.</p><h4>Step 4 &ndash; Add a background and your fonts</h4><p>Upload a <em>Background image</em>: it is stretched over the whole page, so pick one with a calm center and set the margin to keep the text inside any frame. Then upload a TTF font for the titles and one for the text, to give the sheet the mood of your event.</p><h4>Step 5 &ndash; Fine-tune with your own CSS</h4><p>The <em>CSS</em> field is applied after all the other options, so it has the last word on every element. For example, <code>#char_name { text-transform: uppercase; border-bottom: 2px solid #8C6A3F; }</code> puts the character name in capitals and underlines it.</p><h4>Step 6 &ndash; Print and share the sheets</h4><p>The <em>Lightweight sheet</em> is a plain version, cheaper to print. From the top of the page you can download the gallery and the profiles, pick any set of sheets with <em>Bulk download</em>, or get all the printable sheets as a ZIP. Players download their own sheet from their character page.</p>
+INSERT INTO public.larpmanager_larpmanagerguide VALUES (20, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 20, 'Character sheet PDFs', 'How to generate character sheet PDFs, set page layout, header and footer, sizes and colors, and customize them with a background, your fonts and CSS', 'pdf', '<p>LarpManager turns every character into a printable <strong>PDF sheet</strong>, ready for players and for your printed materials. The standard layout works out of the box, and a few options give it the look of your event: page format, header and footer, sizes and colors, a <strong>background image</strong>, your own <strong>fonts</strong>, and custom <strong>CSS</strong> for anything else.</p><hr><h2>Step 1 &ndash; Turn on PDF generation</h2><p>Go to <a href="/redirect/event/manage/features/" target="_blank" rel="noopener"><strong>Event &gt; Features</strong></a> and activate <em>PDF generation</em>, which needs <em>Characters</em>. You land on <a href="/redirect/event/manage/pdf/" target="_blank" rel="noopener"><strong>Event &gt; PDF</strong></a>, where sheets, gallery and profiles are generated for you.</p><h2>Step 2 &ndash; Try the standard sheet</h2><p>Under <em>Try the sheet generation</em>, pick a character and open the <em>Complete sheet</em>: it holds everything the player should read, from presentation and text to factions and relationships. Without any option, it uses a clean standard layout.</p><h2>Step 3 &ndash; Set the page layout</h2><p>Choose the <em>Page size</em> (A4, A5 or Letter, also landscape) and the <em>Page margin</em> in centimeters. <em>Header</em> adds the names of organization, character and event on top of each page; <em>Footer</em> adds the event name and the page number. <em>Title size</em> and <em>Text size</em> are in percent of the standard one, and the colors set titles, text, links, bold text and separator lines. Every change is saved right away, so you can open the sheet again and see the result without confirming.</p><h2>Step 4 &ndash; Add a background and your fonts</h2><p>Upload a <em>Background image</em>: it is stretched over the whole page, so pick one with a calm center and set the margin to keep the text inside any frame. Then upload a TTF font for the titles and one for the text, to give the sheet the mood of your event.</p><h2>Step 5 &ndash; Fine-tune with your own CSS</h2><p>The <em>CSS</em> field is applied after all the other options, so it has the last word on every element. For example, <code>#char_name { text-transform: uppercase; border-bottom: 2px solid #8C6A3F; }</code> puts the character name in capitals and underlines it.</p><h2>Step 6 &ndash; Print and share the sheets</h2><p>The <em>Lightweight sheet</em> is a plain version, cheaper to print. From the top of the page you can download the gallery and the profiles, pick any set of sheets with <em>Bulk download</em>, or get all the printable sheets as a ZIP. Players download their own sheet from their character page.</p>
 <hr>
 <p><strong>Related resources</strong></p>
 <ul>
@@ -5981,17 +5982,17 @@ INSERT INTO public.larpmanager_larpmanagerguide VALUES (20, NULL, false, '2025-0
 ', '', true, 'pdf, character sheet, print, layout, fonts, background, css', 'file-pdf', 'Organization', 'eLjpuakdNqg');
 INSERT INTO public.larpmanager_larpmanagerguide VALUES (14, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 14, 'Character fields, factions and plots', 'How to write characters with custom fields, organize them in factions and link them to plots', 'writing', '<p>LarpManager offers a variety of tools to help you write characters: you can organize them into <strong>factions</strong> and connect them to <strong>plots</strong> that drive quests, storylines and scenarios.</p>
 <hr>
-<h4>Step 1 &ndash; Create the Event</h4>
+<h2>Step 1 &ndash; Create the Event</h2>
 <p>Create your event: the character tools are ready to use.</p>
-<h4>Step 2 &ndash; Enable Factions and Plots</h4>
+<h2>Step 2 &ndash; Enable Factions and Plots</h2>
 <p>In the event features, activate <a href="/tutorials/factions/">Factions</a> and <a href="/tutorials/plots/">Plots</a> to structure group dynamics and narrative arcs.</p>
-<h4>Step 3 &ndash; Design the Character Form</h4>
+<h2>Step 3 &ndash; Design the Character Form</h2>
 <p>Add any number and type of <a href="/tutorials/character-form/#manage-fields">fields</a>, and choose who can see each one. Drag a field to change its position.</p>
-<h4>Step 4 &ndash; Write Characters</h4>
+<h2>Step 4 &ndash; Write Characters</h2>
 <p>Fill in the fields of <a href="/tutorials/characters/#manage-characters">each character</a> directly in the system, with automatic saving. Every saved text stays available as a version.</p>
-<h4>Step 5 &ndash; Create Factions</h4>
+<h2>Step 5 &ndash; Create Factions</h2>
 <p>Create factions and group characters into them.</p>
-<h4>Step 6 &ndash; Create Plots</h4>
+<h2>Step 6 &ndash; Create Plots</h2>
 <p>Create a plot for the event: its text is shared by every linked character. Link characters to plots, with their role in each. Each plot shows the characters involved, and the sheet combines fields, texts, factions and plots.</p>
 <hr>
 <p><strong>Related resources</strong></p>
@@ -6010,17 +6011,17 @@ INSERT INTO public.larpmanager_larpmanagerguide VALUES (14, NULL, false, '2025-0
 ', '', true, 'writing, characters, factions, plots, character form', 'feather', 'Writing', 'dfSwigh8Fgs');
 INSERT INTO public.larpmanager_larpmanagerguide VALUES (15, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 15, 'Publishing characters', 'How to link characters with reference codes, then publish their sheets to players step by step', 'publishing', '<p>Write character sheets the way you prefer, linking characters to each other with <strong>reference codes</strong>, and keep them hidden until you are ready: with <strong>field visibility</strong> you choose which fields players see, and when.</p>
 <hr>
-<h4>Step 1 &ndash; Reference Other Characters</h4>
+<h2>Step 1 &ndash; Reference Other Characters</h2>
 <p>While writing a character, type <strong>#</strong> and pick another character: its number is inserted in the text. Use <strong>@</strong> for a one-way link, and <strong>^</strong> for a simple mention.</p>
-<h4>Step 2 &ndash; References Become Links</h4>
+<h2>Step 2 &ndash; References Become Links</h2>
 <p>On the sheet, each number becomes a link to the character: hover it to preview the character and their player. The <strong>relationships</strong> of the character are shown on the sheet too.</p>
-<h4>Step 3 &ndash; Enable Field Visibility</h4>
+<h2>Step 3 &ndash; Enable Field Visibility</h2>
 <p>By default, players see every field of their sheet. In the event configuration, under <em>Characters</em>, enable <strong>Field visibility</strong> to choose what to show and when.</p>
-<h4>Step 4 &ndash; Players See Nothing Yet</h4>
+<h2>Step 4 &ndash; Players See Nothing Yet</h2>
 <p>While you are still writing, the sheet of the player stays empty.</p>
-<h4>Step 5 &ndash; Reveal Name and Presentation</h4>
+<h2>Step 5 &ndash; Reveal Name and Presentation</h2>
 <p>In the event settings, under <em>Visibility</em>, pick the fields to show. Public fields go to every participant, private ones only to the player of the character. Players can now browse the characters in the gallery, and read the presentation of their own.</p>
-<h4>Step 6 &ndash; Reveal the Full Sheet</h4>
+<h2>Step 6 &ndash; Reveal the Full Sheet</h2>
 <p>Right before the event, show the text and the relationships: the player now reads the full sheet, with links to the other characters.</p>
 <hr>
 <p><strong>Related resources</strong></p>
@@ -6035,19 +6036,19 @@ INSERT INTO public.larpmanager_larpmanagerguide VALUES (15, NULL, false, '2025-0
 ', '', true, 'publishing, visibility, references, character sheet, reveal', 'eye', 'Writing', 'gawXyccgiL0');
 INSERT INTO public.larpmanager_larpmanagerguide VALUES (16, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 16, 'Quests and traits', 'How to write quest types, quests and traits, let participants choose them, and assign them to characters', 'quests', '<p>Quests and traits let you write parts of the character sheets as reusable pieces. Participants choose the traits they prefer, and each one is then assigned to a character, who reads its text in the character sheet.</p>
 <hr>
-<h4>Step 1 &ndash; Enable Quests and Traits</h4>
+<h2>Step 1 &ndash; Enable Quests and Traits</h2>
 <p>In the event features, activate <a href="/tutorials/quests/">Quests and Traits</a>, together with the <a href="/tutorials/casting/">Casting algorithm</a> to collect the preferences of participants.</p>
-<h4>Step 2 &ndash; Create a Quest Type</h4>
+<h2>Step 2 &ndash; Create a Quest Type</h2>
 <p>In <a href="/redirect/event/manage/quest_types/" target="_blank" rel="noopener"><strong>Event &gt; Quest type</strong></a>, create a quest type, such as Heist roles. It groups quests of the same category: each character gets at most one trait per quest type.</p>
-<h4>Step 3 &ndash; Write a Quest</h4>
+<h2>Step 3 &ndash; Write a Quest</h2>
 <p>In <a href="/redirect/event/manage/quests/" target="_blank" rel="noopener"><strong>Event &gt; Quest</strong></a>, create a quest of that type. Its presentation is shown to all participants, while its text is visible only to the characters assigned one of its traits.</p>
-<h4>Step 4 &ndash; Add Its Traits</h4>
+<h2>Step 4 &ndash; Add Its Traits</h2>
 <p>In <a href="/redirect/event/manage/traits/" target="_blank" rel="noopener"><strong>Event &gt; Traits</strong></a>, add the traits of the quest, one for each role. Type # in the text to reference another trait: once traits are assigned, the reference shows the name of the character who received it.</p>
-<h4>Step 5 &ndash; Choose Your Preferred Traits</h4>
+<h2>Step 5 &ndash; Choose Your Preferred Traits</h2>
 <p>Participants find the quests in the Quest entry of the event menu, with their presentation and traits. In Casting, they select the quest type and rank the traits they prefer.</p>
-<h4>Step 6 &ndash; Assign the Traits</h4>
+<h2>Step 6 &ndash; Assign the Traits</h2>
 <p>In <a href="/redirect/event/manage/casting/" target="_blank" rel="noopener"><strong>Event &gt; Casting</strong></a>, select the quest type and start the algorithm, which gives each participant a trait following their preferences, then upload the result. Participants who did not send preferences, such as late sign-ups, get a trait by hand from their registration in <a href="/redirect/event/manage/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Registrations</strong></a>.</p>
-<h4>Step 7 &ndash; Read the Trait in the Character Sheet</h4>
+<h2>Step 7 &ndash; Read the Trait in the Character Sheet</h2>
 <p>Each participant finds the assigned trait in the character sheet, with its references replaced by the names of the other characters. Hovering a name shows who plays that character, and the sheet links to each of them.</p>
 <hr>
 <p><strong>Related resources</strong></p>
@@ -6061,17 +6062,17 @@ INSERT INTO public.larpmanager_larpmanagerguide VALUES (16, NULL, false, '2025-0
 ', '', true, 'quests, traits, quest types, preferences, character sheet', 'dungeon', 'Writing', 'eDMeRsDlfro');
 INSERT INTO public.larpmanager_larpmanagerguide VALUES (17, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 17, 'Casting', 'How to assign characters using player preferences and an algorithm that maximizes overall satisfaction', 'assign', '<p>LarpManager helps you assign characters to players by collecting their preferences and running an algorithm that finds the best distribution, maximizing satisfaction for everyone.</p>
 <hr>
-<h4>Step 1 &ndash; Create the Event</h4>
+<h2>Step 1 &ndash; Create the Event</h2>
 <p>Create the event, enable the <a href="/tutorials/casting/#casting-algorithm">casting algorithm</a> and prepare the <a href="/guide/writing/">characters</a> players will choose from.</p>
-<h4>Step 2 &ndash; Configure the Event</h4>
+<h2>Step 2 &ndash; Configure the Event</h2>
 <p>In the event configuration, choose the minimum and maximum number of preferences each player can send.</p>
-<h4>Step 3 &ndash; Test the Player View</h4>
+<h2>Step 3 &ndash; Test the Player View</h2>
 <p>Sign up for the event as a player, as in the <a href="/guide/tickets/">registration form</a>, then choose characters in order of preference.</p>
-<h4>Step 4 &ndash; Run the Casting Algorithm</h4>
+<h2>Step 4 &ndash; Run the Casting Algorithm</h2>
 <p>As an organizer, review the preferences of every player, then start the algorithm. It finds the distribution that satisfies everyone most.</p>
-<h4>Step 5 &ndash; Refine and Re-run</h4>
+<h2>Step 5 &ndash; Refine and Re-run</h2>
 <p>Block any assignment that is not possible, then run the algorithm again as many times as needed.</p>
-<h4>Step 6 &ndash; Finalize Assignments</h4>
+<h2>Step 6 &ndash; Finalize Assignments</h2>
 <p>When satisfied, upload the result. Characters are now officially assigned to players.</p>
 <hr>
 <p><strong>Related resources</strong></p>
@@ -6086,19 +6087,19 @@ INSERT INTO public.larpmanager_larpmanagerguide VALUES (17, NULL, false, '2025-0
 ', '', true, 'casting, character assignment, preferences, algorithm', 'users', 'Writing', 'mnjboL3o9TQ');
 INSERT INTO public.larpmanager_larpmanagerguide VALUES (18, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 18, 'Membership', 'How players apply for membership, how to approve their requests, and how the annual fee is collected', 'membership', '<p>With the <a href="/tutorials/membership/">Membership</a> feature, only approved members can take part in the events of your organization. Each player downloads a request pre-filled with their data, signs it and uploads it with an identity document; the staff reviews and approves it, and the annual membership fee is added to the first payment of the year.</p>
 <hr>
-<h4>Step 1 &ndash; Enable Membership</h4>
+<h2>Step 1 &ndash; Enable Membership</h2>
 <p>Activate the <a href="/tutorials/membership/">Membership</a> feature in <a href="/redirect/manage/features/" target="_blank" rel="noopener"><strong>Organization &gt; Features</strong></a>. Its settings open right away: set the annual fee, which is added to the first registration payment of each membership year.</p>
-<h4>Step 2 &ndash; Write the Membership Request</h4>
+<h2>Step 2 &ndash; Write the Membership Request</h2>
 <p>The dashboard reminds you to set up the request text. In <a href="/redirect/manage/texts/" target="_blank" rel="noopener"><strong>Organization &gt; Texts</strong></a>, add a text of type Membership request: placeholders such as <code>{{ member.name }}</code> are filled in with the data of each member.</p>
-<h4>Step 3 &ndash; Register for the Event</h4>
+<h2>Step 3 &ndash; Register for the Event</h2>
 <p>When a player registers, the summary shows the total with the membership fee included, and explains that a membership request is needed to confirm the registration. The player then consents to share their personal data.</p>
-<h4>Step 4 &ndash; Upload the Signed Request</h4>
+<h2>Step 4 &ndash; Upload the Signed Request</h2>
 <p>The player downloads the request pre-filled with their data, signs it, and uploads the scan together with a photo of an identity document. After checking both documents, they send the request to the staff.</p>
-<h4>Step 5 &ndash; Approve the Request</h4>
+<h2>Step 5 &ndash; Approve the Request</h2>
 <p>New requests appear at the top of <a href="/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Organization &gt; Users</strong></a>. Open the request, review the documents and approve it: the player becomes a member. You can also reject it, and the player can submit a new one.</p>
-<h4>Step 6 &ndash; Pay Registration and Fee</h4>
+<h2>Step 6 &ndash; Pay Registration and Fee</h2>
 <p>Once approved, the member can pay. The payment page lists the registration fee and the membership fee together, and the member notifies the organizer after the transfer.</p>
-<h4>Step 7 &ndash; Confirm the Payment</h4>
+<h2>Step 7 &ndash; Confirm the Payment</h2>
 <p>Confirm the transfer in <a href="/redirect/event/manage/payments/" target="_blank" rel="noopener"><strong>Event &gt; Payments</strong></a>. <a href="/redirect/event/manage/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Registrations</strong></a> shows the membership status and the payments of each participant.</p>
 <hr>
 <p><strong>Related resources</strong></p>
@@ -6114,45 +6115,91 @@ INSERT INTO public.larpmanager_larpmanagerguide VALUES (18, NULL, false, '2025-0
 INSERT INTO public.larpmanager_larpmanagernewsletter VALUES (1, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'test@test.it', 'a');
 INSERT INTO public.larpmanager_larpmanagernewsletter VALUES (2, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'admin@test.it', 'a');
 
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (1, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Create Organization', 'create-organization', '<p>This tutorial explains how to create your organization, the space where all your events live, and how to find your way around the management interface: the top bar, the sidebar and the help links.</p>
-<p>To set up your organization, go to the <a href="/get-started/#get-started-real" target="_blank" rel="noopener"><strong>Get started</strong></a> page and complete the creation form:</p>
-<p><img src="/static/tutorials/001_create-organization_01.webp" alt="Create your organization form" width="942" height="1022"></p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (1, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'First Steps', 'first-steps', '<p>This tutorial explains how to create your organization and its first event, how to find your way around the management interface on your first visit, and how to complete the activation checklist to unlock all the features of LarpManager.</p>
 <hr>
-<h2>Organization settings</h2>
+<h2>Create your organization</h2>
+<p>Your organization is the space where all your events live. To create it, go to the <a href="/get-started/#get-started-real" target="_blank" rel="noopener"><strong>Get started</strong></a> page and complete the creation form:</p>
+<p><img src="/static/tutorials/000_first-steps_01.webp" alt="Create your organization form" width="942" height="1022"></p>
 <ul>
 <li><strong>Name</strong>: The full name of your organization.</li>
 <li><strong>Logo</strong>: An optional image used as your organization''s logo. You can upload any image format and size; it is scaled automatically.</li>
 <li><strong>Subdomain</strong>: The subdomain name for your organization. For example, if you choose "lp", all your pages are under <code>https://lp.larpmanager.com</code>. Use only letters and numbers - no spaces or symbols.</li>
 <li><strong>Payment currency</strong>: The currency used for all payments and pricing.</li>
 </ul>
+<p>Click Submit to create your subdomain. You are redirected to <a href="/redirect/manage/" target="_blank" rel="noopener"><strong>Organization &gt; Dashboard</strong></a>.</p>
+<p>You can change these settings at any time (see the <a href="/tutorials/create-organization/" target="_blank" rel="noopener"><em><strong>Organization Settings</strong></em></a> tutorial).</p>
 <hr>
-<p>Click Submit to create your subdomain.</p>
-<p>Upon submission, you are redirected to <a href="/redirect/manage/" target="_blank" rel="noopener"><strong>Organization &gt; Dashboard</strong></a>. From this hub, you can create events, configure sessions, and access all organization-level tools.</p>
-<p><em>Note: On first creation, the organization is in Lite Mode, where only basic functions are available. Complete the Activation Checklist to unlock Full Mode and access all features.</em></p>
-<p><em>Note: the screenshots in these tutorials show an example organization, "Test Organization", with one event, "Test Event". In your pages you will see the names of your own organization and events.</em></p>
+<h2>Create your first event</h2>
+<p>On your first visit, the dashboard asks for just one thing. Click "Create your first event":</p>
+<p><img src="/static/tutorials/000_first-steps_10.webp" alt="Create your first event" width="983" height="210"></p>
+<p>Enter the <strong>Event name</strong>, and the <strong>Start date</strong> and <strong>End date</strong> of the event. The other fields are optional, and you can fill them in later:</p>
+<p><img src="/static/tutorials/000_first-steps_11.webp" alt="First event form" width="992" height="716"></p>
+<p>Confirm to create the event. Your first event is visible on your home page, and its registrations open automatically. You can change both at any time from <a href="/redirect/event/manage/" target="_blank" rel="noopener"><strong>Event &gt; Dashboard</strong></a> (see <a href="/tutorials/manage-events/" target="_blank" rel="noopener"><em><strong>Manage Events</strong></em></a>).</p>
+<hr>
+<h2>Find your way around</h2>
+<p><em>Note: the screenshots in these tutorials show an example organization, "Test Organization", with one event, "Test Event". In your pages you see the names of your own organization and events.</em></p>
 <p>At the top is the top bar, visible only to users with a management role in the organization or in one of its events. On the left, it shows the name of your organization and of the events you manage: click one to open its management pages.</p>
-<p><img src="/static/tutorials/001_create-organization_02.webp" alt="Organization and event selector" width="304" height="49"></p>
+<p><img src="/static/tutorials/000_first-steps_02.webp" alt="Organization and event selector" width="304" height="49"></p>
 <p>On the right, the <strong>User</strong> / <strong>Admin</strong> switch moves between the management pages and the pages seen by participants:</p>
-<p><img src="/static/tutorials/001_create-organization_03.webp" alt="User and Admin switch" width="132" height="48"></p>
-<p>On the left side of the page is the sidebar, with links to all the active functions of the organization or event you are managing:</p>
-<p><img src="/static/tutorials/001_create-organization_04.webp" alt="Management sidebar" width="266" height="405"></p>
-<p><em>On mobile, the left button opens the sidebar, and the right one the topbar:</em> </p>
-<p><em><img src="/static/tutorials/001_create-organization_05.webp" alt="Mobile navigation bar" width="383" height="125"></em></p>
-<hr>
-<p>If in the future you need to update the Organization, go to <a href="/redirect/manage/organization/" target="_blank" rel="noopener"><strong>Organization &gt; Organization</strong></a>.</p>
-<hr>
+<p><img src="/static/tutorials/000_first-steps_03.webp" alt="User and Admin switch" width="132" height="48"></p>
+<p>On the left side of the page is the sidebar, with links to all the active functions of the organization or event you are managing. On your first visit it shows only the essential pages:</p>
+<p><img src="/static/tutorials/000_first-steps_04.webp" alt="Management sidebar in Lite Mode" width="260" height="198"></p>
+<p><em>On mobile, the left button opens the sidebar, and the right one the topbar:</em></p>
+<p><img src="/static/tutorials/000_first-steps_05.webp" alt="Mobile navigation bar" width="383" height="79"></p>
 <p>If you need any help, click the question mark in the top bar: it lists your roles, the tutorials, the guides and the other LarpManager help pages.</p>
-<p><img src="/static/tutorials/001_create-organization_06b.webp" alt="Help menu" width="214" height="511"></p>
+<p><img src="/static/tutorials/000_first-steps_06.webp" alt="Help menu" width="214" height="457"></p>
+<hr>
+<h2>Lite mode</h2>
+<p>A new organization starts in Lite Mode, a simplified environment with only the essentials: events, tickets, registration form, registrations, payment methods and characters. The other management pages are not available: opening one shows a message asking you to complete the activation checklist.</p>
+<p>The dashboard shows how much of the activation checklist you have completed:</p>
+<p><img src="/static/tutorials/000_first-steps_07.webp" alt="Lite Mode progress on the dashboard" width="983" height="82"></p>
+<p>Click "Watch the video guide", here or on the activation page, to watch the <a href="/guide/first/" target="_blank" rel="noopener"><em><strong>Your first event</strong></em></a> guide, which completes every step of the checklist.</p>
+<hr>
+<h2>Activation checklist</h2>
+<p>Click the link on the dashboard, or go to <a href="/redirect/manage/activation/" target="_blank" rel="noopener"><strong>Organization &gt; Activation</strong></a>. The page lists what you unlock by completing the checklist:</p>
+<p><img src="/static/tutorials/000_first-steps_08.webp" alt="Features unlocked by the activation" width="992" height="487"></p>
+<p>Below is the checklist, with the status of each step:</p>
+<p><img src="/static/tutorials/000_first-steps_09.webp" alt="Activation checklist" width="983" height="573"></p>
+<ul>
+<li><strong>Event creation</strong>: create your first event (see <a href="/tutorials/first-steps/#create-your-first-event" target="_blank" rel="noopener"><em><strong>Create your first event</strong></em></a>).</li>
+<li><strong>Payment methods</strong>: choose how participants pay, and enter the details of each method (see <a href="/tutorials/payments/" target="_blank" rel="noopener"><em><strong>Payments</strong></em></a>).</li>
+<li><strong>Registration tickets</strong>: set the price of the Standard ticket, or add other tickets (see <a href="/tutorials/manage-ticket/" target="_blank" rel="noopener"><em><strong>Tickets</strong></em></a>).</li>
+<li><strong>Registration form</strong>: add at least one question for participants (see <a href="/tutorials/registration-form/" target="_blank" rel="noopener"><em><strong>Registration Form</strong></em></a>).</li>
+<li><strong>First registration</strong>: register for your event, for example yourself, to try the whole flow.</li>
+<li><strong>First character</strong>: create a character for your event (see <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a>).</li>
+<li><strong>First character assignment</strong>: assign the character to a registration (see <a href="/tutorials/registrations/" target="_blank" rel="noopener"><em><strong>Registrations</strong></em></a>).</li>
+</ul>
+<p>Click "Go" to open the page of a pending step, or "Tutorial" to read how to complete it. A step is marked as done as soon as you complete it.</p>
+<hr>
+<h2>Advanced mode</h2>
+<p>When every step is done, click "Activate advanced mode" at the bottom of <a href="/redirect/manage/activation/" target="_blank" rel="noopener"><strong>Organization &gt; Activation</strong></a>. All the management pages become available, including features, configuration, e-mails and appearance.</p>
+<p>From now on, activate only the features you need: for the whole organization (see <a href="/tutorials/create-organization/#organization-features" target="_blank" rel="noopener"><em><strong>Organization features</strong></em></a>) or for a single event (see <a href="/tutorials/manage-events/#event-features" target="_blank" rel="noopener"><em><strong>Event features</strong></em></a>).</p>
+<hr>
+<p><em>Related tutorials: <a href="/tutorials/create-organization/" target="_blank" rel="noopener"><em><strong>Organization Settings</strong></em></a>, <a href="/tutorials/manage-events/" target="_blank" rel="noopener"><em><strong>Manage Events</strong></em></a>, <a href="/tutorials/registrations/" target="_blank" rel="noopener"><em><strong>Registrations</strong></em></a></em></p>', 0);
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (2, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Organization Settings', 'create-organization', '<p>This tutorial explains how to change the main settings of your organization, the space where all your events live, and how to activate the features shared by all its events. To create a new organization, see the <a href="/tutorials/first-steps/" target="_blank" rel="noopener"><em><strong>First Steps</strong></em></a> tutorial.</p>
+<hr>
+<h2>Organization settings</h2>
+<p>To change the settings of your organization, go to <a href="/redirect/manage/organization/" target="_blank" rel="noopener"><strong>Organization &gt; Organization</strong></a>:</p>
+<ul>
+<li><strong>Organization name</strong>: The full name of your organization, shown throughout the platform.</li>
+<li><strong>Logo</strong>: An optional image used as your organization''s logo. You can upload any image format and size; it is scaled automatically.</li>
+<li><strong>Contact email</strong>: The main email address participants can use to contact your organization.</li>
+<li><strong>Payment currency</strong>: The currency used for all payments and pricing.</li>
+<li><strong>Timezone</strong>: The timezone used to enter and display dates and times.</li>
+<li><strong>Country</strong>: The country of your organization; it enables country-specific features.</li>
+</ul>
+<p><em>Note: the subdomain chosen when creating the organization cannot be changed here.</em></p>
 <hr>
 <h2>Organization features</h2>
+<p><em>Note: features are available once the organization leaves Lite Mode (see <a href="/tutorials/first-steps/#activation-checklist" target="_blank" rel="noopener"><em><strong>Activation checklist</strong></em></a>).</em></p>
 <p>LarpManager includes over 100 features, activated only when you need them. Some have an organization-wide scope, and apply to all pages and events of the organization; others have an event scope, and are active only for a specific event (see <a href="/tutorials/manage-events/#event-features" target="_blank" rel="noopener"><em><strong>Manage Events</strong></em></a>).</p>
 <p>To activate features for the whole organization, go to <a href="/redirect/manage/features/" target="_blank" rel="noopener"><strong>Organization &gt; Features</strong></a>:</p>
 <p><img src="/static/tutorials/040_advanced-features_01.webp" alt="Organization features" width="992" height="576"></p>
 <p>Click a feature''s name to open a popup with its description. Select the features you want to activate and confirm.</p>
 <p>Some features need further settings, in <a href="/redirect/manage/config/" target="_blank" rel="noopener"><strong>Organization &gt; Configuration</strong></a>.</p>
 <hr>
-<p><em>Related tutorials: <a href="/tutorials/organization-roles/" target="_blank" rel="noopener"><em><strong>Organization Roles</strong></em></a>, <a href="/tutorials/organization-appearance/" target="_blank" rel="noopener"><em><strong>Organization Appearance</strong></em></a>, <a href="/tutorials/manage-events/" target="_blank" rel="noopener"><em><strong>Manage Events</strong></em></a>, <a href="/tutorials/player-information/" target="_blank" rel="noopener"><em><strong>Personal Data</strong></em></a></em></p>', 1);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (2, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Personal Data', 'player-information', '<p>LarpManager can collect personal data from participants when they sign up for your events - such as address, date of birth, or fiscal code. This tutorial explains which fields are available, how to configure your organization''s profile form, and what participants will see when filling it in.</p>
+<p><em>Related tutorials: <a href="/tutorials/first-steps/" target="_blank" rel="noopener"><em><strong>First Steps</strong></em></a>, <a href="/tutorials/organization-roles/" target="_blank" rel="noopener"><em><strong>Organization Roles</strong></em></a>, <a href="/tutorials/organization-appearance/" target="_blank" rel="noopener"><em><strong>Organization Appearance</strong></em></a>, <a href="/tutorials/manage-events/" target="_blank" rel="noopener"><em><strong>Manage Events</strong></em></a></em></p>', 1);
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (3, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Personal Data', 'player-information', '<p>LarpManager can collect personal data from participants when they sign up for your events - such as address, date of birth, or fiscal code. This tutorial explains which fields are available, how to configure your organization''s profile form, and what participants will see when filling it in.</p>
 <hr>
 <h2>Organization profile</h2>
 <p>When a user signs up for one of your events, LarpManager can collect and store specific personal data from them.</p>
@@ -6183,7 +6230,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (2, NULL, false, '2025
 <p><img src="/static/tutorials/010_player-information_03.webp" alt="Registrations with the sensitive data icon" width="983" height="301"></p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/users/" target="_blank" rel="noopener"><em><strong>Users</strong></em></a>, <a href="/tutorials/registrations/" target="_blank" rel="noopener"><em><strong>Registrations</strong></em></a>, <a href="/tutorials/membership/" target="_blank" rel="noopener"><em><strong>Membership</strong></em></a></em></p>', 10);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (3, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Organization Roles', 'organization-roles', '<p>Roles let you delegate platform management to other team members without giving them full access. Each role is a named set of permissions; users assigned to it can access only the areas you choose. This tutorial covers how to create roles and assign users to them.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (4, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Organization Roles', 'organization-roles', '<p>Roles let you delegate platform management to other team members without giving them full access. Each role is a named set of permissions; users assigned to it can access only the areas you choose. This tutorial covers how to create roles and assign users to them.</p>
 <hr>
 <h2>Organization roles</h2>
 <p>To manage roles and grant permissions to other users, go to <a href="/redirect/manage/roles/" target="_blank" rel="noopener"><strong>Organization &gt; Roles</strong></a>.</p>
@@ -6201,8 +6248,8 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (3, NULL, false, '2025
 <p>Pending invitations are shown under the role, until they are accepted.</p>
 <p><em>Note: an invitation can be used only once, only by the email address it was sent to, and expires after some time.</em></p>
 <hr>
-<p><em>Related tutorials: <a href="/tutorials/event-roles/" target="_blank" rel="noopener"><em><strong>Event Roles</strong></em></a>, <a href="/tutorials/create-organization/" target="_blank" rel="noopener"><em><strong>Create Organization</strong></em></a>, <a href="/tutorials/user-flags/" target="_blank" rel="noopener"><em><strong>User Flags</strong></em></a></em></p>', 20);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (4, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Organization Appearance', 'organization-appearance', '<p>This tutorial explains how to customize the visual identity of your organization''s pages - background image, fonts, colors, and logo - so the platform matches your event brand. Changes apply across all pages of the organization.</p>
+<p><em>Related tutorials: <a href="/tutorials/event-roles/" target="_blank" rel="noopener"><em><strong>Event Roles</strong></em></a>, <a href="/tutorials/create-organization/" target="_blank" rel="noopener"><em><strong>Organization Settings</strong></em></a>, <a href="/tutorials/user-flags/" target="_blank" rel="noopener"><em><strong>User Flags</strong></em></a></em></p>', 20);
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (5, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Organization Appearance', 'organization-appearance', '<p>This tutorial explains how to customize the visual identity of your organization''s pages - background image, fonts, colors, and logo - so the platform matches your event brand. Changes apply across all pages of the organization.</p>
 <h2>Organization appearance</h2>
 <p>To customize the appearance of your organization, go to <a href="/redirect/manage/appearance/" target="_blank" rel="noopener"><strong>Organization &gt; Appearance</strong></a>.</p>
 <p><img src="/static/tutorials/030_organization-appearance_01.webp" alt="Organization appearance" width="992" height="521"></p>
@@ -6231,6 +6278,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (4, NULL, false, '2025
 <li><strong>Language</strong>: The language for which this text is shown, based on the user''s profile setting.</li>
 <li><strong>Default</strong>: Indicates whether this version should be shown if no text exists for the user''s selected language.</li>
 </ul>
+<p>To add a text at the top of the login page, create a text of type "Login page" in <a href="/redirect/manage/texts/" target="_blank" rel="noopener"><strong>Organization &gt; Texts</strong></a>. To add one at the top of the page to create a new account, create a text of type "Account sign up page".</p>
 <hr>
 <p><em>Only one version per language is allowed for each text type.</em><br><em>Only one version can be set as default for each text type.</em></p>
 <hr>
@@ -6263,8 +6311,8 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (4, NULL, false, '2025
 <li><strong>Active</strong>: uncheck to disable the translation without deleting it.</li>
 </ul>
 <hr>
-<p><em>Related tutorials: <a href="/tutorials/event-appearance/" target="_blank" rel="noopener"><em><strong>Event Appearance</strong></em></a>, <a href="/tutorials/create-organization/" target="_blank" rel="noopener"><em><strong>Create Organization</strong></em></a>, <a href="/tutorials/manage-mails/" target="_blank" rel="noopener"><em><strong>Mail Settings</strong></em></a></em></p>', 30);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (5, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Manage Events', 'manage-events', '<p>Events are the individual LARP sessions your organization runs. This tutorial explains how to create and configure them, setting dates, registration status, and appearance, as well as how to link events together into a campaign.</p>
+<p><em>Related tutorials: <a href="/tutorials/event-appearance/" target="_blank" rel="noopener"><em><strong>Event Appearance</strong></em></a>, <a href="/tutorials/create-organization/" target="_blank" rel="noopener"><em><strong>Organization Settings</strong></em></a>, <a href="/tutorials/manage-mails/" target="_blank" rel="noopener"><em><strong>Mail Settings</strong></em></a></em></p>', 30);
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (6, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Manage Events', 'manage-events', '<p>Events are the individual LARP sessions your organization runs. This tutorial explains how to create and configure them, setting dates, registration status, and appearance, as well as how to link events together into a campaign.</p>
 <h2>Create event</h2>
 <p>To create a new event, go to <a href="/redirect/manage/events/" target="_blank" rel="noopener"><strong>Organization &gt; Events</strong></a>.</p>
 <p>In this page, you can see all of your events. Click on "New event" to create a new one.</p>
@@ -6334,7 +6382,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (5, NULL, false, '2025
 <h2>Event features</h2>
 <p>To activate features for a specific event, go to <a href="/redirect/event/manage/features/" target="_blank" rel="noopener"><strong>Event &gt; Features</strong></a>:</p>
 <p><img src="/static/tutorials/040_advanced-features_02.webp" alt="Event features" width="992" height="576"></p>
-<p>The page works like the organization one (see <a href="/tutorials/create-organization/#organization-features" target="_blank" rel="noopener"><em><strong>Create Organization</strong></em></a>). Some features need further settings, in <a href="/redirect/event/manage/config/" target="_blank" rel="noopener"><strong>Event &gt; Configuration</strong></a>.</p>
+<p>The page works like the organization one (see <a href="/tutorials/create-organization/#organization-features" target="_blank" rel="noopener"><em><strong>Organization features</strong></em></a>). Some features need further settings, in <a href="/redirect/event/manage/config/" target="_blank" rel="noopener"><strong>Event &gt; Configuration</strong></a>.</p>
 <hr>
 <h2>Event sessions</h2>
 <p>An event can have multiple sessions (also called "runs" or "editions"), each with its own dates, registrations, and accounting, while sharing the main event configuration such as features, configurations, roles, tickets, forms, and other settings.</p>
@@ -6362,7 +6410,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (5, NULL, false, '2025
 <p><em>For events held online, where participants do not need to be members to attend.</em> Activate the <a href="/redirect/event/manage/features/laog/on/" target="_blank" rel="noopener"><strong>LAOG</strong></a> feature on the event: the annual membership fee is not required, nor added to the registration fee, for that event.</p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/event-roles/" target="_blank" rel="noopener"><em><strong>Event Roles</strong></em></a>, <a href="/tutorials/event-appearance/" target="_blank" rel="noopener"><em><strong>Event Appearance</strong></em></a>, <a href="/tutorials/registrations/" target="_blank" rel="noopener"><em><strong>Registrations</strong></em></a>, <a href="/tutorials/manage-ticket/" target="_blank" rel="noopener"><em><strong>Registration Ticket</strong></em></a></em></p>', 50);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (6, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Event Roles', 'event-roles', '<p>Event roles let you assign management permissions to collaborators for a specific event, without giving them access to the whole organization. This tutorial mirrors the organization roles system but scoped to a single event.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (7, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Event Roles', 'event-roles', '<p>Event roles let you assign management permissions to collaborators for a specific event, without giving them access to the whole organization. This tutorial mirrors the organization roles system but scoped to a single event.</p>
 <hr>
 <h2>Event roles</h2>
 <p>To manage roles and grant permissions to other users on the event''s functions, go to <a href="/redirect/event/manage/roles/" target="_blank" rel="noopener"><strong>Event &gt; Roles</strong></a>.</p>
@@ -6381,7 +6429,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (6, NULL, false, '2025
 <p><em>Note: an invitation can be used only once, only by the email address it was sent to, and expires after some time.</em></p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/organization-roles/" target="_blank" rel="noopener"><em><strong>Organization Roles</strong></em></a>, <a href="/tutorials/manage-events/" target="_blank" rel="noopener"><em><strong>Manage Events</strong></em></a></em></p>', 70);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (7, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Event Appearance', 'event-appearance', '<p>Each event can have its own visual identity, independent of the organization-wide settings. This section lets you set a cover image, background, fonts, and colors specific to that event.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (8, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Event Appearance', 'event-appearance', '<p>Each event can have its own visual identity, independent of the organization-wide settings. This section lets you set a cover image, background, fonts, and colors specific to that event.</p>
 <h2>Event appearance</h2>
 <p>To customize the appearance of an event, go to <a href="/redirect/event/manage/appearance/" target="_blank" rel="noopener"><strong>Event &gt; Appearance</strong></a>.</p>
 <p><img src="/static/tutorials/080_event-appearance_01.webp" alt="Event appearance" width="992" height="638"></p>
@@ -6435,7 +6483,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (7, NULL, false, '2025
 <p><img src="/static/tutorials/080_event-appearance_05.webp" alt="Gallery configuration" width="983" height="482"></p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/organization-appearance/" target="_blank" rel="noopener"><em><strong>Organization Appearance</strong></em></a>, <a href="/tutorials/manage-events/" target="_blank" rel="noopener"><em><strong>Manage Events</strong></em></a>, <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a></em></p>', 80);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (8, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Promotion', 'promotion', '<p>To promote your events, you can automatically export your event information to Larp aggregators:</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (9, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Promotion', 'promotion', '<p>To promote your events, you can automatically export your event information to Larp aggregators:</p>
 <ul>
 <li><a href="https://www.larpdatabase.com/" target="_blank" rel="noopener"><strong>LarpDatabase</strong></a> (ILDB): An international archive and search engine dedicated to Larp culture. The database contains organizations, events, authors, participants and many others to map and value the culture of LARP.</li>
 <li><a href="https://larp-radar.com/" target="_blank" rel="noopener"><strong>LarpRadar</strong></a>: An event discovery platform dedicated to LARPs, featuring an interactive map and a detailed calendar. It allows participants to discover events nearby, connect with other participants, and access community reviews.</li>
@@ -6461,7 +6509,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (8, NULL, false, '2025
 <p>On LarpDatabase.com (ILDB), the event is created as <em>draft.</em> You can then review them and confirm their publication.</p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/manage-events/" target="_blank" rel="noopener"><em><strong>Manage Events</strong></em></a>, <a href="/tutorials/event-appearance/" target="_blank" rel="noopener"><em><strong>Event Appearance</strong></em></a></em></p>', 85);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (9, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Registrations', 'registrations', '<p><a href="/redirect/event/manage/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Registrations</strong></a> is your central hub for tracking who has signed up for an event. From here you can review registration status, read registration question answers, manage payments, and handle cancellations.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (10, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Registrations', 'registrations', '<p><a href="/redirect/event/manage/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Registrations</strong></a> is your central hub for tracking who has signed up for an event. From here you can review registration status, read registration question answers, manage payments, and handle cancellations.</p>
 <h2>Manage registrations</h2>
 <p>To view all participant registrations, head over to <a href="/redirect/event/manage/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Registrations</strong></a>.</p>
 <p><img src="/static/tutorials/090_registrations_01.webp" alt="Registrations list" width="992" height="581"></p>
@@ -6511,7 +6559,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (9, NULL, false, '2025
 <p><img src="/static/tutorials/090_registrations_07.webp" alt="Secret registration link in the dashboard" width="325" height="189"></p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/manage-ticket/" target="_blank" rel="noopener"><em><strong>Registration Ticket</strong></em></a>, <a href="/tutorials/registration-form/" target="_blank" rel="noopener"><em><strong>Registration Form</strong></em></a>, <a href="/tutorials/registration-accounting/" target="_blank" rel="noopener"><em><strong>Registration Accounting</strong></em></a>, <a href="/tutorials/checkin/" target="_blank" rel="noopener"><em><strong>Check-in</strong></em></a></em></p>', 90);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (10, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Registration Ticket', 'manage-ticket', '<p>Tickets define the participation tiers available for an event: each with its own name, price, and maximum number of spots. This tutorial explains how to create tickets and control when and how participants can select them.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (11, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Registration Ticket', 'manage-ticket', '<p>Tickets define the participation tiers available for an event: each with its own name, price, and maximum number of spots. This tutorial explains how to create tickets and control when and how participants can select them.</p>
 <h2>Manage tickets</h2>
 <p>To manage the event''s registration tickets, go to <a href="/redirect/event/manage/tickets/" target="_blank" rel="noopener"><strong>Event &gt; Tickets</strong></a>. Click on "New" to add a new ticket:</p>
 <p><img src="/static/tutorials/100_manage-ticket_01.webp" alt="New ticket form" width="1260" height="716"></p>
@@ -6557,6 +6605,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (10, NULL, false, '202
 <p>Also in <a href="/redirect/event/manage/event/" target="_blank" rel="noopener"><strong>Event &gt; Event</strong></a> you can set the total number of waiting list spots in the <strong>Maximum waiting list</strong> field.</p>
 
 <p>When the number of registrations is below the <strong>Maximum participants</strong>, the <em>Waiting ticket</em> is not shown. Once the maximum is reached, all ticket types are disabled except for the <em>Waiting tickets</em>. When Waiting registrations also reach the <strong>Maximum Waiting List</strong>, registrations are closed.</p>
+<p>Participants on the waiting list are not asked the registration questions. With the <strong>Ticket Selection</strong> feature of the registration form, they are asked only the questions linked to a <em>Waiting</em> ticket.</p>
 <hr>
 <p>Note: If both <strong>Reserve</strong> and <strong>Waiting</strong> tickets are activated, the order is as follows:</p>
 <p><em>Up to the Maximum participants:</em> all tickets are available, except Reserve and Waiting.<br><em>Between Participants and Reserve limits:</em> only Reserve tickets are available.<br><em>Between Reserve and Waiting limits:</em> only Waiting tickets are available.</p>
@@ -6574,7 +6623,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (10, NULL, false, '202
 <p>When creating a ticket, a new tier, <strong>New player</strong>, is available. The ticket is shown only to users without previous registrations to your events; registrations as waiting list, staff or NPC do not count.</p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/registrations/" target="_blank" rel="noopener"><em><strong>Registrations</strong></em></a>, <a href="/tutorials/registration-accounting/" target="_blank" rel="noopener"><em><strong>Registration Accounting</strong></em></a>, <a href="/tutorials/casting/" target="_blank" rel="noopener"><em><strong>Casting</strong></em></a></em></p>', 100);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (11, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Registration Form', 'registration-form', '<p>Registration questions let you collect custom information from participants at registration time: multiple and single choice answers, long and shor text, and more. This tutorial shows how to create, configure, and order them.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (12, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Registration Form', 'registration-form', '<p>Registration questions let you collect custom information from participants at registration time: multiple and single choice answers, long and shor text, and more. This tutorial shows how to create, configure, and order them.</p>
 <h2>Manage questions</h2>
 <p>To manage the event''s registration questions, go to <a href="/redirect/event/manage/form/" target="_blank" rel="noopener"><strong>Event &gt; Form</strong></a>.</p>
 <p>Those are questions that the participants can answer during registration.</p>
@@ -6635,7 +6684,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (11, NULL, false, '202
 <li><strong>Allowed:</strong> When enabled, each registration question gets a field where you choose which staff members can see the participants'' answers to it.</li>
 <li><strong>Hide Not Available:</strong> By default, options that have reached their selection limit appear disabled. If this option is enabled, they are hidden entirely.</li>
 <li><strong>Faction Selection:</strong> Adds a "Factions" field to each registration question. If filled, the question is shown only to participants assigned a character from one of the selected factions.</li>
-<li><strong>Ticket Selection:</strong> Adds a "Tickets" field to each registration question. If filled, the question is shown only to participants who selected one of the specified ticket types.</li>
+<li><strong>Ticket Selection:</strong> Adds a "Tickets" field to each registration question. If filled, the question is shown only to participants who selected one of the specified ticket types. Participants on the waiting list see only the questions with a <em>Waiting</em> ticket in this field.</li>
 <li><strong>Age Selection:</strong> Adds a "Minimum Age" field to each registration question. If set, the question is shown only to participants who meet or exceed the specified age.</li>
 <li><strong>Disable cancellation</strong>: If enabled, participants cannot directly cancel their own registration; if they press than button, a request will instead be sent to the organizers, that can manually cancel it.</li>
 <li><strong>Approval process:</strong> see next paragraph.</li>
@@ -6648,9 +6697,10 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (11, NULL, false, '202
 <p><img src="/static/tutorials/110_registration-form_13.webp" alt="Signup requests to review" width="992" height="250"></p>
 <p>To add your own text at the bottom of the emails sent when a request is received, approved or declined, create a text of type "Registration approval request", "Registration request approved email" or "Registration request declined email" in <a href="/redirect/event/manage/texts/" target="_blank" rel="noopener"><strong>Event &gt; Texts</strong></a>.</p>
 <p>One event can handle the requests of others. In <a href="/redirect/event/manage/config/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Configuration &gt; Registrations</strong></a> of each of the others, set <strong>Signup requests handled by</strong> to that event: participants then send their request there. Every event needs the <strong>Approval process</strong> on. When approving a request, the organizers of the chosen event select one or more events, and the participant gets one email with a link to each. The request emails always use the texts of the event handling the requests. To add a participant to one more event later, open its <a href="/redirect/event/manage/registrations/" target="_blank" rel="noopener"><strong>Event &gt; Registrations</strong></a> and click "New".</p>
+<p>Until the request is approved or declined, participants see it as pending on the home page and on the event page of each of the others.</p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/registrations/" target="_blank" rel="noopener"><em><strong>Registrations</strong></em></a>, <a href="/tutorials/manage-ticket/" target="_blank" rel="noopener"><em><strong>Registration Ticket</strong></em></a>, <a href="/tutorials/matchmaker/" target="_blank" rel="noopener"><em><strong>Matchmaker</strong></em></a>, <a href="/tutorials/debrief/" target="_blank" rel="noopener"><em><strong>Debrief</strong></em></a></em></p>', 110);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (12, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Registration Accounting', 'registration-accounting', '<p>This tutorial covers the optional financial add-ons for the registration system: pay-what-you-want contributions, fixed installment plans, tokens, credits, and discount codes. Each is an independent feature you can activate selectively.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (13, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Registration Accounting', 'registration-accounting', '<p>This tutorial covers the optional financial add-ons for the registration system: pay-what-you-want contributions, fixed installment plans, tokens, credits, and discount codes. Each is an independent feature you can activate selectively.</p>
 <h2>Pay what you want</h2>
 <p>To allow participant to add a free amount to their registration, activate the <a href="/redirect/event/manage/features/pay_what_you_want/on/" target="_blank" rel="noopener"><strong>Pay what you want</strong></a> feature.</p>
 <p>On the registration page, a new field, <strong>Pay what you want</strong>, is added, where participants can enter a free amount.</p>
@@ -6746,7 +6796,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (12, NULL, false, '202
 <p>After registering, each participant receives by email a personal code to share. A friend enters it in the <strong>Code ''Bring a friend''</strong> field of the registration form, and both get their discount.</p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/payments/" target="_blank" rel="noopener"><em><strong>Payments</strong></em></a>, <a href="/tutorials/accounting/" target="_blank" rel="noopener"><em><strong>Accounting</strong></em></a>, <a href="/tutorials/manage-ticket/" target="_blank" rel="noopener"><em><strong>Registration Ticket</strong></em></a></em></p>', 130);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (13, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Payments', 'payments', '<p>The Payments feature enables online payment collection directly through the platform. When active, registrations with a non-zero fee start in a provisional state and are confirmed only after the first payment. This tutorial covers gateway configuration, payment status management, and refunds.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (14, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Payments', 'payments', '<p>The Payments feature enables online payment collection directly through the platform. When active, registrations with a non-zero fee start in a provisional state and are confirmed only after the first payment. This tutorial covers gateway configuration, payment status management, and refunds.</p>
 <h2>Payments</h2>
 <p>To receive payments from your participants, activate the <a href="/redirect/manage/features/payment/on/" target="_blank" rel="noopener"><strong>Payments</strong></a> feature.</p>
 <hr>
@@ -6785,7 +6835,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (13, NULL, false, '202
 </ul>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/registration-accounting/" target="_blank" rel="noopener"><em><strong>Registration Accounting</strong></em></a>, <a href="/tutorials/accounting/" target="_blank" rel="noopener"><em><strong>Accounting</strong></em></a>, <a href="/tutorials/membership/" target="_blank" rel="noopener"><em><strong>Membership</strong></em></a></em></p>', 150);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (14, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Characters', 'characters', '<p>Characters are the in-game personas that participants embody at your event. This tutorial covers how staff creates and manages them, how the character numbering and cross-reference system works, and how to control what participants can see.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (15, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Characters', 'characters', '<p>Characters are the in-game personas that participants embody at your event. This tutorial covers how staff creates and manages them, how the character numbering and cross-reference system works, and how to control what participants can see.</p>
 <h2>Manage characters</h2>
 <p>To manage the event''s characters, first activate the <a href="/redirect/event/manage/features/character/on/" target="_blank" rel="noopener"><strong>Characters</strong></a> feature, then go to <a href="/redirect/event/manage/characters/" target="_blank" rel="noopener"><strong>Event &gt; Characters</strong></a>.</p>
 <p>You can edit the existing characters, or you can add a new one by clicking on "Add new".</p>
@@ -6896,7 +6946,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (14, NULL, false, '202
 <p>Clicking it opens the form where the selected customizable fields can be filled in by the participant.</p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/character-form/" target="_blank" rel="noopener"><em><strong>Character Sheet</strong></em></a>, <a href="/tutorials/character-creation/" target="_blank" rel="noopener"><em><strong>Character Creation</strong></em></a>, <a href="/tutorials/factions/" target="_blank" rel="noopener"><em><strong>Factions</strong></em></a>, <a href="/tutorials/plots/" target="_blank" rel="noopener"><em><strong>Plots</strong></em></a></em></p>', 170);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (15, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Character References', 'character-references', '<p>Character references let you mention other characters in any text by their number instead of their name: names are always up to date, and participants can hover them to see who the character is. This tutorial explains the reference syntax, the tools to insert them, and how to check that they are consistent.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (16, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Character References', 'character-references', '<p>Character references let you mention other characters in any text by their number instead of their name: names are always up to date, and participants can hover them to see who the character is. This tutorial explains the reference syntax, the tools to insert them, and how to check that they are consistent.</p>
 <hr>
 <h2>Enabling references</h2>
 <p>References need character numbers: enable <strong>Number</strong> in <a href="/redirect/event/manage/config/char_form/" target="_blank" rel="noopener"><strong>Event &gt; Configuration &gt; Character Sheet</strong></a> (see <a href="/tutorials/character-form/#configurations" target="_blank" rel="noopener"><em><strong>Character Sheet</strong></em></a>). Each character gets a number, starting from 1, shown next to its name in <a href="/redirect/event/manage/characters/" target="_blank" rel="noopener"><strong>Event &gt; Characters</strong></a>.</p>
@@ -6931,7 +6981,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (15, NULL, false, '202
 <p>The same page reports the other writing problems it finds, such as missing or extra relationships with factions.</p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a>, <a href="/tutorials/character-form/" target="_blank" rel="noopener"><em><strong>Character Sheet</strong></em></a>, <a href="/tutorials/plots/" target="_blank" rel="noopener"><em><strong>Plots</strong></em></a></em></p>', 175);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (16, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'PDF Generation', 'pdf-generation', '<p>PDF generation turns character sheets, the character gallery and participant profiles into printable PDF files, with your own layout: page size, margins, header and footer, background, fonts and colors. This tutorial explains the options, and suggests how to obtain common effects.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (17, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'PDF Generation', 'pdf-generation', '<p>PDF generation turns character sheets, the character gallery and participant profiles into printable PDF files, with your own layout: page size, margins, header and footer, background, fonts and colors. This tutorial explains the options, and suggests how to obtain common effects.</p>
 <hr>
 <h2>Activating PDF generation</h2>
 <p>To use it, activate the <a href="/redirect/event/manage/features/print_pdf/on/" target="_blank" rel="noopener"><strong>PDF generation</strong></a> feature. The PDF of each character sheet is regenerated automatically whenever the character is updated.</p>
@@ -7007,7 +7057,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (16, NULL, false, '202
 <p><em>Note: the PDF is produced with xhtml2pdf, which supports only part of CSS (no flexbox or grid, for example). For all the supported properties, see the <a href="https://xhtml2pdf.readthedocs.io/en/latest/format_html.html" target="_blank" rel="noopener">xhtml2pdf documentation</a>.</em></p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a>, <a href="/tutorials/writing-extras/" target="_blank" rel="noopener"><em><strong>Writing Extras</strong></em></a>, <a href="/tutorials/event-tools/" target="_blank" rel="noopener"><em><strong>Event Tools</strong></em></a></em></p>', 180);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (17, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Character Sheet', 'character-form', '<p>Character fields let you add custom attributes to characters beyond the defaults: group affiliation, status, mana, or any other value you need to track. This tutorial shows how to create, order, and configure them.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (18, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Character Sheet', 'character-form', '<p>Character fields let you add custom attributes to characters beyond the defaults: group affiliation, status, mana, or any other value you need to track. This tutorial shows how to create, order, and configure them.</p>
 <h2>Manage fields</h2>
 <p>You can add any number of character fields, to track characteristics of them, such belonging to a group, special status or the amount of their mana. To manage the character fields, go to <a href="/redirect/event/manage/writing/form/" target="_blank" rel="noopener"><strong>Event &gt; Sheet</strong></a>.</p>
 <p>You can edit existing fields or add a new one by clicking "New".</p>
@@ -7079,7 +7129,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (17, NULL, false, '202
 <p><img src="/static/tutorials/190_character-form_10.webp" alt="Progress and assignment views" width="807" height="78"></p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a>, <a href="/tutorials/character-creation/" target="_blank" rel="noopener"><em><strong>Character Creation</strong></em></a>, <a href="/tutorials/xp/" target="_blank" rel="noopener"><em><strong>Experience Points</strong></em></a></em></p>', 190);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (18, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Character Creation', 'character-creation', '<p>With the character creation feature, participants can create and edit their own characters directly on the platform. This tutorial explains how to configure the maximum character limit, the approval workflow, and what the creation flow looks like from the participant''s perspective.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (19, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Character Creation', 'character-creation', '<p>With the character creation feature, participants can create and edit their own characters directly on the platform. This tutorial explains how to configure the maximum character limit, the approval workflow, and what the creation flow looks like from the participant''s perspective.</p>
 <h2>Character creation</h2>
 <p>With this feature, characters can be created and edited by the participants. To use it, activate the <a href="/redirect/event/manage/features/user_character/on/" target="_blank" rel="noopener"><strong>Character creation</strong></a> feature.</p>
 <p>In <a href="/redirect/event/manage/config/user_character/" target="_blank" rel="noopener"><strong>Event &gt; Configuration &gt; Character creation</strong></a>, these options are available:</p>
@@ -7143,7 +7193,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (18, NULL, false, '202
 <p><em>Relationships are listed at the end of the character''s page.</em></p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a>, <a href="/tutorials/character-form/" target="_blank" rel="noopener"><em><strong>Character Sheet</strong></em></a>, <a href="/tutorials/casting/" target="_blank" rel="noopener"><em><strong>Casting</strong></em></a></em></p>', 200);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (19, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Character Inventory', 'character-inventory', '<p>The <a href="/redirect/event/manage/features/inventory/on/" target="_blank" rel="noopener"><strong>Character inventory</strong></a> feature lets you assign and track resources, such as currencies, materials, or consumables, to characters. Staff can define resource types, create inventories, add resources from the NPC bank, and track every transfer. Participants can view their inventory on their character sheet and transfer resources to other characters at any moment.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (20, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Character Inventory', 'character-inventory', '<p>The <a href="/redirect/event/manage/features/inventory/on/" target="_blank" rel="noopener"><strong>Character inventory</strong></a> feature lets you assign and track resources, such as currencies, materials, or consumables, to characters. Staff can define resource types, create inventories, add resources from the NPC bank, and track every transfer. Participants can view their inventory on their character sheet and transfer resources to other characters at any moment.</p>
 <h2>Setup: pool types</h2>
 <p>Before creating inventories, define the types of resources characters can hold. To do this, go to <a href="/redirect/event/manage/ci/pool_types/" target="_blank" rel="noopener"><strong>Event &gt; Pool Types</strong></a> and click "Add" to create a new resource type.</p>
 <p>Set as <strong>Name</strong> the name of the resource (e.g. "Money", "Weapons", "Reagents").</p>
@@ -7172,7 +7222,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (19, NULL, false, '202
 <p><em>Participants can open the detail page to view their transfer history and send resources to other characters'' inventories.</em></p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a>, <a href="/tutorials/xp/" target="_blank" rel="noopener"><em><strong>Experience Points</strong></em></a></em></p>', 202);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (20, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Experience Points', 'xp', '<p>The <a href="/redirect/event/manage/features/experience/on/" target="_blank" rel="noopener"><strong>Experience points</strong></a> feature lets you assign XP to characters and allow participants to spend it on abilities and skills. This tutorial explains how to configure the XP system, manage ability trees, and handle participant-driven selection.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (21, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Experience Points', 'xp', '<p>The <a href="/redirect/event/manage/features/experience/on/" target="_blank" rel="noopener"><strong>Experience points</strong></a> feature lets you assign XP to characters and allow participants to spend it on abilities and skills. This tutorial explains how to configure the XP system, manage ability trees, and handle participant-driven selection.</p>
 <h2>Abilities</h2>
 <p>With the feature active, first define the type of abilities in <a href="/redirect/event/manage/experience/ability_types/" target="_blank" rel="noopener"><strong>Event &gt; Ability type</strong></a>, and click on "Add" to input a new type of ability.</p>
 <p>Go to <a href="/redirect/event/manage/experience/abilities/" target="_blank" rel="noopener"><strong>Event &gt; Abilities</strong></a>, and click on "Add" to input a new ability:</p>
@@ -7199,9 +7249,10 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (20, NULL, false, '202
 <hr>
 <h2>Configurations</h2>
 <p>In <a href="/redirect/event/manage/config/experience/" target="_blank" rel="noopener"><strong>Event &gt; Configuration &gt; Experience points</strong></a>, these options are available:</p>
-<p><img src="/static/tutorials/205_xp_04.webp" alt="Experience points configuration" width="983" height="1201"></p>
+<p><img src="/static/tutorials/205_xp_04b.webp" alt="Experience points configuration" width="983" height="1654"></p>
 <ul>
 <li><strong>Player selection</strong>: allows participants to add abilities themselves to their characters, see <a href="/tutorials/xp/#player-selection" target="_blank" rel="noopener"><em><strong>Player Selection</strong></em></a> below.</li>
+<li><strong>Ability tree</strong>: see <a href="/tutorials/xp/#ability-tree" target="_blank" rel="noopener"><em><strong>Ability tree</strong></em></a> below.</li>
 <li><strong>Undo period:</strong> Grace period to allow participants to change their idea on chosen ability, removing them and getting back its XP cost. (default is 0).</li>
 <li><strong>Initial experience points:</strong> Value of experience points added by default to all characters.</li>
 <li><strong>Ability templates:</strong> see <a href="/tutorials/xp/#templates" target="_blank" rel="noopener"><em><strong>Templates</strong></em></a> below.</li>
@@ -7232,6 +7283,19 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (20, NULL, false, '202
 <p>If the approval process of the <a href="/redirect/event/manage/features/user_character/on/" target="_blank" rel="noopener"><strong>Character creation</strong></a> feature is active (see the <a href="/tutorials/character-creation/" target="_blank" rel="noopener"><em><strong>Character Creation</strong></em></a> tutorial), the ability form shows a new checkbox, <strong>Creation only</strong>. Participants can obtain these abilities only until their character is approved.</p>
 <p><img src="/static/tutorials/205_xp_12.webp" alt="Creation only and exclusive group notes on the abilities" width="983" height="382"></p>
 <p><em>Note: abilities already obtained stay on the character after approval. Staff can always assign any ability.</em></p>
+<hr>
+<h2>Ability tree</h2>
+<p>If <strong>Ability tree</strong> is checked, the abilities page of participants shows two buttons, <strong>Cards</strong> and <strong>Tree</strong>. The tree shows all the abilities linked to their pre-requisites, so participants can plan which ones to aim for:</p>
+<ul>
+<li><strong>Owned</strong>: abilities the character already has;</li>
+<li><strong>Available now</strong>: abilities the character can obtain right away;</li>
+<li><strong>Reachable</strong>: abilities the character can obtain buying first the missing pre-requisites, with the experience points available now;</li>
+<li><strong>Locked</strong>: abilities that cost too much, counting their pre-requisites, or would exceed the maximum of an exclusive group together with their pre-requisites.</li>
+</ul>
+<p><img src="/static/tutorials/205_xp_13.webp" alt="Ability tree of a character" width="983" height="715"></p>
+<p>Clicking an ability highlights the pre-requisites that lead to it and the abilities it unlocks, and shows its description, its total cost with the pre-requisites to buy first, and the button to obtain it if available. Abilities that the character can never obtain are not shown, together with the abilities that require them: those whose character options do not match the character, those of an exclusive group already filled, those available only during creation once the character is approved, and those with a cost of 999 or more (use this cost to block an ability, lowering it with a modifier for the characters that can obtain it).</p>
+<p><img src="/static/tutorials/205_xp_14.webp" alt="Ability selected in the tree, with its path of prerequisites" width="983" height="486"></p>
+<p>Organizers can see the tree of all the abilities from <a href="/redirect/event/manage/experience/abilities/" target="_blank" rel="noopener"><strong>Event &gt; Abilities</strong></a>, clicking <strong>Ability tree</strong>: abilities that are part of a pre-requisite cycle, and so can never be obtained, are marked in red.</p>
 <hr>
 <h2>Rules</h2>
 <p>You can also configure custom character fields whose value is auto-computed based on the character''s abilities; for example, <em><strong>hit points</strong></em><em>.</em> To configure them, first enable <em>Rules</em> in <a href="/redirect/event/manage/config/experience/" target="_blank" rel="noopener"><strong>Event &gt; Configuration &gt; Experience points</strong></a>, then go to <a href="/redirect/event/manage/writing/form/" target="_blank" rel="noopener"><strong>Event &gt; Sheet</strong></a> and create a new character field with type "<strong>Computed</strong>" (this field is not editable by staff or the participant, as it''s value is automatically computed):</p>
@@ -7291,7 +7355,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (20, NULL, false, '202
 <p>To configure them, enable them in <a href="/redirect/event/manage/config/experience/" target="_blank" rel="noopener"><strong>Event &gt; Configuration &gt; Experience points</strong></a>, then go to <a href="/redirect/event/manage/experience/ability_templates/" target="_blank" rel="noopener"><strong>Event &gt; Ability Templates</strong></a>.</p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a>, <a href="/tutorials/character-form/" target="_blank" rel="noopener"><em><strong>Character Sheet</strong></em></a>, <a href="/tutorials/checkin/" target="_blank" rel="noopener"><em><strong>Check-in</strong></em></a>, <a href="/tutorials/debrief/" target="_blank" rel="noopener"><em><strong>Debrief</strong></em></a></em></p>', 205);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (21, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Factions', 'factions', '<p>Factions let you group characters into named in-game organizations: nations, guilds, classes, or secret societies. This tutorial covers the three faction types and explains how they affect the character gallery and character sheets.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (22, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Factions', 'factions', '<p>Factions let you group characters into named in-game organizations: nations, guilds, classes, or secret societies. This tutorial covers the three faction types and explains how they affect the character gallery and character sheets.</p>
 <h2>Manage factions</h2>
 <p>To group the characters in factions, activate the <a href="/redirect/event/manage/features/faction/on/" target="_blank" rel="noopener"><strong>Factions</strong></a> feature.</p>
 <p>In <a href="/redirect/event/manage/factions/" target="_blank" rel="noopener"><strong>Event &gt; Factions</strong></a>, click on "New" to create a new faction:</p>
@@ -7318,7 +7382,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (21, NULL, false, '202
 <hr>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a>, <a href="/tutorials/guilds/" target="_blank" rel="noopener"><em><strong>Guilds</strong></em></a>, <a href="/tutorials/casting/" target="_blank" rel="noopener"><em><strong>Casting</strong></em></a></em></p>', 210);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (22, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Ensemble', 'ensemble', '<p>This tutorial presents Ensemble, a tool that helps players learn all the characters of the event before it starts, with printable cards, a booklet and a mobile-friendly list.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (23, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Ensemble', 'ensemble', '<p>This tutorial presents Ensemble, a tool that helps players learn all the characters of the event before it starts, with printable cards, a booklet and a mobile-friendly list.</p>
 <hr>
 <h2>What is Ensemble?</h2>
 <p>Ensemble facilitates an accessible presentation of characters and a quick way to learn them. It provides organizers and players with a very flexible tool and intuitive interface for presenting, sorting and categorizing characters. Remembering them is made easy, social and fun through a deck of flash cards, a booklet as well as an online database. There is no need for layout skills, Ensemble lets you print the cards and booklet with all layout done, and you don''t need an app to access the characters from your phone.</p>
@@ -7338,7 +7402,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (22, NULL, false, '202
 <p><em>(Many thanks to Janusz Maxe and Lars Nordbeck for sharing their work!)</em></p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a>, <a href="/tutorials/factions/" target="_blank" rel="noopener"><em><strong>Factions</strong></em></a></em></p>', 215);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (23, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Guilds', 'guilds', '<p>Guilds are groups of characters created and managed by the participants themselves: a thieves'' guild, a band of mercenaries, a secret circle. This tutorial explains how participants create guilds and invite other characters, and what organizers can see and configure.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (24, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Guilds', 'guilds', '<p>Guilds are groups of characters created and managed by the participants themselves: a thieves'' guild, a band of mercenaries, a secret circle. This tutorial explains how participants create guilds and invite other characters, and what organizers can see and configure.</p>
 <hr>
 <h2>Activating guilds</h2>
 <p>To use it, activate the <a href="/redirect/event/manage/features/guild/on/" target="_blank" rel="noopener"><strong>Guilds</strong></a> feature. It requires the <strong>Characters</strong> feature (see the <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a> tutorial).</p>
@@ -7389,7 +7453,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (23, NULL, false, '202
 <hr>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/factions/" target="_blank" rel="noopener"><em><strong>Factions</strong></em></a>, <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a></em></p>', 217);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (24, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Plots', 'plots', '<p>Plots are storylines that involve several characters: each plot has a shared text, and a personal role for every character in it. This tutorial explains how to create plots, assign characters to them, and what participants see.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (25, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Plots', 'plots', '<p>Plots are storylines that involve several characters: each plot has a shared text, and a personal role for every character in it. This tutorial explains how to create plots, assign characters to them, and what participants see.</p>
 <hr>
 <h2>Creating plots</h2>
 <p>To manage storylines that span across multiple characters, enable the <a href="/redirect/event/manage/features/plot/on/" target="_blank" rel="noopener"><strong>Plots</strong></a> feature.</p>
@@ -7426,7 +7490,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (24, NULL, false, '202
 <hr>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a>, <a href="/tutorials/factions/" target="_blank" rel="noopener"><em><strong>Factions</strong></em></a>, <a href="/tutorials/writing-extras/" target="_blank" rel="noopener"><em><strong>Writing Extras</strong></em></a></em></p>', 220);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (25, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Writing Extras', 'writing-extras', '<p>Besides characters, plots and factions, LarpManager can manage other writing elements for your event: prologues, handouts, speed larp scenes and workshops. This tutorial covers each of them.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (26, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Writing Extras', 'writing-extras', '<p>Besides characters, plots and factions, LarpManager can manage other writing elements for your event: prologues, handouts, speed larp scenes and workshops. This tutorial covers each of them.</p>
 <hr>
 <h2>Prologues</h2>
 <p><em>Short introductory texts, one for each act or moment of the event, given to the characters involved.</em> To use it, activate the <a href="/redirect/event/manage/features/prologue/on/" target="_blank" rel="noopener"><strong>Prologues</strong></a> feature.</p>
@@ -7472,7 +7536,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (25, NULL, false, '202
 <hr>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/plots/" target="_blank" rel="noopener"><em><strong>Plots</strong></em></a>, <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a>, <a href="/tutorials/event-tools/" target="_blank" rel="noopener"><em><strong>Event Tools</strong></em></a></em></p>', 223);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (26, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Matchmaker', 'matchmaker', '<p>The matchmaker collects what each participant would like to play, before characters are assigned: the kind of role, the factions they prefer, how much intrigue or combat they want. This tutorial explains how to set up the matchmaker questions and review the answers.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (27, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Matchmaker', 'matchmaker', '<p>The matchmaker collects what each participant would like to play, before characters are assigned: the kind of role, the factions they prefer, how much intrigue or combat they want. This tutorial explains how to set up the matchmaker questions and review the answers.</p>
 <hr>
 <h2>Activating matchmaker</h2>
 <p>To use it, activate the <a href="/redirect/event/manage/features/matchmaker/on/" target="_blank" rel="noopener"><strong>Matchmaker</strong></a> feature.</p>
@@ -7498,7 +7562,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (26, NULL, false, '202
 <p>Use these answers to write or assign the characters; for an assignment based on character preferences, see the <a href="/tutorials/casting/" target="_blank" rel="noopener"><em><strong>Casting</strong></em></a> tutorial.</p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/casting/" target="_blank" rel="noopener"><em><strong>Casting</strong></em></a>, <a href="/tutorials/registration-form/" target="_blank" rel="noopener"><em><strong>Registration Form</strong></em></a>, <a href="/tutorials/factions/" target="_blank" rel="noopener"><em><strong>Factions</strong></em></a></em></p>', 225);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (27, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Casting', 'casting', '<p>The <em><strong>Casting</strong></em> feature lets participants express preferences for which characters they would like to play, then runs an algorithm to assign characters automatically based on those preferences. This tutorial covers setup, the participant preference flow, and how to run and review the assignment.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (28, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Casting', 'casting', '<p>The <em><strong>Casting</strong></em> feature lets participants express preferences for which characters they would like to play, then runs an algorithm to assign characters automatically based on those preferences. This tutorial covers setup, the participant preference flow, and how to run and review the assignment.</p>
 <h2>Casting algorithm</h2>
 <p>To manage participant preferences on characters and perform assignment with an algorithm, activate the <a href="/redirect/event/manage/features/casting/on/" target="_blank" rel="noopener"><strong>Casting algorithm</strong></a> feature.</p>
 <p>In <a href="/redirect/event/manage/config/casting/" target="_blank" rel="noopener"><strong>Event &gt; Configuration &gt; Casting</strong></a>, set those values:</p>
@@ -7569,7 +7633,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (27, NULL, false, '202
 <p><em>Direct preferences for <strong>"The Baker"</strong> are ignored, preventing the character from being assigned to participants who did not explicitly choose to play the secret role.</em></p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/matchmaker/" target="_blank" rel="noopener"><em><strong>Matchmaker</strong></em></a>, <a href="/tutorials/quests/" target="_blank" rel="noopener"><em><strong>Quests and Traits</strong></em></a>, <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a>, <a href="/tutorials/manage-ticket/" target="_blank" rel="noopener"><em><strong>Registration Ticket</strong></em></a></em></p>', 230);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (28, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Quests and Traits', 'quests', '<p>Quests and traits let you write parts of character sheets as reusable pieces, which participants can choose and which are then assigned to characters. This tutorial explains the three concepts, how to create them, and how they are assigned.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (29, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Quests and Traits', 'quests', '<p>Quests and traits let you write parts of character sheets as reusable pieces, which participants can choose and which are then assigned to characters. This tutorial explains the three concepts, how to create them, and how they are assigned.</p>
 <hr>
 <h2>Key concepts</h2>
 <p>To use them, activate the <a href="/redirect/event/manage/features/questbuilder/on/" target="_blank" rel="noopener"><strong>Quests and Traits</strong></a> feature. There are three key concepts:</p>
@@ -7621,7 +7685,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (28, NULL, false, '202
 <hr>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/casting/" target="_blank" rel="noopener"><em><strong>Casting</strong></em></a>, <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a></em></p>', 240);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (29, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Deadlines', 'deadlines', '<p>The Deadlines feature lists the participants who are late on a registration step, such as paying, completing their profile or sending their casting preferences, and emails the organizers a periodic summary. The Reminder feature sends automatic emails to the participants themselves. This tutorial covers both.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (30, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Deadlines', 'deadlines', '<p>The Deadlines feature lists the participants who are late on a registration step, such as paying, completing their profile or sending their casting preferences, and emails the organizers a periodic summary. The Reminder feature sends automatic emails to the participants themselves. This tutorial covers both.</p>
 <hr>
 <h2>Activating deadlines</h2>
 <p>Activate the <a href="/redirect/manage/features/deadlines/on/" target="_blank" rel="noopener"><strong>Deadlines</strong></a> feature. It applies to every event of the organization.</p>
@@ -7686,7 +7750,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (29, NULL, false, '202
 <p>Write the text, select the <strong>Language</strong>, and save. Add one text per language used by your participants.</p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/registration-accounting/" target="_blank" rel="noopener"><em><strong>Registration Accounting</strong></em></a>, <a href="/tutorials/membership/" target="_blank" rel="noopener"><em><strong>Membership</strong></em></a>, <a href="/tutorials/character-creation/" target="_blank" rel="noopener"><em><strong>Character Creation</strong></em></a>, <a href="/tutorials/manage-mails/" target="_blank" rel="noopener"><em><strong>Mail Settings</strong></em></a></em></p>', 250);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (30, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Users', 'users', '<p>This tutorial covers the features for managing participants and users. It explains how to review the users of your organization, handle in-platform help requests from participants, give the safety and diet teams access to sensitive participant data, enable private messaging between users, manage your newsletter contacts, and allow users to create and operate delegated accounts on behalf of others.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (31, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Users', 'users', '<p>This tutorial covers the features for managing participants and users. It explains how to review the users of your organization, handle in-platform help requests from participants, give the safety and diet teams access to sensitive participant data, enable private messaging between users, manage your newsletter contacts, and allow users to create and operate delegated accounts on behalf of others.</p>
 <h2>Users list</h2>
 <p>Go to <a href="/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Organization &gt; Users</strong></a> to see the users who shared their data with your organization: everyone with a registration, an accounting entry or a role in it.</p>
 <p><img src="/static/tutorials/260_users_11.webp" alt="Users of the organization" width="992" height="511"></p>
@@ -7770,7 +7834,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (30, NULL, false, '202
 <p>While voting is active, members find a link to the vote page in their profile. The results are shown in <a href="/redirect/manage/vote/" target="_blank" rel="noopener"><strong>Organization &gt; Vote</strong></a>.</p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/user-flags/" target="_blank" rel="noopener"><em><strong>User Flags</strong></em></a>, <a href="/tutorials/player-information/" target="_blank" rel="noopener"><em><strong>Personal Data</strong></em></a>, <a href="/tutorials/membership/" target="_blank" rel="noopener"><em><strong>Membership</strong></em></a></em></p>', 260);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (31, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'User Flags', 'user-flags', '<p>User flags are custom yes/no markers that organizers set on users: signed the code of conduct, qualified first aider, volunteer this year. This tutorial explains how to define the flags, set them for each user, and where they are shown.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (32, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'User Flags', 'user-flags', '<p>User flags are custom yes/no markers that organizers set on users: signed the code of conduct, qualified first aider, volunteer this year. This tutorial explains how to define the flags, set them for each user, and where they are shown.</p>
 <hr>
 <h2>Activating user flags</h2>
 <p>In <a href="/redirect/manage/config/users/" target="_blank" rel="noopener"><strong>Organization &gt; Configuration &gt; Users</strong></a>, enable <strong>User flags</strong>:</p>
@@ -7799,7 +7863,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (31, NULL, false, '202
 <p><em>Note: flags are visible only to organizers; users never see them.</em></p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/users/" target="_blank" rel="noopener"><em><strong>Users</strong></em></a>, <a href="/tutorials/membership/" target="_blank" rel="noopener"><em><strong>Membership</strong></em></a></em></p>', 265);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (32, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Membership', 'membership', '<p>The Membership feature implements a formal onboarding process for your organization''s members. Only approved members can pay and participate in the organization''s event. New participants are prompted to download a membership request document pre-filled with their data, sign it, and upload the signed copy for staff approval.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (33, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Membership', 'membership', '<p>The Membership feature implements a formal onboarding process for your organization''s members. Only approved members can pay and participate in the organization''s event. New participants are prompted to download a membership request document pre-filled with their data, sign it, and upload the signed copy for staff approval.</p>
 <p>You can also require payment of an annual membership fee, and track the status of every member directly from the registrations of each event.</p>
 <h2>Membership</h2>
 <p>To implement a formal approval process for members registering for an event, activate the <a href="/redirect/manage/features/membership/on/" target="_blank" rel="noopener"><strong>Membership</strong></a> feature.</p>
@@ -7876,7 +7940,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (32, NULL, false, '202
 <p>To access it, you need the <strong>Insurance Data</strong> permission enabled in <a href="/redirect/manage/roles/" target="_blank" rel="noopener"><strong>Organization &gt; Roles</strong></a>.</p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/users/" target="_blank" rel="noopener"><em><strong>Users</strong></em></a>, <a href="/tutorials/user-flags/" target="_blank" rel="noopener"><em><strong>User Flags</strong></em></a>, <a href="/tutorials/deadlines/" target="_blank" rel="noopener"><em><strong>Deadlines</strong></em></a>, <a href="/tutorials/payments/" target="_blank" rel="noopener"><em><strong>Payments</strong></em></a></em></p>', 270);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (33, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Accounting', 'accounting', '<p>The platform tracks the financial side of every registration automatically. This tutorial covers the accounting views available to participants (personal balance and registration fees) and to organizers (global balance, per-event breakdown, and individual accounting management).</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (34, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Accounting', 'accounting', '<p>The platform tracks the financial side of every registration automatically. This tutorial covers the accounting views available to participants (personal balance and registration fees) and to organizers (global balance, per-event breakdown, and individual accounting management).</p>
 <h2>User accounting</h2>
 <p>Each user can access their personal accounting from the "Accounting" entry of the user menu.</p>
 
@@ -7984,7 +8048,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (33, NULL, false, '202
 <p>Every day, LarpManager records the financial status of the organization and of each event. The trend graphs are shown in <a href="/redirect/manage/accounting/record/" target="_blank" rel="noopener"><strong>Organization &gt; Historical</strong></a>.</p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/payments/" target="_blank" rel="noopener"><em><strong>Payments</strong></em></a>, <a href="/tutorials/registration-accounting/" target="_blank" rel="noopener"><em><strong>Registration Accounting</strong></em></a>, <a href="/tutorials/italian-associations/" target="_blank" rel="noopener"><em><strong>Italian Associations</strong></em></a></em></p>', 300);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (34, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Check-in', 'checkin', '<p>This tutorial explains how to use Check-in to mark participants as present on-site by scanning their QR code, even without an internet connection. Use it whenever you need a fast, paperless accreditation desk at your event.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (35, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Check-in', 'checkin', '<p>This tutorial explains how to use Check-in to mark participants as present on-site by scanning their QR code, even without an internet connection. Use it whenever you need a fast, paperless accreditation desk at your event.</p>
 <hr>
 <h2>Activating check-in</h2>
 <p>To use it, activate the <a href="/redirect/event/manage/features/checkin/on/" target="_blank" rel="noopener"><strong>Check-in</strong></a> feature.</p>
@@ -8042,7 +8106,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (34, NULL, false, '202
 <p>The new award form is pre-filled with the characters of all checked-in participants; set the amount of points and save.</p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/registrations/" target="_blank" rel="noopener"><em><strong>Registrations</strong></em></a>, <a href="/tutorials/xp/" target="_blank" rel="noopener"><em><strong>Experience Points</strong></em></a>, <a href="/tutorials/event-tools/" target="_blank" rel="noopener"><em><strong>Event Tools</strong></em></a></em></p>', 400);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (35, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Debrief', 'debrief', '<p>This tutorial explains how to collect feedback from participants after the event with a debrief form, and how to review their answers. Use it to learn what worked, what to improve, and whether participants want to come back.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (36, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Debrief', 'debrief', '<p>This tutorial explains how to collect feedback from participants after the event with a debrief form, and how to review their answers. Use it to learn what worked, what to improve, and whether participants want to come back.</p>
 <hr>
 <h2>Activating debrief</h2>
 <p>To use it, activate the <a href="/redirect/event/manage/features/debrief/on/" target="_blank" rel="noopener"><strong>Debrief</strong></a> feature.</p>
@@ -8079,7 +8143,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (35, NULL, false, '202
 <p>The new award form is pre-filled with the characters of those participants; set the amount of points and save.</p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/registration-form/" target="_blank" rel="noopener"><em><strong>Registration Form</strong></em></a>, <a href="/tutorials/xp/" target="_blank" rel="noopener"><em><strong>Experience Points</strong></em></a>, <a href="/tutorials/deadlines/" target="_blank" rel="noopener"><em><strong>Deadlines</strong></em></a></em></p>', 410);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (36, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Event Tools', 'event-tools', '<p>This tutorial covers smaller tools that help the staff before and during the event: tracking problems and milestones, hosting files, sharing protected media, and copying elements from another event.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (37, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Event Tools', 'event-tools', '<p>This tutorial covers smaller tools that help the staff before and during the event: tracking problems and milestones, hosting files, sharing protected media, and copying elements from another event.</p>
 <hr>
 <h2>Problems</h2>
 <p><em>A ticket system to log and follow issues during the event.</em> To use it, activate the <a href="/redirect/event/manage/features/problems/on/" target="_blank" rel="noopener"><strong>Problems</strong></a> feature.</p>
@@ -8132,7 +8196,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (36, NULL, false, '202
 <p><em>Note: elements of this event with the same name are overwritten.</em></p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/writing-extras/" target="_blank" rel="noopener"><em><strong>Writing Extras</strong></em></a>, <a href="/tutorials/organization-tools/" target="_blank" rel="noopener"><em><strong>Organization Tools</strong></em></a>, <a href="/tutorials/checkin/" target="_blank" rel="noopener"><em><strong>Check-in</strong></em></a></em></p>', 415);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (37, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Organization Tools', 'organization-tools', '<p>This tutorial covers organization-wide tools: shuttle requests, the warehouse, short links, the integration with an external app, and the activity log.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (38, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Organization Tools', 'organization-tools', '<p>This tutorial covers organization-wide tools: shuttle requests, the warehouse, short links, the integration with an external app, and the activity log.</p>
 <hr>
 <h2>Shuttle</h2>
 <p><em>Let participants ask to be picked up, and organize the rides.</em> To use it, activate the <a href="/redirect/manage/features/shuttle/on/" target="_blank" rel="noopener"><strong>Shuttle</strong></a> feature.</p>
@@ -8182,7 +8246,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (37, NULL, false, '202
 <p><img src="/static/tutorials/420_organization-tools_06.webp" alt="Activity log" width="992" height="452"></p>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/event-tools/" target="_blank" rel="noopener"><em><strong>Event Tools</strong></em></a>, <a href="/tutorials/users/" target="_blank" rel="noopener"><em><strong>Users</strong></em></a></em></p>', 420);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (38, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Italian Associations', 'italian-associations', '<p>This tutorial covers the features for associations based in Italy: fiscal receipts, the register of volunteers, the fiscal code check and the annual fiscal report.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (39, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Italian Associations', 'italian-associations', '<p>This tutorial covers the features for associations based in Italy: fiscal receipts, the register of volunteers, the fiscal code check and the annual fiscal report.</p>
 <hr>
 <h2>Annual fiscal report</h2>
 <p><em>An annual summary of your fiscal activity, for the RUNTS.</em> To use it, activate the <a href="/redirect/manage/features/ita_balance/on/" target="_blank" rel="noopener"><strong>Annual fiscal report</strong></a> feature, then open <a href="/redirect/manage/balance/" target="_blank" rel="noopener"><strong>Organization &gt; Balance</strong></a>.</p>
@@ -8219,7 +8283,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (38, NULL, false, '202
 </ul>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/accounting/" target="_blank" rel="noopener"><em><strong>Accounting</strong></em></a>, <a href="/tutorials/membership/" target="_blank" rel="noopener"><em><strong>Membership</strong></em></a>, <a href="/tutorials/payments/" target="_blank" rel="noopener"><em><strong>Payments</strong></em></a></em></p>', 995);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (39, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Mail Settings', 'manage-mails', '<p>The platform sends automated emails to participants at key moments: registration confirmation, payment received, character assigned, and more. This tutorial explains how to customize those templates, configure a custom mail server, and manage mail-related settings.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (40, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Mail Settings', 'manage-mails', '<p>The platform sends automated emails to participants at key moments: registration confirmation, payment received, character assigned, and more. This tutorial explains how to customize those templates, configure a custom mail server, and manage mail-related settings.</p>
 <h2>Mail notifications</h2>
 <p>You can configure the emails that LarpManager sends when participants act. Go to <a href="/redirect/manage/config/email/" target="_blank" rel="noopener"><strong>Organization &gt; Configuration &gt; Email notifications</strong></a>:</p>
 <p><img src="/static/tutorials/999_manage-mails_01.webp" alt="Email notifications" width="983" height="890"></p>
@@ -8374,7 +8438,7 @@ SELECT pg_catalog.setval('public.django_admin_log_id_seq', 1, false);
 
 SELECT pg_catalog.setval('public.django_content_type_id_seq', 1, false);
 
-SELECT pg_catalog.setval('public.django_migrations_id_seq', 276, true);
+SELECT pg_catalog.setval('public.django_migrations_id_seq', 279, true);
 
 SELECT pg_catalog.setval('public.larpmanager_abilityexp_visible_characters_id_seq', 1, false);
 
@@ -8616,7 +8680,7 @@ SELECT pg_catalog.setval('public.larpmanager_larpmanagertext_id_seq', 1, false);
 
 SELECT pg_catalog.setval('public.larpmanager_larpmanagerticket_id_seq', 1, false);
 
-SELECT pg_catalog.setval('public.larpmanager_larpmanagertutorial_id_seq', 39, true);
+SELECT pg_catalog.setval('public.larpmanager_larpmanagertutorial_id_seq', 40, true);
 
 SELECT pg_catalog.setval('public.larpmanager_log_id_seq', 1, false);
 
@@ -13076,4 +13140,4 @@ ALTER TABLE ONLY public.socialaccount_socialaccount
     ADD CONSTRAINT socialaccount_socialaccount_user_id_8146e70c_fk_auth_user_id FOREIGN KEY (user_id) REFERENCES public.auth_user(id) DEFERRABLE INITIALLY DEFERRED;
 
 
--- LARPMANAGER_SCHEMA_VERSION: 0208_larpmanagerblog_publication_date
+-- LARPMANAGER_SCHEMA_VERSION: 0209_secure_media_paths

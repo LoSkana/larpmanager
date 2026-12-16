@@ -27,7 +27,7 @@ users based on email address, even when username differs from email.
 from __future__ import annotations
 
 import time
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 from urllib.parse import parse_qs, urlparse
 
 import pytest
@@ -51,6 +51,7 @@ from larpmanager.utils.auth.sso import (
     PENDING_LOGIN_TOKEN_SESSION_KEY,
     SSO_SLUG_MAX_AGE,
     SSO_SLUG_SESSION_KEY,
+    consume_session_token,
     get_auth_next_url,
     issue_session_token,
     read_session_token,
@@ -556,6 +557,13 @@ class TestAfterLogin:
         assert cookie["httponly"]
         assert read_session_token(query["token"][0])[1] == cookie.value
 
+    def test_redirect_hides_token(self) -> None:
+        """The redirect carrying the token is never cached nor sent as referrer."""
+        response = after_login(self._request("/after_login/test-org/"), "test-org")
+
+        assert response["Referrer-Policy"] == "no-referrer"
+        assert response["Cache-Control"] == "no-store"
+
     def test_ignores_external_next(self) -> None:
         """An external 'next' falls back to the subdomain path."""
         request = self._request("/after_login/test-org/", {"next": "https://evil.example/"})
@@ -741,6 +749,52 @@ class TestLoginTokenConfirm:
         assert urlparse(response.url).path == "/login/"
         assert not response.wsgi_request.user.is_authenticated
         assert read_session_token(token) is None
+
+    def test_middleware_redirect_hides_token(self, token_user: User) -> None:
+        """The redirect stripping the token is never cached nor sent as referrer."""
+        token, binding = issue_session_token(token_user.id)
+        request = self._landing(token)
+        request.COOKIES[LOGIN_BINDING_COOKIE] = binding
+
+        response = TokenAuthMiddleware(lambda _request: HttpResponse())(request)
+
+        assert response["Referrer-Policy"] == "no-referrer"
+        assert response["Cache-Control"] == "no-store"
+
+    def test_token_consumed_only_once(self, token_user: User) -> None:
+        """Of two deletes of the same token, only the first one succeeds."""
+        token = self._token(token_user)
+
+        assert consume_session_token(token)
+        assert not consume_session_token(token)
+
+    def test_bound_token_used_concurrently_does_not_log_in(self, token_user: User) -> None:
+        """A bound token consumed by a concurrent request after being read does not log in."""
+        token, binding = issue_session_token(token_user.id)
+        stored = read_session_token(token)
+        consume_session_token(token)
+        request = self._landing(token)
+        request.COOKIES[LOGIN_BINDING_COOKIE] = binding
+
+        with patch("larpmanager.middleware.token.read_session_token", return_value=stored):
+            response = TokenAuthMiddleware(lambda _request: HttpResponse())(request)
+
+        assert response.url == "/event/test/?a=1"
+        assert SESSION_KEY not in request.session
+
+    def test_confirm_token_used_concurrently_does_not_log_in(self, token_user: User) -> None:
+        """Confirming a token consumed by a concurrent request after being read does not log in."""
+        token = self._token(token_user)
+        request = self._landing(token)
+        TokenAuthMiddleware(lambda _request: HttpResponse())(request)
+        stored = read_session_token(token)
+        consume_session_token(token)
+
+        with patch("larpmanager.views.user.member.read_session_token", return_value=stored):
+            response = self._confirm(request.session, "post")
+
+        assert response.url == "/event/test/?a=1"
+        assert not response.wsgi_request.user.is_authenticated
 
     def test_without_pending_token_redirects_home(self) -> None:
         """The confirmation page without a pending token goes back home."""

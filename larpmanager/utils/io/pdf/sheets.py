@@ -19,6 +19,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 from __future__ import annotations
 
+import uuid
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -301,9 +302,8 @@ def print_handout(context: dict, *, force: bool = True) -> HttpResponse:
 
 
 def print_volunteer_registry(context: dict) -> str:
-    """Generate volunteer registry PDF and return file path."""
-    # Build file path for volunteer registry PDF
-    file_path = str(Path(conf_settings.MEDIA_ROOT) / f"volunteer_registry/{context['association'].slug}.pdf")
+    """Generate volunteer registry PDF under an unguessable name and return file path."""
+    file_path = str(Path(conf_settings.MEDIA_ROOT) / f"volunteer_registry/{uuid.uuid4().hex}.pdf")
 
     # Generate PDF from template
     xhtml_pdf(context, "pdf/volunteer_registry.html", file_path)
