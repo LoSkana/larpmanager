@@ -211,7 +211,7 @@
             {% endif %}
             {% if faqs %}
                 <!-- FAQ -->
-                <h2 class="starter">Straight answers</h2>
+                <h2 class="starter">{{ texts.faqs_title|default:"How does this work" }}</h2>
                 <section class="classic-box classic-faq">
                     {% for el in faqs %}
                         <div class="classic-faq-item">
