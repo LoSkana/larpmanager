@@ -20,7 +20,6 @@
 from __future__ import annotations
 
 import re
-import secrets
 import uuid
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -50,7 +49,14 @@ from larpmanager.cache.skin import get_host_base_domain
 from larpmanager.forms.member import MyAuthForm
 from larpmanager.models.access import AssociationPermission, EventPermission, PermissionModule
 from larpmanager.models.association import AssociationTextType
-from larpmanager.utils.auth.sso import SESSION_TOKEN_TTL, pop_pending_next_url, safe_local_url, session_token_key
+from larpmanager.utils.auth.sso import (
+    LOGIN_BINDING_COOKIE,
+    SESSION_TOKEN_TTL,
+    issue_session_token,
+    login_binding_cookie_domain,
+    pop_pending_next_url,
+    safe_local_url,
+)
 from larpmanager.utils.core.base import get_context
 from larpmanager.utils.core.common import welcome_user
 from larpmanager.utils.larpmanager.versions import LATEST_AVAILABLE_VERSION
@@ -158,7 +164,8 @@ def after_login(request: HttpRequest, subdomain: str, path: str = "") -> HttpRes
                      or redirect to login page if user is not authenticated
 
     Note:
-        The session token is single use and expires after SESSION_TOKEN_TTL seconds.
+        The session token is single use and expires after SESSION_TOKEN_TTL seconds;
+        it logs in directly only the browser holding its binding cookie.
 
     """
     # Check if user is authenticated, redirect to login if not
@@ -174,18 +181,25 @@ def after_login(request: HttpRequest, subdomain: str, path: str = "") -> HttpRes
         request.session["debug_slug"] = subdomain
         return redirect(target)
 
-    # Generate secure random token for cross-subdomain authentication
-    token = secrets.token_urlsafe(32)
-
-    # Store token in cache with user ID and short timeout for security
-    cache.set(session_token_key(token), user.id, timeout=SESSION_TOKEN_TTL)
+    # Single use token, bound to this browser by a cookie shared with the subdomains
+    token, binding = issue_session_token(user.id)
 
     # Build redirect URL with subdomain and token, keeping any query of the target
     base_domain = get_base_domain(request)
     parts = urlsplit(target)
     query = f"{parts.query}&token={token}" if parts.query else f"token={token}"
     target = urlunsplit(("", "", parts.path, query, parts.fragment))
-    return redirect(f"{request.scheme}://{subdomain}.{base_domain}{target}")
+    response = redirect(f"{request.scheme}://{subdomain}.{base_domain}{target}")
+    response.set_cookie(
+        LOGIN_BINDING_COOKIE,
+        binding,
+        max_age=SESSION_TOKEN_TTL,
+        domain=login_binding_cookie_domain(request),
+        secure=request.is_secure(),
+        httponly=True,
+        samesite="Lax",
+    )
+    return response
 
 
 def get_base_domain(request: HttpRequest) -> str:

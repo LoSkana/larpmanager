@@ -6148,6 +6148,9 @@ msgstr "Vi är ledsna att se dig gå!"
 msgid "What would you like to do?"
 msgstr "Vad skulle du vilja göra?"
 
+msgid "You are about to log in as"
+msgstr "Du är på väg att logga in som"
+
 msgid "You can now create inflows"
 msgstr "Du kan nu skapa inbetalningar"
 
@@ -7383,6 +7386,9 @@ msgstr "Meddelande skickat, tack för att du skrev!"
 
 msgid "No questions have been answered yet."
 msgstr "Inga frågor har besvarats ännu."
+
+msgid "Not you? Log in with another account"
+msgstr "Inte du? Logga in med ett annat konto"
 
 msgid "Only really important communications"
 msgstr "Endast riktigt viktig kommunikation"
@@ -13098,6 +13104,13 @@ msgid ""
 msgstr ""
 "Om aktiverat skickas en kopia av varje e-postmeddelande som skickas till "
 "deltagare till huvudmejladressen."
+
+msgid ""
+"If this is not your account, do not continue: log in with your own "
+"credentials instead."
+msgstr ""
+"Om det här inte är ditt konto, fortsätt inte: logga in med dina egna "
+"inloggningsuppgifter istället."
 
 msgid ""
 "Lets participants cast votes for the election of the organisation's "

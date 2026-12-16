@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}
+    {% trans "Continue" %}
+{% endblock title %}
+{% block content %}
+    <div class="login">
+        <p>
+            {% trans "You are about to log in as" %}
+            <b>
+                {% if token_member %}
+                    {{ token_member }}
+                {% else %}
+                    {{ token_user.get_username }}
+                {% endif %}
+            </b>
+            ({{ token_user.email }}).
+        </p>
+        <p>{% trans "If this is not your account, do not continue: log in with your own credentials instead." %}</p>
+        <form method="post">
+            {% csrf_token %}
+            <input type="submit" class="login_go" value="{% trans "Continue" %}" />
+            <div class="spacer-double"></div>
+            <input type="submit"
+                   name="cancel"
+                   value="{% trans "Not you? Log in with another account" %}" />
+        </form>
+    </div>
+{% endblock content %}

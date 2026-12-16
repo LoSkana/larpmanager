@@ -6148,6 +6148,9 @@ msgstr "Nous sommes désolés de te voir partir!"
 msgid "What would you like to do?"
 msgstr "Qu'aimerais-tu faire ?"
 
+msgid "You are about to log in as"
+msgstr "Tu es sur le point de te connecter en tant que"
+
 msgid "You can now create inflows"
 msgstr "Tu peux désormais créer des entrées"
 
@@ -7383,6 +7386,9 @@ msgstr "Message envoyé, merci de nous avoir écrit !"
 
 msgid "No questions have been answered yet."
 msgstr "Aucune question n'a encore reçu de réponse."
+
+msgid "Not you? Log in with another account"
+msgstr "Ce n'est pas toi ? Connecte-toi avec un autre compte"
 
 msgid "Only really important communications"
 msgstr "Seules les communications vraiment importantes"
@@ -13472,6 +13478,13 @@ msgid ""
 msgstr ""
 "Si activé, envoie une copie de chaque e-mail envoyé aux participants à "
 "l'adresse e-mail principale."
+
+msgid ""
+"If this is not your account, do not continue: log in with your own "
+"credentials instead."
+msgstr ""
+"Si ce n'est pas ton compte, ne continue pas : connecte-toi plutôt avec tes "
+"propres identifiants."
 
 msgid ""
 "Lets participants cast votes for the election of the organisation's "
