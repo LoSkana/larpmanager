@@ -33,6 +33,9 @@ DATABASES = {
 MEDIA_URL = "/media/"
 MEDIA_ROOT = os.path.join(BASE_DIR, "../media")
 
+# Copies of replaced uploads: keep outside MEDIA_ROOT so they are never served
+MEDIA_BKP_ROOT = os.path.join(BASE_DIR, "../media_bkp")
+
 STATIC_URL = "/static/"
 STATIC_ROOT = os.path.join(BASE_DIR, "../static")
 

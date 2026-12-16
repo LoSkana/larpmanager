@@ -2,6 +2,7 @@
 
 import re
 import secrets
+import shutil
 import uuid
 from pathlib import Path
 
@@ -50,12 +51,25 @@ def remove_registries(registry_dir: Path) -> None:
             old_path.unlink(missing_ok=True)
 
 
+def move_replaced_uploads(old_dir: Path, new_dir: Path) -> None:
+    """Move the copies of replaced uploads out of MEDIA_ROOT, so they are no longer served."""
+    if not old_dir.is_dir():
+        return
+    for old_path in sorted(path for path in old_dir.rglob("*") if path.is_file()):
+        new_path = new_dir / old_path.relative_to(old_dir)
+        new_path.parent.mkdir(mode=0o770, parents=True, exist_ok=True)
+        shutil.move(old_path, new_path)
+    shutil.rmtree(old_dir)
+
+
 def secure_media_paths(apps, schema_editor):
-    """Rename receipts and backups, delete old volunteer registries."""
+    """Rename receipts and backups, delete old volunteer registries, move replaced uploads out of media."""
     media_root = Path(settings.MEDIA_ROOT)
     secure_receipts(apps.get_model("larpmanager", "EmailContent"), media_root / "receipts")
     secure_backups(media_root / "backup")
     remove_registries(media_root / "volunteer_registry")
+    bkp_root = getattr(settings, "MEDIA_BKP_ROOT", None) or media_root.resolve().parent / "media_bkp"
+    move_replaced_uploads(media_root / "bkp", Path(bkp_root))
 
 
 class Migration(migrations.Migration):

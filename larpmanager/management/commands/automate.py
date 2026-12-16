@@ -75,6 +75,7 @@ from larpmanager.models.larpmanager import LarpManagerChatLog
 from larpmanager.models.member import Badge, Member, Membership, MembershipStatus, get_user_membership
 from larpmanager.models.miscellanea import Log
 from larpmanager.models.registration import Registration, TicketTier
+from larpmanager.models.utils import delete_old_media_backups
 from larpmanager.models.writing import Character, CharacterStatus, get_event_class_parent
 from larpmanager.utils.core.common import ensure_timezone_aware, get_time_diff_today
 from larpmanager.utils.io.pdf import print_run_bkg
@@ -148,6 +149,9 @@ class Command(BaseCommand):
 
         # Regenerate image thumbnails missing from storage
         self.regenerate_missing_thumbnails()
+
+        # Delete backups of replaced uploads past their retention
+        delete_old_media_backups()
 
         # Update accounting for all registrations with incomplete payments
         # Process each registration to recalculate totals and payment status

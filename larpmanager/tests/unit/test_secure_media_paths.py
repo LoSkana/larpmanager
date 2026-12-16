@@ -88,6 +88,21 @@ class TestSecureMediaPathsMigration:
 
         assert sorted(path for path in media.rglob("*") if path.is_file()) == before
 
+    def test_moves_replaced_uploads(self, media: Path, settings: Any, tmp_path_factory: Any) -> None:
+        """Copies of replaced uploads leave MEDIA_ROOT for the backup folder, merging with it."""
+        bkp_root = tmp_path_factory.mktemp("media_bkp")
+        settings.MEDIA_BKP_ROOT = str(bkp_root)
+        (media / "bkp" / "document").mkdir(parents=True)
+        (media / "bkp" / "document" / "1_old.pdf").write_bytes(b"old")
+        (bkp_root / "document").mkdir(parents=True)
+        (bkp_root / "document" / "2_old.pdf").write_bytes(b"other")
+
+        run_migration()
+
+        assert not (media / "bkp").exists()
+        assert (bkp_root / "document" / "1_old.pdf").read_bytes() == b"old"
+        assert (bkp_root / "document" / "2_old.pdf").read_bytes() == b"other"
+
     def test_missing_folders(self, tmp_path: Path, settings: Any) -> None:
         """A media folder without generated files is not an error."""
         settings.MEDIA_ROOT = str(tmp_path)
