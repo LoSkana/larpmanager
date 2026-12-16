@@ -6148,6 +6148,9 @@ msgstr "We vinden het jammer dat je weggaat!"
 msgid "What would you like to do?"
 msgstr "Wat zou je willen doen?"
 
+msgid "You are about to log in as"
+msgstr "Je staat op het punt in te loggen als"
+
 msgid "You can now create inflows"
 msgstr "Je kunt nu inkomsten maken"
 
@@ -7383,6 +7386,9 @@ msgstr "Bericht verzonden, bedankt dat je ons hebt geschreven!"
 
 msgid "No questions have been answered yet."
 msgstr "Er zijn nog geen vragen beantwoord."
+
+msgid "Not you? Log in with another account"
+msgstr "Ben jij dit niet? Log in met een ander account"
 
 msgid "Only really important communications"
 msgstr "Alleen echt belangrijke communicatie"
@@ -13365,6 +13371,13 @@ msgid ""
 msgstr ""
 "Indien ingeschakeld, wordt een kopie van elke e-mail die naar deelnemers "
 "wordt gestuurd naar het hoofd-e-mailadres verzonden."
+
+msgid ""
+"If this is not your account, do not continue: log in with your own "
+"credentials instead."
+msgstr ""
+"Als dit niet jouw account is, ga dan niet verder: log in plaats daarvan in "
+"met je eigen gegevens."
 
 msgid ""
 "Lets participants cast votes for the election of the organisation's "

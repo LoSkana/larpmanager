@@ -11697,6 +11697,17 @@ msgstr ""
 msgid "Forgotten your password or username?"
 msgstr ""
 
+msgid "You are about to log in as"
+msgstr ""
+
+msgid ""
+"If this is not your account, do not continue: log in with your own "
+"credentials instead."
+msgstr ""
+
+msgid "Not you? Log in with another account"
+msgstr ""
+
 msgid "Two-Factor Authentication"
 msgstr ""
 

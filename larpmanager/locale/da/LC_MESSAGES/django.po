@@ -6148,6 +6148,9 @@ msgstr "Vi er kede af at se dig gå!"
 msgid "What would you like to do?"
 msgstr "Hvad vil du gerne gøre?"
 
+msgid "You are about to log in as"
+msgstr "Du er ved at logge ind som"
+
 msgid "You can now create inflows"
 msgstr "Du kan nu oprette indbetalinger"
 
@@ -7383,6 +7386,9 @@ msgstr "Besked sendt, tak fordi du skrev til os!"
 
 msgid "No questions have been answered yet."
 msgstr "Ingen spørgsmål er blevet besvaret endnu."
+
+msgid "Not you? Log in with another account"
+msgstr "Ikke dig? Log ind med en anden konto"
 
 msgid "Only really important communications"
 msgstr "Kun virkelig vigtige meddelelser"
@@ -13039,6 +13045,13 @@ msgid ""
 msgstr ""
 "Hvis aktiveret, sendes en kopi af hver e-mail, der sendes til deltagere, til"
 " den primære e-mailadresse."
+
+msgid ""
+"If this is not your account, do not continue: log in with your own "
+"credentials instead."
+msgstr ""
+"Hvis det ikke er din konto, så fortsæt ikke: log i stedet ind med dine egne "
+"loginoplysninger."
 
 msgid ""
 "Lets participants cast votes for the election of the organisation's "
