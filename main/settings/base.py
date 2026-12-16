@@ -636,4 +636,8 @@ from datetime import timedelta  # noqa: E402
 AXES_FAILURE_LIMIT = 5
 AXES_COOLOFF_TIME = timedelta(minutes=30)
 AXES_RESET_ON_SUCCESS = True
-AXES_LOCKOUT_PARAMETERS = ['username', 'ip_address']
+# lock the username/IP pair: a username alone would let anyone lock any account
+AXES_LOCKOUT_PARAMETERS = [['username', 'ip_address']]
+
+# client IP from the proxy-set header only (see RATELIMIT_IP_META_KEY), never X-Forwarded-For
+AXES_CLIENT_IP_CALLABLE = 'larpmanager.utils.core.client_ip.get_client_ip'
