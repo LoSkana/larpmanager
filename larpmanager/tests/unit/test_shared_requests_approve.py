@@ -158,7 +158,7 @@ class TestAssignForm(ApproveRequestsTestCase):
 
 
 class TestAssign(ApproveRequestsTestCase):
-    """The player ends up registered exactly in the runs chosen, and knows about it from a single email."""
+    """The player ends up registered exactly in the runs chosen, and gets an email for each of them."""
 
     def test_owner_only(self) -> None:
         """The request is approved where it was sent, nothing is created in the other events."""
@@ -189,7 +189,7 @@ class TestAssign(ApproveRequestsTestCase):
         assert "pending_registration_requests" not in get_orga_widget_cache(self.run_a, "actions")
 
     def test_several(self) -> None:
-        """All the runs chosen are approved, and listed with their links in one email."""
+        """All the runs chosen are approved, each with its own email linking only to its registration."""
         response = self.approve(self.run_a, self.run_b, self.run_c)
 
         self.assert_success(response, frame=False)
@@ -197,9 +197,10 @@ class TestAssign(ApproveRequestsTestCase):
         assert {self.get_rows(run)[0].created for run in (self.run_b, self.run_c)} == {self.signup_request.created}
 
         self.assert_assigned_email("Weekend a", "Weekend b", "Weekend c")
-        body = self.get_player_email().body
-        for slug in ("weekenda", "weekendb", "weekendc"):
-            assert body.count(get_association_url(f"{slug}/register", self.association.id)) == 1
+        for run, slug in ((self.run_a, "weekenda"), (self.run_b, "weekendb"), (self.run_c, "weekendc")):
+            body = self.get_player_email(run).body
+            assert body.count("/register") == 1
+            assert get_association_url(f"{slug}/register", self.association.id) in body
 
     def test_others_without_owner(self) -> None:
         """Several events can be chosen without the one where the request was sent."""
@@ -394,20 +395,17 @@ class TestAssignedEmail(ApproveRequestsTestCase):
     """The player is told where to complete the registration."""
 
     def test_body(self) -> None:
-        """The email is sent for the first run, with each event name linked to its registration."""
+        """Each email names its event, and links to its registration."""
         self.approve(self.run_b, self.run_c)
 
-        content = self.get_player_email()
-        assert content.run == self.run_b
-        assert content.association == self.association
-        link_b, link_c = (
-            get_association_url(f"{slug}/register", self.association.id) for slug in ("weekendb", "weekendc")
-        )
-        assert content.body == (
-            "Great news! Your request has been approved. You can now complete your registration for:"
-            f"<br /><br /><a href='{link_b}'>Weekend b</a>"
-            f"<br /><br /><a href='{link_c}'>Weekend c</a>"
-        )
+        for run, name, slug in ((self.run_b, "Weekend b", "weekendb"), (self.run_c, "Weekend c", "weekendc")):
+            content = self.get_player_email(run)
+            assert content.association == self.association
+            link = get_association_url(f"{slug}/register", self.association.id)
+            assert content.body == (
+                f"Great news! Your request to register for <b>{name}</b> has been approved."
+                f"<br /><br />Please <a href='{link}'>complete your registration</a>."
+            )
 
     def test_event_names_escaped(self) -> None:
         """Event names are escaped in the body, not in the subject."""

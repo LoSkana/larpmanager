@@ -68,7 +68,7 @@ class TestTextTypes(ApproveRequestsTestCase):
 
 
 class TestApprovedText(ApproveRequestsTestCase):
-    """The text of the event the request was sent to ends the approval email."""
+    """The text of the event approved ends the approval email, or else the one of the event the request was sent to."""
 
     def test_own_event(self) -> None:
         """A request approved by its own event gets the text at the bottom."""
@@ -85,14 +85,44 @@ class TestApprovedText(ApproveRequestsTestCase):
             f"<br /><br />Please <a href='{link}'>complete your registration</a>."
         )
 
-    def test_linked_runs_use_request_event(self) -> None:
-        """A request approved into other events gets the text of the event it was sent to, not theirs."""
+    def test_linked_event_text(self) -> None:
+        """A request approved into another event gets its text, not the one of the event it was sent to."""
         add_text(self.owner, EventTextType.REGISTRATION_REQUEST_APPROVED, "<p>Owner text</p>")
         add_text(self.second, EventTextType.REGISTRATION_REQUEST_APPROVED, "<p>Second text</p>")
-        self.approve(self.run_b, self.run_c)
+        self.approve(self.run_b)
         body = self.get_player_email().body
-        assert body.endswith("<br /><p>Owner text</p>")
-        assert "Second text" not in body
+        assert body.endswith("complete your registration</a>.<br /><p>Second text</p>")
+
+    def test_linked_event_without_text(self) -> None:
+        """An event without a text gets the one of the event the request was sent to."""
+        add_text(self.owner, EventTextType.REGISTRATION_REQUEST_APPROVED, "<p>Owner text</p>")
+        self.approve(self.run_b)
+        body = self.get_player_email().body
+        assert body.endswith("complete your registration</a>.<br /><p>Owner text</p>")
+
+    def test_several_events(self) -> None:
+        """Each event approved gets its own text, or the one of the event the request was sent to."""
+        add_text(self.owner, EventTextType.REGISTRATION_REQUEST_APPROVED, "<p>Owner text</p>")
+        add_text(self.second, EventTextType.REGISTRATION_REQUEST_APPROVED, "<p>Second text</p>")
+        self.approve(self.run_a, self.run_b, self.run_c)
+        for run, expected in ((self.run_a, "Owner text"), (self.run_b, "Second text"), (self.run_c, "Owner text")):
+            body = self.get_player_email(run).body
+            assert body.endswith(f"complete your registration</a>.<br /><p>{expected}</p>")
+
+    def test_text_of_other_event_not_used(self) -> None:
+        """Without a text in the event approved and in the one the request was sent to, the email is unchanged."""
+        add_text(self.second, EventTextType.REGISTRATION_REQUEST_APPROVED, "<p>Second text</p>")
+        self.approve(self.run_a, self.run_b, self.run_c)
+        for run in (self.run_a, self.run_c):
+            assert self.get_player_email(run).body.endswith("complete your registration</a>.")
+
+    def test_default_text_of_linked_event(self) -> None:
+        """The default text of the event approved wins even if the other event has one in the language of the player."""
+        Member.objects.filter(pk=self.player.pk).update(language="it")
+        add_text(self.owner, EventTextType.REGISTRATION_REQUEST_APPROVED, "<p>Testo</p>", language="it")
+        add_text(self.second, EventTextType.REGISTRATION_REQUEST_APPROVED, "<p>Second text</p>")
+        self.approve(self.run_b)
+        assert self.get_player_email().body.endswith("</a>.<br /><p>Second text</p>")
 
 
 class TestDeclinedText(ApproveRequestsTestCase):

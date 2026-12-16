@@ -643,9 +643,10 @@ class ApproveRequestsTestCase(SharedRequestsTestCase):
         assert not NotificationQueue.objects.exists()
         return emails
 
-    def get_player_email(self) -> EmailContent:
-        """Get the only email sent to the player."""
-        return EmailContent.objects.get(recipients__recipient=PLAYER_MAIL)
+    def get_player_email(self, run: Run | None = None) -> EmailContent:
+        """Get the only email sent to the player, or the only one about the run."""
+        emails = EmailContent.objects.filter(recipients__recipient=PLAYER_MAIL)
+        return (emails.filter(run=run) if run else emails).get()
 
     def get_snapshot(self) -> list[dict]:
         """Get the stored values of all the registrations, soft deleted ones included."""
@@ -662,9 +663,9 @@ class ApproveRequestsTestCase(SharedRequestsTestCase):
             assert [registration.pending for registration in self.get_rows(run)] == expected, str(run)
 
     def assert_assigned_email(self, *names: str) -> None:
-        """Check that the only email sent is the one listing to the player the events assigned."""
-        subject = f"[{self.association.name}] Registration request approved for {', '.join(names)}"
-        assert self.notified == [(PLAYER_MAIL, subject)]
+        """Check that the only emails sent are the ones telling the player about each of the events assigned."""
+        subject = f"[{self.association.name}] Registration request approved for"
+        assert self.notified == [(PLAYER_MAIL, f"{subject} {name}") for name in names]
 
     def assert_success(self, response: Any, *, frame: bool, message: str = APPROVED_MESSAGE) -> None:
         """Check that the page ends with the message, closing the popup or going back to the requests."""

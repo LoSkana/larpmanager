@@ -479,10 +479,18 @@ def _get_request_events(instance: Registration, context: dict) -> str:
 
 
 def _append_event_text(
-    email_body: str, run_id: int, text_type: str, language: str, *, context: dict | None = None
+    email_body: str,
+    run_id: int,
+    text_type: str,
+    language: str,
+    *,
+    fallback_run_id: int | None = None,
+    context: dict | None = None,
 ) -> str:
-    """Return the email body followed by the event text of the run's event, if one is set."""
+    """Return the email body followed by the event text of the run's event, or of the fallback run's one, if set."""
     custom_message = get_event_text(get_run_event_id(run_id, context=context), text_type, language)
+    if not custom_message and fallback_run_id:
+        custom_message = get_event_text(get_run_event_id(fallback_run_id, context=context), text_type, language)
     if custom_message:
         return email_body + "<br />" + custom_message
     return email_body
@@ -535,43 +543,41 @@ def send_registration_request_accepted_email(instance: Registration) -> None:
 
 
 def send_registration_request_assigned_email(member: Member, runs: list[Run], request_run_id: int) -> None:
-    """Send email to the player when their signup request is approved into some runs, with the links to register.
+    """Send an email to the player for each run their signup request is approved into, with the link to register.
 
-    A single run gets the same email as a request approved by its own event.
+    Each email ends with the text of the event of its run or, without one, of the event the request was sent to.
 
     Args:
         member: Member who sent the request.
-        runs: Runs where the request was approved, at least one.
-        request_run_id: Run the request was sent to, whose event text ends the email.
+        runs: Runs where the request was approved.
+        request_run_id: Run the request was sent to.
 
     """
     context: dict = {}
     with override(member.language):
-        run_names = ", ".join(str(run) for run in runs)
-        email_subject = hdr_run(runs[0].id) + _("Registration request approved for %(event)s") % {"event": run_names}
-        register_urls = [
-            get_association_url(run.get_slug() + "/register", get_run_association_id(run.id, context=context))
-            for run in runs
-        ]
-        if len(runs) == 1:
+        for run in runs:
+            email_subject = hdr_run(run.id) + _("Registration request approved for %(event)s") % {"event": run}
             email_body = _("Great news! Your request to register for <b>%(event)s</b> has been approved.") % {
-                "event": escape(runs[0])
+                "event": escape(run)
             }
-            email_body += "<br /><br />" + _("Please <a href='%(url)s'>complete your registration</a>.") % {
-                "url": register_urls[0]
-            }
-        else:
-            email_body = str(
-                _("Great news! Your request has been approved. You can now complete your registration for:")
+
+            register_url = get_association_url(
+                run.get_slug() + "/register", get_run_association_id(run.id, context=context)
             )
-            for run, register_url in zip(runs, register_urls, strict=True):
-                email_body += f"<br /><br /><a href='{register_url}'>{escape(run)}</a>"
+            email_body += "<br /><br />" + _("Please <a href='%(url)s'>complete your registration</a>.") % {
+                "url": register_url
+            }
 
-        email_body = _append_event_text(
-            email_body, request_run_id, EventTextType.REGISTRATION_REQUEST_APPROVED, member.language, context=context
-        )
+            email_body = _append_event_text(
+                email_body,
+                run.id,
+                EventTextType.REGISTRATION_REQUEST_APPROVED,
+                member.language,
+                fallback_run_id=request_run_id,
+                context=context,
+            )
 
-        my_send_mail(email_subject, email_body, member, runs[0])
+            my_send_mail(email_subject, email_body, member, run)
 
 
 def send_registration_request_rejected_email(instance: Registration) -> None:
