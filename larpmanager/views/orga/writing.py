@@ -19,12 +19,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 from __future__ import annotations
 
-import contextlib
-
-import inflection
 from django.apps import apps
 from django.contrib.auth.decorators import login_required
-from django.core.exceptions import ObjectDoesNotExist
 from django.http import Http404, HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import render
 from django.urls import reverse
@@ -32,8 +28,6 @@ from django.utils.html import escape
 from django.utils.translation import gettext_lazy as _
 
 from larpmanager.cache.character import get_event_cache_all, reset_event_cache_all
-from larpmanager.forms.utils import get_members_queryset
-from larpmanager.models.access import EventRole
 from larpmanager.models.casting import Quest, QuestType, Trait
 from larpmanager.models.event import ProgressStep
 from larpmanager.models.form import _get_writing_mapping
@@ -54,7 +48,6 @@ from larpmanager.models.writing import (
     get_event_class_parent,
     get_event_elements,
 )
-from larpmanager.utils.core.base import get_event_context
 from larpmanager.utils.core.checks import check_event_context
 from larpmanager.utils.core.common import get_handout
 from larpmanager.utils.edit.orga import (
@@ -579,127 +572,6 @@ def orga_relationship_tags_edit(request: HttpRequest, event_slug: str, tag_uuid:
 def orga_relationship_tags_delete(request: HttpRequest, event_slug: str, tag_uuid: str) -> HttpResponse:
     """Delete relationship tag for event."""
     return orga_delete(request, event_slug, OrgaAction.RELATIONSHIP_TAGS, tag_uuid)
-
-
-@login_required
-def orga_factions_available(request: HttpRequest, event_slug: str) -> JsonResponse | Http404:
-    """Return available factions for character assignment via AJAX.
-
-    Args:
-        request: HTTP POST request containing orga and eid parameters
-        event_slug: Event slug string identifying the event
-
-    Returns:
-        JsonResponse: JSON response with available factions list or error status
-            - Success: {"res": [[faction_id, faction_name], ...]}
-            - Error: {"res": "ko"}
-
-    Raises:
-        Http404: If request method is not POST
-
-    """
-    # Validate request method - only POST allowed
-    if request.method != "POST":
-        return Http404()
-
-    # Get event context from slug
-    context = get_event_context(request, event_slug)
-
-    # Get all factions for this event, ordered by number
-    context["list"] = get_event_elements(context["event"].id, Faction, context=context).order_by("number")
-
-    # Filter by selectable factions if not orga user
-    orga = int(request.POST.get("orga", "0"))
-    if not orga:
-        context["list"] = context["list"].filter(selectable=True)
-
-    # Exclude factions already assigned to character if eid provided
-    edit_uuid = request.POST.get("edit_uuid", "")
-    if edit_uuid:
-        # Get character by UUID and validate existence
-        try:
-            character = (
-                get_event_elements(context["event"].id, Character, context=context)
-                .prefetch_related("factions_list")
-                .get(uuid=edit_uuid)
-            )
-            # Get list of faction IDs already assigned to this character
-            taken_factions = character.factions_list.values_list("id", flat=True)
-            context["list"] = context["list"].exclude(pk__in=taken_factions)
-        except ObjectDoesNotExist:
-            return JsonResponse({"res": "ko"})
-
-    # Convert queryset to list of tuples (uuid, name) for JSON response
-    res = [(str(el.uuid), str(el)) for el in context["list"]]
-    return JsonResponse({"res": res})
-
-
-@login_required
-def orga_form_available(request: HttpRequest, event_slug: str) -> JsonResponse | Http404:
-    """Return available tickets, factions, or writing options for multichoice popups via AJAX."""
-    if request.method != "POST":
-        return Http404()
-
-    context = get_event_context(request, event_slug)
-    kind = request.POST.get("type", "")
-    edit_uuid = request.POST.get("edit_uuid", "")
-    owner_type = request.POST.get("owner", "")
-    field = request.POST.get("field", "")
-
-    model_names = {
-        "ticket": "RegistrationTicket",
-        "faction": "Faction",
-        "writing_option": "WritingOption",
-    }
-    model_name = model_names.get(kind)
-    if not model_name:
-        return JsonResponse({"res": []})
-
-    model_class = apps.get_model("larpmanager", model_name)
-    queryset = get_event_elements(context["event"].id, model_class, context=context)
-
-    if edit_uuid and owner_type and field:
-        with contextlib.suppress(Exception):
-            owner_model = apps.get_model("larpmanager", inflection.camelize(owner_type))
-            owner = owner_model.objects.get(uuid=edit_uuid)
-            taken = getattr(owner, field).values_list("id", flat=True)
-            queryset = queryset.exclude(pk__in=taken)
-
-    res = [(str(el.uuid), str(el)) for el in queryset]
-    return JsonResponse({"res": res})
-
-
-@login_required
-def orga_members_available(request: HttpRequest, event_slug: str) -> JsonResponse | Http404:
-    """Return available members for multichoice popups via AJAX (if staff, only staff members)."""
-    if request.method != "POST":
-        raise Http404
-
-    context = check_event_context(request, event_slug)
-    association_id = context["association_id"]
-
-    kind = request.POST.get("type", "")
-    if kind == "staff":
-        staff_ids = (
-            EventRole.objects.filter(event_id=context["event"].id).values_list("members__id", flat=True).distinct()
-        )
-        queryset = get_members_queryset(association_id).filter(pk__in=staff_ids)
-    else:
-        queryset = get_members_queryset(association_id)
-
-    edit_uuid = request.POST.get("edit_uuid", "")
-    owner_type = request.POST.get("owner", "")
-    field = request.POST.get("field", "")
-
-    if edit_uuid and owner_type and field:
-        with contextlib.suppress(LookupError, ObjectDoesNotExist, AttributeError):
-            owner_model = apps.get_model("larpmanager", inflection.camelize(owner_type))
-            owner = owner_model.objects.get(uuid=edit_uuid)
-            taken = getattr(owner, field).values_list("id", flat=True)
-            queryset = queryset.exclude(pk__in=taken)
-
-    res = [(str(el.uuid), f"{el} - {el.email}") for el in queryset]
-    return JsonResponse({"res": res})
 
 
 @login_required
