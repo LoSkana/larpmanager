@@ -1534,7 +1534,7 @@ class OrgaEventTextForm(BaseModelForm):
                 "Shown on the signup request page and added to the request-received confirmation mail",
             ),
             EventTextType.REGISTRATION_REQUEST_APPROVED: _(
-                "Added at the bottom of mail notifying participants that their signup request was approved; events without this text use the one of the event handling their signup requests",
+                "Added at the bottom of mail notifying participants that their signup request was approved",
             ),
             EventTextType.REGISTRATION_REQUEST_DECLINED: _(
                 "Added at the bottom of mail notifying participants that their signup request was declined",
