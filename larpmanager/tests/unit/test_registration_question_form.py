@@ -152,6 +152,25 @@ class TestRegistrationQuestionForm(BaseTestCase):
         self.assertEqual(saved_question.section, section1)
         self.assertNotEqual(saved_question.section, section2)
 
+    def test_min_length_saved_and_checked_against_max_length(self) -> None:
+        """The minimum length is saved, empty means 0, and it cannot be above the maximum length."""
+        event = self.get_event()
+        question = RegistrationQuestion.objects.create(event=event, name="Breakfast", typ=BaseQuestionType.QUANTITY)
+        context = {"event": event, "run": self.get_run(), "features": []}
+        data = {"name": "Breakfast", "typ": BaseQuestionType.QUANTITY, "status": "o", "max_length": 3}
+
+        form = OrgaRegistrationQuestionForm(data={**data, "min_length": 4}, instance=question, context=context)
+        self.assertFalse(form.is_valid())
+        self.assertIn("min_length", form.errors)
+
+        form = OrgaRegistrationQuestionForm(data={**data, "min_length": 1}, instance=question, context=context)
+        self.assertTrue(form.is_valid(), form.errors)
+        self.assertEqual(form.save().min_length, 1)
+
+        form = OrgaRegistrationQuestionForm(data={**data, "min_length": ""}, instance=question, context=context)
+        self.assertTrue(form.is_valid(), form.errors)
+        self.assertEqual(form.save().min_length, 0)
+
     def test_section_field_can_be_changed(self) -> None:
         """Test that section field can be changed when editing a question"""
         event = self.get_event()

@@ -17784,3 +17784,35 @@ msgstr "(Optional) Name eines Charakterfelds vom Typ Menge: Der Betrag zählt f�
 
 msgid "Optional - For quantity questions, price of each unit (0 = no extra cost)"
 msgstr "Optional - Bei Mengen-Fragen der Preis pro Stück (0 = keine Zusatzkosten)"
+
+msgid "Minimum length"
+msgstr "Mindestlänge"
+
+msgid "Optional - For text questions, minimum number of characters; For multiple options, minimum number of options; For quantity questions, lowest number that can be entered (0 = no minimum)"
+msgstr "Optional - Bei Textfragen die Mindestanzahl Zeichen; bei Mehrfachauswahl die Mindestanzahl Optionen; bei Anzahl-Fragen die niedrigste Zahl, die eingetragen werden kann (0 = kein Minimum)"
+
+#, python-format
+msgid "Enter at least %(number)s characters"
+msgstr "Gib mindestens %(number)s Zeichen ein"
+
+#, python-format
+msgid "Select at least %(number)s options"
+msgstr "Wähle mindestens %(number)s Optionen aus"
+
+msgid "The minimum cannot be higher than the maximum"
+msgstr "Das Minimum darf nicht höher sein als das Maximum"
+
+msgid "Minimum options"
+msgstr "Minimale Optionen"
+
+msgid "Minimum number of options that have to be selected (0 = no minimum)"
+msgstr "Anzahl Optionen, die mindestens ausgewählt werden müssen (0 = kein Minimum)"
+
+msgid "Minimum quantity"
+msgstr "Mindestmenge"
+
+msgid "Lowest number that can be entered (0 = no minimum)"
+msgstr "Niedrigste Zahl, die eingetragen werden kann (0 = kein Minimum)"
+
+msgid "Minimum number of characters (0 = no minimum)"
+msgstr "Mindestanzahl Zeichen (0 = kein Minimum)"

@@ -296,6 +296,8 @@ def _process_question_field(
     # Handle special case for numeric field conversion
     if field_name == "max_length":
         validated_value = _to_int(field_value)
+    elif field_name == "min_length":
+        validated_value = max(_to_int(field_value), 0)
     elif field_name == "price":
         validated_value = _to_decimal(field_value)
 

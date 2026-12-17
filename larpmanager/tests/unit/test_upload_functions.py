@@ -240,6 +240,19 @@ class TestUploadFunctions(BaseTestCase):
             WritingQuestion.objects.filter(event=event, name="Convention days", typ=BaseQuestionType.QUANTITY).exists()
         )
 
+    def test_questions_load_min_length(self) -> None:
+        """Test that the minimum length is imported, a negative one counting as no minimum."""
+        event = self.create_event(name="Minimum Event", slug="minimum")
+        context = {"event": event}
+
+        row = {"name": "Breakfast", "typ": "quantity", "status": "optional", "min_length": "1", "max_length": "4"}
+        self.assertIn("Created", _questions_load(context, row, is_registration=True))
+        self.assertEqual(RegistrationQuestion.objects.get(event=event, name="Breakfast").min_length, 1)
+
+        row = {"name": "Motivation", "typ": "long-text", "status": "optional", "min_length": "-3"}
+        self.assertIn("Created", _questions_load(context, row, is_registration=True))
+        self.assertEqual(RegistrationQuestion.objects.get(event=event, name="Motivation").min_length, 0)
+
     def test_questions_load_rejects_unknown_registration_type(self) -> None:
         """Test that an unknown type is rejected without leaving a stray question behind."""
         event = self.create_event(name="Unknown Type Event", slug="unknowntype")

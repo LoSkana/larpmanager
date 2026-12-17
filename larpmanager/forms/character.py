@@ -37,7 +37,7 @@ from larpmanager.cache.question import get_cached_writing_questions, get_charact
 from larpmanager.cache.registration_counts import get_registration_counts, get_run_assigned_character_ids
 from larpmanager.cache.rels import refresh_character_relationships_background
 from larpmanager.cache.writing import get_cached_relationship_tags
-from larpmanager.forms.base import BaseModelForm, get_question_key
+from larpmanager.forms.base import BaseModelForm, get_question_key, validate_min_max_length
 from larpmanager.forms.utils import (
     AssociationMemberS2Widget,
     CharacterDualListWidget,
@@ -1393,6 +1393,9 @@ class OrgaWritingQuestionForm(BaseModelForm):
             label = QuestionApplicable(writing_typ).label.capitalize()
             self.page_title = label + " " + _("Sheet")
 
+        if "min_length" in self.fields:
+            self.fields["min_length"].required = False
+
         self._init_type()
 
         if (
@@ -1546,9 +1549,14 @@ class OrgaWritingQuestionForm(BaseModelForm):
         """Join editable field values into comma-separated string."""
         return ",".join(self.cleaned_data["editable"])
 
+    def clean_min_length(self) -> int:
+        """Treat blank minimum length as 0."""
+        return self.cleaned_data.get("min_length") or 0
+
     def clean(self) -> dict:
-        """Force hidden visibility on questions with hidden status."""
+        """Force hidden visibility on questions with hidden status, and check minimum against maximum length."""
         cleaned_data = super().clean()
+        validate_min_max_length(cleaned_data)
         if cleaned_data.get("status") == QuestionStatus.HIDDEN and "visibility" in self.fields:
             cleaned_data["visibility"] = QuestionVisibility.HIDDEN
         return cleaned_data

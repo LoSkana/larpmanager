@@ -567,6 +567,50 @@ def max_length_validator(maximum_allowed_length: int) -> callable:
     return validator
 
 
+def min_length_validator(minimum_length: int) -> callable:
+    """Create a validator that requires a minimum text length after stripping HTML tags."""
+
+    def validator(html_value: str) -> None:
+        """Validate that plain text length is at least minimum_length."""
+        if len(strip_tags(html_value).strip()) < minimum_length:
+            raise ValidationError(
+                _("Enter at least %(number)s characters") % {"number": minimum_length},
+            )
+
+    return validator
+
+
+def min_selections_validator(min_choices: int) -> callable:
+    """Create a validator that requires a minimum number of selected options."""
+
+    def validator(selected_values: list) -> None:
+        """Validate that at least min_choices options are selected."""
+        if len(selected_values) < min_choices:
+            raise ValidationError(
+                _("Select at least %(number)s options") % {"number": min_choices},
+            )
+
+    return validator
+
+
+def text_length_validators(question: dict) -> list[callable]:
+    """Return the minimum and maximum length validators of a text question."""
+    validators = []
+    if question.get("min_length"):
+        validators.append(min_length_validator(question["min_length"]))
+    if question.get("max_length"):
+        validators.append(max_length_validator(question["max_length"]))
+    return validators
+
+
+def validate_min_max_length(cleaned_data: dict) -> None:
+    """Raise a form error if the minimum length of a question is above its maximum length."""
+    min_length = cleaned_data.get("min_length") or 0
+    max_length = cleaned_data.get("max_length") or 0
+    if min_length and max_length and min_length > max_length:
+        raise ValidationError({"min_length": _("The minimum cannot be higher than the maximum")})
+
+
 def get_question_key(question: dict | BaseModel) -> str:
     """Gets the key of a form custom question.
 
@@ -1201,9 +1245,7 @@ class BaseRegistrationForm(BaseModelFormRun):
 
         # Apply length validation for text-based fields
         if field_key in ["name", "teaser", "text"]:
-            self.fields[field_key].validators = (
-                [max_length_validator(question["max_length"])] if question.get("max_length") else []
-            )
+            self.fields[field_key].validators = text_length_validators(question)
 
         return field_key
 
@@ -1218,7 +1260,7 @@ class BaseRegistrationForm(BaseModelFormRun):
 
         """
         # Set up validators based on question configuration
-        length_validators = [max_length_validator(question["max_length"])] if question.get("max_length") else []
+        length_validators = text_length_validators(question)
 
         # Choose widget based on whether field is active
         widget = WritingTinyMCE() if is_field_active else ReadOnlyWidget()
@@ -1290,12 +1332,13 @@ class BaseRegistrationForm(BaseModelFormRun):
 
         """
         # Configure validators based on question settings
-        length_validators = (
-            [max_length_validator(question_config["max_length"])] if question_config.get("max_length") else []
-        )
+        length_validators = text_length_validators(question_config)
 
         # Choose widget based on whether field is active
-        widget = forms.Textarea(attrs={"rows": 4}) if is_field_active else ReadOnlyWidget()
+        textarea_attrs = {"rows": 4}
+        if question_config.get("min_length"):
+            textarea_attrs["minlength"] = question_config["min_length"]
+        widget = forms.Textarea(attrs=textarea_attrs) if is_field_active else ReadOnlyWidget()
 
         # Create textarea field with question properties
         self.fields[field_key] = forms.CharField(
@@ -1321,13 +1364,12 @@ class BaseRegistrationForm(BaseModelFormRun):
             is_required: Whether the field is required
             is_field_active: Whether the field should be editable (if False, shows as read-only text)
         """
-        # Create validators based on max_length constraint
-        field_validators = (
-            [max_length_validator(form_question["max_length"])] if form_question.get("max_length") else []
-        )
+        # Create validators based on min_length and max_length constraints
+        field_validators = text_length_validators(form_question)
 
         # Choose widget based on whether field is active
-        widget = forms.TextInput() if is_field_active else ReadOnlyWidget()
+        text_attrs = {"minlength": form_question["min_length"]} if form_question.get("min_length") else {}
+        widget = forms.TextInput(attrs=text_attrs) if is_field_active else ReadOnlyWidget()
 
         # Create the form field with proper configuration
         self.fields[field_key] = forms.CharField(
@@ -1391,12 +1433,13 @@ class BaseRegistrationForm(BaseModelFormRun):
         self.initial[field_key] = ",".join(ranked_uuids)
 
     def init_quantity(self, field_key: str, question: dict, *, is_required: bool, is_field_active: bool = True) -> None:
-        """Initialize a quantity field: a whole number from 0 to max_length (0 = no limit), stored as text answer.
+        """Initialize a quantity field: a whole number from min_length to max_length (0 = no limit), stored as text.
 
         A registration question with a unit price shows the price per unit, and exposes it to the fee summary.
         """
+        min_quantity = max(question.get("min_length") or 0, 0)
         max_quantity = question.get("max_length") or None
-        attrs = {"min": 0, "class": "quantity-input"}
+        attrs = {"min": min_quantity, "class": "quantity-input"}
         if max_quantity:
             attrs["max"] = max_quantity
 
@@ -1418,7 +1461,7 @@ class BaseRegistrationForm(BaseModelFormRun):
 
         self.fields[field_key] = forms.IntegerField(
             required=is_required,
-            min_value=0,
+            min_value=min_quantity,
             max_value=max_quantity,
             widget=forms.NumberInput(attrs=attrs),
             label=question["name"],
@@ -1556,7 +1599,7 @@ class BaseRegistrationForm(BaseModelFormRun):
         Side Effects:
             - Creates a MultipleChoiceField in self.fields[field_key]
             - Sets initial values in self.initial[field_key] if previous selections exist
-            - Applies max_selections_validator if question has max_length limit
+            - Applies max_selections_validator / min_selections_validator if max_length / min_length are set
 
         """
         # Process choice options differently for organizational vs regular forms
@@ -1575,6 +1618,8 @@ class BaseRegistrationForm(BaseModelFormRun):
 
         # Add validator for maximum selection limit if specified
         field_validators = [max_selections_validator(question["max_length"])] if question.get("max_length") else []
+        if question.get("min_length"):
+            field_validators.append(min_selections_validator(question["min_length"]))
 
         # Create the multiple choice field with checkbox widget
         if not is_field_active:

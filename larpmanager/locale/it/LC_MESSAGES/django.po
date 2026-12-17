@@ -17599,3 +17599,35 @@ msgstr "(Facoltativo) Nome di un campo del personaggio di tipo quantità: l'impo
 
 msgid "Optional - For quantity questions, price of each unit (0 = no extra cost)"
 msgstr "Facoltativo - Per le domande di quantità, prezzo di ogni unità (0 = nessun costo aggiuntivo)"
+
+msgid "Minimum length"
+msgstr "Lunghezza minima"
+
+msgid "Optional - For text questions, minimum number of characters; For multiple options, minimum number of options; For quantity questions, lowest number that can be entered (0 = no minimum)"
+msgstr "Facoltativo - Per le domande di testo, numero minimo di caratteri; per le opzioni multiple, numero minimo di opzioni; per le domande di quantità, numero più basso che si può inserire (0 = nessun minimo)"
+
+#, python-format
+msgid "Enter at least %(number)s characters"
+msgstr "Inserisci almeno %(number)s caratteri"
+
+#, python-format
+msgid "Select at least %(number)s options"
+msgstr "Seleziona almeno %(number)s opzioni"
+
+msgid "The minimum cannot be higher than the maximum"
+msgstr "Il minimo non può essere superiore al massimo"
+
+msgid "Minimum options"
+msgstr "Opzioni minime"
+
+msgid "Minimum number of options that have to be selected (0 = no minimum)"
+msgstr "Numero minimo di opzioni da selezionare (0 = nessun minimo)"
+
+msgid "Minimum quantity"
+msgstr "Quantità minima"
+
+msgid "Lowest number that can be entered (0 = no minimum)"
+msgstr "Numero più basso che si può inserire (0 = nessun minimo)"
+
+msgid "Minimum number of characters (0 = no minimum)"
+msgstr "Numero minimo di caratteri (0 = nessun minimo)"

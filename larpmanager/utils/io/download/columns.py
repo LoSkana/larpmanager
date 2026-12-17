@@ -205,6 +205,10 @@ def _get_column_names(context: dict) -> None:
                 "description": _("Optional - Extended description (displayed in small gray text)"),
                 "status": _("The question status, allowed values are")
                 + ": 'optional', 'mandatory', 'disabled', 'hidden'",
+                "min_length": _(
+                    "Optional - For text questions, minimum number of characters; For multiple options, minimum "
+                    "number of options; For quantity questions, lowest number that can be entered (0 = no minimum)",
+                ),
                 "max_length": _(
                     "Optional - For text questions, maximum number of characters; For multiple options, maximum number of options (0 = no limit)",
                 ),
@@ -245,6 +249,10 @@ def _get_column_names(context: dict) -> None:
                 + ": 'character', 'plot', 'faction', 'quest', 'trait'",
                 "visibility": _("The question visibility to participants, allowed values are")
                 + ": 'searchable', 'public', 'private', 'hidden'",
+                "min_length": _(
+                    "Optional - For text questions, minimum number of characters; For multiple options, minimum "
+                    "number of options; For quantity questions, lowest number that can be entered (0 = no minimum)",
+                ),
                 "max_length": _(
                     "Optional - For text questions, maximum number of characters; For multiple options, maximum number of options (0 = no limit)",
                 ),

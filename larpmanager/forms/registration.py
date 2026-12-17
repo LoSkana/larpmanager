@@ -36,7 +36,13 @@ from larpmanager.cache.registration_lookup import (
     get_registration_tickets_by_tier,
     get_ticket_form_text,
 )
-from larpmanager.forms.base import BaseForm, BaseModelForm, BaseRegistrationForm, get_question_key
+from larpmanager.forms.base import (
+    BaseForm,
+    BaseModelForm,
+    BaseRegistrationForm,
+    get_question_key,
+    validate_min_max_length,
+)
 from larpmanager.forms.utils import (
     AllowedS2WidgetMulti,
     AssociationMemberS2Widget,
@@ -1419,9 +1425,10 @@ class OrgaRegistrationQuestionForm(BaseModelForm):
 
         self.configure_field_event("factions", self.params["event"])
 
-        # The unit price is only asked for quantity questions
-        if "price" in self.fields:
-            self.fields["price"].required = False
+        # The unit price is only asked for quantity questions, the minimum length is optional
+        for optional_field in ("price", "min_length"):
+            if optional_field in self.fields:
+                self.fields[optional_field].required = False
 
         self._init_type()
 
@@ -1543,6 +1550,16 @@ class OrgaRegistrationQuestionForm(BaseModelForm):
                 return False
 
         return True
+
+    def clean_min_length(self) -> int:
+        """Treat blank minimum length as 0."""
+        return self.cleaned_data.get("min_length") or 0
+
+    def clean(self) -> dict:
+        """Check that the minimum length is not above the maximum length."""
+        cleaned_data = super().clean()
+        validate_min_max_length(cleaned_data)
+        return cleaned_data
 
     def save(self, commit: bool = True) -> RegistrationQuestion:  # noqa: FBT001, FBT002
         """Save the instance, enforcing OPTIONAL status and clearing M2M for system types."""

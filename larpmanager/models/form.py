@@ -302,6 +302,15 @@ class WritingQuestion(UuidMixin, OrderMixin, BaseModel):
         ),
     )
 
+    min_length = models.PositiveIntegerField(
+        default=0,
+        verbose_name=_("Minimum length"),
+        help_text=_(
+            "Optional - For text questions, minimum number of characters; For multiple options, minimum "
+            "number of options; For quantity questions, lowest number that can be entered (0 = no minimum)",
+        ),
+    )
+
     max_length = models.IntegerField(
         default=0,
         verbose_name=_("Maximum length"),
@@ -376,6 +385,7 @@ class WritingQuestion(UuidMixin, OrderMixin, BaseModel):
         # Ensure fields with falsy defaults are always included
         data["description"] = self.description
         data["order"] = self.order
+        data["min_length"] = self.min_length
         data["max_length"] = self.max_length
         data["printable"] = self.printable
 
@@ -591,6 +601,15 @@ class RegistrationQuestion(UuidMixin, OrderMixin, BaseModel):
         choices=QuestionStatus.choices,
         default=QuestionStatus.OPTIONAL,
         verbose_name=_("Status"),
+    )
+
+    min_length = models.PositiveIntegerField(
+        default=0,
+        verbose_name=_("Minimum length"),
+        help_text=_(
+            "Optional - For text questions, minimum number of characters; For multiple options, minimum "
+            "number of options; For quantity questions, lowest number that can be entered (0 = no minimum)",
+        ),
     )
 
     max_length = models.IntegerField(
