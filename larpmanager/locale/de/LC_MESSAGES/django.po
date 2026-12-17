@@ -2118,6 +2118,9 @@ msgstr "Keine Ergebnisse"
 msgid "Non active"
 msgstr "Inaktiv"
 
+msgid "Not chosen"
+msgstr "Nicht gewählt"
+
 msgid "Organizers"
 msgstr "Veranstalter"
 
@@ -2991,6 +2994,9 @@ msgstr "Fristtage"
 
 msgid "Deadline date"
 msgstr "Datum der Frist"
+
+msgid "Didn't choose"
+msgstr "Keine Wahl getroffen"
 
 msgid "Document type"
 msgstr "Art des Dokuments"
@@ -4818,9 +4824,6 @@ msgstr "Inhalt nicht verfügbar"
 
 msgid "Discounts available"
 msgstr "Verfügbare Rabatte"
-
-msgid "Elements NOT chosen"
-msgstr "NICHT ausgewählte Elemente"
 
 msgid "Email notifications"
 msgstr "E-Mail-Benachrichtigungen"
@@ -8188,9 +8191,6 @@ msgstr "Beitragszahlung eingegangen – %(year)s"
 msgid "Name as will appear on the receipt header."
 msgstr "Name, wie er in der Kopfzeile der Quittung erscheint."
 
-msgid "Participants that DID NOT send preferences"
-msgstr "Teilnehmer, die KEINE Präferenzen gesendet haben"
-
 msgid "Preview reset. Using organization version."
 msgstr "Vorschau zurückgesetzt. Es wird die Organisationsversion verwendet."
 
@@ -8866,6 +8866,9 @@ msgstr "Du musst sofort %(amount)s%(currency)s bezahlen"
 msgid "Your preferences have been saved in the system:"
 msgstr "Deine Präferenzen wurden im System gespeichert:"
 
+msgid "participants who did not send their preferences"
+msgstr "Teilnehmer, die ihre Präferenzen nicht abgeschickt haben"
+
 msgid "Access the pages to manage each different aspect"
 msgstr "Ruf die Seiten auf, um die verschiedenen Aspekte zu verwalten"
 
@@ -8946,6 +8949,9 @@ msgstr "Du hast dieses Workshop-Modul bereits abgeschlossen."
 
 msgid "You have already paid this year's membership fee"
 msgstr "Du hast den diesjährigen Mitgliedsbeitrag bereits bezahlt"
+
+msgid "elements no participant put in their preferences"
+msgstr "Elemente, die kein Teilnehmer in seine Präferenzen aufgenommen hat"
 
 msgid "use a subtle pattern or texture for best results"
 msgstr "Nutze ein dezentes Muster oder eine Textur für beste Ergebnisse"

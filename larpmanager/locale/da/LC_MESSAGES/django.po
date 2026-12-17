@@ -2118,6 +2118,9 @@ msgstr "Ingen resultater"
 msgid "Non active"
 msgstr "Ikke aktiv"
 
+msgid "Not chosen"
+msgstr "Ikke valgt"
+
 msgid "Organizers"
 msgstr "Arrangører"
 
@@ -2991,6 +2994,9 @@ msgstr "Frist i dage"
 
 msgid "Deadline date"
 msgstr "Fristdato"
+
+msgid "Didn't choose"
+msgstr "Har ikke valgt"
 
 msgid "Document type"
 msgstr "Dokumenttype"
@@ -4818,9 +4824,6 @@ msgstr "Indhold ikke tilgængeligt"
 
 msgid "Discounts available"
 msgstr "Tilgængelige rabatter"
-
-msgid "Elements NOT chosen"
-msgstr "Elementer IKKE valgt"
 
 msgid "Email notifications"
 msgstr "E-mailnotifikationer"
@@ -8186,9 +8189,6 @@ msgstr "Betaling af medlemskontingent modtaget - %(year)s"
 msgid "Name as will appear on the receipt header."
 msgstr "Navn, som vises i kvitteringens overskrift."
 
-msgid "Participants that DID NOT send preferences"
-msgstr "Deltagere, der IKKE har sendt præferencer"
-
 msgid "Preview reset. Using organization version."
 msgstr "Forhåndsvisning nulstillet. Bruger organisationens version."
 
@@ -8862,6 +8862,9 @@ msgstr "Du skal betale %(amount)s%(currency)s med det samme"
 msgid "Your preferences have been saved in the system:"
 msgstr "Dine præferencer er gemt i systemet:"
 
+msgid "participants who did not send their preferences"
+msgstr "deltagere som ikke har sendt deres præferencer"
+
 msgid "Access the pages to manage each different aspect"
 msgstr "Få adgang til siderne, hvor du kan administrere hvert enkelt aspekt"
 
@@ -8938,6 +8941,9 @@ msgstr "Du har allerede gennemført dette workshopmodul."
 
 msgid "You have already paid this year's membership fee"
 msgstr "Du har allerede betalt dette års medlemsgebyr"
+
+msgid "elements no participant put in their preferences"
+msgstr "elementer som ingen deltager har sat i sine præferencer"
 
 msgid "use a subtle pattern or texture for best results"
 msgstr "brug et diskret mønster eller en tekstur for det bedste resultat"

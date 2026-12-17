@@ -2118,6 +2118,9 @@ msgstr "Žádné výsledky"
 msgid "Non active"
 msgstr "Neaktivní"
 
+msgid "Not chosen"
+msgstr "Nevybráno"
+
 msgid "Organizers"
 msgstr "Organizátoři"
 
@@ -2991,6 +2994,9 @@ msgstr "Lhůta ve dnech"
 
 msgid "Deadline date"
 msgstr "Datum uzávěrky"
+
+msgid "Didn't choose"
+msgstr "Nevybrali"
 
 msgid "Document type"
 msgstr "Typ dokumentu"
@@ -4818,9 +4824,6 @@ msgstr "Obsah není k dispozici"
 
 msgid "Discounts available"
 msgstr "Dostupné slevy"
-
-msgid "Elements NOT chosen"
-msgstr "Položky, které NEbyly vybrány"
 
 msgid "Email notifications"
 msgstr "E-mailová oznámení"
@@ -8187,9 +8190,6 @@ msgstr "Přijata platba členského příspěvku – %(year)s"
 msgid "Name as will appear on the receipt header."
 msgstr "Název, jak se zobrazí v záhlaví účtenky."
 
-msgid "Participants that DID NOT send preferences"
-msgstr "Účastníci, kteří NEZASLALI preference"
-
 msgid "Preview reset. Using organization version."
 msgstr "Nastavení náhledu bylo resetováno. Používá se verze organizace."
 
@@ -8862,6 +8862,9 @@ msgstr "Musíš neprodleně uhradit %(amount)s%(currency)s."
 msgid "Your preferences have been saved in the system:"
 msgstr "Tvé předvolby byly uloženy do systému:"
 
+msgid "participants who did not send their preferences"
+msgstr "účastníci, kteří neposlali své preference"
+
 msgid "Access the pages to manage each different aspect"
 msgstr "Otevři stránky, kde můžeš spravovat jednotlivé aspekty"
 
@@ -8938,6 +8941,9 @@ msgstr "Tento modul workshopu jsi již absolvoval/a."
 
 msgid "You have already paid this year's membership fee"
 msgstr "Již jsi zaplatil/a letošní členský příspěvek"
+
+msgid "elements no participant put in their preferences"
+msgstr "prvky, které žádný účastník nezařadil do svých preferencí"
 
 msgid "use a subtle pattern or texture for best results"
 msgstr "pro dosažení nejlepších výsledků použij jemný vzor nebo texturu"

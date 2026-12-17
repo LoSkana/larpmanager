@@ -10205,6 +10205,21 @@ msgstr ""
 msgid "Casting management for:"
 msgstr ""
 
+msgid "Not chosen"
+msgstr ""
+
+msgid "elements no participant put in their preferences"
+msgstr ""
+
+msgid "Didn't choose"
+msgstr ""
+
+msgid "participants who did not send their preferences"
+msgstr ""
+
+msgid "Email list"
+msgstr ""
+
 msgid "Filters"
 msgstr ""
 
@@ -10265,15 +10280,6 @@ msgid ""
 msgstr ""
 
 msgid "Avoid"
-msgstr ""
-
-msgid "Elements NOT chosen"
-msgstr ""
-
-msgid "Participants that DID NOT send preferences"
-msgstr ""
-
-msgid "Email list"
 msgstr ""
 
 msgid "Characters left unassigned by the algorithm"

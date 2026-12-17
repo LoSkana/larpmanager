@@ -2118,6 +2118,9 @@ msgstr "Geen resultaten"
 msgid "Non active"
 msgstr "Niet actief"
 
+msgid "Not chosen"
+msgstr "Niet gekozen"
+
 msgid "Organizers"
 msgstr "Organisatoren"
 
@@ -2991,6 +2994,9 @@ msgstr "Dagen deadline"
 
 msgid "Deadline date"
 msgstr "Uiterste datum"
+
+msgid "Didn't choose"
+msgstr "Geen keuze gemaakt"
 
 msgid "Document type"
 msgstr "Type document"
@@ -4818,9 +4824,6 @@ msgstr "Inhoud niet beschikbaar"
 
 msgid "Discounts available"
 msgstr "Beschikbare kortingen"
-
-msgid "Elements NOT chosen"
-msgstr "NIET geselecteerde items"
 
 msgid "Email notifications"
 msgstr "Kennisgevingen per e-mail"
@@ -8186,9 +8189,6 @@ msgstr "Lidmaatschapsbijdrage ontvangen - %(year)s"
 msgid "Name as will appear on the receipt header."
 msgstr "Naam zoals deze in de kop van het ontvangstbewijs verschijnt."
 
-msgid "Participants that DID NOT send preferences"
-msgstr "Deelnemers die GEEN voorkeuren hebben verzonden"
-
 msgid "Preview reset. Using organization version."
 msgstr "Voorbeeld is gereset. Er wordt nu de organisatieversie gebruikt."
 
@@ -8868,6 +8868,9 @@ msgstr "Je moet %(amount)s%(currency)s meteen betalen"
 msgid "Your preferences have been saved in the system:"
 msgstr "Je voorkeuren zijn opgeslagen in het systeem:"
 
+msgid "participants who did not send their preferences"
+msgstr "deelnemers die hun voorkeuren niet hebben verstuurd"
+
 msgid "Access the pages to manage each different aspect"
 msgstr "Ga naar de pagina’s om de verschillende aspecten te beheren"
 
@@ -8944,6 +8947,9 @@ msgstr "Je hebt deze workshopmodule al afgerond."
 
 msgid "You have already paid this year's membership fee"
 msgstr "Je hebt je lidmaatschapsgeld voor dit jaar al betaald"
+
+msgid "elements no participant put in their preferences"
+msgstr "elementen die door geen enkele deelnemer als voorkeur zijn opgegeven"
 
 msgid "use a subtle pattern or texture for best results"
 msgstr "gebruik een subtiel patroon of textuur voor de beste resultaten"

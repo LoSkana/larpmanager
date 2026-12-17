@@ -2118,6 +2118,9 @@ msgstr "Ei tuloksia"
 msgid "Non active"
 msgstr "Ei aktiivinen"
 
+msgid "Not chosen"
+msgstr "Ei valittu"
+
 msgid "Organizers"
 msgstr "Järjestäjät"
 
@@ -2991,6 +2994,9 @@ msgstr "Määräaika päivinä"
 
 msgid "Deadline date"
 msgstr "Määräpäivä"
+
+msgid "Didn't choose"
+msgstr "Ei valinnut"
 
 msgid "Document type"
 msgstr "Asiakirjan tyyppi"
@@ -4818,9 +4824,6 @@ msgstr "Sisältö ei ole käytettävissä"
 
 msgid "Discounts available"
 msgstr "Alennukset saatavilla"
-
-msgid "Elements NOT chosen"
-msgstr "Elementit, joita EI ole valittu"
 
 msgid "Email notifications"
 msgstr "Sähköposti-ilmoitukset"
@@ -8186,9 +8189,6 @@ msgstr "Jäsenmaksun maksu vastaanotettu – %(year)s"
 msgid "Name as will appear on the receipt header."
 msgstr "Nimi sellaisena kuin se näkyy kuitin otsikossa."
 
-msgid "Participants that DID NOT send preferences"
-msgstr "Osallistujat, jotka EIVÄT lähettäneet mieltymyksiä"
-
 msgid "Preview reset. Using organization version."
 msgstr "Esikatselu nollattu. Käytössä on organisaation versio."
 
@@ -8862,6 +8862,9 @@ msgstr "Sinun on maksettava %(amount)s%(currency)s välittömästi"
 msgid "Your preferences have been saved in the system:"
 msgstr "Mieltymyksesi on tallennettu järjestelmään:"
 
+msgid "participants who did not send their preferences"
+msgstr "osallistujat, jotka eivät lähettäneet preferenssejään"
+
 msgid "Access the pages to manage each different aspect"
 msgstr "Siirry sivuille hallinnoidaksesi kunkin eri osa-alueen"
 
@@ -8938,6 +8941,9 @@ msgstr "Olet jo suorittanut tämän työpajamoduulin."
 
 msgid "You have already paid this year's membership fee"
 msgstr "Olet jo maksanut tämän vuoden jäsenmaksun"
+
+msgid "elements no participant put in their preferences"
+msgstr "elementit, joita kukaan osallistuja ei laittanut preferensseihinsä"
 
 msgid "use a subtle pattern or texture for best results"
 msgstr ""
