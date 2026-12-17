@@ -901,9 +901,6 @@ msgstr "Kempování"
 msgid "Casting"
 msgstr "Casting"
 
-msgid "Checked"
-msgstr "Zaškrtnuto"
-
 msgctxt "payment status"
 msgid "Checked"
 msgstr "Zkontrolováno"
@@ -2397,9 +2394,6 @@ msgstr "Sbírky"
 msgid "Coming soon"
 msgstr "Již brzy"
 
-msgid "Competences"
-msgstr "Odbornosti"
-
 msgid "Connections"
 msgstr "Připojení"
 
@@ -3123,9 +3117,6 @@ msgstr "Bez přihlášky"
 
 msgid "Not specified"
 msgstr "Neuvedeno"
-
-msgid "Number events"
-msgstr "Počet událostí"
 
 msgid "Options price"
 msgstr "Cena možností"
@@ -4589,12 +4580,6 @@ msgstr "Portrét postavy"
 msgid "Check availability"
 msgstr "Zkontrolovat dostupnost"
 
-msgid "Competences events"
-msgstr "Dovednosti v oblasti událostí"
-
-msgid "Competences member"
-msgstr "Dovednosti člena"
-
 msgid "Create a new guild"
 msgstr "Vytvořit nový cech"
 
@@ -4884,9 +4869,6 @@ msgstr "Historie předvoleb"
 
 msgid "How it is organized"
 msgstr "Jak je to uspořádané"
-
-msgid "I am not interested"
-msgstr "Nemám zájem"
 
 msgid "Maximum preferences"
 msgstr "Maximální preference"
@@ -6245,9 +6227,6 @@ msgstr "Sbírka roste!"
 msgid "The exclusive group's name"
 msgstr "Název exkluzivní skupiny"
 
-msgid "The name of the competence"
-msgstr "Název kompetence"
-
 msgid "Total remaining to be paid"
 msgstr "Zbývající částka k zaplacení"
 
@@ -6729,9 +6708,6 @@ msgstr "Doba trvání v sekundách (nepovinné)"
 #, python-format
 msgid "Duration: %(duration)s seconds"
 msgstr "Doba trvání: %(duration)s sekund"
-
-msgid "Enter your level of experience"
-msgstr "Zadej svou úroveň zkušeností"
 
 msgid "Event published on LARP Radar:"
 msgstr "Událost zveřejněna na LARP Radar:"
@@ -7833,9 +7809,6 @@ msgstr " Pospěš si: k dispozici jsou už jen %(num)d vstupenek."
 msgid "<b>%(number)s</b> characters to approve"
 msgstr "<b>%(number)s</b> postav ke schválení"
 
-msgid "A description of the abilities involved"
-msgstr "Popis příslušných schopností"
-
 msgid "Activation failed. Mail us the details."
 msgstr "Aktivace se nezdařila. Napiš nám podrobnosti."
 
@@ -7901,10 +7874,6 @@ msgstr "Spravovat příjmy událostí nebo organizace"
 #, python-format
 msgid "Membership fee of %(user)s for %(year)s"
 msgstr "Členský poplatek %(user)s za %(year)s"
-
-msgid "No events with staff competences found."
-msgstr ""
-"Nebyly nalezeny žádné události s příslušnými kompetencemi zaměstnanců."
 
 msgid "No relationships have been defined yet."
 msgstr "Zatím nebyly definovány žádné vztahy."
@@ -7992,9 +7961,6 @@ msgstr "Klikni nebo přetáhni fotografii sem (maximálně 10 MB)"
 
 msgid "Current financial balance for this event"
 msgstr "Aktuální finanční zůstatek pro tuto akci"
-
-msgid "Enter precisely your field of experience"
-msgstr "Přesně zadej svou oblast zkušeností"
 
 msgid "From participants who filled the debrief"
 msgstr "Od účastníků, kteří vyplnili debrief"
@@ -8996,9 +8962,6 @@ msgstr "Slevy použitelné pouze při nové registraci"
 msgid "Edit the casting preferences of this participant"
 msgstr "Uprav casting preference tohoto účastníka"
 
-msgid "I'm interested, but I don't have much experience"
-msgstr "Mám zájem, ale nemám mnoho zkušeností"
-
 msgid "Inactive characters can't be assigned to players"
 msgstr "Neaktivní postavy nelze přiřadit k hráčům"
 
@@ -9207,9 +9170,6 @@ msgstr "Toto pole vyplň, pokud máš požadavky na přístupnost"
 msgid "I authorize sharing my data with this organization"
 msgstr "Autorizuji sdílení mých dat s touto organizací"
 
-msgid "I do it regularly and have considerable experience"
-msgstr "Dělám to pravidelně a mám značné zkušenosti"
-
 msgid "If selected, add a field to track item quantities."
 msgstr "Je-li vybráno, přidá se pole pro sledování množství položek."
 
@@ -9233,9 +9193,6 @@ msgstr "Správa hesla a dvoufaktorového ověřování"
 
 msgid "Minimum age of members (leave empty for no limit)."
 msgstr "Minimální věk členů (pro žádný limit nech prázdné)."
-
-msgid "No members have self-assessed this competence yet."
-msgstr "Žádný člen zatím tuto kompetenci sám nehodnotil."
 
 #, python-format
 msgid "Pay %(amount)s%(currency)s within %(counter)s days"
@@ -9603,9 +9560,6 @@ msgstr "Chceš uživatelům umožnit dobrovolné dary?"
 
 msgid "Give a registration to this event as a gift to a friend"
 msgstr "Daruj příteli registraci na tuto akci"
-
-msgid "I've done it a few times and have some basic experience"
-msgstr "Udělal(a) jsem to několikrát a mám základní zkušenosti"
 
 msgid "If enabled, the system will send reminders on holidays."
 msgstr "Je-li povoleno, systém bude odesílat připomínky i o svátcích."
@@ -9979,11 +9933,6 @@ msgstr "Maximální hodnota škály, počínaje 1 (0 = výchozí 5)"
 msgid "Name: %(name)s, slug: %(slug)s, creator: %(user)s %(email)s"
 msgstr "Jméno: %(name)s, slug: %(slug)s, tvůrce: %(user)s %(email)s"
 
-msgid "No contributors with competences found in the organization."
-msgstr ""
-"V organizaci nebyli nalezeni žádní spolupracovníci s příslušnými "
-"kompetencemi."
-
 msgid "Probability of showing the special page (out of thousands)."
 msgstr "Pravděpodobnost zobrazení speciální stránky (z tisíce)."
 
@@ -9998,10 +9947,6 @@ msgstr "Právo na opravu nepřesných nebo neúplných údajů"
 
 msgid "There are no open questions from participants at this time."
 msgstr "V tuto chvíli nejsou žádné otevřené otázky od účastníků."
-
-msgid "This contributor has not self-assessed any competences yet."
-msgstr ""
-"Tento přispěvatel zatím neprovedl žádné vlastní hodnocení svých kompetencí."
 
 msgid "This step is required to process and register your payment."
 msgstr "Tento krok je nezbytný pro zpracování a zaúčtování tvé platby."
@@ -10191,10 +10136,6 @@ msgstr "Maximální počet možností, které můžeš vybrat (0 = bez omezení)
 #, python-format
 msgid "Next payment: %(quota)s%(currency)s, overdue by %(days)s days"
 msgstr "Příští splátka: %(quota)s%(currency)s, splatná již %(days)s dní"
-
-msgid "No competences have been defined yet. Add one to get started."
-msgstr ""
-"Zatím nebyly definovány žádné kompetence. Přidej jednu, abys mohl začít."
 
 msgid "No pending questions have been answered in the last 3 months."
 msgstr "Za poslední 3 měsíce nebyla zodpovězena žádná z otevřených otázek."
@@ -11393,12 +11334,6 @@ msgstr ""
 "Poznámka: Speciální kód se generuje znovu při každé změně dárkové karty"
 
 msgid ""
-"On this page you can mark your specialties to collaborate on our  events."
-msgstr ""
-"Na této stránce můžeš označit své speciality pro spolupráci na našich "
-"akcích."
-
-msgid ""
 "Personal interface version preference, overrides the organization setting"
 msgstr ""
 "Osobní předvolba verze rozhraní, má přednost před nastavením organizace"
@@ -11681,10 +11616,6 @@ msgid ""
 msgstr ""
 "Způsob, jak můžou účastníci platit, třeba bankovní převod nebo online "
 "platební brána."
-
-msgid ""
-"Browse each event's staff members and the competences they bring to the team"
-msgstr "Prohlédni si členy týmu jednotlivých akcí a jejich kompetence"
 
 msgid ""
 "Content of mail notifying participants of their character in approved status"
@@ -12758,13 +12689,6 @@ msgid ""
 msgstr ""
 "Jakmile je převod potvrzen, odešli níže uvedený formulář, abys nás "
 "informoval/a o své platbě."
-
-msgid ""
-"Review the full breakdown of competences covered by each contributor for "
-"this event"
-msgstr ""
-"Prohlédni si kompletní přehled kompetencí, které v rámci této akce pokrývá "
-"každý z přispěvatelů"
 
 msgid ""
 "The ticket cost will be divided equally among the indicated number of "
@@ -14083,13 +14007,6 @@ msgstr ""
 "prosím ignoruj."
 
 msgid ""
-"Manage the organization's competencies, defining skill areas that "
-"contributors can self-assess."
-msgstr ""
-"Spravuj kompetence organizace a definuj oblasti dovedností, které mohou "
-"spolupracovníci sami hodnotit."
-
-msgid ""
 "No events with LarpManager costs found. Costs will appear here once events "
 "are created and run."
 msgstr ""
@@ -15105,13 +15022,6 @@ msgstr ""
 "Projdi si uživatele, kteří s organizací sdíleli svá data: jejich profil, "
 "registrace a účetnictví."
 
-msgid ""
-"View the full list of competences self-assessed by this contributor, "
-"including experience levels and notes"
-msgstr ""
-"Zobrazit úplný seznam kompetencí, které tento přispěvatel sám vyhodnotil, "
-"včetně úrovní zkušeností a poznámek"
-
 #, python-format
 msgid ""
 "Your registration is provisional, and will be confirmed once the payment of "
@@ -15246,13 +15156,6 @@ msgid ""
 msgstr ""
 "Vyber, které prvky chceš zkopírovat a z které jiné akce. V dalším kroku "
 "vybereš jednotlivé prvky."
-
-msgid ""
-"View all members who have self-assessed this competence, along with their "
-"experience level and event history"
-msgstr ""
-"Zobrazit všechny členy, kteří tuto kompetenci sami ohodnotili, včetně jejich"
-" úrovně zkušeností a historie účasti na akcích"
 
 #, python-format
 msgid ""
@@ -15389,13 +15292,6 @@ msgid ""
 msgstr ""
 "Byl/a jsi pozván/a k účasti v roli <strong>%(role.name)s</strong> v rámci "
 "akce <strong>%(event)s</strong>."
-
-msgid ""
-"Browse all contributors across the organization and track which competences "
-"and events they are associated with"
-msgstr ""
-"Prohlédni si všechny spolupracovníky v rámci celé organizace a sleduj, s "
-"jakými kompetencemi a událostmi jsou spojeni."
 
 msgid ""
 "Enter all references of how you want your refund to be paid  (ex: IBAN and "
@@ -16442,13 +16338,6 @@ msgstr ""
 "používat, napiš ho sem; jinak nech toto pole prázdné."
 
 msgid ""
-"LarpManager has over 100 different features. There is one for every aspect "
-"of event organizing: signups, accounting, writing, and logistics."
-msgstr ""
-"LarpManager má více než 100 různých funkcí. Najdeš zde vše pro každý aspekt "
-"organizace akce: přihlášky, účetnictví, psaní i logistiku."
-
-msgid ""
 "Lets you define sections in the registration, signup request, matchmaker and"
 " debrief forms, grouping questions to make lengthy forms clearer"
 msgstr ""
@@ -16522,13 +16411,6 @@ msgid ""
 msgstr ""
 "Aktuálně používáš účet %(name)s. Pokud máš mít přístup, požádej organizátora"
 " o přidělení potřebné role, nebo se přihlas jiným účtem."
-
-msgid ""
-"Click on the roles you'd like to collaborate on, then enter your degree of "
-"experience, and finally indicate precisely your field of experience."
-msgstr ""
-"Klikni na role, na kterých chceš spolupracovat, poté zadej úroveň svých "
-"zkušeností a nakonec přesně uveď svou odbornost."
 
 msgid ""
 "If enabled, a new event added to the campaign receives the roles, with their"
@@ -16753,14 +16635,6 @@ msgid ""
 msgstr ""
 "Všechny registrace budou zrušeny: přiřazení postav, traity, slevy a bonusy "
 "budou odstraněny a každý účastník dostane oznámení e-mailem"
-
-msgid ""
-"Below you will find all the features available; you can write a search "
-"keyword to filter them. Then click on 'Video', and you will see the video "
-"directly."
-msgstr ""
-"Níže najdeš všechny dostupné funkce; pro jejich filtrování můžeš zadat "
-"klíčové slovo. Poté klikni na 'Video' a zobrazí se ti přímo video."
 
 msgid ""
 "If selected, visible upcoming events with description and coordinates are "

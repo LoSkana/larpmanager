@@ -41,7 +41,7 @@ Django admin interface configuration providing web-based administration for all 
 
 **events.py**: Django admin configuration for event management models including Event, EventConfig, Run, RunConfig, EventText, PreRegistration, and ProgressStep with association and event filtering capabilities.
 
-**larpmanager.py**: Django admin configuration for platform models including FAQ, Tutorials, Guides, Showcase, Profiler, Discover, Reviews, Tickets, and PublisherApiKey with CSRF-aware TinyMCE editors.
+**larpmanager.py**: Django admin configuration for platform models including FAQ, Tutorials, Guides, Profiler, Reviews, Tickets, and PublisherApiKey with CSRF-aware TinyMCE editors.
 
 **members.py**: Django admin configuration for member-related models including custom User admin, Member, MemberConfig, Membership, VolunteerRegistry, Vote, and Badge with search, filtering, and admin links between related models.
 
@@ -215,7 +215,7 @@ Django ORM models defining the database schema and business logic. Core models i
 
 **form.py**: Dynamic form models including RegistrationQuestion, RegistrationOption, RegistrationChoice, RegistrationAnswer, WritingQuestion, WritingOption, WritingChoice, and WritingAnswer for customizable questionnaires.
 
-**larpmanager.py**: Platform models including LarpManagerFaq, LarpManagerFaqType, LarpManagerTutorial, LarpManagerGuide, LarpManagerShowcase, LarpManagerProfiler, LarpManagerDiscover, LarpManagerReview, and LarpManagerTicket for site management.
+**larpmanager.py**: Platform models including LarpManagerFaq, LarpManagerTutorial, LarpManagerGuide, LarpManagerProfiler, LarpManagerReview, and LarpManagerTicket for site management.
 
 **member.py**: Member models including Member (custom user), MemberConfig, Membership, Badge, VolunteerRegistry, Vote, and Log for user account management and organization membership tracking.
 

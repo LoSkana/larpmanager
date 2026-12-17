@@ -59,40 +59,6 @@ class LarpManagerChatLog(BaseModel):
     answer = models.TextField(blank=True, default="")
 
 
-class LarpManagerEventReport(BaseModel):
-    """Latest summary of a run received from another installation, as JSON text."""
-
-    association_uuid = models.CharField(max_length=32, db_index=True)
-
-    run_uuid = models.CharField(max_length=32)
-
-    # Hash of the token of the sending installation, bound on the first report of the association
-    token_hash = models.CharField(max_length=64, blank=True, default="")
-
-    association_name = models.CharField(max_length=150, blank=True, default="")
-
-    event_name = models.CharField(max_length=150, blank=True, default="")
-
-    data = models.TextField()
-
-    class Meta:
-        constraints: ClassVar[list] = [
-            models.UniqueConstraint(
-                fields=["association_uuid", "run_uuid", "deleted"],
-                name="unique_event_report_with_optional",
-            ),
-            models.UniqueConstraint(
-                fields=["association_uuid", "run_uuid"],
-                condition=models.Q(deleted=None),
-                name="unique_event_report_without_optional",
-            ),
-        ]
-
-    def __str__(self) -> str:
-        """Return the association and event names."""
-        return f"{self.association_name} - {self.event_name}"
-
-
 class LarpManagerReview(BaseModel):
     """Model for storing user reviews and testimonials.
 
@@ -105,22 +71,8 @@ class LarpManagerReview(BaseModel):
     author = models.CharField(max_length=100)
 
 
-class LarpManagerFaqType(OrderMixin, BaseModel):
-    """Model for categorizing FAQ entries.
-
-    Provides organization structure for frequently
-    asked questions with ordering and naming.
-    """
-
-    name = models.CharField(max_length=100)
-
-
 class LarpManagerFaq(BaseModel):
-    """Model for storing frequently asked questions.
-
-    Contains question-answer pairs with optional
-    categorization through FaqType relationship.
-    """
+    """Model for storing frequently asked questions as ordered question-answer pairs."""
 
     number = models.IntegerField(blank=True, null=True)
 
@@ -128,17 +80,9 @@ class LarpManagerFaq(BaseModel):
 
     answer = HTMLField(blank=True, null=True)
 
-    typ = models.ForeignKey(
-        LarpManagerFaqType,
-        on_delete=models.CASCADE,
-        null=True,
-        blank=True,
-        related_name="faqs",
-    )
-
 
 class LarpManagerHighlight(BaseModel):
-    """Model for storing highlight photos used in showcases."""
+    """Model for storing highlight photos shown on the home page and blog posts."""
 
     info = models.CharField(max_length=1000)
 
@@ -169,62 +113,6 @@ class LarpManagerHighlight(BaseModel):
             result_dict["reduced_width"], result_dict["reduced_height"] = safe_image_size(self.reduced)
 
         return result_dict
-
-
-class LarpManagerScreenshot(OrderMixin, BaseModel):
-    """Model for storing interface screenshots shown on the home page."""
-
-    caption = models.CharField(max_length=1000)
-
-    photo = models.ImageField(
-        max_length=500,
-        upload_to=UploadToPathAndRename("screenshot/"),
-        verbose_name=_("Photo"),
-    )
-
-    reduced = ImageSpecField(
-        source="photo",
-        processors=[ResizeToFit(1200)],
-        format="WEBP",
-        options={"quality": 80},
-    )
-
-    def show_reduced(self) -> Any:
-        """Generate HTML for displaying reduced-size image."""
-        image_url = safe_image_url(self.reduced)
-        return show_thumb(100, image_url) if image_url else ""
-
-    def as_dict(self, *, many_to_many: bool = True) -> dict:
-        """Convert model instance to dictionary with image URL."""
-        result_dict = super().as_dict(many_to_many=many_to_many)
-
-        result_dict["reduced_url"] = safe_image_url(self.reduced)
-        if result_dict["reduced_url"]:
-            result_dict["reduced_width"], result_dict["reduced_height"] = safe_image_size(self.reduced)
-
-        return result_dict
-
-
-class LarpManagerShowcase(BaseModel):
-    """Model for displaying showcase items with photos."""
-
-    number = models.IntegerField(blank=True, null=True)
-
-    title = models.CharField(max_length=1000)
-
-    text = HTMLField(blank=True, null=True)
-
-    blog = models.ForeignKey(
-        "LarpManagerBlog",
-        on_delete=models.SET_NULL,
-        null=True,
-        blank=True,
-        related_name="showcases",
-    )
-
-    def text_red(self) -> Any:
-        """Get truncated version of showcase text."""
-        return self.text[:100]
 
 
 class LarpManagerGuide(BaseModel):
@@ -358,31 +246,6 @@ class LarpManagerProfiler(BaseModel):
 
     class Meta:
         indexes: ClassVar[list] = [models.Index(fields=["domain", "view_func_name"])]
-
-
-class LarpManagerDiscover(OrderMixin, BaseModel):
-    """Model for discovery/feature showcase content.
-
-    Represents highlighted features or content for
-    user discovery with ordering and visual elements.
-    """
-
-    name = models.CharField(max_length=100)
-
-    text = HTMLField()
-
-    profile = models.ImageField(upload_to=UploadToPathAndRename("discover/"), blank=True, null=True)
-
-    profile_thumb = ImageSpecField(
-        source="profile",
-        processors=[ResizeToFill(500, 500)],
-        format="JPEG",
-        options={"quality": 90},
-    )
-
-    def profile_thumb_url(self) -> str:
-        """Return the thumbnail url, empty if the image file is missing."""
-        return safe_image_url(self.profile_thumb)
 
 
 class LarpManagerPartner(BaseModel):

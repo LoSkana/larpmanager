@@ -155,33 +155,33 @@ LANGUAGE_CODE = 'en'
 LANGUAGES = [
     ('en', 'English'),
     ('it', 'Italiano'),
-    ('es', 'Español'),
+    ('es', 'Espa\u00f1ol'),
     ('de', 'Deutsch'),
-    ('fr', 'Français'),
-    ('cs', 'Čeština'),
+    ('fr', 'Fran\u00e7ais'),
+    ('cs', '\u010ce\u0161tina'),
     ('pl', 'Polski'),
     ('nl', 'Nederlands'),
     ('nb', 'Norsk'),
     ('sv', 'Svenska'),
     ('fi', 'suomi'),
-    ('pt', 'Português'),
-    ('el', 'Ελληνικά'),
+    ('pt', 'Portugu\u00eas'),
+    ('el', '\u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac'),
     ('da', 'Dansk'),
     # ('et', 'Eesti'),
-    # ('uk', 'українська мова'),
-    # ('bg', 'български език'),
+    # ('uk', '\u0443\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430 \u043c\u043e\u0432\u0430'),
+    # ('bg', '\u0431\u044a\u043b\u0433\u0430\u0440\u0441\u043a\u0438 \u0435\u0437\u0438\u043a'),
     # ('hu', 'magyar nyelv'),
-    # ('lt', 'lietuvių kalba'),
-    # ('ru', 'русский язык'),
-    # ('lv', 'latviešu valoda'),
+    # ('lt', 'lietuvi\u0173 kalba'),
+    # ('ru', '\u0440\u0443\u0441\u0441\u043a\u0438\u0439 \u044f\u0437\u044b\u043a'),
+    # ('lv', 'latvie\u0161u valoda'),
     # ('ro', 'Daco-Romanian'),
-    # ('sk', 'slovenčina'),
-    # ('sl', 'slovenščina'),
-    # ('tr', 'Türkçe'),
+    # ('sk', 'sloven\u010dina'),
+    # ('sl', 'sloven\u0161\u010dina'),
+    # ('tr', 'T\u00fcrk\u00e7e'),
     # ('id', 'Bahasa Indonesia'),
-    # ('ja', '日本語'),
-    # ('ko', '한국어'),
-    # ('zh', '汉语'),
+    # ('ja', '\u65e5\u672c\u8a9e'),
+    # ('ko', '\ud55c\uad6d\uc5b4'),
+    # ('zh', '\u6c49\u8bed'),
 ]
 
 LOCALE_PATHS = [
@@ -420,9 +420,6 @@ ANTHROPIC_API_KEY = None
 # LARP Radar partner API (optional - publication is disabled if the key is unset)
 LARP_RADAR_API_KEY = None
 LARP_RADAR_ORIGIN = 'https://larpmanager.com'
-
-# Endpoint for event data
-EVENT_REPORT = 'https://larpmanager.com/event-report/'
 
 # Development only: without an API key, use the credentials of a local "ant auth login"
 ANTHROPIC_USE_LOCAL_LOGIN = False

@@ -256,10 +256,7 @@ class TestModelSignals(BaseTestCase):
 
     def test_larp_manager_faq_pre_save_creates_slug(self) -> None:
         """Test that LarpManagerFaq pre_save signal sets number"""
-        from larpmanager.models.larpmanager import LarpManagerFaqType
-
-        faq_type = LarpManagerFaqType.objects.create(name="General", order=1)
-        faq = LarpManagerFaq(question="Test FAQ", typ=faq_type)
+        faq = LarpManagerFaq(question="Test FAQ")
         faq.save()
 
         # Should have a number set

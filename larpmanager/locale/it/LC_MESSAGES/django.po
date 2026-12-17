@@ -901,9 +901,6 @@ msgstr "Campeggio"
 msgid "Casting"
 msgstr "Casting"
 
-msgid "Checked"
-msgstr "Selezionato"
-
 msgctxt "payment status"
 msgid "Checked"
 msgstr "Verificato"
@@ -2397,9 +2394,6 @@ msgstr "Collette"
 msgid "Coming soon"
 msgstr "Prossimamente"
 
-msgid "Competences"
-msgstr "Competenze"
-
 msgid "Connections"
 msgstr "Connessioni"
 
@@ -3123,9 +3117,6 @@ msgstr "Non iscritto"
 
 msgid "Not specified"
 msgstr "Non specificato"
-
-msgid "Number events"
-msgstr "Numero eventi"
 
 msgid "Options price"
 msgstr "Prezzo delle opzioni"
@@ -4589,12 +4580,6 @@ msgstr "Ritratto personaggio"
 msgid "Check availability"
 msgstr "Controlla disponibilità"
 
-msgid "Competences events"
-msgstr "Competenze eventi"
-
-msgid "Competences member"
-msgstr "Competenze persona"
-
 msgid "Create a new guild"
 msgstr "Crea una nuova gilda"
 
@@ -4884,9 +4869,6 @@ msgstr "Storico preferenze"
 
 msgid "How it is organized"
 msgstr "Come è organizzato"
-
-msgid "I am not interested"
-msgstr "Non mi interessa"
 
 msgid "Maximum preferences"
 msgstr "Massimo preferenze"
@@ -6245,9 +6227,6 @@ msgstr "La colletta sta crescendo!"
 msgid "The exclusive group's name"
 msgstr "Il nome del gruppo esclusivo"
 
-msgid "The name of the competence"
-msgstr "Il nome della competenza"
-
 msgid "Total remaining to be paid"
 msgstr "Totale rimanente da pagare"
 
@@ -6729,9 +6708,6 @@ msgstr "Durata in secondi (opzionale)"
 #, python-format
 msgid "Duration: %(duration)s seconds"
 msgstr "Durata: %(duration)s secondi"
-
-msgid "Enter your level of experience"
-msgstr "Inserisci il tuo livello di esperienza"
 
 msgid "Event published on LARP Radar:"
 msgstr "Evento pubblicato su LARP Radar:"
@@ -7833,9 +7809,6 @@ msgstr " Affrettati: restano solo %(num)d biglietti disponibili."
 msgid "<b>%(number)s</b> characters to approve"
 msgstr "<b>%(number)s</b> personaggi da approvare"
 
-msgid "A description of the abilities involved"
-msgstr "Una descrizione delle abilità coinvolte"
-
 msgid "Activation failed. Mail us the details."
 msgstr "Attivazione non riuscita. Scrivici i dettagli."
 
@@ -7901,9 +7874,6 @@ msgstr "Gestisce le entrate degli eventi o dell'organizzazione"
 #, python-format
 msgid "Membership fee of %(user)s for %(year)s"
 msgstr "Quota associativa di %(user)s per %(year)s"
-
-msgid "No events with staff competences found."
-msgstr "Non sono stati trovati eventi con competenze del personale."
 
 msgid "No relationships have been defined yet."
 msgstr "Non sono state ancora definite relazioni."
@@ -7991,9 +7961,6 @@ msgstr "Clicca o trascina la foto qui (massimo 10 MB)"
 
 msgid "Current financial balance for this event"
 msgstr "Bilancio finanziario attuale per questo evento"
-
-msgid "Enter precisely your field of experience"
-msgstr "Inserisci precisamente il tuo ambito di esperienza"
 
 msgid "From participants who filled the debrief"
 msgstr "Dai partecipanti che hanno compilato il debrief"
@@ -9003,9 +8970,6 @@ msgstr "Sconti applicabili solo in fase di nuova iscrizione"
 msgid "Edit the casting preferences of this participant"
 msgstr "Modifica le preferenze di casting di questo partecipante"
 
-msgid "I'm interested, but I don't have much experience"
-msgstr "Sono interessato, ma non ho molta esperienza"
-
 msgid "Inactive characters can't be assigned to players"
 msgstr "I personaggi inattivi non possono essere assegnati ai giocatori"
 
@@ -9219,9 +9183,6 @@ msgstr ""
 msgid "I authorize sharing my data with this organization"
 msgstr "Autorizzo la condivisione dei miei dati con questa organizzazione"
 
-msgid "I do it regularly and have considerable experience"
-msgstr "Lo faccio regolarmente e ho una notevole esperienza"
-
 msgid "If selected, add a field to track item quantities."
 msgstr ""
 "Se selezionato, aggiungi un campo per tenere traccia delle quantità degli "
@@ -9247,9 +9208,6 @@ msgstr "Gestisci la tua password e l'autenticazione a due fattori"
 
 msgid "Minimum age of members (leave empty for no limit)."
 msgstr "Età minima dei soci (lascia vuoto per nessun limite)."
-
-msgid "No members have self-assessed this competence yet."
-msgstr "Nessun membro ha ancora valutato autonomamente questa competenza."
 
 #, python-format
 msgid "Pay %(amount)s%(currency)s within %(counter)s days"
@@ -9636,9 +9594,6 @@ msgstr "Vuoi consentire agli utenti di effettuare donazioni volontarie?"
 
 msgid "Give a registration to this event as a gift to a friend"
 msgstr "Regala a un amico l'iscrizione a questo evento"
-
-msgid "I've done it a few times and have some basic experience"
-msgstr "L'ho fatto alcune volte e ho un'esperienza di base"
 
 msgid "If enabled, the system will send reminders on holidays."
 msgstr "Se abilitato, il sistema invierà promemoria nei giorni festivi."
@@ -10044,11 +9999,6 @@ msgstr "Valore massimo della scala, a partire da 1 (0 = predefinito 5)"
 msgid "Name: %(name)s, slug: %(slug)s, creator: %(user)s %(email)s"
 msgstr "Nome: %(name)s, slug: %(slug)s, creatore: %(user)s %(email)s"
 
-msgid "No contributors with competences found in the organization."
-msgstr ""
-"Non sono stati trovati collaboratori con competenze all'interno "
-"dell'organizzazione."
-
 msgid "Probability of showing the special page (out of thousands)."
 msgstr "Probabilità di mostrare la pagina speciale (su mille)."
 
@@ -10063,11 +10013,6 @@ msgstr "Il diritto alla rettifica dei dati inesatti o incompleti"
 
 msgid "There are no open questions from participants at this time."
 msgstr "Al momento non ci sono domande aperte da parte dei partecipanti."
-
-msgid "This contributor has not self-assessed any competences yet."
-msgstr ""
-"Questo collaboratore non ha ancora valutato autonomamente nessuna "
-"competenza."
 
 msgid "This step is required to process and register your payment."
 msgstr ""
@@ -10290,10 +10235,6 @@ msgstr "Numero massimo di opzioni selezionabili (0 = nessun limite)"
 msgid "Next payment: %(quota)s%(currency)s, overdue by %(days)s days"
 msgstr ""
 "Prossimo pagamento: %(quota)s%(currency)s, in ritardo di %(days)s giorni"
-
-msgid "No competences have been defined yet. Add one to get started."
-msgstr ""
-"Non sono state ancora definite competenze. Aggiungine una per iniziare."
 
 msgid "No pending questions have been answered in the last 3 months."
 msgstr ""
@@ -11714,12 +11655,6 @@ msgstr ""
 "card"
 
 msgid ""
-"On this page you can mark your specialties to collaborate on our  events."
-msgstr ""
-"In questa pagina puoi segnare le tue specialità per collaborare ai nostri "
-"eventi."
-
-msgid ""
 "Personal interface version preference, overrides the organization setting"
 msgstr ""
 "Preferenza per la versione dell'interfaccia personale, che sostituisce "
@@ -12042,12 +11977,6 @@ msgid ""
 msgstr ""
 "Un modo con cui i partecipanti possono pagare, come un bonifico bancario o "
 "un gateway online."
-
-msgid ""
-"Browse each event's staff members and the competences they bring to the team"
-msgstr ""
-"Scopri chi fa parte dello staff di ogni evento e quali competenze apportano "
-"al team"
 
 msgid ""
 "Content of mail notifying participants of their character in approved status"
@@ -13200,13 +13129,6 @@ msgid ""
 msgstr ""
 "Una volta confermato il trasferimento, invia il modulo sottostante per "
 "notificare il pagamento."
-
-msgid ""
-"Review the full breakdown of competences covered by each contributor for "
-"this event"
-msgstr ""
-"Visualizza il dettaglio completo delle competenze coperte da ciascun "
-"contributore in occasione di questo evento"
 
 msgid ""
 "The ticket cost will be divided equally among the indicated number of "
@@ -14560,13 +14482,6 @@ msgstr ""
 "email."
 
 msgid ""
-"Manage the organization's competencies, defining skill areas that "
-"contributors can self-assess."
-msgstr ""
-"Gestisci le competenze dell'organizzazione, definendo aree di competenza che"
-" i collaboratori possono autovalutare."
-
-msgid ""
 "No events with LarpManager costs found. Costs will appear here once events "
 "are created and run."
 msgstr ""
@@ -15586,13 +15501,6 @@ msgstr ""
 "Controlla gli utenti che hanno condiviso i propri dati con l'organizzazione:"
 " il loro profilo, le iscrizioni e la contabilità."
 
-msgid ""
-"View the full list of competences self-assessed by this contributor, "
-"including experience levels and notes"
-msgstr ""
-"Visualizza l'elenco completo delle competenze auto-valutate da questo "
-"collaboratore, compresi i livelli di esperienza e le note"
-
 #, python-format
 msgid ""
 "Your registration is provisional, and will be confirmed once the payment of "
@@ -15729,14 +15637,6 @@ msgstr ""
 "Scegli quali elementi copiare e da quale altro evento. Nel passaggio "
 "successivo selezionerai i singoli elementi."
 
-msgid ""
-"View all members who have self-assessed this competence, along with their "
-"experience level and event history"
-msgstr ""
-"Visualizza tutti i membri che hanno valutato autonomamente questa "
-"competenza, insieme al loro livello di esperienza e alla cronologia degli "
-"eventi"
-
 #, python-format
 msgid ""
 "You can select your preferred payment method and view the details <a "
@@ -15872,13 +15772,6 @@ msgid ""
 msgstr ""
 "Sei stato invitato a partecipare con il ruolo <strong>%(role.name)s</strong>"
 " all'evento <strong>%(event)s</strong>."
-
-msgid ""
-"Browse all contributors across the organization and track which competences "
-"and events they are associated with"
-msgstr ""
-"Scopri tutti i collaboratori dell'organizzazione e verifica a quali "
-"competenze ed eventi sono associati"
 
 msgid ""
 "Enter all references of how you want your refund to be paid  (ex: IBAN and "
@@ -16956,14 +16849,6 @@ msgstr ""
 " preferisci utilizzare, scrivilo qui; altrimenti lascia questo campo vuoto."
 
 msgid ""
-"LarpManager has over 100 different features. There is one for every aspect "
-"of event organizing: signups, accounting, writing, and logistics."
-msgstr ""
-"LarpManager ha oltre 100 funzionalità diverse. Ce n'è una per ogni aspetto "
-"dell'organizzazione di un evento: iscrizioni, contabilità, scrittura e "
-"logistica."
-
-msgid ""
 "Lets you define sections in the registration, signup request, matchmaker and"
 " debrief forms, grouping questions to make lengthy forms clearer"
 msgstr ""
@@ -17043,13 +16928,6 @@ msgstr ""
 "Hai effettuato l'accesso come %(name)s. Se dovresti avere accesso, chiedi a "
 "un organizzatore di assegnarti il ruolo necessario, oppure accedi con un "
 "altro account."
-
-msgid ""
-"Click on the roles you'd like to collaborate on, then enter your degree of "
-"experience, and finally indicate precisely your field of experience."
-msgstr ""
-"Clicca sui ruoli sui quali vorresti collaborare, poi inserisci il tuo grado "
-"di esperienza, ed infine indica in modo preciso il tuo campo di esperienza."
 
 msgid ""
 "If enabled, a new event added to the campaign receives the roles, with their"
@@ -17290,15 +17168,6 @@ msgstr ""
 "Tutte le iscrizioni verranno annullate: assegnazioni dei personaggi, trait, "
 "sconti e bonus verranno rimossi, e ogni partecipante riceverà una notifica "
 "via email"
-
-msgid ""
-"Below you will find all the features available; you can write a search "
-"keyword to filter them. Then click on 'Video', and you will see the video "
-"directly."
-msgstr ""
-"Di seguito troverai tutte le funzionalità disponibili; puoi scrivere una "
-"parola chiave di ricerca per filtrarle. Poi clicca su 'Video' e vedrai "
-"direttamente il video."
 
 msgid ""
 "If selected, visible upcoming events with description and coordinates are "

@@ -2841,11 +2841,6 @@ msgstr ""
 msgid "Shorten URL"
 msgstr ""
 
-msgid ""
-"Manage the organization's competencies, defining skill areas that "
-"contributors can self-assess."
-msgstr ""
-
 msgid "No faction"
 msgstr ""
 
@@ -5562,12 +5557,6 @@ msgstr ""
 msgid "If you need to attach a file, indicate it here, otherwise leave blank"
 msgstr ""
 
-msgid "The name of the competence"
-msgstr ""
-
-msgid "A description of the abilities involved"
-msgstr ""
-
 msgid "Code of the box or shelf"
 msgstr ""
 
@@ -8139,63 +8128,6 @@ msgstr ""
 msgid "Complete all steps above to unlock advanced mode."
 msgstr ""
 
-msgid "Competences"
-msgstr ""
-
-msgid ""
-"View all members who have self-assessed this competence, along with their "
-"experience level and event history"
-msgstr ""
-
-msgid "Experience"
-msgstr ""
-
-msgid "Number events"
-msgstr ""
-
-msgid "No members have self-assessed this competence yet."
-msgstr ""
-
-msgid "Checked"
-msgstr ""
-
-msgid "No competences have been defined yet. Add one to get started."
-msgstr ""
-
-msgid "Competences events"
-msgstr ""
-
-msgid ""
-"Browse each event's staff members and the competences they bring to the team"
-msgstr ""
-
-msgid "No events with staff competences found."
-msgstr ""
-
-msgid ""
-"Review the full breakdown of competences covered by each contributor for "
-"this event"
-msgstr ""
-
-msgid "Competences member"
-msgstr ""
-
-msgid ""
-"Browse all contributors across the organization and track which competences "
-"and events they are associated with"
-msgstr ""
-
-msgid "No contributors with competences found in the organization."
-msgstr ""
-
-msgid ""
-"View the full list of competences self-assessed by this contributor, "
-"including experience levels and notes"
-msgstr ""
-
-msgid "This contributor has not self-assessed any competences yet."
-msgstr ""
-
 msgid ""
 "Track upcoming event deadlines and identify members who need to be followed "
 "up"
@@ -9077,17 +9009,6 @@ msgstr ""
 msgid "Thank you for getting in touch with us, we'll contact you very soon!"
 msgstr ""
 
-msgid ""
-"LarpManager has over 100 different features. There is one for every aspect "
-"of event organizing: signups, accounting, writing, and logistics."
-msgstr ""
-
-msgid ""
-"Below you will find all the features available; you can write a search "
-"keyword to filter them. Then click on 'Video', and you will see the video "
-"directly."
-msgstr ""
-
 msgid "Create a new demo"
 msgstr ""
 
@@ -9896,33 +9817,6 @@ msgid "Your messages"
 msgstr ""
 
 msgid "Unread"
-msgstr ""
-
-msgid ""
-"On this page you can mark your specialties to collaborate on our  events."
-msgstr ""
-
-msgid ""
-"Click on the roles you'd like to collaborate on, then enter your degree of "
-"experience, and finally indicate precisely your field of experience."
-msgstr ""
-
-msgid "I am not interested"
-msgstr ""
-
-msgid "I'm interested, but I don't have much experience"
-msgstr ""
-
-msgid "I've done it a few times and have some basic experience"
-msgstr ""
-
-msgid "I do it regularly and have considerable experience"
-msgstr ""
-
-msgid "Enter your level of experience"
-msgstr ""
-
-msgid "Enter precisely your field of experience"
 msgstr ""
 
 msgid "Manage users that you can act on their behalf"
@@ -11704,6 +11598,9 @@ msgid "Characters are the roles participants play, each with its own sheet."
 msgstr ""
 
 msgid "Attending"
+msgstr ""
+
+msgid "Experience"
 msgstr ""
 
 msgid "Important"

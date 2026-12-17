@@ -20,9 +20,10 @@
 
 from collections.abc import Callable
 
-from django.conf import settings as conf_settings
 from django.http import HttpRequest, HttpResponse
 from django.utils import translation
+
+from larpmanager.utils.core.language import request_language
 
 
 class LocaleAdvMiddleware:
@@ -48,10 +49,10 @@ class LocaleAdvMiddleware:
         """Determine appropriate language for the request.
 
         Selects the most appropriate language based on a priority hierarchy:
-        1. Test environment (forces English)
-        2. Authenticated user's language preference
+        1. Authenticated member's language preference
+        2. Language cookie
         3. Browser's Accept-Language header (validated against supported languages)
-        4. Default fallback to English
+        4. Installation default language (LANGUAGE_CODE), then English
 
         Args:
             request: Django HTTP request object containing user and metadata
@@ -60,24 +61,9 @@ class LocaleAdvMiddleware:
             str: Language code to be activated (e.g., 'en', 'it', 'es')
 
         """
-        # Check if user is authenticated and has a language preference
-        if hasattr(request, "user") and hasattr(request.user, "member"):
-            if request.user.member.language:
-                # Use the user's explicitly set language preference
-                selected_language = request.user.member.language
-            else:
-                # Fall back to browser language detection
-                browser_language = translation.get_language_from_request(request)
-                is_language_supported = False
-                # Validate that the detected language is supported
-                for language_code, _language_name in conf_settings.LANGUAGES:
-                    if browser_language == language_code:
-                        is_language_supported = True
-                        break
-                # Default to English if detected language is not supported
-                selected_language = "en" if not is_language_supported else browser_language
-        else:
-            # For anonymous users, rely on browser language detection
-            selected_language = translation.get_language_from_request(request)
+        # Use the member's explicit preference when set
+        if hasattr(request, "user") and hasattr(request.user, "member") and request.user.member.language:
+            return request.user.member.language
 
-        return selected_language
+        # Language cookie or browser language, else the installation language
+        return request_language(request)

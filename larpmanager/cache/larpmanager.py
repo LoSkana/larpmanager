@@ -187,7 +187,6 @@ def update_cache_lm_home() -> dict[str, int | list]:
     context["cnt_run"] = int(round_to_two_significant_digits(runs_query.count()))
 
     # Gather additional display data
-    # context["promoters"] = _get_promoters() # noqa: ERA001
     context["reviews"] = _get_reviews()
     context["partners"] = _get_partners()
     context["highlights"] = _get_highlights()
@@ -213,10 +212,7 @@ def _get_home_guides() -> dict[str, dict]:
 
 def _get_faqs() -> list[dict]:
     """Get all LarpManager FAQs as question and answer dictionaries, in display order."""
-    return [
-        {"question": faq.question, "answer": faq.answer or ""}
-        for faq in LarpManagerFaq.objects.order_by("typ__order", "number")
-    ]
+    return [{"question": faq.question, "answer": faq.answer or ""} for faq in LarpManagerFaq.objects.order_by("number")]
 
 
 def _get_highlights() -> list[dict]:
@@ -256,16 +252,6 @@ def _get_reviews() -> list[dict]:
 def _get_partners() -> list[dict]:
     """Get all LarpManager partners as dictionaries."""
     return [partner.as_dict() for partner in LarpManagerPartner.objects.all()]
-
-
-def _get_promoters() -> list[dict]:
-    """Get all promoters from associations that have promoter data."""
-    # Filter associations that have promoter data
-    associations_queryset = Association.objects.exclude(promoter__isnull=True)
-    associations_queryset = associations_queryset.exclude(promoter__exact="")
-
-    # Convert each association's promoter to dictionary format
-    return [association.promoter_dict() for association in associations_queryset]
 
 
 def get_blog_content_with_images(blog_id: int, html_content: str) -> list[dict]:
