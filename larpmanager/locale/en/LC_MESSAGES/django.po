@@ -4633,6 +4633,12 @@ msgstr ""
 msgid "Color used for text backgrounds and content boxes"
 msgstr ""
 
+msgid "Open in new tab"
+msgstr ""
+
+msgid "If checked, the link opens in a new browser tab"
+msgstr ""
+
 msgid "Character sheet intro"
 msgstr ""
 
@@ -5143,6 +5149,20 @@ msgid "Male"
 msgstr ""
 
 msgid "Female"
+msgstr ""
+
+msgid "Diverse"
+msgstr ""
+
+msgctxt "legal gender"
+msgid "Inter"
+msgstr ""
+
+msgctxt "legal gender"
+msgid "Open"
+msgstr ""
+
+msgid "No gender entry"
 msgstr ""
 
 msgid "Yes"

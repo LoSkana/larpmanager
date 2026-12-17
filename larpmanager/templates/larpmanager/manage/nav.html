@@ -7,7 +7,7 @@
                     <div class="lm_tooltip">
                         <a href="{{ item.url }}"
                            {% if item.active %}class="select"{% endif %}
-                           {% if item.target %}target="{{ item.target }}"{% endif %}
+                           {% if item.target %}target="{{ item.target }}" rel="noopener"{% endif %}
                            {% if item.download %}download{% endif %}>
                             {% if item.icon %}<i class="{{ item.icon }}"></i>{% endif %}
                             <span class="nav-label">{{ item.label }}</span>

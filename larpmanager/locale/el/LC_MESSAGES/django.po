@@ -200,6 +200,10 @@ msgstr "Μόνο"
 msgid "Open"
 msgstr "Ανοιχτό"
 
+msgctxt "legal gender"
+msgid "Open"
+msgstr "Ανοιχτό"
+
 msgid "Page"
 msgstr "Σελίδα"
 
@@ -377,6 +381,10 @@ msgstr "Ξενοδοχείο"
 
 msgid "Image"
 msgstr "Εικόνα"
+
+msgctxt "legal gender"
+msgid "Inter"
+msgstr "Inter"
 
 msgid "Italy"
 msgstr "Ιταλία"
@@ -947,6 +955,9 @@ msgstr "Κλείσιμο"
 
 msgid "Display"
 msgstr "Εμφάνιση"
+
+msgid "Diverse"
+msgstr "Διαφορετικό"
 
 msgid "Element"
 msgstr "Στοιχείο"
@@ -3691,8 +3702,14 @@ msgstr "Κείμενο πολλών γραμμών"
 msgid "Multiple choice"
 msgstr "Πολλαπλές επιλογές"
 
+msgid "No gender entry"
+msgstr "Χωρίς ένδειξη φύλου"
+
 msgid "Non-residential"
 msgstr "Χωρίς διαμονή"
+
+msgid "Open in new tab"
+msgstr "Άνοιγμα σε νέα καρτέλα"
 
 msgid "Options to rank"
 msgstr "Επιλογές προς κατάταξη"
@@ -8740,6 +8757,9 @@ msgstr "Συμπλήρωσε τα εργαστήρια προετοιμασία�
 
 msgid "Get to know all the characters before the event"
 msgstr "Γνώρισε όλους τους χαρακτήρες πριν από το event"
+
+msgid "If checked, the link opens in a new browser tab"
+msgstr "Αν είναι επιλεγμένο, ο σύνδεσμος ανοίγει σε νέα καρτέλα του browser"
 
 msgctxt "event"
 msgid "If selected, the genre is shown for each event."

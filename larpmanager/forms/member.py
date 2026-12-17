@@ -54,12 +54,15 @@ from larpmanager.models.accounting import AccountingItemMembership
 from larpmanager.models.association import Association, MemberFieldType
 from larpmanager.models.member import (
     Badge,
+    GenderChoices,
     Member,
     MemberFlagDef,
     Membership,
     MembershipStatus,
     NewsletterChoices,
     VolunteerRegistry,
+    get_legal_genders,
+    get_legal_genders_map,
     get_user_membership,
 )
 from larpmanager.utils.core.common import get_recaptcha_secrets
@@ -511,6 +514,36 @@ class BaseProfileForm(BaseModelForm):
 
             # Only assign if needed (avoid unnecessary memory allocation)
             self.country_subdivisions_map = country_subdivisions_map
+
+        if "gender" in self.fields:
+            self._init_legal_gender(association)
+
+    def _init_legal_gender(self, association: Association) -> None:
+        """Offer the legal genders of the member's nationality, or of the organization's country when it is missing.
+
+        The value already saved is always kept, so that changing nationality does not lose it.
+        """
+        fallback_country = association.nationality or ""
+        if self.is_bound and "nationality" in self.fields and not self.fields["nationality"].disabled:
+            nationality = self.data.get(self.add_prefix("nationality"))
+        else:
+            nationality = self.instance.nationality
+        allowed = {str(gender) for gender in get_legal_genders(nationality or fallback_country)}
+
+        saved = self.instance.gender if self.instance.pk else None
+        self.fields["gender"].choices = [
+            (value, label)
+            for value, label in self.fields["gender"].choices
+            if not value or value in allowed or value == saved
+        ]
+
+        # Used by the profile page to update the choices when the member changes nationality
+        self.legal_genders = {
+            "countries": get_legal_genders_map(),
+            "labels": {value: str(label) for value, label in GenderChoices.choices},
+            "fallback": fallback_country.lower(),
+            "saved": saved or "",
+        }
 
 
 class ProfileForm(BaseProfileForm):

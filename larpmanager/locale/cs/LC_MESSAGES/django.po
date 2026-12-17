@@ -200,6 +200,10 @@ msgstr "Pouze"
 msgid "Open"
 msgstr "Otevřeno"
 
+msgctxt "legal gender"
+msgid "Open"
+msgstr "Otevřené"
+
 msgid "Page"
 msgstr "Stránka"
 
@@ -377,6 +381,10 @@ msgstr "Hotel"
 
 msgid "Image"
 msgstr "Obrázek"
+
+msgctxt "legal gender"
+msgid "Inter"
+msgstr "Inter"
 
 msgid "Italy"
 msgstr "Itálie"
@@ -947,6 +955,9 @@ msgstr "Zavřít"
 
 msgid "Display"
 msgstr "Zobrazit"
+
+msgid "Diverse"
+msgstr "Diverzní"
 
 msgid "Element"
 msgstr "Prvek"
@@ -3691,8 +3702,14 @@ msgstr "Víceřádkový text"
 msgid "Multiple choice"
 msgstr "Vícenásobná volba"
 
+msgid "No gender entry"
+msgstr "Bez uvedení pohlaví"
+
 msgid "Non-residential"
 msgstr "Bez ubytování"
+
+msgid "Open in new tab"
+msgstr "Otevřít v nové záložce"
 
 msgid "Options to rank"
 msgstr "Možnosti k seřazení"
@@ -8734,6 +8751,9 @@ msgstr "Vyplň přípravné workshopy této akce"
 
 msgid "Get to know all the characters before the event"
 msgstr "Seznam se se všemi postavami ještě před začátkem akce"
+
+msgid "If checked, the link opens in a new browser tab"
+msgstr "Když je zaškrtnuto, odkaz se otevře v nové záložce prohlížeče"
 
 msgctxt "event"
 msgid "If selected, the genre is shown for each event."

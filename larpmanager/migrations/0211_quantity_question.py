@@ -8,7 +8,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('larpmanager', '0209_secure_media_paths'),
+        ('larpmanager', '0210_eventbutton_new_tab'),
     ]
 
     operations = [
@@ -46,5 +46,14 @@ class Migration(migrations.Migration):
             model_name='writingquestion',
             name='min_length',
             field=models.IntegerField(default=0, help_text='For text questions, minimum number of characters; For multiple options, minimum number of options; For quantity questions, minimum quantity (0 = no minimum, checked only when answered)', validators=[django.core.validators.MinValueValidator(0)], verbose_name='Minimum length'),
+        ),
+        migrations.AlterField(
+            model_name='member',
+            name='gender',
+            field=models.CharField(
+                choices=[('m', 'Male'), ('f', 'Female'), ('d', 'Diverse'), ('i', 'Inter'), ('u', 'Open'),
+                         ('x', 'No gender entry')], default=None,
+                help_text='Enter your legal gender as it appears on official documents. It will only be used for internal bureaucratic purposes, and will NEVER be displayed to other participants.',
+                max_length=1, null=True, verbose_name='Legal Gender'),
         ),
     ]

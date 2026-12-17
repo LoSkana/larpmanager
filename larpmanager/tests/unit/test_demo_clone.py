@@ -107,7 +107,7 @@ class TestCloneAssociation(BaseTestCase):
         cloned_events = Event.objects.filter(association=clone)
         assert cloned_events.count() == Event.objects.filter(association=self.template).count()
         cloned_run = Run.objects.get(event__association=clone)
-        expected_start = timezone.now().date() + relativedelta(months=1)
+        expected_start = timezone.localdate() + relativedelta(months=1)
         assert cloned_run.start == expected_start
         assert cloned_run.end - cloned_run.start == self.run.end - self.run.start
         assert cloned_run.registration_secret != self.run.registration_secret

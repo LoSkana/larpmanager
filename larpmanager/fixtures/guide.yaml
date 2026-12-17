@@ -141,7 +141,7 @@
       <h2>Step 5 &ndash; Write Your Own Texts</h2>
       <p><a href="/redirect/event/manage/texts/" target="_blank" rel="noopener"><strong>Event &gt; Texts</strong></a> adds your words to pages and emails. Click New, write the text, and choose its type, which sets where it appears: a Registration form text is shown on the registration page, before the form. Add one version per language.</p>
       <h2>Step 6 &ndash; Add a Navigation Button</h2>
-      <p><a href="/redirect/event/manage/buttons/" target="_blank" rel="noopener"><strong>Event &gt; Navigation</strong></a> adds your own links for participants. Click New and enter a name, a tooltip shown on hover, the link (starting with https://) and an icon.</p>
+      <p><a href="/redirect/event/manage/buttons/" target="_blank" rel="noopener"><strong>Event &gt; Navigation</strong></a> adds your own links for participants. Click New and enter a name, a tooltip shown on hover, the link (starting with https://) and an icon, and choose whether the link opens in a new tab.</p>
       <h2>Step 7 &ndash; See Your Public Pages</h2>
       <p>The public calendar shows the event card with its cover. The event page has the cover, the colors and the title font, and your button joins its sidebar. Your text welcomes people as they register.</p>
       <hr>

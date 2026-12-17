@@ -200,6 +200,10 @@ msgstr "Vain"
 msgid "Open"
 msgstr "Avoin"
 
+msgctxt "legal gender"
+msgid "Open"
+msgstr "Avoin"
+
 msgid "Page"
 msgstr "Sivu"
 
@@ -377,6 +381,10 @@ msgstr "Hotelli"
 
 msgid "Image"
 msgstr "Kuva"
+
+msgctxt "legal gender"
+msgid "Inter"
+msgstr "Inter"
 
 msgid "Italy"
 msgstr "Italia"
@@ -947,6 +955,9 @@ msgstr "Sulje"
 
 msgid "Display"
 msgstr "Näyttö"
+
+msgid "Diverse"
+msgstr "Diversi"
 
 msgid "Element"
 msgstr "Elementti"
@@ -3691,8 +3702,14 @@ msgstr "Monirivinen teksti"
 msgid "Multiple choice"
 msgstr "Monivalinta"
 
+msgid "No gender entry"
+msgstr "Ei sukupuolimerkintää"
+
 msgid "Non-residential"
 msgstr "Ei-majoituksellinen"
+
+msgid "Open in new tab"
+msgstr "Apaa uudessa välilehdessä"
 
 msgid "Options to rank"
 msgstr "Järjestettävät vaihtoehdot"
@@ -8734,6 +8751,9 @@ msgstr "Täytä tapahtuman valmistelutyöpajat"
 
 msgid "Get to know all the characters before the event"
 msgstr "Tutustu kaikkiin hahmoihin ennen tapahtumaa"
+
+msgid "If checked, the link opens in a new browser tab"
+msgstr "Jos valittu, linkki aukeaa uudessa selaimen välilehdessä"
 
 msgctxt "event"
 msgid "If selected, the genre is shown for each event."

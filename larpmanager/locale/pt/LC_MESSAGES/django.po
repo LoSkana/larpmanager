@@ -200,6 +200,10 @@ msgstr "Apenas"
 msgid "Open"
 msgstr "Aberto"
 
+msgctxt "legal gender"
+msgid "Open"
+msgstr "Aberto"
+
 msgid "Page"
 msgstr "Página"
 
@@ -377,6 +381,10 @@ msgstr "Hotel"
 
 msgid "Image"
 msgstr "Imagem"
+
+msgctxt "legal gender"
+msgid "Inter"
+msgstr "Inter"
 
 msgid "Italy"
 msgstr "Itália"
@@ -947,6 +955,9 @@ msgstr "Fechar"
 
 msgid "Display"
 msgstr "Apresentação"
+
+msgid "Diverse"
+msgstr "Diverso"
 
 msgid "Element"
 msgstr "Elemento"
@@ -3691,8 +3702,14 @@ msgstr "Texto em várias linhas"
 msgid "Multiple choice"
 msgstr "Escolha múltipla"
 
+msgid "No gender entry"
+msgstr "Sem indicação de sexo"
+
 msgid "Non-residential"
 msgstr "Não residencial"
+
+msgid "Open in new tab"
+msgstr "Abrir numa nova aba"
 
 msgid "Options to rank"
 msgstr "Opções a classificar"
@@ -8734,6 +8751,9 @@ msgstr "Preenche os workshops de preparação do evento"
 
 msgid "Get to know all the characters before the event"
 msgstr "Conhece todas as personagens antes do evento"
+
+msgid "If checked, the link opens in a new browser tab"
+msgstr "Se marcado, o link abre numa nova aba do navegador"
 
 msgctxt "event"
 msgid "If selected, the genre is shown for each event."

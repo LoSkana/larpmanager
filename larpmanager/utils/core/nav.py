@@ -324,10 +324,13 @@ def _add_extra_items(
                 sidebar_gate=("gift", allowed_sidebar),
             ),
         )
-    for el in context.get("buttons", []):
-        entry: dict[str, Any] = {"url": el[2], "label": el[0], "tooltip": el[1], "active": False}
-        if el[3]:
-            entry["icon"] = el[3]
+    for name, tooltip, link, icon, *flags in context.get("buttons", []):
+        entry: dict[str, Any] = {"url": link, "label": name, "tooltip": tooltip, "active": False}
+        if icon:
+            entry["icon"] = icon
+        # Older cached entries have no new tab flag
+        if flags and flags[0]:
+            entry["target"] = "_blank"
         items.append(entry)
     if registration and "print_pdf" in features and context.get("show_character"):
         pdf_tooltip = str(_("Download the list of characters with their interpreters' profile images!"))

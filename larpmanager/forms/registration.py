@@ -579,11 +579,17 @@ class RegistrationForm(BaseRegistrationForm):
         """
         # Handle both dict and object formats
         if isinstance(ticket, dict):
+            ticket_id = ticket["id"]
             ticket_uuid = ticket.get("uuid")
             ticket_tier = ticket.get("tier")
         else:
+            ticket_id = ticket.id
             ticket_uuid = ticket.uuid
             ticket_tier = ticket.tier
+
+        # The registration's own ticket is always kept
+        if self.instance.pk and self.instance.ticket_id == ticket_id:
+            return False
 
         # If this ticket is already selected in current registration flow, don't skip it
         if "ticket" in self.params and self.params["ticket"] == str(ticket_uuid):
