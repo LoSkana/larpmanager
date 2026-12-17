@@ -13019,13 +13019,6 @@ msgstr ""
 "konfigurationsmuligheder"
 
 msgid ""
-"Great news! Your request has been approved. You can now complete your "
-"registration for:"
-msgstr ""
-"Gode nyheder! Din ansøgning er blevet godkendt. Du kan nu færdiggøre din "
-"tilmelding til:"
-
-msgid ""
 "If enabled, allows an option to be visible only to participants with a "
 "selected ticket."
 msgstr ""

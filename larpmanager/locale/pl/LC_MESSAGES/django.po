@@ -13166,13 +13166,6 @@ msgstr ""
 "konfiguracyjne"
 
 msgid ""
-"Great news! Your request has been approved. You can now complete your "
-"registration for:"
-msgstr ""
-"Świetna wiadomość! Twoja prośba została zatwierdzona. Możesz teraz dokończyć"
-" rejestrację na:"
-
-msgid ""
 "If enabled, allows an option to be visible only to participants with a "
 "selected ticket."
 msgstr ""

@@ -3709,11 +3709,6 @@ msgstr ""
 msgid "Please <a href='%(url)s'>complete your registration</a>."
 msgstr ""
 
-msgid ""
-"Great news! Your request has been approved. You can now complete your "
-"registration for:"
-msgstr ""
-
 #, python-format
 msgid "Registration request declined for %(event)s"
 msgstr ""

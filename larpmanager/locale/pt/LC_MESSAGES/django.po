@@ -13203,13 +13203,6 @@ msgstr ""
 "respetivas opções de configuração"
 
 msgid ""
-"Great news! Your request has been approved. You can now complete your "
-"registration for:"
-msgstr ""
-"Ótimas notícias! O teu pedido foi aprovado. Já podes concluir a tua "
-"inscrição para:"
-
-msgid ""
 "If enabled, allows an option to be visible only to participants with a "
 "selected ticket."
 msgstr ""

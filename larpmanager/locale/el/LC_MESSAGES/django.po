@@ -13461,13 +13461,6 @@ msgstr ""
 "προσαρμόζοντας τις επιλογές διαμόρφωσής της"
 
 msgid ""
-"Great news! Your request has been approved. You can now complete your "
-"registration for:"
-msgstr ""
-"Υπέροχα νέα! Το αίτημά σας έχει εγκριθεί. Μπορείτε πλέον να ολοκληρώσετε την"
-" εγγραφή σας για:"
-
-msgid ""
 "If enabled, allows an option to be visible only to participants with a "
 "selected ticket."
 msgstr ""

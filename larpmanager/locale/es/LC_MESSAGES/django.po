@@ -13332,13 +13332,6 @@ msgstr ""
 "de configuración"
 
 msgid ""
-"Great news! Your request has been approved. You can now complete your "
-"registration for:"
-msgstr ""
-"¡Qué buena noticia! Tu solicitud ha sido aprobada. Ya puedes completar tu "
-"inscripción para:"
-
-msgid ""
 "If enabled, allows an option to be visible only to participants with a "
 "selected ticket."
 msgstr ""

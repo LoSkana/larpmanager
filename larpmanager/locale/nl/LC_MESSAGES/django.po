@@ -13345,13 +13345,6 @@ msgstr ""
 "configuratieopties ervan aan te passen"
 
 msgid ""
-"Great news! Your request has been approved. You can now complete your "
-"registration for:"
-msgstr ""
-"Geweldig nieuws! Je aanvraag is goedgekeurd. Je kunt nu je inschrijving "
-"afronden voor:"
-
-msgid ""
 "If enabled, allows an option to be visible only to participants with a "
 "selected ticket."
 msgstr ""

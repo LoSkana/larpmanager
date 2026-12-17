@@ -12898,13 +12898,6 @@ msgstr ""
 "Uprav chování každé aktivované funkce změnou jejích konfiguračních parametrů"
 
 msgid ""
-"Great news! Your request has been approved. You can now complete your "
-"registration for:"
-msgstr ""
-"Skvělá zpráva! Vaše žádost byla schválena. Nyní můžete dokončit registraci "
-"na:"
-
-msgid ""
 "If enabled, allows an option to be visible only to participants with a "
 "selected ticket."
 msgstr ""

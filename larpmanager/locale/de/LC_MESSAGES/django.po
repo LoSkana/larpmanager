@@ -13486,13 +13486,6 @@ msgstr ""
 "Konfigurationsoptionen anpasst"
 
 msgid ""
-"Great news! Your request has been approved. You can now complete your "
-"registration for:"
-msgstr ""
-"Tolle Neuigkeiten! Dein Antrag wurde genehmigt. Du kannst deine Anmeldung "
-"jetzt abschließen für:"
-
-msgid ""
 "If enabled, allows an option to be visible only to participants with a "
 "selected ticket."
 msgstr ""

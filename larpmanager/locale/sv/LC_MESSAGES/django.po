@@ -13078,13 +13078,6 @@ msgstr ""
 "inställningar"
 
 msgid ""
-"Great news! Your request has been approved. You can now complete your "
-"registration for:"
-msgstr ""
-"Fantastiska nyheter! Din ansökan har godkänts. Du kan nu slutföra din "
-"registrering för:"
-
-msgid ""
 "If enabled, allows an option to be visible only to participants with a "
 "selected ticket."
 msgstr ""
