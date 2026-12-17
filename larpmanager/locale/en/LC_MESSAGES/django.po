@@ -8964,15 +8964,6 @@ msgstr ""
 msgid "Confirm Unsubscribe"
 msgstr ""
 
-msgid "Register a new organization"
-msgstr ""
-
-msgid "Imprint"
-msgstr ""
-
-msgid "Powered by"
-msgstr ""
-
 msgid ""
 "An organization hosts your events, and each event can have one or more "
 "sessions. Participants register for a session by choosing a ticket and "
@@ -9133,6 +9124,33 @@ msgstr ""
 msgid "Partners"
 msgstr ""
 
+msgid "Register a new organization"
+msgstr ""
+
+msgid "Imprint"
+msgstr ""
+
+msgid "Powered by"
+msgstr ""
+
+msgid "Choose your organization to see its events and register."
+msgstr ""
+
+msgid "Coming events"
+msgstr ""
+
+msgid "Previous"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "Organizations"
+msgstr ""
+
+msgid "No organization yet."
+msgstr ""
+
 msgid "Who is responsible for your data?"
 msgstr ""
 
@@ -9214,11 +9232,17 @@ msgstr ""
 msgid "How do we store your data?"
 msgstr ""
 
+#, python-format
+msgid "Your data is stored securely on servers located in %(location)s."
+msgstr ""
+
+msgid "Your data is stored securely on our servers."
+msgstr ""
+
 msgid ""
-"Your data is stored securely on servers located in the European Union. All "
-"passwords are encrypted and non-recoverable. The servers are kept updated "
-"with the latest security patches, and the database containing your data is "
-"not accessible from outside the servers."
+"All passwords are encrypted and non-recoverable. The servers are kept "
+"updated with the latest security patches, and the database containing your "
+"data is not accessible from outside the servers."
 msgstr ""
 
 msgid ""
@@ -9323,24 +9347,6 @@ msgstr ""
 
 #, python-format
 msgid "This privacy policy was last updated on %(date)s."
-msgstr ""
-
-msgid "Choose your organization to see its events and register."
-msgstr ""
-
-msgid "Coming events"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "Next"
-msgstr ""
-
-msgid "Organizations"
-msgstr ""
-
-msgid "No organization yet."
 msgstr ""
 
 msgid ""

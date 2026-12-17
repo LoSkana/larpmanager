@@ -1,10 +1,9 @@
-{% extends "larpmanager/landing/base.html" %}
+{% extends landing_base|default:"larpmanager/landing/base.html" %}
 {% load i18n static %}
 {% block landing_title %}
     {{ texts.usage_title }}
 {% endblock landing_title %}
 {% block landing_subtitle %}
-    <p></p>
 {% endblock landing_subtitle %}
 {% block landing_content %}
     <div class="usage-free">

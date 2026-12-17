@@ -8617,6 +8617,9 @@ msgstr "Je moet je inschrijven om je voorkeuren te selecteren!"
 msgid "You will no longer receive messages from us."
 msgstr "Je zult niet langer berichten van ons ontvangen."
 
+msgid "Your data is stored securely on our servers."
+msgstr "Je gegevens worden veilig opgeslagen op onze servers."
+
 #, python-format
 msgid "%(elements)s issued for %(event)s to %(user)s"
 msgstr "%(elements)s uitgegeven voor %(event)s aan %(user)s"
@@ -10655,6 +10658,10 @@ msgid "You must register for the event before answering these questions"
 msgstr ""
 "Je moet je voor het evenement registreren voordat je deze vragen kunt "
 "beantwoorden"
+
+#, python-format
+msgid "Your data is stored securely on servers located in %(location)s."
+msgstr "Je gegevens worden veilig opgeslagen op servers in %(location)s."
 
 #, python-format
 msgid "%(user)s has received %(amount).2f %(elements)s for '%(reason)s'."
@@ -17660,6 +17667,15 @@ msgstr ""
 "verstrekt en met de grootste zorg moet worden behandeld. Deel deze alleen "
 "wanneer strikt noodzakelijk en, waar mogelijk, anoniem."
 
+msgid ""
+"All passwords are encrypted and non-recoverable. The servers are kept "
+"updated with the latest security patches, and the database containing your "
+"data is not accessible from outside the servers."
+msgstr ""
+"Alle wachtwoorden zijn versleuteld en kunnen niet worden hersteld. De "
+"servers worden bijgewerkt met de nieuwste beveiligingspatches en de database"
+" met je gegevens is niet toegankelijk van buiten de servers."
+
 #, python-format
 msgid ""
 "Hello! You registered for %(event)s and created your character, but it has "
@@ -17877,17 +17893,6 @@ msgstr ""
 "nummer rechts, maar in de relaties is het personage niet gerelateerd. "
 "Controleer of het nodig is om een relatie aan te maken, of verwijder de "
 "verwijzing uit de tekst."
-
-msgid ""
-"Your data is stored securely on servers located in the European Union. All "
-"passwords are encrypted and non-recoverable. The servers are kept updated "
-"with the latest security patches, and the database containing your data is "
-"not accessible from outside the servers."
-msgstr ""
-"Je gegevens worden veilig opgeslagen op servers in de Europese Unie. Alle "
-"wachtwoorden zijn versleuteld en kunnen niet worden hersteld. De servers "
-"worden voortdurend bijgewerkt met de nieuwste beveiligingspatches, en de "
-"database met je gegevens is niet toegankelijk vanaf buiten de servers."
 
 msgid ""
 "In the text of the element on the left, a character is NOT indicated with "

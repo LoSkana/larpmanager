@@ -8619,6 +8619,9 @@ msgstr "Du musst dich anmelden, um deine Präferenzen auszuwählen!"
 msgid "You will no longer receive messages from us."
 msgstr "Du wirst keine Nachrichten mehr von uns erhalten."
 
+msgid "Your data is stored securely on our servers."
+msgstr "Deine Daten werden sicher auf unseren Servern gespeichert."
+
 #, python-format
 msgid "%(elements)s issued for %(event)s to %(user)s"
 msgstr "%(elements)s für %(event)s an %(user)s vergeben"
@@ -10736,6 +10739,10 @@ msgid "You must register for the event before answering these questions"
 msgstr ""
 "Du musst dich für das Event anmelden, bevor du diese Fragen beantworten "
 "kannst"
+
+#, python-format
+msgid "Your data is stored securely on servers located in %(location)s."
+msgstr "Deine Daten werden sicher auf Servern in %(location)s gespeichert."
 
 #, python-format
 msgid "%(user)s has received %(amount).2f %(elements)s for '%(reason)s'."
@@ -17833,6 +17840,16 @@ msgstr ""
 "bereitgestellt wurden und mit größter Sorgfalt behandelt werden müssen. "
 "Teile sie nur, wenn es unbedingt notwendig ist, und wenn möglich anonym."
 
+msgid ""
+"All passwords are encrypted and non-recoverable. The servers are kept "
+"updated with the latest security patches, and the database containing your "
+"data is not accessible from outside the servers."
+msgstr ""
+"Alle Passwörter sind verschlüsselt und können nicht wiederhergestellt "
+"werden. Die Server werden mit den neuesten Sicherheitsupdates aktuell "
+"gehalten, und die Datenbank mit deinen Daten ist von außerhalb der Server "
+"nicht zugänglich."
+
 #, python-format
 msgid ""
 "Hello! You registered for %(event)s and created your character, but it has "
@@ -18055,18 +18072,6 @@ msgstr ""
 " rechten Seite angegebenen Zahl angegeben, aber in den Beziehungen ist der "
 "Charakter nicht zugeordnet. Überprüfe, ob es notwendig ist, eine Beziehung "
 "zu erstellen oder den Verweis aus dem Text zu entfernen."
-
-msgid ""
-"Your data is stored securely on servers located in the European Union. All "
-"passwords are encrypted and non-recoverable. The servers are kept updated "
-"with the latest security patches, and the database containing your data is "
-"not accessible from outside the servers."
-msgstr ""
-"Deine Daten werden sicher auf Servern in der Europäischen Union gespeichert."
-" Alle Passwörter sind verschlüsselt und können nicht wiederhergestellt "
-"werden. Die Server werden stets mit den neuesten Sicherheitspatches "
-"aktualisiert, und auf die Datenbank mit deinen Daten kann von außerhalb der "
-"Server nicht zugegriffen werden."
 
 msgid ""
 "In the text of the element on the left, a character is NOT indicated with "

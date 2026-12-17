@@ -1,4 +1,4 @@
-{% extends "larpmanager/landing/base.html" %}
+{% extends "larpmanager/landing/multi_organization_base.html" %}
 {% load i18n %}
 {% block maintitle %}
     {% trans "Privacy Policy" %}
@@ -10,7 +10,7 @@
     {% trans "Privacy Policy" %}
 {% endblock landing_title %}
 {% block landing_content %}
-    <div class="about-prose landing-prose" id="self_hosted_privacy">
+    <div class="about-prose landing-prose" id="multi_organization_privacy">
         <h3>{% trans "Who is responsible for your data?" %}</h3>
         <p>{% trans "The controller responsible for the processing of your data on this platform is:" %}</p>
         <p>{{ privacy.controller|linebreaksbr }}</p>
@@ -44,7 +44,12 @@
         </p>
         <h3>{% trans "How do we store your data?" %}</h3>
         <p>
-            {% blocktrans %}Your data is stored securely on servers located in the European Union. All passwords are encrypted and non-recoverable. The servers are kept updated with the latest security patches, and the database containing your data is not accessible from outside the servers.{% endblocktrans %}
+            {% if privacy.servers_location %}
+                {% blocktrans with location=privacy.servers_location %}Your data is stored securely on servers located in {{ location }}.{% endblocktrans %}
+            {% else %}
+                {% trans "Your data is stored securely on our servers." %}
+            {% endif %}
+            {% blocktrans %}All passwords are encrypted and non-recoverable. The servers are kept updated with the latest security patches, and the database containing your data is not accessible from outside the servers.{% endblocktrans %}
         </p>
         <p>
             {% blocktrans %}The organizers of an event can access the data of only the participants that signed up to at least one of their events, never the data of participants that never signed up to any of their events.{% endblocktrans %}

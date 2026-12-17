@@ -575,7 +575,7 @@ class ApproveRequestsTestCase(SharedRequestsTestCase):
         save_single_config(self.association, "mail_signup_del", True)
         save_single_config(self.association, "mail_signup_new", True)
 
-        site_settings = override_settings(SLUG_ASSOC=self.association.slug)
+        site_settings = override_settings(SINGLE_ORGANIZATION=self.association.slug)
         site_settings.enable()
         self.addCleanup(site_settings.disable)
 

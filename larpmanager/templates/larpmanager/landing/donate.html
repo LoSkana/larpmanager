@@ -1,4 +1,4 @@
-{% extends "larpmanager/landing/base.html" %}
+{% extends landing_base|default:"larpmanager/landing/base.html" %}
 {% load i18n static %}
 {% block maintitle %}
     Donation - LarpManager

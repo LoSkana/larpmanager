@@ -8621,6 +8621,9 @@ msgstr "Πρέπει να εγγραφείς για να επιλέξεις τι
 msgid "You will no longer receive messages from us."
 msgstr "Δεν θα λαμβάνεις πλέον μηνύματα από εμάς."
 
+msgid "Your data is stored securely on our servers."
+msgstr "Τα δεδομένα σου αποθηκεύονται με ασφάλεια στους servers μας."
+
 #, python-format
 msgid "%(elements)s issued for %(event)s to %(user)s"
 msgstr "%(elements)s εκδόθηκαν για %(event)s προς %(user)s"
@@ -10740,6 +10743,12 @@ msgstr ""
 
 msgid "You must register for the event before answering these questions"
 msgstr "Πρέπει να εγγραφείς στο event πριν απαντήσεις σε αυτές τις ερωτήσεις"
+
+#, python-format
+msgid "Your data is stored securely on servers located in %(location)s."
+msgstr ""
+"Τα δεδομένα σου αποθηκεύονται με ασφάλεια σε servers που βρίσκονται σε "
+"%(location)s."
 
 #, python-format
 msgid "%(user)s has received %(amount).2f %(elements)s for '%(reason)s'."
@@ -17800,6 +17809,16 @@ msgstr ""
 " να αντιμετωπίζονται με τη μέγιστη προσοχή. Κοινοποίησέ τες μόνο όταν είναι "
 "απολύτως απαραίτητο και, όπου είναι δυνατό, ανώνυμα."
 
+msgid ""
+"All passwords are encrypted and non-recoverable. The servers are kept "
+"updated with the latest security patches, and the database containing your "
+"data is not accessible from outside the servers."
+msgstr ""
+"Όλοι οι κωδικοί πρόσβασης είναι κρυπτογραφημένοι και δεν μπορούν να "
+"ανακτηθούν. Οι servers ενημερώνονται με τις πιο πρόσφατες ενημερώσεις "
+"ασφαλείας και η βάση δεδομένων με τα δεδομένα σου δεν είναι προσβάσιμη έξω "
+"από τους servers."
+
 #, python-format
 msgid ""
 "Hello! You registered for %(event)s and created your character, but it has "
@@ -18018,18 +18037,6 @@ msgstr ""
 "αριθμό που υποδεικνύεται στα δεξιά, αλλά στις σχέσεις ο χαρακτήρας δεν έχει "
 "συσχετιστεί. Έλεγξε αν είναι απαραίτητο να δημιουργήσεις μια σχέση ή να "
 "αφαιρέσεις την αναφορά από το κείμενο."
-
-msgid ""
-"Your data is stored securely on servers located in the European Union. All "
-"passwords are encrypted and non-recoverable. The servers are kept updated "
-"with the latest security patches, and the database containing your data is "
-"not accessible from outside the servers."
-msgstr ""
-"Τα δεδομένα σας αποθηκεύονται με ασφάλεια σε διακομιστές που βρίσκονται στην"
-" Ευρωπαϊκή Ένωση. Όλοι οι κωδικοί πρόσβασης είναι κρυπτογραφημένοι και δεν "
-"είναι δυνατή η ανάκτησή τους. Οι διακομιστές ενημερώνονται συνεχώς με τις "
-"πιο πρόσφατες ενημερώσεις ασφαλείας, ενώ η βάση δεδομένων που περιέχει τα "
-"δεδομένα σας δεν είναι προσβάσιμη από έξω από τους διακομιστές."
 
 msgid ""
 "In the text of the element on the left, a character is NOT indicated with "

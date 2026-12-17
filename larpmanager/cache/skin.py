@@ -23,6 +23,7 @@ from django.core.cache import cache
 from django.core.exceptions import ObjectDoesNotExist
 
 from larpmanager.models.association import AssociationSkin
+from larpmanager.utils.core.installation import default_mail_sender
 from larpmanager.utils.larpmanager.versions import LATEST_AVAILABLE_VERSION
 
 SKIN_DOMAINS_KEY = "skin_domains"
@@ -142,7 +143,7 @@ def init_cache_skin(domain: str) -> dict | None:
         "slug": "lm",
         # Default LarpManager branding assets
         "logo": "https://larpmanager.com/static/lm_logo.png",
-        "main_mail": "info@larpmanager.com",
+        "main_mail": default_mail_sender()[0] or "info@larpmanager.com",
         "favicon": "https://larpmanager.com/static/lm_fav.png",
         # Domain and skin identification
         "base_domain": domain,

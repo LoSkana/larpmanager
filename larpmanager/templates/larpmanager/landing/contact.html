@@ -1,8 +1,8 @@
-{% extends "larpmanager/landing/base.html" %}
+{% extends landing_base|default:"larpmanager/landing/base.html" %}
 {% load i18n static %}
 {% block maintitle %}
     {% if form %}
-        {% if self_hosted %}
+        {% if main_site %}
             {% trans "Contact us" %}
         {% else %}
             {{ block.super }}

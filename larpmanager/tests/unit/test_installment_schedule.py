@@ -116,7 +116,7 @@ class TestInstallmentSchedule(BaseTestCase):
 
         client = Client()
         client.force_login(registration.member.user, backend="django.contrib.auth.backends.ModelBackend")
-        with override_settings(SLUG_ASSOC=registration.run.event.association.slug):
+        with override_settings(SINGLE_ORGANIZATION=registration.run.event.association.slug):
             response = client.get(
                 reverse("event_payments_registration", args=[registration.run.get_slug(), registration.uuid])
             )

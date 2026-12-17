@@ -1,4 +1,4 @@
-{% extends "larpmanager/landing/base.html" %}
+{% extends landing_base|default:"larpmanager/landing/base.html" %}
 {% comment %}
 Bridge base so org auth templates (login, register, password reset) can render
 inside the landing layout on the main site. Maps the org block names

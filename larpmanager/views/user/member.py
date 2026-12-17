@@ -111,7 +111,7 @@ from larpmanager.utils.core.base import get_context, get_optional_context
 from larpmanager.utils.core.client_ip import get_client_ip
 from larpmanager.utils.core.common import get_badge, get_channel, get_contact, welcome_user
 from larpmanager.utils.core.exceptions import check_association_feature
-from larpmanager.utils.core.self_hosted import delegated_email_domain
+from larpmanager.utils.core.installation import delegated_email_domain
 from larpmanager.utils.edit.autosave import (
     clear_draft,
     draft_element_key,

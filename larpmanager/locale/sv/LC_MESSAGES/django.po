@@ -8616,6 +8616,9 @@ msgstr "Du måste anmäla dig för att välja dina preferenser!"
 msgid "You will no longer receive messages from us."
 msgstr "Du kommer inte längre att få meddelanden från oss."
 
+msgid "Your data is stored securely on our servers."
+msgstr "Dina data lagras säkert på våra servrar."
+
 #, python-format
 msgid "%(elements)s issued for %(event)s to %(user)s"
 msgstr "%(elements)s utfärdade för %(event)s till %(user)s"
@@ -10543,6 +10546,10 @@ msgid "You must register for the event before answering these questions"
 msgstr ""
 "Du måste registrera dig för evenemanget innan du kan svara på de här "
 "frågorna"
+
+#, python-format
+msgid "Your data is stored securely on servers located in %(location)s."
+msgstr "Dina data lagras säkert på servrar i %(location)s."
 
 #, python-format
 msgid "%(user)s has received %(amount).2f %(elements)s for '%(reason)s'."
@@ -17334,6 +17341,15 @@ msgstr ""
 "måste hanteras med största omsorg. Dela den endast när det är absolut "
 "nödvändigt och, när det är möjligt, anonymt."
 
+msgid ""
+"All passwords are encrypted and non-recoverable. The servers are kept "
+"updated with the latest security patches, and the database containing your "
+"data is not accessible from outside the servers."
+msgstr ""
+"Alla lösenord är krypterade och kan inte återställas. Servrarna hålls "
+"uppdaterade med de senaste säkerhetsuppdateringarna, och databasen med dina "
+"data är inte åtkomlig utanför servrarna."
+
 #, python-format
 msgid ""
 "Hello! You registered for %(event)s and created your character, but it has "
@@ -17550,17 +17566,6 @@ msgstr ""
 "anges till höger, men i relationerna är karaktären inte relaterad. "
 "Kontrollera om det är nödvändigt att skapa en relation mellan karaktärerna, "
 "eller ta bort referensen från texten."
-
-msgid ""
-"Your data is stored securely on servers located in the European Union. All "
-"passwords are encrypted and non-recoverable. The servers are kept updated "
-"with the latest security patches, and the database containing your data is "
-"not accessible from outside the servers."
-msgstr ""
-"Dina uppgifter lagras på ett säkert sätt på servrar som är belägna inom "
-"Europeiska unionen. Alla lösenord är krypterade och kan inte återställas. "
-"Servrarna hålls uppdaterade med de senaste säkerhetsuppdateringarna, och "
-"databasen som innehåller dina uppgifter är inte åtkomlig från utsidan."
 
 msgid ""
 "In the text of the element on the left, a character is NOT indicated with "

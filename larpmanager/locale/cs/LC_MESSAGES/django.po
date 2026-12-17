@@ -8617,6 +8617,9 @@ msgstr "Abys mohl(a) vybrat své preference, musíš se přihlásit!"
 msgid "You will no longer receive messages from us."
 msgstr "Už od nás nebudeš dostávat zprávy."
 
+msgid "Your data is stored securely on our servers."
+msgstr "Tvoje data jsou bezpečně uložena na našich serverech."
+
 #, python-format
 msgid "%(elements)s issued for %(event)s to %(user)s"
 msgstr "%(elements)s vydáno pro %(event)s uživateli %(user)s"
@@ -10512,6 +10515,11 @@ msgstr "Můžeš také nahrát druhý soubor s možnostmi registrace:"
 
 msgid "You must register for the event before answering these questions"
 msgstr "Před zodpovězením těchto otázek se musíš na akci zaregistrovat"
+
+#, python-format
+msgid "Your data is stored securely on servers located in %(location)s."
+msgstr ""
+"Tvoje data jsou bezpečně uložena na serverech umístěných v %(location)s."
 
 #, python-format
 msgid "%(user)s has received %(amount).2f %(elements)s for '%(reason)s'."
@@ -17109,6 +17117,15 @@ msgstr ""
 "nimi zacházet s maximální opatrností. Sdílej je jen tehdy, když je to "
 "nezbytně nutné, a pokud možno anonymně."
 
+msgid ""
+"All passwords are encrypted and non-recoverable. The servers are kept "
+"updated with the latest security patches, and the database containing your "
+"data is not accessible from outside the servers."
+msgstr ""
+"Všechna hesla jsou šifrovaná a nelze je obnovit. Servery jsou pravidelně "
+"aktualizovány nejnovějšími bezpečnostními záplatami a databáze s tvými daty "
+"není přístupná zvenčí serverů."
+
 #, python-format
 msgid ""
 "Hello! You registered for %(event)s and created your character, but it has "
@@ -17316,17 +17333,6 @@ msgstr ""
 "V textu prvku vlevo je uvedena postava s číslem zobrazeným vpravo, ale mezi "
 "postavami neexistuje žádný vztah. Zkontroluj, zda je nutné vytvořit vztah, "
 "nebo odkaz z textu odstranit."
-
-msgid ""
-"Your data is stored securely on servers located in the European Union. All "
-"passwords are encrypted and non-recoverable. The servers are kept updated "
-"with the latest security patches, and the database containing your data is "
-"not accessible from outside the servers."
-msgstr ""
-"Vaše údaje jsou bezpečně uloženy na serverech umístěných v Evropské unii. "
-"Všechna hesla jsou zašifrována a nelze je obnovit. Servery jsou průběžně "
-"aktualizovány nejnovějšími bezpečnostními záplatami a k databázi obsahující "
-"vaše údaje není možný přístup z vnějšku serverů."
 
 msgid ""
 "In the text of the element on the left, a character is NOT indicated with "

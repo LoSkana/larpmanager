@@ -94,11 +94,13 @@
                                 </p>
                             </td>
                         {% endif %}
-                        <td>
-                            <p>
-                                <a href="{% url 'privacy' %}">{% trans "Privacy Policy" %}</a>
-                            </p>
-                        </td>
+                        {% if not main_site or main_site.gdpr %}
+                            <td>
+                                <p>
+                                    <a href="{% url 'privacy' %}">{% trans "Privacy Policy" %}</a>
+                                </p>
+                            </td>
+                        {% endif %}
                         {% if "legal_notice" in association.features %}
                             <td>
                                 <a href="{% url 'legal_notice' %}">{% trans "Legal Notice" %}</a>

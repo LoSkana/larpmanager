@@ -16,6 +16,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **[Feature Descriptions](docs/06-feature-descriptions.md)** - Complete reference of all available features
 - **[Test Database Schema Versioning](docs/07-test-database-schema-versioning.md)** - How the automatic schema version detection works
 - **[Security Best Practices](docs/08-security-best-practices.md)** - Critical security requirements including UUID usage
+- **[Self-hosting Guide](docs/10-self-hosting.md)** - Installation modes (`SINGLE_ORGANIZATION` vs `MULTI_ORGANIZATION`) and installation settings
 - **[README.md](README.md)** - Installation, deployment, and contribution guidelines
 
 ## Code Conventions
@@ -127,7 +128,7 @@ Models are organized in `larpmanager/models/` by domain:
   - `overall=True` for organization-wide, `overall=False` for event-specific
   - View naming: `orga_*` (event-specific), `exe_*` (organization-wide)
   - Always run `python manage.py export_features` after creating/modifying features
-- **Multi-tenancy**: Organization-based with URL slugs (`SLUG_ASSOC` setting)
+- **Multi-tenancy**: Organization-based with URL slugs (`SINGLE_ORGANIZATION` setting)
 - **Caching**: Redis-based caching for performance
 - **Internationalization**: Full i18n support with DeepL API integration
 - **Payment Processing**: PayPal, Stripe, and Redsys gateway integrations
@@ -277,7 +278,7 @@ For adding new features with views and permissions, follow the [Features and Per
 1. **Install Python 3.12** or higher (Ubuntu 24.04 LTS recommended)
 2. Copy `main/settings/dev_sample.py` to `main/settings/dev.py`
 3. Configure database settings in `DATABASES`
-4. Set `SLUG_ASSOC` to organization slug (default: `test`)
+4. Set `SINGLE_ORGANIZATION` to organization slug (default: `test`)
 5. Add `DEEPL_API_KEY` for translation features (get free API key from DeepL)
 6. Run `python manage.py reset` to set up database and load test fixtures
 7. Install pre-commit hooks: `pre-commit install`

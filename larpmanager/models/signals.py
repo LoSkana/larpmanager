@@ -129,6 +129,7 @@ from larpmanager.cache.larpmanager import (
     clear_larpmanager_collaborators_cache,
     clear_larpmanager_home_cache,
     clear_larpmanager_texts_cache,
+    clear_multi_organization_home_cache,
 )
 from larpmanager.cache.links import (
     clear_run_event_links_cache,
@@ -764,6 +765,7 @@ def pre_save_association_skin_clear_old_domain(sender: type, instance: Associati
 def post_save_association_skin_reset_cache(sender: type, instance: AssociationSkin, **kwargs: Any) -> None:
     """Clear skin cache when association is saved."""
     clear_skin_cache(instance.domain)
+    clear_multi_organization_home_cache()
     for association_id in instance.association_set.values_list("id", flat=True):
         reset_association_basic_cache(association_id)
 
@@ -953,6 +955,7 @@ def post_save_event_update(sender: type, instance: Event, **kwargs: Any) -> None
 
     # Clear event-related caches to ensure fresh data
     reset_event_basic_cache(instance.id)
+    clear_multi_organization_home_cache()
     clear_event_cache_all_runs(instance.id)
     clear_event_features_cache(instance.id)
 
@@ -1754,6 +1757,7 @@ def post_save_run_links(sender: type, instance: Run, **kwargs: Any) -> None:
     # Invalidate cached run ids for the event (covers run creation/soft-deletion)
     reset_event_run_ids_cache(instance.event_id)
     reset_run_basic_cache(instance.id)
+    clear_multi_organization_home_cache()
 
     # Clear registration-related caches for this run
     clear_registration_counts_cache(instance.id)

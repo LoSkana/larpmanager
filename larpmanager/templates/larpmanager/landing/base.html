@@ -1,5 +1,4 @@
 {% load i18n static compress show_tags %}
-{% get_self_hosted_site as self_hosted %}
 {% get_current_language as LANGUAGE_CODE %}
 <!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE|default:'en' }}">
@@ -48,13 +47,10 @@
             <meta name="twitter:description"
                   content="{% firstof seo_description texts.meta_description %}">
         {% endblock og %}
-        {% if self_hosted.favicon %}
-            <link rel="icon" href="{{ self_hosted.favicon }}">
-            <link rel="apple-touch-icon" href="{{ self_hosted.favicon }}">
-        {% else %}
+        {% block favicon %}
             <link rel="icon" href="{% static 'lm_logo.png' %}">
             <link rel="apple-touch-icon" href="{% static 'apple-touch-icon.png' %}">
-        {% endif %}
+        {% endblock favicon %}
         <meta name="theme-color" content="#181818">
         <link rel="alternate"
               type="text/plain"
@@ -123,54 +119,40 @@
         {% endif %}
         {% if staging %}<div id="staging">STAGING</div>{% endif %}
         {% recent_blog_posts as recent_blogs %}
-        {% if self_hosted and not iframe and not request.GET.in_iframe %}
-            <nav class="site-nav">
-                <div class="wrap">
-                    <a class="nav-brand" href="{% url 'home' %}">
-                        {% if self_hosted.logo %}<img src="{{ self_hosted.logo }}" alt="" height="48">{% endif %}
-                        {{ self_hosted.title }}
-                    </a>
-                    <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}"
-                       href="{% url 'contact' %}">{% trans "Contact" %}</a>
-                    {% if not request.user.is_authenticated %}
-                        <a class="nav-link" href="{% url 'login' %}">{% trans "Login" %}</a>
-                    {% endif %}
-                    <a class="btn btn-primary"
-                       href="{% url 'get_started_real' %}">{% trans "Register a new organization" %}</a>
-                </div>
-            </nav>
-        {% elif not iframe and not request.GET.in_iframe %}
-            <nav class="site-nav">
-                <div class="wrap">
-                    {% block nav_brand %}
-                        <a class="nav-brand" href="{% url 'home' %}">
-                            <img src="{% static 'lm_logo.png' %}" alt="" width="28" height="28">
-                            {{ association.platform|default:"LarpManager" }}
-                        </a>
-                    {% endblock nav_brand %}
-                    <a class="nav-link {% if request.resolver_match.url_name == 'guides' %}active{% endif %}"
-                       href="{% url 'guides' %}"
-                       title="See practical examples of the system">Guides</a>
-                    <a class="nav-link {% if request.resolver_match.url_name == 'usage' %}active{% endif %}"
-                       href="{% url 'usage' %}"
-                       title="Understand how to use it">Pricing</a>
-                    <a class="nav-link {% if request.resolver_match.url_name == 'about_us' %}active{% endif %}"
-                       href="{% url 'about_us' %}"
-                       title="Learn about the project">About us</a>
-                    {% if recent_blogs %}
-                        <a class="nav-link {% if request.resolver_match.url_name == 'blogs' or request.resolver_match.url_name == 'blog' %}active{% endif %}"
-                           href="{% url 'blogs' %}"
-                           title="News and stories from LARP organizers">Blog</a>
-                    {% endif %}
-                    <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}"
-                       href="{% url 'contact' %}"
-                       title="Contact us">Contact</a>
-                    <a class="btn btn-primary"
-                       href="{% url 'get_started' %}"
-                       title="Get started">Get started</a>
-                </div>
-            </nav>
-        {% endif %}
+        {% block site_nav %}
+            {% if not iframe and not request.GET.in_iframe %}
+                <nav class="site-nav">
+                    <div class="wrap">
+                        {% block nav_brand %}
+                            <a class="nav-brand" href="{% url 'home' %}">
+                                <img src="{% static 'lm_logo.png' %}" alt="" width="28" height="28">
+                                {{ association.platform|default:"LarpManager" }}
+                            </a>
+                        {% endblock nav_brand %}
+                        <a class="nav-link {% if request.resolver_match.url_name == 'guides' %}active{% endif %}"
+                           href="{% url 'guides' %}"
+                           title="See practical examples of the system">Guides</a>
+                        <a class="nav-link {% if request.resolver_match.url_name == 'usage' %}active{% endif %}"
+                           href="{% url 'usage' %}"
+                           title="Understand how to use it">Pricing</a>
+                        <a class="nav-link {% if request.resolver_match.url_name == 'about_us' %}active{% endif %}"
+                           href="{% url 'about_us' %}"
+                           title="Learn about the project">About us</a>
+                        {% if recent_blogs %}
+                            <a class="nav-link {% if request.resolver_match.url_name == 'blogs' or request.resolver_match.url_name == 'blog' %}active{% endif %}"
+                               href="{% url 'blogs' %}"
+                               title="News and stories from LARP organizers">Blog</a>
+                        {% endif %}
+                        <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}"
+                           href="{% url 'contact' %}"
+                           title="Contact us">Contact</a>
+                        <a class="btn btn-primary"
+                           href="{% url 'get_started' %}"
+                           title="Get started">Get started</a>
+                    </div>
+                </nav>
+            {% endif %}
+        {% endblock site_nav %}
         <main>
             {% if messages %}
                 <div class="landing-messages wrap">
@@ -194,38 +176,24 @@
                 </section>
             {% endblock landing_body %}
         </main>
-        {% if self_hosted and not iframe and not request.GET.in_iframe %}
-            <footer class="site-footer">
-                <div class="wrap">
-                    <div class="footer-links">
-                        <a href="{% url 'contact' %}">{% trans "Contact" %}</a>
-                        {% if self_hosted.imprint_url %}
-                            <a href="{{ self_hosted.imprint_url }}">{% trans "Imprint" %}</a>
-                        {% endif %}
-                        {% url 'privacy' as privacy_page %}
-                        <a href="{{ self_hosted.privacy_url|default:privacy_page }}">{% trans "Privacy Policy" %}</a>
+        {% block site_footer %}
+            {% if not iframe and not request.GET.in_iframe %}
+                <footer class="site-footer">
+                    <div class="wrap">
+                        <div class="footer-links">
+                            <a href="{% url 'privacy' %}">{% trans "Privacy Policy" %}</a>
+                            <a href="{% url 'about_us' %}">About us</a>
+                            <a href="{% url 'guides' %}">Guides</a>
+                            <a href="{% url 'usage' %}">Pricing</a>
+                            {% if recent_blogs %}<a href="{% url 'blogs' %}">Blog</a>{% endif %}
+                            <a href="{% url 'contact' %}">Contact</a>
+                            <a class="footer-cta" href="{% url 'get_started' %}" title="Get started">Get started</a>
+                        </div>
+                        <p>© 2026 LarpManager. All rights reserved.</p>
                     </div>
-                    <p>
-                        {% trans "Powered by" %} <a href="https://larpmanager.com">LarpManager</a>
-                    </p>
-                </div>
-            </footer>
-        {% elif not iframe and not request.GET.in_iframe %}
-            <footer class="site-footer">
-                <div class="wrap">
-                    <div class="footer-links">
-                        <a href="{% url 'privacy' %}">{% trans "Privacy Policy" %}</a>
-                        <a href="{% url 'about_us' %}">About us</a>
-                        <a href="{% url 'guides' %}">Guides</a>
-                        <a href="{% url 'usage' %}">Pricing</a>
-                        {% if recent_blogs %}<a href="{% url 'blogs' %}">Blog</a>{% endif %}
-                        <a href="{% url 'contact' %}">Contact</a>
-                        <a class="footer-cta" href="{% url 'get_started' %}" title="Get started">Get started</a>
-                    </div>
-                    <p>© 2026 LarpManager. All rights reserved.</p>
-                </div>
-            </footer>
-        {% endif %}
+                </footer>
+            {% endif %}
+        {% endblock site_footer %}
         {% compress js %}
             <script defer src="{% static 'larpmanager/assets/js/slug-field.js' %}"></script>
             <script defer src="{% static 'larpmanager/landing/landing.js' %}"></script>

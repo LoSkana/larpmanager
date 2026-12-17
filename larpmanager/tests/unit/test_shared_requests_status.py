@@ -58,7 +58,7 @@ class TestSharedRequestsStatus(SharedRequestsTestCase):
         for event in self.events:
             self.set_dates(event)
 
-        site_settings = override_settings(SLUG_ASSOC=self.owner.association.slug)
+        site_settings = override_settings(SINGLE_ORGANIZATION=self.owner.association.slug)
         site_settings.enable()
         self.addCleanup(site_settings.disable)
 

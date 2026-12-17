@@ -2731,8 +2731,8 @@ body.landing .classic-home .guide-video-modal h2 {
   text-align: left;
 }
 
-/* Directory of the organizations of a self-hosted installation */
-#self_hosted_associations {
+/* Directory of the organizations of a multi-organization installation */
+#multi_organization_associations {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 1rem;
@@ -2741,7 +2741,7 @@ body.landing .classic-home .guide-video-modal h2 {
   list-style: none;
 }
 
-.self-hosted-association a {
+.multi-organization-association a {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -2752,11 +2752,11 @@ body.landing .classic-home .guide-video-modal h2 {
   text-decoration: none;
 }
 
-.self-hosted-association img {
+.multi-organization-association img {
   object-fit: contain;
 }
 
-/* Logo of a self-hosted installation, next to its title */
+/* Logo of a multi-organization installation, next to its title */
 body.landing .nav-brand img {
   width: auto;
   height: 48px;
@@ -2764,23 +2764,23 @@ body.landing .nav-brand img {
 }
 
 /* Coming events of every organization, as tiles scrolling sideways */
-#self_hosted_events {
+#multi_organization_events {
   margin: 0 0 2.5rem;
 }
 
-.self-hosted-events-head {
+.multi-organization-events-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
 }
 
-.self-hosted-events-nav {
+.multi-organization-events-nav {
   display: flex;
   gap: 0.5rem;
 }
 
-.self-hosted-events-nav button {
+.multi-organization-events-nav button {
   width: 2.5rem;
   height: 2.5rem;
   border: 1px solid var(--line);
@@ -2792,7 +2792,7 @@ body.landing .nav-brand img {
   cursor: pointer;
 }
 
-#self_hosted_events_track {
+#multi_organization_events_track {
   display: grid;
   grid-auto-columns: minmax(240px, 300px);
   grid-auto-flow: column;
@@ -2804,11 +2804,11 @@ body.landing .nav-brand img {
   list-style: none;
 }
 
-.self-hosted-event {
+.multi-organization-event {
   scroll-snap-align: start;
 }
 
-.self-hosted-event a {
+.multi-organization-event a {
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -2823,50 +2823,50 @@ body.landing .nav-brand img {
     box-shadow 0.15s ease;
 }
 
-.self-hosted-event a:hover,
-.self-hosted-event a:focus-visible {
+.multi-organization-event a:hover,
+.multi-organization-event a:focus-visible {
   transform: translateY(-3px);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
 }
 
-.self-hosted-event-image {
+.multi-organization-event-image {
   display: block;
   aspect-ratio: 16 / 9;
   background: var(--paper-soft);
 }
 
-.self-hosted-event-image img {
+.multi-organization-event-image img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.self-hosted-event-text {
+.multi-organization-event-text {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
   padding: 0.75rem 1rem 1rem;
 }
 
-.self-hosted-event-name {
+.multi-organization-event-name {
   color: var(--ink);
   font-weight: 700;
   font-size: 1.1rem;
 }
 
-.self-hosted-event-association,
-.self-hosted-event-dates {
+.multi-organization-event-association,
+.multi-organization-event-dates {
   color: var(--text-dim);
   font-size: 0.9rem;
 }
 
-.self-hosted-event-tagline {
+.multi-organization-event-tagline {
   font-size: 0.95rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .self-hosted-event a {
+  .multi-organization-event a {
     transition: none;
   }
 }
