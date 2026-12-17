@@ -974,6 +974,9 @@ msgstr "Factie"
 msgid "Feature"
 msgstr "Functie"
 
+msgid "Filters"
+msgstr "Geselecteerden filteren"
+
 msgid "Gallery"
 msgstr "Galerij"
 
@@ -2282,6 +2285,9 @@ msgstr "klik hier"
 
 msgid "collection"
 msgstr "inzameling"
+
+msgid "customized"
+msgstr "Aanpassen"
 
 msgid "membership"
 msgstr "lidmaatschap"

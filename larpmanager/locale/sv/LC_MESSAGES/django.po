@@ -974,6 +974,9 @@ msgstr "Fraktion"
 msgid "Feature"
 msgstr "Funktion"
 
+msgid "Filters"
+msgstr "Filtrera de valda"
+
 msgid "Gallery"
 msgstr "Galleri"
 
@@ -2282,6 +2285,9 @@ msgstr "klicka här"
 
 msgid "collection"
 msgstr "penninginsamling"
+
+msgid "customized"
+msgstr "Anpassa"
 
 msgid "membership"
 msgstr "medlemskap"

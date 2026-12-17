@@ -974,6 +974,9 @@ msgstr "Fraksjon"
 msgid "Feature"
 msgstr "Funksjon"
 
+msgid "Filters"
+msgstr "Filtrer valgte"
+
 msgid "Gallery"
 msgstr "Galleri"
 
@@ -2282,6 +2285,9 @@ msgstr "klikk her"
 
 msgid "collection"
 msgstr "innsamling"
+
+msgid "customized"
+msgstr "Tilpass"
 
 msgid "membership"
 msgstr "medlemskap"

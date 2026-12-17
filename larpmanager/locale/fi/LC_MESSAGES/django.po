@@ -974,6 +974,9 @@ msgstr "Ryhmittymä"
 msgid "Feature"
 msgstr "Ominaisuus"
 
+msgid "Filters"
+msgstr "Suodattimet"
+
 msgid "Gallery"
 msgstr "Galleria"
 
@@ -2282,6 +2285,9 @@ msgstr "klikkaa tästä"
 
 msgid "collection"
 msgstr "keräys"
+
+msgid "customized"
+msgstr "mukautettu"
 
 msgid "membership"
 msgstr "jäsenyys"

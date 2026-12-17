@@ -33,31 +33,46 @@
                 <p id="not_chosen"></p>
                 <p id="didnt_choose"></p>
                 {% csrf_token %}
-                <table>
-                    <tr>
-                        <th>{% trans "Tier" %}</th>
-                        <th>{% trans "Payment" %}</th>
+                <details class="casting-filters"
+                         {% if form.has_custom_filters or not casting_feasible %}open{% endif %}>
+                    <summary>
+                        <i class="fa-solid fa-filter"></i> {% trans "Filters" %}
+                        {% if form.has_custom_filters %}
+                            <span class="helptext">({% trans "customized" %})</span>
+                        {% endif %}
+                    </summary>
+                    <table>
+                        <tr>
+                            <th>{% trans "Tier" %}</th>
+                            <td>{{ form.tickets }}</td>
+                        </tr>
+                        <tr>
+                            <th>{% trans "Payment" %}</th>
+                            <td>{{ form.pays }}</td>
+                        </tr>
                         {% if features.membership %}
-                            <th>{% trans "Membership" %}</th>
+                            <tr>
+                                <th>{% trans "Membership" %}</th>
+                                <td>{{ form.memberships }}</td>
+                            </tr>
                         {% endif %}
                         {% if features.faction %}
-                            <th>{% trans "Factions" %}</th>
+                            <tr>
+                                <th>{% trans "Factions" %}</th>
+                                <td>{{ form.factions }}</td>
+                            </tr>
                         {% endif %}
-                        <th></th>
-                    </tr>
-                    <tr>
-                        <td>{{ form.tickets }}</td>
-                        <td>{{ form.pays }}</td>
-                        {% if features.membership %}<td>{{ form.memberships }}</td>{% endif %}
-                        {% if features.faction %}<td>{{ form.factions }}</td>{% endif %}
-                        <td>
-                            <input type="submit"
-                                   name='update'
-                                   value="{% trans "Update" %}"
-                                   class="max_width">
-                        </td>
-                    </tr>
-                </table>
+                        <tr>
+                            <th></th>
+                            <td>
+                                <input type="submit"
+                                       name='update'
+                                       value="{% trans "Update" %}"
+                                       class="max_width">
+                            </td>
+                        </tr>
+                    </table>
+                </details>
             </div>
             <p class="hide">
                 {% trans "Participants:" %} <span id="num_pl"></span>, {% trans "Characters:" %} <span id="num_ch"></span>

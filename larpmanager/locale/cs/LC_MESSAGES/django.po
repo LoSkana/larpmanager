@@ -974,6 +974,9 @@ msgstr "Frakce"
 msgid "Feature"
 msgstr "Funkce"
 
+msgid "Filters"
+msgstr "Filtry"
+
 msgid "Gallery"
 msgstr "Galerie"
 
@@ -2282,6 +2285,9 @@ msgstr "klikni zde"
 
 msgid "collection"
 msgstr "sbírka"
+
+msgid "customized"
+msgstr "přizpůsobeno"
 
 msgid "membership"
 msgstr "členství"
