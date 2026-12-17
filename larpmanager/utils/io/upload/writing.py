@@ -34,6 +34,7 @@ from larpmanager.models.form import (
     WritingAnswer,
     WritingChoice,
     WritingQuestionType,
+    parse_quantity,
 )
 from larpmanager.models.member import LogOperationType, Member
 from larpmanager.models.writing import (
@@ -317,6 +318,8 @@ def _assign_text_answer(
 
     if question["typ"] in [BaseQuestionType.PARAGRAPH, BaseQuestionType.EDITOR]:
         answer.text = _text_to_html_paragraphs(field_value)
+    elif question["typ"] == BaseQuestionType.QUANTITY:
+        answer.text = str(parse_quantity(field_value))
     else:
         answer.text = field_value
     answer.save()
