@@ -61,6 +61,14 @@ function prepare_tinymce(key, limit) {
   }
 }
 
+function prepare_tinymce_count(key) {
+    const editor = tinymce.get(key);
+    if (editor) {
+        editor.on('input', () => tiny_count(editor, key));
+        tiny_count(editor, key);
+    }
+}
+
 function setUpMaxLength(key, limit, typ) {
     $('#' + key).on('input', function() {
         update_count(key, limit, typ);
@@ -68,7 +76,11 @@ function setUpMaxLength(key, limit, typ) {
     update_count(key, limit, typ, true);
 
     if (tinymce_count.includes(typ)) {
-        prepare_tinymce(key, limit);
+        if (limit > 0) {
+            prepare_tinymce(key, limit);
+        } else {
+            prepare_tinymce_count(key);
+        }
     }
 }
 
@@ -86,7 +98,7 @@ function update_count(key, limit, typ, loop) {
     if (simple_count.includes(typ)) {
         cl = el.val().length;
         count_element(key).html(cl);
-        if (cl > limit) {
+        if (limit > 0 && cl > limit) {
             el.val(el.val().substring(0, limit));
             count_element(key).html(limit);
         }
@@ -94,7 +106,9 @@ function update_count(key, limit, typ, loop) {
         var name = key.replace(/^id_/, '');
         var group = $('input[name="' + name + '"]');
         var checkedCount = group.filter(':checked').length;
-        group.not(':checked').not('.unavail').prop('disabled', checkedCount >= limit);
+        if (limit > 0) {
+            group.not(':checked').not('.unavail').prop('disabled', checkedCount >= limit);
+        }
         count_element(key).html(checkedCount);
     } else if (tinymce_count.includes(typ)) {
         const editor = tinymce.get(key);

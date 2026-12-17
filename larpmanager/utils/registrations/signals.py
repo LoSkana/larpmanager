@@ -166,6 +166,7 @@ def process_registration_event_change(registration: Registration) -> None:
             BaseQuestionType.TEXT,
             BaseQuestionType.PARAGRAPH,
             BaseQuestionType.EDITOR,
+            BaseQuestionType.QUANTITY,
             RegistrationQuestionType.LIKERT,
             RegistrationQuestionType.RANKING,
         ],

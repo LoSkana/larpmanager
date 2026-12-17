@@ -898,9 +898,6 @@ msgstr "Kempování"
 msgid "Casting"
 msgstr "Casting"
 
-msgid "Checked"
-msgstr "Zaškrtnuto"
-
 msgctxt "payment status"
 msgid "Checked"
 msgstr "Zkontrolováno"
@@ -973,6 +970,9 @@ msgstr "Frakce"
 
 msgid "Feature"
 msgstr "Funkce"
+
+msgid "Filters"
+msgstr "Filtry"
 
 msgid "Gallery"
 msgstr "Galerie"
@@ -1211,6 +1211,9 @@ msgstr "Psaní"
 
 msgid "Zoom in"
 msgstr "Přiblížit"
+
+msgid "options"
+msgstr "možnosti"
 
 msgid "1 - OPEN"
 msgstr "1 – OTEVŘENO"
@@ -2112,6 +2115,9 @@ msgstr "Žádné výsledky"
 msgid "Non active"
 msgstr "Neaktivní"
 
+msgid "Not chosen"
+msgstr "Nevybráno"
+
 msgid "Organizers"
 msgstr "Organizátoři"
 
@@ -2244,6 +2250,9 @@ msgstr "Název tokenu"
 msgid "Total paid"
 msgstr "Celková zaplacená částka"
 
+msgid "Unit price"
+msgstr "Cena za jednotku"
+
 msgid "Usage date"
 msgstr "Datum použití"
 
@@ -2282,6 +2291,9 @@ msgstr "klikni zde"
 
 msgid "collection"
 msgstr "sbírka"
+
+msgid "customized"
+msgstr "přizpůsobeno"
 
 msgid "membership"
 msgstr "členství"
@@ -2360,9 +2372,6 @@ msgstr "Sbírky"
 
 msgid "Coming soon"
 msgstr "Již brzy"
-
-msgid "Competences"
-msgstr "Odbornosti"
 
 msgid "Connections"
 msgstr "Připojení"
@@ -2474,6 +2483,9 @@ msgstr "Účastník"
 
 msgid "Past events"
 msgstr "Minulé události"
+
+msgid "Per unit of"
+msgstr "Za jednotku"
 
 msgid "Pickup date"
 msgstr "Datum vyzvednutí"
@@ -2977,6 +2989,9 @@ msgstr "Lhůta ve dnech"
 msgid "Deadline date"
 msgstr "Datum uzávěrky"
 
+msgid "Didn't choose"
+msgstr "Nevybrali"
+
 msgid "Document type"
 msgstr "Typ dokumentu"
 
@@ -3078,9 +3093,6 @@ msgstr "Bez přihlášky"
 
 msgid "Not specified"
 msgstr "Neuvedeno"
-
-msgid "Number events"
-msgstr "Počet událostí"
 
 msgid "Options price"
 msgstr "Cena možností"
@@ -3366,6 +3378,9 @@ msgstr "Člen odvolán"
 
 msgid "Membership fee"
 msgstr "Členský poplatek"
+
+msgid "Minimum length"
+msgstr "Minimální délka"
 
 msgid "Multiplication"
 msgstr "Násobení"
@@ -3681,6 +3696,9 @@ msgstr "Datum členství"
 msgid "Membership fees"
 msgstr "Členské příspěvky"
 
+msgid "Minimum options"
+msgstr "Minimum možností"
+
 msgid "Multi-line text"
 msgstr "Víceřádkový text"
 
@@ -3840,6 +3858,10 @@ msgstr "Tvé postavy"
 msgid "membership fees"
 msgstr "členské příspěvky"
 
+#, python-format
+msgid "minimum %(min)s"
+msgstr "minimálně %(min)s"
+
 msgid "printable sheet"
 msgstr "list k vytištění"
 
@@ -3970,11 +3992,17 @@ msgstr "Letter na šířku"
 msgid "Lite Mode active"
 msgstr "Režim Lite je aktivní"
 
+msgid "Maximum quantity"
+msgstr "Maximální množství"
+
 msgid "Maximum reserves"
 msgstr "Maximální rezervy"
 
 msgid "Member approved!"
 msgstr "Člen schválen!"
+
+msgid "Minimum quantity"
+msgstr "Minimální množství"
 
 msgid "Missing question"
 msgstr "Chybějící otázka"
@@ -4516,12 +4544,6 @@ msgstr "Portrét postavy"
 msgid "Check availability"
 msgstr "Zkontrolovat dostupnost"
 
-msgid "Competences events"
-msgstr "Dovednosti v oblasti událostí"
-
-msgid "Competences member"
-msgstr "Dovednosti člena"
-
 msgid "Create a new guild"
 msgstr "Vytvořit nový cech"
 
@@ -4718,6 +4740,10 @@ msgstr "Tvoje organizace"
 msgid "Your date of birth"
 msgstr "Tvoje datum narození"
 
+#, python-format
+msgid "minimum %(number)d"
+msgstr "minimálně %(number)d"
+
 msgid "this is important!"
 msgstr "to je důležité!"
 
@@ -4784,9 +4810,6 @@ msgstr "Obsah není k dispozici"
 msgid "Discounts available"
 msgstr "Dostupné slevy"
 
-msgid "Elements NOT chosen"
-msgstr "Položky, které NEbyly vybrány"
-
 msgid "Email notifications"
 msgstr "E-mailová oznámení"
 
@@ -4810,9 +4833,6 @@ msgstr "Historie předvoleb"
 
 msgid "How it is organized"
 msgstr "Jak je to uspořádané"
-
-msgid "I am not interested"
-msgstr "Nemám zájem"
 
 msgid "Maximum preferences"
 msgstr "Maximální preference"
@@ -6144,9 +6164,6 @@ msgstr "Sbírka roste!"
 msgid "The exclusive group's name"
 msgstr "Název exkluzivní skupiny"
 
-msgid "The name of the competence"
-msgstr "Název kompetence"
-
 msgid "Total remaining to be paid"
 msgstr "Zbývající částka k zaplacení"
 
@@ -6578,6 +6595,10 @@ msgstr "Nyní můžeš vytvářet postavy"
 msgid "Your last name or family name"
 msgstr "Tvé příjmení nebo rodové jméno"
 
+#, python-format
+msgid "%(price)s%(currency)s per unit"
+msgstr "%(price)s%(currency)s za jednotku"
+
 msgid "(Optional) Cost of the ability"
 msgstr "(Nepovinné) Náklady na schopnost"
 
@@ -6618,9 +6639,6 @@ msgstr "Doba trvání v sekundách (nepovinné)"
 #, python-format
 msgid "Duration: %(duration)s seconds"
 msgstr "Doba trvání: %(duration)s sekund"
-
-msgid "Enter your level of experience"
-msgstr "Zadej svou úroveň zkušeností"
 
 msgid "Event published on LARP Radar:"
 msgstr "Událost zveřejněna na LARP Radar:"
@@ -6764,6 +6782,10 @@ msgstr "Možnost volby, klikni pro uzamčení"
 
 msgid "Discover the guilds of the game"
 msgstr "Objev cechy ve hře"
+
+#, python-format
+msgid "Enter at least %(number)d, or 0"
+msgstr "Zadej alespoň %(number)d, nebo 0"
 
 msgid "Manage all plots for this event"
 msgstr "Spravuj všechny zápletky pro tuto akci"
@@ -7184,6 +7206,10 @@ msgstr "Zkontrolovat osobní údaje účastníků"
 msgid "Search by player or character name"
 msgstr "Hledat podle jména hráče nebo postavy"
 
+#, python-format
+msgid "Select at least %(number)d options"
+msgstr "Vyber alespoň %(number)d možností"
+
 msgid "Set the registration external link"
 msgstr "Nastav externí odkaz pro registraci"
 
@@ -7378,6 +7404,10 @@ msgstr "Zobrazit údaje všech uživatelů pro pojištění"
 
 msgid "Elements to avoid in the assignment:"
 msgstr "Prvky, kterým se při přiřazení vyhnout:"
+
+#, python-format
+msgid "Enter at least %(number)d characters"
+msgstr "Zadej alespoň %(number)d znaků"
 
 msgid "Error processing payment, contact us"
 msgstr "Chyba při zpracování platby, kontaktuj nás"
@@ -7695,9 +7725,6 @@ msgstr " Pospěš si: k dispozici jsou už jen %(num)d vstupenek."
 msgid "<b>%(number)s</b> characters to approve"
 msgstr "<b>%(number)s</b> postav ke schválení"
 
-msgid "A description of the abilities involved"
-msgstr "Popis příslušných schopností"
-
 msgid "Activation failed. Mail us the details."
 msgstr "Aktivace se nezdařila. Napiš nám podrobnosti."
 
@@ -7760,10 +7787,6 @@ msgstr "Spravovat příjmy událostí nebo organizace"
 #, python-format
 msgid "Membership fee of %(user)s for %(year)s"
 msgstr "Členský poplatek %(user)s za %(year)s"
-
-msgid "No events with staff competences found."
-msgstr ""
-"Nebyly nalezeny žádné události s příslušnými kompetencemi zaměstnanců."
 
 msgid "No relationships have been defined yet."
 msgstr "Zatím nebyly definovány žádné vztahy."
@@ -7851,9 +7874,6 @@ msgstr "Klikni nebo přetáhni fotografii sem (maximálně 10 MB)"
 
 msgid "Current financial balance for this event"
 msgstr "Aktuální finanční zůstatek pro tuto akci"
-
-msgid "Enter precisely your field of experience"
-msgstr "Přesně zadej svou oblast zkušeností"
 
 msgid "From participants who filled the debrief"
 msgstr "Od účastníků, kteří vyplnili debrief"
@@ -8135,9 +8155,6 @@ msgstr "Přijata platba členského příspěvku – %(year)s"
 
 msgid "Name as will appear on the receipt header."
 msgstr "Název, jak se zobrazí v záhlaví účtenky."
-
-msgid "Participants that DID NOT send preferences"
-msgstr "Účastníci, kteří NEZASLALI preference"
 
 msgid "Preview reset. Using organization version."
 msgstr "Nastavení náhledu bylo resetováno. Používá se verze organizace."
@@ -8651,6 +8668,9 @@ msgstr "Součet přijatých plateb s platebními prostředky"
 msgid "The character field of computed type to update"
 msgstr "Pole postavy vypočteného typu k aktualizaci"
 
+msgid "The minimum cannot be greater than the maximum"
+msgstr "Minimum nemůže být větší než maximum"
+
 msgid "The user has been assigned the specified role."
 msgstr "Uživateli byla přidělena zadaná role."
 
@@ -8808,6 +8828,9 @@ msgstr "Musíš neprodleně uhradit %(amount)s%(currency)s."
 msgid "Your preferences have been saved in the system:"
 msgstr "Tvé předvolby byly uloženy do systému:"
 
+msgid "participants who did not send their preferences"
+msgstr "účastníci, kteří neposlali své preference"
+
 msgid "Access the pages to manage each different aspect"
 msgstr "Otevři stránky, kde můžeš spravovat jednotlivé aspekty"
 
@@ -8826,9 +8849,6 @@ msgstr "Slevy použitelné pouze při nové registraci"
 
 msgid "Edit the casting preferences of this participant"
 msgstr "Uprav casting preference tohoto účastníka"
-
-msgid "I'm interested, but I don't have much experience"
-msgstr "Mám zájem, ale nemám mnoho zkušeností"
 
 msgid "Inactive characters can't be assigned to players"
 msgstr "Neaktivní postavy nelze přiřadit k hráčům"
@@ -8885,6 +8905,9 @@ msgstr "Tento modul workshopu jsi již absolvoval/a."
 msgid "You have already paid this year's membership fee"
 msgstr "Již jsi zaplatil/a letošní členský příspěvek"
 
+msgid "elements no participant put in their preferences"
+msgstr "prvky, které žádný účastník nezařadil do svých preferencí"
+
 msgid "use a subtle pattern or texture for best results"
 msgstr "pro dosažení nejlepších výsledků použij jemný vzor nebo texturu"
 
@@ -8930,6 +8953,9 @@ msgstr "Vybraný obrázek zobrazený na domovské stránce portálu"
 
 msgid "Full event description with all important details"
 msgstr "Úplný popis události se všemi důležitými informacemi"
+
+msgid "Highest number that can be entered (0 = no limit)"
+msgstr "Nejvyšší číslo, které lze zadat (0 = bez omezení)"
 
 msgid "If selected, the tagline is shown for each event."
 msgstr "Je-li vybráno, pro každou akci se zobrazí slogan."
@@ -9026,9 +9052,6 @@ msgstr "Toto pole vyplň, pokud máš požadavky na přístupnost"
 msgid "I authorize sharing my data with this organization"
 msgstr "Autorizuji sdílení mých dat s touto organizací"
 
-msgid "I do it regularly and have considerable experience"
-msgstr "Dělám to pravidelně a mám značné zkušenosti"
-
 msgid "If selected, add a field to track item quantities."
 msgstr "Je-li vybráno, přidá se pole pro sledování množství položek."
 
@@ -9052,9 +9075,6 @@ msgstr "Správa hesla a dvoufaktorového ověřování"
 
 msgid "Minimum age of members (leave empty for no limit)."
 msgstr "Minimální věk členů (pro žádný limit nech prázdné)."
-
-msgid "No members have self-assessed this competence yet."
-msgstr "Žádný člen zatím tuto kompetenci sám nehodnotil."
 
 #, python-format
 msgid "Pay %(amount)s%(currency)s within %(counter)s days"
@@ -9423,9 +9443,6 @@ msgstr "Chceš uživatelům umožnit dobrovolné dary?"
 msgid "Give a registration to this event as a gift to a friend"
 msgstr "Daruj příteli registraci na tuto akci"
 
-msgid "I've done it a few times and have some basic experience"
-msgstr "Udělal(a) jsem to několikrát a mám základní zkušenosti"
-
 msgid "If enabled, the system will send reminders on holidays."
 msgstr "Je-li povoleno, systém bude odesílat připomínky i o svátcích."
 
@@ -9790,11 +9807,6 @@ msgstr "Maximální hodnota škály, počínaje 1 (0 = výchozí 5)"
 msgid "Name: %(name)s, slug: %(slug)s, creator: %(user)s %(email)s"
 msgstr "Jméno: %(name)s, slug: %(slug)s, tvůrce: %(user)s %(email)s"
 
-msgid "No contributors with competences found in the organization."
-msgstr ""
-"V organizaci nebyli nalezeni žádní spolupracovníci s příslušnými "
-"kompetencemi."
-
 msgid "Probability of showing the special page (out of thousands)."
 msgstr "Pravděpodobnost zobrazení speciální stránky (z tisíce)."
 
@@ -9806,10 +9818,6 @@ msgstr "Viditelnost otázky pro účastníky, povolené hodnoty jsou"
 
 msgid "There are no open questions from participants at this time."
 msgstr "V tuto chvíli nejsou žádné otevřené otázky od účastníků."
-
-msgid "This contributor has not self-assessed any competences yet."
-msgstr ""
-"Tento přispěvatel zatím neprovedl žádné vlastní hodnocení svých kompetencí."
 
 msgid "This step is required to process and register your payment."
 msgstr "Tento krok je nezbytný pro zpracování a zaúčtování tvé platby."
@@ -9999,10 +10007,6 @@ msgstr "Maximální počet možností, které můžeš vybrat (0 = bez omezení)
 #, python-format
 msgid "Next payment: %(quota)s%(currency)s, overdue by %(days)s days"
 msgstr "Příští splátka: %(quota)s%(currency)s, splatná již %(days)s dní"
-
-msgid "No competences have been defined yet. Add one to get started."
-msgstr ""
-"Zatím nebyly definovány žádné kompetence. Přidej jednu, abys mohl začít."
 
 msgid "No pending questions have been answered in the last 3 months."
 msgstr "Za poslední 3 měsíce nebyla zodpovězena žádná z otevřených otázek."
@@ -11166,6 +11170,11 @@ msgstr ""
 "událost"
 
 msgid ""
+"Minimum number of characters, checked only when answered (0 = no minimum)"
+msgstr ""
+"Minimální počet znaků, kontroluje se jen při vyplnění (0 = bez minima)"
+
+msgid ""
 "No badges have been created yet. Use the button above to add a new badge."
 msgstr ""
 "Zatím nebyly vytvořeny žádné Badges. Pomocí tlačítka výše můžeš přidat nový "
@@ -11175,12 +11184,6 @@ msgid ""
 "Note: The special code is re-generated each time you change the gift card"
 msgstr ""
 "Poznámka: Speciální kód se generuje znovu při každé změně dárkové karty"
-
-msgid ""
-"On this page you can mark your specialties to collaborate on our  events."
-msgstr ""
-"Na této stránce můžeš označit své speciality pro spolupráci na našich "
-"akcích."
 
 msgid ""
 "Personal interface version preference, overrides the organization setting"
@@ -11461,10 +11464,6 @@ msgid ""
 msgstr ""
 "Způsob, jak můžou účastníci platit, třeba bankovní převod nebo online "
 "platební brána."
-
-msgid ""
-"Browse each event's staff members and the competences they bring to the team"
-msgstr "Prohlédni si členy týmu jednotlivých akcí a jejich kompetence"
 
 msgid ""
 "Content of mail notifying participants of their character in approved status"
@@ -11836,6 +11835,13 @@ msgid ""
 msgstr "Je-li povoleno, zabrání vytváření nebo změně kreditů v panelu akce."
 
 msgid ""
+"Lowest number that can be entered, checked only when answered (0 = no "
+"minimum)"
+msgstr ""
+"Nejnižší číslo, které lze zadat, kontroluje se jen při vyplnění (0 = bez "
+"minima)"
+
+msgid ""
 "Manage speed-larp scenes, their stations, prompt text, and assigned "
 "characters"
 msgstr ""
@@ -12098,6 +12104,13 @@ msgid ""
 msgstr ""
 "Spravuj otázky, na které účastníci odpovídají po akci, aby ti dali zpětnou "
 "vazbu"
+
+msgid ""
+"Minimum number of options to select, checked only when answered (0 = no "
+"minimum)"
+msgstr ""
+"Minimální počet možností k výběru, kontroluje se jen při vyplnění (0 = bez "
+"minima)"
 
 msgid ""
 "No albums created yet. Add an album to organize and share photos for this "
@@ -12426,6 +12439,13 @@ msgstr ""
 " posledních e-mailů."
 
 msgid ""
+"A negative unit price (discount) requires a maximum quantity, to limit the "
+"discount"
+msgstr ""
+"Záporná cena za jednotku (sleva) vyžaduje maximální množství, aby byla sleva"
+" omezená"
+
+msgid ""
 "Acquiring it with its prerequisites would exceed the maximum of an exclusive"
 " group."
 msgstr "Získání včetně předpokladů by překročilo maximum exkluzivní skupiny."
@@ -12504,13 +12524,6 @@ msgid ""
 msgstr ""
 "Jakmile je převod potvrzen, odešli níže uvedený formulář, abys nás "
 "informoval/a o své platbě."
-
-msgid ""
-"Review the full breakdown of competences covered by each contributor for "
-"this event"
-msgstr ""
-"Prohlédni si kompletní přehled kompetencí, které v rámci této akce pokrývá "
-"každý z přispěvatelů"
 
 msgid ""
 "The ticket cost will be divided equally among the indicated number of "
@@ -13809,13 +13822,6 @@ msgstr ""
 "prosím ignoruj."
 
 msgid ""
-"Manage the organization's competencies, defining skill areas that "
-"contributors can self-assess."
-msgstr ""
-"Spravuj kompetence organizace a definuj oblasti dovedností, které mohou "
-"spolupracovníci sami hodnotit."
-
-msgid ""
 "No events with LarpManager costs found. Costs will appear here once events "
 "are created and run."
 msgstr ""
@@ -14181,6 +14187,13 @@ msgid ""
 msgstr ""
 "Pozor: existující exkluzivní skupiny se stejným názvem budou přepsány "
 "nahranými daty."
+
+msgid ""
+"Optional - Character field of quantity type: the amount is applied once for "
+"each unit entered in it"
+msgstr ""
+"Volitelné - Pole postavy typu množství: částka se použije jednou za každou "
+"jednotku, kterou do něj zadáš"
 
 msgid ""
 "The member must have already confirmed their consent to share personal data "
@@ -14633,6 +14646,13 @@ msgstr ""
 "nezpracovává ani nevybírá finanční prostředky tvým jménem."
 
 msgid ""
+"(Optional) Name of a character field of quantity type: the amount counts "
+"once for each unit entered in it"
+msgstr ""
+"(Volitelné) Název pole postavy typu množství: částka se započítá jednou za "
+"každou jednotku, která je v něm zadaná"
+
+msgid ""
 "Adds 'Patron' and 'Reduced' ticket types. Each Patron ticket purchased makes"
 " one Reduced ticket available"
 msgstr ""
@@ -14817,13 +14837,6 @@ msgstr ""
 "Projdi si uživatele, kteří s organizací sdíleli svá data: jejich profil, "
 "registrace a účetnictví."
 
-msgid ""
-"View the full list of competences self-assessed by this contributor, "
-"including experience levels and notes"
-msgstr ""
-"Zobrazit úplný seznam kompetencí, které tento přispěvatel sám vyhodnotil, "
-"včetně úrovní zkušeností a poznámek"
-
 #, python-format
 msgid ""
 "Your registration is provisional, and will be confirmed once the payment of "
@@ -14958,13 +14971,6 @@ msgid ""
 msgstr ""
 "Vyber, které prvky chceš zkopírovat a z které jiné akce. V dalším kroku "
 "vybereš jednotlivé prvky."
-
-msgid ""
-"View all members who have self-assessed this competence, along with their "
-"experience level and event history"
-msgstr ""
-"Zobrazit všechny členy, kteří tuto kompetenci sami ohodnotili, včetně jejich"
-" úrovně zkušeností a historie účasti na akcích"
 
 #, python-format
 msgid ""
@@ -15101,13 +15107,6 @@ msgid ""
 msgstr ""
 "Byl/a jsi pozván/a k účasti v roli <strong>%(role.name)s</strong> v rámci "
 "akce <strong>%(event)s</strong>."
-
-msgid ""
-"Browse all contributors across the organization and track which competences "
-"and events they are associated with"
-msgstr ""
-"Prohlédni si všechny spolupracovníky v rámci celé organizace a sleduj, s "
-"jakými kompetencemi a událostmi jsou spojeni."
 
 msgid ""
 "Enter all references of how you want your refund to be paid  (ex: IBAN and "
@@ -16130,13 +16129,6 @@ msgstr ""
 "používat, napiš ho sem; jinak nech toto pole prázdné."
 
 msgid ""
-"LarpManager has over 100 different features. There is one for every aspect "
-"of event organizing: signups, accounting, writing, and logistics."
-msgstr ""
-"LarpManager má více než 100 různých funkcí. Najdeš zde vše pro každý aspekt "
-"organizace akce: přihlášky, účetnictví, psaní i logistiku."
-
-msgid ""
 "Lets you define sections in the registration, signup request, matchmaker and"
 " debrief forms, grouping questions to make lengthy forms clearer"
 msgstr ""
@@ -16210,13 +16202,6 @@ msgid ""
 msgstr ""
 "Aktuálně používáš účet %(name)s. Pokud máš mít přístup, požádej organizátora"
 " o přidělení potřebné role, nebo se přihlas jiným účtem."
-
-msgid ""
-"Click on the roles you'd like to collaborate on, then enter your degree of "
-"experience, and finally indicate precisely your field of experience."
-msgstr ""
-"Klikni na role, na kterých chceš spolupracovat, poté zadej úroveň svých "
-"zkušeností a nakonec přesně uveď svou odbornost."
 
 msgid ""
 "If enabled, a new event added to the campaign receives the roles, with their"
@@ -16443,14 +16428,6 @@ msgstr ""
 "budou odstraněny a každý účastník dostane oznámení e-mailem"
 
 msgid ""
-"Below you will find all the features available; you can write a search "
-"keyword to filter them. Then click on 'Video', and you will see the video "
-"directly."
-msgstr ""
-"Níže najdeš všechny dostupné funkce; pro jejich filtrování můžeš zadat "
-"klíčové slovo. Poté klikni na 'Video' a zobrazí se ti přímo video."
-
-msgid ""
 "If selected, visible upcoming events with description and coordinates are "
 "published on LARP Radar, sharing the event data and the organization main "
 "email."
@@ -16503,6 +16480,15 @@ msgid ""
 msgstr ""
 "Pokud je zapnuto, nová událost přidaná do kampaně převezme vzhled (motiv, "
 "barvy, obrázky, písma a vlastní CSS) nejnovější události kampaně."
+
+msgid ""
+"Optional - For quantity questions, price of each unit (0 = no extra cost; a "
+"negative value is a discount for each unit, allowed only with a maximum "
+"quantity)"
+msgstr ""
+"Volitelné - U otázek na množství cena za jednotku (0 = bez příplatku; "
+"záporná hodnota je sleva za každou jednotku, povolená jen s maximálním "
+"množstvím)"
 
 msgid ""
 "If set, players send their signup request to the selected event instead of "
@@ -16572,6 +16558,15 @@ msgstr ""
 "Umožňuje zabezpečené streamování video/audio obsahu prostřednictvím "
 "jednorázových přístupových tokenů. Každý token lze použít pouze jednou a "
 "sleduje, kdo, kdy a odkud k obsahu přistupoval"
+
+msgid ""
+"Optional - For text questions, minimum number of characters; For multiple "
+"options, minimum number of options; For quantity questions, minimum quantity"
+" (0 = no minimum)"
+msgstr ""
+"Volitelné - U textových otázek minimální počet znaků; u více možností "
+"minimální počet možností; u otázek na množství minimální množství (0 = bez "
+"minima)"
 
 msgid ""
 "If enabled, lets you define reusable tags (e.g. love, rivalry) to apply to "
@@ -16679,6 +16674,15 @@ msgstr ""
 " stránce události."
 
 msgid ""
+"For quantity questions, price of each unit: the participant pays the "
+"quantity times this price (a negative value is a discount for each unit, "
+"allowed only with a maximum quantity)"
+msgstr ""
+"U otázek na množství cena za jednotku: účastník zaplatí množství krát tuto "
+"cenu (záporná hodnota je sleva za každou jednotku, povolená jen s maximálním"
+" množstvím)"
+
+msgid ""
 "Select a file with extension csv. The first column contains the amounts, the"
 " second the receipts. Get this data from the bank or an equivalent entity to"
 " verify the marked entries."
@@ -16704,6 +16708,15 @@ msgstr ""
 "Když stiskneš jeden ze speciálních referenčních symbolů, zobrazí se "
 "vyskakovací okno, které ti pomůže zjistit referenční číslo postavy; můžeš "
 "také vybrat referenční číslo a zobrazit jméno postavy."
+
+msgid ""
+"For text questions, minimum number of characters; For multiple options, "
+"minimum number of options; For quantity questions, minimum quantity (0 = no "
+"minimum, checked only when answered)"
+msgstr ""
+"U textových otázek minimální počet znaků; u více možností minimální počet "
+"možností; u otázek na množství minimální množství (0 = bez minima, "
+"kontroluje se jen při vyplnění)"
 
 msgid ""
 "If enabled, the fixed installments apply only to the ticket price; the "

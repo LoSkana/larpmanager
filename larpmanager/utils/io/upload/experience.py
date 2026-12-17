@@ -57,11 +57,13 @@ from larpmanager.utils.io.upload.relations import (
     _assign_factions,
     _assign_numeric,
     _assign_operation,
+    _assign_per_unit,
     _assign_prereq,
     _assign_requirements,
     _assign_system,
     _assign_type,
     _assign_visible_characters,
+    _per_unit_error,
     _resolve_exp_system,
 )
 
@@ -347,6 +349,8 @@ def _apply_rule_field(context: dict, rule: RuleExp, logs: list[str], field_name:
         rule.order = _to_int(field_value)
     elif field_name == "operation":
         _assign_operation(rule, logs, str(field_value))
+    elif field_name == "per_unit":
+        _assign_per_unit(context, rule, logs, _relation_value(field_value))
     else:
         setattr(rule, field_name, field_value)
 
@@ -369,13 +373,9 @@ def _rule_load(context: dict, csv_row: dict) -> str:
     abilities_value = None
 
     for field_name, field_value in csv_row.items():
-        if field_value is None or field_name == "number":
+        # Empty cells keep the current value, except relation columns (the quantity field) that are cleared
+        if _skip_row_field(field_name, field_value, ("number",)):
             continue
-        try:
-            if pd.isna(field_value):
-                continue
-        except (TypeError, ValueError):
-            pass
         if field_name == "abilities":
             abilities_value = str(field_value)
         else:
@@ -383,6 +383,10 @@ def _rule_load(context: dict, csv_row: dict) -> str:
 
     if was_created and not rule.field_id:
         return f"ERR - Cannot create rule '{number}': missing required 'field'"
+
+    per_unit_error = _per_unit_error(logs)
+    if per_unit_error:
+        return f"ERR - Cannot save rule '{number}': {per_unit_error.removeprefix('ERR - ')}"
 
     rule.save()
     save_log(context, RuleExp, rule, operation_type=LogOperationType.UPLOAD)
@@ -470,12 +474,14 @@ def _apply_criterion_field(
     if field_name not in _RELATION_COLUMNS and _is_blank(field_value):
         return
 
-    if field_name == "prerequisites":
-        _assign_prereq(context, criterion, logs, _relation_value(field_value))
-    elif field_name == "requirements":
-        _assign_requirements(context, criterion, logs, _relation_value(field_value))
-    elif field_name == "factions":
-        _assign_factions(context, criterion, logs, _relation_value(field_value))
+    relation_assigners = {
+        "prerequisites": _assign_prereq,
+        "requirements": _assign_requirements,
+        "factions": _assign_factions,
+        "per_unit": _assign_per_unit,
+    }
+    if field_name in relation_assigners:
+        relation_assigners[field_name](context, criterion, logs, _relation_value(field_value))
     elif field_name == "system":
         _assign_system(context, criterion, logs, str(field_value))
     elif field_name == "operation":
@@ -521,6 +527,12 @@ def _criterion_load(context: dict, csv_row: dict) -> str:
         if _skip_row_field(field_name, field_value, ("number",)):
             continue
         _apply_criterion_field(context, criterion, logs, field_name, field_value)
+
+    per_unit_error = _per_unit_error(logs)
+    if per_unit_error:
+        # Undo the criterion created for this row
+        transaction.set_rollback(True)
+        return f"ERR - Cannot save criterion '{number}': {per_unit_error.removeprefix('ERR - ')}"
 
     criterion.save()
     save_log(context, CriterionExp, criterion, operation_type=LogOperationType.UPLOAD)

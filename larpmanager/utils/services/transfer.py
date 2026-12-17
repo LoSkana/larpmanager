@@ -230,6 +230,7 @@ def _transfer_answers(source_reg: Registration, target_reg: Registration) -> lis
             BaseQuestionType.TEXT,
             BaseQuestionType.PARAGRAPH,
             BaseQuestionType.EDITOR,
+            BaseQuestionType.QUANTITY,
             RegistrationQuestionType.LIKERT,
             RegistrationQuestionType.RANKING,
         ],

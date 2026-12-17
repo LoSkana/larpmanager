@@ -898,9 +898,6 @@ msgstr "Κάμπινγκ"
 msgid "Casting"
 msgstr "Casting"
 
-msgid "Checked"
-msgstr "Ελεγμένες"
-
 msgctxt "payment status"
 msgid "Checked"
 msgstr "Ελέγχθηκε"
@@ -973,6 +970,9 @@ msgstr "Παράταξη"
 
 msgid "Feature"
 msgstr "Λειτουργία"
+
+msgid "Filters"
+msgstr "Φίλτρα"
 
 msgid "Gallery"
 msgstr "Γκαλερί"
@@ -1211,6 +1211,9 @@ msgstr "Γραφή"
 
 msgid "Zoom in"
 msgstr "Μεγέθυνση"
+
+msgid "options"
+msgstr "επιλογές"
 
 msgid "1 - OPEN"
 msgstr "1 - ΑΝΟΙΧΤΟ"
@@ -2112,6 +2115,9 @@ msgstr "Δεν υπάρχουν αποτελέσματα"
 msgid "Non active"
 msgstr "Μη ενεργό"
 
+msgid "Not chosen"
+msgstr "Δεν επιλέχθηκαν"
+
 msgid "Organizers"
 msgstr "Διοργανωτές"
 
@@ -2244,6 +2250,9 @@ msgstr "Όνομα token"
 msgid "Total paid"
 msgstr "Συνολικό πληρωμένο"
 
+msgid "Unit price"
+msgstr "Τιμή μονάδας"
+
 msgid "Usage date"
 msgstr "Ημερομηνία χρήσης"
 
@@ -2282,6 +2291,9 @@ msgstr "πάτησε εδώ"
 
 msgid "collection"
 msgstr "έρανος"
+
+msgid "customized"
+msgstr "προσαρμοσμένο"
 
 msgid "membership"
 msgstr "ιδιότητα μέλους"
@@ -2360,9 +2372,6 @@ msgstr "Έρανοι"
 
 msgid "Coming soon"
 msgstr "Σύντομα διαθέσιμο"
-
-msgid "Competences"
-msgstr "Ικανότητες"
 
 msgid "Connections"
 msgstr "Συνδέσεις"
@@ -2474,6 +2483,9 @@ msgstr "Συμμετέχων"
 
 msgid "Past events"
 msgstr "Προηγούμενες εκδηλώσεις"
+
+msgid "Per unit of"
+msgstr "Ανά μονάδα του"
 
 msgid "Pickup date"
 msgstr "Ημερομηνία παραλαβής"
@@ -2977,6 +2989,9 @@ msgstr "Προθεσμία σε ημέρες"
 msgid "Deadline date"
 msgstr "Ημερομηνία προθεσμίας"
 
+msgid "Didn't choose"
+msgstr "Δεν επέλεξαν"
+
 msgid "Document type"
 msgstr "Τύπος εγγράφου"
 
@@ -3078,9 +3093,6 @@ msgstr "Χωρίς εγγραφή"
 
 msgid "Not specified"
 msgstr "Δεν έχει οριστεί"
-
-msgid "Number events"
-msgstr "Αριθμός εκδηλώσεων"
 
 msgid "Options price"
 msgstr "Τιμή επιλογών"
@@ -3366,6 +3378,9 @@ msgstr "Ανάκληση ιδιότητας μέλους"
 
 msgid "Membership fee"
 msgstr "Συνδρομή μέλους"
+
+msgid "Minimum length"
+msgstr "Ελάχιστο μήκος"
 
 msgid "Multiplication"
 msgstr "Πολλαπλασιασμός"
@@ -3681,6 +3696,9 @@ msgstr "Ημερομηνία εγγραφής μέλους"
 msgid "Membership fees"
 msgstr "Συνδρομές μελών"
 
+msgid "Minimum options"
+msgstr "Ελάχιστες επιλογές"
+
 msgid "Multi-line text"
 msgstr "Κείμενο πολλών γραμμών"
 
@@ -3840,6 +3858,10 @@ msgstr "Οι χαρακτήρες σου"
 msgid "membership fees"
 msgstr "συνδρομές μέλους"
 
+#, python-format
+msgid "minimum %(min)s"
+msgstr "ελάχιστο %(min)s"
+
 msgid "printable sheet"
 msgstr "εκτυπώσιμο φύλλο"
 
@@ -3970,11 +3992,17 @@ msgstr "Letter οριζόντιο"
 msgid "Lite Mode active"
 msgstr "Η απλή λειτουργία είναι ενεργή"
 
+msgid "Maximum quantity"
+msgstr "Μέγιστη ποσότητα"
+
 msgid "Maximum reserves"
 msgstr "Μέγιστος αριθμός αναπληρωματικών"
 
 msgid "Member approved!"
 msgstr "Το μέλος εγκρίθηκε!"
+
+msgid "Minimum quantity"
+msgstr "Ελάχιστη ποσότητα"
 
 msgid "Missing question"
 msgstr "Λείπει ερώτηση"
@@ -4516,12 +4544,6 @@ msgstr "Πορτρέτο χαρακτήρα"
 msgid "Check availability"
 msgstr "Έλεγχος διαθεσιμότητας"
 
-msgid "Competences events"
-msgstr "Ικανότητες εκδηλώσεων"
-
-msgid "Competences member"
-msgstr "Ικανότητες μέλους"
-
 msgid "Create a new guild"
 msgstr "Δημιούργησε νέα συντεχνία"
 
@@ -4718,6 +4740,10 @@ msgstr "Οι Οργανισμοί σου"
 msgid "Your date of birth"
 msgstr "Η ημερομηνία γέννησής σου"
 
+#, python-format
+msgid "minimum %(number)d"
+msgstr "ελάχιστο %(number)d"
+
 msgid "this is important!"
 msgstr "αυτό είναι σημαντικό!"
 
@@ -4784,9 +4810,6 @@ msgstr "Το περιεχόμενο δεν είναι διαθέσιμο"
 msgid "Discounts available"
 msgstr "Διαθέσιμες εκπτώσεις"
 
-msgid "Elements NOT chosen"
-msgstr "Στοιχεία που ΔΕΝ επιλέχθηκαν"
-
 msgid "Email notifications"
 msgstr "Ειδοποιήσεις email"
 
@@ -4810,9 +4833,6 @@ msgstr "Ιστορικό προτιμήσεων"
 
 msgid "How it is organized"
 msgstr "Πώς είναι οργανωμένο"
-
-msgid "I am not interested"
-msgstr "Δεν ενδιαφέρομαι"
 
 msgid "Maximum preferences"
 msgstr "Μέγιστες προτιμήσεις"
@@ -6144,9 +6164,6 @@ msgstr "Η συλλογή χρημάτων αυξάνεται!"
 msgid "The exclusive group's name"
 msgstr "Το όνομα της αποκλειστικής ομάδας"
 
-msgid "The name of the competence"
-msgstr "Το όνομα της ικανότητας"
-
 msgid "Total remaining to be paid"
 msgstr "Συνολικό υπόλοιπο προς πληρωμή"
 
@@ -6578,6 +6595,10 @@ msgstr "Τώρα μπορείς να δημιουργήσεις χαρακτήρ
 msgid "Your last name or family name"
 msgstr "Το επώνυμό σου ή οικογενειακό όνομα"
 
+#, python-format
+msgid "%(price)s%(currency)s per unit"
+msgstr "%(price)s%(currency)s ανά μονάδα"
+
 msgid "(Optional) Cost of the ability"
 msgstr "(Προαιρετικό) Κόστος της ικανότητας"
 
@@ -6618,9 +6639,6 @@ msgstr "Διάρκεια σε δευτερόλεπτα (προαιρετικό)"
 #, python-format
 msgid "Duration: %(duration)s seconds"
 msgstr "Διάρκεια: %(duration)s δευτερόλεπτα"
-
-msgid "Enter your level of experience"
-msgstr "Εισήγαγε το επίπεδο εμπειρίας σου"
 
 msgid "Event published on LARP Radar:"
 msgstr "Η εκδήλωση δημοσιεύτηκε στο LARP Radar:"
@@ -6764,6 +6782,10 @@ msgstr "Επιλογή διαθέσιμη, κάνε κλικ για κλείδω
 
 msgid "Discover the guilds of the game"
 msgstr "Ανακάλυψε τις συντεχνίες του παιχνιδιού"
+
+#, python-format
+msgid "Enter at least %(number)d, or 0"
+msgstr "Βάλε τουλάχιστον %(number)d ή 0"
 
 msgid "Manage all plots for this event"
 msgstr "Διαχειρίσου όλες τις πλοκές για αυτή την εκδήλωση"
@@ -7184,6 +7206,10 @@ msgstr "Έλεγχος προσωπικών δεδομένων συμμετεχ�
 msgid "Search by player or character name"
 msgstr "Αναζήτηση με όνομα παίκτη ή χαρακτήρα"
 
+#, python-format
+msgid "Select at least %(number)d options"
+msgstr "Επίλεξε τουλάχιστον %(number)d επιλογές"
+
 msgid "Set the registration external link"
 msgstr "Όρισε τον εξωτερικό σύνδεσμο εγγραφής"
 
@@ -7378,6 +7404,10 @@ msgstr "Εμφάνιση όλων των δεδομένων χρηστών γι�
 
 msgid "Elements to avoid in the assignment:"
 msgstr "Στοιχεία που πρέπει να αποφευχθούν στην ανάθεση:"
+
+#, python-format
+msgid "Enter at least %(number)d characters"
+msgstr "Γράψε τουλάχιστον %(number)d χαρακτήρες"
 
 msgid "Error processing payment, contact us"
 msgstr "Σφάλμα επεξεργασίας πληρωμής, επικοινώνησε μαζί μας"
@@ -7696,9 +7726,6 @@ msgstr " Βιάσου: απομένουν μόνο %(num)d εισιτήρια."
 msgid "<b>%(number)s</b> characters to approve"
 msgstr "<b>%(number)s</b> χαρακτήρες προς έγκριση"
 
-msgid "A description of the abilities involved"
-msgstr "Περιγραφή των ικανοτήτων που περιλαμβάνονται"
-
 msgid "Activation failed. Mail us the details."
 msgstr "Η ενεργοποίηση απέτυχε. Στείλε μας email με τις λεπτομέρειες."
 
@@ -7761,9 +7788,6 @@ msgstr "Διαχειρίζεται έσοδα εκδηλώσεων ή του ο�
 #, python-format
 msgid "Membership fee of %(user)s for %(year)s"
 msgstr "Συνδρομή μέλους του/της %(user)s για το %(year)s"
-
-msgid "No events with staff competences found."
-msgstr "Δεν βρέθηκαν εκδηλώσεις με ικανότητες προσωπικού."
 
 msgid "No relationships have been defined yet."
 msgstr "Δεν έχουν οριστεί ακόμη σχέσεις."
@@ -7851,9 +7875,6 @@ msgstr "Κάνε κλικ ή σύρε τη φωτογραφία εδώ (μέγι
 
 msgid "Current financial balance for this event"
 msgstr "Τρέχον οικονομικό υπόλοιπο για αυτή την εκδήλωση"
-
-msgid "Enter precisely your field of experience"
-msgstr "Δήλωσε με ακρίβεια τον τομέα εμπειρίας σου"
 
 msgid "From participants who filled the debrief"
 msgstr "Από συμμετέχοντες που συμπλήρωσαν τον απολογισμό"
@@ -8135,9 +8156,6 @@ msgstr "Λήφθηκε πληρωμή συνδρομής μέλους - %(year)s
 
 msgid "Name as will appear on the receipt header."
 msgstr "Όνομα όπως θα εμφανίζεται στην κεφαλίδα της απόδειξης."
-
-msgid "Participants that DID NOT send preferences"
-msgstr "Συμμετέχοντες που ΔΕΝ έστειλαν προτιμήσεις"
 
 msgid "Preview reset. Using organization version."
 msgstr ""
@@ -8657,6 +8675,9 @@ msgstr "Σύνολο πληρωμών που ελήφθησαν με μέσα π
 msgid "The character field of computed type to update"
 msgstr "Το πεδίο χαρακτήρα υπολογιζόμενου τύπου προς ενημέρωση"
 
+msgid "The minimum cannot be greater than the maximum"
+msgstr "Το ελάχιστο δεν μπορεί να είναι μεγαλύτερο από το μέγιστο"
+
 msgid "The user has been assigned the specified role."
 msgstr "Ο χρήστης έχει λάβει τον συγκεκριμένο ρόλο."
 
@@ -8815,6 +8836,9 @@ msgstr "Πρέπει να πληρώσεις %(amount)s%(currency)s άμεσα"
 msgid "Your preferences have been saved in the system:"
 msgstr "Οι προτιμήσεις σου αποθηκεύτηκαν στο σύστημα:"
 
+msgid "participants who did not send their preferences"
+msgstr "συμμετέχοντες που δεν έστειλαν τις προτιμήσεις τους"
+
 msgid "Access the pages to manage each different aspect"
 msgstr "Πρόσβαση στις σελίδες για τη διαχείριση κάθε διαφορετικής πτυχής"
 
@@ -8833,9 +8857,6 @@ msgstr "Οι εκπτώσεις ισχύουν μόνο για νέες εγγρ
 
 msgid "Edit the casting preferences of this participant"
 msgstr "Επεξεργάσου τις προτιμήσεις casting αυτού του συμμετέχοντα"
-
-msgid "I'm interested, but I don't have much experience"
-msgstr "Με ενδιαφέρει, αλλά δεν έχω μεγάλη εμπειρία"
 
 msgid "Inactive characters can't be assigned to players"
 msgstr "Οι ανενεργοί χαρακτήρες δεν μπορούν να ανατεθούν σε παίκτες"
@@ -8894,6 +8915,9 @@ msgstr "Έχεις ήδη ολοκληρώσει αυτή την ενότητα 
 msgid "You have already paid this year's membership fee"
 msgstr "Έχεις ήδη πληρώσει τη φετινή συνδρομή μέλους"
 
+msgid "elements no participant put in their preferences"
+msgstr "στοιχεία που κανένας συμμετέχων δεν έβαλε στις προτιμήσεις του"
+
 msgid "use a subtle pattern or texture for best results"
 msgstr "χρησιμοποίησε ένα διακριτικό μοτίβο ή υφή για καλύτερα αποτελέσματα"
 
@@ -8941,6 +8965,9 @@ msgstr "Κύρια εικόνα που εμφανίζεται στην αρχι�
 
 msgid "Full event description with all important details"
 msgstr "Πλήρης περιγραφή της εκδήλωσης με όλες τις σημαντικές λεπτομέρειες"
+
+msgid "Highest number that can be entered (0 = no limit)"
+msgstr "Ο μεγαλύτερος αριθμός που μπορεί να καταχωριστεί (0 = χωρίς όριο)"
 
 msgid "If selected, the tagline is shown for each event."
 msgstr "Αν επιλεγεί, εμφανίζεται το σλόγκαν για κάθε εκδήλωση."
@@ -9043,9 +9070,6 @@ msgstr "Συμπλήρωσε αυτό το πεδίο αν έχεις ανάγκ
 msgid "I authorize sharing my data with this organization"
 msgstr "Εξουσιοδοτώ την κοινοποίηση των δεδομένων μου με αυτόν τον οργανισμό"
 
-msgid "I do it regularly and have considerable experience"
-msgstr "Το κάνω τακτικά και έχω σημαντική εμπειρία"
-
 msgid "If selected, add a field to track item quantities."
 msgstr ""
 "Αν επιλεγεί, προσθέτει πεδίο για την παρακολούθηση ποσοτήτων αντικειμένων."
@@ -9074,9 +9098,6 @@ msgstr ""
 
 msgid "Minimum age of members (leave empty for no limit)."
 msgstr "Ελάχιστη ηλικία μελών (άφησέ το κενό για κανένα όριο)."
-
-msgid "No members have self-assessed this competence yet."
-msgstr "Κανένα μέλος δεν έχει αυτοαξιολογήσει ακόμη αυτή την ικανότητα."
 
 #, python-format
 msgid "Pay %(amount)s%(currency)s within %(counter)s days"
@@ -9476,9 +9497,6 @@ msgstr "Θέλεις να επιτρέπεις στους χρήστες να κ
 
 msgid "Give a registration to this event as a gift to a friend"
 msgstr "Κάνε δώρο σε έναν φίλο μια εγγραφή για αυτή την εκδήλωση"
-
-msgid "I've done it a few times and have some basic experience"
-msgstr "Το έχω κάνει λίγες φορές και έχω κάποια βασική εμπειρία"
 
 msgid "If enabled, the system will send reminders on holidays."
 msgstr "Αν ενεργοποιηθεί, το σύστημα θα στέλνει υπενθυμίσεις τις αργίες."
@@ -9900,9 +9918,6 @@ msgstr "Μέγιστη τιμή της κλίμακας, ξεκινώντας α
 msgid "Name: %(name)s, slug: %(slug)s, creator: %(user)s %(email)s"
 msgstr "Όνομα: %(name)s, slug: %(slug)s, δημιουργός: %(user)s %(email)s"
 
-msgid "No contributors with competences found in the organization."
-msgstr "Δεν βρέθηκαν συνεισφέροντες με ικανότητες στην οργάνωση."
-
 msgid "Probability of showing the special page (out of thousands)."
 msgstr "Πιθανότητα εμφάνισης της ειδικής σελίδας (στις χίλιες)."
 
@@ -9915,9 +9930,6 @@ msgstr ""
 
 msgid "There are no open questions from participants at this time."
 msgstr "Δεν υπάρχουν ανοιχτές ερωτήσεις από συμμετέχοντες αυτή τη στιγμή."
-
-msgid "This contributor has not self-assessed any competences yet."
-msgstr "Αυτός ο συνεισφέρων δεν έχει αυτοαξιολογήσει ακόμη καμία ικανότητα."
 
 msgid "This step is required to process and register your payment."
 msgstr ""
@@ -10150,9 +10162,6 @@ msgid "Next payment: %(quota)s%(currency)s, overdue by %(days)s days"
 msgstr ""
 "Επόμενη πληρωμή: %(quota)s%(currency)s, έχει καθυστερήσει κατά %(days)s "
 "ημέρες"
-
-msgid "No competences have been defined yet. Add one to get started."
-msgstr "Δεν έχουν οριστεί ακόμη ικανότητες. Πρόσθεσε μία για να ξεκινήσεις."
 
 msgid "No pending questions have been answered in the last 3 months."
 msgstr "Δεν έχουν απαντηθεί εκκρεμείς ερωτήσεις τους τελευταίους 3 μήνες."
@@ -11583,6 +11592,12 @@ msgstr ""
 "των τελών εγγραφής στην εκδήλωση"
 
 msgid ""
+"Minimum number of characters, checked only when answered (0 = no minimum)"
+msgstr ""
+"Ελάχιστος αριθμός χαρακτήρων, ελέγχεται μόνο όταν υπάρχει απάντηση (0 = "
+"χωρίς ελάχιστο)"
+
+msgid ""
 "No badges have been created yet. Use the button above to add a new badge."
 msgstr ""
 "Δεν έχουν δημιουργηθεί ακόμη Badges. Χρησιμοποίησε το παραπάνω κουμπί για να"
@@ -11593,12 +11608,6 @@ msgid ""
 msgstr ""
 "Σημείωση: Ο ειδικός κωδικός δημιουργείται ξανά κάθε φορά που αλλάζεις τη "
 "δωροκάρτα"
-
-msgid ""
-"On this page you can mark your specialties to collaborate on our  events."
-msgstr ""
-"Σε αυτή τη σελίδα μπορείς να δηλώσεις τις ειδικότητές σου για να "
-"συνεργαστείς στις εκδηλώσεις μας."
 
 msgid ""
 "Personal interface version preference, overrides the organization setting"
@@ -11919,12 +11928,6 @@ msgid ""
 msgstr ""
 "Ένας τρόπος πληρωμής για τους συμμετέχοντες, όπως τραπεζικό έμβασμα ή online"
 " πύλη πληρωμών."
-
-msgid ""
-"Browse each event's staff members and the competences they bring to the team"
-msgstr ""
-"Περιηγήσου στα μέλη προσωπικού κάθε εκδήλωσης και στις ικανότητες που "
-"φέρνουν στην ομάδα"
 
 msgid ""
 "Content of mail notifying participants of their character in approved status"
@@ -12335,6 +12338,13 @@ msgstr ""
 "εκδηλώσεων."
 
 msgid ""
+"Lowest number that can be entered, checked only when answered (0 = no "
+"minimum)"
+msgstr ""
+"Ο μικρότερος αριθμός που μπορεί να καταχωριστεί, ελέγχεται μόνο όταν υπάρχει"
+" απάντηση (0 = χωρίς ελάχιστο)"
+
+msgid ""
 "Manage speed-larp scenes, their stations, prompt text, and assigned "
 "characters"
 msgstr ""
@@ -12622,6 +12632,13 @@ msgid ""
 msgstr ""
 "Διαχειρίσου τις ερωτήσεις που απαντούν οι συμμετέχοντες μετά την εκδήλωση, "
 "για να δώσουν τα σχόλιά τους"
+
+msgid ""
+"Minimum number of options to select, checked only when answered (0 = no "
+"minimum)"
+msgstr ""
+"Ελάχιστος αριθμός επιλογών προς επιλογή, ελέγχεται μόνο όταν υπάρχει "
+"απάντηση (0 = χωρίς ελάχιστο)"
 
 msgid ""
 "No albums created yet. Add an album to organize and share photos for this "
@@ -12969,6 +12986,13 @@ msgstr ""
 " τον σύνδεσμο από ένα πρόσφατο email."
 
 msgid ""
+"A negative unit price (discount) requires a maximum quantity, to limit the "
+"discount"
+msgstr ""
+"Μια αρνητική τιμή μονάδας (έκπτωση) απαιτεί μέγιστη ποσότητα, για να "
+"περιοριστεί η έκπτωση"
+
+msgid ""
 "Acquiring it with its prerequisites would exceed the maximum of an exclusive"
 " group."
 msgstr ""
@@ -13051,13 +13075,6 @@ msgid ""
 msgstr ""
 "Μόλις επιβεβαιωθεί η μεταφορά, υπέβαλε την παρακάτω φόρμα για να μας "
 "ειδοποιήσεις για την πληρωμή σου."
-
-msgid ""
-"Review the full breakdown of competences covered by each contributor for "
-"this event"
-msgstr ""
-"Δες την πλήρη ανάλυση των ικανοτήτων που καλύπτει κάθε συνεισφέρων για αυτή "
-"την εκδήλωση"
 
 msgid ""
 "The ticket cost will be divided equally among the indicated number of "
@@ -14387,13 +14404,6 @@ msgstr ""
 " email."
 
 msgid ""
-"Manage the organization's competencies, defining skill areas that "
-"contributors can self-assess."
-msgstr ""
-"Διαχειρίσου τις δεξιότητες του οργανισμού, ορίζοντας τομείς δεξιοτήτων που "
-"οι συνεργάτες μπορούν να αυτοαξιολογήσουν."
-
-msgid ""
 "No events with LarpManager costs found. Costs will appear here once events "
 "are created and run."
 msgstr ""
@@ -14761,6 +14771,13 @@ msgid ""
 msgstr ""
 "Σημείωσε ότι οι υπάρχουσες αποκλειστικές ομάδες με το ίδιο όνομα θα "
 "αντικατασταθούν από τα δεδομένα που ανεβάζεις."
+
+msgid ""
+"Optional - Character field of quantity type: the amount is applied once for "
+"each unit entered in it"
+msgstr ""
+"Προαιρετικό - Πεδίο χαρακτήρα τύπου ποσότητας: το ποσό εφαρμόζεται μία φορά "
+"για κάθε μονάδα που καταχωρίζεται σε αυτό"
 
 msgid ""
 "The member must have already confirmed their consent to share personal data "
@@ -15215,6 +15232,13 @@ msgstr ""
 " ούτε συλλέγει ποτέ χρήματα για λογαριασμό σου."
 
 msgid ""
+"(Optional) Name of a character field of quantity type: the amount counts "
+"once for each unit entered in it"
+msgstr ""
+"(Προαιρετικό) Όνομα πεδίου χαρακτήρα τύπου ποσότητας: το ποσό μετράει μία "
+"φορά για κάθε μονάδα που καταχωρίζεται σε αυτό"
+
+msgid ""
 "Adds 'Patron' and 'Reduced' ticket types. Each Patron ticket purchased makes"
 " one Reduced ticket available"
 msgstr ""
@@ -15399,13 +15423,6 @@ msgstr ""
 "Έλεγξε τους χρήστες που μοιράστηκαν τα δεδομένα τους με τον οργανισμό: το "
 "προφίλ τους, τις εγγραφές και τη λογιστική τους."
 
-msgid ""
-"View the full list of competences self-assessed by this contributor, "
-"including experience levels and notes"
-msgstr ""
-"Δες την πλήρη λίστα ικανοτήτων που έχει αυτοαξιολογήσει αυτός ο συνεισφέρων,"
-" μαζί με επίπεδα εμπειρίας και σημειώσεις"
-
 #, python-format
 msgid ""
 "Your registration is provisional, and will be confirmed once the payment of "
@@ -15541,13 +15558,6 @@ msgid ""
 msgstr ""
 "Επίλεξε ποια στοιχεία θα αντιγράψεις και από ποια άλλη εκδήλωση. Στο επόμενο"
 " βήμα θα επιλέξεις τα επιμέρους στοιχεία."
-
-msgid ""
-"View all members who have self-assessed this competence, along with their "
-"experience level and event history"
-msgstr ""
-"Δες όλα τα μέλη που έχουν αυτοαξιολογήσει αυτή την ικανότητα, μαζί με το "
-"επίπεδο εμπειρίας και το ιστορικό εκδηλώσεών τους"
 
 #, python-format
 msgid ""
@@ -15685,13 +15695,6 @@ msgid ""
 msgstr ""
 "Έχεις προσκληθεί να συμμετάσχεις στον ρόλο <strong>%(role.name)s</strong> "
 "στο event <strong>%(event)s</strong>."
-
-msgid ""
-"Browse all contributors across the organization and track which competences "
-"and events they are associated with"
-msgstr ""
-"Περιηγήσου σε όλους τους συνεισφέροντες της οργάνωσης και παρακολούθησε με "
-"ποιες ικανότητες και εκδηλώσεις συνδέονται"
 
 msgid ""
 "Enter all references of how you want your refund to be paid  (ex: IBAN and "
@@ -16770,14 +16773,6 @@ msgstr ""
 "κενό."
 
 msgid ""
-"LarpManager has over 100 different features. There is one for every aspect "
-"of event organizing: signups, accounting, writing, and logistics."
-msgstr ""
-"Το LarpManager έχει πάνω από 100 διαφορετικές λειτουργίες. Υπάρχει μία για "
-"κάθε πτυχή της διοργάνωσης event: εγγραφές, λογιστική, συγγραφή και "
-"logistics."
-
-msgid ""
 "Lets you define sections in the registration, signup request, matchmaker and"
 " debrief forms, grouping questions to make lengthy forms clearer"
 msgstr ""
@@ -16856,14 +16851,6 @@ msgstr ""
 "Έχεις συνδεθεί ως %(name)s. Αν πιστεύεις ότι πρέπει να έχεις πρόσβαση, ζήτα "
 "από έναν διοργανωτή να σου δώσει τον απαιτούμενο ρόλο ή συνδέσου με άλλο "
 "λογαριασμό."
-
-msgid ""
-"Click on the roles you'd like to collaborate on, then enter your degree of "
-"experience, and finally indicate precisely your field of experience."
-msgstr ""
-"Πάτησε στους ρόλους στους οποίους θα ήθελες να συνεργαστείς, έπειτα εισήγαγε"
-" το επίπεδο εμπειρίας σου και τέλος δήλωσε με ακρίβεια τον τομέα εμπειρίας "
-"σου."
 
 msgid ""
 "If enabled, a new event added to the campaign receives the roles, with their"
@@ -17107,15 +17094,6 @@ msgstr ""
 "μέσω email"
 
 msgid ""
-"Below you will find all the features available; you can write a search "
-"keyword to filter them. Then click on 'Video', and you will see the video "
-"directly."
-msgstr ""
-"Παρακάτω θα βρεις όλες τις διαθέσιμες λειτουργίες· μπορείς να γράψεις μια "
-"λέξη-κλειδί αναζήτησης για να τις φιλτράρεις. Έπειτα κάνε κλικ στο «Video» "
-"και θα δεις απευθείας το βίντεο."
-
-msgid ""
 "If selected, visible upcoming events with description and coordinates are "
 "published on LARP Radar, sharing the event data and the organization main "
 "email."
@@ -17170,6 +17148,15 @@ msgstr ""
 "Αν είναι ενεργό, ένα νέο event που προστίθεται στην καμπάνια παίρνει την "
 "εμφάνιση (θέμα, χρώματα, εικόνες, γραμματοσειρές και προσαρμοσμένο CSS) του "
 "πιο πρόσφατου event της καμπάνιας."
+
+msgid ""
+"Optional - For quantity questions, price of each unit (0 = no extra cost; a "
+"negative value is a discount for each unit, allowed only with a maximum "
+"quantity)"
+msgstr ""
+"Προαιρετικό - Για ερωτήσεις ποσότητας, τιμή κάθε μονάδας (0 = χωρίς επιπλέον"
+" κόστος· μια αρνητική τιμή είναι έκπτωση για κάθε μονάδα και επιτρέπεται "
+"μόνο με μέγιστη ποσότητα)"
 
 msgid ""
 "If set, players send their signup request to the selected event instead of "
@@ -17242,6 +17229,15 @@ msgstr ""
 "Ενεργοποιεί ασφαλές streaming περιεχομένου βίντεο/ήχου μέσω tokens μίας "
 "χρήσης. Κάθε token μπορεί να χρησιμοποιηθεί μόνο μία φορά και καταγράφει "
 "ποιος απέκτησε πρόσβαση στο περιεχόμενο, πότε και από πού"
+
+msgid ""
+"Optional - For text questions, minimum number of characters; For multiple "
+"options, minimum number of options; For quantity questions, minimum quantity"
+" (0 = no minimum)"
+msgstr ""
+"Προαιρετικό - Για ερωτήσεις κειμένου, ελάχιστος αριθμός χαρακτήρων· για "
+"πολλαπλές επιλογές, ελάχιστος αριθμός επιλογών· για ερωτήσεις ποσότητας, "
+"ελάχιστη ποσότητα (0 = χωρίς ελάχιστο)"
 
 msgid ""
 "If enabled, lets you define reusable tags (e.g. love, rivalry) to apply to "
@@ -17356,6 +17352,15 @@ msgstr ""
 "event."
 
 msgid ""
+"For quantity questions, price of each unit: the participant pays the "
+"quantity times this price (a negative value is a discount for each unit, "
+"allowed only with a maximum quantity)"
+msgstr ""
+"Για ερωτήσεις ποσότητας, τιμή κάθε μονάδας: ο συμμετέχων πληρώνει την "
+"ποσότητα επί αυτή την τιμή (μια αρνητική τιμή είναι έκπτωση για κάθε μονάδα "
+"και επιτρέπεται μόνο με μέγιστη ποσότητα)"
+
+msgid ""
 "Select a file with extension csv. The first column contains the amounts, the"
 " second the receipts. Get this data from the bank or an equivalent entity to"
 " verify the marked entries."
@@ -17381,6 +17386,15 @@ msgstr ""
 "Όταν πατήσεις ένα από τα ειδικά σύμβολα αναφοράς, ένα αναδυόμενο παράθυρο θα"
 " σε βοηθήσει να βρεις τον αριθμό αναφοράς ενός χαρακτήρα· μπορείς επίσης να "
 "επιλέξεις έναν αριθμό αναφοράς για να δεις το όνομα του χαρακτήρα."
+
+msgid ""
+"For text questions, minimum number of characters; For multiple options, "
+"minimum number of options; For quantity questions, minimum quantity (0 = no "
+"minimum, checked only when answered)"
+msgstr ""
+"Για ερωτήσεις κειμένου, ελάχιστος αριθμός χαρακτήρων· για πολλαπλές "
+"επιλογές, ελάχιστος αριθμός επιλογών· για ερωτήσεις ποσότητας, ελάχιστη "
+"ποσότητα (0 = χωρίς ελάχιστο, ελέγχεται μόνο όταν υπάρχει απάντηση)"
 
 msgid ""
 "If enabled, the fixed installments apply only to the ticket price; the "

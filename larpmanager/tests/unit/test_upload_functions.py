@@ -20,10 +20,13 @@
 
 """Tests for upload utility functions"""
 
+from decimal import Decimal
+
 import pytest
 from django.db import DataError, transaction
 
 from larpmanager.models.form import (
+    BaseQuestionType,
     RegistrationOption,
     RegistrationQuestion,
     RegistrationQuestionType,
@@ -217,6 +220,42 @@ class TestUploadFunctions(BaseTestCase):
         row = {"name": "Free donation", "typ": "pay_what_you_want", "status": "optional"}
         self.assertIn("Updated", _questions_load(context, row, is_registration=True))
         self.assertEqual(RegistrationQuestion.objects.filter(event=event, typ=RegistrationQuestionType.PWYW).count(), 1)
+
+    def test_questions_load_quantity_with_unit_price(self) -> None:
+        """Test that quantity questions are imported with their maximum and unit price."""
+        event = self.create_event(name="Quantity Event", slug="quantity")
+        context = {"event": event}
+
+        row = {"name": "Breakfast", "typ": "quantity", "status": "optional", "max_length": "4", "price": "8,50"}
+        self.assertIn("Created", _questions_load(context, row, is_registration=True))
+
+        question = RegistrationQuestion.objects.get(event=event, name="Breakfast")
+        self.assertEqual(question.typ, BaseQuestionType.QUANTITY)
+        self.assertEqual(question.max_length, 4)
+        self.assertEqual(question.price, Decimal("8.50"))
+
+        row = {"name": "Helper days", "typ": "quantity", "status": "optional", "max_length": "0", "price": "-5"}
+        self.assertIn("ERR", _questions_load(context, row, is_registration=True))
+        row["max_length"] = "3"
+        self.assertIn("Created", _questions_load(context, row, is_registration=True))
+        self.assertEqual(RegistrationQuestion.objects.get(event=event, name="Helper days").price, Decimal(-5))
+
+        row = {"name": "Convention days", "typ": "quantity", "status": "optional", "applicable": "character"}
+        self.assertIn("OK", _questions_load(context, row, is_registration=False))
+        self.assertTrue(
+            WritingQuestion.objects.filter(event=event, name="Convention days", typ=BaseQuestionType.QUANTITY).exists()
+        )
+
+    def test_questions_load_rejects_invalid_unit_price(self) -> None:
+        """Test that a non numeric or too large unit price is reported without leaving a stray question behind."""
+        event = self.create_event(name="Bad Price Event", slug="badprice")
+        context = {"event": event}
+
+        for price in ("abc", "123456789"):
+            row = {"name": "Lunch", "typ": "quantity", "status": "optional", "max_length": "4", "price": price}
+            result = _questions_load(context, row, is_registration=True)
+            self.assertIn("ERR - invalid value", result)
+            self.assertFalse(RegistrationQuestion.objects.filter(event=event, name="Lunch").exists())
 
     def test_questions_load_rejects_unknown_registration_type(self) -> None:
         """Test that an unknown type is rejected without leaving a stray question behind."""

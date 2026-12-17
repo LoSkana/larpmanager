@@ -86,6 +86,10 @@ window.addEventListener('DOMContentLoaded', function() {
             label: '{% filter escapejs %}{% trans "Scale" %}{% endfilter %}',
             help: '{% filter escapejs %}{% trans "Maximum value of the scale, starting from 1 (0 = default 5)" %}{% endfilter %}'
         },
+        "n": {
+            label: '{% filter escapejs %}{% trans "Maximum quantity" %}{% endfilter %}',
+            help: '{% filter escapejs %}{% trans "Highest number that can be entered (0 = no limit)" %}{% endfilter %}'
+        },
         "r": {
             label: '{% filter escapejs %}{% trans "Options to rank" %}{% endfilter %}',
             help: '{% filter escapejs %}{% trans "Number of options to put in order of preference (0 = all)" %}{% endfilter %}'
@@ -104,6 +108,28 @@ window.addEventListener('DOMContentLoaded', function() {
         const meaning = maxLengthMeanings[selectedValue] || maxLengthText;
         $('#lbl_id_max_length').text(meaning.label);
         $('#id_max_length_tr .helptext').first().text(meaning.help);
+    }
+
+    // Label and help text of the min length field, by question type
+    const minLengthMeanings = {
+        "m": {
+            label: '{% filter escapejs %}{% trans "Minimum options" %}{% endfilter %}',
+            help: '{% filter escapejs %}{% trans "Minimum number of options to select, checked only when answered (0 = no minimum)" %}{% endfilter %}'
+        },
+        "n": {
+            label: '{% filter escapejs %}{% trans "Minimum quantity" %}{% endfilter %}',
+            help: '{% filter escapejs %}{% trans "Lowest number that can be entered, checked only when answered (0 = no minimum)" %}{% endfilter %}'
+        }
+    };
+    const minLengthText = {
+        label: '{% filter escapejs %}{% trans "Minimum length" %}{% endfilter %}',
+        help: '{% filter escapejs %}{% trans "Minimum number of characters, checked only when answered (0 = no minimum)" %}{% endfilter %}'
+    };
+
+    function updateMinLengthMeaning(selectedValue) {
+        const meaning = minLengthMeanings[selectedValue] || minLengthText;
+        $('#lbl_id_min_length').text(meaning.label);
+        $('#id_min_length_tr .helptext').first().text(meaning.help);
     }
 
     // Toggle visibility of form fields based on question type
@@ -126,12 +152,20 @@ window.addEventListener('DOMContentLoaded', function() {
         }
 
         // Max length field visibility, with label and help text matching its meaning for the type
-        const maxLengtheable = ["m", "t", "p", "e", "l", "r", "name", "teaser", "text", "title", "additional_tickets"];
+        const maxLengtheable = ["m", "t", "p", "e", "n", "l", "r", "name", "teaser", "text", "title", "additional_tickets"];
         $('#id_max_length_tr').toggle(maxLengtheable.includes(selectedValue));
         updateMaxLengthMeaning(selectedValue);
 
+        // Min length field visibility, for the types that accept a minimum
+        const minLengtheable = ["m", "t", "p", "e", "n", "name", "teaser", "text"];
+        $('#id_min_length_tr').toggle(minLengtheable.includes(selectedValue));
+        updateMinLengthMeaning(selectedValue);
+
+        // Unit price only for quantity questions
+        $('#id_price_tr').toggle(selectedValue === "n");
+
         // Printable and visibility fields
-        if (["s", "m", "t", "p", "e", "l", "r", "c", "title", "file"].includes(selectedValue)) {
+        if (["s", "m", "t", "p", "e", "n", "l", "r", "c", "title", "file"].includes(selectedValue)) {
             $('#id_printable_tr').fadeIn(speed);
             $('#id_visibility_tr').fadeIn(speed);
         } else {
@@ -140,7 +174,7 @@ window.addEventListener('DOMContentLoaded', function() {
         }
 
         // Requirements gate only the questions rendered with their own field key
-        $('#id_requirements_tr').toggle(["s", "m", "t", "p", "e", "l", "r", "file"].includes(selectedValue));
+        $('#id_requirements_tr').toggle(["s", "m", "t", "p", "e", "n", "l", "r", "file"].includes(selectedValue));
 
         // Hide visibility for specific types
         if (["name", "teaser", "text", "faction"].includes(selectedValue)) {

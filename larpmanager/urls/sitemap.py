@@ -150,8 +150,7 @@ def larpmanager_sitemap() -> list[str | tuple[str, date | None]]:
 
     # Static pages
     urls: list[str | tuple[str, date | None]] = [
-        f"{base_url}/{page_path}"
-        for page_path in ["", "pricing/", "about-us/", "guides/", "tutorials/", "concepts/", "discover/"]
+        f"{base_url}/{page_path}" for page_path in ["", "pricing/", "about-us/", "guides/", "tutorials/", "concepts/"]
     ]
     if LarpManagerBlog.visible().exists():
         urls.append(f"{base_url}/blog/")

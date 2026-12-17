@@ -1,0 +1,19 @@
+{% load i18n %}
+<div class="helptext">
+    {% if args.1 == "m" %}
+        {% if args.0 %}
+            {% blocktrans with max=args.0 %}options: <span class="count"></span> / {{ max }}{% endblocktrans %}
+        {% else %}
+            {% trans "options" %}: <span class="count"></span>
+        {% endif %}
+    {% else %}
+        {% if args.0 %}
+            {% blocktrans with max=args.0 %}text length: <span class="count"></span> / {{ max }}{% endblocktrans %}
+        {% else %}
+            {% trans "text length" %}: <span class="count"></span>
+        {% endif %}
+    {% endif %}
+    {% if args.2 %}
+        ({% blocktrans with min=args.2 %}minimum {{ min }}{% endblocktrans %})
+    {% endif %}
+</div>

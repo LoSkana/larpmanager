@@ -39,6 +39,22 @@
   color: orange;
 }
 
+/* Organizer casting filters, collapsed unless customized */
+.casting-filters,
+.casting-list {
+  margin-bottom: 1em;
+}
+
+.casting-filters summary,
+.casting-list summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.casting-filters table {
+  margin-top: 0.5em;
+}
+
 /* ---------------------------------------------------------------------------
    Casting - choose characters
    --------------------------------------------------------------------------- */

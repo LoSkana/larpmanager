@@ -169,31 +169,19 @@
                         {% endblock landing_content %}
                     </div>
                 </section>
-                {% block landing_final %}
-                    {% if not iframe and not request.GET.in_iframe and texts.cta_title %}
-                        <section class="final">
-                            <div class="wrap">
-                                <h2>{{ texts.cta_title }}</h2>
-                                <p>{{ texts.cta_description | safe }}</p>
-                                <a class="btn btn-primary"
-                                   href="{% url 'get_started' %}"
-                                   title="Get started">Get started</a>
-                            </div>
-                        </section>
-                    {% endif %}
-                {% endblock landing_final %}
             {% endblock landing_body %}
         </main>
         {% if not iframe and not request.GET.in_iframe %}
             <footer class="site-footer">
                 <div class="wrap">
                     <div class="footer-links">
+                        <a href="{% url 'privacy' %}">{% trans "Privacy Policy" %}</a>
                         <a href="{% url 'about_us' %}">About us</a>
                         <a href="{% url 'guides' %}">Guides</a>
                         <a href="{% url 'usage' %}">Pricing</a>
                         {% if recent_blogs %}<a href="{% url 'blogs' %}">Blog</a>{% endif %}
                         <a href="{% url 'contact' %}">Contact</a>
-                        <a href="{% url 'privacy' %}">{% trans "Privacy Policy" %}</a>
+                        <a class="footer-cta" href="{% url 'get_started' %}" title="Get started">Get started</a>
                     </div>
                     <p>© 2026 LarpManager. All rights reserved.</p>
                 </div>

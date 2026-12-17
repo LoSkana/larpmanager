@@ -313,41 +313,6 @@ class AlbumImage(BaseModel):
         return s
 
 
-class Competence(BaseModel):
-    """Model for managing member competences and skills within associations."""
-
-    name = models.CharField(max_length=100, help_text=_("The name of the competence"))
-
-    descr = models.CharField(max_length=5000, help_text=_("A description of the abilities involved"))
-
-    association = models.ForeignKey(Association, on_delete=models.CASCADE)
-
-    members = models.ManyToManyField(Member, related_name="competences", through="CompetenceMemberRel")
-
-    def __str__(self) -> str:
-        """Return string representation of the competence."""
-        return self.name
-
-
-class CompetenceMemberRel(BaseModel):
-    """Through model linking members to competences with experience levels."""
-
-    competence = models.ForeignKey(Competence, on_delete=models.CASCADE)
-
-    member = models.ForeignKey(Member, on_delete=models.CASCADE)
-
-    exp = models.IntegerField(default=0)
-
-    info = models.TextField(max_length=5000)
-
-    def __str__(self) -> str:
-        """Return string representation."""
-        return f"{self.member} - {self.competence} ({self.exp})"
-
-    class Meta:
-        unique_together: ClassVar[list] = ["competence", "member", "deleted"]
-
-
 class WorkshopModule(UuidMixin, OrderMixin, BaseModel):
     """Model for managing workshop modules and member participation."""
 

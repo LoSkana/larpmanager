@@ -996,6 +996,18 @@ msgstr ""
 msgid "You have exceeded the maximum number of selectable options"
 msgstr ""
 
+#, python-format
+msgid "Select at least %(number)d options"
+msgstr ""
+
+#, python-format
+msgid "Enter at least %(number)d characters"
+msgstr ""
+
+#, python-format
+msgid "Enter at least %(number)d, or 0"
+msgstr ""
+
 msgid "You have exceeded the maximum text length"
 msgstr ""
 
@@ -1009,6 +1021,14 @@ msgid "Invalid ticket selection"
 msgstr ""
 
 msgid "Read only"
+msgstr ""
+
+#, python-format
+msgid "%(price)s%(currency)s per unit"
+msgstr ""
+
+#, python-format
+msgid "minimum %(number)d"
 msgstr ""
 
 msgid "Not selected"
@@ -2819,11 +2839,6 @@ msgid ""
 msgstr ""
 
 msgid "Shorten URL"
-msgstr ""
-
-msgid ""
-"Manage the organization's competencies, defining skill areas that "
-"contributors can self-assess."
 msgstr ""
 
 msgid "No faction"
@@ -4800,6 +4815,14 @@ msgstr ""
 msgid "The character field of computed type that will be updated"
 msgstr ""
 
+msgid "Per unit of"
+msgstr ""
+
+msgid ""
+"Optional - Character field of quantity type: the amount is applied once for "
+"each unit entered in it"
+msgstr ""
+
 msgid ""
 "If you select one (or more) character abilities, this modifier applies only "
 "to characters with all of them"
@@ -4869,6 +4892,9 @@ msgstr ""
 msgid "Computed"
 msgstr ""
 
+msgid "The minimum cannot be greater than the maximum"
+msgstr ""
+
 msgid "Additional"
 msgstr ""
 
@@ -4916,6 +4942,15 @@ msgstr ""
 msgid ""
 "For text questions, maximum number of characters; For multiple options, "
 "maximum number of options (0 = no limit)"
+msgstr ""
+
+msgid "Minimum length"
+msgstr ""
+
+msgid ""
+"For text questions, minimum number of characters; For multiple options, "
+"minimum number of options; For quantity questions, minimum quantity (0 = no "
+"minimum, checked only when answered)"
 msgstr ""
 
 msgid "Printable"
@@ -4972,6 +5007,15 @@ msgid ""
 "limit)"
 msgstr ""
 
+msgid "Unit price"
+msgstr ""
+
+msgid ""
+"For quantity questions, price of each unit: the participant pays the "
+"quantity times this price (a negative value is a discount for each unit, "
+"allowed only with a maximum quantity)"
+msgstr ""
+
 msgid ""
 "Optional - If you select one (or more) factions, the question will only be "
 "shown to participants with characters in all chosen factions"
@@ -5011,6 +5055,11 @@ msgid "Enter whether the option can be included in the gifted signups"
 msgstr ""
 
 msgid "Select which form this question belongs to"
+msgstr ""
+
+msgid ""
+"A negative unit price (discount) requires a maximum quantity, to limit the "
+"discount"
 msgstr ""
 
 msgid "Price"
@@ -5506,12 +5555,6 @@ msgid "Attachment"
 msgstr ""
 
 msgid "If you need to attach a file, indicate it here, otherwise leave blank"
-msgstr ""
-
-msgid "The name of the competence"
-msgstr ""
-
-msgid "A description of the abilities involved"
 msgstr ""
 
 msgid "Code of the box or shelf"
@@ -6514,6 +6557,16 @@ msgstr ""
 msgid "options: <span class=\"count\"></span> / %(max)s"
 msgstr ""
 
+msgid "options"
+msgstr ""
+
+msgid "text length"
+msgstr ""
+
+#, python-format
+msgid "minimum %(min)s"
+msgstr ""
+
 msgid "After saving, add another"
 msgstr ""
 
@@ -6581,9 +6634,6 @@ msgid "Select"
 msgstr ""
 
 msgid "Watch the video guide"
-msgstr ""
-
-msgid "text length"
 msgstr ""
 
 msgid "Search location..."
@@ -6840,6 +6890,12 @@ msgstr ""
 msgid "Maximum value of the scale, starting from 1 (0 = default 5)"
 msgstr ""
 
+msgid "Maximum quantity"
+msgstr ""
+
+msgid "Highest number that can be entered (0 = no limit)"
+msgstr ""
+
 msgid "Options to rank"
 msgstr ""
 
@@ -6854,6 +6910,26 @@ msgid ""
 msgstr ""
 
 msgid "Maximum number of characters (0 = no limit)"
+msgstr ""
+
+msgid "Minimum options"
+msgstr ""
+
+msgid ""
+"Minimum number of options to select, checked only when answered (0 = no "
+"minimum)"
+msgstr ""
+
+msgid "Minimum quantity"
+msgstr ""
+
+msgid ""
+"Lowest number that can be entered, checked only when answered (0 = no "
+"minimum)"
+msgstr ""
+
+msgid ""
+"Minimum number of characters, checked only when answered (0 = no minimum)"
 msgstr ""
 
 msgid "Add at least one option for this question type"
@@ -8052,63 +8128,6 @@ msgstr ""
 msgid "Complete all steps above to unlock advanced mode."
 msgstr ""
 
-msgid "Competences"
-msgstr ""
-
-msgid ""
-"View all members who have self-assessed this competence, along with their "
-"experience level and event history"
-msgstr ""
-
-msgid "Experience"
-msgstr ""
-
-msgid "Number events"
-msgstr ""
-
-msgid "No members have self-assessed this competence yet."
-msgstr ""
-
-msgid "Checked"
-msgstr ""
-
-msgid "No competences have been defined yet. Add one to get started."
-msgstr ""
-
-msgid "Competences events"
-msgstr ""
-
-msgid ""
-"Browse each event's staff members and the competences they bring to the team"
-msgstr ""
-
-msgid "No events with staff competences found."
-msgstr ""
-
-msgid ""
-"Review the full breakdown of competences covered by each contributor for "
-"this event"
-msgstr ""
-
-msgid "Competences member"
-msgstr ""
-
-msgid ""
-"Browse all contributors across the organization and track which competences "
-"and events they are associated with"
-msgstr ""
-
-msgid "No contributors with competences found in the organization."
-msgstr ""
-
-msgid ""
-"View the full list of competences self-assessed by this contributor, "
-"including experience levels and notes"
-msgstr ""
-
-msgid "This contributor has not self-assessed any competences yet."
-msgstr ""
-
 msgid ""
 "Track upcoming event deadlines and identify members who need to be followed "
 "up"
@@ -8984,17 +9003,6 @@ msgstr ""
 msgid "Continue with the tutorials"
 msgstr ""
 
-msgid ""
-"LarpManager has over 100 different features. There is one for every aspect "
-"of event organizing: signups, accounting, writing, and logistics."
-msgstr ""
-
-msgid ""
-"Below you will find all the features available; you can write a search "
-"keyword to filter them. Then click on 'Video', and you will see the video "
-"directly."
-msgstr ""
-
 msgid "Create a new demo"
 msgstr ""
 
@@ -9583,33 +9591,6 @@ msgstr ""
 msgid "Unread"
 msgstr ""
 
-msgid ""
-"On this page you can mark your specialties to collaborate on our  events."
-msgstr ""
-
-msgid ""
-"Click on the roles you'd like to collaborate on, then enter your degree of "
-"experience, and finally indicate precisely your field of experience."
-msgstr ""
-
-msgid "I am not interested"
-msgstr ""
-
-msgid "I'm interested, but I don't have much experience"
-msgstr ""
-
-msgid "I've done it a few times and have some basic experience"
-msgstr ""
-
-msgid "I do it regularly and have considerable experience"
-msgstr ""
-
-msgid "Enter your level of experience"
-msgstr ""
-
-msgid "Enter precisely your field of experience"
-msgstr ""
-
 msgid "Manage users that you can act on their behalf"
 msgstr ""
 
@@ -10118,6 +10099,27 @@ msgstr ""
 msgid "Casting management for:"
 msgstr ""
 
+msgid "Not chosen"
+msgstr ""
+
+msgid "elements no participant put in their preferences"
+msgstr ""
+
+msgid "Didn't choose"
+msgstr ""
+
+msgid "participants who did not send their preferences"
+msgstr ""
+
+msgid "Email list"
+msgstr ""
+
+msgid "Filters"
+msgstr ""
+
+msgid "customized"
+msgstr ""
+
 msgid "Participants:"
 msgstr ""
 
@@ -10172,15 +10174,6 @@ msgid ""
 msgstr ""
 
 msgid "Avoid"
-msgstr ""
-
-msgid "Elements NOT chosen"
-msgstr ""
-
-msgid "Participants that DID NOT send preferences"
-msgstr ""
-
-msgid "Email list"
 msgstr ""
 
 msgid "Characters left unassigned by the algorithm"
@@ -11377,6 +11370,9 @@ msgid "Characters are the roles participants play, each with its own sheet."
 msgstr ""
 
 msgid "Attending"
+msgstr ""
+
+msgid "Experience"
 msgstr ""
 
 msgid "Important"
@@ -13466,6 +13462,11 @@ msgstr ""
 msgid "(Optional) Faction names, comma-separated"
 msgstr ""
 
+msgid ""
+"(Optional) Name of a character field of quantity type: the amount counts "
+"once for each unit entered in it"
+msgstr ""
+
 msgid "(Optional) Display order"
 msgstr ""
 
@@ -13547,6 +13548,18 @@ msgstr ""
 msgid ""
 "Optional - For text questions, maximum number of characters; For multiple "
 "options, maximum number of options (0 = no limit)"
+msgstr ""
+
+msgid ""
+"Optional - For text questions, minimum number of characters; For multiple "
+"options, minimum number of options; For quantity questions, minimum quantity "
+"(0 = no minimum)"
+msgstr ""
+
+msgid ""
+"Optional - For quantity questions, price of each unit (0 = no extra cost; a "
+"negative value is a discount for each unit, allowed only with a maximum "
+"quantity)"
 msgstr ""
 
 msgid "The name of the question this option belongs to"

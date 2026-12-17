@@ -57,11 +57,13 @@ from larpmanager.models.accounting import (
 )
 from larpmanager.models.casting import AssignmentTrait
 from larpmanager.models.event import DevelopStatus, Run
+from larpmanager.models.form import BaseQuestionType, is_unit_price_allowed
 from larpmanager.models.member import Member, MembershipStatus, get_user_membership
 from larpmanager.models.registration import (
     Registration,
     RegistrationCharacterRel,
     RegistrationInstallment,
+    RegistrationQuestionApplicable,
     RegistrationSurcharge,
     RegistrationTicket,
     TicketTier,
@@ -75,7 +77,7 @@ if TYPE_CHECKING:
 
     from django.db.models import QuerySet
 
-    from larpmanager.models.form import RegistrationOption
+    from larpmanager.models.form import RegistrationOption, RegistrationQuestion
 
 logger = logging.getLogger(__name__)
 
@@ -853,6 +855,38 @@ def process_registration_option_post_save(option: RegistrationOption) -> None:
     """Process registration option after save."""
     logger.debug("RegistrationOption saved: %s at %s", option, timezone.now())
     check_registration_events(option.question.event_id)
+
+
+def _get_question_charge(question: RegistrationQuestion) -> tuple[Decimal, int]:
+    """Return the unit price and maximum quantity a question charges (zero if it charges nothing)."""
+    if question.deleted:
+        return Decimal(0), 0
+    if question.typ != BaseQuestionType.QUANTITY or question.applicable != RegistrationQuestionApplicable.REGISTRATION:
+        return Decimal(0), 0
+    if not is_unit_price_allowed(question.price, question.max_length):
+        return Decimal(0), 0
+    return question.price, question.max_length or 0
+
+
+def store_registration_question_previous_charge(question: RegistrationQuestion) -> None:
+    """Remember the unit price and maximum quantity charged by the question before save."""
+    if not question.pk:
+        return
+    previous = type(question).all_objects.filter(pk=question.pk).first()
+    if previous:
+        question._previous_charge = _get_question_charge(previous)  # noqa: SLF001
+
+
+def process_registration_question_post_save(question: RegistrationQuestion, *, created: bool) -> None:
+    """Recompute the registrations of the event if the unit price or maximum quantity charged changed.
+
+    A new question has no answers yet, so nothing is recomputed.
+    """
+    if created:
+        return
+    previous_charge = getattr(question, "_previous_charge", (Decimal(0), 0))
+    if previous_charge != _get_question_charge(question):
+        check_registration_events(question.event_id)
 
 
 def check_registration_events(event_id: int) -> None:

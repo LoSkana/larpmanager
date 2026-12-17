@@ -40,7 +40,6 @@ from larpmanager.forms.utils import (
 from larpmanager.models.event import Event
 from larpmanager.models.miscellanea import (
     Album,
-    Competence,
     HelpQuestion,
     Milestone,
     OneTimeAccessToken,
@@ -249,28 +248,6 @@ class UploadAlbumsForm(BaseForm):
     file = forms.FileField(validators=[FileTypeValidator(allowed_types=["application/zip"])])
 
 
-class CompetencesForm(BaseForm):
-    """Form for Competences."""
-
-    def __init__(self, *args: tuple, **kwargs: dict) -> None:
-        """Initialize form with dynamic fields for each element in the provided list."""
-        self.list = kwargs.pop("list")
-        super().__init__(*args, **kwargs)
-
-        # Create dynamic fields for each element: one for experience points and one for info
-        for el in self.list:
-            self.fields[f"{el.id}_exp"] = forms.IntegerField(required=False)
-            self.fields[f"{el.id}_info"] = forms.CharField(required=False)
-
-        # ~ class ContactForm(BaseForm):
-
-    # ~ name = forms.CharField(max_length=100)
-    # ~ email = forms.CharField(max_length=100)
-    # ~ subject = forms.CharField(max_length=100)
-    # ~ body = forms.CharField(widget=TinyMCE(attrs={'cols': 80, 'rows': 10}))
-    # ~ captcha = ReCaptchaField()
-
-
 class ExeUrlShortnerForm(BaseModelForm):
     """Form for ExeUrlShortner."""
 
@@ -292,20 +269,6 @@ def _delete_optionals_warehouse(warehouse_form: BaseModelForm) -> None:
             context=warehouse_form.params,
         ):
             warehouse_form.delete_field(optional_field_name)
-
-
-class ExeCompetenceForm(BaseModelForm):
-    """Form for ExeCompetence."""
-
-    page_info = _("Manage the organization's competencies, defining skill areas that contributors can self-assess.")
-
-    class Meta:
-        model = Competence
-        exclude = ("number", "members")
-
-        widgets: ClassVar[dict] = {
-            "descr": Textarea(attrs={"rows": 5}),
-        }
 
 
 NO_FACTION_KEY = "no_faction"
@@ -353,12 +316,14 @@ class OrganizerCastingOptionsForm(BaseForm):
         filtered_tickets = [t for t in all_tickets if t["tier"] != TicketTier.WAITING]
         ticks = [(str(t["uuid"]), t["name"]) for t in filtered_tickets]
 
-        # Create ticket selection field with all available tickets
+        # Create ticket selection field, staff and NPC tickets unselected by default
         self.fields["tickets"] = forms.MultipleChoiceField(
             choices=ticks,
             widget=forms.CheckboxSelectMultiple(attrs={"class": "my-checkbox-class"}),
         )
-        self.fields["tickets"].initial = [el[0] for el in ticks]
+        self.fields["tickets"].initial = [
+            str(t["uuid"]) for t in filtered_tickets if t["tier"] not in (TicketTier.STAFF, TicketTier.NPC)
+        ]
 
         # Configure faction field if faction feature is enabled
         if "faction" in self.params["features"]:
@@ -400,6 +365,15 @@ class OrganizerCastingOptionsForm(BaseForm):
             field_data[field_name] = list(self.fields[field_name].initial)
 
         return field_data
+
+    def has_custom_filters(self) -> bool:
+        """Return whether any filter differs from its default selection."""
+        current_data = self.get_data()
+        return any(
+            {str(value) for value in current_data.get(field_name, [])}
+            != {str(value) for value in self.fields[field_name].initial}
+            for field_name in self.fields
+        )
 
 
 class ShuttleServiceForm(BaseModelForm):

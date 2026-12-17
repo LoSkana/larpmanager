@@ -25,7 +25,6 @@ import random
 import re
 import unicodedata
 from datetime import date, timedelta
-from http import HTTPStatus
 from typing import TYPE_CHECKING, Any
 from urllib.parse import urljoin
 
@@ -92,7 +91,6 @@ from larpmanager.models.larpmanager import (
     LarpManagerDemoHint,
     LarpManagerDemoHintDismissal,
     LarpManagerDemoType,
-    LarpManagerDiscover,
     LarpManagerGuide,
     LarpManagerNewsletter,
     LarpManagerProfiler,
@@ -107,7 +105,6 @@ from larpmanager.utils.auth.admin import check_lm_admin
 from larpmanager.utils.auth.permission import has_association_permission, has_event_permission
 from larpmanager.utils.auth.sso import safe_local_url
 from larpmanager.utils.core.base import get_context, get_event_context
-from larpmanager.utils.core.client_ip import get_client_ip
 from larpmanager.utils.core.common import ensure_timezone_aware
 from larpmanager.utils.core.exceptions import UserPermissionError
 from larpmanager.utils.larpmanager.chat import (
@@ -121,12 +118,6 @@ from larpmanager.utils.larpmanager.chat import (
     is_chat_quota_reached,
 )
 from larpmanager.utils.larpmanager.csp import record_csp_report
-from larpmanager.utils.larpmanager.event_report import (
-    EVENT_REPORT_TOKEN_HEADER,
-    MAX_EVENT_REPORT_SIZE,
-    is_event_report_receiver,
-    save_run_report,
-)
 from larpmanager.utils.larpmanager.tasks import (
     delete_association_task,
     delete_run_task,
@@ -975,15 +966,6 @@ def _join_form(context: dict, request: HttpRequest) -> tuple[Association | None,
     return None, False
 
 
-def discover(request: HttpRequest) -> Any:
-    """Display discovery page with featured content."""
-    context = get_lm_contact(request)
-    context["index"] = True
-    context["discover"] = LarpManagerDiscover.objects.order_by("order")
-    set_seo_texts(context, "discover")
-    return render(request, "larpmanager/landing/discover.html", context)
-
-
 @override("en")
 def tutorials(request: HttpRequest, slug: str | None = None) -> HttpResponse:
     """Display tutorial pages with navigation.
@@ -1501,29 +1483,6 @@ def csp_report(request: HttpRequest) -> HttpResponse:
 
     record_csp_report(payload, request.headers.get("user-agent", ""))
     return HttpResponse(status=204)
-
-
-@csrf_exempt
-@require_POST
-@ratelimit(key="ip", rate="120/m", block=True)
-def event_report(request: HttpRequest) -> HttpResponse:
-    """Receive the summary of a run sent by another installation, and store it."""
-    if not is_event_report_receiver():
-        return HttpResponse(status=404)
-
-    if len(request.body) > MAX_EVENT_REPORT_SIZE:
-        return JsonResponse({"res": "too large"}, status=413)
-
-    try:
-        payload = json.loads(request.body.decode())
-    except (json.JSONDecodeError, UnicodeDecodeError):
-        return JsonResponse({"res": "invalid"}, status=400)
-
-    token = request.headers.get(EVENT_REPORT_TOKEN_HEADER, "")
-    status = save_run_report(payload, token, get_client_ip(request))
-    if status != HTTPStatus.OK:
-        return JsonResponse({"res": status.phrase.lower()}, status=status)
-    return JsonResponse({"res": "ok"})
 
 
 @login_required

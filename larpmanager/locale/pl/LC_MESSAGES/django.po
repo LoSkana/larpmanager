@@ -898,9 +898,6 @@ msgstr "Kemping"
 msgid "Casting"
 msgstr "Casting"
 
-msgid "Checked"
-msgstr "Zaznaczone"
-
 msgctxt "payment status"
 msgid "Checked"
 msgstr "Sprawdzone"
@@ -973,6 +970,9 @@ msgstr "Frakcja"
 
 msgid "Feature"
 msgstr "Funkcja"
+
+msgid "Filters"
+msgstr "Filtry"
 
 msgid "Gallery"
 msgstr "Galeria"
@@ -1211,6 +1211,9 @@ msgstr "Pisanie"
 
 msgid "Zoom in"
 msgstr "Powiększ"
+
+msgid "options"
+msgstr "opcje"
 
 msgid "1 - OPEN"
 msgstr "1 – OTWÓRZ"
@@ -2112,6 +2115,9 @@ msgstr "Brak wyników"
 msgid "Non active"
 msgstr "Nieaktywny"
 
+msgid "Not chosen"
+msgstr "Niewybrane"
+
 msgid "Organizers"
 msgstr "Organizatorzy"
 
@@ -2244,6 +2250,9 @@ msgstr "Nazwa tokena"
 msgid "Total paid"
 msgstr "Łączna kwota zapłacona"
 
+msgid "Unit price"
+msgstr "Cena jednostkowa"
+
 msgid "Usage date"
 msgstr "Data użycia"
 
@@ -2282,6 +2291,9 @@ msgstr "kliknij tutaj"
 
 msgid "collection"
 msgstr "zbiórka"
+
+msgid "customized"
+msgstr "dostosowane"
 
 msgid "membership"
 msgstr "członkostwo"
@@ -2360,9 +2372,6 @@ msgstr "Zbiórki"
 
 msgid "Coming soon"
 msgstr "Już wkrótce"
-
-msgid "Competences"
-msgstr "Kompetencje"
 
 msgid "Connections"
 msgstr "Połączenia"
@@ -2474,6 +2483,9 @@ msgstr "Uczestnik"
 
 msgid "Past events"
 msgstr "Wydarzenia z przeszłości"
+
+msgid "Per unit of"
+msgstr "Za jednostkę z"
 
 msgid "Pickup date"
 msgstr "Data odbioru"
@@ -2977,6 +2989,9 @@ msgstr "Termin w dniach"
 msgid "Deadline date"
 msgstr "Termin"
 
+msgid "Didn't choose"
+msgstr "Nie wybrali"
+
 msgid "Document type"
 msgstr "Typ dokumentu"
 
@@ -3078,9 +3093,6 @@ msgstr "Nie zapisano"
 
 msgid "Not specified"
 msgstr "Nie określono"
-
-msgid "Number events"
-msgstr "Liczba wydarzeń"
 
 msgid "Options price"
 msgstr "Cena opcji"
@@ -3366,6 +3378,9 @@ msgstr "Członek odwołany"
 
 msgid "Membership fee"
 msgstr "Opłata członkowska"
+
+msgid "Minimum length"
+msgstr "Minimalna długość"
 
 msgid "Multiplication"
 msgstr "Mnożenie"
@@ -3681,6 +3696,9 @@ msgstr "Data przystąpienia"
 msgid "Membership fees"
 msgstr "Opłaty członkowskie"
 
+msgid "Minimum options"
+msgstr "Minimalna liczba opcji"
+
 msgid "Multi-line text"
 msgstr "Tekst wielowierszowy"
 
@@ -3840,6 +3858,10 @@ msgstr "Twoje postacie"
 msgid "membership fees"
 msgstr "składki członkowskie"
 
+#, python-format
+msgid "minimum %(min)s"
+msgstr "minimum %(min)s"
+
 msgid "printable sheet"
 msgstr "arkusz do druku"
 
@@ -3970,11 +3992,17 @@ msgstr "Letter poziomo"
 msgid "Lite Mode active"
 msgstr "Aktywny tryb Lite"
 
+msgid "Maximum quantity"
+msgstr "Maksymalna ilość"
+
 msgid "Maximum reserves"
 msgstr "Maksymalne rezerwy"
 
 msgid "Member approved!"
 msgstr "Członek zatwierdzony!"
+
+msgid "Minimum quantity"
+msgstr "Minimalna ilość"
 
 msgid "Missing question"
 msgstr "Brakujące pytanie"
@@ -4516,12 +4544,6 @@ msgstr "Portret postaci"
 msgid "Check availability"
 msgstr "Sprawdź dostępność"
 
-msgid "Competences events"
-msgstr "Wydarzenia związane z kompetencjami"
-
-msgid "Competences member"
-msgstr "Kompetencje członka"
-
 msgid "Create a new guild"
 msgstr "Załóż nową gildię"
 
@@ -4718,6 +4740,10 @@ msgstr "Twoje organizacje"
 msgid "Your date of birth"
 msgstr "Twoja data urodzenia"
 
+#, python-format
+msgid "minimum %(number)d"
+msgstr "minimum %(number)d"
+
 msgid "this is important!"
 msgstr "to jest ważne!"
 
@@ -4784,9 +4810,6 @@ msgstr "Zawartość niedostępna"
 msgid "Discounts available"
 msgstr "Dostępne rabaty"
 
-msgid "Elements NOT chosen"
-msgstr "Elementy, których NIE wybrano"
-
 msgid "Email notifications"
 msgstr "Powiadomienia e-mail"
 
@@ -4810,9 +4833,6 @@ msgstr "Historia preferencji"
 
 msgid "How it is organized"
 msgstr "Jak to jest zorganizowane"
-
-msgid "I am not interested"
-msgstr "Nie jestem zainteresowany"
 
 msgid "Maximum preferences"
 msgstr "Maksymalne preferencje"
@@ -6144,9 +6164,6 @@ msgstr "Zbiórka się powiększa!"
 msgid "The exclusive group's name"
 msgstr "Nazwa grupy wykluczającej"
 
-msgid "The name of the competence"
-msgstr "Nazwa kompetencji"
-
 msgid "Total remaining to be paid"
 msgstr "Całkowita kwota pozostała do zapłaty"
 
@@ -6578,6 +6595,10 @@ msgstr "Możesz teraz tworzyć postacie"
 msgid "Your last name or family name"
 msgstr "Twoje nazwisko lub nazwisko rodzinne"
 
+#, python-format
+msgid "%(price)s%(currency)s per unit"
+msgstr "%(price)s%(currency)s za jednostkę"
+
 msgid "(Optional) Cost of the ability"
 msgstr "(Opcjonalnie) Koszt zdolności"
 
@@ -6618,9 +6639,6 @@ msgstr "Czas trwania w sekundach (opcjonalnie)"
 #, python-format
 msgid "Duration: %(duration)s seconds"
 msgstr "Czas trwania: %(duration)s sekund"
-
-msgid "Enter your level of experience"
-msgstr "Podaj swój poziom doświadczenia"
 
 msgid "Event published on LARP Radar:"
 msgstr "Wydarzenie opublikowane na LARP Radar:"
@@ -6764,6 +6782,10 @@ msgstr "Dostępny wybór, kliknij, aby zablokować"
 
 msgid "Discover the guilds of the game"
 msgstr "Poznaj gildie w tej grze"
+
+#, python-format
+msgid "Enter at least %(number)d, or 0"
+msgstr "Wpisz co najmniej %(number)d lub 0"
 
 msgid "Manage all plots for this event"
 msgstr "Zarządzaj wszystkimi wątkami fabularnymi dla tego wydarzenia"
@@ -7184,6 +7206,10 @@ msgstr "Przeglądaj dane osobowe uczestników"
 msgid "Search by player or character name"
 msgstr "Szukaj według imienia gracza lub postaci"
 
+#, python-format
+msgid "Select at least %(number)d options"
+msgstr "Wybierz co najmniej %(number)d opcji"
+
 msgid "Set the registration external link"
 msgstr "Ustaw zewnętrzny link do rejestracji"
 
@@ -7378,6 +7404,10 @@ msgstr "Wyświetl dane wszystkich użytkowników do celów ubezpieczeniowych"
 
 msgid "Elements to avoid in the assignment:"
 msgstr "Elementy do uniknięcia w przydziale:"
+
+#, python-format
+msgid "Enter at least %(number)d characters"
+msgstr "Wpisz co najmniej %(number)d znaków"
 
 msgid "Error processing payment, contact us"
 msgstr "Błąd przetwarzania płatności, skontaktuj się z nami"
@@ -7695,9 +7725,6 @@ msgstr " Pospiesz się: dostępne są tylko %(num)d bilety."
 msgid "<b>%(number)s</b> characters to approve"
 msgstr "<b>%(number)s</b> postaci do zatwierdzenia"
 
-msgid "A description of the abilities involved"
-msgstr "Opis zaangażowanych umiejętności"
-
 msgid "Activation failed. Mail us the details."
 msgstr "Aktywacja nie powiodła się. Prześlij nam szczegóły."
 
@@ -7760,9 +7787,6 @@ msgstr "Zarządza przychodami wydarzeń lub organizacji"
 #, python-format
 msgid "Membership fee of %(user)s for %(year)s"
 msgstr "Opłata członkowska %(user)s na %(year)s"
-
-msgid "No events with staff competences found."
-msgstr "Nie znaleziono żadnych wydarzeń z kompetencjami personelu."
 
 msgid "No relationships have been defined yet."
 msgstr "Nie zdefiniowano jeszcze żadnych relacji."
@@ -7850,9 +7874,6 @@ msgstr "Kliknij lub przeciągnij zdjęcie tutaj (maksymalnie 10 MB)"
 
 msgid "Current financial balance for this event"
 msgstr "Aktualny bilans finansowy dla tego wydarzenia"
-
-msgid "Enter precisely your field of experience"
-msgstr "Podaj dokładnie swoją dziedzinę doświadczenia"
 
 msgid "From participants who filled the debrief"
 msgstr "Od uczestników, którzy wypełnili podsumowanie"
@@ -8135,9 +8156,6 @@ msgstr "Otrzymano opłatę członkowską – %(year)s"
 
 msgid "Name as will appear on the receipt header."
 msgstr "Nazwa wyświetlana w nagłówku pokwitowania."
-
-msgid "Participants that DID NOT send preferences"
-msgstr "Uczestnicy, którzy NIE wysłali preferencji"
 
 msgid "Preview reset. Using organization version."
 msgstr "Wstępny podgląd zresetowano. Używana jest wersja organizacyjna."
@@ -8652,6 +8670,9 @@ msgstr "Suma płatności otrzymanych za pomocą środków płatniczych"
 msgid "The character field of computed type to update"
 msgstr "Pole postaci typu obliczanego do zaktualizowania"
 
+msgid "The minimum cannot be greater than the maximum"
+msgstr "Minimum nie może być większe niż maksimum"
+
 msgid "The user has been assigned the specified role."
 msgstr "Użytkownikowi przypisano określoną rolę."
 
@@ -8809,6 +8830,9 @@ msgstr "Musisz natychmiast zapłacić %(amount)s%(currency)s"
 msgid "Your preferences have been saved in the system:"
 msgstr "Twoje preferencje zostały zapisane w systemie:"
 
+msgid "participants who did not send their preferences"
+msgstr "uczestnicy, którzy nie wysłali swoich preferencji"
+
 msgid "Access the pages to manage each different aspect"
 msgstr "Wejdź na te strony, żeby zarządzać poszczególnymi aspektami"
 
@@ -8827,9 +8851,6 @@ msgstr "Zniżki obowiązują tylko przy nowych rejestracjach"
 
 msgid "Edit the casting preferences of this participant"
 msgstr "Edytuj preferencje casting tego uczestnika"
-
-msgid "I'm interested, but I don't have much experience"
-msgstr "Jestem zainteresowany, ale nie mam dużego doświadczenia"
 
 msgid "Inactive characters can't be assigned to players"
 msgstr "Nieaktywne postacie nie mogą być przypisywane do graczy"
@@ -8886,6 +8907,9 @@ msgstr "Ten moduł warsztatów już ukończyłeś."
 msgid "You have already paid this year's membership fee"
 msgstr "Opłaciłeś już tegoroczną składkę członkowską"
 
+msgid "elements no participant put in their preferences"
+msgstr "elementy, których żaden uczestnik nie umieścił w swoich preferencjach"
+
 msgid "use a subtle pattern or texture for best results"
 msgstr "użyj subtelnego wzoru lub tekstury, aby uzyskać najlepsze rezultaty"
 
@@ -8931,6 +8955,9 @@ msgstr "Wyróżniony obraz wyświetlany na stronie głównej portalu"
 
 msgid "Full event description with all important details"
 msgstr "Pełny opis wydarzenia ze wszystkimi ważnymi szczegółami"
+
+msgid "Highest number that can be entered (0 = no limit)"
+msgstr "Największa liczba, jaką można wpisać (0 = bez limitu)"
 
 msgid "If selected, the tagline is shown for each event."
 msgstr "Jeśli zaznaczone, dla każdego wydarzenia wyświetlane jest hasło."
@@ -9029,9 +9056,6 @@ msgstr "Wypełnij to pole, jeśli potrzebujesz ułatwień dostępu"
 msgid "I authorize sharing my data with this organization"
 msgstr "Udzielam zgody na udostępnianie moich danych tej organizacji"
 
-msgid "I do it regularly and have considerable experience"
-msgstr "Robię to regularnie i mam duże doświadczenie"
-
 msgid "If selected, add a field to track item quantities."
 msgstr "Jeśli zaznaczone, dodaj pole do śledzenia ilości przedmiotów."
 
@@ -9058,9 +9082,6 @@ msgstr "Zarządzaj swoim hasłem i uwierzytelnianiem dwuskładnikowym"
 
 msgid "Minimum age of members (leave empty for no limit)."
 msgstr "Minimalny wiek członków (pozostaw puste, aby nie ustawiać limitu)."
-
-msgid "No members have self-assessed this competence yet."
-msgstr "Żaden z członków nie ocenił jeszcze samodzielnie tej kompetencji."
 
 #, python-format
 msgid "Pay %(amount)s%(currency)s within %(counter)s days"
@@ -9434,9 +9455,6 @@ msgstr "Czy chcesz pozwolić użytkownikom na dobrowolne darowizny?"
 
 msgid "Give a registration to this event as a gift to a friend"
 msgstr "Podaruj znajomemu rejestrację na to wydarzenie"
-
-msgid "I've done it a few times and have some basic experience"
-msgstr "Robiłem to kilka razy i mam podstawowe doświadczenie"
 
 msgid "If enabled, the system will send reminders on holidays."
 msgstr "Jeśli włączone, system będzie wysyłał przypomnienia w święta."
@@ -9830,10 +9848,6 @@ msgstr "Maksymalna wartość skali, zaczynając od 1 (0 = domyślnie 5)"
 msgid "Name: %(name)s, slug: %(slug)s, creator: %(user)s %(email)s"
 msgstr "Nazwa: %(name)s, slug: %(slug)s, twórca: %(user)s %(email)s"
 
-msgid "No contributors with competences found in the organization."
-msgstr ""
-"W organizacji nie znaleziono żadnych współpracowników z kompetencjami."
-
 msgid "Probability of showing the special page (out of thousands)."
 msgstr "Prawdopodobieństwo wyświetlenia strony specjalnej (na tysiąc)."
 
@@ -9845,10 +9859,6 @@ msgstr "Widoczność pytania dla uczestników, dozwolone wartości to"
 
 msgid "There are no open questions from participants at this time."
 msgstr "W tej chwili nie ma żadnych otwartych pytań od uczestników."
-
-msgid "This contributor has not self-assessed any competences yet."
-msgstr ""
-"Ten współpracownik nie ocenił jeszcze samodzielnie żadnych kompetencji."
 
 msgid "This step is required to process and register your payment."
 msgstr ""
@@ -10059,10 +10069,6 @@ msgstr "Maksymalna liczba opcji, które można wybrać (0 = bez limitu)"
 msgid "Next payment: %(quota)s%(currency)s, overdue by %(days)s days"
 msgstr ""
 "Następna płatność: %(quota)s%(currency)s, zaległość wynosi %(days)s dni"
-
-msgid "No competences have been defined yet. Add one to get started."
-msgstr ""
-"Nie zdefiniowano jeszcze żadnych kompetencji. Dodaj jedną, żeby zacząć."
 
 msgid "No pending questions have been answered in the last 3 months."
 msgstr ""
@@ -11348,6 +11354,12 @@ msgstr ""
 "rejestrację na wydarzenie"
 
 msgid ""
+"Minimum number of characters, checked only when answered (0 = no minimum)"
+msgstr ""
+"Minimalna liczba znaków, sprawdzana tylko po udzieleniu odpowiedzi (0 = brak"
+" minimum)"
+
+msgid ""
 "No badges have been created yet. Use the button above to add a new badge."
 msgstr ""
 "Nie utworzono jeszcze żadnych badges. Skorzystaj z przycisku powyżej, żeby "
@@ -11358,12 +11370,6 @@ msgid ""
 msgstr ""
 "Uwaga: Specjalny kod jest generowany ponownie przy każdej zmianie karty "
 "podarunkowej"
-
-msgid ""
-"On this page you can mark your specialties to collaborate on our  events."
-msgstr ""
-"Na tej stronie możesz zaznaczyć swoje specjalizacje, aby współpracować przy "
-"naszych wydarzeniach."
 
 msgid ""
 "Personal interface version preference, overrides the organization setting"
@@ -11662,12 +11668,6 @@ msgid ""
 msgstr ""
 "Sposób płatności dla uczestników, na przykład przelew bankowy lub bramka "
 "płatności online."
-
-msgid ""
-"Browse each event's staff members and the competences they bring to the team"
-msgstr ""
-"Zobacz, kto wchodzi w skład ekipy każdego wydarzenia i jakie umiejętności "
-"wnoszą do zespołu"
 
 msgid ""
 "Content of mail notifying participants of their character in approved status"
@@ -12060,6 +12060,13 @@ msgstr ""
 "wydarzenia."
 
 msgid ""
+"Lowest number that can be entered, checked only when answered (0 = no "
+"minimum)"
+msgstr ""
+"Najmniejsza liczba, jaką można wpisać, sprawdzana tylko po udzieleniu "
+"odpowiedzi (0 = brak minimum)"
+
+msgid ""
 "Manage speed-larp scenes, their stations, prompt text, and assigned "
 "characters"
 msgstr ""
@@ -12337,6 +12344,13 @@ msgid ""
 msgstr ""
 "Zarządzaj pytaniami, na które uczestnicy odpowiadają po wydarzeniu, aby "
 "przekazać swoją opinię"
+
+msgid ""
+"Minimum number of options to select, checked only when answered (0 = no "
+"minimum)"
+msgstr ""
+"Minimalna liczba opcji do wybrania, sprawdzana tylko po udzieleniu "
+"odpowiedzi (0 = brak minimum)"
 
 msgid ""
 "No albums created yet. Add an album to organize and share photos for this "
@@ -12678,6 +12692,13 @@ msgstr ""
 "ostatniego e-maila."
 
 msgid ""
+"A negative unit price (discount) requires a maximum quantity, to limit the "
+"discount"
+msgstr ""
+"Ujemna cena jednostkowa (zniżka) wymaga ustawienia maksymalnej ilości, aby "
+"ograniczyć zniżkę"
+
+msgid ""
 "Acquiring it with its prerequisites would exceed the maximum of an exclusive"
 " group."
 msgstr ""
@@ -12759,13 +12780,6 @@ msgid ""
 msgstr ""
 "Po potwierdzeniu przelewu prześlij poniższy formularz, aby powiadomić nas o "
 "płatności."
-
-msgid ""
-"Review the full breakdown of competences covered by each contributor for "
-"this event"
-msgstr ""
-"Zapoznaj się z pełnym zestawieniem kompetencji obejmowanych przez każdego "
-"współtwórcę tego wydarzenia."
 
 msgid ""
 "The ticket cost will be divided equally among the indicated number of "
@@ -14088,13 +14102,6 @@ msgstr ""
 "wiadomość e-mail."
 
 msgid ""
-"Manage the organization's competencies, defining skill areas that "
-"contributors can self-assess."
-msgstr ""
-"Zarządzaj kompetencjami organizacji, definiując obszary umiejętności, które "
-"współpracownicy mogą samoocenić."
-
-msgid ""
 "No events with LarpManager costs found. Costs will appear here once events "
 "are created and run."
 msgstr ""
@@ -14461,6 +14468,13 @@ msgid ""
 msgstr ""
 "Pamiętaj, że istniejące grupy wykluczające o tej samej nazwie zostaną "
 "nadpisane przesłanymi danymi."
+
+msgid ""
+"Optional - Character field of quantity type: the amount is applied once for "
+"each unit entered in it"
+msgstr ""
+"Opcjonalne - Pole postaci typu ilość: kwota jest naliczana raz za każdą "
+"wpisaną w nim jednostkę"
 
 msgid ""
 "The member must have already confirmed their consent to share personal data "
@@ -14917,6 +14931,13 @@ msgstr ""
 "obsługuje ani nie pobiera środków w twoim imieniu."
 
 msgid ""
+"(Optional) Name of a character field of quantity type: the amount counts "
+"once for each unit entered in it"
+msgstr ""
+"(Opcjonalne) Nazwa pola postaci typu ilość: kwota jest liczona raz za każdą "
+"wpisaną w nim jednostkę"
+
+msgid ""
 "Adds 'Patron' and 'Reduced' ticket types. Each Patron ticket purchased makes"
 " one Reduced ticket available"
 msgstr ""
@@ -15102,13 +15123,6 @@ msgstr ""
 "Przejrzyj użytkowników, którzy udostępnili swoje dane organizacji: ich "
 "profil, rejestracje i księgowość."
 
-msgid ""
-"View the full list of competences self-assessed by this contributor, "
-"including experience levels and notes"
-msgstr ""
-"Zobacz pełną listę kompetencji samoocenionych przez tego współpracownika, w "
-"tym poziomy doświadczenia i uwagi."
-
 #, python-format
 msgid ""
 "Your registration is provisional, and will be confirmed once the payment of "
@@ -15243,13 +15257,6 @@ msgid ""
 msgstr ""
 "Wybierz, które elementy skopiować i z którego wydarzenia. W następnym kroku "
 "wybierzesz pojedyncze elementy."
-
-msgid ""
-"View all members who have self-assessed this competence, along with their "
-"experience level and event history"
-msgstr ""
-"Zobacz wszystkich członków, którzy sami ocenili tę kompetencję, wraz z ich "
-"poziomem doświadczenia i historią wydarzeń"
 
 #, python-format
 msgid ""
@@ -15387,13 +15394,6 @@ msgid ""
 msgstr ""
 "Zostałeś zaproszony do udziału w roli <strong>%(role.name)s</strong> podczas"
 " wydarzenia <strong>%(event)s</strong>."
-
-msgid ""
-"Browse all contributors across the organization and track which competences "
-"and events they are associated with"
-msgstr ""
-"Przejrzyj wszystkich współpracowników w całej organizacji i sprawdź, z "
-"jakimi kompetencjami i wydarzeniami są powiązani"
 
 msgid ""
 "Enter all references of how you want your refund to be paid  (ex: IBAN and "
@@ -16441,13 +16441,6 @@ msgstr ""
 "używać, wpisz je tutaj; w przeciwnym razie pozostaw to pole puste."
 
 msgid ""
-"LarpManager has over 100 different features. There is one for every aspect "
-"of event organizing: signups, accounting, writing, and logistics."
-msgstr ""
-"LarpManager ma ponad 100 różnych funkcji. Jest funkcja dla każdego aspektu "
-"organizacji wydarzenia: zapisów, księgowości, pisania i logistyki."
-
-msgid ""
 "Lets you define sections in the registration, signup request, matchmaker and"
 " debrief forms, grouping questions to make lengthy forms clearer"
 msgstr ""
@@ -16526,14 +16519,6 @@ msgid ""
 msgstr ""
 "Zalogowano jako %(name)s. Jeśli ten dostęp ci się należy, poproś "
 "organizatora o przyznanie ci wymaganej roli albo zaloguj się na inne konto."
-
-msgid ""
-"Click on the roles you'd like to collaborate on, then enter your degree of "
-"experience, and finally indicate precisely your field of experience."
-msgstr ""
-"Kliknij role, przy których chciałbyś współpracować, następnie wprowadź swój "
-"stopień doświadczenia, a na koniec wskaż dokładnie swoją dziedzinę "
-"doświadczenia."
 
 msgid ""
 "If enabled, a new event added to the campaign receives the roles, with their"
@@ -16770,15 +16755,6 @@ msgstr ""
 " i bonusy zostaną usunięte, a każdy uczestnik otrzyma powiadomienie e-mailem"
 
 msgid ""
-"Below you will find all the features available; you can write a search "
-"keyword to filter them. Then click on 'Video', and you will see the video "
-"directly."
-msgstr ""
-"Poniżej znajdziesz wszystkie dostępne funkcje; możesz wpisać słowo kluczowe "
-"wyszukiwania, aby je przefiltrować. Następnie kliknij 'Wideo', a zobaczysz "
-"bezpośrednio wideo."
-
-msgid ""
 "If selected, visible upcoming events with description and coordinates are "
 "published on LARP Radar, sharing the event data and the organization main "
 "email."
@@ -16833,6 +16809,15 @@ msgstr ""
 "Jeśli włączysz tę opcję, nowe wydarzenie dodane do kampanii otrzyma wygląd "
 "(motyw, kolory, obrazy, czcionki i własny CSS) najnowszego wydarzenia "
 "kampanii."
+
+msgid ""
+"Optional - For quantity questions, price of each unit (0 = no extra cost; a "
+"negative value is a discount for each unit, allowed only with a maximum "
+"quantity)"
+msgstr ""
+"Opcjonalne - W pytaniach o ilość cena każdej jednostki (0 = brak dodatkowego"
+" kosztu; wartość ujemna to zniżka za każdą jednostkę, dozwolona tylko przy "
+"ustawionej maksymalnej ilości)"
 
 msgid ""
 "If set, players send their signup request to the selected event instead of "
@@ -16904,6 +16889,15 @@ msgstr ""
 "Umożliwia bezpieczne strumieniowanie treści wideo/audio za pomocą "
 "jednorazowych tokenów dostępu. Każdy token może być użyty tylko raz i "
 "śledzi, kto uzyskał dostęp do treści, kiedy i skąd"
+
+msgid ""
+"Optional - For text questions, minimum number of characters; For multiple "
+"options, minimum number of options; For quantity questions, minimum quantity"
+" (0 = no minimum)"
+msgstr ""
+"Opcjonalne - W pytaniach tekstowych minimalna liczba znaków; w pytaniach "
+"wielokrotnego wyboru minimalna liczba opcji; w pytaniach o ilość minimalna "
+"ilość (0 = brak minimum)"
 
 msgid ""
 "If enabled, lets you define reusable tags (e.g. love, rivalry) to apply to "
@@ -17012,6 +17006,15 @@ msgstr ""
 "członkostwem na stronie wydarzenia."
 
 msgid ""
+"For quantity questions, price of each unit: the participant pays the "
+"quantity times this price (a negative value is a discount for each unit, "
+"allowed only with a maximum quantity)"
+msgstr ""
+"W pytaniach o ilość cena każdej jednostki: uczestnik płaci ilość pomnożoną "
+"przez tę cenę (wartość ujemna to zniżka za każdą jednostkę, dozwolona tylko "
+"przy ustawionej maksymalnej ilości)"
+
+msgid ""
 "Select a file with extension csv. The first column contains the amounts, the"
 " second the receipts. Get this data from the bank or an equivalent entity to"
 " verify the marked entries."
@@ -17037,6 +17040,15 @@ msgstr ""
 "Po naciśnięciu jednego ze specjalnych symboli referencyjnych wyskakujące "
 "okienko pomoże ci uzyskać numer referencyjny postaci; możesz także wybrać "
 "numer referencyjny, aby zobaczyć nazwę postaci."
+
+msgid ""
+"For text questions, minimum number of characters; For multiple options, "
+"minimum number of options; For quantity questions, minimum quantity (0 = no "
+"minimum, checked only when answered)"
+msgstr ""
+"W pytaniach tekstowych minimalna liczba znaków; w pytaniach wielokrotnego "
+"wyboru minimalna liczba opcji; w pytaniach o ilość minimalna ilość (0 = brak"
+" minimum, sprawdzane tylko po udzieleniu odpowiedzi)"
 
 msgid ""
 "If enabled, the fixed installments apply only to the ticket price; the "

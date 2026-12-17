@@ -48,6 +48,8 @@ from larpmanager.accounting.registration import (
     process_accounting_discount_post_save,
     process_registration_option_post_save,
     process_registration_pre_save,
+    process_registration_question_post_save,
+    store_registration_question_previous_charge,
 )
 from larpmanager.accounting.token_credit import (
     is_balance_payment,
@@ -285,8 +287,6 @@ from larpmanager.models.larpmanager import (
     LarpManagerHighlight,
     LarpManagerNewsletter,
     LarpManagerPartner,
-    LarpManagerScreenshot,
-    LarpManagerShowcase,
     LarpManagerText,
     LarpManagerTicket,
     LarpManagerTutorial,
@@ -340,7 +340,6 @@ from larpmanager.utils.io.pdf import (
     deactivate_castings_and_remove_pdfs,
     delete_character_pdf_files,
 )
-from larpmanager.utils.larpmanager.event_report import send_event_reports, send_run_report
 from larpmanager.utils.larpmanager.tasks import events_detached, notify_admins
 from larpmanager.utils.larpmanager.tutorial import auto_assign_faq_sequential_number, generate_tutorial_url_slug
 from larpmanager.utils.publication.base import (
@@ -977,7 +976,6 @@ def post_save_event_update(sender: type, instance: Event, **kwargs: Any) -> None
     # Schedule event publication (skip if being soft-deleted)
     if instance.deleted is None:
         publish_event(instance.id)
-        send_event_reports(instance.id)
 
 
 @receiver(events_detached, sender=Event)
@@ -1280,21 +1278,9 @@ def post_save_reset_tutorials_cache(sender: type, instance: Any, **kwargs: Any) 
     reset_tutorials_cache()
 
 
-@receiver(post_save, sender=LarpManagerShowcase)
-def post_save_reset_lm_home_cache_showcase(sender: type, instance: object, **kwargs: dict) -> None:
-    """Signal handler to reset home cache when showcase content changes."""
-    clear_larpmanager_home_cache()
-
-
 @receiver(post_save, sender=LarpManagerHighlight)
 def post_save_reset_lm_home_cache_highlight(sender: type, instance: object, **kwargs: dict) -> None:
     """Signal handler to reset home cache when highlight content changes."""
-    clear_larpmanager_home_cache()
-
-
-@receiver(post_save, sender=LarpManagerScreenshot)
-def post_save_reset_lm_home_cache_screenshot(sender: type, instance: object, **kwargs: dict) -> None:
-    """Signal handler to reset home cache when screenshot content changes."""
     clear_larpmanager_home_cache()
 
 
@@ -1631,10 +1617,21 @@ def post_save_registration_section(sender: type, instance: RegistrationSection, 
     clear_registration_questions_cache(instance.event_id)
 
 
+@receiver(pre_save, sender=RegistrationQuestion)
+def pre_save_registration_question(sender: type, instance: RegistrationQuestion, **kwargs: dict) -> None:
+    """Remember the unit price and maximum quantity charged by the question before save."""
+    if is_clone_active():
+        return
+    store_registration_question_previous_charge(instance)
+
+
 @receiver(post_save, sender=RegistrationQuestion)
 def post_save_registration_question(sender: type, instance: RegistrationQuestion, **kwargs: dict) -> None:
     """Process registration question post-save signal."""
     clear_registration_questions_cache(instance.event_id)
+    if is_clone_active():
+        return
+    process_registration_question_post_save(instance, created=kwargs.get("created", False))
 
 
 @receiver(post_save, sender=RegistrationOption)
@@ -1765,8 +1762,6 @@ def post_save_run_links(sender: type, instance: Run, **kwargs: Any) -> None:
     # Schedule publication for this run's event
     publish_event(instance.event_id)
 
-    send_run_report(instance.id)
-
     # Store the final balance once the run is concluded
     if not kwargs.get("raw"):
         refresh_concluded_run_balance(instance)
@@ -1887,6 +1882,14 @@ def post_save_writing_question_reset(sender: type, instance: Any, **kwargs: Any)
     )
     if modifier_ids:
         refresh_modifier_rels_dirty_background(modifier_ids)
+
+
+@receiver(post_softdelete, sender=WritingQuestion)
+def post_softdelete_writing_question_per_unit(sender: type, instance: WritingQuestion, **kwargs: Any) -> None:
+    """Remove the deleted quantity field from the rules and criteria counting per unit of it."""
+    for element in [*instance.rules_per_unit.all(), *instance.criterions_per_unit.all()]:
+        element.per_unit = None
+        element.save()
 
 
 def on_faction_characters_refs_changed(

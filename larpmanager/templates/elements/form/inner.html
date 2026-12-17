@@ -80,15 +80,7 @@
             {% endif %}
             {% if field.auto_id in form.max_lengths %}
                 {% get_field form.max_lengths field.auto_id as args %}
-                {% if args.1 == "m" %}
-                    <div class="helptext">
-                        {% blocktrans with max=args.0 %}options: <span class="count"></span> / {{ max }}{% endblocktrans %}
-                    </div>
-                {% else %}
-                    <div class="helptext">
-                        {% blocktrans with max=args.0 %}text length: <span class="count"></span> / {{ max }}{% endblocktrans %}
-                    </div>
-                {% endif %}
+                {% include "elements/form/length_count.html" %}
             {% endif %}
         </td>
     </tr>
