@@ -19,7 +19,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 from __future__ import annotations
 
-import csv
 import io
 import zipfile
 from typing import Any
@@ -28,7 +27,7 @@ import pandas as pd
 from django.http import HttpResponse
 
 from larpmanager.utils.io.download.writing import export_data
-from larpmanager.utils.security.csv_validation import SanitizingCsvWriter, sanitize_dataframe
+from larpmanager.utils.security.csv_validation import sanitize_dataframe
 
 # Byte order mark at the start of every exported CSV: without it, spreadsheet programs
 # such as Excel read the UTF-8 file in the local legacy encoding and garble accented letters.
@@ -81,13 +80,3 @@ def download(context: Any, typ: Any, nm: Any) -> Any:
     """Generate downloadable ZIP export for model type."""
     exports = export_data(context, typ)
     return zip_exports(context, exports, nm.capitalize())
-
-
-def get_writer(context: dict, nm: str) -> tuple[HttpResponse, csv.writer]:
-    """Create CSV writer with proper headers for file download."""
-    # Create HTTP response with CSV content type and download headers
-    response = csv_response("{}-{}.csv".format(context["event"], nm))
-
-    # Initialize CSV writer with tab delimiter
-    writer = SanitizingCsvWriter(csv.writer(response, delimiter="\t"))
-    return response, writer

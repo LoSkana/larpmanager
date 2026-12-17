@@ -34,7 +34,6 @@ from larpmanager.utils.io.download.columns import (
 from larpmanager.utils.io.download.core import (
     _temp_csv_file,
     download,
-    get_writer,
     zip_exports,
 )
 from larpmanager.utils.io.download.experience import (
@@ -118,7 +117,6 @@ __all__ = [
     "export_relationships",
     "export_rules",
     "export_tickets",
-    "get_writer",
     "orga_character_form_download",
     "orga_registration_form_download",
     "orga_tickets_download",
