@@ -359,9 +359,6 @@ msgstr "Evento"
 msgid "Field"
 msgstr "Campo"
 
-msgid "Flags"
-msgstr "Bandeiras"
-
 msgctxt "event"
 msgid "Genre"
 msgstr "Género"
@@ -2590,9 +2587,6 @@ msgstr "coletas"
 msgid "text length"
 msgstr "comprimento do texto"
 
-msgid "unsubscribe"
-msgstr "cancelar a subscrição"
-
 msgid "A4 landscape"
 msgstr "A4 horizontal"
 
@@ -2682,9 +2676,6 @@ msgstr "Secção do formulário"
 
 msgid "Full payment"
 msgstr "Pagamento integral"
-
-msgid "Guild invite"
-msgstr "Convite para a guilda"
 
 #, python-format
 msgid "Hi %(name)s,"
@@ -4439,9 +4430,6 @@ msgstr "Nome do bilhete"
 msgid "Total collection:"
 msgstr "Total da coleta:"
 
-msgid "Unknown character"
-msgstr "Personagem desconhecida"
-
 msgid "Your character is"
 msgstr "A tua personagem é"
 
@@ -4637,9 +4625,6 @@ msgstr "E-mail de inscrição"
 
 msgid "Registrations open"
 msgstr "Inscrições abertas"
-
-msgid "Removed from guild"
-msgstr "Excluído da guilda"
 
 msgid "Request submitted:"
 msgstr "Pedido enviado:"

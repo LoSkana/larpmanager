@@ -499,25 +499,7 @@ class RegistrationForm(BaseRegistrationForm):
 
             available_tickets.append(ticket)
 
-        return self._keep_own_ticket(available_tickets, queried_tickets)
-
-    def _keep_own_ticket(self, available_tickets: list[dict], queried_tickets: list[dict]) -> list[dict]:
-        """Add the registration's own ticket when no rule offers it anymore.
-
-        Otherwise the participant changing the registration finds no ticket chosen, and can neither keep
-        it nor save, when the ticket is read only.
-        """
-        ticket_id = self.instance.ticket_id if self.instance.pk else None
-        if not ticket_id or any(ticket["id"] == ticket_id for ticket in available_tickets):
-            return available_tickets
-
-        own_ticket = next((ticket for ticket in queried_tickets if ticket["id"] == ticket_id), None)
-        if own_ticket is None:
-            return available_tickets
-
-        # Keep the order of the event's tickets
-        offered_ids = {ticket["id"] for ticket in available_tickets} | {ticket_id}
-        return [ticket for ticket in queried_tickets if ticket["id"] in offered_ids]
+        return available_tickets
 
     def skip_ticket_reduced(self, run: Run, ticket: RegistrationTicket | dict) -> bool:
         """Check if reduced ticket should be skipped due to availability."""
@@ -590,11 +572,17 @@ class RegistrationForm(BaseRegistrationForm):
         """
         # Handle both dict and object formats
         if isinstance(ticket, dict):
+            ticket_id = ticket["id"]
             ticket_uuid = ticket.get("uuid")
             ticket_tier = ticket.get("tier")
         else:
+            ticket_id = ticket.id
             ticket_uuid = ticket.uuid
             ticket_tier = ticket.tier
+
+        # The registration's own ticket is always kept
+        if self.instance.pk and self.instance.ticket_id == ticket_id:
+            return False
 
         # If this ticket is already selected in current registration flow, don't skip it
         if "ticket" in self.params and self.params["ticket"] == str(ticket_uuid):
