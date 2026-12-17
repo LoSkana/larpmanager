@@ -48,14 +48,16 @@ from larpmanager.models.registration import Registration
 class BaseTestCase(TestCase):
     """Base test case with common test object accessors"""
 
-    def setUp(self) -> None:
+    @classmethod
+    def setUpClass(cls) -> None:
         """Compute dates in the organizations' timezone, the one requests are served in.
 
         Otherwise "today" differs between the test and the request around midnight.
+        Set per class, so subclasses overriding setUp without super() still get it.
         """
-        super().setUp()
+        super().setUpClass()
         timezone.activate(DEFAULT_TIMEZONE)
-        self.addCleanup(timezone.deactivate)
+        cls.addClassCleanup(timezone.deactivate)
 
     def get_association(self) -> Any:
         """Get the first association from test fixtures, or create one"""

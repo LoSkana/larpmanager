@@ -599,7 +599,9 @@ class TestRegistrationUtilityFunctions(BaseTestCase):
 
         # Create surcharge before registration date
         RegistrationSurcharge.objects.create(
-            event=run.event, date=timezone.localtime(registration.created).date() - timedelta(days=1), amount=Decimal("15.00")
+            event=run.event,
+            date=timezone.localtime(registration.created).date() - timedelta(days=1),
+            amount=Decimal("15.00"),
         )
 
         result = get_date_surcharge(registration, run.event_id)
@@ -614,7 +616,9 @@ class TestRegistrationUtilityFunctions(BaseTestCase):
         registration = self.create_registration(member=member, run=run, ticket=ticket)
 
         RegistrationSurcharge.objects.create(
-            event=run.event, date=timezone.localtime(registration.created).date() - timedelta(days=1), amount=Decimal("15.00")
+            event=run.event,
+            date=timezone.localtime(registration.created).date() - timedelta(days=1),
+            amount=Decimal("15.00"),
         )
 
         result = get_date_surcharge(registration, run.event_id)
@@ -1140,7 +1144,7 @@ class TestQuotaCheckFallbackLogic(BaseTestCase):
         registration = self.create_registration(member=member, run=run, ticket=ticket)
 
         # Set event start date far in future (120 days)
-        run.start = timezone.now().date() + timedelta(days=120)
+        run.start = timezone.localdate() + timedelta(days=120)
         run.save()
 
         # Set registration to have 4 quotas
@@ -1170,7 +1174,7 @@ class TestQuotaCheckFallbackLogic(BaseTestCase):
         registration = self.create_registration(member=member, run=run, ticket=ticket)
 
         # Set event start date relatively soon (40 days)
-        run.start = timezone.now().date() + timedelta(days=40)
+        run.start = timezone.localdate() + timedelta(days=40)
         run.save()
 
         # Set registration to have 4 quotas
@@ -1199,7 +1203,7 @@ class TestQuotaCheckFallbackLogic(BaseTestCase):
         registration = self.create_registration(member=member, run=run, ticket=ticket)
 
         # Set event start date very soon (5 days)
-        run.start = timezone.now().date() + timedelta(days=5)
+        run.start = timezone.localdate() + timedelta(days=5)
         run.save()
 
         # Set registration to have 4 quotas
@@ -1228,7 +1232,7 @@ class TestQuotaCheckFallbackLogic(BaseTestCase):
         registration = self.create_registration(member=member, run=run, ticket=ticket)
 
         # Set event start date in future (90 days)
-        run.start = timezone.now().date() + timedelta(days=90)
+        run.start = timezone.localdate() + timedelta(days=90)
         run.save()
 
         # Set registration to have 4 quotas (100€ each)
@@ -1265,7 +1269,7 @@ class TestQuotaCheckFallbackLogic(BaseTestCase):
         registration = self.create_registration(member=member, run=run, ticket=ticket)
 
         # Set event 90 days in future, registration created 10 days ago
-        run.start = timezone.now().date() + timedelta(days=90)
+        run.start = timezone.localdate() + timedelta(days=90)
         run.save()
         registration.created = timezone.now() - timedelta(days=10)
 
@@ -1296,7 +1300,7 @@ class TestQuotaCheckFallbackLogic(BaseTestCase):
 
         # Event 100 days in future, registration created 80 days ago
         # This creates: quota 1 @ 88 days (beyond alert), quota 2 @ -20 days (overdue), quota 3 @ 40 days (beyond alert)
-        run.start = timezone.now().date() + timedelta(days=100)
+        run.start = timezone.localdate() + timedelta(days=100)
         run.save()
         registration.created = timezone.now() - timedelta(days=80)
 
@@ -1327,7 +1331,7 @@ class TestQuotaCheckFallbackLogic(BaseTestCase):
 
         # Event 90 days in future, registration just created (10 days ago)
         # This creates: quota 1 @ 18 days, quota 2 @ 23 days (both within alert)
-        run.start = timezone.now().date() + timedelta(days=90)
+        run.start = timezone.localdate() + timedelta(days=90)
         run.save()
         registration.created = timezone.now() - timedelta(days=10)
 
@@ -1356,7 +1360,7 @@ class TestQuotaCheckFallbackLogic(BaseTestCase):
         registration = self.create_registration(member=member, run=run, ticket=ticket)
 
         # Event 50 days in future, registration created 60 days ago
-        run.start = timezone.now().date() + timedelta(days=50)
+        run.start = timezone.localdate() + timedelta(days=50)
         run.save()
         registration.created = timezone.now() - timedelta(days=60)
 
@@ -1384,7 +1388,7 @@ class TestQuotaCheckFallbackLogic(BaseTestCase):
         registration = self.create_registration(member=member, run=run, ticket=ticket)
 
         # Event 90 days in future, registration created 20 days ago
-        run.start = timezone.now().date() + timedelta(days=90)
+        run.start = timezone.localdate() + timedelta(days=90)
         run.save()
         registration.created = timezone.now() - timedelta(days=20)
 
