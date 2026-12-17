@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n show_tags %}
 {% block title %}
     {% trans "Personal info" %}
 {% endblock title %}
@@ -27,7 +27,7 @@
         </p>
         <hr />
         {% if custom_text %}
-            {{ custom_text | safe }}
+            {{ custom_text | sanitize_html }}
             <hr />
         {% endif %}
         <p>

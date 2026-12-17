@@ -19,6 +19,9 @@ jobs:
   test:
     name: CI
     if: github.event_name != 'schedule'
+    concurrency:
+      group: ci-${{ github.ref }}
+      cancel-in-progress: true
     runs-on: self-hosted
 
     container:
@@ -136,6 +139,9 @@ jobs:
   deploy:
     name: CD
     needs: test
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     if: github.event_name == 'push' && github.base_ref == ''
     steps:

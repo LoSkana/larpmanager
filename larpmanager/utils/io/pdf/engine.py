@@ -220,6 +220,7 @@ def _round_image_data_uri(url: str, radius: int = _REL_IMAGE_SIZE // 6) -> str |
 
 # Mime types accepted for the font files uploaded in the event configuration
 PDF_FONT_TYPES = ["font/ttf", "font/otf", "font/sfnt", "application/x-font-ttf"]
+PDF_FONT_EXTENSIONS = (".ttf", ".otf")
 
 # Page formats available for the sheets, as (config value, label) choices
 PDF_PAGE_SIZE_CHOICES = [
@@ -505,7 +506,7 @@ def _pdf_links(context: dict) -> str:
     if website:
         links.append((_("Website"), website))
 
-    links += [(button[0], button[2]) for button in context.get("buttons", [])]
+    links += [(name, link) for name, _tooltip, link, *_extra in context.get("buttons", [])]
 
     return "".join(f'<td class="pdf-center"><a href="{escape(url)}">{escape(name)}</a></td>' for name, url in links)
 

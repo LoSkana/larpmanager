@@ -27,15 +27,19 @@ users based on email address, even when username differs from email.
 from __future__ import annotations
 
 import time
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 from urllib.parse import parse_qs, urlparse
 
 import pytest
 from allauth.socialaccount.models import SocialAccount, SocialLogin
+from django.conf import settings
+from django.contrib.auth import BACKEND_SESSION_KEY, HASH_SESSION_KEY, SESSION_KEY
 from django.contrib.auth.models import User
+from django.contrib.messages.storage.fallback import FallbackStorage
+from django.contrib.sessions.middleware import SessionMiddleware
 from django.core.exceptions import ObjectDoesNotExist
 from django.http import HttpRequest, HttpResponse
-from django.test import RequestFactory
+from django.test import Client, RequestFactory
 
 from larpmanager.middleware.sso import SocialLoginTargetMiddleware
 from larpmanager.middleware.token import TokenAuthMiddleware
@@ -43,9 +47,14 @@ from larpmanager.models.member import Member
 from larpmanager.templatetags.show_tags import auth_next_query, get_social_login_url
 from larpmanager.utils.auth.adapter import MyAccountAdapter, MySocialAccountAdapter
 from larpmanager.utils.auth.sso import (
+    LOGIN_BINDING_COOKIE,
+    PENDING_LOGIN_TOKEN_SESSION_KEY,
     SSO_SLUG_MAX_AGE,
     SSO_SLUG_SESSION_KEY,
+    consume_session_token,
     get_auth_next_url,
+    issue_session_token,
+    read_session_token,
     safe_local_url,
 )
 from larpmanager.views.base import after_login
@@ -543,6 +552,17 @@ class TestAfterLogin:
         query = parse_qs(target.query)
         assert query["ticket"] == ["a"]
         assert "token" in query
+        cookie = response.cookies[LOGIN_BINDING_COOKIE]
+        assert cookie["domain"] == "larpmanager.com"
+        assert cookie["httponly"]
+        assert read_session_token(query["token"][0])[1] == cookie.value
+
+    def test_redirect_hides_token(self) -> None:
+        """The redirect carrying the token is never cached nor sent as referrer."""
+        response = after_login(self._request("/after_login/test-org/"), "test-org")
+
+        assert response["Referrer-Policy"] == "no-referrer"
+        assert response["Cache-Control"] == "no-store"
 
     def test_ignores_external_next(self) -> None:
         """An external 'next' falls back to the subdomain path."""
@@ -579,6 +599,18 @@ class TestAfterLogin:
         assert target.path == "/event/test/register/"
         assert parse_qs(target.query, keep_blank_values=True) == {"ticket": [""], "step": ["2"]}
 
+    @pytest.mark.parametrize("path", ["//evil.com/", "///evil.com/", "/\\evil.com/"])
+    def test_token_middleware_stays_on_site(self, path: str) -> None:
+        """A path shaped like a network location never redirects to another host."""
+        landing = RequestFactory().get("/", {"token": "x", "a": "1"}, HTTP_HOST="larpmanager.com")
+        landing.path = landing.path_info = path
+        response = TokenAuthMiddleware(lambda _request: HttpResponse())(landing)
+
+        target = urlparse(response.url)
+        assert not target.netloc
+        assert not response.url.startswith(("//", "/\\"))
+        assert parse_qs(target.query) == {"a": ["1"]}
+
     def test_anonymous_keeps_destination(self) -> None:
         """An anonymous hit is sent to login, coming back here afterwards."""
         request = self._request("/after_login/test-org/")
@@ -587,3 +619,187 @@ class TestAfterLogin:
         response = after_login(request, "test-org")
 
         assert parse_qs(urlparse(response.url).query)["next"] == ["/after_login/test-org/"]
+
+
+@pytest.mark.django_db
+class TestLoginTokenConfirm:
+    """Test that a cross-subdomain login token never switches account unnoticed."""
+
+    @pytest.fixture(autouse=True)
+    def _allowed_hosts(self, settings: object) -> None:
+        settings.ALLOWED_HOSTS = ["larpmanager.com"]
+
+    @pytest.fixture
+    def token_user(self) -> User:
+        """Return the account the login token belongs to."""
+        return User.objects.create_user(username="token_owner", email="token_owner@example.com", password="pw")
+
+    @staticmethod
+    def _token(user: User) -> str:
+        return issue_session_token(user.id)[0]
+
+    @staticmethod
+    def _landing(token: str, user: User | None = None) -> HttpRequest:
+        request = RequestFactory().get("/event/test/", {"token": token, "a": "1"}, HTTP_HOST="larpmanager.com")
+        SessionMiddleware(lambda _request: HttpResponse()).process_request(request)
+        request._messages = FallbackStorage(request)  # noqa: SLF001  # messages middleware not run
+        if user:
+            request.session[SESSION_KEY] = str(user.pk)
+            request.session[BACKEND_SESSION_KEY] = "django.contrib.auth.backends.ModelBackend"
+            request.session[HASH_SESSION_KEY] = user.get_session_auth_hash()
+        return request
+
+    @staticmethod
+    def _confirm(session: object, method: str = "get", data: dict | None = None) -> HttpResponse:
+        client = Client(HTTP_HOST="larpmanager.com")
+        session.save()
+        client.cookies[settings.SESSION_COOKIE_NAME] = session.session_key
+        return getattr(client, method)("/login/continue/", data or {})
+
+    def test_anonymous_is_asked_to_confirm(self, token_user: User) -> None:
+        """A valid token on an anonymous visitor leads to the confirmation page, without logging in."""
+        token = self._token(token_user)
+        request = self._landing(token)
+
+        response = TokenAuthMiddleware(lambda _request: HttpResponse())(request)
+
+        assert urlparse(response.url).path == "/login/continue/"
+        assert request.session[PENDING_LOGIN_TOKEN_SESSION_KEY] == [token, "/event/test/?a=1"]
+        assert SESSION_KEY not in request.session
+        assert read_session_token(token)[0] == token_user.id
+
+    def test_bound_browser_logs_in_directly(self, token_user: User) -> None:
+        """The browser holding the binding cookie is logged in without confirmation."""
+        token, binding = issue_session_token(token_user.id)
+        request = self._landing(token)
+        request.COOKIES[LOGIN_BINDING_COOKIE] = binding
+
+        response = TokenAuthMiddleware(lambda _request: HttpResponse())(request)
+
+        assert response.url == "/event/test/?a=1"
+        assert request.session[SESSION_KEY] == str(token_user.pk)
+        assert read_session_token(token) is None
+        assert response.cookies[LOGIN_BINDING_COOKIE]["max-age"] == 0
+        assert response.cookies[LOGIN_BINDING_COOKIE]["domain"] == "larpmanager.com"
+
+    def test_bound_browser_switches_account(self, token_user: User) -> None:
+        """A bound token replaces the session of the browser that requested it."""
+        previous = User.objects.create_user(username="previous_user", email="previous@example.com", password="pw")
+        token, binding = issue_session_token(token_user.id)
+        request = self._landing(token, previous)
+        request.COOKIES[LOGIN_BINDING_COOKIE] = binding
+
+        TokenAuthMiddleware(lambda _request: HttpResponse())(request)
+
+        assert request.session[SESSION_KEY] == str(token_user.pk)
+
+    def test_foreign_binding_is_asked_to_confirm(self, token_user: User) -> None:
+        """A binding cookie of another token does not log in."""
+        token = self._token(token_user)
+        request = self._landing(token)
+        request.COOKIES[LOGIN_BINDING_COOKIE] = issue_session_token(token_user.id)[1]
+
+        response = TokenAuthMiddleware(lambda _request: HttpResponse())(request)
+
+        assert urlparse(response.url).path == "/login/continue/"
+        assert SESSION_KEY not in request.session
+
+    def test_logged_in_visitor_ignores_token(self, token_user: User) -> None:
+        """A visitor already logged in keeps their own account."""
+        victim = User.objects.create_user(username="victim_user", email="victim@example.com", password="pw")
+        request = self._landing(self._token(token_user), victim)
+
+        response = TokenAuthMiddleware(lambda _request: HttpResponse())(request)
+
+        assert response.url == "/event/test/?a=1"
+        assert request.session[SESSION_KEY] == str(victim.pk)
+        assert PENDING_LOGIN_TOKEN_SESSION_KEY not in request.session
+
+    def test_confirm_page_names_account(self, token_user: User) -> None:
+        """The confirmation page shows the account the token belongs to, without logging in."""
+        request = self._landing(self._token(token_user))
+        TokenAuthMiddleware(lambda _request: HttpResponse())(request)
+
+        response = self._confirm(request.session)
+
+        assert response.status_code == 200
+        assert token_user.email in response.content.decode()
+        assert not response.wsgi_request.user.is_authenticated
+
+    def test_confirm_logs_in(self, token_user: User) -> None:
+        """Confirming logs into the token account and consumes the token."""
+        token = self._token(token_user)
+        request = self._landing(token)
+        TokenAuthMiddleware(lambda _request: HttpResponse())(request)
+
+        response = self._confirm(request.session, "post")
+
+        assert response.url == "/event/test/?a=1"
+        assert response.wsgi_request.user == token_user
+        assert read_session_token(token) is None
+
+    def test_cancel_does_not_log_in(self, token_user: User) -> None:
+        """Cancelling keeps the visitor anonymous and drops the token."""
+        token = self._token(token_user)
+        request = self._landing(token)
+        TokenAuthMiddleware(lambda _request: HttpResponse())(request)
+
+        response = self._confirm(request.session, "post", {"cancel": "1"})
+
+        assert urlparse(response.url).path == "/login/"
+        assert not response.wsgi_request.user.is_authenticated
+        assert read_session_token(token) is None
+
+    def test_middleware_redirect_hides_token(self, token_user: User) -> None:
+        """The redirect stripping the token is never cached nor sent as referrer."""
+        token, binding = issue_session_token(token_user.id)
+        request = self._landing(token)
+        request.COOKIES[LOGIN_BINDING_COOKIE] = binding
+
+        response = TokenAuthMiddleware(lambda _request: HttpResponse())(request)
+
+        assert response["Referrer-Policy"] == "no-referrer"
+        assert response["Cache-Control"] == "no-store"
+
+    def test_token_consumed_only_once(self, token_user: User) -> None:
+        """Of two deletes of the same token, only the first one succeeds."""
+        token = self._token(token_user)
+
+        assert consume_session_token(token)
+        assert not consume_session_token(token)
+
+    def test_bound_token_used_concurrently_does_not_log_in(self, token_user: User) -> None:
+        """A bound token consumed by a concurrent request after being read does not log in."""
+        token, binding = issue_session_token(token_user.id)
+        stored = read_session_token(token)
+        consume_session_token(token)
+        request = self._landing(token)
+        request.COOKIES[LOGIN_BINDING_COOKIE] = binding
+
+        with patch("larpmanager.middleware.token.read_session_token", return_value=stored):
+            response = TokenAuthMiddleware(lambda _request: HttpResponse())(request)
+
+        assert response.url == "/event/test/?a=1"
+        assert SESSION_KEY not in request.session
+
+    def test_confirm_token_used_concurrently_does_not_log_in(self, token_user: User) -> None:
+        """Confirming a token consumed by a concurrent request after being read does not log in."""
+        token = self._token(token_user)
+        request = self._landing(token)
+        TokenAuthMiddleware(lambda _request: HttpResponse())(request)
+        stored = read_session_token(token)
+        consume_session_token(token)
+
+        with patch("larpmanager.views.user.member.read_session_token", return_value=stored):
+            response = self._confirm(request.session, "post")
+
+        assert response.url == "/event/test/?a=1"
+        assert not response.wsgi_request.user.is_authenticated
+
+    def test_without_pending_token_redirects_home(self) -> None:
+        """The confirmation page without a pending token goes back home."""
+        request = self._landing("unused")
+
+        response = self._confirm(request.session)
+
+        assert response.url == "/"

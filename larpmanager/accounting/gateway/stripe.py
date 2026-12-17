@@ -29,17 +29,17 @@ from typing import TYPE_CHECKING
 import stripe
 from django.conf import settings as conf_settings
 from django.core.cache import cache
-from django.core.exceptions import ObjectDoesNotExist
 from django.urls import reverse
 from django.utils import timezone
 
 from larpmanager.accounting.gateway import CURRENCY_TO_CENTS_MULTIPLIER
-from larpmanager.accounting.invoice import invoice_received_money
-from larpmanager.models.accounting import PaymentInvoice
+from larpmanager.accounting.invoice import get_gateway_invoice, invoice_received_money
 from larpmanager.utils.core.base import get_context, update_payment_details
 
 if TYPE_CHECKING:
     from django.http import HttpRequest, HttpResponse
+
+    from larpmanager.models.accounting import PaymentInvoice
 
 logger = logging.getLogger(__name__)
 
@@ -188,10 +188,9 @@ def stripe_webhook(request: HttpRequest) -> HttpResponse | bool:
         price_id = first_line_item["price"]["id"]
 
         # Get invoice to verify amount and currency
-        try:
-            invoice = PaymentInvoice.objects.get(cod=price_id)
-        except ObjectDoesNotExist:
-            logger.exception("Stripe webhook: Invoice not found for price_id: %s", price_id)
+        invoice = get_gateway_invoice(context, price_id, "stripe")
+        if not invoice:
+            logger.error("Stripe webhook: Invoice not found for price_id: %s", price_id)
             return False
 
         # Verify currency if configured
@@ -211,7 +210,5 @@ def stripe_webhook(request: HttpRequest) -> HttpResponse | bool:
             str(CURRENCY_TO_CENTS_MULTIPLIER)
         )
 
-        return invoice_received_money(
-            price_id, expected_amount=invoice.mc_gross, gross_amount=stripe_amount, payment_method="stripe"
-        )
+        return invoice_received_money(invoice, stripe_amount, payment_method="stripe")
     return True

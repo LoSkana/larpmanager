@@ -87,6 +87,26 @@ def sanitize_dataframe(df: pd.DataFrame) -> pd.DataFrame:
     return df.map(sanitize_csv_value)
 
 
+def unescape_csv_value(value: Any) -> Any:
+    """Remove the formula escape added by sanitize_csv_value, restoring the original cell value.
+
+    Examples:
+        >>> unescape_csv_value("'-15")
+        "-15"
+        >>> unescape_csv_value("'quoted")
+        "'quoted"
+
+    """
+    if isinstance(value, str) and value.startswith("'") and value[1:].startswith(FORMULA_PREFIXES):
+        return value[1:]
+    return value
+
+
+def unescape_dataframe(df: pd.DataFrame) -> pd.DataFrame:
+    """Remove the formula escape from all string values in a pandas DataFrame."""
+    return df.map(unescape_csv_value)
+
+
 class SanitizingCsvWriter:
     """csv.writer wrapper that sanitizes every cell against formula injection.
 

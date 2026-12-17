@@ -17,7 +17,6 @@
 # commercial@larpmanager.com
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
-import contextlib
 import logging
 
 from django.contrib.auth.decorators import login_required
@@ -624,42 +623,4 @@ def orga_character_search(request: HttpRequest, event_slug: str) -> JsonResponse
         )
         for ch in qs
     ]
-    return JsonResponse({"res": res})
-
-
-@login_required
-def orga_exp_available(request: HttpRequest, event_slug: str) -> JsonResponse | Http404:
-    """Return available abilities or deliveries for multichoice popups via AJAX."""
-    if request.method != "POST":
-        return Http404()
-
-    context = get_event_context(request, event_slug)
-    kind = request.POST.get("type", "ability")
-    filter_context = request.POST.get("filter_context", "")
-    edit_uuid = request.POST.get("edit_uuid", "")
-
-    if kind == "delivery":
-        queryset = get_event_elements(context["event"].id, DeliveryExp, context=context).order_by("number")
-        if filter_context == "character" and edit_uuid:
-            try:
-                character = get_event_elements(context["event"].id, Character, context=context).get(uuid=edit_uuid)
-                taken = character.exp_delivery_list.values_list("id", flat=True)
-                queryset = queryset.exclude(pk__in=taken)
-            except ObjectDoesNotExist:
-                return JsonResponse({"res": "ko"})
-    else:
-        queryset = get_event_elements(context["event"].id, AbilityExp, context=context).order_by("number")
-        if filter_context == "character" and edit_uuid:
-            try:
-                character = get_event_elements(context["event"].id, Character, context=context).get(uuid=edit_uuid)
-                taken = character.exp_ability_list.values_list("id", flat=True)
-                queryset = queryset.exclude(pk__in=taken)
-            except ObjectDoesNotExist:
-                return JsonResponse({"res": "ko"})
-        elif filter_context == "ability" and edit_uuid:
-            with contextlib.suppress(ObjectDoesNotExist):
-                ability = get_event_elements(context["event"].id, AbilityExp, context=context).get(uuid=edit_uuid)
-                queryset = queryset.exclude(pk=ability.pk)
-
-    res = [(str(el.uuid), str(el)) for el in queryset]
     return JsonResponse({"res": res})

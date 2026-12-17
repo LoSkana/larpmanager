@@ -75,7 +75,7 @@ def test_empty_state(pw_page: Any) -> None:
     # the page asking to activate a feature explains what it does
     go_to(page, live_server, "/test/manage/discounts/")
     expect(page.locator("body")).to_contain_text("Allows you to generate discount codes")
-    page.get_by_role("link", name="Activate", exact=True).click()
+    page.get_by_role("button", name="Activate", exact=True).click()
 
     # the empty list explains itself and keeps a single "New" link for the page action
     go_to(page, live_server, "/test/manage/discounts/")

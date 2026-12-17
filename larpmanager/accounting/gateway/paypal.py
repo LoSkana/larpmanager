@@ -82,7 +82,7 @@ def handle_valid_paypal_ipn(ipn_obj: Any) -> bool | None:
         # SECURITY: Verify receiver email matches expected business email
         # This prevents attackers from crediting invoices with payments to their own PayPal account
         try:
-            invoice = PaymentInvoice.objects.get(cod=ipn_obj.invoice)
+            invoice = PaymentInvoice.objects.get(cod=ipn_obj.invoice, method__slug="paypal")
         except ObjectDoesNotExist:
             logger.exception("PayPal IPN: Invoice not found: %s, TxnID: %s", ipn_obj.invoice, ipn_obj.txn_id)
             return None
@@ -117,11 +117,10 @@ def handle_valid_paypal_ipn(ipn_obj: Any) -> bool | None:
             return None
 
         return invoice_received_money(
-            ipn_obj.invoice,
+            invoice,
             ipn_obj.mc_gross,
             ipn_obj.mc_fee,
             ipn_obj.txn_id,
-            expected_amount=invoice.mc_gross,
             payment_method="paypal",
         )
     return None

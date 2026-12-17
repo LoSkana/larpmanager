@@ -413,6 +413,7 @@ urlpatterns = [
     ),
     path("login/", MyLoginView.as_view(), name="login"),
     path("login/otp/", views_um.otp_verify, name="otp_verify"),
+    path("login/continue/", views_um.login_token_confirm, name="login_token_confirm"),
     path(
         "logout/",
         auth_views.LogoutView.as_view(next_page=conf_settings.LOGOUT_REDIRECT_URL),

@@ -21,7 +21,13 @@
 
 from __future__ import annotations
 
-from .csv_validation import CsvSecurityError, sanitize_csv_value, sanitize_dataframe
+from .csv_validation import (
+    CsvSecurityError,
+    sanitize_csv_value,
+    sanitize_dataframe,
+    unescape_csv_value,
+    unescape_dataframe,
+)
 from .file_validation import FileSecurityError, normalize_filename, safe_filename, validate_file_size
 from .zip_validation import ZipSecurityError, safe_extract_zip
 
@@ -37,5 +43,7 @@ __all__ = [
     "safe_filename",
     "sanitize_csv_value",
     "sanitize_dataframe",
+    "unescape_csv_value",
+    "unescape_dataframe",
     "validate_file_size",
 ]

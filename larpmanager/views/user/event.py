@@ -1251,36 +1251,6 @@ def limitations(request: HttpRequest, event_slug: str) -> HttpResponse:
     return render(request, "larpmanager/event/limitations.html", context)
 
 
-def export(request: HttpRequest, event_slug: str, export_type: Any) -> Any:
-    """Export event elements as JSON for external consumption.
-
-    Args:
-        request: HTTP request object
-        event_slug: Event slug
-        export_type: Type of elements to export ('char', 'faction', 'quest', 'trait')
-
-    Returns:
-        JsonResponse: Exported elements data
-
-    """
-    context = get_event(request, event_slug)
-    if export_type == "char":
-        lst = get_event_elements(context["event"].id, Character, context=context).order_by("number")
-    elif export_type == "faction":
-        lst = get_event_elements(context["event"].id, Faction, context=context).order_by("number")
-    elif export_type == "quest":
-        lst = Quest.objects.filter(event=context["event"]).order_by("number")
-    elif export_type == "trait":
-        lst = Trait.objects.filter(quest__event=context["event"]).order_by("number")
-    else:
-        msg = "wrong type"
-        raise Http404(msg)
-    aux = {}
-    for el in lst:
-        aux[el.number] = el.show(context["run"])
-    return JsonResponse(aux)
-
-
 SINGLE_APPLICABLE_FORM_STALE_MESSAGE = _(
     "These answers were modified in another window: your changes here have not been saved. "
     "Copy the text you want to keep, then reload the page.",

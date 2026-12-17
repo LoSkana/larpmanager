@@ -2044,6 +2044,9 @@ msgstr "Chargement..."
 msgid "Login page"
 msgstr "Page de connexion"
 
+msgid "Management"
+msgstr "Gestion"
+
 msgid "Matchmaker"
 msgstr "Matchmaker"
 
@@ -2196,6 +2199,9 @@ msgstr "SpeedLarps"
 
 msgid "Start date"
 msgstr "Date de début"
+
+msgid "Start here"
+msgstr "Commence ici"
 
 msgid "Statistics"
 msgstr "Statistiques"
@@ -3672,6 +3678,9 @@ msgstr "Choix multiple"
 
 msgid "Non-residential"
 msgstr "Non résidentiel"
+
+msgid "Open in new tab"
+msgstr "Ouvrir dans un nouvel onglet"
 
 msgid "Options to rank"
 msgstr "Options à classer"
@@ -6142,6 +6151,9 @@ msgstr "Nous sommes désolés de te voir partir!"
 msgid "What would you like to do?"
 msgstr "Qu'aimerais-tu faire ?"
 
+msgid "You are about to log in as"
+msgstr "Tu es sur le point de te connecter en tant que"
+
 msgid "You can now create inflows"
 msgstr "Tu peux désormais créer des entrées"
 
@@ -6561,6 +6573,9 @@ msgstr "Active les nouvelles fonctionnalités de la plateforme"
 msgid "Already existing relationship!"
 msgstr "Relation déjà existante!"
 
+msgid "And here's where you manage it"
+msgstr "Et voici où tu la gères"
+
 msgid "Character Inventory Pool Types"
 msgstr "Types de pools d'inventaire de personnages"
 
@@ -6778,6 +6793,9 @@ msgstr "Configure les paramètres de vote"
 
 msgid "Surcharge applied to the ticket"
 msgstr "Supplément appliqué au billet"
+
+msgid "Thanks for joining LarpManager!"
+msgstr "Merci d'avoir rejoint LarpManager !"
 
 msgid "The date when this event begins"
 msgstr "Date de début de l'événement"
@@ -7372,6 +7390,9 @@ msgstr "Message envoyé, merci de nous avoir écrit !"
 msgid "No questions have been answered yet."
 msgstr "Aucune question n'a encore reçu de réponse."
 
+msgid "Not you? Log in with another account"
+msgstr "Ce n'est pas toi ? Connecte-toi avec un autre compte"
+
 msgid "Only really important communications"
 msgstr "Seules les communications vraiment importantes"
 
@@ -7604,6 +7625,9 @@ msgstr "Complète les relations de ton personnage"
 
 msgid "Font file (TTF) applied to the titles."
 msgstr "Fichier de police (TTF) appliqué aux titres."
+
+msgid "Here's your organization's public page"
+msgstr "Voici la page publique de ton organisation"
 
 msgid "I confirm that I have made the payment"
 msgstr "Je confirme que j'ai effectué le paiement"
@@ -8677,6 +8701,10 @@ msgstr "Complète les ateliers de préparation de l'événement"
 
 msgid "Get to know all the characters before the event"
 msgstr "Découvre tous les personnages avant l'événement"
+
+msgid "If checked, the link opens in a new browser tab"
+msgstr ""
+"Si tu coches cette case, le lien s'ouvre dans un nouvel onglet du navigateur"
 
 msgctxt "event"
 msgid "If selected, the genre is shown for each event."
@@ -13459,6 +13487,13 @@ msgstr ""
 "l'adresse e-mail principale."
 
 msgid ""
+"If this is not your account, do not continue: log in with your own "
+"credentials instead."
+msgstr ""
+"Si ce n'est pas ton compte, ne continue pas : connecte-toi plutôt avec tes "
+"propres identifiants."
+
+msgid ""
 "Lets participants cast votes for the election of the organisation's "
 "Executive Committee"
 msgstr ""
@@ -14876,6 +14911,14 @@ msgid ""
 msgstr ""
 "Gère les textes personnalisés utilisés dans toute l'organisation, comme les "
 "e-mails et les pages d'inscription, par langue"
+
+#, python-format
+msgid ""
+"Need help or have ideas? Join our <a href=\"%(discord_url)s\">Discord</a>, "
+"or just reply to this email."
+msgstr ""
+"Besoin d'aide ou des idées à partager ? Rejoins notre <a "
+"href=\"%(discord_url)s\">Discord</a>, ou réponds simplement à cet e-mail."
 
 msgid ""
 "No dietary preferences have been submitted yet. They will appear here once "
@@ -17454,6 +17497,18 @@ msgstr ""
 "thème clair complet. <b>Eclipse</b> : thème sombre complet. <b>Halo</b> : "
 "personnalisé (permet de personnaliser le CSS, les couleurs et l'arrière-"
 "plan).<b>---</b> : utilise les valeurs par défaut"
+
+#, python-format
+msgid ""
+"watch <a href=\"%(guide_url)s\">Your first event</a>, a short video with the"
+" essential steps to create your first event and open registrations. "
+"Following it, you'll complete the \"Lite Mode\" path and unlock all the "
+"features."
+msgstr ""
+"regarde <a href=\"%(guide_url)s\">Ton premier événement</a>, une courte "
+"vidéo avec les étapes essentielles pour créer ton premier événement et "
+"ouvrir les inscriptions. En la suivant, tu termineras le parcours \"Lite "
+"Mode\" et débloqueras toutes les fonctionnalités."
 
 msgid ""
 "The text of the element on the left does NOT refer to the character whose "

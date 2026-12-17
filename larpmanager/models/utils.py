@@ -27,7 +27,9 @@ import os
 import random
 import re
 import secrets
+import shutil
 import string
+from datetime import timedelta
 from decimal import Decimal
 from html.parser import HTMLParser
 from io import StringIO
@@ -38,6 +40,7 @@ from uuid import uuid4
 from cryptography.fernet import Fernet
 from django.conf import settings as conf_settings
 from django.core.exceptions import ValidationError
+from django.db import transaction
 from django.db.models import FileField, QuerySet, Sum
 from django.utils import timezone
 from django.utils.deconstruct import deconstructible
@@ -61,6 +64,23 @@ def generate_id(id_length: Any) -> Any:
 
 
 _UPLOAD_ID_PREFIX = re.compile(r"^[a-z0-9]{16}_")
+
+
+_UPLOAD_STEM_UNSAFE = re.compile(r"[^A-Za-z0-9_-]+")
+
+
+def upload_storage_name(folder: str, filename: str) -> str:
+    """Return a random storage path for an uploaded file, keeping a sanitized stem and lowercase extension.
+
+    The extension must have been checked by the form validators; the stem is kept only for display.
+    """
+    path = Path(normalize_filename(filename))
+    stem = _UPLOAD_STEM_UNSAFE.sub("-", path.stem).strip("-")[:80] or "file"
+    extension = _UPLOAD_STEM_UNSAFE.sub("", path.suffix.lower())
+    name = f"{generate_id(16)}_{stem}"
+    if extension:
+        name = f"{name}.{extension}"
+    return f"{folder}/{name}"
 
 
 def display_filename(stored_path: str) -> str:
@@ -210,6 +230,13 @@ def get_sum(queryset: QuerySet) -> Decimal | int:
     return aggregation_result["value__sum"]
 
 
+# Instance attribute listing the files replaced by new uploads, deleted after save
+REPLACED_MEDIA_FILES_ATTR = "_replaced_media_files"
+
+# Days a backup of a replaced upload is kept before being deleted
+MEDIA_BKP_RETENTION_DAYS = 365
+
+
 @deconstructible
 class UploadToPathAndRename:
     """Represents UploadToPathAndRename model."""
@@ -223,7 +250,7 @@ class UploadToPathAndRename:
 
         Creates a unique filename using UUID and organizes files into directories
         based on instance attributes (event, run, album). When updating existing
-        instances, previous files are moved to a backup directory.
+        instances, previous files are copied to the backup directory.
 
         Args:
             instance: Model instance being saved (Event, Run, Album, etc.)
@@ -233,7 +260,8 @@ class UploadToPathAndRename:
             Generated file path for upload relative to MEDIA_ROOT
 
         Note:
-            Backup files are stored in 'bkp/' subdirectory with timestamp suffix.
+            Backup files are stored under MEDIA_BKP_ROOT (outside MEDIA_ROOT, so never served)
+            with timestamp suffix; the replaced file is deleted once the instance is saved.
 
         """
         # Normalize Unicode to prevent lookalike attacks
@@ -265,10 +293,11 @@ class UploadToPathAndRename:
         return new_fn
 
     def _backup_previous_file(self, instance: Any) -> None:
-        """Move the file currently stored in the database for this field to the backup directory.
+        """Copy the file currently stored in the database for this field to the backup directory.
 
-        Only the file referenced by this instance's field is moved, so files of other
-        instances are never touched, whatever their name.
+        Only the file referenced by this instance's field is backed up, so files of other
+        instances are never touched, whatever their name. The original is queued on the
+        instance and deleted by delete_replaced_media_files once the save succeeds.
         """
         field_names = [
             field.attname
@@ -285,6 +314,7 @@ class UploadToPathAndRename:
             return
 
         media_root = Path(conf_settings.MEDIA_ROOT)
+        bkp_root = get_media_bkp_root()
         for previous_name in previous_values:
             if not previous_name:
                 continue
@@ -294,10 +324,61 @@ class UploadToPathAndRename:
                 continue
 
             # Store the backup with a timestamp suffix, mirroring the original directory
-            bkp = media_root / "bkp" / Path(previous_name).parent
+            bkp = bkp_root / Path(previous_name).parent
             bkp.mkdir(mode=0o770, parents=True, exist_ok=True)
             bkp_fn = bkp / f"{instance.pk}_{timezone.now()}{current_fn.suffix.lower()}"
-            current_fn.rename(bkp_fn)
+            # Plain copy: the backup time is its modification time, used for retention
+            shutil.copy(current_fn, bkp_fn)
+
+            replaced = instance.__dict__.setdefault(REPLACED_MEDIA_FILES_ATTR, [])
+            replaced.append(current_fn)
+
+
+def get_media_bkp_root() -> Path:
+    """Return the backup directory of replaced uploads, a sibling of MEDIA_ROOT by default."""
+    configured = getattr(conf_settings, "MEDIA_BKP_ROOT", None)
+    if configured:
+        return Path(configured)
+    return Path(conf_settings.MEDIA_ROOT).resolve().parent / "media_bkp"
+
+
+def delete_old_media_backups() -> int:
+    """Delete backups of replaced uploads older than MEDIA_BKP_RETENTION_DAYS, then empty folders.
+
+    Returns:
+        Number of files deleted
+
+    """
+    bkp_root = get_media_bkp_root()
+    if not bkp_root.is_dir():
+        return 0
+
+    threshold = (timezone.now() - timedelta(days=MEDIA_BKP_RETENTION_DAYS)).timestamp()
+    deleted = 0
+    for file_path in bkp_root.rglob("*"):
+        if file_path.is_file() and file_path.stat().st_mtime < threshold:
+            file_path.unlink(missing_ok=True)
+            deleted += 1
+
+    # Deepest folders first, so parents emptied by their children are removed too
+    for dir_path in sorted((path for path in bkp_root.rglob("*") if path.is_dir()), reverse=True):
+        if not any(dir_path.iterdir()):
+            dir_path.rmdir()
+
+    return deleted
+
+
+def delete_replaced_media_files(instance: Any) -> None:
+    """Delete the files replaced by new uploads on this instance, after the transaction commits."""
+    replaced = instance.__dict__.pop(REPLACED_MEDIA_FILES_ATTR, None)
+    if not replaced:
+        return
+
+    def _delete() -> None:
+        for file_path in replaced:
+            file_path.unlink(missing_ok=True)
+
+    transaction.on_commit(_delete)
 
 
 def _key_id(fernet_key: bytes) -> str:

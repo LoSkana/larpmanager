@@ -49,13 +49,12 @@ from cryptography.hazmat.primitives.serialization import (
     PublicFormat,
     load_pem_private_key,
 )
-from django.core.exceptions import ObjectDoesNotExist
 from django.db import transaction
 from django.urls import reverse
 from httpx import URL, AsyncClient, Auth, Client, Headers, Request, Response
 
 from larpmanager.accounting.gateway import CURRENCY_TO_CENTS_MULTIPLIER, GatewayError
-from larpmanager.accounting.invoice import invoice_received_money
+from larpmanager.accounting.invoice import get_gateway_invoice, invoice_received_money
 from larpmanager.models.accounting import PaymentInvoice, PaymentStatus
 from larpmanager.utils.core.base import get_context, update_payment_details
 from larpmanager.utils.larpmanager.tasks import notify_admins
@@ -351,6 +350,7 @@ def satispay_check(context: dict) -> None:
         return
 
     que = PaymentInvoice.objects.filter(
+        association_id=context["association_id"],
         method__slug="satispay",
         status=PaymentStatus.CREATED,
     )
@@ -361,16 +361,11 @@ def satispay_check(context: dict) -> None:
         satispay_verify(context, invoice.cod)
 
 
-def _get_pending_satispay_invoice(payment_code: str) -> PaymentInvoice | None:
+def _get_pending_satispay_invoice(context: dict, payment_code: str) -> PaymentInvoice | None:
     """Return the Satispay invoice still awaiting payment for the code, or None if not verifiable."""
-    try:
-        invoice = PaymentInvoice.objects.get(cod=payment_code)
-    except ObjectDoesNotExist:
+    invoice = get_gateway_invoice(context, payment_code, "satispay")
+    if not invoice:
         logger.warning("Not found - invoice %s", payment_code)
-        return None
-
-    if invoice.method.slug != "satispay":
-        logger.warning("Wrong slug method - invoice %s", payment_code)
         return None
 
     if invoice.status != PaymentStatus.CREATED:
@@ -439,7 +434,7 @@ def satispay_verify(context: dict, payment_code: str) -> str | None:
     """
     update_payment_details(context)
 
-    invoice = _get_pending_satispay_invoice(payment_code)
+    invoice = _get_pending_satispay_invoice(context, payment_code)
     if not invoice:
         return None
 
@@ -449,7 +444,7 @@ def satispay_verify(context: dict, payment_code: str) -> str | None:
 
     payment_amount, payment_status = payment
     if payment_status == "ACCEPTED":
-        invoice_received_money(invoice.cod, payment_amount, expected_amount=invoice.mc_gross, payment_method="satispay")
+        invoice_received_money(invoice, payment_amount, payment_method="satispay")
 
     return payment_status
 

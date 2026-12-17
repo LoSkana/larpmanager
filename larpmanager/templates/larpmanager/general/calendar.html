@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n static %}
+{% load i18n static show_tags %}
 {% block maintitle %}
     {{ association.name }}
     {% if association.id > 0 %}- {{ association.platform }}{% endif %}
@@ -23,7 +23,7 @@
     <div class="calendar">
         <div class="clearer"></div>
         {% if custom_text %}
-            {{ custom_text | safe }}
+            {{ custom_text | sanitize_html }}
             <hr />
         {% endif %}
         <div class="only_v22">

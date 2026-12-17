@@ -4618,6 +4618,12 @@ msgstr ""
 msgid "Color used for text backgrounds and content boxes"
 msgstr ""
 
+msgid "Open in new tab"
+msgstr ""
+
+msgid "If checked, the link opens in a new browser tab"
+msgstr ""
+
 msgid "Character sheet intro"
 msgstr ""
 
@@ -6895,9 +6901,6 @@ msgstr ""
 msgid "This event also handles the signup requests of %(events)s"
 msgstr ""
 
-msgid "Total"
-msgstr ""
-
 msgid "Hide descriptions"
 msgstr ""
 
@@ -6905,6 +6908,9 @@ msgid "Remove"
 msgstr ""
 
 msgid "Awards"
+msgstr ""
+
+msgid "Total"
 msgstr ""
 
 msgid "Player:"
@@ -11636,6 +11642,34 @@ msgstr ""
 msgid "The LarpManager team"
 msgstr ""
 
+msgid "Thanks for joining LarpManager!"
+msgstr ""
+
+msgid "Here's your organization's public page"
+msgstr ""
+
+msgid "And here's where you manage it"
+msgstr ""
+
+msgid "Management"
+msgstr ""
+
+msgid "Start here"
+msgstr ""
+
+#, python-format
+msgid ""
+"watch <a href=\"%(guide_url)s\">Your first event</a>, a short video with the "
+"essential steps to create your first event and open registrations. Following "
+"it, you'll complete the \"Lite Mode\" path and unlock all the features."
+msgstr ""
+
+#, python-format
+msgid ""
+"Need help or have ideas? Join our <a href=\"%(discord_url)s\">Discord</a>, "
+"or just reply to this email."
+msgstr ""
+
 #, python-format
 msgid "You are exploring the \"%(name)s\" demo."
 msgstr ""
@@ -11667,6 +11701,17 @@ msgid ""
 msgstr ""
 
 msgid "Forgotten your password or username?"
+msgstr ""
+
+msgid "You are about to log in as"
+msgstr ""
+
+msgid ""
+"If this is not your account, do not continue: log in with your own "
+"credentials instead."
+msgstr ""
+
+msgid "Not you? Log in with another account"
 msgstr ""
 
 msgid "Two-Factor Authentication"

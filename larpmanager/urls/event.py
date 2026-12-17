@@ -334,11 +334,6 @@ urlpatterns = [
         name="album_sub",
     ),
     path(
-        "<slug:event_slug>/export/<slug:export_type>/",
-        views_ue.export,
-        name="export",
-    ),
-    path(
         "<slug:event_slug>/handout/<slug:code>/",
         views_ums.handout_ext,
         name="handout_ext",

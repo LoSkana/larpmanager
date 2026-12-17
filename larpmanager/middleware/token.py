@@ -19,14 +19,21 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 import logging
 from collections.abc import Callable
-from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 
-from django.contrib.auth import get_user_model, login
-from django.core.cache import cache
+from django.contrib.auth import get_user, get_user_model, login
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect
 
-from larpmanager.utils.auth.sso import session_token_key
+from larpmanager.utils.auth.sso import (
+    LOGIN_BINDING_COOKIE,
+    PENDING_LOGIN_TOKEN_SESSION_KEY,
+    consume_session_token,
+    is_bound_session_token,
+    login_binding_cookie_domain,
+    protect_token_response,
+    read_session_token,
+    safe_local_url,
+)
 from larpmanager.utils.core.common import welcome_user
 from larpmanager.views.user.member import get_user_backend
 
@@ -34,10 +41,12 @@ logger = logging.getLogger(__name__)
 
 
 class TokenAuthMiddleware:
-    """Middleware to handle token-based authentication.
+    """Middleware to handle the cross-subdomain login token.
 
-    Processes 'token' query parameters for automatic user login,
-    then redirects to clean URL without the token.
+    Takes the 'token' query parameter off the URL. The token logs in directly
+    only the browser that requested it (holding its binding cookie); any other
+    anonymous visitor is asked to confirm the account first, and a visitor
+    already logged in keeps their own session.
     """
 
     def __init__(self, get_response: Callable) -> None:
@@ -45,59 +54,73 @@ class TokenAuthMiddleware:
         self.get_response = get_response
 
     def __call__(self, request: HttpRequest) -> HttpResponse:
-        """Process token authentication from query parameters.
-
-        Authenticates users via token from URL query parameters, then redirects
-        to a clean URL without the token parameter to maintain security.
+        """Process the login token from query parameters.
 
         Args:
             request: Django HTTP request object containing potential token parameter
 
         Returns:
-            HttpResponse: Redirect response to clean URL if token found,
-                         otherwise normal middleware response
+            HttpResponse: Redirect to the clean URL without the token (logged in when
+                         the token is bound to this browser), to the login confirmation
+                         page for an unbound token on an anonymous visitor, or the
+                         normal response if there is no token
 
         Note:
-            Token is validated against cached user_id. Invalid, expired or already
-            used tokens do not authenticate the user; they are only logged, as the
-            token value itself must never reach the response.
+            A link carrying someone else's token must never switch the visitor's
+            account unnoticed. Invalid, expired or already used tokens are only
+            logged, as the token value itself must never reach the response.
 
         """
         # Extract authentication token from query parameters
         token = request.GET.get("token")
-        if token:
-            # Retrieve user_id associated with this token from cache
-            user_id = cache.get(session_token_key(token))
-            if user_id:
-                try:
-                    # Authenticate user if valid user_id found
-                    user = get_user_model().objects.get(pk=user_id)
-                    welcome_user(request, user)
-                    login(request, user, backend=get_user_backend())
-                    # Delete token after use to prevent replay attacks
-                    cache.delete(session_token_key(token))
-                except get_user_model().DoesNotExist:
-                    # Token pointed at a user that no longer exists
-                    logger.warning("Cross-subdomain login token referenced missing user %s", user_id)
-            else:
-                # Expired, already used or forged token: the user stays anonymous
-                logger.info(
-                    "Cross-subdomain login token not found in cache for host %s path %s",
-                    request.get_host(),
-                    request.path,
-                )
+        if not token:
+            return self.get_response(request)
 
-            # Parse current URL to remove token parameter
-            parsed = urlparse(request.get_full_path())
-            query = parse_qs(parsed.query, keep_blank_values=True)
+        # Rebuild the URL from the local path only, so it can never point to another host
+        query = request.GET.copy()
+        query.pop("token", None)
+        clean_url = safe_local_url(request.path) or "/"
+        if query:
+            clean_url = f"{clean_url}?{query.urlencode()}"
 
-            # Remove token from query parameters and rebuild URL
-            query.pop("token", None)
-            cleaned_query = urlencode(query, doseq=True)
-            clean_url = urlunparse(parsed._replace(query=cleaned_query))
+        stored = read_session_token(token)
+        if not stored:
+            # Expired, already used or forged token: the user stays anonymous
+            logger.info(
+                "Cross-subdomain login token not found in cache for host %s path %s",
+                request.get_host(),
+                request.path,
+            )
+            return protect_token_response(redirect(clean_url))
 
-            # Redirect to clean URL without token exposure
-            return redirect(clean_url)
+        user_id, binding = stored
+        if is_bound_session_token(request, binding):
+            return self._login_bound(request, token, user_id, clean_url)
 
-        # Continue with normal request processing if no token
-        return self.get_response(request)
+        # A visitor already logged in keeps their session, whoever the token belongs to
+        if get_user(request).is_authenticated:
+            return protect_token_response(redirect(clean_url))
+
+        # Ask the anonymous visitor to confirm the account before logging in
+        request.session[PENDING_LOGIN_TOKEN_SESSION_KEY] = [token, clean_url]
+        return protect_token_response(redirect("login_token_confirm"))
+
+    @staticmethod
+    def _login_bound(request: HttpRequest, token: str, user_id: int, clean_url: str) -> HttpResponse:
+        """Log in the browser that requested the token, consuming token and binding cookie.
+
+        Only the request that actually removes the token from the cache logs in.
+        """
+        if not consume_session_token(token):
+            logger.info("Cross-subdomain login token already consumed for host %s", request.get_host())
+        else:
+            try:
+                user = get_user_model().objects.get(pk=user_id)
+                welcome_user(request, user)
+                login(request, user, backend=get_user_backend())
+            except get_user_model().DoesNotExist:
+                logger.warning("Cross-subdomain login token referenced missing user %s", user_id)
+
+        response = redirect(clean_url)
+        response.delete_cookie(LOGIN_BINDING_COOKIE, domain=login_binding_cookie_domain(request))
+        return protect_token_response(response)

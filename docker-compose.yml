@@ -21,6 +21,7 @@ services:
     volumes:
       - .:/code
       - media_data:/code/media
+      - media_bkp_data:/code/media_bkp
       - static_data:/code/static
     env_file:
       - path: .env
@@ -43,4 +44,5 @@ services:
 volumes:
   pgdata:
   media_data:
+  media_bkp_data:
   static_data:
