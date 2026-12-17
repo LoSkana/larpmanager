@@ -97,9 +97,6 @@ msgstr ""
 msgid "Free donation"
 msgstr ""
 
-msgid "Available"
-msgstr ""
-
 msgid "Registrations on external link"
 msgstr ""
 
@@ -999,7 +996,22 @@ msgstr ""
 msgid "You have exceeded the maximum number of selectable options"
 msgstr ""
 
+#, python-format
+msgid "Select at least %(number)d options"
+msgstr ""
+
+#, python-format
+msgid "Enter at least %(number)d characters"
+msgstr ""
+
+#, python-format
+msgid "Enter at least %(number)d, or 0"
+msgstr ""
+
 msgid "You have exceeded the maximum text length"
+msgstr ""
+
+msgid "Available"
 msgstr ""
 
 msgid "Option no longer available"
@@ -1009,6 +1021,14 @@ msgid "Invalid ticket selection"
 msgstr ""
 
 msgid "Read only"
+msgstr ""
+
+#, python-format
+msgid "%(price)s%(currency)s per unit"
+msgstr ""
+
+#, python-format
+msgid "minimum %(number)d"
 msgstr ""
 
 msgid "Not selected"
@@ -1349,9 +1369,9 @@ msgid "Patron / Reduced"
 msgstr ""
 
 msgid ""
-"The ratio between reduced and patron tickets, multiplied by 10. Example: 10 "
-"-> 1 reduced ticket for 1 patron ticket. 20 -> 2 reduced tickets for 1 "
-"patron ticket. 5 -> 1 reduced ticket for 2 patron tickets"
+"The ratio between reduced and patron tickets, multiplied by 10. Example: 10 -"
+"> 1 reduced ticket for 1 patron ticket. 20 -> 2 reduced tickets for 1 patron "
+"ticket. 5 -> 1 reduced ticket for 2 patron tickets"
 msgstr ""
 
 msgid "Count unpaid tickets"
@@ -4800,6 +4820,14 @@ msgstr ""
 msgid "The character field of computed type that will be updated"
 msgstr ""
 
+msgid "Per unit of"
+msgstr ""
+
+msgid ""
+"Optional - Character field of quantity type: the amount is applied once for "
+"each unit entered in it"
+msgstr ""
+
 msgid ""
 "If you select one (or more) character abilities, this modifier applies only "
 "to characters with all of them"
@@ -4869,6 +4897,9 @@ msgstr ""
 msgid "Computed"
 msgstr ""
 
+msgid "The minimum cannot be greater than the maximum"
+msgstr ""
+
 msgid "Additional"
 msgstr ""
 
@@ -4916,6 +4947,15 @@ msgstr ""
 msgid ""
 "For text questions, maximum number of characters; For multiple options, "
 "maximum number of options (0 = no limit)"
+msgstr ""
+
+msgid "Minimum length"
+msgstr ""
+
+msgid ""
+"For text questions, minimum number of characters; For multiple options, "
+"minimum number of options; For quantity questions, minimum quantity (0 = no "
+"minimum, checked only when answered)"
 msgstr ""
 
 msgid "Printable"
@@ -4972,6 +5012,15 @@ msgid ""
 "limit)"
 msgstr ""
 
+msgid "Unit price"
+msgstr ""
+
+msgid ""
+"For quantity questions, price of each unit: the participant pays the "
+"quantity times this price (a negative value is a discount for each unit, "
+"allowed only with a maximum quantity)"
+msgstr ""
+
 msgid ""
 "Optional - If you select one (or more) factions, the question will only be "
 "shown to participants with characters in all chosen factions"
@@ -5011,6 +5060,11 @@ msgid "Enter whether the option can be included in the gifted signups"
 msgstr ""
 
 msgid "Select which form this question belongs to"
+msgstr ""
+
+msgid ""
+"A negative unit price (discount) requires a maximum quantity, to limit the "
+"discount"
 msgstr ""
 
 msgid "Price"
@@ -6514,6 +6568,16 @@ msgstr ""
 msgid "options: <span class=\"count\"></span> / %(max)s"
 msgstr ""
 
+msgid "options"
+msgstr ""
+
+msgid "text length"
+msgstr ""
+
+#, python-format
+msgid "minimum %(min)s"
+msgstr ""
+
 msgid "After saving, add another"
 msgstr ""
 
@@ -6581,9 +6645,6 @@ msgid "Select"
 msgstr ""
 
 msgid "Watch the video guide"
-msgstr ""
-
-msgid "text length"
 msgstr ""
 
 msgid "Search location..."
@@ -6840,6 +6901,12 @@ msgstr ""
 msgid "Maximum value of the scale, starting from 1 (0 = default 5)"
 msgstr ""
 
+msgid "Maximum quantity"
+msgstr ""
+
+msgid "Highest number that can be entered (0 = no limit)"
+msgstr ""
+
 msgid "Options to rank"
 msgstr ""
 
@@ -6854,6 +6921,26 @@ msgid ""
 msgstr ""
 
 msgid "Maximum number of characters (0 = no limit)"
+msgstr ""
+
+msgid "Minimum options"
+msgstr ""
+
+msgid ""
+"Minimum number of options to select, checked only when answered (0 = no "
+"minimum)"
+msgstr ""
+
+msgid "Minimum quantity"
+msgstr ""
+
+msgid ""
+"Lowest number that can be entered, checked only when answered (0 = no "
+"minimum)"
+msgstr ""
+
+msgid ""
+"Minimum number of characters, checked only when answered (0 = no minimum)"
 msgstr ""
 
 msgid "Add at least one option for this question type"
@@ -10340,6 +10427,27 @@ msgstr ""
 msgid "Casting management for:"
 msgstr ""
 
+msgid "Not chosen"
+msgstr ""
+
+msgid "elements no participant put in their preferences"
+msgstr ""
+
+msgid "Didn't choose"
+msgstr ""
+
+msgid "participants who did not send their preferences"
+msgstr ""
+
+msgid "Email list"
+msgstr ""
+
+msgid "Filters"
+msgstr ""
+
+msgid "customized"
+msgstr ""
+
 msgid "Participants:"
 msgstr ""
 
@@ -10394,15 +10502,6 @@ msgid ""
 msgstr ""
 
 msgid "Avoid"
-msgstr ""
-
-msgid "Elements NOT chosen"
-msgstr ""
-
-msgid "Participants that DID NOT send preferences"
-msgstr ""
-
-msgid "Email list"
 msgstr ""
 
 msgid "Characters left unassigned by the algorithm"
@@ -13223,9 +13322,6 @@ msgstr ""
 msgid "No elements are currently available"
 msgstr ""
 
-msgid "Unknown character"
-msgstr ""
-
 msgid "Hidden character"
 msgstr ""
 
@@ -13691,6 +13787,11 @@ msgstr ""
 msgid "(Optional) Faction names, comma-separated"
 msgstr ""
 
+msgid ""
+"(Optional) Name of a character field of quantity type: the amount counts "
+"once for each unit entered in it"
+msgstr ""
+
 msgid "(Optional) Display order"
 msgstr ""
 
@@ -13772,6 +13873,18 @@ msgstr ""
 msgid ""
 "Optional - For text questions, maximum number of characters; For multiple "
 "options, maximum number of options (0 = no limit)"
+msgstr ""
+
+msgid ""
+"Optional - For text questions, minimum number of characters; For multiple "
+"options, minimum number of options; For quantity questions, minimum quantity "
+"(0 = no minimum)"
+msgstr ""
+
+msgid ""
+"Optional - For quantity questions, price of each unit (0 = no extra cost; a "
+"negative value is a discount for each unit, allowed only with a maximum "
+"quantity)"
 msgstr ""
 
 msgid "The name of the question this option belongs to"
@@ -13894,9 +14007,6 @@ msgid "Deliveries"
 msgstr ""
 
 msgid "Plot Roles"
-msgstr ""
-
-msgid "unsubscribe"
 msgstr ""
 
 #, python-format
@@ -14525,9 +14635,6 @@ msgid "Symbols for date of birth do not match (check exact date)"
 msgstr ""
 
 msgid "Place of birth not included in the ISTAT list"
-msgstr ""
-
-msgid "Flags"
 msgstr ""
 
 msgid "Registration completed successfully!"
@@ -15175,9 +15282,6 @@ msgstr ""
 msgid "This character is already a member or has a pending invite"
 msgstr ""
 
-msgid "Guild invite"
-msgstr ""
-
 #, python-format
 msgid ""
 "You have been invited to join the guild %(guild)s with your character "
@@ -15218,9 +15322,6 @@ msgid "Invite declined"
 msgstr ""
 
 msgid "Cannot kick the last admin of the guild"
-msgstr ""
-
-msgid "Removed from guild"
 msgstr ""
 
 #, python-format

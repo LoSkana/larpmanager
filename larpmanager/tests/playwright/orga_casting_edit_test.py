@@ -57,6 +57,8 @@ def test_orga_casting_edit(pw_page: Any) -> None:
 
     # edit icon not available while config is disabled
     go_to(page, live_server, "/test/manage/casting")
+    expect_normalized(page, page.locator("#didnt_choose summary"), "1")
+    page.locator("#didnt_choose summary").click()
     expect_normalized(page, page.locator("#didnt_choose"), "Admin Test")
     expect(page.locator(".casting-edit-pref")).to_have_count(0)
 
@@ -69,6 +71,7 @@ def test_orga_casting_edit(pw_page: Any) -> None:
 
     # fill preferences from the popup, below the participant minimum
     go_to(page, live_server, "/test/manage/casting")
+    page.locator("#didnt_choose summary").click()
     page.locator("#didnt_choose .casting-edit-pref").first.click()
     edit_iframe = get_modal_iframe(page)
     edit_iframe.locator("#char-list .char-card").filter(has_text="Test Character").click()

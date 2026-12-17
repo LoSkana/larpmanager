@@ -179,6 +179,7 @@ body.landing .footer-links {
   display: flex;
   gap: 1.5rem;
   justify-content: center;
+  align-items: center;
   margin-bottom: 0.8rem;
   flex-wrap: wrap;
 }
@@ -191,6 +192,24 @@ body.landing .footer-links a {
 
 body.landing .footer-links a:hover {
   color: #fff;
+}
+
+body.landing .footer-links a.footer-cta {
+  padding: 0.15rem 0.9rem;
+  border: 1px solid var(--teal-bright);
+  border-radius: 999px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+body.landing .footer-links a.footer-cta:hover {
+  background: var(--teal-bright);
+  color: var(--ink);
 }
 
 /* ---------- Messages / staging ---------- */
@@ -677,19 +696,18 @@ body.landing section.land:has(.usage-free) {
 }
 
 body.landing .usage-free {
-  text-align: center;
+  max-width: 46rem;
   margin: 0 auto 2.5rem;
 }
 
 body.landing .usage-points {
   list-style: none;
   padding: 0;
-  margin: 0 auto 1.2rem;
+  margin: 0 0 1.2rem;
   max-width: 34rem;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 0.8rem 2rem;
-  text-align: left;
 }
 
 body.landing .usage-points li {
@@ -708,8 +726,7 @@ body.landing .usage-points i {
 
 body.landing .usage-nocut {
   color: var(--text-dim);
-  max-width: 34rem;
-  margin: 0 auto 1.5rem;
+  margin: 0 0 1.5rem;
 }
 
 body.landing .usage-sections {

@@ -37,7 +37,7 @@ from larpmanager.cache.question import get_cached_writing_questions, get_charact
 from larpmanager.cache.registration_counts import get_registration_counts, get_run_assigned_character_ids
 from larpmanager.cache.rels import refresh_character_relationships_background
 from larpmanager.cache.writing import get_cached_relationship_tags
-from larpmanager.forms.base import BaseModelForm, get_question_key
+from larpmanager.forms.base import BaseModelForm, MinLengthQuestionFormMixin, get_question_key
 from larpmanager.forms.utils import (
     AssociationMemberS2Widget,
     CharacterDualListWidget,
@@ -1363,7 +1363,7 @@ class OrgaCharacterForm(CharacterForm):
             CharacterConfig.objects.filter(character=instance, name="inactive").delete()
 
 
-class OrgaWritingQuestionForm(BaseModelForm):
+class OrgaWritingQuestionForm(MinLengthQuestionFormMixin, BaseModelForm):
     """Form for OrgaWritingQuestion."""
 
     page_info = _("Manage the questions displayed in the character writing form")
@@ -1392,6 +1392,8 @@ class OrgaWritingQuestionForm(BaseModelForm):
         if writing_typ:
             label = QuestionApplicable(writing_typ).label.capitalize()
             self.page_title = label + " " + _("Sheet")
+
+        self.init_min_length()
 
         self._init_type()
 

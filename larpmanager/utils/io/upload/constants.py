@@ -39,7 +39,7 @@ _SCALE_MIN = 0.1
 _HTML_TAG_RE = re.compile(r"<[a-zA-Z][^>]*>")
 
 # Criterion and delivery columns whose empty value is meaningful: it clears the relation instead of being ignored
-_RELATION_COLUMNS = frozenset({"prerequisites", "requirements", "factions", "characters"})
+_RELATION_COLUMNS = frozenset({"prerequisites", "requirements", "factions", "characters", "per_unit"})
 
 _ABILITY_PLAIN_FIELDS = frozenset({"descr"})
 
