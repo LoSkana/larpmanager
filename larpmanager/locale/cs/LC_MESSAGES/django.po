@@ -363,9 +363,6 @@ msgstr "Událost"
 msgid "Field"
 msgstr "Pole"
 
-msgid "Flags"
-msgstr "Vlajky"
-
 msgctxt "event"
 msgid "Genre"
 msgstr "Žánr"
@@ -2601,9 +2598,6 @@ msgstr "sbírky"
 msgid "text length"
 msgstr "délka textu"
 
-msgid "unsubscribe"
-msgstr "odhlásit se"
-
 msgid "A4 landscape"
 msgstr "A4 na šířku"
 
@@ -2693,9 +2687,6 @@ msgstr "Sekce formuláře"
 
 msgid "Full payment"
 msgstr "Úplná platba"
-
-msgid "Guild invite"
-msgstr "Pozvánka do cechu"
 
 #, python-format
 msgid "Hi %(name)s,"
@@ -4453,9 +4444,6 @@ msgstr "Název vstupenky"
 msgid "Total collection:"
 msgstr "Celková sbírka:"
 
-msgid "Unknown character"
-msgstr "Neznámý znak"
-
 msgid "Your character is"
 msgstr "Tvoje postava je"
 
@@ -4651,9 +4639,6 @@ msgstr "Registrační e-mail"
 
 msgid "Registrations open"
 msgstr "Registrace jsou otevřeny"
-
-msgid "Removed from guild"
-msgstr "Vyloučen z cechu"
 
 msgid "Request submitted:"
 msgstr "Odeslana žádost:"

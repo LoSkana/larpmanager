@@ -363,9 +363,6 @@ msgstr "Event"
 msgid "Field"
 msgstr "Felt"
 
-msgid "Flags"
-msgstr "Flag"
-
 msgctxt "event"
 msgid "Genre"
 msgstr "Genre"
@@ -2601,9 +2598,6 @@ msgstr "indsamlinger"
 msgid "text length"
 msgstr "tekstlængde"
 
-msgid "unsubscribe"
-msgstr "afmeld"
-
 msgid "A4 landscape"
 msgstr "A4 liggende"
 
@@ -2693,9 +2687,6 @@ msgstr "Formularafsnit"
 
 msgid "Full payment"
 msgstr "Fuld betaling"
-
-msgid "Guild invite"
-msgstr "Invitation til et guild"
 
 #, python-format
 msgid "Hi %(name)s,"
@@ -4453,9 +4444,6 @@ msgstr "Billettens navn"
 msgid "Total collection:"
 msgstr "Samlet indsamling:"
 
-msgid "Unknown character"
-msgstr "Ukendt tegn"
-
 msgid "Your character is"
 msgstr "Din karakter er"
 
@@ -4651,9 +4639,6 @@ msgstr "E-mail om tilmelding"
 
 msgid "Registrations open"
 msgstr "Tilmeldinger åbne"
-
-msgid "Removed from guild"
-msgstr "Fjernet fra guilden"
 
 msgid "Request submitted:"
 msgstr "Anmodning indsendt:"

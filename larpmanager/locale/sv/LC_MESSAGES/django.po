@@ -363,9 +363,6 @@ msgstr "Evenemang"
 msgid "Field"
 msgstr "Fält"
 
-msgid "Flags"
-msgstr "Flaggor"
-
 msgctxt "event"
 msgid "Genre"
 msgstr "Genre"
@@ -2601,9 +2598,6 @@ msgstr "penninginsamlingar"
 msgid "text length"
 msgstr "textlängd"
 
-msgid "unsubscribe"
-msgstr "avregistrera sig"
-
 msgid "A4 landscape"
 msgstr "A4 liggande"
 
@@ -2693,9 +2687,6 @@ msgstr "Formuläravsnitt"
 
 msgid "Full payment"
 msgstr "Full betalning"
-
-msgid "Guild invite"
-msgstr "Inbjudan till gillet"
 
 #, python-format
 msgid "Hi %(name)s,"
@@ -4453,9 +4444,6 @@ msgstr "Biljettens namn"
 msgid "Total collection:"
 msgstr "Total insamling:"
 
-msgid "Unknown character"
-msgstr "Okänt tecken"
-
 msgid "Your character is"
 msgstr "Din karaktär är"
 
@@ -4651,9 +4639,6 @@ msgstr "Registreringsmejl"
 
 msgid "Registrations open"
 msgstr "Registreringar öppna"
-
-msgid "Removed from guild"
-msgstr "Utsluten ur guilden"
 
 msgid "Request submitted:"
 msgstr "Begäran inlämnad:"
