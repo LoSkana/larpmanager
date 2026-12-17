@@ -20,6 +20,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import random
 import re
 import unicodedata
@@ -53,7 +54,7 @@ from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
-from django.utils.html import strip_tags
+from django.utils.html import escape, strip_tags
 from django.utils.text import Truncator
 from django.utils.translation import gettext_lazy as _, override
 from django.views.decorators.cache import cache_page
@@ -142,6 +143,8 @@ from larpmanager.views.user.member import get_user_backend
 if TYPE_CHECKING:
     from uuid import UUID
 
+logger = logging.getLogger(__name__)
+
 # Refuse oversized SNS bodies before parsing them
 MAX_SNS_PAYLOAD_SIZE = 256 * 1024
 
@@ -195,8 +198,8 @@ def ludomanager(template_context: Any, http_request: Any) -> Any:
 def contact(request: HttpRequest) -> Any:
     """Handle contact form submissions and display contact page.
 
-    Processes contact form data and sends emails to administrators when valid
-    submissions are received.
+    Processes contact form data and sends emails to administrators. Submissions
+    rejected by the form checks are logged and forwarded too, flagged as rejected.
 
     Args:
         request: Django HTTP request object
@@ -211,11 +214,14 @@ def contact(request: HttpRequest) -> Any:
         form = LarpManagerContact(request.POST, request=request)
         if form.is_valid():
             ct = form.cleaned_data["email"]
+            logger.info("Contact submission from %s: %s", ct, form.cleaned_data["content"])
             for _name, email in conf_settings.ADMINS:
                 subj = "LarpManager contact - " + ct
                 body = form.cleaned_data["content"]
                 my_send_mail(subj, body, email)
                 done = True
+        else:
+            _forward_rejected_contact(request, form)
     else:
         form = LarpManagerContact(request=request)
 
@@ -224,6 +230,22 @@ def contact(request: HttpRequest) -> Any:
 
     set_seo_texts(context, "contact")
     return render(request, "larpmanager/landing/contact.html", context)
+
+
+def _forward_rejected_contact(request: HttpRequest, form: LarpManagerContact) -> None:
+    """Log a contact submission rejected by the form checks and forward it to the administrators."""
+    sender = " ".join(str(request.POST.get("email", "")).split())[:200]
+    content = str(request.POST.get("content", ""))[:3000]
+    if not content.strip():
+        return
+
+    errors = {field: [str(error) for error in field_errors] for field, field_errors in form.errors.items()}
+    logger.warning("Contact submission rejected from %s (%s): %s", sender, errors, content)
+
+    errors_html = "".join(f"<li>{escape(field)}: {escape(' '.join(msgs))}</li>" for field, msgs in errors.items())
+    body = f"<p>Rejected by form checks:</p><ul>{errors_html}</ul><hr />{escape(content)}"
+    for _name, email in conf_settings.ADMINS:
+        my_send_mail("LarpManager contact (rejected) - " + sender, body, email)
 
 
 def go_redirect(
