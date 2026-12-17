@@ -19,7 +19,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 from __future__ import annotations
 
-import csv
 import io
 import zipfile
 from typing import Any
@@ -28,7 +27,21 @@ import pandas as pd
 from django.http import HttpResponse
 
 from larpmanager.utils.io.download.writing import export_data
-from larpmanager.utils.security.csv_validation import SanitizingCsvWriter, sanitize_dataframe
+from larpmanager.utils.security.csv_validation import sanitize_dataframe
+
+# Byte order mark at the start of every exported CSV: without it, spreadsheet programs
+# such as Excel read the UTF-8 file in the local legacy encoding and garble accented letters.
+CSV_BOM = "\ufeff"
+
+
+def csv_response(filename: str) -> HttpResponse:
+    """Return an HttpResponse for a UTF-8 CSV download, already started with the byte order mark."""
+    response = HttpResponse(
+        content_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+    response.write(CSV_BOM)
+    return response
 
 
 def _temp_csv_file(column_headers: Any, data_rows: Any) -> Any:
@@ -36,8 +49,7 @@ def _temp_csv_file(column_headers: Any, data_rows: Any) -> Any:
     df = sanitize_dataframe(pd.DataFrame(data_rows, columns=column_headers))
     buffer = io.StringIO()
     df.to_csv(buffer, index=False)
-    buffer.seek(0)
-    return buffer.getvalue()
+    return CSV_BOM + buffer.getvalue()
 
 
 def zip_exports(context: Any, exports: Any, filename: Any) -> Any:
@@ -68,16 +80,3 @@ def download(context: Any, typ: Any, nm: Any) -> Any:
     """Generate downloadable ZIP export for model type."""
     exports = export_data(context, typ)
     return zip_exports(context, exports, nm.capitalize())
-
-
-def get_writer(context: dict, nm: str) -> tuple[HttpResponse, csv.writer]:
-    """Create CSV writer with proper headers for file download."""
-    # Create HTTP response with CSV content type and download headers
-    response = HttpResponse(
-        content_type="text/csv",
-        headers={"Content-Disposition": 'attachment; filename="{}-{}.csv"'.format(context["event"], nm)},
-    )
-
-    # Initialize CSV writer with tab delimiter
-    writer = SanitizingCsvWriter(csv.writer(response, delimiter="\t"))
-    return response, writer

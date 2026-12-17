@@ -70,6 +70,7 @@ from larpmanager.utils.core.exceptions import ReturnNowError
 from larpmanager.utils.edit.autosave import set_auto_save_writing
 from larpmanager.utils.edit.backend import _setup_char_finder
 from larpmanager.utils.io.download import download
+from larpmanager.utils.io.download.core import csv_response
 from larpmanager.utils.services.bulk import (
     handle_bulk_characters,
     handle_bulk_factions,
@@ -238,9 +239,8 @@ def writing_example(context: dict, typ: Any) -> Any:
     csv_writer = csv.writer(csv_buffer, quoting=csv.QUOTE_ALL)
     csv_writer.writerows(example_csv_rows)
 
-    csv_buffer.seek(0)
-    response = HttpResponse(csv_buffer, content_type="text/csv")
-    response["Content-Disposition"] = "attachment; filename=example.csv"
+    response = csv_response("example.csv")
+    response.write(csv_buffer.getvalue())
 
     return response
 
