@@ -3693,6 +3693,9 @@ msgstr "Ingen kønsangivelse"
 msgid "Non-residential"
 msgstr "Uden overnatning"
 
+msgid "Open in new tab"
+msgstr "Åbn i ny fane"
+
 msgid "Options to rank"
 msgstr "Muligheder at rangere"
 
@@ -8699,6 +8702,9 @@ msgstr "Udfyld eventets forberedende workshops"
 
 msgid "Get to know all the characters before the event"
 msgstr "Lær alle karaktererne at kende før eventet"
+
+msgid "If checked, the link opens in a new browser tab"
+msgstr "Hvis markeret, åbnes linket i en ny browserfane"
 
 msgctxt "event"
 msgid "If selected, the genre is shown for each event."

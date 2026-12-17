@@ -3693,6 +3693,9 @@ msgstr "Sans mention du sexe"
 msgid "Non-residential"
 msgstr "Non résidentiel"
 
+msgid "Open in new tab"
+msgstr "Ouvrir dans un nouvel onglet"
+
 msgid "Options to rank"
 msgstr "Options à classer"
 
@@ -8712,6 +8715,10 @@ msgstr "Complète les ateliers de préparation de l'événement"
 
 msgid "Get to know all the characters before the event"
 msgstr "Découvre tous les personnages avant l'événement"
+
+msgid "If checked, the link opens in a new browser tab"
+msgstr ""
+"Si tu coches cette case, le lien s'ouvre dans un nouvel onglet du navigateur"
 
 msgctxt "event"
 msgid "If selected, the genre is shown for each event."

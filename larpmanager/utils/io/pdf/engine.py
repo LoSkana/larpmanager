@@ -506,7 +506,7 @@ def _pdf_links(context: dict) -> str:
     if website:
         links.append((_("Website"), website))
 
-    links += [(button[0], button[2]) for button in context.get("buttons", [])]
+    links += [(name, link) for name, _tooltip, link, *_extra in context.get("buttons", [])]
 
     return "".join(f'<td class="pdf-center"><a href="{escape(url)}">{escape(name)}</a></td>' for name, url in links)
 
