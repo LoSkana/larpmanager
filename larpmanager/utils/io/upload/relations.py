@@ -179,6 +179,14 @@ def _assign_system(context: dict, element: Any, logs: list[str], value: str) -> 
         logs.append(f"ERR - system not found: {value}")
 
 
+PER_UNIT_NOT_FOUND = "ERR - quantity field not found"
+
+
+def _per_unit_error(logs: list[str]) -> str | None:
+    """Return the error of a quantity field not found, as the element must not be saved without it."""
+    return next((log for log in logs if log.startswith(PER_UNIT_NOT_FOUND)), None)
+
+
 def _assign_per_unit(context: dict, element: Any, logs: list[str], value: str) -> None:
     """Assign by name the character field of quantity type counting the amount per unit (empty to remove it)."""
     if not value.strip():
@@ -192,7 +200,7 @@ def _assign_per_unit(context: dict, element: Any, logs: list[str], value: str) -
     if question:
         element.per_unit = question
     else:
-        logs.append(f"ERR - quantity field not found: {value}")
+        logs.append(f"{PER_UNIT_NOT_FOUND}: {value}")
 
 
 def _assign_operation(element: Any, logs: list[str], value: str) -> None:

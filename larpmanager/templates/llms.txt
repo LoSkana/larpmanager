@@ -17,7 +17,7 @@
 ## Pricing
 
 - **Free** (€0/forever): Full access to the hosted platform, unlimited events/players/registrations, complete feature access, community support via Discord
-- **Support plan** (€1/registration or 1% on tickets sold, whichever preferred): Everything in Free plus priority technical support, SLA, 24/7 infrastructure monitoring, and custom feature development. No monthly fees - charges only when events run.
+- **Optional support** (€1/registration or 1% on tickets sold, whichever preferred): Everything in Free plus priority technical support, SLA, 24/7 infrastructure monitoring, and custom feature development. No monthly fees - charges only when events run.
 - **Self-host** (free/open source): Full source code on GitHub, self-managed infrastructure, complete data control, all features included. No guaranteed SLA.
 
 ## Links

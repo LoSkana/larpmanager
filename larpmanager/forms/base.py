@@ -35,7 +35,7 @@ from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 from django_select2 import forms as s2forms
 
-from larpmanager.cache.basic import get_event_association_id
+from larpmanager.cache.basic import get_event_association_id, get_run_basic_cache
 from larpmanager.cache.config import get_association_config, get_config_default, get_event_config
 from larpmanager.cache.question import get_cached_registration_questions, skip_registration_question
 from larpmanager.forms.utils import (
@@ -57,7 +57,10 @@ from larpmanager.models.form import (
     RegistrationQuestion,
     RegistrationQuestionType,
     WritingQuestionType,
+    get_min_length_types,
     get_writing_max_length,
+    is_unit_price_allowed,
+    parse_quantity,
 )
 from larpmanager.models.registration import RegistrationTicket
 from larpmanager.models.utils import (
@@ -67,10 +70,11 @@ from larpmanager.models.utils import (
     get_attr,
     get_option_form_text as util_get_option_form_text,
     strip_tags,
+    upload_storage_name,
 )
 from larpmanager.models.writing import Faction, get_event_class_parent, get_event_elements
+from larpmanager.utils.core.validators import upload_file_validator
 from larpmanager.utils.registrations.questions import sanitize_ranking
-from larpmanager.utils.security.file_validation import normalize_filename
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -511,6 +515,22 @@ class BaseModelForm(FormMixin, forms.ModelForm):
             attr.add(ch)
 
 
+class MinLengthQuestionFormMixin:
+    """Handle the optional minimum length field of the question edit forms."""
+
+    def init_min_length(self) -> None:
+        """Make the minimum length optional (blank means no minimum)."""
+        if "min_length" in self.fields:
+            self.fields["min_length"].required = False
+
+    def clean_min_length(self) -> int:
+        """Treat blank minimum as 0, and reset it for question types that do not support it."""
+        value = self.cleaned_data.get("min_length") or 0
+        if self.cleaned_data.get("typ", self.instance.typ) not in get_min_length_types():
+            return 0
+        return value
+
+
 class BaseModelFormRun(BaseModelForm):
     """Form class for run-specific operations.
 
@@ -535,6 +555,56 @@ def max_selections_validator(max_choices: int) -> callable:
             raise ValidationError(_("You have exceeded the maximum number of selectable options"))
 
     return validator
+
+
+def min_selections_validator(min_choices: int) -> callable:
+    """Create a validator that requires a minimum number of selected options."""
+
+    def validator(selected_values: list) -> None:
+        """Validate that selected values reach the minimum required choices."""
+        if len(selected_values) < min_choices:
+            raise ValidationError(
+                _("Select at least %(number)d options") % {"number": min_choices},
+            )
+
+    return validator
+
+
+def min_length_validator(minimum_allowed_length: int) -> callable:
+    """Create a validator that requires a minimum text length after stripping HTML tags (empty text is accepted)."""
+
+    def validator(html_value: str) -> None:
+        """Validate that the plain text, if any, is at least minimum_allowed_length long."""
+        plain_text = strip_tags(html_value).strip()
+        if plain_text and len(plain_text) < minimum_allowed_length:
+            raise ValidationError(
+                _("Enter at least %(number)d characters") % {"number": minimum_allowed_length},
+            )
+
+    return validator
+
+
+def min_quantity_validator(minimum_quantity: int) -> callable:
+    """Create a validator that requires a minimum quantity (zero means not answered, and is accepted)."""
+
+    def validator(quantity: int) -> None:
+        """Validate that a non-zero quantity is at least minimum_quantity."""
+        if quantity and quantity < minimum_quantity:
+            raise ValidationError(
+                _("Enter at least %(number)d, or 0") % {"number": minimum_quantity},
+            )
+
+    return validator
+
+
+def text_length_validators(question: dict) -> list[callable]:
+    """Return the validators of the maximum and minimum text length of a question."""
+    validators = []
+    if question.get("max_length"):
+        validators.append(max_length_validator(question["max_length"]))
+    if question.get("min_length"):
+        validators.append(min_length_validator(question["min_length"]))
+    return validators
 
 
 def max_length_validator(maximum_allowed_length: int) -> callable:
@@ -1029,8 +1099,10 @@ class BaseRegistrationForm(BaseModelFormRun):
             self._apply_field_state(field_key, is_field_active=is_field_active)
 
         # Configure max length validation for applicable question types
-        if question.get("max_length") and question["typ"] in get_writing_max_length():
-            self.max_lengths[f"id_{field_key}"] = (question["max_length"], question["typ"])
+        max_length = question.get("max_length") or 0
+        min_length = (question.get("min_length") or 0) if question["typ"] in get_min_length_types() else 0
+        if (max_length or min_length) and question["typ"] in get_writing_max_length():
+            self.max_lengths[f"id_{field_key}"] = (max_length, question["typ"], min_length)
 
         # Mark mandatory fields with visual indicator and track for validation
         if question["status"] == QuestionStatus.MANDATORY:
@@ -1062,10 +1134,15 @@ class BaseRegistrationForm(BaseModelFormRun):
         return True, question["status"] == QuestionStatus.MANDATORY
 
     def _apply_field_state(self, field_key: str, *, is_field_active: bool) -> None:
-        """Mark the field as disabled and add a read only hint to its help text when not editable."""
+        """Mark the field as disabled and add a read only hint to its help text when not editable.
+
+        A read only field keeps its stored value, so it is not validated against the current limits.
+        """
         self.fields[field_key].disabled = not is_field_active
         if is_field_active:
             return
+
+        self.fields[field_key].validators = []
 
         hint = _("Read only")
         help_text = self.fields[field_key].help_text
@@ -1200,9 +1277,7 @@ class BaseRegistrationForm(BaseModelFormRun):
 
         # Apply length validation for text-based fields
         if field_key in ["name", "teaser", "text"]:
-            self.fields[field_key].validators = (
-                [max_length_validator(question["max_length"])] if question.get("max_length") else []
-            )
+            self.fields[field_key].validators = text_length_validators(question)
 
         return field_key
 
@@ -1217,7 +1292,7 @@ class BaseRegistrationForm(BaseModelFormRun):
 
         """
         # Set up validators based on question configuration
-        length_validators = [max_length_validator(question["max_length"])] if question.get("max_length") else []
+        length_validators = text_length_validators(question)
 
         # Choose widget based on whether field is active
         widget = WritingTinyMCE() if is_field_active else ReadOnlyWidget()
@@ -1269,6 +1344,7 @@ class BaseRegistrationForm(BaseModelFormRun):
             widget=widget,
             label=question["name"],
             help_text=help_text,
+            validators=[upload_file_validator()],
         )
 
         # Fall back to the stored path when no new file is submitted
@@ -1288,9 +1364,7 @@ class BaseRegistrationForm(BaseModelFormRun):
 
         """
         # Configure validators based on question settings
-        length_validators = (
-            [max_length_validator(question_config["max_length"])] if question_config.get("max_length") else []
-        )
+        length_validators = text_length_validators(question_config)
 
         # Choose widget based on whether field is active
         widget = forms.Textarea(attrs={"rows": 4}) if is_field_active else ReadOnlyWidget()
@@ -1320,9 +1394,7 @@ class BaseRegistrationForm(BaseModelFormRun):
             is_field_active: Whether the field should be editable (if False, shows as read-only text)
         """
         # Create validators based on max_length constraint
-        field_validators = (
-            [max_length_validator(form_question["max_length"])] if form_question.get("max_length") else []
-        )
+        field_validators = text_length_validators(form_question)
 
         # Choose widget based on whether field is active
         widget = forms.TextInput() if is_field_active else ReadOnlyWidget()
@@ -1400,11 +1472,11 @@ class BaseRegistrationForm(BaseModelFormRun):
 
         unit_price = Decimal(question.get("price") or 0)
         help_text = question["description"]
-        if unit_price:
+        if is_unit_price_allowed(unit_price, max_quantity):
             attrs["data-unit-price"] = str(unit_price)
             currency_symbol = self.params.get("currency_symbol")
             if not currency_symbol and self.params.get("run"):
-                currency_symbol = self.params["run"].event.association.get_currency_symbol()
+                currency_symbol = get_run_basic_cache(self.params["run"].id)["currency_symbol"]
             price_text = _("%(price)s%(currency)s per unit") % {
                 "price": decimal_to_str(unit_price),
                 "currency": currency_symbol or "",
@@ -1414,6 +1486,11 @@ class BaseRegistrationForm(BaseModelFormRun):
         if not is_field_active:
             attrs["readonly"] = "readonly"
 
+        min_quantity = question.get("min_length") or 0
+        if min_quantity:
+            min_text = _("minimum %(number)d") % {"number": min_quantity}
+            help_text = f"{help_text} ({min_text})" if help_text else min_text
+
         self.fields[field_key] = forms.IntegerField(
             required=is_required,
             min_value=0,
@@ -1421,10 +1498,13 @@ class BaseRegistrationForm(BaseModelFormRun):
             widget=forms.NumberInput(attrs=attrs),
             label=question["name"],
             help_text=help_text,
+            validators=[min_quantity_validator(min_quantity)] if min_quantity else [],
         )
 
         if question["id"] in self.answers:
-            self.initial[field_key] = self.answers[question["id"]].text
+            answer_text = self.answers[question["id"]].text
+            if answer_text and answer_text.strip():
+                self.initial[field_key] = parse_quantity(answer_text)
 
     def init_likert(self, field_key: str, question: dict, *, is_required: bool, is_field_active: bool = True) -> None:
         """Initialize a Likert scale field, rendered as radio choices from 1 to max_length.
@@ -1573,6 +1653,8 @@ class BaseRegistrationForm(BaseModelFormRun):
 
         # Add validator for maximum selection limit if specified
         field_validators = [max_selections_validator(question["max_length"])] if question.get("max_length") else []
+        if question.get("min_length"):
+            field_validators.append(min_selections_validator(question["min_length"]))
 
         # Create the multiple choice field with checkbox widget
         if not is_field_active:
@@ -1646,7 +1728,7 @@ class BaseRegistrationForm(BaseModelFormRun):
             ]:
                 self.save_registration_text(instance, oid, question)
             elif question["typ"] == BaseQuestionType.QUANTITY:
-                self.save_registration_text(instance, str(oid) if oid else None, question)
+                self.save_registration_text(instance, None if oid is None else str(oid), question)
             elif question["typ"] == WritingQuestionType.FILE:
                 self.save_registration_file(instance, oid, question)
             elif question["typ"] in (RegistrationQuestionType.RANKING, RegistrationQuestionType.FACTION_PREFERENCE):
@@ -1726,7 +1808,7 @@ class BaseRegistrationForm(BaseModelFormRun):
             return
 
         # New upload: store the file and keep its path in the answer text
-        path = default_storage.save(f"writing_answer/{generate_id(16)}_{normalize_filename(value.name)}", value)
+        path = default_storage.save(upload_storage_name("writing_answer", value.name), value)
 
         if question_id in self.answers:
             self.answers[question_id].text = path

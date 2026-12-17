@@ -30,13 +30,17 @@ allauth state is gone.
 from __future__ import annotations
 
 import re
+import secrets
 import time
 from typing import TYPE_CHECKING
 
+from django.core.cache import cache
 from django.utils.http import url_has_allowed_host_and_scheme
 
+from larpmanager.cache.skin import get_host_base_domain
+
 if TYPE_CHECKING:
-    from django.http import HttpRequest
+    from django.http import HttpRequest, HttpResponse
 
 # Session key holding (slug, timestamp) of the subdomain the login started from
 SSO_SLUG_SESSION_KEY = "sso_login_slug"
@@ -48,6 +52,14 @@ SSO_SLUG_MAX_AGE = 600
 # Lifetime of the one-shot token that carries the login across subdomains: long
 # enough for a slow mobile hop, short enough to stay a single-use handoff
 SESSION_TOKEN_TTL = 300
+
+# Cookie, set on the base domain so every subdomain receives it, binding a
+# cross-subdomain token to the browser that requested it
+LOGIN_BINDING_COOKIE = "lm_login_binding"
+
+# Session key holding the cross-subdomain token (and the page it landed on) of an
+# anonymous visitor, until they confirm to continue as the account it belongs to
+PENDING_LOGIN_TOKEN_SESSION_KEY = "pending_login_token"  # noqa: S105  # session key, not a secret
 
 # Session key holding (next_url, timestamp) of the last login/signup entry point
 # visited, used as a fallback when a user abandons that attempt (e.g. to register
@@ -80,8 +92,54 @@ _AFTER_LOGIN_RE = re.compile(r"/after_login/(?P<slug>[-\w]+)/")
 
 
 def session_token_key(token: str) -> str:
-    """Return the cache key holding the user id for a cross-subdomain token."""
+    """Return the cache key holding the user id and browser binding of a cross-subdomain token."""
     return f"session_token:{token}"
+
+
+def issue_session_token(user_id: int) -> tuple[str, str]:
+    """Create a single use cross-subdomain token for the user, returning it with its browser binding."""
+    token = secrets.token_urlsafe(32)
+    binding = secrets.token_urlsafe(32)
+    cache.set(session_token_key(token), [user_id, binding], timeout=SESSION_TOKEN_TTL)
+    return token, binding
+
+
+def read_session_token(token: str) -> tuple[int, str] | None:
+    """Return (user id, browser binding) of a valid cross-subdomain token, None if expired or unknown."""
+    stored = cache.get(session_token_key(token))
+    try:
+        user_id, binding = stored
+    except (TypeError, ValueError):
+        return None
+    return user_id, binding
+
+
+def consume_session_token(token: str) -> bool:
+    """Delete a cross-subdomain token, True only for the one caller that actually removed it.
+
+    The cache delete is atomic, so of concurrent requests carrying the same token
+    only one gets True and may log in.
+    """
+    return bool(cache.delete(session_token_key(token)))
+
+
+def protect_token_response(response: HttpResponse) -> HttpResponse:
+    """Keep a response handling a login token out of Referer headers and caches."""
+    response["Referrer-Policy"] = "no-referrer"
+    response["Cache-Control"] = "no-store"
+    return response
+
+
+def is_bound_session_token(request: HttpRequest, binding: str) -> bool:
+    """Check that the token was requested by this same browser."""
+    cookie = request.COOKIES.get(LOGIN_BINDING_COOKIE, "")
+    return bool(cookie) and secrets.compare_digest(cookie, binding)
+
+
+def login_binding_cookie_domain(request: HttpRequest) -> str | None:
+    """Return the base domain the binding cookie is shared on, None for a bare host."""
+    domain = get_host_base_domain(request.get_host()).partition(":")[0]
+    return domain if "." in domain else None
 
 
 def extract_after_login_slug(next_url: str | None) -> str | None:

@@ -63,6 +63,7 @@ from larpmanager.utils.io.upload.relations import (
     _assign_system,
     _assign_type,
     _assign_visible_characters,
+    _per_unit_error,
     _resolve_exp_system,
 )
 
@@ -383,6 +384,10 @@ def _rule_load(context: dict, csv_row: dict) -> str:
     if was_created and not rule.field_id:
         return f"ERR - Cannot create rule '{number}': missing required 'field'"
 
+    per_unit_error = _per_unit_error(logs)
+    if per_unit_error:
+        return f"ERR - Cannot save rule '{number}': {per_unit_error.removeprefix('ERR - ')}"
+
     rule.save()
     save_log(context, RuleExp, rule, operation_type=LogOperationType.UPLOAD)
 
@@ -522,6 +527,12 @@ def _criterion_load(context: dict, csv_row: dict) -> str:
         if _skip_row_field(field_name, field_value, ("number",)):
             continue
         _apply_criterion_field(context, criterion, logs, field_name, field_value)
+
+    per_unit_error = _per_unit_error(logs)
+    if per_unit_error:
+        # Undo the criterion created for this row
+        transaction.set_rollback(True)
+        return f"ERR - Cannot save criterion '{number}': {per_unit_error.removeprefix('ERR - ')}"
 
     criterion.save()
     save_log(context, CriterionExp, criterion, operation_type=LogOperationType.UPLOAD)

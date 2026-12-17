@@ -19,7 +19,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 from __future__ import annotations
 
+from decimal import Decimal, InvalidOperation
 from typing import TYPE_CHECKING
+
+from django.core.exceptions import ValidationError
 
 from larpmanager.models.form import (
     BaseQuestionType,
@@ -55,6 +58,9 @@ from larpmanager.utils.io.upload.relations import _assign_requirements
 
 if TYPE_CHECKING:
     from django.forms import Form
+
+# Unit prices are stored with max_digits=10 and decimal_places=2
+_MAX_PRICE = Decimal("1e8")
 
 
 def form_load(
@@ -294,13 +300,47 @@ def _process_question_field(
         validated_value = field_mappings[field_name][validated_value]
 
     # Handle special case for numeric field conversion
-    if field_name == "max_length":
-        validated_value = _to_int(field_value)
-    elif field_name == "price":
-        validated_value = _to_decimal(field_value)
+    try:
+        if field_name in ("max_length", "min_length"):
+            validated_value = _to_int(field_value)
+        elif field_name == "price":
+            validated_value = _to_price(field_value)
+    except (ValueError, ArithmeticError):
+        return f"ERR - invalid value {field_value} for field {field_name}"
 
     # Set the validated value on the instance
     setattr(question_instance, field_name, validated_value)
+    return None
+
+
+def _to_price(value: str) -> Decimal:
+    """Convert a unit price to a Decimal that fits the price field (two decimals, below 10^8)."""
+    price = _to_decimal(value)
+    if not price.is_finite():
+        raise InvalidOperation(value)
+    price = price.quantize(Decimal("0.01"))
+    if abs(price) >= _MAX_PRICE:
+        raise InvalidOperation(value)
+    return price
+
+
+def _process_question_fields(
+    row_data: dict, field_mappings: dict, question_instance: RegistrationQuestion | WritingQuestion
+) -> str | None:
+    """Apply every field of the row to the question, returning the first error."""
+    for field_name, field_value in row_data.items():
+        error = _process_question_field(field_name, field_value, field_mappings, question_instance)
+        if error:
+            return error
+    return None
+
+
+def _validate_question(question_instance: RegistrationQuestion | WritingQuestion) -> str | None:
+    """Return the error of the model validation of a question (minimum over maximum, discount without maximum)."""
+    try:
+        question_instance.clean()
+    except ValidationError as error:
+        return f"ERR - {'; '.join(error.messages)}"
     return None
 
 
@@ -349,10 +389,14 @@ def _questions_load(
     question_instance.name = question_name
 
     # Process and validate each field in the row data
-    for field_name, field_value in row_data.items():
-        error = _process_question_field(field_name, field_value, field_mappings, question_instance)
-        if error:
-            return error
+    error = _process_question_fields(row_data, field_mappings, question_instance) or _validate_question(
+        question_instance
+    )
+    if error:
+        # A question created only for the invalid row is removed
+        if was_created:
+            question_instance.delete()
+        return error
 
     # Save the configured instance to database
     question_instance.save()

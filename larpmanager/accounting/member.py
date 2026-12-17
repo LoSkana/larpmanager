@@ -50,7 +50,9 @@ from larpmanager.models.form import (
     RegistrationChoice,
     RegistrationOption,
     RegistrationQuestion,
-    parse_quantity,
+    RegistrationQuestionApplicable,
+    get_charged_quantity,
+    is_unit_price_allowed,
 )
 from larpmanager.models.member import Member, MemberConfig, get_user_membership
 from larpmanager.models.registration import Registration, TicketTier
@@ -217,11 +219,14 @@ def _init_choices(member: Member) -> dict[int, dict[int, dict[str, RegistrationQ
     # Priced quantities are listed like options, with the quantity as name and the total as price
     quantity_answers = (
         RegistrationAnswer.objects.filter(registration__member_id=member.id, question__typ=BaseQuestionType.QUANTITY)
+        .filter(question__applicable=RegistrationQuestionApplicable.REGISTRATION, question__deleted__isnull=True)
         .exclude(question__price=0)
         .select_related("question")
     )
     for answer in quantity_answers.order_by("question__order"):
-        quantity = parse_quantity(answer.text)
+        if not is_unit_price_allowed(answer.question.price, answer.question.max_length):
+            continue
+        quantity = get_charged_quantity(answer.text, answer.question.max_length)
         if not quantity:
             continue
         choices.setdefault(answer.registration_id, {})[answer.question_id] = {

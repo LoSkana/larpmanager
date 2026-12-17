@@ -36,7 +36,13 @@ from larpmanager.cache.registration_lookup import (
     get_registration_tickets_by_tier,
     get_ticket_form_text,
 )
-from larpmanager.forms.base import BaseForm, BaseModelForm, BaseRegistrationForm, get_question_key
+from larpmanager.forms.base import (
+    BaseForm,
+    BaseModelForm,
+    BaseRegistrationForm,
+    MinLengthQuestionFormMixin,
+    get_question_key,
+)
 from larpmanager.forms.utils import (
     AllowedS2WidgetMulti,
     AssociationMemberS2Widget,
@@ -53,6 +59,7 @@ from larpmanager.forms.widgets import DescriptionRadioSelect
 from larpmanager.models.casting import AssignmentTrait, Trait
 from larpmanager.models.event import Event, Run
 from larpmanager.models.form import (
+    BaseQuestionType,
     QuestionStatus,
     RegistrationOption,
     RegistrationQuestion,
@@ -1382,7 +1389,7 @@ class OrgaRegistrationSectionForm(BaseModelForm):
             self.instance.applicable = self.params["registration_typ"]
 
 
-class OrgaRegistrationQuestionForm(BaseModelForm):
+class OrgaRegistrationQuestionForm(MinLengthQuestionFormMixin, BaseModelForm):
     """Form for OrgaRegistrationQuestion."""
 
     page_info = _("Manage the custom questions participants must answer when registering for this event")
@@ -1413,8 +1420,12 @@ class OrgaRegistrationQuestionForm(BaseModelForm):
 
         self.configure_field_event("factions", self.params["event"])
 
-        # The unit price is only asked for quantity questions
-        if "price" in self.fields:
+        self.init_min_length()
+
+        # The unit price is only asked for quantity questions of the standard registration form
+        if self._get_applicable() != RegistrationQuestionApplicable.REGISTRATION:
+            self.delete_field("price")
+        elif "price" in self.fields:
             self.fields["price"].required = False
 
         self._init_type()
@@ -1483,6 +1494,13 @@ class OrgaRegistrationQuestionForm(BaseModelForm):
             f"<b>{choice.label}</b>: {text}" for choice, text in help_texts.items() if choice.value in visible_choices
         )
 
+    def clean_price(self) -> Any:
+        """Treat blank unit price as 0, and reset it for questions not of quantity type."""
+        value = self.cleaned_data.get("price")
+        if value is None or self.cleaned_data.get("typ", self.instance.typ) != BaseQuestionType.QUANTITY:
+            return 0
+        return value
+
     def _get_applicable(self) -> str:
         """Return the form the question belongs to: its own if saved, else the form it is created in."""
         if self.instance.pk:
@@ -1541,8 +1559,6 @@ class OrgaRegistrationQuestionForm(BaseModelForm):
     def save(self, commit: bool = True) -> RegistrationQuestion:  # noqa: FBT001, FBT002
         """Save the instance, enforcing OPTIONAL status and clearing M2M for system types."""
         instance = super().save(commit=False)
-        if instance.price is None:
-            instance.price = 0
         if not instance.pk and "registration_typ" in self.params:
             instance.applicable = self.params["registration_typ"]
         if len(instance.typ) > 1 and instance.typ != RegistrationQuestionType.TICKET:

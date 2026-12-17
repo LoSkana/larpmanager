@@ -7,51 +7,60 @@
     <p>{{ texts.usage_sub }}</p>
 {% endblock landing_subtitle %}
 {% block landing_content %}
-    <div class="plan-grid">
-        <div class="plan">
-            <h3>Free</h3>
-            <p class="price">0 €</p>
-            <p class="price-note">forever</p>
-            <ul>
-                <li>Unlimited events</li>
-                <li>Unlimited players</li>
-                <li>Unlimited registrations</li>
-                <li>Full feature access</li>
-                <li>Community support</li>
-            </ul>
-            <a class="btn btn-primary"
-               href="{% url 'get_started' %}"
-               title="Get started">Get started</a>
-        </div>
-        <div class="plan featured">
-            <h3>Support</h3>
-            <p class="price">1 € / registration</p>
-            <p class="price-note">or 1% on tickets sold, whichever you prefer: no monthly fees, no surprises</p>
-            <ul>
-                <li>Everything in Free</li>
-                <li>Priority technical support</li>
-                <li>Guaranteed SLAs</li>
-                <li>24/7 infrastructure monitoring</li>
-                <li>Custom feature development</li>
-            </ul>
-            <a class="btn btn-primary" href="{% url 'contact' %}" title="Contact us">Talk to us</a>
-        </div>
-        <div class="plan">
-            <h3>Self-host</h3>
-            <p class="price">Free</p>
-            <p class="price-note">open source, AGPL</p>
-            <ul>
-                <li>Everything in Free</li>
-                <li>Full source code on GitHub</li>
-                <li>Host on your own servers</li>
-                <li>No data leaves your infrastructure</li>
-                <li>Self-managed setup, no guaranteed SLA</li>
-            </ul>
+    <div class="usage-free">
+        <ul class="usage-points">
+            <li>
+                <i class="fa-solid fa-calendar-days"></i> Unlimited events
+            </li>
+            <li>
+                <i class="fa-solid fa-users"></i> Unlimited players
+            </li>
+            <li>
+                <i class="fa-solid fa-clipboard-list"></i> Unlimited registrations
+            </li>
+            <li>
+                <i class="fa-solid fa-unlock"></i> Every feature included
+            </li>
+        </ul>
+        <p class="usage-nocut">
+            Ticketing platforms take a cut of every ticket. LarpManager takes nothing: you only pay your payment provider's fees.
+        </p>
+        <a class="btn btn-primary"
+           href="{% url 'get_started' %}"
+           title="Get started">Get started</a>
+    </div>
+    <div class="usage-sections">
+        <div class="usage-section">
+            <h3>
+                <i class="fa-solid fa-server"></i> Prefer your own servers?
+            </h3>
+            <p>
+                LarpManager is open source (AGPL). Host it on your own infrastructure, with all features and your data never leaving your servers. Setup and maintenance are up to you, with no guaranteed SLA.
+            </p>
             <a class="btn btn-outline"
                href="https://github.com/LoSkana/larpmanager"
                target="_blank"
                rel="noopener noreferrer">View on GitHub</a>
         </div>
-        {% if texts.usage_content %}{{ texts.usage_content | safe }}{% endif %}
+        <div class="usage-section">
+            <h3>
+                <i class="fa-solid fa-circle-question"></i> How is it free?
+            </h3>
+            <p>
+                LarpManager is made by larp organizers, and will stay open source and free to use. Paid support and <a href="{% url 'donate' %}">contributions</a> keep it free for everyone.
+            </p>
+        </div>
+        <div class="usage-section">
+            <h3>
+                <i class="fa-solid fa-life-ring"></i> Need guaranteed support?
+            </h3>
+            <p>
+                Community support on <a href="{% url 'discord' %}">Discord</a> is free for everyone. If your events need more, we offer priority technical support, guaranteed SLAs, 24/7 infrastructure monitoring and custom feature development.
+            </p>
+            <p>
+                It costs 1 € per registration or 1% of tickets sold, whichever you prefer: no monthly fees, you pay only when your events run.
+            </p>
+            <a class="btn btn-outline" href="{% url 'contact' %}" title="Contact us">Talk to us</a>
+        </div>
     </div>
 {% endblock landing_content %}

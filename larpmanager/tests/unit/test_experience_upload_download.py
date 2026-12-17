@@ -269,8 +269,26 @@ class TestExperienceUploadDownload(BaseTestCase):
 
         result = _criterion_load(self.context, {"number": "1", "name": "days", "amount": "5", "per_unit": "Notes"})
 
-        self.assertIn("ERR - quantity field not found: Notes", result)
-        self.assertIsNone(CriterionExp.objects.get(event=self.event, number=1).per_unit)
+        self.assertTrue(result.startswith("ERR"), result)
+        self.assertIn("quantity field not found: Notes", result)
+        self.assertFalse(CriterionExp.objects.filter(event=self.event, number=1).exists())
+
+    def test_rule_per_unit_not_found_is_not_saved(self) -> None:
+        """A rule whose quantity field is not found is reported and not saved"""
+        WritingQuestion.objects.create(
+            event=self.event,
+            name="Hit points",
+            typ=WritingQuestionType.COMPUTED,
+            applicable=QuestionApplicable.CHARACTER,
+        )
+
+        result = _rule_load(
+            self.context,
+            {"number": "1", "field": "Hit points", "operation": "ADD", "amount": "2", "per_unit": "Convention dayz"},
+        )
+
+        self.assertTrue(result.startswith("ERR"), result)
+        self.assertFalse(RuleExp.objects.filter(event=self.event, number=1).exists())
 
     def test_rule_per_unit_round_trip(self) -> None:
         """The quantity field of a rule is imported by name, exported back, and cleared by an empty cell"""
@@ -281,7 +299,10 @@ class TestExperienceUploadDownload(BaseTestCase):
             applicable=QuestionApplicable.CHARACTER,
         )
         WritingQuestion.objects.create(
-            event=self.event, name="Hit points", typ=WritingQuestionType.COMPUTED, applicable=QuestionApplicable.CHARACTER
+            event=self.event,
+            name="Hit points",
+            typ=WritingQuestionType.COMPUTED,
+            applicable=QuestionApplicable.CHARACTER,
         )
 
         result = _rule_load(

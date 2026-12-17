@@ -996,6 +996,18 @@ msgstr ""
 msgid "You have exceeded the maximum number of selectable options"
 msgstr ""
 
+#, python-format
+msgid "Select at least %(number)d options"
+msgstr ""
+
+#, python-format
+msgid "Enter at least %(number)d characters"
+msgstr ""
+
+#, python-format
+msgid "Enter at least %(number)d, or 0"
+msgstr ""
+
 msgid "You have exceeded the maximum text length"
 msgstr ""
 
@@ -1009,6 +1021,14 @@ msgid "Invalid ticket selection"
 msgstr ""
 
 msgid "Read only"
+msgstr ""
+
+#, python-format
+msgid "%(price)s%(currency)s per unit"
+msgstr ""
+
+#, python-format
+msgid "minimum %(number)d"
 msgstr ""
 
 msgid "Not selected"
@@ -3709,11 +3729,6 @@ msgstr ""
 msgid "Please <a href='%(url)s'>complete your registration</a>."
 msgstr ""
 
-msgid ""
-"Great news! Your request has been approved. You can now complete your "
-"registration for:"
-msgstr ""
-
 #, python-format
 msgid "Registration request declined for %(event)s"
 msgstr ""
@@ -4799,6 +4814,14 @@ msgstr ""
 msgid "The character field of computed type that will be updated"
 msgstr ""
 
+msgid "Per unit of"
+msgstr ""
+
+msgid ""
+"Optional - Character field of quantity type: the amount is applied once for "
+"each unit entered in it"
+msgstr ""
+
 msgid ""
 "If you select one (or more) character abilities, this modifier applies only "
 "to characters with all of them"
@@ -4868,6 +4891,9 @@ msgstr ""
 msgid "Computed"
 msgstr ""
 
+msgid "The minimum cannot be greater than the maximum"
+msgstr ""
+
 msgid "Additional"
 msgstr ""
 
@@ -4915,6 +4941,15 @@ msgstr ""
 msgid ""
 "For text questions, maximum number of characters; For multiple options, "
 "maximum number of options (0 = no limit)"
+msgstr ""
+
+msgid "Minimum length"
+msgstr ""
+
+msgid ""
+"For text questions, minimum number of characters; For multiple options, "
+"minimum number of options; For quantity questions, minimum quantity (0 = no "
+"minimum, checked only when answered)"
 msgstr ""
 
 msgid "Printable"
@@ -4971,6 +5006,15 @@ msgid ""
 "limit)"
 msgstr ""
 
+msgid "Unit price"
+msgstr ""
+
+msgid ""
+"For quantity questions, price of each unit: the participant pays the "
+"quantity times this price (a negative value is a discount for each unit, "
+"allowed only with a maximum quantity)"
+msgstr ""
+
 msgid ""
 "Optional - If you select one (or more) factions, the question will only be "
 "shown to participants with characters in all chosen factions"
@@ -5010,6 +5054,11 @@ msgid "Enter whether the option can be included in the gifted signups"
 msgstr ""
 
 msgid "Select which form this question belongs to"
+msgstr ""
+
+msgid ""
+"A negative unit price (discount) requires a maximum quantity, to limit the "
+"discount"
 msgstr ""
 
 msgid "Price"
@@ -6499,6 +6548,16 @@ msgstr ""
 msgid "options: <span class=\"count\"></span> / %(max)s"
 msgstr ""
 
+msgid "options"
+msgstr ""
+
+msgid "text length"
+msgstr ""
+
+#, python-format
+msgid "minimum %(min)s"
+msgstr ""
+
 msgid "After saving, add another"
 msgstr ""
 
@@ -6566,9 +6625,6 @@ msgid "Select"
 msgstr ""
 
 msgid "Watch the video guide"
-msgstr ""
-
-msgid "text length"
 msgstr ""
 
 msgid "Search location..."
@@ -6825,6 +6881,12 @@ msgstr ""
 msgid "Maximum value of the scale, starting from 1 (0 = default 5)"
 msgstr ""
 
+msgid "Maximum quantity"
+msgstr ""
+
+msgid "Highest number that can be entered (0 = no limit)"
+msgstr ""
+
 msgid "Options to rank"
 msgstr ""
 
@@ -6839,6 +6901,26 @@ msgid ""
 msgstr ""
 
 msgid "Maximum number of characters (0 = no limit)"
+msgstr ""
+
+msgid "Minimum options"
+msgstr ""
+
+msgid ""
+"Minimum number of options to select, checked only when answered (0 = no "
+"minimum)"
+msgstr ""
+
+msgid "Minimum quantity"
+msgstr ""
+
+msgid ""
+"Lowest number that can be entered, checked only when answered (0 = no "
+"minimum)"
+msgstr ""
+
+msgid ""
+"Minimum number of characters, checked only when answered (0 = no minimum)"
 msgstr ""
 
 msgid "Add at least one option for this question type"
@@ -6895,9 +6977,6 @@ msgstr ""
 msgid "This event also handles the signup requests of %(events)s"
 msgstr ""
 
-msgid "Total"
-msgstr ""
-
 msgid "Hide descriptions"
 msgstr ""
 
@@ -6905,6 +6984,9 @@ msgid "Remove"
 msgstr ""
 
 msgid "Awards"
+msgstr ""
+
+msgid "Total"
 msgstr ""
 
 msgid "Player:"
@@ -11636,6 +11718,34 @@ msgstr ""
 msgid "The LarpManager team"
 msgstr ""
 
+msgid "Thanks for joining LarpManager!"
+msgstr ""
+
+msgid "Here's your organization's public page"
+msgstr ""
+
+msgid "And here's where you manage it"
+msgstr ""
+
+msgid "Management"
+msgstr ""
+
+msgid "Start here"
+msgstr ""
+
+#, python-format
+msgid ""
+"watch <a href=\"%(guide_url)s\">Your first event</a>, a short video with the "
+"essential steps to create your first event and open registrations. Following "
+"it, you'll complete the \"Lite Mode\" path and unlock all the features."
+msgstr ""
+
+#, python-format
+msgid ""
+"Need help or have ideas? Join our <a href=\"%(discord_url)s\">Discord</a>, "
+"or just reply to this email."
+msgstr ""
+
 #, python-format
 msgid "You are exploring the \"%(name)s\" demo."
 msgstr ""
@@ -11667,6 +11777,17 @@ msgid ""
 msgstr ""
 
 msgid "Forgotten your password or username?"
+msgstr ""
+
+msgid "You are about to log in as"
+msgstr ""
+
+msgid ""
+"If this is not your account, do not continue: log in with your own "
+"credentials instead."
+msgstr ""
+
+msgid "Not you? Log in with another account"
 msgstr ""
 
 msgid "Two-Factor Authentication"
@@ -13412,6 +13533,11 @@ msgstr ""
 msgid "(Optional) Faction names, comma-separated"
 msgstr ""
 
+msgid ""
+"(Optional) Name of a character field of quantity type: the amount counts "
+"once for each unit entered in it"
+msgstr ""
+
 msgid "(Optional) Display order"
 msgstr ""
 
@@ -13493,6 +13619,18 @@ msgstr ""
 msgid ""
 "Optional - For text questions, maximum number of characters; For multiple "
 "options, maximum number of options (0 = no limit)"
+msgstr ""
+
+msgid ""
+"Optional - For text questions, minimum number of characters; For multiple "
+"options, minimum number of options; For quantity questions, minimum quantity "
+"(0 = no minimum)"
+msgstr ""
+
+msgid ""
+"Optional - For quantity questions, price of each unit (0 = no extra cost; a "
+"negative value is a discount for each unit, allowed only with a maximum "
+"quantity)"
 msgstr ""
 
 msgid "The name of the question this option belongs to"

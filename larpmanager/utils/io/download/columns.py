@@ -208,7 +208,14 @@ def _get_column_names(context: dict) -> None:
                 "max_length": _(
                     "Optional - For text questions, maximum number of characters; For multiple options, maximum number of options (0 = no limit)",
                 ),
-                "price": _("Optional - For quantity questions, price of each unit (0 = no extra cost)"),
+                "min_length": _(
+                    "Optional - For text questions, minimum number of characters; For multiple options, minimum "
+                    "number of options; For quantity questions, minimum quantity (0 = no minimum)",
+                ),
+                "price": _(
+                    "Optional - For quantity questions, price of each unit (0 = no extra cost; a negative value is a "
+                    "discount for each unit, allowed only with a maximum quantity)"
+                ),
             },
             {
                 "question": _("The name of the question this option belongs to")
@@ -247,6 +254,10 @@ def _get_column_names(context: dict) -> None:
                 + ": 'searchable', 'public', 'private', 'hidden'",
                 "max_length": _(
                     "Optional - For text questions, maximum number of characters; For multiple options, maximum number of options (0 = no limit)",
+                ),
+                "min_length": _(
+                    "Optional - For text questions, minimum number of characters; For multiple options, minimum "
+                    "number of options; For quantity questions, minimum quantity (0 = no minimum)",
                 ),
             },
             {

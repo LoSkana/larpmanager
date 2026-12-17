@@ -40,7 +40,14 @@ from larpmanager.models.accounting import (
     AccountingItemTransaction,
     Collection,
 )
-from larpmanager.models.form import BaseQuestionType, RegistrationAnswer, RegistrationChoice, parse_quantity
+from larpmanager.models.form import (
+    BaseQuestionType,
+    RegistrationAnswer,
+    RegistrationChoice,
+    RegistrationQuestionApplicable,
+    get_charged_quantity,
+    is_unit_price_allowed,
+)
 from larpmanager.models.utils import get_payment_details_path
 from larpmanager.utils.larpmanager.tasks import notify_admins
 
@@ -103,12 +110,16 @@ def get_registration_quantities(registration: Registration) -> list[tuple[Regist
     """Return (question, unit price, quantity) of the priced quantity questions answered in the registration."""
     answers = (
         RegistrationAnswer.objects.filter(registration=registration, question__typ=BaseQuestionType.QUANTITY)
+        .filter(question__applicable=RegistrationQuestionApplicable.REGISTRATION, question__deleted__isnull=True)
         .exclude(question__price=0)
         .select_related("question")
     )
     quantities = []
     for answer in answers.order_by("question__order"):
-        quantity = parse_quantity(answer.text)
+        question = answer.question
+        if not is_unit_price_allowed(question.price, question.max_length):
+            continue
+        quantity = get_charged_quantity(answer.text, question.max_length)
         if quantity:
             quantities.append((answer.question, answer.question.price, quantity))
     return quantities

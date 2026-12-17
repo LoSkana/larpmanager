@@ -37,6 +37,7 @@ from django.contrib.auth import login, user_logged_in
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User, update_last_login
 from django.contrib.auth.signals import user_login_failed
+from django.contrib.auth.views import redirect_to_login
 from django.core import signing
 from django.core.exceptions import ObjectDoesNotExist, ValidationError
 from django.core.files.base import ContentFile
@@ -52,6 +53,7 @@ from django.http import (
     JsonResponse,
 )
 from django.shortcuts import redirect, render
+from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import activate, get_language, gettext_lazy as _
 from django.views.decorators.csrf import csrf_exempt
@@ -99,8 +101,14 @@ from larpmanager.models.miscellanea import (
 from larpmanager.models.registration import Registration, RegistrationCharacterRel
 from larpmanager.models.utils import generate_id
 from larpmanager.models.writing import CharacterConfig
-from larpmanager.utils.auth.sso import safe_local_url
+from larpmanager.utils.auth.sso import (
+    PENDING_LOGIN_TOKEN_SESSION_KEY,
+    consume_session_token,
+    read_session_token,
+    safe_local_url,
+)
 from larpmanager.utils.core.base import get_context, get_optional_context
+from larpmanager.utils.core.client_ip import get_client_ip
 from larpmanager.utils.core.common import get_badge, get_channel, get_contact, welcome_user
 from larpmanager.utils.core.exceptions import check_association_feature
 from larpmanager.utils.edit.autosave import (
@@ -115,7 +123,6 @@ from larpmanager.utils.edit.backend import save_log
 from larpmanager.utils.io.pdf import get_membership_request
 from larpmanager.utils.io.upload import normalize_profile_image
 from larpmanager.utils.larpmanager.versions import LATEST_AVAILABLE_VERSION, VERSIONS
-from larpmanager.utils.publication.api import get_client_ip
 from larpmanager.utils.users.fiscal_code import calculate_fiscal_code
 from larpmanager.utils.users.member import get_leaderboard, get_member_uuid
 from larpmanager.views.user.event import build_registration_list, get_member_registrations
@@ -1433,3 +1440,43 @@ def otp_verify(request: HttpRequest) -> HttpResponse:
     next_url = safe_local_url(request.session.get("otp_next_url"))
     context["next_url"] = next_url if next_url != "/" else None
     return render(request, "registration/otp_verify.html", context)
+
+
+def login_token_confirm(request: HttpRequest) -> HttpResponse:
+    """Ask an anonymous visitor to confirm the account of a cross-subdomain login token.
+
+    TokenAuthMiddleware stashes in the session a token not bound to this browser;
+    it is consumed only on an explicit (CSRF protected) confirmation, so a link
+    carrying someone else's token cannot log the visitor into that account unnoticed.
+    """
+    pending = request.session.get(PENDING_LOGIN_TOKEN_SESSION_KEY)
+    try:
+        token, next_url = pending
+    except (TypeError, ValueError):
+        request.session.pop(PENDING_LOGIN_TOKEN_SESSION_KEY, None)
+        return redirect("/")
+    next_url = safe_local_url(next_url) or "/"
+
+    # Already logged in, or token expired / used / pointing to a missing user: drop it
+    stored = read_session_token(token)
+    user = User.objects.filter(pk=stored[0]).first() if stored else None
+    if request.user.is_authenticated or user is None:
+        request.session.pop(PENDING_LOGIN_TOKEN_SESSION_KEY, None)
+        return redirect(next_url)
+
+    if request.method == "POST":
+        request.session.pop(PENDING_LOGIN_TOKEN_SESSION_KEY, None)
+        consumed = consume_session_token(token)
+        if "cancel" in request.POST:
+            return redirect_to_login(next_url, reverse("login"))
+        # Another request already used the token: only the one that consumed it logs in
+        if not consumed:
+            return redirect(next_url)
+        welcome_user(request, user)
+        login(request, user, backend=get_user_backend())
+        return redirect(next_url)
+
+    context = get_optional_context(request)
+    context["token_user"] = user
+    context["token_member"] = getattr(user, "member", None)
+    return render(request, "registration/login_token_confirm.html", context)

@@ -295,8 +295,9 @@ def player_choice_undo(page: Any, live_server: Any) -> None:
     expect_normalized(page,
         page.locator("#one"),
         """
+        Experience points 12 Total 1 Used 11 Available
         Buy ability All base ability double shield 2 This text should show requirements: sword1
-        Experience points 12 Total 1 Used 11 Available Abilities Hide descriptions base ability sword1 (1) - sdsfdsfds awards 2 first live""",
+        Abilities Hide descriptions base ability sword1 (1) - sdsfdsfds awards 2 first live""",
     )
 
     description = page.locator(".ability-desc", has_text="sdsfdsfds")
@@ -313,7 +314,10 @@ def player_choice_undo(page: Any, live_server: Any) -> None:
     expect_normalized(page,
         page.locator("#one"),
         """
-        Experience points 12 Total 3 Used 9 Available Abilities Hide descriptions base ability sword1 (1) - sdsfdsfds
+        Experience points 12 Total 3 Used 9 Available
+        There are no abilities you can buy right now.
+        New ones unlock as you gain experience points or meet their requirements.
+        Abilities Hide descriptions base ability sword1 (1) - sdsfdsfds
         double shield (2) - This text should show awards 2 first live """,
     )
     expect(page.locator(".ability-cards-grid")).to_have_count(0)
@@ -326,8 +330,8 @@ def player_choice_undo(page: Any, live_server: Any) -> None:
     expect_normalized(page,
         page.locator("#one"),
         """
-        Buy ability All base ability double shield 2 This text should show requirements: sword1
         Experience points 12 Total 1 Used 11 Available
+        Buy ability All base ability double shield 2 This text should show requirements: sword1
         Abilities Hide descriptions base ability sword1 (1) - sdsfdsfds awards 2 first live""",
     )
 
@@ -355,9 +359,8 @@ def modifiers(page: Any, live_server: Any) -> None:
     expect_normalized(page,
         page.locator("#one"),
         """
-        Buy ability All base ability double shield 2
-        this text should show requirements: sword1
         Experience points 12 Total 1 Used 11 Available
+        Buy ability All base ability double shield 2 this text should show requirements: sword1
         Abilities Hide descriptions base ability sword1 (1) - sdsfdsfds awards 2 first live""",
     )
     page.get_by_role("link", name="Test Character").click()
@@ -368,10 +371,11 @@ def modifiers(page: Any, live_server: Any) -> None:
     submit_confirm(page)
     sidebar(page, "Abilities")
     # ability is there (i got the correct class)
+    expect_normalized(page, page.locator("#one"), "Experience points 12 Total 1 Used 11 Available")
     expect_normalized(page,
         page.locator("#one"),
         """
-        Experience points 12 Total 1 Used 11 Available Abilities Hide descriptions base ability sword1 (1) - sdsfdsfds
+        Abilities Hide descriptions base ability sword1 (1) - sdsfdsfds
         double shield (0) - This text should show awards 2 first live""",
     )
     page.get_by_role("link", name="Test Character").click()
@@ -385,9 +389,8 @@ def modifiers(page: Any, live_server: Any) -> None:
     expect_normalized(page,
         page.locator("#one"),
         """
-        Buy ability All base ability double shield 2
-        this text should show requirements: sword1
         Experience points 12 Total 1 Used 11 Available
+        Buy ability All base ability double shield 2 this text should show requirements: sword1
         Abilities Hide descriptions base ability sword1 (1) - sdsfdsfds awards 2 first live""",
     )
 
@@ -415,10 +418,11 @@ def modifiers(page: Any, live_server: Any) -> None:
     sidebar(page, "Abilities")
     page.locator(".ability-card", has_text="double shield").click()
     submit_confirm(page)
+    expect_normalized(page, page.locator("#one"), "Experience points 12 Total 4 Used 8 Available")
     expect_normalized(page,
         page.locator("#one"),
         """
-        Experience points 12 Total 4 Used 8 Available Abilities Hide descriptions base ability sword1 (1) - sdsfdsfds
+        Abilities Hide descriptions base ability sword1 (1) - sdsfdsfds
         double shield (3) - This text should show awards 2 first live""",
     )
 

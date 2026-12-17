@@ -19,9 +19,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 from __future__ import annotations
 
-from typing import Any, ClassVar
+from typing import TYPE_CHECKING, Any, ClassVar
 
 from django.apps import apps
+from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
 from django.db import models
 from django.db.models import Q
@@ -40,6 +41,9 @@ from larpmanager.models.registration import (
 )
 from larpmanager.models.utils import UploadToPathAndRename
 from larpmanager.models.writing import CharacterStatus, Faction
+
+if TYPE_CHECKING:
+    from decimal import Decimal
 
 
 class BaseQuestionType(models.TextChoices):
@@ -88,6 +92,21 @@ def parse_quantity(text: str | None) -> int:
         return 0
 
 
+def is_unit_price_allowed(price: Decimal | None, max_quantity: int | None) -> bool:
+    """Return whether a unit price can be charged: a negative one (discount) needs a maximum quantity."""
+    if not price:
+        return False
+    return price > 0 or bool(max_quantity and max_quantity > 0)
+
+
+def get_charged_quantity(text: str | None, max_quantity: int | None) -> int:
+    """Return the quantity to charge from the answer, capped at the maximum quantity if set."""
+    quantity = parse_quantity(text)
+    if max_quantity and max_quantity > 0:
+        quantity = min(quantity, max_quantity)
+    return quantity
+
+
 def extend_textchoices(name: str, base: models.TextChoices, extra: list[tuple[str, str, str]]) -> Any:
     """Extend Django TextChoices with additional options."""
     members = [(m.name, (m.value, m.label)) for m in base] + [(n, (v, lbl)) for (n, v, lbl) in extra]
@@ -119,6 +138,28 @@ WritingQuestionType = extend_textchoices(
 def get_def_writing_types() -> Any:
     """Get default writing question types."""
     return {WritingQuestionType.NAME, WritingQuestionType.TEASER, WritingQuestionType.SHEET, WritingQuestionType.TITLE}
+
+
+def get_min_length_types() -> set[str]:
+    """Return the question types that accept a minimum (characters, options or quantity)."""
+    return {
+        BaseQuestionType.TEXT,
+        BaseQuestionType.PARAGRAPH,
+        BaseQuestionType.EDITOR,
+        BaseQuestionType.MULTIPLE,
+        BaseQuestionType.QUANTITY,
+        WritingQuestionType.NAME,
+        WritingQuestionType.TEASER,
+        WritingQuestionType.SHEET,
+    }
+
+
+def validate_min_length(question: WritingQuestion | RegistrationQuestion) -> None:
+    """Raise a ValidationError if the minimum of the question exceeds its maximum."""
+    if question.typ not in get_min_length_types():
+        return
+    if question.min_length and question.max_length and question.min_length > question.max_length:
+        raise ValidationError({"min_length": _("The minimum cannot be greater than the maximum")})
 
 
 def get_writing_max_length() -> Any:
@@ -311,6 +352,16 @@ class WritingQuestion(UuidMixin, OrderMixin, BaseModel):
         ),
     )
 
+    min_length = models.IntegerField(
+        default=0,
+        validators=[MinValueValidator(0)],
+        verbose_name=_("Minimum length"),
+        help_text=_(
+            "For text questions, minimum number of characters; For multiple options, minimum "
+            "number of options; For quantity questions, minimum quantity (0 = no minimum, checked only when answered)",
+        ),
+    )
+
     printable = models.BooleanField(
         default=True,
         verbose_name=_("Printable"),
@@ -336,6 +387,11 @@ class WritingQuestion(UuidMixin, OrderMixin, BaseModel):
     def __str__(self) -> str:
         """Return string representation."""
         return f"{self.event} - {self.name[:30]}"
+
+    def clean(self) -> None:
+        """Validate that the minimum does not exceed the maximum."""
+        super().clean()
+        validate_min_length(self)
 
     def save(self, *args: Any, **kwargs: Any) -> None:
         """Save the question, forcing concept questions to stay hidden from participants."""
@@ -377,6 +433,7 @@ class WritingQuestion(UuidMixin, OrderMixin, BaseModel):
         data["description"] = self.description
         data["order"] = self.order
         data["max_length"] = self.max_length
+        data["min_length"] = self.min_length
         data["printable"] = self.printable
 
         # Add display values for choice fields (for template rendering)
@@ -603,12 +660,25 @@ class RegistrationQuestion(UuidMixin, OrderMixin, BaseModel):
         ),
     )
 
+    min_length = models.IntegerField(
+        default=0,
+        validators=[MinValueValidator(0)],
+        verbose_name=_("Minimum length"),
+        help_text=_(
+            "For text questions, minimum number of characters; For multiple options, minimum "
+            "number of options; For quantity questions, minimum quantity (0 = no minimum, checked only when answered)",
+        ),
+    )
+
     price = models.DecimalField(
         max_digits=10,
         decimal_places=2,
         default=0,
         verbose_name=_("Unit price"),
-        help_text=_("For quantity questions, price of each unit: the participant pays the quantity times this price"),
+        help_text=_(
+            "For quantity questions, price of each unit: the participant pays the quantity times this price "
+            "(a negative value is a discount for each unit, allowed only with a maximum quantity)"
+        ),
     )
 
     factions = models.ManyToManyField(
@@ -688,6 +758,20 @@ class RegistrationQuestion(UuidMixin, OrderMixin, BaseModel):
     def __str__(self) -> str:
         """Return string representation."""
         return f"{self.event} - {self.name[:30]}"
+
+    def clean(self) -> None:
+        """Validate the minimum against the maximum, and a negative unit price only with a maximum quantity."""
+        super().clean()
+        validate_min_length(self)
+        if (
+            self.price is not None
+            and self.price < 0
+            and self.applicable == RegistrationQuestionApplicable.REGISTRATION
+            and (self.typ != BaseQuestionType.QUANTITY or not is_unit_price_allowed(self.price, self.max_length))
+        ):
+            raise ValidationError(
+                {"price": _("A negative unit price (discount) requires a maximum quantity, to limit the discount")}
+            )
 
     @property
     def registration_type(self) -> str:

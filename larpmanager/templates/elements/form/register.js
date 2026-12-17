@@ -169,6 +169,9 @@ $(document).ready(function(){
         // Quantity questions with a unit price
         $('input.quantity-input[data-unit-price]').each(function () {
            var quantity = parseInt($(this).val()) || 0;
+           // Charged at most up to the maximum quantity, as on the server
+           var max_quantity = parseInt($(this).attr('max')) || 0;
+           if (max_quantity > 0) quantity = Math.min(quantity, max_quantity);
            if (quantity > 0) sum += Math.round(quantity * (parseFloat($(this).data('unit-price')) || 0) * 100) / 100;
         });
 
@@ -179,6 +182,9 @@ $(document).ready(function(){
         $('.discount_ac').each(function(index, value) {
            sum -= parseInt($(this).html());
         });
+
+        // The registration fee is never negative, also with discounts per unit
+        sum = Math.max(0, sum);
 
         var selected_ticket = $('#id_ticket').val() || $('input[name="ticket"]:checked').val();
         var mem_amount = window['texts']['mem_amount'] || 0;

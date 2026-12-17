@@ -110,6 +110,28 @@ window.addEventListener('DOMContentLoaded', function() {
         $('#id_max_length_tr .helptext').first().text(meaning.help);
     }
 
+    // Label and help text of the min length field, by question type
+    const minLengthMeanings = {
+        "m": {
+            label: '{% filter escapejs %}{% trans "Minimum options" %}{% endfilter %}',
+            help: '{% filter escapejs %}{% trans "Minimum number of options to select, checked only when answered (0 = no minimum)" %}{% endfilter %}'
+        },
+        "n": {
+            label: '{% filter escapejs %}{% trans "Minimum quantity" %}{% endfilter %}',
+            help: '{% filter escapejs %}{% trans "Lowest number that can be entered, checked only when answered (0 = no minimum)" %}{% endfilter %}'
+        }
+    };
+    const minLengthText = {
+        label: '{% filter escapejs %}{% trans "Minimum length" %}{% endfilter %}',
+        help: '{% filter escapejs %}{% trans "Minimum number of characters, checked only when answered (0 = no minimum)" %}{% endfilter %}'
+    };
+
+    function updateMinLengthMeaning(selectedValue) {
+        const meaning = minLengthMeanings[selectedValue] || minLengthText;
+        $('#lbl_id_min_length').text(meaning.label);
+        $('#id_min_length_tr .helptext').first().text(meaning.help);
+    }
+
     // Toggle visibility of form fields based on question type
     function toggleOptions() {
         const selectedValue = $('#id_typ').val();
@@ -133,6 +155,11 @@ window.addEventListener('DOMContentLoaded', function() {
         const maxLengtheable = ["m", "t", "p", "e", "n", "l", "r", "name", "teaser", "text", "title", "additional_tickets"];
         $('#id_max_length_tr').toggle(maxLengtheable.includes(selectedValue));
         updateMaxLengthMeaning(selectedValue);
+
+        // Min length field visibility, for the types that accept a minimum
+        const minLengtheable = ["m", "t", "p", "e", "n", "name", "teaser", "text"];
+        $('#id_min_length_tr').toggle(minLengtheable.includes(selectedValue));
+        updateMinLengthMeaning(selectedValue);
 
         // Unit price only for quantity questions
         $('#id_price_tr').toggle(selectedValue === "n");

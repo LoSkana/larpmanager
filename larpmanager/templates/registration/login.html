@@ -18,7 +18,7 @@
 {% block content %}
     <div class="login user_resize">
         {% if custom_text %}
-            {{ custom_text | safe }}
+            {{ custom_text | sanitize_html }}
             <hr />
         {% endif %}
         {% if association.id == 0 %}

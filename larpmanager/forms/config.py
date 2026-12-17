@@ -35,10 +35,9 @@ from django.utils.translation import gettext_lazy as _
 from larpmanager.cache.config import reset_element_configs, save_all_element_configs
 from larpmanager.forms.base import BaseModelForm
 from larpmanager.forms.utils import AssociationMemberS2WidgetMulti, CSRFTinyMCE, get_members_queryset
-from larpmanager.models.utils import display_filename, generate_id
+from larpmanager.models.utils import display_filename, upload_storage_name
 from larpmanager.utils.core.validators import FileTypeValidator
-from larpmanager.utils.io.pdf.engine import PDF_FONT_TYPES, PDF_PAGE_SIZE_CHOICES
-from larpmanager.utils.security import normalize_filename
+from larpmanager.utils.io.pdf.engine import PDF_FONT_EXTENSIONS, PDF_FONT_TYPES, PDF_PAGE_SIZE_CHOICES
 
 if TYPE_CHECKING:
     from larpmanager.models.base import BaseModel
@@ -314,10 +313,7 @@ class ConfigForm(BaseModelForm):
             return field_value
 
         # New upload: save it on the default storage
-        return default_storage.save(
-            f"element_config/{generate_id(16)}_{normalize_filename(field_value.name)}",
-            field_value,
-        )
+        return default_storage.save(upload_storage_name("element_config", field_value.name), field_value)
 
     @staticmethod
     def _get_form_field(field_type: ConfigType, label: str, help_text: str, extra: Any = None) -> forms.Field | None:
@@ -543,7 +539,12 @@ class PdfStyleConfigMixin:
             _("Background image"),
             _("Image applied as background, expanded to cover the whole page."),
             extra_data={
-                "validators": [FileTypeValidator(["image/jpeg", "image/png", "image/gif", "image/webp"])],
+                "validators": [
+                    FileTypeValidator(
+                        ["image/jpeg", "image/png", "image/gif", "image/webp"],
+                        allowed_extensions=(".jpg", ".jpeg", ".png", ".gif", ".webp"),
+                    ),
+                ],
             },
         )
 
@@ -555,7 +556,7 @@ class PdfStyleConfigMixin:
             _("Font file (TTF) applied to the titles.")
             if handout
             else _("Font file (TTF) applied to the name of the character, and to the titles."),
-            extra_data={"validators": [FileTypeValidator(PDF_FONT_TYPES)]},
+            extra_data={"validators": [FileTypeValidator(PDF_FONT_TYPES, allowed_extensions=PDF_FONT_EXTENSIONS)]},
         )
 
         # Font applied to the text
@@ -564,7 +565,7 @@ class PdfStyleConfigMixin:
             ConfigType.FILE,
             _("Text font"),
             _("Font file (TTF) applied to all the other text."),
-            extra_data={"validators": [FileTypeValidator(PDF_FONT_TYPES)]},
+            extra_data={"validators": [FileTypeValidator(PDF_FONT_TYPES, allowed_extensions=PDF_FONT_EXTENSIONS)]},
         )
 
         # Sizes of the text, in percent of the standard one

@@ -34,7 +34,6 @@ from larpmanager.models.form import (
     WritingAnswer,
     WritingChoice,
     WritingQuestionType,
-    parse_quantity,
 )
 from larpmanager.models.member import LogOperationType, Member
 from larpmanager.models.writing import (
@@ -51,7 +50,7 @@ from larpmanager.utils.edit.backend import save_log
 from larpmanager.utils.io.upload.constants import MAX_COMMA_VALUES, MAX_CSV_ROWS
 from larpmanager.utils.io.upload.csv_file import _get_file
 from larpmanager.utils.io.upload.features import _activate_features_from_columns
-from larpmanager.utils.io.upload.parsing import _strip_number_prefix, _text_to_html_paragraphs
+from larpmanager.utils.io.upload.parsing import _strip_number_prefix, _text_to_html_paragraphs, _to_decimal
 from larpmanager.utils.registrations.questions import sanitize_ranking
 
 if TYPE_CHECKING:
@@ -275,14 +274,40 @@ def _get_questions(questions_queryset: QuerySet) -> dict:
     return questions_by_name
 
 
+def _parse_uploaded_quantity(value: object, max_quantity: int) -> int | None:
+    """Return the whole non negative number of an uploaded quantity (blank is 0), None if invalid or over max."""
+    if not str(value).strip():
+        return 0
+    try:
+        number = _to_decimal(value)
+    except (ValueError, ArithmeticError):
+        return None
+    if not number.is_finite() or number < 0 or number != number.to_integral_value():
+        return None
+    if max_quantity and number > max_quantity:
+        return None
+    return int(number)
+
+
 def _assign_text_answer(
     target_element: Registration | Character,
     question: dict[str, Any],
     field_value: str,
+    error_logs: list[str],
     *,
     is_registration: bool,
 ) -> None:
-    """Create or update a text/paragraph/editor answer, converting plain text to HTML paragraphs."""
+    """Create or update a text/paragraph/editor/quantity answer, converting plain text to HTML paragraphs.
+
+    A quantity must be a whole number within the maximum, otherwise the current answer is kept.
+    """
+    if question["typ"] == BaseQuestionType.QUANTITY:
+        quantity = _parse_uploaded_quantity(field_value, question["max_length"])
+        if quantity is None:
+            error_logs.append(f"ERR - invalid quantity: {field_value}")
+            return
+        field_value = str(quantity)
+
     if is_registration:
         answer, _created = RegistrationAnswer.objects.get_or_create(
             registration_id=target_element.id, question_id=question["id"]
@@ -292,8 +317,6 @@ def _assign_text_answer(
 
     if question["typ"] in [BaseQuestionType.PARAGRAPH, BaseQuestionType.EDITOR]:
         answer.text = _text_to_html_paragraphs(field_value)
-    elif question["typ"] == BaseQuestionType.QUANTITY:
-        answer.text = str(parse_quantity(field_value))
     else:
         answer.text = field_value
     answer.save()
@@ -327,7 +350,7 @@ def _assign_choice_answer(
         BaseQuestionType.QUANTITY,
         WritingQuestionType.CONCEPT,
     ]:
-        _assign_text_answer(target_element, question, field_value, is_registration=is_registration)
+        _assign_text_answer(target_element, question, field_value, error_logs, is_registration=is_registration)
 
     # check if ranking
     elif is_registration and question["typ"] == RegistrationQuestionType.RANKING:

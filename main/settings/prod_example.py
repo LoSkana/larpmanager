@@ -33,6 +33,9 @@ DATABASES = {
 MEDIA_URL = "/media/"
 MEDIA_ROOT = os.path.join(BASE_DIR, "../media")
 
+# Copies of replaced uploads: keep outside MEDIA_ROOT so they are never served
+MEDIA_BKP_ROOT = os.path.join(BASE_DIR, "../media_bkp")
+
 STATIC_URL = "/static/"
 STATIC_ROOT = os.path.join(BASE_DIR, "../static")
 
@@ -146,10 +149,9 @@ LOGGING = {
 USE_X_FORWARDED_HOST = True
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 CSRF_TRUSTED_ORIGINS = ['http://localhost:8264', 'http://127.0.0.1:8264']
-RATELIMIT_IP_META_KEY = 'HTTP_X_REAL_IP'
 
-# axes: read real IP from reverse proxy
-AXES_IPWARE_META_PRECEDENCE_ORDER = ['HTTP_X_FORWARDED_FOR', 'REMOTE_ADDR']
+# real client IP, set by nginx (also used by axes and logs via get_client_ip)
+RATELIMIT_IP_META_KEY = 'HTTP_X_REAL_IP'
 
 # captcha
 RECAPTCHA_PUBLIC_KEY = os.environ.get('RECAPTCHA_PUBLIC', '')

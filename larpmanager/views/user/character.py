@@ -67,6 +67,7 @@ from larpmanager.models.writing import (
 from larpmanager.templatetags.show_tags import get_tooltip
 from larpmanager.utils.core.base import get_event_context
 from larpmanager.utils.core.common import get_element, get_element_event, get_player_relationship
+from larpmanager.utils.core.exceptions import SignupError
 from larpmanager.utils.core.guard import experience_recalc_deferred
 from larpmanager.utils.edit.autosave import (
     clear_draft,
@@ -746,6 +747,12 @@ def character_profile_rotate(
         return JsonResponse({"res": "ko"})
 
 
+def check_registered(context: dict) -> None:
+    """Raise SignupError if the user has no registration, staff included."""
+    if not context.get("registration"):
+        raise SignupError(context["run"].get_slug())
+
+
 @login_required
 def character_list(request: HttpRequest, event_slug: str) -> Any:
     """Display list of player's characters for an event with customization fields.
@@ -759,6 +766,7 @@ def character_list(request: HttpRequest, event_slug: str) -> Any:
 
     """
     context = get_event_context(request, event_slug, include_status=True, signup=True, feature_slug="user_character")
+    check_registered(context)
     check_character_payment_lock(context)
 
     context["writing_field_names"] = get_writing_field_names(context["event"].id, QuestionApplicable.CHARACTER)
@@ -946,6 +954,7 @@ def character_assign(request: HttpRequest, event_slug: str, character_uuid: str)
 
     """
     context = get_event_context(request, event_slug, signup=True)
+    check_registered(context)
     get_char_check(request, context, character_uuid, deny_public=True)
 
     blocking_error = _get_character_assign_error(context)

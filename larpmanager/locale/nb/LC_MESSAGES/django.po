@@ -1201,6 +1201,9 @@ msgstr "Skriving"
 msgid "Zoom in"
 msgstr "Zoom inn"
 
+msgid "options"
+msgstr "alternativer"
+
 msgid "1 - OPEN"
 msgstr "1 – ÅPEN"
 
@@ -2044,6 +2047,9 @@ msgstr "Laster inn..."
 msgid "Login page"
 msgstr "Innloggingsside"
 
+msgid "Management"
+msgstr "Administrasjon"
+
 msgid "Matchmaker"
 msgstr "Matchmaker"
 
@@ -2197,6 +2203,9 @@ msgstr "Speed larps"
 msgid "Start date"
 msgstr "Startdato"
 
+msgid "Start here"
+msgstr "Start her"
+
 msgid "Statistics"
 msgstr "Statistikk"
 
@@ -2226,6 +2235,9 @@ msgstr "Token-navn"
 
 msgid "Total paid"
 msgstr "Totalt betalt"
+
+msgid "Unit price"
+msgstr "Enhetspris"
 
 msgid "Usage date"
 msgstr "Bruksdato"
@@ -2457,6 +2469,9 @@ msgstr "Deltaker"
 
 msgid "Past events"
 msgstr "Tidligere arrangementer"
+
+msgid "Per unit of"
+msgstr "Per enhet av"
 
 msgid "Pickup date"
 msgstr "Hentingsdato"
@@ -3350,6 +3365,9 @@ msgstr "Medlem tilbakekalt"
 msgid "Membership fee"
 msgstr "Medlemskontingent"
 
+msgid "Minimum length"
+msgstr "Minimumslengde"
+
 msgid "Multiplication"
 msgstr "Multiplikasjon"
 
@@ -3664,6 +3682,9 @@ msgstr "Medlemskapsdato"
 msgid "Membership fees"
 msgstr "Foreningsavgifter"
 
+msgid "Minimum options"
+msgstr "Minimum alternativer"
+
 msgid "Multi-line text"
 msgstr "Tekst på flere linjer"
 
@@ -3817,6 +3838,10 @@ msgstr "Karakterene dine"
 msgid "membership fees"
 msgstr "medlemskontingent"
 
+#, python-format
+msgid "minimum %(min)s"
+msgstr "minimum %(min)s"
+
 msgid "printable sheet"
 msgstr "utskrivbart ark"
 
@@ -3947,11 +3972,17 @@ msgstr "Letter liggende"
 msgid "Lite Mode active"
 msgstr "Lite-modus aktiv"
 
+msgid "Maximum quantity"
+msgstr "Maksimalt antall"
+
 msgid "Maximum reserves"
 msgstr "Maksimale reserver"
 
 msgid "Member approved!"
 msgstr "Medlem godkjent!"
+
+msgid "Minimum quantity"
+msgstr "Minimum antall"
 
 msgid "Missing question"
 msgstr "Manglende spørsmål"
@@ -4694,6 +4725,10 @@ msgstr "Organisasjonene dine"
 
 msgid "Your date of birth"
 msgstr "Din fødselsdato"
+
+#, python-format
+msgid "minimum %(number)d"
+msgstr "minimum %(number)d"
 
 msgid "this is important!"
 msgstr "dette er viktig!"
@@ -6142,6 +6177,9 @@ msgstr "Vi er lei oss for å se deg dra!"
 msgid "What would you like to do?"
 msgstr "Hva har du lyst til å gjøre?"
 
+msgid "You are about to log in as"
+msgstr "Du er i ferd med å logge inn som"
+
 msgid "You can now create inflows"
 msgstr "Du kan nå opprette innbetalinger"
 
@@ -6552,6 +6590,10 @@ msgstr "Du kan nå opprette karakterer"
 msgid "Your last name or family name"
 msgstr "Etternavnet eller familienavnet ditt"
 
+#, python-format
+msgid "%(price)s%(currency)s per unit"
+msgstr "%(price)s%(currency)s per enhet"
+
 msgid "(Optional) Cost of the ability"
 msgstr "(Valgfritt) Kostnad for evnen"
 
@@ -6560,6 +6602,9 @@ msgstr "Aktiver nye plattformfunksjoner"
 
 msgid "Already existing relationship!"
 msgstr "Allerede eksisterende forhold!"
+
+msgid "And here's where you manage it"
+msgstr "Og her administrerer du det"
 
 msgid "Character Inventory Pool Types"
 msgstr "Typer av karakterinventar-pool"
@@ -6736,6 +6781,10 @@ msgstr "Valg tilgjengelig, klikk for å låse"
 msgid "Discover the guilds of the game"
 msgstr "Oppdag spillets guilder"
 
+#, python-format
+msgid "Enter at least %(number)d, or 0"
+msgstr "Skriv inn minst %(number)d, eller 0"
+
 msgid "Manage all plots for this event"
 msgstr "Administrer alle historiene for dette arrangementet"
 
@@ -6778,6 +6827,9 @@ msgstr "Sett opp stemmekonfigurasjonen"
 
 msgid "Surcharge applied to the ticket"
 msgstr "Tillegg på billetten"
+
+msgid "Thanks for joining LarpManager!"
+msgstr "Takk for at du ble med i LarpManager!"
 
 msgid "The date when this event begins"
 msgstr "Datoen da denne hendelsen begynner"
@@ -7152,6 +7204,10 @@ msgstr "Gå gjennom deltakernes personopplysninger"
 msgid "Search by player or character name"
 msgstr "Søk etter spiller- eller karakternavn"
 
+#, python-format
+msgid "Select at least %(number)d options"
+msgstr "Velg minst %(number)d alternativer"
+
 msgid "Set the registration external link"
 msgstr "Angi ekstern lenke for registrering"
 
@@ -7347,6 +7403,10 @@ msgstr "Vis alle brukerdata for forsikring"
 msgid "Elements to avoid in the assignment:"
 msgstr "Elementer du vil unngå i tildelingen:"
 
+#, python-format
+msgid "Enter at least %(number)d characters"
+msgstr "Skriv inn minst %(number)d tegn"
+
 msgid "Error processing payment, contact us"
 msgstr "Feil ved behandling av betaling, kontakt oss"
 
@@ -7371,6 +7431,9 @@ msgstr "Melding sendt, takk for at du skrev!"
 
 msgid "No questions have been answered yet."
 msgstr "Det er ikke besvart noen spørsmål ennå."
+
+msgid "Not you? Log in with another account"
+msgstr "Ikke deg? Logg inn med en annen konto"
 
 msgid "Only really important communications"
 msgstr "Kun virkelig viktig kommunikasjon"
@@ -7605,6 +7668,9 @@ msgstr "Fyll inn relasjonene til din karakter"
 
 msgid "Font file (TTF) applied to the titles."
 msgstr "Fontfil (TTF) som brukes på titlene."
+
+msgid "Here's your organization's public page"
+msgstr "Her er den offentlige siden til organisasjonen din"
 
 msgid "I confirm that I have made the payment"
 msgstr "Jeg bekrefter at jeg har foretatt betalingen"
@@ -8614,6 +8680,9 @@ msgstr "Summen av mottatte betalinger med betalingsmiddel"
 msgid "The character field of computed type to update"
 msgstr "Karakterfeltet av beregnet type som skal oppdateres"
 
+msgid "The minimum cannot be greater than the maximum"
+msgstr "Minimum kan ikke være større enn maksimum"
+
 msgid "The user has been assigned the specified role."
 msgstr "Brukeren har fått tildelt den angitte rollen."
 
@@ -8890,6 +8959,9 @@ msgstr "Utvalgt bilde som vises på portalens hjemmeside"
 
 msgid "Full event description with all important details"
 msgstr "Fullstendig arrangementsbeskrivelse med alle viktige detaljer"
+
+msgid "Highest number that can be entered (0 = no limit)"
+msgstr "Høyeste tall som kan skrives inn (0 = ingen grense)"
 
 msgid "If selected, the tagline is shown for each event."
 msgstr "Hvis valgt, vises slagordet for hvert arrangement."
@@ -11257,6 +11329,11 @@ msgstr ""
 "Administrerer kreditter brukt av deltakere til å dekke arrangementsavgiften"
 
 msgid ""
+"Minimum number of characters, checked only when answered (0 = no minimum)"
+msgstr ""
+"Minimum antall tegn, sjekkes kun når det er besvart (0 = ingen minimum)"
+
+msgid ""
 "No badges have been created yet. Use the button above to add a new badge."
 msgstr ""
 "Det er ikke opprettet noen Badges ennå. Bruk knappen ovenfor for å legge til"
@@ -11951,6 +12028,13 @@ msgstr ""
 "arrangementspanelet."
 
 msgid ""
+"Lowest number that can be entered, checked only when answered (0 = no "
+"minimum)"
+msgstr ""
+"Laveste tall som kan skrives inn, sjekkes kun når det er besvart (0 = ingen "
+"minimum)"
+
+msgid ""
 "Manage speed-larp scenes, their stations, prompt text, and assigned "
 "characters"
 msgstr ""
@@ -12223,6 +12307,13 @@ msgid ""
 msgstr ""
 "Administrer spørsmålene deltakerne svarer på etter arrangementet for å gi "
 "tilbakemelding"
+
+msgid ""
+"Minimum number of options to select, checked only when answered (0 = no "
+"minimum)"
+msgstr ""
+"Minimum antall alternativer å velge, sjekkes kun når det er besvart (0 = "
+"ingen minimum)"
 
 msgid ""
 "No albums created yet. Add an album to organize and share photos for this "
@@ -12564,6 +12655,13 @@ msgid ""
 msgstr ""
 "Denne avmeldingslenken er ikke lenger gyldig. Bruk lenken fra en nylig "
 "mottatt e-post."
+
+msgid ""
+"A negative unit price (discount) requires a maximum quantity, to limit the "
+"discount"
+msgstr ""
+"En negativ enhetspris (rabatt) krever et maksimalt antall, for å begrense "
+"rabatten"
 
 msgid ""
 "Acquiring it with its prerequisites would exceed the maximum of an exclusive"
@@ -13072,12 +13170,6 @@ msgstr ""
 "konfigurasjonsinnstillingene"
 
 msgid ""
-"Great news! Your request has been approved. You can now complete your "
-"registration for:"
-msgstr ""
-"Gode nyheter! Din søknad er godkjent. Du kan nå fullføre registreringen for:"
-
-msgid ""
 "If enabled, allows an option to be visible only to participants with a "
 "selected ticket."
 msgstr ""
@@ -13097,6 +13189,13 @@ msgid ""
 msgstr ""
 "Hvis aktivert, sendes en kopi av hver e-post som sendes til deltakerne, til "
 "hoved-e-postadressen."
+
+msgid ""
+"If this is not your account, do not continue: log in with your own "
+"credentials instead."
+msgstr ""
+"Hvis dette ikke er kontoen din, ikke fortsett: logg inn med din egen "
+"brukerinformasjon i stedet."
 
 msgid ""
 "Lets participants cast votes for the election of the organisation's "
@@ -14349,6 +14448,13 @@ msgstr ""
 "med de opplastede dataene."
 
 msgid ""
+"Optional - Character field of quantity type: the amount is applied once for "
+"each unit entered in it"
+msgstr ""
+"Valgfritt - Karakterfelt av typen antall: beløpet brukes én gang for hver "
+"enhet som er fylt inn i det"
+
+msgid ""
 "The member must have already confirmed their consent to share personal data "
 "with your organization."
 msgstr ""
@@ -14509,6 +14615,14 @@ msgid ""
 msgstr ""
 "Administrer tilpassede tekster som brukes i hele organisasjonen, for "
 "eksempel i e-poster og på registreringssider, for hvert språk"
+
+#, python-format
+msgid ""
+"Need help or have ideas? Join our <a href=\"%(discord_url)s\">Discord</a>, "
+"or just reply to this email."
+msgstr ""
+"Trenger du hjelp eller har du ideer? Bli med i vår <a "
+"href=\"%(discord_url)s\">Discord</a>, eller bare svar på denne e-posten."
 
 msgid ""
 "No dietary preferences have been submitted yet. They will appear here once "
@@ -14791,6 +14905,13 @@ msgid ""
 msgstr ""
 "For å sikre full kontroll over inntektene dine, håndterer eller samler denne"
 " plattformen aldri inn penger på dine vegne."
+
+msgid ""
+"(Optional) Name of a character field of quantity type: the amount counts "
+"once for each unit entered in it"
+msgstr ""
+"(Valgfritt) Navnet på et karakterfelt av typen antall: beløpet teller én "
+"gang for hver enhet som er fylt inn i det"
 
 msgid ""
 "Adds 'Patron' and 'Reduced' ticket types. Each Patron ticket purchased makes"
@@ -16690,6 +16811,15 @@ msgstr ""
 "arrangementet i kampanjen."
 
 msgid ""
+"Optional - For quantity questions, price of each unit (0 = no extra cost; a "
+"negative value is a discount for each unit, allowed only with a maximum "
+"quantity)"
+msgstr ""
+"Valgfritt - For antallsspørsmål, pris per enhet (0 = ingen ekstra kostnad; "
+"en negativ verdi er en rabatt per enhet, kun tillatt med et maksimalt "
+"antall)"
+
+msgid ""
 "If set, players send their signup request to the selected event instead of "
 "this one; its organizers choose which events to admit them to when they "
 "approve it."
@@ -16760,6 +16890,14 @@ msgstr ""
 "Muliggjør sikker strømming av video-/lydinnhold via engangstokener. Hvert "
 "token kan bare brukes én gang, og sporer hvem som har fått tilgang til "
 "innholdet, når og fra hvor"
+
+msgid ""
+"Optional - For text questions, minimum number of characters; For multiple "
+"options, minimum number of options; For quantity questions, minimum quantity"
+" (0 = no minimum)"
+msgstr ""
+"Valgfritt - For tekstspørsmål, minimum antall tegn; For flervalg, minimum "
+"antall alternativer; For antallsspørsmål, minimum antall (0 = ingen minimum)"
 
 msgid ""
 "If enabled, lets you define reusable tags (e.g. love, rivalry) to apply to "
@@ -16870,6 +17008,15 @@ msgstr ""
 "medlemskap fra arrangementssiden."
 
 msgid ""
+"For quantity questions, price of each unit: the participant pays the "
+"quantity times this price (a negative value is a discount for each unit, "
+"allowed only with a maximum quantity)"
+msgstr ""
+"For antallsspørsmål, pris per enhet: deltakeren betaler antallet ganger "
+"denne prisen (en negativ verdi er en rabatt per enhet, kun tillatt med et "
+"maksimalt antall)"
+
+msgid ""
 "Select a file with extension csv. The first column contains the amounts, the"
 " second the receipts. Get this data from the bank or an equivalent entity to"
 " verify the marked entries."
@@ -16895,6 +17042,15 @@ msgstr ""
 "Når du trykker på et av de spesielle referansesymbolene, får du opp et "
 "popup-vindu som hjelper deg med å finne referansenummeret til en karakter; "
 "du kan også velge et referansenummer for å se karakterens navn."
+
+msgid ""
+"For text questions, minimum number of characters; For multiple options, "
+"minimum number of options; For quantity questions, minimum quantity (0 = no "
+"minimum, checked only when answered)"
+msgstr ""
+"For tekstspørsmål, minimum antall tegn; For flervalg, minimum antall "
+"alternativer; For antallsspørsmål, minimum antall (0 = ingen minimum, "
+"sjekkes kun når det er besvart)"
 
 msgid ""
 "If enabled, the fixed installments apply only to the ticket price; the "
@@ -17018,6 +17174,18 @@ msgstr ""
 "lyst tema. <b>Eclipse</b>: helt mørkt tema. <b>Halo</b>: tilpasset "
 "(muliggjør tilpasset CSS, farger og bakgrunn).<b>---</b>: bruker "
 "standardverdier"
+
+#, python-format
+msgid ""
+"watch <a href=\"%(guide_url)s\">Your first event</a>, a short video with the"
+" essential steps to create your first event and open registrations. "
+"Following it, you'll complete the \"Lite Mode\" path and unlock all the "
+"features."
+msgstr ""
+"se <a href=\"%(guide_url)s\">Ditt første arrangement</a>, en kort video med "
+"de viktigste stegene for å opprette ditt første arrangement og åpne "
+"påmeldingene. Når du følger den, fullfører du \"Lite Mode\"-løypa og låser "
+"opp alle funksjonene."
 
 msgid ""
 "The text of the element on the left does NOT refer to the character whose "

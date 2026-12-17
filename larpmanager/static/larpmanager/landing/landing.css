@@ -672,68 +672,78 @@ body.landing .page-head p {
   margin: 1rem auto 0;
 }
 
-body.landing .plan-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.2rem;
-  align-items: stretch;
+body.landing section.land:has(.usage-free) {
+  padding-top: 1.4rem;
 }
 
-body.landing .plan {
-  background: var(--card);
-  border: 1px solid var(--line);
-  padding: 2rem 1.8rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
+body.landing .usage-free {
+  text-align: center;
+  margin: 0 auto 2.5rem;
 }
 
-body.landing .plan.featured {
-  border-color: var(--teal-deep);
-  border-width: 2px;
-}
-
-body.landing .plan h3 {
-  font-size: 1.3rem;
-}
-
-body.landing .plan .price {
-  font-family: inherit;
-  font-size: 1.9rem;
-  color: var(--teal-deep);
-  margin: 0.4rem 0 0.1rem;
-  font-variant-numeric: tabular-nums;
-}
-
-body.landing .plan .price-note {
-  font-size: 0.82rem;
-  color: var(--text-dim);
-  margin: 0 0 1rem;
-}
-
-body.landing .plan ul {
+body.landing .usage-points {
   list-style: none;
   padding: 0;
-  margin: 0 0 1.5rem;
-  flex: 1;
+  margin: 0 auto 1.2rem;
+  max-width: 34rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.8rem 2rem;
+  text-align: left;
 }
 
-body.landing .plan li {
-  padding: 0.35rem 0;
-  font-size: 0.92rem;
-  color: var(--text-dim);
+body.landing .usage-points li {
+  color: var(--text);
+  font-weight: 600;
   display: flex;
+  align-items: center;
   gap: 0.6rem;
 }
 
-body.landing .plan li::before {
-  content: "\2713";
+body.landing .usage-points i {
+  width: 1.2em;
+  text-align: center;
   color: var(--teal-deep);
-  font-weight: 700;
 }
 
-body.landing .plan .btn {
-  text-align: center;
+body.landing .usage-nocut {
+  color: var(--text-dim);
+  max-width: 34rem;
+  margin: 0 auto 1.5rem;
+}
+
+body.landing .usage-sections {
+  max-width: 46rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+body.landing .usage-section {
+  padding-top: 1.2rem;
+  border-top: 2px solid var(--teal-deep);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+body.landing .usage-section h3 {
+  font-size: 1.15rem;
+}
+
+body.landing .usage-section h3 i {
+  color: var(--teal-deep);
+  margin-right: 0.4rem;
+}
+
+body.landing .usage-section p {
+  color: var(--text-dim);
+  margin: 0.6rem 0 0;
+}
+
+body.landing .usage-section .btn {
+  margin-top: 1.2rem;
 }
 
 body.landing .guide-search {
@@ -2323,16 +2333,48 @@ body.landing .classic-home .image-caption {
 body.landing .classic-home .classic-cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2em 0;
   text-align: left;
 }
 
 body.landing .classic-home .classic-cards section {
-  padding: 0 1.5em;
+  position: relative;
+  padding: 1.5em;
 }
 
-body.landing .classic-home .classic-cards section:not(:nth-child(3n + 1)) {
-  border-left: solid 2px var(--classic-teal);
+/* Grid dividers: lines stop short of each crossing, leaving a gap */
+
+body.landing .classic-home .classic-cards section::before,
+body.landing .classic-home .classic-cards section::after,
+body.landing .classic-home .classic-faq-item::before,
+body.landing .classic-home .classic-faq-item::after {
+  content: "";
+  position: absolute;
+  display: none;
+  background: var(--classic-teal);
+}
+
+body.landing .classic-home .classic-cards section::before,
+body.landing .classic-home .classic-faq-item::before {
+  left: 0;
+  top: 1em;
+  bottom: 1em;
+  width: 2px;
+}
+
+body.landing .classic-home .classic-cards section::after,
+body.landing .classic-home .classic-faq-item::after {
+  top: 0;
+  left: 1em;
+  right: 1em;
+  height: 2px;
+}
+
+body.landing
+  .classic-home
+  .classic-cards
+  section:not(:nth-child(3n + 1))::before,
+body.landing .classic-home .classic-cards section:nth-child(n + 4)::after {
+  display: block;
 }
 
 body.landing .classic-home .classic-cards h3 {
@@ -2349,71 +2391,52 @@ body.landing .classic-home .classic-cards a {
   font-size: 0.9em;
 }
 
-/* FAQ accordion */
+/* FAQ answers grid */
 
 body.landing .classic-home .classic-faq {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   text-align: left;
-  padding-top: 0.5em;
-  padding-bottom: 0.5em;
 }
 
 body.landing .classic-home .classic-faq-item {
-  border-top: solid 1px var(--line);
+  position: relative;
+  padding: 1.5em;
 }
 
-body.landing .classic-home .classic-faq-item:first-child {
-  border-top: 0;
+body.landing .classic-home .classic-faq-item:nth-child(-n + 2) {
+  padding-top: 0;
 }
 
-body.landing .classic-home .classic-faq-item summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1em;
-  padding: 1em 0;
-  cursor: pointer;
-  list-style: none;
-  font-size: 1.1em;
-  color: var(--classic-head);
+body.landing .classic-home .classic-faq-item:nth-last-child(-n + 2) {
+  padding-bottom: 0;
 }
 
-body.landing .classic-home .classic-faq-item summary::-webkit-details-marker {
-  display: none;
+body.landing .classic-home .classic-faq-item:nth-child(even)::before,
+body.landing .classic-home .classic-faq-item:nth-child(n + 3)::after {
+  display: block;
 }
 
-body.landing .classic-home .classic-faq-item summary::after {
-  content: "";
-  flex-shrink: 0;
-  width: 0.5em;
-  height: 0.5em;
-  margin-right: 0.25em;
-  border-right: solid 2px var(--classic-link);
-  border-bottom: solid 2px var(--classic-link);
-  transform: translateY(-25%) rotate(45deg);
-  transition: transform 0.2s ease;
+body.landing .classic-home .classic-faq-item:nth-child(-n + 2)::before {
+  top: 0;
 }
 
-body.landing .classic-home .classic-faq-item[open] summary::after {
-  transform: translateY(25%) rotate(-135deg);
+body.landing .classic-home .classic-faq-item:nth-last-child(-n + 2)::before {
+  bottom: 0;
 }
 
-body.landing .classic-home .classic-faq-item summary:hover {
-  color: var(--classic-link);
+body.landing .classic-home .classic-faq-item h3 {
+  margin: 0 0 0.5em;
+  font-size: 1.25em;
+  text-align: left;
 }
 
 body.landing .classic-home .classic-faq-answer {
-  padding: 0 0 1em;
   font-size: 0.95em;
 }
 
 body.landing .classic-home .classic-faq-answer > :last-child {
   margin-bottom: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body.landing .classic-home .classic-faq-item summary::after {
-    transition: none;
-  }
 }
 
 /* Video */
@@ -2561,15 +2584,19 @@ body.landing .classic-home .partner-text {
 
   body.landing .classic-home .classic-cards {
     grid-template-columns: repeat(2, 1fr);
-    gap: 1.5em 0;
   }
 
-  body.landing .classic-home .classic-cards section:not(:nth-child(3n + 1)) {
-    border-left: 0;
+  body.landing
+    .classic-home
+    .classic-cards
+    section:not(:nth-child(3n + 1))::before,
+  body.landing .classic-home .classic-cards section:nth-child(n + 4)::after {
+    display: none;
   }
 
-  body.landing .classic-home .classic-cards section:nth-child(even) {
-    border-left: solid 2px var(--classic-teal);
+  body.landing .classic-home .classic-cards section:nth-child(even)::before,
+  body.landing .classic-home .classic-cards section:nth-child(n + 3)::after {
+    display: block;
   }
 
   body.landing .classic-home .classic-video-wrap {
@@ -2586,10 +2613,40 @@ body.landing .classic-home .partner-text {
     grid-template-columns: 1fr;
   }
 
-  body.landing .classic-home .classic-cards section,
-  body.landing .classic-home .classic-cards section:nth-child(even) {
-    border-left: 0;
-    padding: 0;
+  body.landing .classic-home .classic-cards section {
+    padding: 1.5em 0;
+  }
+
+  body.landing .classic-home .classic-cards section:nth-child(even)::before {
+    display: none;
+  }
+
+  body.landing .classic-home .classic-cards section:nth-child(n + 2)::after {
+    display: block;
+  }
+
+  body.landing .classic-home .classic-faq {
+    grid-template-columns: 1fr;
+  }
+
+  body.landing .classic-home .classic-faq-item {
+    padding: 1.5em 0;
+  }
+
+  body.landing .classic-home .classic-faq-item:nth-child(even)::before {
+    display: none;
+  }
+
+  body.landing .classic-home .classic-faq-item:nth-child(n + 2)::after {
+    display: block;
+  }
+
+  body.landing .classic-home .classic-faq-item:nth-child(2) {
+    padding-top: 1.5em;
+  }
+
+  body.landing .classic-home .classic-faq-item:nth-last-child(2) {
+    padding-bottom: 1.5em;
   }
 }
 
@@ -2597,7 +2654,6 @@ body.landing .classic-home .partner-text {
 
 body.landing .classic-home .home-style-card.has-video {
   position: relative;
-  border-radius: 6px;
   transition: background-color 0.2s ease-in-out;
 }
 

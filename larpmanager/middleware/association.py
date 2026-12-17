@@ -30,7 +30,7 @@ from django.utils.translation import get_language
 
 from larpmanager.cache.association import get_cache_association
 from larpmanager.cache.association_text import get_association_text
-from larpmanager.cache.skin import get_cache_skin
+from larpmanager.cache.skin import get_cache_skin, split_host
 from larpmanager.models.association import DEFAULT_TIMEZONE, AssociationTextType
 
 if TYPE_CHECKING:
@@ -82,8 +82,7 @@ class AssociationIdentifyMiddleware:
         """
         # Extract host components for domain analysis
         request_host = request.get_host().split(":")[0]
-        subdomain = request_host.split(".")[0]
-        base_domain = ".".join(request_host.split(".")[-2:])
+        subdomain, base_domain = split_host(request_host)
 
         # Determine environment based on host characteristics
         env_var = os.getenv("ENV") or os.getenv("env")  # noqa: SIM112
@@ -91,15 +90,15 @@ class AssociationIdentifyMiddleware:
             request.enviro = "prod"
         elif "xyz" in request_host:
             request.enviro = "staging"
-        else:
-            # Handle dev/test environment detection
-            if not os.getenv("PYTEST_CURRENT_TEST"):
-                request.enviro = "dev"
-            else:
-                request.enviro = "test"
-
-            # Override base domain for development environments
+        elif os.getenv("PYTEST_CURRENT_TEST"):
+            request.enviro = "test"
             base_domain = "larpmanager.com"
+        elif conf_settings.DEBUG:
+            request.enviro = "dev"
+            base_domain = "larpmanager.com"
+        else:
+            # Without an explicit environment, never enable dev-only behaviour
+            request.enviro = "prod"
 
         # Resolve association slug from multiple sources
         configured_slug = getattr(conf_settings, "SLUG_ASSOC", None)

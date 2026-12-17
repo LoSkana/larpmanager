@@ -267,6 +267,7 @@ def _form_template(context: dict) -> list[tuple[str, list[str], list[list[str]]]
         "applicable": "character",
         "visibility": "public",
         "max_length": "1",
+        "min_length": "0",
         "price": "0",
     }
 

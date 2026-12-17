@@ -351,8 +351,7 @@ class CriterionExp(UuidMixin, OrderMixin, BaseConceptModel):
         related_name="criterions_per_unit",
         verbose_name=_("Per unit of"),
         help_text=_(
-            "Optional - Character field of quantity type: the amount is multiplied by the number entered in it "
-            "(e.g. experience points per convention day)"
+            "Optional - Character field of quantity type: the amount is applied once for each unit entered in it"
         ),
     )
 
