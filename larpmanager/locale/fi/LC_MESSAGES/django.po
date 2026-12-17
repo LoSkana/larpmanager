@@ -898,9 +898,6 @@ msgstr "Leirintäalue"
 msgid "Casting"
 msgstr "Casting"
 
-msgid "Checked"
-msgstr "Valittu"
-
 msgctxt "payment status"
 msgid "Checked"
 msgstr "Tarkistettu"
@@ -2376,9 +2373,6 @@ msgstr "Keräykset"
 msgid "Coming soon"
 msgstr "Tulossa pian"
 
-msgid "Competences"
-msgstr "Osaaminen"
-
 msgid "Connections"
 msgstr "Yhteydet"
 
@@ -3099,9 +3093,6 @@ msgstr "Ei ilmoittautunut"
 
 msgid "Not specified"
 msgstr "Ei määritelty"
-
-msgid "Number events"
-msgstr "Tapahtumien lukumäärä"
 
 msgid "Options price"
 msgstr "Lisävalintojen hinta"
@@ -4553,12 +4544,6 @@ msgstr "Hahmon muotokuva"
 msgid "Check availability"
 msgstr "Tarkista saatavuus"
 
-msgid "Competences events"
-msgstr "Osaamistapahtumat"
-
-msgid "Competences member"
-msgstr "Jäsenen osaaminen"
-
 msgid "Create a new guild"
 msgstr "Luo uusi kilta"
 
@@ -4848,9 +4833,6 @@ msgstr "Mieltymysten historia"
 
 msgid "How it is organized"
 msgstr "Miten kaikki on järjestetty"
-
-msgid "I am not interested"
-msgstr "En ole kiinnostunut"
 
 msgid "Maximum preferences"
 msgstr "Enimmäispreferenssit"
@@ -6182,9 +6164,6 @@ msgstr "Keräys kasvaa!"
 msgid "The exclusive group's name"
 msgstr "Eksklusiivisen ryhmän nimi"
 
-msgid "The name of the competence"
-msgstr "Pätevyyden nimi"
-
 msgid "Total remaining to be paid"
 msgstr "Jäljellä oleva maksettava kokonaismäärä"
 
@@ -6660,9 +6639,6 @@ msgstr "Kesto sekunteina (valinnainen)"
 #, python-format
 msgid "Duration: %(duration)s seconds"
 msgstr "Kesto: %(duration)s sekuntia"
-
-msgid "Enter your level of experience"
-msgstr "Anna kokemustasosi"
 
 msgid "Event published on LARP Radar:"
 msgstr "Tapahtuma julkaistu LARP Radarissa:"
@@ -7749,9 +7725,6 @@ msgstr " Kiirehdi: vain %(num)d lippuja saatavilla."
 msgid "<b>%(number)s</b> characters to approve"
 msgstr "<b>%(number)s</b> hyväksyntää odottavat hahmot"
 
-msgid "A description of the abilities involved"
-msgstr "Kuvaus kyseessä olevista kyvyistä"
-
 msgid "Activation failed. Mail us the details."
 msgstr "Aktivointi epäonnistui. Lähetä meille tiedot sähköpostitse."
 
@@ -7814,9 +7787,6 @@ msgstr "Hallitsee tapahtumien tai organisaation tuloja"
 #, python-format
 msgid "Membership fee of %(user)s for %(year)s"
 msgstr "Jäsenmaksu %(user)s vuoden %(year)s osalta"
-
-msgid "No events with staff competences found."
-msgstr "Henkilöstön osaamisalueisiin sopivia tapahtumia ei löytynyt."
 
 msgid "No relationships have been defined yet."
 msgstr "Suhteita ei ole vielä määritelty."
@@ -7904,9 +7874,6 @@ msgstr "Napsauta tai vedä valokuva tähän (enintään 10 Mt)"
 
 msgid "Current financial balance for this event"
 msgstr "Tämän tapahtuman nykyinen taloudellinen saldo"
-
-msgid "Enter precisely your field of experience"
-msgstr "Anna tarkka kokemusalasi"
 
 msgid "From participants who filled the debrief"
 msgstr "Jälkipuinnin täyttäneiltä osallistujilta"
@@ -8884,9 +8851,6 @@ msgstr "Alennuksia sovelletaan vain uusiin ilmoittautumisiin"
 msgid "Edit the casting preferences of this participant"
 msgstr "Muokkaa tämän osallistujan casting-toiveita"
 
-msgid "I'm interested, but I don't have much experience"
-msgstr "Olen kiinnostunut, mutta minulla ei ole paljon kokemusta"
-
 msgid "Inactive characters can't be assigned to players"
 msgstr "Inaktiivisia hahmoja ei voi määrittää pelaajille"
 
@@ -9090,9 +9054,6 @@ msgstr "Täytä tämä kenttä, jos sinulla on esteettömyystarpeita"
 msgid "I authorize sharing my data with this organization"
 msgstr "Annan luvan tietojen jakamiseen tämän organisaation kanssa"
 
-msgid "I do it regularly and have considerable experience"
-msgstr "Teen sitä säännöllisesti ja minulla on runsaasti kokemusta"
-
 msgid "If selected, add a field to track item quantities."
 msgstr "Jos valittu, lisää kenttä tuotemäärien seurantaan."
 
@@ -9116,9 +9077,6 @@ msgstr "Hallitse salasanaasi ja kaksivaiheista todennusta"
 
 msgid "Minimum age of members (leave empty for no limit)."
 msgstr "Jäsenten vähimmäisikä (jätä tyhjäksi, jos rajaa ei ole)."
-
-msgid "No members have self-assessed this competence yet."
-msgstr "Kukaan jäsenistä ei ole vielä arvioinut tätä osaamisaluetta itse."
 
 #, python-format
 msgid "Pay %(amount)s%(currency)s within %(counter)s days"
@@ -9494,9 +9452,6 @@ msgstr "Haluatko sallia käyttäjien tehdä vapaaehtoisia lahjoituksia?"
 
 msgid "Give a registration to this event as a gift to a friend"
 msgstr "Lahjoita ystävällesi ilmoittautuminen tähän tapahtumaan"
-
-msgid "I've done it a few times and have some basic experience"
-msgstr "Olen tehnyt sitä muutaman kerran ja minulla on hieman peruskokemusta"
 
 msgid "If enabled, the system will send reminders on holidays."
 msgstr "Jos käytössä, järjestelmä lähettää muistutuksia pyhäpäivinä."
@@ -9875,10 +9830,6 @@ msgstr "Asteikon enimmäisarvo 1:stä alkaen (0 = oletus 5)"
 msgid "Name: %(name)s, slug: %(slug)s, creator: %(user)s %(email)s"
 msgstr "Nimi: %(name)s, slug: %(slug)s, luoja: %(user)s %(email)s"
 
-msgid "No contributors with competences found in the organization."
-msgstr ""
-"Organisaatiosta ei löytynyt yhteistyökumppaneita, joilla on osaamista."
-
 msgid "Probability of showing the special page (out of thousands)."
 msgstr "Erikoissivun näyttämisen todennäköisyys (tuhannesta)."
 
@@ -9890,11 +9841,6 @@ msgstr "Kysymyksen näkyvyys osallistujille, sallitut arvot ovat seuraavat"
 
 msgid "There are no open questions from participants at this time."
 msgstr "Tällä hetkellä osallistujilta ei ole esitetty avoimia kysymyksiä."
-
-msgid "This contributor has not self-assessed any competences yet."
-msgstr ""
-"Tämä yhteistyökumppani ei ole vielä arvioinut itseään minkään osaamisalueen "
-"osalta."
 
 msgid "This step is required to process and register your payment."
 msgstr "Tämä vaihe on välttämätön maksusi käsittelyä ja kirjaamista varten."
@@ -10097,11 +10043,6 @@ msgstr "Kuinka monta vaihtoehtoa voi valita enintään (0 = ei rajaa)"
 #, python-format
 msgid "Next payment: %(quota)s%(currency)s, overdue by %(days)s days"
 msgstr "Seuraava maksu: %(quota)s%(currency)s, %(days)s päivää erääntynyt"
-
-msgid "No competences have been defined yet. Add one to get started."
-msgstr ""
-"Toistaiseksi ei ole määritelty yhtään osaamisaluetta. Lisää yksi, jotta "
-"pääset alkuun."
 
 msgid "No pending questions have been answered in the last 3 months."
 msgstr ""
@@ -11404,12 +11345,6 @@ msgstr ""
 "Huomautus: Erityiskoodi luodaan uudelleen aina, kun vaihdat lahjakortin"
 
 msgid ""
-"On this page you can mark your specialties to collaborate on our  events."
-msgstr ""
-"Tällä sivulla voit merkitä erikoisalasi, jotta voit tehdä yhteistyötä "
-"tapahtumissamme."
-
-msgid ""
 "Personal interface version preference, overrides the organization setting"
 msgstr ""
 "Henkilökohtainen käyttöliittymäversio-asetus, joka ohittaa organisaation "
@@ -11701,10 +11636,6 @@ msgid ""
 msgstr ""
 "Tapa, jolla osallistujat maksavat, esimerkiksi tilisiirto tai "
 "verkkomaksupalvelu."
-
-msgid ""
-"Browse each event's staff members and the competences they bring to the team"
-msgstr "Tutustu kunkin tapahtuman henkilökuntaan ja heidän osaamiseensa"
 
 msgid ""
 "Content of mail notifying participants of their character in approved status"
@@ -12785,13 +12716,6 @@ msgid ""
 msgstr ""
 "Kun tilisiirto on vahvistettu, lähetä alla oleva lomake ilmoittaaksesi "
 "meille maksustasi."
-
-msgid ""
-"Review the full breakdown of competences covered by each contributor for "
-"this event"
-msgstr ""
-"Tutustu kunkin osallistujan/avustajan tämän tapahtuman puitteissa "
-"käsittelemiin osaamisalueisiin"
 
 msgid ""
 "The ticket cost will be divided equally among the indicated number of "
@@ -14100,13 +14024,6 @@ msgstr ""
 "tämän sähköpostiviestin huomiotta."
 
 msgid ""
-"Manage the organization's competencies, defining skill areas that "
-"contributors can self-assess."
-msgstr ""
-"Hallitse organisaation osaamisia määrittämällä taitoalueet, joilla avustajat"
-" voivat arvioida itseään."
-
-msgid ""
 "No events with LarpManager costs found. Costs will appear here once events "
 "are created and run."
 msgstr ""
@@ -15123,13 +15040,6 @@ msgstr ""
 "Tarkastele käyttäjiä, jotka ovat jakaneet tietonsa organisaation kanssa: "
 "heidän profiilinsa, ilmoittautumisensa ja kirjanpitonsa."
 
-msgid ""
-"View the full list of competences self-assessed by this contributor, "
-"including experience levels and notes"
-msgstr ""
-"Katso täydellinen luettelo tämän avustajan itsearvioimista osaamisalueista, "
-"mukaan lukien kokemustasot ja huomautukset"
-
 #, python-format
 msgid ""
 "Your registration is provisional, and will be confirmed once the payment of "
@@ -15264,13 +15174,6 @@ msgid ""
 msgstr ""
 "Valitse kopioitavat elementit ja tapahtuma, josta ne kopioidaan. Seuraavassa"
 " vaiheessa valitset yksittäiset elementit."
-
-msgid ""
-"View all members who have self-assessed this competence, along with their "
-"experience level and event history"
-msgstr ""
-"Näytä kaikki jäsenet, jotka ovat arvioineet tämän osaamisalueen itse, sekä "
-"heidän kokemustasonsa ja tapahtumahistoriansa"
 
 #, python-format
 msgid ""
@@ -15407,13 +15310,6 @@ msgid ""
 msgstr ""
 "Sinut on kutsuttu osallistumaan rooliin <strong>%(role.name)s</strong> "
 "tapahtumassa <strong>%(event)s</strong>."
-
-msgid ""
-"Browse all contributors across the organization and track which competences "
-"and events they are associated with"
-msgstr ""
-"Selaa organisaation kaikkia avustajia ja seuraa, mihin osaamisalueisiin ja "
-"tapahtumiin heidät on liitetty"
 
 msgid ""
 "Enter all references of how you want your refund to be paid  (ex: IBAN and "
@@ -16458,14 +16354,6 @@ msgstr ""
 "tähän; muussa tapauksessa jätä tämä kenttä tyhjäksi."
 
 msgid ""
-"LarpManager has over 100 different features. There is one for every aspect "
-"of event organizing: signups, accounting, writing, and logistics."
-msgstr ""
-"LarpManagerissa on yli 100 erilaista ominaisuutta. Löydät ominaisuuden "
-"tapahtuman järjestämisen jokaiseen osa-alueeseen: ilmoittautumisiin, "
-"kirjanpitoon, kirjoittamiseen ja logistiikkaan."
-
-msgid ""
 "Lets you define sections in the registration, signup request, matchmaker and"
 " debrief forms, grouping questions to make lengthy forms clearer"
 msgstr ""
@@ -16541,13 +16429,6 @@ msgid ""
 msgstr ""
 "Olet kirjautunut käyttäjänä %(name)s. Jos sinulla pitäisi olla pääsy, pyydä "
 "järjestäjää antamaan sinulle tarvittava rooli tai kirjaudu toisella tilillä."
-
-msgid ""
-"Click on the roles you'd like to collaborate on, then enter your degree of "
-"experience, and finally indicate precisely your field of experience."
-msgstr ""
-"Napsauta rooleja, joiden parissa haluat tehdä yhteistyötä, syötä sitten "
-"kokemuksesi aste ja ilmoita lopuksi tarkalleen kokemuksesi ala."
 
 msgid ""
 "If enabled, a new event added to the campaign receives the roles, with their"
@@ -16777,15 +16658,6 @@ msgid ""
 msgstr ""
 "Kaikki ilmoittautumiset perutaan: hahmojaot, Traitit, alennukset ja bonukset"
 " poistetaan, ja jokaiselle osallistujalle ilmoitetaan sähköpostitse"
-
-msgid ""
-"Below you will find all the features available; you can write a search "
-"keyword to filter them. Then click on 'Video', and you will see the video "
-"directly."
-msgstr ""
-"Alla näet kaikki käytettävissä olevat ominaisuudet; voit kirjoittaa "
-"hakusanan suodattaaksesi niitä. Klikkaa sitten 'Video', niin näet videon "
-"suoraan."
 
 msgid ""
 "If selected, visible upcoming events with description and coordinates are "

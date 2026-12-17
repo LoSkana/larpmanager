@@ -287,8 +287,6 @@ from larpmanager.models.larpmanager import (
     LarpManagerHighlight,
     LarpManagerNewsletter,
     LarpManagerPartner,
-    LarpManagerScreenshot,
-    LarpManagerShowcase,
     LarpManagerText,
     LarpManagerTicket,
     LarpManagerTutorial,
@@ -342,7 +340,6 @@ from larpmanager.utils.io.pdf import (
     deactivate_castings_and_remove_pdfs,
     delete_character_pdf_files,
 )
-from larpmanager.utils.larpmanager.event_report import send_event_reports, send_run_report
 from larpmanager.utils.larpmanager.tasks import events_detached, notify_admins
 from larpmanager.utils.larpmanager.tutorial import auto_assign_faq_sequential_number, generate_tutorial_url_slug
 from larpmanager.utils.publication.base import (
@@ -979,7 +976,6 @@ def post_save_event_update(sender: type, instance: Event, **kwargs: Any) -> None
     # Schedule event publication (skip if being soft-deleted)
     if instance.deleted is None:
         publish_event(instance.id)
-        send_event_reports(instance.id)
 
 
 @receiver(events_detached, sender=Event)
@@ -1282,21 +1278,9 @@ def post_save_reset_tutorials_cache(sender: type, instance: Any, **kwargs: Any) 
     reset_tutorials_cache()
 
 
-@receiver(post_save, sender=LarpManagerShowcase)
-def post_save_reset_lm_home_cache_showcase(sender: type, instance: object, **kwargs: dict) -> None:
-    """Signal handler to reset home cache when showcase content changes."""
-    clear_larpmanager_home_cache()
-
-
 @receiver(post_save, sender=LarpManagerHighlight)
 def post_save_reset_lm_home_cache_highlight(sender: type, instance: object, **kwargs: dict) -> None:
     """Signal handler to reset home cache when highlight content changes."""
-    clear_larpmanager_home_cache()
-
-
-@receiver(post_save, sender=LarpManagerScreenshot)
-def post_save_reset_lm_home_cache_screenshot(sender: type, instance: object, **kwargs: dict) -> None:
-    """Signal handler to reset home cache when screenshot content changes."""
     clear_larpmanager_home_cache()
 
 
@@ -1777,8 +1761,6 @@ def post_save_run_links(sender: type, instance: Run, **kwargs: Any) -> None:
 
     # Schedule publication for this run's event
     publish_event(instance.event_id)
-
-    send_run_report(instance.id)
 
     # Store the final balance once the run is concluded
     if not kwargs.get("raw"):
