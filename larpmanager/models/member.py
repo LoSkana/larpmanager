@@ -30,7 +30,7 @@ from django.db import models
 from django.db.models import Q
 from django.db.models.constraints import UniqueConstraint
 from django.http import Http404
-from django.utils import timezone
+from django.utils import timezone, translation
 from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _, pgettext_lazy
 from imagekit.models import ImageSpecField
@@ -42,6 +42,7 @@ from larpmanager.models.association import Association
 from larpmanager.models.base import BaseModel, MediaTokenMixin, OrderMixin, UuidMixin
 from larpmanager.models.utils import UploadToPathAndRename, download_d, show_thumb
 from larpmanager.utils.core.codes import countries
+from larpmanager.utils.core.language import installation_language, supported_language
 from larpmanager.utils.users.municipalities import get_province_for_birth_place
 
 logger = logging.getLogger(__name__)
@@ -123,6 +124,11 @@ class DocumentChoices(models.TextChoices):
     PASS = "s", _("Passport")
 
 
+def default_member_language() -> str:
+    """Return the navigation language of new members: the active request language, else the installation one."""
+    return supported_language(translation.get_language()) or installation_language()
+
+
 class Member(MediaTokenMixin, UuidMixin, BaseModel):
     """Represents Member model."""
 
@@ -135,7 +141,7 @@ class Member(MediaTokenMixin, UuidMixin, BaseModel):
     language = models.CharField(
         max_length=3,
         choices=conf_settings.LANGUAGES,
-        default="en",
+        default=default_member_language,
         null=True,
         verbose_name=_("Navigation language"),
         help_text=_("Preferred navigation language"),
