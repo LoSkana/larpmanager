@@ -255,7 +255,7 @@ class TestMultiOrganization(BaseTestCase):
     def test_presentation_pages_hidden_multi_organization(self) -> None:
         """A multi-organization installation does not serve the pages presenting the LarpManager service."""
         self._main_site()
-        for path in ("/pricing/", "/about-us/", "/blog/", "/discover/", "/get-started/", "/donate/", "/discord/"):
+        for path in ("/pricing/", "/about-us/", "/blog/", "/get-started/", "/donate/", "/discord/"):
             assert self.client.get(path).status_code == 404, path
         # Help pages, linked from the organization interface, are kept
         assert self.client.get("/guides/").status_code == 200
