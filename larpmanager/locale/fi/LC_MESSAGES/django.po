@@ -200,6 +200,10 @@ msgstr "Vain"
 msgid "Open"
 msgstr "Avoin"
 
+msgctxt "legal gender"
+msgid "Open"
+msgstr "Avoin"
+
 msgid "Page"
 msgstr "Sivu"
 
@@ -377,6 +381,10 @@ msgstr "Hotelli"
 
 msgid "Image"
 msgstr "Kuva"
+
+msgctxt "legal gender"
+msgid "Inter"
+msgstr "Inter"
 
 msgid "Italy"
 msgstr "Italia"
@@ -947,6 +955,9 @@ msgstr "Sulje"
 
 msgid "Display"
 msgstr "Näyttö"
+
+msgid "Diverse"
+msgstr "Diversi"
 
 msgid "Element"
 msgstr "Elementti"
@@ -3675,6 +3686,9 @@ msgstr "Monirivinen teksti"
 
 msgid "Multiple choice"
 msgstr "Monivalinta"
+
+msgid "No gender entry"
+msgstr "Ei sukupuolimerkintää"
 
 msgid "Non-residential"
 msgstr "Ei-majoituksellinen"

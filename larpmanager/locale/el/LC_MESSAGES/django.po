@@ -200,6 +200,10 @@ msgstr "Μόνο"
 msgid "Open"
 msgstr "Ανοιχτό"
 
+msgctxt "legal gender"
+msgid "Open"
+msgstr "Ανοιχτό"
+
 msgid "Page"
 msgstr "Σελίδα"
 
@@ -377,6 +381,10 @@ msgstr "Ξενοδοχείο"
 
 msgid "Image"
 msgstr "Εικόνα"
+
+msgctxt "legal gender"
+msgid "Inter"
+msgstr "Inter"
 
 msgid "Italy"
 msgstr "Ιταλία"
@@ -947,6 +955,9 @@ msgstr "Κλείσιμο"
 
 msgid "Display"
 msgstr "Εμφάνιση"
+
+msgid "Diverse"
+msgstr "Διαφορετικό"
 
 msgid "Element"
 msgstr "Στοιχείο"
@@ -3675,6 +3686,9 @@ msgstr "Κείμενο πολλών γραμμών"
 
 msgid "Multiple choice"
 msgstr "Πολλαπλές επιλογές"
+
+msgid "No gender entry"
+msgstr "Χωρίς ένδειξη φύλου"
 
 msgid "Non-residential"
 msgstr "Χωρίς διαμονή"

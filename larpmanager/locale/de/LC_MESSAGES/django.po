@@ -200,6 +200,10 @@ msgstr "Nur"
 msgid "Open"
 msgstr "Offen"
 
+msgctxt "legal gender"
+msgid "Open"
+msgstr "Offen"
+
 msgid "Page"
 msgstr "Seite"
 
@@ -377,6 +381,10 @@ msgstr "Hotel"
 
 msgid "Image"
 msgstr "Bild"
+
+msgctxt "legal gender"
+msgid "Inter"
+msgstr "Inter"
 
 msgid "Italy"
 msgstr "Italien"
@@ -947,6 +955,9 @@ msgstr "Ausblenden"
 
 msgid "Display"
 msgstr "Anzeige"
+
+msgid "Diverse"
+msgstr "Divers"
 
 msgid "Element"
 msgstr "Element"
@@ -3675,6 +3686,9 @@ msgstr "Mehrzeiliger Text"
 
 msgid "Multiple choice"
 msgstr "Mehrfachauswahl"
+
+msgid "No gender entry"
+msgstr "Ohne Angabe"
 
 msgid "Non-residential"
 msgstr "Ohne Übernachtung"

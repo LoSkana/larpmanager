@@ -68,7 +68,27 @@
     {% if auto_save %}
         {% include "elements/form/user-auto-save.js" %}
     {% endif %}
+    {% if form.legal_genders and "nationality" in form.fields %}
+        {{ form.legal_genders|json_script:"legal-genders" }}
+    {% endif %}
     <script nonce="{{ csp_nonce }}">
+{% if form.legal_genders and "nationality" in form.fields %}
+    // Offers the legal genders of the chosen nationality (of the organization's country when none is chosen)
+    function legal_gender_update() {
+        var genders = JSON.parse(document.getElementById('legal-genders').textContent);
+        var country = String($('#id_nationality').val() || genders.fallback).toLowerCase();
+        var allowed = genders.countries[country] || genders.countries[''];
+        var $gender = $('#id_gender');
+        var current = $gender.val();
+
+        $gender.find('option').filter(function() { return this.value; }).remove();
+        $.each(genders.labels, function(value, label) {
+            if (allowed.indexOf(value) >= 0 || value === genders.saved) $gender.append(new Option(label, value));
+        });
+        $gender.val($gender.find('option[value="' + current + '"]').length ? current : '');
+    }
+
+{% endif %}
 {% if form.country_subdivisions_map %}
     var countrySubdivisions = {{ form.country_subdivisions_map | safe }};
 
@@ -111,6 +131,10 @@
                 {% endif %}
 
                 $('#id_residence_address_0').on('change', province_update);
+            {% endif %}
+
+            {% if form.legal_genders and "nationality" in form.fields %}
+                $('#id_nationality').on('change', legal_gender_update);
             {% endif %}
 
             {% if 'profile' in form.mandatory %}

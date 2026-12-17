@@ -5091,6 +5091,20 @@ msgstr ""
 msgid "Female"
 msgstr ""
 
+msgid "Diverse"
+msgstr ""
+
+msgctxt "legal gender"
+msgid "Inter"
+msgstr ""
+
+msgctxt "legal gender"
+msgid "Open"
+msgstr ""
+
+msgid "No gender entry"
+msgstr ""
+
 msgid "Yes"
 msgstr ""
 
