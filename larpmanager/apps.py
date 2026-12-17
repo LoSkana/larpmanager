@@ -27,7 +27,11 @@ class LarpManagerConfig(AppConfig):
     name = "larpmanager"
 
     def ready(self) -> None:
-        """Initialize signal handlers and profiler receivers on app startup."""
+        """Check the installation mode, initialize signal handlers and profiler receivers on app startup."""
+        from larpmanager.utils.core.installation import check_installation_mode
+
+        check_installation_mode()
+
         _ = __import__("larpmanager.models.signals")
         _ = __import__("larpmanager.utils.profiler.receivers")
 

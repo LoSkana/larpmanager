@@ -1,4 +1,4 @@
-{% extends "larpmanager/landing/base.html" %}
+{% extends landing_base|default:"larpmanager/landing/base.html" %}
 {% load static i18n %}
 {% block maintitle %}
     Honeypot

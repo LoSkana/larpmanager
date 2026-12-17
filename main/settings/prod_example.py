@@ -5,7 +5,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 DEBUG = False
 
-SLUG_ASSOC = 'def'
+# Installation mode, see docs/10-self-hosting.md. Set only one of them:
+# - SINGLE_ORGANIZATION: single-organization installation, every request loads the organization with
+#   this slug (older installations set it as SLUG_ASSOC, still read as fallback);
+# - MULTI_ORGANIZATION = True (below): multi-organization installation, remove SINGLE_ORGANIZATION.
+SINGLE_ORGANIZATION = 'def'
 
 PAYPAL_TEST = False
 
@@ -167,6 +171,43 @@ AWS_SNS_TOPIC_ARN = os.environ.get('AWS_SNS_TOPIC_ARN')
 # LARP Radar partner API (optional - publication is disabled if the key is unset)
 LARP_RADAR_API_KEY = os.environ.get('LARP_RADAR_API_KEY')
 LARP_RADAR_ORIGIN = os.environ.get('LARP_RADAR_ORIGIN', 'https://larpmanager.com')
+
+# Mails (optional, any installation mode): sender of the mails of organizations without their own
+# mail server, and of the installation mails; replies go to the main mail of the organization.
+# If unset, mails are sent from info@larpmanager.com and <slug>@larpmanager.com.
+# MAIL_DEFAULT_SENDER = 'events@example.org'
+# MAIL_DEFAULT_SENDER_NAME = 'Events - Example Association'
+
+# Domain of the generated addresses of delegated accounts (any installation mode). They have no
+# mailbox, mails go to the main account: use a domain without real mailboxes. Default: larpmanager.com
+# DELEGATED_EMAIL_DOMAIN = 'delegated.example.org'
+
+# Multi-organization installation (optional, cannot be set together with SINGLE_ORGANIZATION): an installation
+# hosting LarpManager for its own organizations. The main domain lists its organizations instead of the
+# LarpManager presentation pages, and the privacy policy names the installation as controller.
+# MULTI_ORGANIZATION = True
+# MAIN_SITE_TITLE = 'Events of Example Association'
+# MAIN_SITE_IMPRINT_URL = 'https://www.example.org/imprint/'
+# Logo next to the title in the navigation bar (dark background) and favicon of the main site:
+# a static file path, or a URL
+# MAIN_SITE_LOGO = 'example/logo-dark-background.png'
+# MAIN_SITE_FAVICON = 'example/favicon.png'
+# Privacy policy, main switch MAIN_SITE_GDPR: without it no privacy link is shown and /privacy/ is not found
+# MAIN_SITE_GDPR = True
+# either redirect to the policy of your website...
+# MAIN_SITE_PRIVACY_URL = 'https://www.example.org/privacy/'
+# ...or let the installation show its own, filled with these data (controller and email required)
+# MAIN_SITE_PRIVACY_CONTROLLER = 'Example Association\nExample Street 1\n12345 Example City'
+# MAIN_SITE_PRIVACY_EMAIL = 'privacy@example.org'
+# Where the servers are, completing "servers located in ..." (omitted if unset)
+# MAIN_SITE_PRIVACY_SERVERS_LOCATION = 'Germany (European Union)'
+# MAIN_SITE_PRIVACY_AUTHORITY_NAME = 'Data protection authority of your country'
+# MAIN_SITE_PRIVACY_AUTHORITY_URL = 'https://www.example-authority.org/'
+# MAIN_SITE_PRIVACY_PROCESSORS = [
+#     'Example Hosting Ltd., Example City (hosting)',
+#     'Example Mail Ltd., Example City (sending of mails)',
+# ]
+# MAIN_SITE_PRIVACY_UPDATED = '2026-01-01'
 
 _docker = os.environ.get('DOCKER') == 'true'
 

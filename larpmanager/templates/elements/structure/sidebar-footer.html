@@ -37,12 +37,14 @@
             <span>{% trans "Accessibility" %}</span>
         </a>
     </span>
-    <span class="sidebar-link-wrap">
-        <a class="sidebar-link" href="{% url 'privacy' %}">
-            <i class="fa-solid fa-shield-halved"></i>
-            <span>{% trans "Privacy Policy" %}</span>
-        </a>
-    </span>
+    {% if not main_site or main_site.gdpr %}
+        <span class="sidebar-link-wrap">
+            <a class="sidebar-link" href="{% url 'privacy' %}">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>{% trans "Privacy Policy" %}</span>
+            </a>
+        </span>
+    {% endif %}
     {% if "legal_notice" in association.features %}
         <span class="sidebar-link-wrap">
             <a class="sidebar-link" href="{% url 'legal_notice' %}">

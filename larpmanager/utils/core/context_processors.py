@@ -24,6 +24,7 @@ from django.http import HttpRequest
 
 from larpmanager.cache.config import get_association_config
 from larpmanager.models.registration import Registration
+from larpmanager.utils.core.installation import is_multi_organization, main_site
 from larpmanager.utils.core.nav import build_profile_home_nav_items, build_profile_nav_items
 from larpmanager.utils.larpmanager.chat import CHAT_MAX_QUESTION_LENGTH, is_chat_configured
 from larpmanager.utils.larpmanager.versions import LATEST_AVAILABLE_VERSION, get_effective_version
@@ -65,6 +66,11 @@ def cache_association(request: HttpRequest) -> dict:
         context["effective_version"] = get_effective_version(
             member, request.association.get("assoc_version", LATEST_AVAILABLE_VERSION)
         )
+
+    # Multi-organization installations render the landing pages with their own layout
+    if is_multi_organization():
+        context["landing_base"] = "larpmanager/landing/multi_organization_base.html"
+        context["main_site"] = main_site()
 
     # Set staging flag for staging environment
     if request.enviro == "staging":

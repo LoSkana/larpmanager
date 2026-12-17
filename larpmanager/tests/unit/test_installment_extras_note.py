@@ -103,7 +103,7 @@ class TestInstallmentExtrasNote(BaseTestCase):
         """Return the content of a page opened by the player."""
         client = Client()
         client.force_login(registration.member.user, backend="django.contrib.auth.backends.ModelBackend")
-        with override_settings(SLUG_ASSOC=registration.run.event.association.slug):
+        with override_settings(SINGLE_ORGANIZATION=registration.run.event.association.slug):
             response = client.get(url)
         self.assertEqual(response.status_code, 200)
         return response.content.decode()

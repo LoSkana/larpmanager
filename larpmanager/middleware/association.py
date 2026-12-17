@@ -32,6 +32,7 @@ from larpmanager.cache.association import get_cache_association
 from larpmanager.cache.association_text import get_association_text
 from larpmanager.cache.skin import get_cache_skin, split_host
 from larpmanager.models.association import DEFAULT_TIMEZONE, AssociationTextType
+from larpmanager.utils.core.installation import single_organization_slug
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -101,7 +102,7 @@ class AssociationIdentifyMiddleware:
             request.enviro = "prod"
 
         # Resolve association slug from multiple sources
-        configured_slug = getattr(conf_settings, "SLUG_ASSOC", None)
+        configured_slug = single_organization_slug()
         association_slug = (
             request.session.get("debug_slug") if "debug_slug" in request.session else configured_slug or subdomain
         )

@@ -19,16 +19,20 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 from __future__ import annotations
 
+import contextlib
 import random
 import re
 from datetime import UTC, datetime, timedelta
 from html import unescape
 
+from django.conf import settings
 from django.core.cache import cache
 from django.db.models import Count
 from django.utils.timezone import localdate
+from django.utils.translation import get_language
 
 from larpmanager.models.accounting import PaymentInvoice
+from larpmanager.models.association import Association
 from larpmanager.models.event import Event, Run
 from larpmanager.models.larpmanager import (
     LarpManagerBlog,
@@ -43,7 +47,9 @@ from larpmanager.models.larpmanager import (
 from larpmanager.models.member import Member
 from larpmanager.models.registration import Registration
 from larpmanager.models.writing import Character
-from larpmanager.utils.core.common import round_to_two_significant_digits
+from larpmanager.utils.core.common import get_coming_runs, round_to_two_significant_digits
+from larpmanager.utils.core.headers import get_url
+from larpmanager.utils.core.installation import is_multi_organization
 
 # Path from each counted model to its Association, used to exclude demo organizations
 NON_DEMO_PATHS = {
@@ -58,6 +64,71 @@ NON_DEMO_PATHS = {
 def clear_larpmanager_home_cache() -> None:
     """Clear the cached larpmanager home page."""
     cache.delete(cache_larpmanager_home_key())
+    clear_multi_organization_home_cache()
+
+
+def cache_multi_organization_home_key(language: str) -> str:
+    """Generate cache key for the main page of a multi-organization installation, in a language."""
+    return f"cache_lm_multi_organization_home_{language}"
+
+
+def clear_multi_organization_home_cache() -> None:
+    """Clear the cached main page of a multi-organization installation, in every language."""
+    if not is_multi_organization():
+        return
+    cache.delete_many([cache_multi_organization_home_key(code) for code, _name in settings.LANGUAGES])
+
+
+def get_cache_multi_organization_home() -> dict:
+    """Get the organizations and coming events of a multi-organization installation, computing if not cached."""
+    cache_key = cache_multi_organization_home_key(get_language() or settings.LANGUAGE_CODE)
+    cached_data = cache.get(cache_key)
+    if cached_data is None:
+        cached_data = update_cache_multi_organization_home()
+        cache.set(cache_key, cached_data, timeout=300)
+    return cached_data
+
+
+def update_cache_multi_organization_home() -> dict[str, list]:
+    """Return the organizations of the installation and the coming runs of all of them, in date order."""
+    associations = Association.objects.filter(demo_type__isnull=True).select_related("skin").order_by("name")
+    runs = (
+        get_coming_runs(None)
+        .filter(event__association__demo_type__isnull=True)
+        .select_related("event__association__skin")
+        .order_by("start", "end")
+    )
+    return {
+        "associations": [
+            {
+                "name": association.name,
+                "url": get_url("", association),
+                "logo": association.profile.url if association.profile else "",
+            }
+            for association in associations
+        ],
+        "coming_events": [
+            {
+                "name": run.event.name,
+                "tagline": run.event.tagline,
+                "association": run.event.association.name,
+                "dates": run.pretty_dates(),
+                "image": _event_tile_image(run.event),
+                "url": get_url(f"{run.get_slug()}/", run.event.association),
+            }
+            for run in runs
+        ],
+    }
+
+
+def _event_tile_image(event: Event) -> str | None:
+    """Return the URL of the image shown on the tile of an event: its carousel image, otherwise its cover."""
+    if event.carousel_img:
+        # The thumbnail is generated on first access, a missing original falls back to the cover
+        with contextlib.suppress(OSError, ValueError):
+            # noinspection PyUnresolvedReferences
+            return event.carousel_thumb.url
+    return event.get_cover_thumb_url()
 
 
 def cache_larpmanager_home_key() -> str:

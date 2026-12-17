@@ -188,6 +188,9 @@ msgstr "Mand"
 msgid "Name"
 msgstr "Navn"
 
+msgid "Next"
+msgstr "Næste"
+
 msgid "None"
 msgstr "Ingen"
 
@@ -923,6 +926,9 @@ msgstr "Indhold"
 msgid "Context"
 msgstr "Kontekst"
 
+msgid "Cookies"
+msgstr "Cookies"
+
 msgid "Correct"
 msgstr "Korrekt"
 
@@ -991,6 +997,9 @@ msgstr "ID-kort"
 
 msgid "Ignored"
 msgstr "Ignoreret"
+
+msgid "Imprint"
+msgstr "Impressum"
 
 msgid "Inflows"
 msgstr "Indbetalinger"
@@ -1166,6 +1175,9 @@ msgstr "Systemer"
 
 msgid "Tagline"
 msgstr "Tagline"
+
+msgid "Thanks!"
+msgstr "Tak!"
 
 msgid "Ticket:"
 msgstr "Billet:"
@@ -1418,6 +1430,9 @@ msgstr "Platform"
 
 msgid "Portrait"
 msgstr "Portræt"
+
+msgid "Previous"
+msgstr "Forrige"
 
 msgid "Priority"
 msgstr "Prioritet"
@@ -1700,6 +1715,9 @@ msgstr "Længdegrad"
 
 msgid "Mandatory"
 msgstr "Obligatorisk"
+
+msgid "Marketing"
+msgstr "Markedsføring"
 
 msgid "Milestone"
 msgstr "Milepæl"
@@ -2141,6 +2159,9 @@ msgstr "Pool-etiket"
 
 msgid "Pool types"
 msgstr "Pool-typer"
+
+msgid "Powered by"
+msgstr "Drevet af"
 
 msgid "Preference"
 msgstr "Præference"
@@ -2965,6 +2986,9 @@ msgstr "Annulleringer"
 msgid "Close on date"
 msgstr "Lukkedato"
 
+msgid "Coming events"
+msgstr "Kommende begivenheder"
+
 msgid "Configuration"
 msgstr "Konfiguration"
 
@@ -3096,6 +3120,9 @@ msgstr "Ikke angivet"
 
 msgid "Options price"
 msgstr "Pris på muligheder"
+
+msgid "Organizations"
+msgstr "Organisationer"
 
 msgid "Original text"
 msgstr "Originaltekst"
@@ -3738,6 +3765,9 @@ msgstr "Betalingsmetoder"
 msgid "Payment summary"
 msgstr "Betalingsoversigt"
 
+msgid "Personal photos"
+msgstr "Personlige fotos"
+
 msgid "Pickup location"
 msgstr "Afhentningssted"
 
@@ -3986,6 +4016,9 @@ msgstr "Interval mellem udsendelser"
 msgid "Item assignments"
 msgstr "Tildeling af genstande"
 
+msgid "Languages spoken"
+msgstr "Sprog, der tales"
+
 msgid "Letter landscape"
 msgstr "Letter liggende"
 
@@ -4009,6 +4042,9 @@ msgstr "Manglende spørgsmål"
 
 msgid "Multiple systems"
 msgstr "Flere systemer"
+
+msgid "Name and surname"
+msgstr "Fornavn og efternavn"
 
 msgid "New Registration"
 msgstr "Ny registrering"
@@ -5041,6 +5077,9 @@ msgstr "Navn - internationalt"
 msgid "New pre-registration"
 msgstr "Ny forhåndstilmelding"
 
+msgid "No organization yet."
+msgstr "Der er endnu ingen organisation."
+
 msgid "Not available, kiddo"
 msgstr "Ikke tilgængelig, lille ven"
 
@@ -5076,6 +5115,9 @@ msgstr "Betalinger til godkendelse"
 
 msgid "Personal preferences"
 msgstr "Personlige præferencer"
+
+msgid "Phone contact number"
+msgstr "Telefonnummer"
 
 msgid "Player relationships"
 msgstr "Spillerrelationer"
@@ -5715,6 +5757,9 @@ msgstr "Vælg dine præferencer"
 msgid "Show available factions"
 msgstr "Vis tilgængelige faktioner"
 
+msgid "Sign up to a LARP event"
+msgstr "Tilmeld dig et LARP-arrangement"
+
 msgid "The ability type's name"
 msgstr "Evnetypens navn"
 
@@ -5781,6 +5826,9 @@ msgstr "Vis alle sendte e-mails"
 msgid "Edit registration status"
 msgstr "Rediger tilmeldingsstatus"
 
+msgid "ID numbers and documents"
+msgstr "ID-numre og dokumenter"
+
 msgid "Invalid ticket selection"
 msgstr "Ugyldigt billetvalg"
 
@@ -5844,6 +5892,9 @@ msgstr "Rabat til henvist ven"
 msgid "Referrer Reward Discount"
 msgstr "Rabat som henvisningsbelønning"
 
+msgid "Register to the platform"
+msgstr "Tilmeld dig platformen"
+
 msgid "Registration Installment"
 msgstr "Registreringsafdrag"
 
@@ -5891,6 +5942,9 @@ msgstr "Brugeren er allerede medlem"
 
 msgid "What are you doing here?"
 msgstr "Hvad laver du her?"
+
+msgid "What data do we collect?"
+msgstr "Hvilke oplysninger indsamler vi?"
 
 msgid "When this token was used"
 msgstr "Hvornår denne token blev brugt"
@@ -6105,6 +6159,12 @@ msgstr "Gå til præferencerne for:"
 msgid "Hide unassigned characters"
 msgstr "Skjul utildelte karakterer"
 
+msgid "How do we store your data?"
+msgstr "Hvordan opbevarer vi dine data?"
+
+msgid "How will we use your data?"
+msgstr "Hvordan vil vi bruge dine oplysninger?"
+
 msgid "Manage experience criteria"
 msgstr "Administrer erfaringskriterier"
 
@@ -6157,6 +6217,9 @@ msgstr "Kort navn - internationalt"
 
 msgid "Signup requests handled by"
 msgstr "Tilmeldingsanmodninger behandles af"
+
+msgid "Social contact information"
+msgstr "Oplysninger om sociale kontakter"
 
 msgid "The collection is growing!"
 msgstr "Indsamlingen vokser!"
@@ -6308,6 +6371,9 @@ msgstr "Spørgsmålet er gemt"
 msgid "Refund for %(registration)s"
 msgstr "Refusion for %(registration)s"
 
+msgid "Register a new organization"
+msgstr "Opret en ny organisation"
+
 msgid "Registration form questions"
 msgstr "Spørgsmål i registreringsformularen"
 
@@ -6404,6 +6470,9 @@ msgstr "Fra indtjekkede deltagere"
 
 msgid "Go to organization dashboard"
 msgstr "Gå til organisationsoversigten"
+
+msgid "How do we collect your data?"
+msgstr "Hvordan indsamler vi dine oplysninger?"
 
 #, python-format
 msgid "Invitation sent to %(email)s"
@@ -7066,6 +7135,9 @@ msgstr "E-mailpåmindelse om medlemsansøgning"
 msgid "Name to be displayed for credits."
 msgstr "Navn, der skal vises for kreditter."
 
+msgid "Nationality, birth date and place"
+msgstr "Nationalitet, fødselsdato og fødested"
+
 #, python-format
 msgid "New support request from %(user)s"
 msgstr "Ny supportanmodning fra %(user)s"
@@ -7112,6 +7184,9 @@ msgstr "Bekræft manuelt godkendte betalinger"
 
 msgid "Votes will appear here once cast."
 msgstr "Stemmer vises her, når de er afgivet."
+
+msgid "Who is responsible for your data?"
+msgstr "Hvem er ansvarlig for dine oplysninger?"
 
 msgid "You can now set the taxes options"
 msgstr "Du kan nu angive skatteindstillingerne"
@@ -7184,6 +7259,9 @@ msgstr "Åbne: %(open)s, hastende: %(urgent)s"
 #, python-format
 msgid "Option %(name)s already activated!"
 msgstr "Tilvalg %(name)s er allerede aktiveret!"
+
+msgid "Privacy policies of other websites"
+msgstr "Fortrolighedspolitikker for andre hjemmesider"
 
 msgid "Promotion: website and advertising"
 msgstr "Markedsføring: hjemmeside og reklame"
@@ -7621,6 +7699,9 @@ msgstr "Opdater registreringsmulighederne her!"
 msgid "View the complete list of our events!"
 msgstr "Se den komplette liste over vores events!"
 
+msgid "What are your data protection rights?"
+msgstr "Hvilke rettigheder har du med hensyn til databeskyttelse?"
+
 msgid "You are currently logged in with the:"
 msgstr "Du er i øjeblikket logget ind med:"
 
@@ -7694,6 +7775,9 @@ msgstr "Der er ikke valgt nogen værdi for overordnet."
 msgid "Please select your casting preferences"
 msgstr "Vælg venligst dine Casting-præferencer"
 
+msgid "Preferred pronouns and gender identity"
+msgstr "Foretrukne pronomen og kønsidentitet"
+
 #, python-format
 msgid "Registration for %(event)s by %(user)s"
 msgstr "Tilmelding til %(event)s af %(user)s"
@@ -7762,6 +7846,9 @@ msgstr "Aktiverer gratis forhåndstilmelding til events"
 
 msgid "Here's the link to the management panel"
 msgstr "Her er linket til administrationspanelet"
+
+msgid "Historical information on event signups"
+msgstr "Historiske oplysninger om tilmeldinger til arrangementer"
 
 msgid "Link to an external registration system"
 msgstr "Link til et eksternt tilmeldingssystem"
@@ -7877,6 +7964,9 @@ msgstr "Aktuel økonomisk saldo for dette event"
 
 msgid "From participants who filled the debrief"
 msgstr "Fra deltagere, der har udfyldt debriefen"
+
+msgid "How to contact the appropriate authority"
+msgstr "Sådan kontakter du den relevante myndighed"
 
 msgid "IP address from which the token was used"
 msgstr "IP-adresse, hvorfra denne token blev brugt"
@@ -8063,6 +8153,9 @@ msgstr "Send en masse-e-mail til eventets deltagere"
 msgid "The modifier's number (unique identifier)"
 msgstr "Modifikatorens nummer (unik identifikator)"
 
+msgid "The right of access to your personal data"
+msgstr "Retten til indsigt i dine personoplysninger"
+
 msgid "This collection has already been redeemed"
 msgstr "Denne indsamling er allerede indløst"
 
@@ -8084,6 +8177,9 @@ msgstr "Velkommen i staben hos %(organization)s!"
 
 msgid "Would you like to pay a different amount?"
 msgstr "Vil du betale et andet beløb?"
+
+msgid "You are entitled to the following rights:"
+msgstr "Du har følgende rettigheder:"
 
 msgid "You are excluding (none of these filters)"
 msgstr "Du ekskluderer (ingen af disse filtre)"
@@ -8186,6 +8282,9 @@ msgstr "Der findes allerede et medlem med dette nummer"
 msgid "This invitation has already been redeemed."
 msgstr "Denne invitation er allerede blevet indløst."
 
+msgid "Which service providers process your data?"
+msgstr "Hvilke tjenesteudbydere behandler dine data?"
+
 msgid "You can now configure the payment methods."
 msgstr "Du kan nu konfigurere betalingsmetoderne."
 
@@ -8222,6 +8321,10 @@ msgstr "kopiér dette link og giv det til din ven:"
 #, python-format
 msgid "%(amount)s%(currency)s within %(days)s days"
 msgstr "%(amount)s%(currency)s inden for %(days)s dage"
+
+#, python-format
+msgid "%(controller)s collects the following data:"
+msgstr "%(controller)s indsamler følgende data:"
 
 msgid "(Optional) The amount of voluntary donation"
 msgstr "(Valgfrit) Beløbet for frivillig donation"
@@ -8480,6 +8583,9 @@ msgstr "Du skal tilmelde dig for at vælge dine præferencer!"
 msgid "You will no longer receive messages from us."
 msgstr "Du vil ikke længere modtage beskeder fra os."
 
+msgid "Your data is stored securely on our servers."
+msgstr "Dine data opbevares sikkert på vores servere."
+
 #, python-format
 msgid "%(elements)s issued for %(event)s to %(user)s"
 msgstr "%(elements)s udstedt for %(event)s til %(user)s"
@@ -8516,6 +8622,10 @@ msgstr "Angiv hvordan udgifterne fordeles i budgettet"
 
 msgid "Extra price applied when this quota is active"
 msgstr "Ekstra pris, der anvendes, når denne kvote er aktiv"
+
+msgid "How can I exercise my data protection rights?"
+msgstr ""
+"Hvordan kan jeg udøve mine rettigheder i forbindelse med databeskyttelse?"
 
 msgid "Insert a number of centimeters, like 2 or 1.5"
 msgstr "Indtast et antal centimeter, f.eks. 2 eller 1,5"
@@ -8612,6 +8722,9 @@ msgstr "Skrifttypefil (TTF) brugt til al anden tekst."
 
 msgid "Hint: The correct answers to this question are"
 msgstr "Tip: De korrekte svar på dette spørgsmål er"
+
+msgid "Information on diet, physical or mental health"
+msgstr "Oplysninger om kost, fysisk eller psykisk sundhed"
 
 msgid "Italian birth province must be a 2-letter code"
 msgstr "Italiensk fødselsprovins skal være en kode på 2 bogstaver"
@@ -9004,6 +9117,10 @@ msgstr "Pladserne til dens muligheder er nu ledige igen."
 
 msgid "This page lets you add or edit an inventory type."
 msgstr "Denne side lader dig tilføje eller redigere en inventartype."
+
+#, python-format
+msgid "This privacy policy was last updated on %(date)s."
+msgstr "Denne privatlivspolitik blev senest opdateret den %(date)s."
 
 msgid "Tolerance exceeded, proceed with the cancellation"
 msgstr "Tolerancen er overskredet, fortsæt med annulleringen"
@@ -9472,6 +9589,9 @@ msgstr "Vælg tabelrækkerne, og vælg den handling, der skal anvendes"
 msgid "Switch to the latest interface version for your account"
 msgstr "Skift til den nyeste brugerfladeversion for din konto"
 
+msgid "The right to data portability, under certain conditions"
+msgstr "Retten til dataportabilitet under visse betingelser"
+
 msgid "This character is already played by another participant"
 msgstr "Denne karakter spilles allerede af en anden deltager"
 
@@ -9507,6 +9627,9 @@ msgstr "Avanceret tilstand aktiveret! Alle funktioner er nu tilgængelige."
 msgid "Application to be given to them to sign and then upload:"
 msgstr ""
 "Ansøgning, der skal gives til dem til underskrift og derefter uploades:"
+
+msgid "Choose your organization to see its events and register."
+msgstr "Vælg din organisation for at se dens arrangementer og tilmelde dig."
 
 msgid "Customize textual elements of the organization interface"
 msgstr "Tilpas tekstuelle elementer i organisationens interface"
@@ -9822,6 +9945,9 @@ msgstr "Symmetriske tags gælder for begge karakterer i relationen"
 msgid "The question visibility to participants, allowed values are"
 msgstr "Spørgsmålets synlighed for deltagere, tilladte værdier er"
 
+msgid "The right to rectification of inaccurate or incomplete data"
+msgstr "Retten til berigtigelse af urigtige eller ufuldstændige oplysninger"
+
 msgid "There are no open questions from participants at this time."
 msgstr "Der er ingen åbne spørgsmål fra deltagere lige nu."
 
@@ -10015,6 +10141,9 @@ msgstr "Næste betaling: %(quota)s%(currency)s, forsinket med %(days)s dage"
 
 msgid "No pending questions have been answered in the last 3 months."
 msgstr "Ingen afventende spørgsmål er blevet besvaret de seneste 3 måneder."
+
+msgid "Payment status on the event's tickets and additional services"
+msgstr "Betalingsstatus for billetter til arrangementet og tilvalgstjenester"
 
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr ""
@@ -10331,6 +10460,10 @@ msgid "You must register for the event before answering these questions"
 msgstr "Du skal tilmelde dig eventet, før du kan besvare disse spørgsmål"
 
 #, python-format
+msgid "Your data is stored securely on servers located in %(location)s."
+msgstr "Dine data opbevares sikkert på servere placeret i %(location)s."
+
+#, python-format
 msgid "%(user)s has received %(amount).2f %(elements)s for '%(reason)s'."
 msgstr "%(user)s har modtaget %(amount).2f %(elements)s for '%(reason)s'."
 
@@ -10532,6 +10665,11 @@ msgstr ""
 "Tildel hele den resterende tilgængelige beholdning af denne artikel til et "
 "eventområde."
 
+msgid "Choices and preferences on event specific information and questions"
+msgstr ""
+"Valg og præferencer vedrørende begivenhedsspecifikke oplysninger og "
+"spørgsmål"
+
 msgid "Configure event discounts, discount types, values, and promo codes."
 msgstr "Konfigurer eventrabatter, rabattyper, værdier og kampagnekoder."
 
@@ -10691,8 +10829,15 @@ msgid "Participants can now create refund requests, and you can review them"
 msgstr ""
 "Deltagerne kan nu oprette anmodninger om refusion, og du kan gennemse dem"
 
+msgid "Thank you for getting in touch with us, we'll contact you very soon!"
+msgstr ""
+"Tak, fordi du har kontaktet os. Vi vender tilbage til dig meget snart!"
+
 msgid "The maximum must be lower than the number of abilities in the group."
 msgstr "Maksimum skal være lavere end antallet af evner i gruppen."
+
+msgid "The right to erasure of your personal data, under certain conditions"
+msgstr "Retten til sletning af dine personoplysninger under visse betingelser"
 
 msgid "This access link has already been used and cannot be accessed again."
 msgstr "Dette adgangslink er allerede blevet brugt og kan ikke tilgås igen."
@@ -11365,6 +11510,12 @@ msgid ""
 "The custom translation that will replace the default for this organization"
 msgstr ""
 "Den tilpassede oversættelse, der erstatter standarden for denne organisation"
+
+msgid ""
+"The right to withdraw your consent at any time, with effect for the future"
+msgstr ""
+"Retten til når som helst at tilbagekalde dit samtykke med virkning for "
+"fremtiden"
 
 msgid ""
 "This discount code is already used in one or more of the selected sessions"
@@ -12110,6 +12261,13 @@ msgstr ""
 "guilden %(guild)s"
 
 msgid ""
+"The controller responsible for the processing of your data on this platform "
+"is:"
+msgstr ""
+"Den dataansvarlige for behandlingen af dine oplysninger på denne platform "
+"er:"
+
+msgid ""
 "The event has taken place: archived among past events, registrations are "
 "frozen"
 msgstr ""
@@ -12178,6 +12336,14 @@ msgid ""
 "sold"
 msgstr ""
 "Rabatbillet, tilgængeligheden afhænger af antallet af solgte støttebilletter"
+
+#, python-format
+msgid ""
+"For any other request, please write to <a "
+"href=\"mailto:%(email)s\">%(email)s</a>."
+msgstr ""
+"Hvis du har andre forespørgsler, bedes du skrive til <a "
+"href=\"mailto:%(email)s\">%(email)s</a>."
 
 msgid ""
 "If selected, participants must provide a receipt or invoice for manual "
@@ -12839,6 +13005,13 @@ msgstr ""
 "LARP Radar."
 
 msgid ""
+"The right to restrict the processing of your personal data, under certain "
+"conditions"
+msgstr ""
+"Retten til at begrænse behandlingen af dine personoplysninger under visse "
+"betingelser"
+
+msgid ""
 "When enabled, expense approvals can only be managed from the organization "
 "dashboard."
 msgstr ""
@@ -12919,6 +13092,13 @@ msgid ""
 msgstr ""
 "Første linje i filen skal indeholde kolonnenavnene, se beskrivelserne "
 "nedenfor:"
+
+msgid ""
+"The right to object to the processing of your personal data, under certain "
+"conditions"
+msgstr ""
+"Retten til at gøre indsigelse mod behandlingen af dine personoplysninger "
+"under visse betingelser"
 
 msgid ""
 "The secret code may only contain letters (a-z, A-Z), digits, hyphens and "
@@ -13169,6 +13349,13 @@ msgid ""
 msgstr ""
 "Du er nu tilmeldt, men din konto er inaktiv. Vi har sendt en "
 "aktiveringsmail."
+
+msgid ""
+"You directly provide us with the data we collect. We collect and process "
+"data when you:"
+msgstr ""
+"Du giver os selv de oplysninger, vi indsamler. Vi indsamler og behandler "
+"oplysninger, når du:"
 
 msgid ""
 "Attention: the operation is final, please double-check the assignments "
@@ -15645,6 +15832,14 @@ msgstr ""
 "Upload dit profilfoto. Det vises til andre deltagere. Vælg venligst et "
 "tydeligt og letgenkendeligt foto!"
 
+#, python-format
+msgid ""
+"You have the right to lodge a complaint with a supervisory authority. The "
+"authority responsible for us is the %(name)s."
+msgstr ""
+"Du har ret til at indgive en klage til en tilsynsmyndighed. Den myndighed, "
+"der har ansvaret for os, er %(name)s."
+
 msgid ""
 "Your membership application is being reviewed by the organization. Payment "
 "will be available once it has been approved."
@@ -15895,6 +16090,14 @@ msgid ""
 msgstr ""
 "Den valgte fil er for stor til at blive klargjort til upload. Hvis den er "
 "gemt i skyen, så download den til din enhed og prøv igen."
+
+#, python-format
+msgid ""
+"You can manage at any moment the sharing permissions of your data on <a "
+"href=\"%(privacy_url)s\">your privacy profile page</a>."
+msgstr ""
+"Du kan til enhver tid administrere delingsrettighederne for dine data på <a "
+"href=\"%(privacy_url)s\">din side med privatlivsindstillinger</a>."
 
 msgid ""
 "Enables 'lottery' tickets with unlimited availability and no cost, from "
@@ -16179,6 +16382,14 @@ msgid ""
 msgstr ""
 "Denne guild blev ændret i et andet vindue: dine ændringer her er ikke blevet"
 " gemt. Kopiér den tekst, du vil beholde, og genindlæs derefter siden."
+
+msgid ""
+"To run the platform we use the following service providers, which process "
+"your data on our behalf and only as needed for their service:"
+msgstr ""
+"Til drift af platformen benytter vi følgende tjenesteudbydere, som behandler"
+" dine data på vores vegne og udelukkende i det omfang, det er nødvendigt for"
+" at levere deres tjeneste:"
 
 msgid ""
 "Recovery of deleted data will <b>not</b> be available. <i>If you're not sure"
@@ -16827,6 +17038,16 @@ msgstr ""
 "eventsiden."
 
 msgid ""
+"This platform contains links to other websites. This privacy policy applies "
+"only to this platform: if you click on a link to another website, you should"
+" read its privacy policy."
+msgstr ""
+"Denne platform indeholder links til andre hjemmesider. Denne "
+"privatlivspolitik gælder kun for denne platform: Hvis du klikker på et link "
+"til en anden hjemmeside, bør du læse den pågældende hjemmesides "
+"privatlivspolitik."
+
+msgid ""
 "For quantity questions, price of each unit: the participant pays the "
 "quantity times this price (a negative value is a discount for each unit, "
 "allowed only with a maximum quantity)"
@@ -16926,6 +17147,15 @@ msgstr ""
 "behandles med største omhu. Del dem kun, når det er strengt nødvendigt, og "
 "om muligt anonymt."
 
+msgid ""
+"All passwords are encrypted and non-recoverable. The servers are kept "
+"updated with the latest security patches, and the database containing your "
+"data is not accessible from outside the servers."
+msgstr ""
+"Alle adgangskoder er krypterede og kan ikke gendannes. Serverne holdes "
+"opdateret med de nyeste sikkerhedsopdateringer, og databasen med dine data "
+"er ikke tilgængelig udefra."
+
 #, python-format
 msgid ""
 "Hello! You registered for %(event)s and created your character, but it has "
@@ -16946,6 +17176,16 @@ msgstr ""
 "gave ved at bruge dette særlige link!"
 
 msgid ""
+"The organizers of an event can access the data of only the participants that"
+" signed up to at least one of their events, never the data of participants "
+"that never signed up to any of their events."
+msgstr ""
+"Arrangørerne af et arrangement har kun adgang til oplysninger om de "
+"deltagere, der har tilmeldt sig mindst ét af deres arrangementer, og aldrig "
+"til oplysninger om deltagere, der aldrig har tilmeldt sig noget af deres "
+"arrangementer."
+
+msgid ""
 "The character on the left has in relationships the one on the right, but the"
 " reverse is not true. Check whether to remove the relationship to the one on"
 " the left, or add it on the one on the right."
@@ -16953,6 +17193,26 @@ msgstr ""
 "Karakteren til venstre har karakteren til højre i sine relationer, men det "
 "modsatte er ikke tilfældet. Kontrollér, om relationen skal fjernes fra "
 "karakteren til venstre, eller om den skal tilføjes til karakteren til højre."
+
+msgid ""
+"Cookies are text files placed on your computer. We use cookies for the sole "
+"purpose of keeping you signed in; you can set your browser not to accept "
+"cookies, but you will then not be able to sign in."
+msgstr ""
+"Cookies er tekstfiler, der gemmes på din computer. Vi bruger cookies "
+"udelukkende for at holde dig logget ind; du kan indstille din browser til "
+"ikke at acceptere cookies, men i så fald vil du ikke kunne logge ind."
+
+#, python-format
+msgid ""
+"When you register to the platform, you have the option to agree to receive "
+"marketing. You may always opt out at a later date, by updating the "
+"preference on <a href=\"%(profile_url)s\">your profile</a>."
+msgstr ""
+"Når du tilmelder dig platformen, har du mulighed for at give dit samtykke "
+"til at modtage markedsføringsmateriale. Du kan altid til enhver tid fravælge"
+" dette ved at opdatere dine indstillinger på <a href=\"%(profile_url)s\">din"
+" profil</a>."
 
 msgid ""
 "The ratio between reduced and patron tickets, multiplied by 10. Example: 10 "
@@ -17075,6 +17335,17 @@ msgstr ""
 "bruge deres nummer. Når teksten vises for deltageren, erstattes nummeret "
 "automatisk med karakterens navn og et link til dens profil. Brug disse "
 "formater:"
+
+msgid ""
+"When you confirm the registration to a LARP event on our platform, you are "
+"giving us your permission to share your data with the organizers of that "
+"event. Your data is used to organize the events you sign up to, including "
+"invoicing and payments."
+msgstr ""
+"Når du bekræfter din tilmelding til et LARP-arrangement på vores platform, "
+"giver du os tilladelse til at videregive dine oplysninger til arrangørerne "
+"af det pågældende arrangement. Dine oplysninger bruges til at organisere de "
+"arrangementer, du tilmelder dig, herunder fakturering og betalinger."
 
 msgid ""
 "If you prefer that your real name and surname not be publicly visible, "

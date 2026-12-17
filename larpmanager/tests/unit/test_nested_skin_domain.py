@@ -64,7 +64,7 @@ class TestNestedSkinDomain(BaseTestCase):
         AssociationSkin.objects.create(id=_next_skin_id(), name="Games", domain="games.example.net")
         assert split_host("a.games.example.net") == ("a", "games.example.net")
 
-    @override_settings(SLUG_ASSOC=None, ALLOWED_HOSTS=["*"])
+    @override_settings(SINGLE_ORGANIZATION=None, ALLOWED_HOSTS=["*"])
     def test_middleware_loads_association_without_redirect(self) -> None:
         """In production the organization on the nested domain is loaded, without redirect loops."""
         request = RequestFactory().get("/", HTTP_HOST=f"{self.association.slug}.events.example.org")

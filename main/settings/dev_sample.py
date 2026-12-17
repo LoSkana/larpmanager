@@ -1,4 +1,4 @@
-SLUG_ASSOC = 'def'
+SINGLE_ORGANIZATION = 'def'
 
 DATABASES = {
     'default': {

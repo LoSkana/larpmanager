@@ -45,7 +45,7 @@ class TestFeatureActivation(BaseTestCase):
         super().setUp()
         cache.clear()
         self.association = self.get_association()
-        site_settings = override_settings(SLUG_ASSOC=self.association.slug)
+        site_settings = override_settings(SINGLE_ORGANIZATION=self.association.slug)
         site_settings.enable()
         self.addCleanup(site_settings.disable)
 

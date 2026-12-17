@@ -188,6 +188,9 @@ msgstr "Άνδρας"
 msgid "Name"
 msgstr "Όνομα"
 
+msgid "Next"
+msgstr "Επόμενο"
+
 msgid "None"
 msgstr "Κανένα"
 
@@ -923,6 +926,9 @@ msgstr "Περιεχόμενο"
 msgid "Context"
 msgstr "Πλαίσιο"
 
+msgid "Cookies"
+msgstr "Cookies"
+
 msgid "Correct"
 msgstr "Σωστό"
 
@@ -991,6 +997,9 @@ msgstr "Δελτίο ταυτότητας"
 
 msgid "Ignored"
 msgstr "Αγνοήθηκε"
+
+msgid "Imprint"
+msgstr "Στοιχεία έκδοσης"
 
 msgid "Inflows"
 msgstr "Εισροές"
@@ -1166,6 +1175,9 @@ msgstr "Συστήματα"
 
 msgid "Tagline"
 msgstr "Σλόγκαν"
+
+msgid "Thanks!"
+msgstr "Ευχαριστώ!"
 
 msgid "Ticket:"
 msgstr "Εισιτήριο:"
@@ -1418,6 +1430,9 @@ msgstr "Πλατφόρμα"
 
 msgid "Portrait"
 msgstr "Πορτρέτο"
+
+msgid "Previous"
+msgstr "Προηγούμενο"
 
 msgid "Priority"
 msgstr "Προτεραιότητα"
@@ -1700,6 +1715,9 @@ msgstr "Γεωγραφικό μήκος"
 
 msgid "Mandatory"
 msgstr "Υποχρεωτικό"
+
+msgid "Marketing"
+msgstr "Μάρκετινγκ"
 
 msgid "Milestone"
 msgstr "Ορόσημο"
@@ -2141,6 +2159,9 @@ msgstr "Ετικέτα Pool"
 
 msgid "Pool types"
 msgstr "Τύποι Pools"
+
+msgid "Powered by"
+msgstr "Με την υποστήριξη της"
 
 msgid "Preference"
 msgstr "Προτίμηση"
@@ -2965,6 +2986,9 @@ msgstr "Ακυρώσεις"
 msgid "Close on date"
 msgstr "Κλείσιμο στις"
 
+msgid "Coming events"
+msgstr "Προσεχείς εκδηλώσεις"
+
 msgid "Configuration"
 msgstr "Διαμόρφωση"
 
@@ -3096,6 +3120,9 @@ msgstr "Δεν έχει οριστεί"
 
 msgid "Options price"
 msgstr "Τιμή επιλογών"
+
+msgid "Organizations"
+msgstr "Οργανισμοί"
 
 msgid "Original text"
 msgstr "Αρχικό κείμενο"
@@ -3738,6 +3765,9 @@ msgstr "Τρόποι πληρωμής"
 msgid "Payment summary"
 msgstr "Σύνοψη πληρωμών"
 
+msgid "Personal photos"
+msgstr "Προσωπικές φωτογραφίες"
+
 msgid "Pickup location"
 msgstr "Σημείο παραλαβής"
 
@@ -3986,6 +4016,9 @@ msgstr "Διάστημα αποστολής"
 msgid "Item assignments"
 msgstr "Αναθέσεις αντικειμένων"
 
+msgid "Languages spoken"
+msgstr "Γλώσσες που μιλάει"
+
 msgid "Letter landscape"
 msgstr "Letter οριζόντιο"
 
@@ -4009,6 +4042,9 @@ msgstr "Λείπει ερώτηση"
 
 msgid "Multiple systems"
 msgstr "Πολλαπλά συστήματα"
+
+msgid "Name and surname"
+msgstr "Όνομα και επώνυμο"
 
 msgid "New Registration"
 msgstr "Νέα εγγραφή"
@@ -5041,6 +5077,9 @@ msgstr "Όνομα - διεθνές"
 msgid "New pre-registration"
 msgstr "Νέα προεγγραφή"
 
+msgid "No organization yet."
+msgstr "Δεν έχει δημιουργηθεί ακόμη οργανισμός."
+
 msgid "Not available, kiddo"
 msgstr "Δεν είναι διαθέσιμο, μικρέ"
 
@@ -5076,6 +5115,9 @@ msgstr "Πληρωμές υπό έγκριση"
 
 msgid "Personal preferences"
 msgstr "Προσωπικές προτιμήσεις"
+
+msgid "Phone contact number"
+msgstr "Αριθμός τηλεφώνου επικοινωνίας"
 
 msgid "Player relationships"
 msgstr "Σχέσεις παικτών"
@@ -5715,6 +5757,9 @@ msgstr "Επίλεξε τις προτιμήσεις σου"
 msgid "Show available factions"
 msgstr "Εμφάνιση διαθέσιμων παρατάξεων"
 
+msgid "Sign up to a LARP event"
+msgstr "Εγγραφείτε σε μια εκδήλωση LARP"
+
 msgid "The ability type's name"
 msgstr "Το όνομα του τύπου ικανότητας"
 
@@ -5781,6 +5826,9 @@ msgstr "Εμφάνιση όλων των απεσταλμένων email"
 msgid "Edit registration status"
 msgstr "Επεξεργασία κατάστασης εγγραφής"
 
+msgid "ID numbers and documents"
+msgstr "Αριθμοί ταυτότητας και έγγραφα"
+
 msgid "Invalid ticket selection"
 msgstr "Μη έγκυρη επιλογή εισιτηρίου"
 
@@ -5844,6 +5892,9 @@ msgstr "Έκπτωση για παραπεμφθέντα φίλο"
 msgid "Referrer Reward Discount"
 msgstr "Έκπτωση επιβράβευσης για όποιον παραπέμπει φίλο"
 
+msgid "Register to the platform"
+msgstr "Εγγραφείτε στην πλατφόρμα"
+
 msgid "Registration Installment"
 msgstr "Δόση εγγραφής"
 
@@ -5891,6 +5942,9 @@ msgstr "Ο χρήστης είναι ήδη μέλος"
 
 msgid "What are you doing here?"
 msgstr "Τι κάνεις εδώ;"
+
+msgid "What data do we collect?"
+msgstr "Ποια δεδομένα συλλέγουμε;"
 
 msgid "When this token was used"
 msgstr "Πότε χρησιμοποιήθηκε αυτό το token"
@@ -6105,6 +6159,12 @@ msgstr "Μετάβαση στις προτιμήσεις για:"
 msgid "Hide unassigned characters"
 msgstr "Απόκρυψη μη ανατεθειμένων χαρακτήρων"
 
+msgid "How do we store your data?"
+msgstr "Πώς αποθηκεύουμε τα δεδομένα σας;"
+
+msgid "How will we use your data?"
+msgstr "Πώς θα χρησιμοποιήσουμε τα δεδομένα σας;"
+
 msgid "Manage experience criteria"
 msgstr "Διαχείριση κριτηρίων εμπειρίας"
 
@@ -6157,6 +6217,9 @@ msgstr "Σύντομο όνομα - διεθνές"
 
 msgid "Signup requests handled by"
 msgstr "Τα αιτήματα εγγραφής διεκπεραιώνονται από"
+
+msgid "Social contact information"
+msgstr "Στοιχεία επικοινωνίας στα κοινωνικά δίκτυα"
 
 msgid "The collection is growing!"
 msgstr "Η συλλογή χρημάτων αυξάνεται!"
@@ -6308,6 +6371,9 @@ msgstr "Η ερώτηση αποθηκεύτηκε επιτυχώς"
 msgid "Refund for %(registration)s"
 msgstr "Επιστροφή χρημάτων για %(registration)s"
 
+msgid "Register a new organization"
+msgstr "Καταχώριση νέου οργανισμού"
+
 msgid "Registration form questions"
 msgstr "Ερωτήσεις φόρμας εγγραφής"
 
@@ -6404,6 +6470,9 @@ msgstr "Από συμμετέχοντες που έχουν κάνει check-in"
 
 msgid "Go to organization dashboard"
 msgstr "Μετάβαση στον πίνακα οργανισμού"
+
+msgid "How do we collect your data?"
+msgstr "Πώς συλλέγουμε τα δεδομένα σας;"
 
 #, python-format
 msgid "Invitation sent to %(email)s"
@@ -7066,6 +7135,9 @@ msgstr "Email υπενθύμισης για αίτηση εγγραφής μέλ
 msgid "Name to be displayed for credits."
 msgstr "Όνομα που θα εμφανίζεται για τα credits."
 
+msgid "Nationality, birth date and place"
+msgstr "Υπηκοότητα, ημερομηνία και τόπος γέννησης"
+
 #, python-format
 msgid "New support request from %(user)s"
 msgstr "Νέο αίτημα υποστήριξης από %(user)s"
@@ -7112,6 +7184,9 @@ msgstr "Επαλήθευση πληρωμών που εγκρίθηκαν χει
 
 msgid "Votes will appear here once cast."
 msgstr "Οι ψήφοι θα εμφανιστούν εδώ μόλις καταχωριστούν."
+
+msgid "Who is responsible for your data?"
+msgstr "Ποιος είναι υπεύθυνος για τα δεδομένα σας;"
 
 msgid "You can now set the taxes options"
 msgstr "Τώρα μπορείς να ορίσεις τις επιλογές φόρων"
@@ -7184,6 +7259,9 @@ msgstr "Ανοιχτά: %(open)s, επείγοντα: %(urgent)s"
 #, python-format
 msgid "Option %(name)s already activated!"
 msgstr "Η επιλογή %(name)s είναι ήδη ενεργοποιημένη!"
+
+msgid "Privacy policies of other websites"
+msgstr "Πολιτικές απορρήτου άλλων ιστότοπων"
 
 msgid "Promotion: website and advertising"
 msgstr "Προώθηση: ιστοσελίδα και διαφήμιση"
@@ -7622,6 +7700,9 @@ msgstr "Ενημέρωσε εδώ τις επιλογές εγγραφής!"
 msgid "View the complete list of our events!"
 msgstr "Δες την πλήρη λίστα των εκδηλώσεών μας!"
 
+msgid "What are your data protection rights?"
+msgstr "Ποια είναι τα δικαιώματά σας όσον αφορά την προστασία των δεδομένων;"
+
 msgid "You are currently logged in with the:"
 msgstr "Αυτή τη στιγμή έχεις συνδεθεί με:"
 
@@ -7695,6 +7776,9 @@ msgstr "Δεν έχει επιλεγεί τιμή για το γονικό στ�
 msgid "Please select your casting preferences"
 msgstr "Επίλεξε τις προτιμήσεις Casting σου"
 
+msgid "Preferred pronouns and gender identity"
+msgstr "Προτιμώμενες αντωνυμίες και ταυτότητα φύλου"
+
 #, python-format
 msgid "Registration for %(event)s by %(user)s"
 msgstr "Εγγραφή για %(event)s από %(user)s"
@@ -7763,6 +7847,9 @@ msgstr "Επιτρέπει δωρεάν προεγγραφή σε εκδηλώσ
 
 msgid "Here's the link to the management panel"
 msgstr "Ορίστε ο σύνδεσμος για τον πίνακα διαχείρισης"
+
+msgid "Historical information on event signups"
+msgstr "Ιστορικά στοιχεκ για τις εγγραφές σε εκδηλώσεις"
 
 msgid "Link to an external registration system"
 msgstr "Σύνδεσμος προς εξωτερικό σύστημα εγγραφής"
@@ -7878,6 +7965,9 @@ msgstr "Τρέχον οικονομικό υπόλοιπο για αυτή τη�
 
 msgid "From participants who filled the debrief"
 msgstr "Από συμμετέχοντες που συμπλήρωσαν τον απολογισμό"
+
+msgid "How to contact the appropriate authority"
+msgstr "Πώς να επικοινωνήσετε με την αρμόδια αρχή"
 
 msgid "IP address from which the token was used"
 msgstr "Διεύθυνση IP από την οποία χρησιμοποιήθηκε το token"
@@ -8064,6 +8154,9 @@ msgstr "Στείλε μαζικό email στους συμμετέχοντες τ
 msgid "The modifier's number (unique identifier)"
 msgstr "Ο αριθμός του τροποποιητή (μοναδικό αναγνωριστικό)"
 
+msgid "The right of access to your personal data"
+msgstr "Το δικαίωμα πρόσβασης στα προσωπικά σας δεδομένα"
+
 msgid "This collection has already been redeemed"
 msgstr "Αυτή η συλλογή χρημάτων έχει ήδη εξαργυρωθεί"
 
@@ -8085,6 +8178,9 @@ msgstr "Καλώς ήρθες στην ομάδα του %(organization)s!"
 
 msgid "Would you like to pay a different amount?"
 msgstr "Θέλεις να πληρώσεις διαφορετικό ποσό;"
+
+msgid "You are entitled to the following rights:"
+msgstr "Έχετε τα ακόλουθα δικαιώματα:"
 
 msgid "You are excluding (none of these filters)"
 msgstr "Εξαιρείς (κανένα από αυτά τα φίλτρα)"
@@ -8188,6 +8284,9 @@ msgstr "Υπάρχει ήδη μέλος με αυτόν τον αριθμό"
 msgid "This invitation has already been redeemed."
 msgstr "Αυτή η πρόσκληση έχει ήδη εξαργυρωθεί."
 
+msgid "Which service providers process your data?"
+msgstr "Ποιοι πάροχοι υπηρεσιών επεξεργάζονται τα δεδομένα σας;"
+
 msgid "You can now configure the payment methods."
 msgstr "Τώρα μπορείς να διαμορφώσεις τις μεθόδους πληρωμής."
 
@@ -8224,6 +8323,10 @@ msgstr "αντέγραψε αυτόν τον σύνδεσμο και δώσ' τ�
 #, python-format
 msgid "%(amount)s%(currency)s within %(days)s days"
 msgstr "%(amount)s%(currency)s εντός %(days)s ημερών"
+
+#, python-format
+msgid "%(controller)s collects the following data:"
+msgstr "%(controller)s collects the following data:"
 
 msgid "(Optional) The amount of voluntary donation"
 msgstr "(Προαιρετικό) Το ποσό της εθελοντικής δωρεάς"
@@ -8485,6 +8588,9 @@ msgstr "Πρέπει να εγγραφείς για να επιλέξεις τι
 msgid "You will no longer receive messages from us."
 msgstr "Δεν θα λαμβάνεις πλέον μηνύματα από εμάς."
 
+msgid "Your data is stored securely on our servers."
+msgstr "Τα δεδομένα σου αποθηκεύονται με ασφάλεια στους servers μας."
+
 #, python-format
 msgid "%(elements)s issued for %(event)s to %(user)s"
 msgstr "%(elements)s εκδόθηκαν για %(event)s προς %(user)s"
@@ -8521,6 +8627,11 @@ msgstr "Εισήγαγε πώς κατανέμονται οι δαπάνες σ�
 
 msgid "Extra price applied when this quota is active"
 msgstr "Επιπλέον τιμή που εφαρμόζεται όταν αυτή η ποσόστωση είναι ενεργή"
+
+msgid "How can I exercise my data protection rights?"
+msgstr ""
+"Πώς μπορώ να ασκήσω τα δικαιώματά μου όσον αφορά την προστασία των "
+"δεδομένων;"
 
 msgid "Insert a number of centimeters, like 2 or 1.5"
 msgstr "Βάλε έναν αριθμό εκατοστών, όπως 2 ή 1.5"
@@ -8618,6 +8729,9 @@ msgstr ""
 
 msgid "Hint: The correct answers to this question are"
 msgstr "Υπόδειξη: Οι σωστές απαντήσεις σε αυτή την ερώτηση είναι"
+
+msgid "Information on diet, physical or mental health"
+msgstr "Πληροφορίες σχετικά με τη διατροφή, τη σωματική ή την ψυχική υγεία"
 
 msgid "Italian birth province must be a 2-letter code"
 msgstr "Η ιταλική επαρχία γέννησης πρέπει να είναι κωδικός 2 γραμμάτων"
@@ -9018,6 +9132,11 @@ msgid "This page lets you add or edit an inventory type."
 msgstr ""
 "Αυτή η σελίδα σού επιτρέπει να προσθέσεις ή να επεξεργαστείς έναν τύπο "
 "αποθέματος."
+
+#, python-format
+msgid "This privacy policy was last updated on %(date)s."
+msgstr ""
+"Η παρούσα πολιτική απορρήτου ενημερώθηκε για τελευταία φορά στις %(date)s."
 
 msgid "Tolerance exceeded, proceed with the cancellation"
 msgstr "Έγινε υπέρβαση του ορίου ανοχής, προχώρα με την ακύρωση"
@@ -9534,6 +9653,9 @@ msgstr ""
 msgid "Switch to the latest interface version for your account"
 msgstr "Μετάβαση στην πιο πρόσφατη έκδοση διεπαφής για τον λογαριασμό σου"
 
+msgid "The right to data portability, under certain conditions"
+msgstr "Το δικαίωμα στη φορητότητα των δεδομένων, υπό ορισμένες προϋποθέσεις"
+
 msgid "This character is already played by another participant"
 msgstr "Αυτόν τον χαρακτήρα τον παίζει ήδη άλλος συμμετέχων"
 
@@ -9573,6 +9695,11 @@ msgstr ""
 msgid "Application to be given to them to sign and then upload:"
 msgstr ""
 "Αίτηση που πρέπει να τους δοθεί για υπογραφή και έπειτα να μεταφορτωθεί:"
+
+msgid "Choose your organization to see its events and register."
+msgstr ""
+"Επιλέξτε τον οργανισμό σας για να δείτε τις εκδηλώσεις του και να "
+"εγγραφείτε."
 
 msgid "Customize textual elements of the organization interface"
 msgstr "Προσαρμογή κειμενικών στοιχείων της διεπαφής του οργανισμού"
@@ -9928,6 +10055,9 @@ msgid "The question visibility to participants, allowed values are"
 msgstr ""
 "Η ορατότητα της ερώτησης στους συμμετέχοντες, οι επιτρεπόμενες τιμές είναι"
 
+msgid "The right to rectification of inaccurate or incomplete data"
+msgstr "Το δικαίωμα διόρθωσης ανακριβών ή ελλιπών δεδομένων"
+
 msgid "There are no open questions from participants at this time."
 msgstr "Δεν υπάρχουν ανοιχτές ερωτήσεις από συμμετέχοντες αυτή τη στιγμή."
 
@@ -10165,6 +10295,11 @@ msgstr ""
 
 msgid "No pending questions have been answered in the last 3 months."
 msgstr "Δεν έχουν απαντηθεί εκκρεμείς ερωτήσεις τους τελευταίους 3 μήνες."
+
+msgid "Payment status on the event's tickets and additional services"
+msgstr ""
+"Κατάσταση πληρωμής για τα εισιτήρια της εκδήλωσης και τις πρόσθετες "
+"υπηρεσίες"
 
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr ""
@@ -10556,6 +10691,12 @@ msgid "You must register for the event before answering these questions"
 msgstr "Πρέπει να εγγραφείς στο event πριν απαντήσεις σε αυτές τις ερωτήσεις"
 
 #, python-format
+msgid "Your data is stored securely on servers located in %(location)s."
+msgstr ""
+"Τα δεδομένα σου αποθηκεύονται με ασφάλεια σε servers που βρίσκονται σε "
+"%(location)s."
+
+#, python-format
 msgid "%(user)s has received %(amount).2f %(elements)s for '%(reason)s'."
 msgstr "%(user)s έλαβε %(amount).2f %(elements)s για '%(reason)s'."
 
@@ -10785,6 +10926,11 @@ msgstr ""
 "Ανάθεσε όλο το υπόλοιπο διαθέσιμο απόθεμα αυτού του είδους σε έναν χώρο της "
 "εκδήλωσης."
 
+msgid "Choices and preferences on event specific information and questions"
+msgstr ""
+"Επιλογές και προτιμήσεις σχετικά με πληροφορίες και ερωτήσεις που αφορούν "
+"συγκεκριμένες εκδηλώσεις"
+
 msgid "Configure event discounts, discount types, values, and promo codes."
 msgstr ""
 "Διαμόρφωσε τις εκπτώσεις της εκδήλωσης, τους τύπους και τις τιμές εκπτώσεων,"
@@ -10972,10 +11118,20 @@ msgstr ""
 "Οι συμμετέχοντες μπορούν πλέον να δημιουργούν αιτήματα επιστροφής χρημάτων "
 "και μπορείς να τα εξετάσεις"
 
+msgid "Thank you for getting in touch with us, we'll contact you very soon!"
+msgstr ""
+"Σας ευχαριστούμε που επικοινωνήσατε μαζί μας, θα επικοινωνήσουμε μαζί σας "
+"πολύ σύντομα!"
+
 msgid "The maximum must be lower than the number of abilities in the group."
 msgstr ""
 "Ο μέγιστος αριθμός πρέπει να είναι μικρότερος από τον αριθμό των ικανοτήτων "
 "της ομάδας."
+
+msgid "The right to erasure of your personal data, under certain conditions"
+msgstr ""
+"Το δικαίωμα διαγραφής των προσωπικών σας δεδομένων, υπό ορισμένες "
+"προϋποθέσεις"
 
 msgid "This access link has already been used and cannot be accessed again."
 msgstr ""
@@ -11743,6 +11899,12 @@ msgid ""
 msgstr ""
 "Η προσαρμοσμένη μετάφραση που θα αντικαταστήσει την προεπιλεγμένη για αυτόν "
 "τον οργανισμό"
+
+msgid ""
+"The right to withdraw your consent at any time, with effect for the future"
+msgstr ""
+"Το δικαίωμα να ανακαλέσετε τη συγκατάθεσή σας ανά πάσα στιγμή, με ισχύ για "
+"το μέλλον"
 
 msgid ""
 "This discount code is already used in one or more of the selected sessions"
@@ -12537,6 +12699,12 @@ msgstr ""
 "%(guild)s"
 
 msgid ""
+"The controller responsible for the processing of your data on this platform "
+"is:"
+msgstr ""
+"Ο υπεύθυνος επεξεργασίας των δεδομένων σας σε αυτήν την πλατφόρμα είναι:"
+
+msgid ""
 "The event has taken place: archived among past events, registrations are "
 "frozen"
 msgstr ""
@@ -12611,6 +12779,14 @@ msgid ""
 msgstr ""
 "Εισιτήριο με έκπτωση, η διαθεσιμότητά του εξαρτάται από τον αριθμό των "
 "εισιτηρίων υποστηρικτή που έχουν πωληθεί"
+
+#, python-format
+msgid ""
+"For any other request, please write to <a "
+"href=\"mailto:%(email)s\">%(email)s</a>."
+msgstr ""
+"Για οποιοδήποτε άλλο αίτημα, παρακαλούμε να γράψετε στη διεύθυνση <a "
+"href=\"mailto:%(email)s\">%(email)s</a>."
 
 msgid ""
 "If selected, participants must provide a receipt or invoice for manual "
@@ -13281,6 +13457,13 @@ msgstr ""
 "Η εκδήλωση <strong>%(event)s</strong> δημοσιεύτηκε αυτόματα στο LARP Radar."
 
 msgid ""
+"The right to restrict the processing of your personal data, under certain "
+"conditions"
+msgstr ""
+"Το δικαίωμα περιορισμού της επεξεργασίας των προσωπικών σας δεδομένων, υπό "
+"ορισμένες προϋποθέσεις"
+
+msgid ""
 "When enabled, expense approvals can only be managed from the organization "
 "dashboard."
 msgstr ""
@@ -13362,6 +13545,13 @@ msgid ""
 msgstr ""
 "Η πρώτη γραμμή του αρχείου πρέπει να περιέχει τα ονόματα των στηλών, δες τις"
 " περιγραφές παρακάτω:"
+
+msgid ""
+"The right to object to the processing of your personal data, under certain "
+"conditions"
+msgstr ""
+"Το δικαίωμα να αντιταχθείτε στην επεξεργασία των προσωπικών σας δεδομένων, "
+"υπό ορισμένες προϋποθέσεις"
 
 msgid ""
 "The secret code may only contain letters (a-z, A-Z), digits, hyphens and "
@@ -13615,6 +13805,13 @@ msgid ""
 msgstr ""
 "Έχεις πλέον εγγραφεί, αλλά ο λογαριασμός σου είναι ανενεργός. Σου στείλαμε "
 "email ενεργοποίησης."
+
+msgid ""
+"You directly provide us with the data we collect. We collect and process "
+"data when you:"
+msgstr ""
+"Τα δεδομένα που συλλέγουμε μας τα παρέχετε απευθείας εσείς. Συλλέγουμε και "
+"επεξεργαζόμαστε δεδομένα όταν:"
 
 msgid ""
 "Attention: the operation is final, please double-check the assignments "
@@ -16113,6 +16310,14 @@ msgstr ""
 "Μεταφόρτωσε τη φωτογραφία προφίλ σου. Θα εμφανίζεται στους άλλους "
 "συμμετέχοντες. Επίλεξε μια καθαρή και εύκολα αναγνωρίσιμη φωτογραφία!"
 
+#, python-format
+msgid ""
+"You have the right to lodge a complaint with a supervisory authority. The "
+"authority responsible for us is the %(name)s."
+msgstr ""
+"Έχετε το δικαίωμα να υποβάλετε καταγγελία σε εποπτική αρχή. Η αρμόδια για "
+"εμάς αρχή είναι η %(name)s."
+
 msgid ""
 "Your membership application is being reviewed by the organization. Payment "
 "will be available once it has been approved."
@@ -16380,6 +16585,15 @@ msgstr ""
 "Το αρχείο που επέλεξες είναι πολύ μεγάλο για να προετοιμαστεί για "
 "μεταφόρτωση. Αν είναι αποθηκευμένο στο cloud, κατέβασέ το στη συσκευή σου "
 "και δοκίμασε ξανά."
+
+#, python-format
+msgid ""
+"You can manage at any moment the sharing permissions of your data on <a "
+"href=\"%(privacy_url)s\">your privacy profile page</a>."
+msgstr ""
+"Μπορείτε να διαχειριστείτε ανά πάσα στιγμή τα δικαιώματα κοινοποίησης των "
+"δεδομένων σας στη <a href=\"%(privacy_url)s\">σελίδα του προφίλ απορρήτου "
+"σας</a>."
 
 msgid ""
 "Enables 'lottery' tickets with unlimited availability and no cost, from "
@@ -16676,6 +16890,14 @@ msgstr ""
 "Αυτή η συντεχνία τροποποιήθηκε σε άλλο παράθυρο: οι αλλαγές σου εδώ δεν "
 "έχουν αποθηκευτεί. Αντέγραψε το κείμενο που θέλεις να κρατήσεις και μετά "
 "ανανέωσε τη σελίδα."
+
+msgid ""
+"To run the platform we use the following service providers, which process "
+"your data on our behalf and only as needed for their service:"
+msgstr ""
+"Για τη λειτουργία της πλατφόρμας χρησιμοποιούμε τους ακόλουθους παρόχους "
+"υπηρεσιών, οι οποίοι επεξεργάζονται τα δεδομένα σας για λογαριασμό μας και "
+"μόνο στο βαθμό που απαιτείται για την παροχή των υπηρεσιών τους:"
 
 msgid ""
 "Recovery of deleted data will <b>not</b> be available. <i>If you're not sure"
@@ -17352,6 +17574,16 @@ msgstr ""
 "event."
 
 msgid ""
+"This platform contains links to other websites. This privacy policy applies "
+"only to this platform: if you click on a link to another website, you should"
+" read its privacy policy."
+msgstr ""
+"Αυτή η πλατφόρμα περιέχει συνδέσμους προς άλλους ιστότοπους. Η παρούσα "
+"πολιτική απορρήτου ισχύει μόνο για την παρούσα πλατφόρμα: εάν κάνετε κλικ σε"
+" έναν σύνδεσμο προς έναν άλλο ιστότοπο, θα πρέπει να διαβάσετε την πολιτική "
+"απορρήτου του."
+
+msgid ""
 "For quantity questions, price of each unit: the participant pays the "
 "quantity times this price (a negative value is a discount for each unit, "
 "allowed only with a maximum quantity)"
@@ -17451,6 +17683,16 @@ msgstr ""
 " να αντιμετωπίζονται με τη μέγιστη προσοχή. Κοινοποίησέ τες μόνο όταν είναι "
 "απολύτως απαραίτητο και, όπου είναι δυνατό, ανώνυμα."
 
+msgid ""
+"All passwords are encrypted and non-recoverable. The servers are kept "
+"updated with the latest security patches, and the database containing your "
+"data is not accessible from outside the servers."
+msgstr ""
+"Όλοι οι κωδικοί πρόσβασης είναι κρυπτογραφημένοι και δεν μπορούν να "
+"ανακτηθούν. Οι servers ενημερώνονται με τις πιο πρόσφατες ενημερώσεις "
+"ασφαλείας και η βάση δεδομένων με τα δεδομένα σου δεν είναι προσβάσιμη έξω "
+"από τους servers."
+
 #, python-format
 msgid ""
 "Hello! You registered for %(event)s and created your character, but it has "
@@ -17471,6 +17713,16 @@ msgstr ""
 " λάβει την εγγραφή ως δώρο, μπαίνοντας σε αυτόν τον ειδικό σύνδεσμο!"
 
 msgid ""
+"The organizers of an event can access the data of only the participants that"
+" signed up to at least one of their events, never the data of participants "
+"that never signed up to any of their events."
+msgstr ""
+"Οι διοργανωτές μιας εκδήλωσης έχουν πρόσβαση μόνο στα δεδομένα των "
+"συμμετεχόντων που έχουν εγγραφεί σε τουλάχιστον μία από τις εκδηλώσεις τους,"
+" και σε καμία περίπτωση στα δεδομένα των συμμετεχόντων που δεν έχουν "
+"εγγραφεί σε καμία από τις εκδηλώσεις τους."
+
+msgid ""
 "The character on the left has in relationships the one on the right, but the"
 " reverse is not true. Check whether to remove the relationship to the one on"
 " the left, or add it on the one on the right."
@@ -17478,6 +17730,27 @@ msgstr ""
 "Ο χαρακτήρας στα αριστερά έχει στις σχέσεις του εκείνον στα δεξιά, αλλά το "
 "αντίστροφο δεν ισχύει. Έλεγξε αν πρέπει να αφαιρέσεις τη σχέση από εκείνον "
 "στα αριστερά ή να την προσθέσεις σε εκείνον στα δεξιά."
+
+msgid ""
+"Cookies are text files placed on your computer. We use cookies for the sole "
+"purpose of keeping you signed in; you can set your browser not to accept "
+"cookies, but you will then not be able to sign in."
+msgstr ""
+"Τα cookies είναι αρχεία κειμένου που αποθηκεύονται στον υπολογιστή σας. "
+"Χρησιμοποιούμε cookies με μοναδικό σκοπό να διατηρούμε τη σύνδεσή σας· "
+"μπορείτε να ρυθμίσετε το πρόγραμμα περιήγησής σας ώστε να μην δέχεται "
+"cookies, αλλά σε αυτή την περίπτωση δεν θα μπορείτε να συνδεθείτε."
+
+#, python-format
+msgid ""
+"When you register to the platform, you have the option to agree to receive "
+"marketing. You may always opt out at a later date, by updating the "
+"preference on <a href=\"%(profile_url)s\">your profile</a>."
+msgstr ""
+"Όταν εγγράφεστε στην πλατφόρμα, έχετε τη δυνατότητα να συναινέσετε στη λήψη "
+"διαφημιστικών μηνυμάτων. Μπορείτε πάντα να ανακαλέσετε τη συγκατάθεσή σας "
+"αργότερα, ενημερώνοντας τις προτιμήσεις σας στο <a "
+"href=\"%(profile_url)s\">προφίλ σας</a>."
 
 msgid ""
 "The ratio between reduced and patron tickets, multiplied by 10. Example: 10 "
@@ -17604,6 +17877,18 @@ msgstr ""
 "εμφανίζεται στον συμμετέχοντα, ο αριθμός αντικαθίσταται αυτόματα με το όνομα"
 " του χαρακτήρα και έναν σύνδεσμο προς το προφίλ του. Χρησιμοποίησε αυτές τις"
 " μορφές:"
+
+msgid ""
+"When you confirm the registration to a LARP event on our platform, you are "
+"giving us your permission to share your data with the organizers of that "
+"event. Your data is used to organize the events you sign up to, including "
+"invoicing and payments."
+msgstr ""
+"Όταν επιβεβαιώνετε την εγγραφή σας σε μια εκδήλωση LARP μέσω της πλατφόρμας "
+"μας, μας δίνετε τη συγκατάθεσή σας να κοινοποιήσουμε τα δεδομένα σας στους "
+"διοργανωτές της συγκεκριμένης εκδήλωσης. Τα δεδομένα σας χρησιμοποιούνται "
+"για τη διοργάνωση των εκδηλώσεων στις οποίες εγγράφεστε, συμπεριλαμβανομένης"
+" της τιμολόγησης και των πληρωμών."
 
 msgid ""
 "If you prefer that your real name and surname not be publicly visible, "

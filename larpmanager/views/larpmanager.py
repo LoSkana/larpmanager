@@ -70,6 +70,7 @@ from larpmanager.cache.larpmanager import (
     get_blog_content_with_images,
     get_cache_lm_collaborators,
     get_cache_lm_home,
+    get_cache_multi_organization_home,
     get_larpmanager_texts,
 )
 from larpmanager.forms.association import FirstAssociationForm
@@ -107,6 +108,12 @@ from larpmanager.utils.auth.sso import safe_local_url
 from larpmanager.utils.core.base import get_context, get_event_context
 from larpmanager.utils.core.common import ensure_timezone_aware
 from larpmanager.utils.core.exceptions import UserPermissionError
+from larpmanager.utils.core.installation import (
+    is_multi_organization,
+    main_site,
+    main_site_privacy,
+    presentation_page,
+)
 from larpmanager.utils.larpmanager.chat import (
     CHAT_MAX_QUESTION_LENGTH,
     build_chat_context,
@@ -168,6 +175,9 @@ def lm_home(request: HttpRequest) -> Any:
     template_context = get_lm_contact(request)
     template_context["index"] = True
 
+    if is_multi_organization():
+        return multi_organization_home(template_context, request)
+
     if template_context["base_domain"] == "ludomanager.it":
         return ludomanager(template_context, request)
 
@@ -177,6 +187,12 @@ def lm_home(request: HttpRequest) -> Any:
     random.shuffle(template_context["partners"])
 
     return render(request, "larpmanager/landing/home.html", template_context)
+
+
+def multi_organization_home(template_context: dict, request: HttpRequest) -> HttpResponse:
+    """Render the main page of a multi-organization installation: the directory of its organizations."""
+    template_context.update(get_cache_multi_organization_home())
+    return render(request, "larpmanager/landing/multi_organization_home.html", template_context)
 
 
 def ludomanager(template_context: Any, http_request: Any) -> Any:
@@ -708,6 +724,7 @@ def is_suspicious_user_agent(user_agent_string: Any) -> Any:
     return any(bot_identifier in user_agent_string.lower() for bot_identifier in known_bot_identifiers)
 
 
+@presentation_page
 @ratelimit(key="ip", rate="5/m", block=True)
 def discord(request: HttpRequest) -> Any:
     """Handle Discord invite page with bot protection.
@@ -796,6 +813,7 @@ def _launch_demo(request: HttpRequest) -> Any:
     return _create_demo(request, demo_type)
 
 
+@presentation_page
 def get_started(request: HttpRequest) -> Any:
     """Show the entry funnel: start a pre-populated demo, or a link to create a real association.
 
@@ -1091,6 +1109,7 @@ def guide(request: HttpRequest, slug: Any) -> Any:
     return render(request, "larpmanager/landing/guide.html", context)
 
 
+@presentation_page
 def blog(request: HttpRequest, slug: Any) -> Any:
     """Display a specific blog article by slug with split content and random images.
 
@@ -1127,6 +1146,7 @@ def blog(request: HttpRequest, slug: Any) -> Any:
     return render(request, "larpmanager/landing/blog.html", context)
 
 
+@presentation_page
 def blogs(request: HttpRequest) -> Any:
     """Display the list of published blog posts, newest first."""
     context = get_lm_contact(request)
@@ -1141,9 +1161,20 @@ def privacy(request: HttpRequest) -> Any:
     context = get_lm_contact(request)
     context.update({"text": get_association_text(context["association_id"], AssociationTextType.PRIVACY)})
     set_seo_texts(context, "privacy")
+    # Multi-organization installations show their own policy, as controller of the data, only with MAIN_SITE_GDPR
+    if is_multi_organization():
+        main_site_policy = main_site_privacy()
+        if main_site_policy is None:
+            raise Http404
+        privacy_url = main_site()["privacy_url"]
+        if privacy_url:
+            return redirect(privacy_url)
+        context["privacy"] = main_site_policy
+        return render(request, "larpmanager/landing/privacy_multi_organization.html", context)
     return render(request, "larpmanager/landing/privacy.html", context)
 
 
+@presentation_page
 def usage(request: HttpRequest) -> Any:
     """Display usage/terms page."""
     context = get_lm_contact(request)
@@ -1152,6 +1183,7 @@ def usage(request: HttpRequest) -> Any:
     return render(request, "larpmanager/landing/usage.html", context)
 
 
+@presentation_page
 def about_us(request: HttpRequest) -> Any:
     """Display about us page."""
     context = get_lm_contact(request)
@@ -1779,6 +1811,7 @@ def lm_clean_wait(request: HttpRequest, association_slug: str) -> HttpResponse:
     return render(request, "larpmanager/larpmanager/delete_wait.html", context)
 
 
+@presentation_page
 @ratelimit(key="ip", rate="5/m", block=True)
 def donate(request: HttpRequest) -> Any:
     """Handle donation page with bot protection.

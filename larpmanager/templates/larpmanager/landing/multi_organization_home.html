@@ -1,0 +1,92 @@
+{% extends "larpmanager/landing/multi_organization_base.html" %}
+{% load i18n %}
+{% block maintitle %}
+    {{ main_site.title }}
+{% endblock maintitle %}
+{% block meta %}
+{% endblock meta %}
+{% block landing_title %}
+    {{ main_site.title }}
+{% endblock landing_title %}
+{% block landing_subtitle %}
+    <p>{% trans "Choose your organization to see its events and register." %}</p>
+{% endblock landing_subtitle %}
+{% block landing_content %}
+    {% if coming_events %}
+        <section id="multi_organization_events"
+                 aria-labelledby="multi_organization_events_title">
+            <div class="multi-organization-events-head">
+                <h2 id="multi_organization_events_title">{% trans "Coming events" %}</h2>
+                <div class="multi-organization-events-nav">
+                    <button type="button"
+                            class="multi-organization-events-prev"
+                            aria-controls="multi_organization_events_track"
+                            aria-label="{% trans "Previous" %}">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button type="button"
+                            class="multi-organization-events-next"
+                            aria-controls="multi_organization_events_track"
+                            aria-label="{% trans "Next" %}">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            <ul class="no-list" id="multi_organization_events_track">
+                {% for event in coming_events %}
+                    <li class="multi-organization-event">
+                        <a href="{{ event.url }}">
+                            <span class="multi-organization-event-image">
+                                {% if event.image %}<img src="{{ event.image }}" alt="" loading="lazy">{% endif %}
+                            </span>
+                            <span class="multi-organization-event-text">
+                                <span class="multi-organization-event-name">{{ event.name }}</span>
+                                <span class="multi-organization-event-association">{{ event.association }}</span>
+                                <span class="multi-organization-event-dates">{{ event.dates }}</span>
+                                {% if event.tagline %}<span class="multi-organization-event-tagline">{{ event.tagline }}</span>{% endif %}
+                            </span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+        <h2>{% trans "Organizations" %}</h2>
+    {% endif %}
+    <ul class="no-list" id="multi_organization_associations">
+        {% for association in associations %}
+            <li class="multi-organization-association">
+                <a href="{{ association.url }}">
+                    {% if association.logo %}
+                        <img src="{{ association.logo }}"
+                             alt=""
+                             width="48"
+                             height="48"
+                             loading="lazy">
+                    {% endif %}
+                    {{ association.name }}
+                </a>
+            </li>
+        {% empty %}
+            <li>{% trans "No organization yet." %}</li>
+        {% endfor %}
+    </ul>
+    <p>
+        <a class="btn btn-primary" href="{% url 'get_started_real' %}">{% trans "Register a new organization" %}</a>
+    </p>
+{% endblock landing_content %}
+{% block js2 %}
+    {% if coming_events %}
+        <script nonce="{{ csp_nonce }}">
+            // Scrolls the tiles of the coming events by one visible page
+            document.addEventListener('DOMContentLoaded', function () {
+                var track = document.getElementById('multi_organization_events_track');
+                if (!track) return;
+                function scrollTiles(direction) {
+                    track.scrollBy({left: direction * track.clientWidth * 0.9, behavior: 'smooth'});
+                }
+                document.querySelector('.multi-organization-events-prev').addEventListener('click', function () { scrollTiles(-1); });
+                document.querySelector('.multi-organization-events-next').addEventListener('click', function () { scrollTiles(1); });
+            });
+        </script>
+    {% endif %}
+{% endblock js2 %}

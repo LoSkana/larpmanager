@@ -15,6 +15,7 @@ https://larpmanager.com
 - **[Localization Guide](docs/04-localization.md)** - How to write translatable code and manage translations
 - **[Playwright Testing Guide](docs/05-playwright-testing.md)** - How to write and run end-to-end tests
 - **[Feature Descriptions](docs/06-feature-descriptions.md)** - Complete reference of all available features
+- **[Self-hosting Guide](docs/10-self-hosting.md)** - Single or multi-organization installations, mail sender and installation settings
 - **[Developer Instructions](#develop)** - Architecture, commands and best practices
 - **[Contributing](#contributing)** - How to contribute to the project
 - **[Deployment](#deploy)** - Production deployment instructions
@@ -72,6 +73,8 @@ Go to `http://127.0.0.1:8264/admin/larpmanager/association/`, and create your Or
 - Main mail: the main mail of the organization (duh)
 
 Leave the other fields empty, and save.
+
+This sets up a single-organization installation (`SINGLE_ORGANIZATION`). To host several organizations, or to send mails from your own domain, see the [Self-hosting Guide](docs/10-self-hosting.md).
 
 Now expose the port 8264 (we wanted a fancy one) to your reverse proxy of choice for public access. Example configuration for nginx, place this code in `/etc/nginx/sites-available/example.com`:
 
@@ -349,7 +352,7 @@ GRANT ALL PRIVILEGES ON DATABASE larpmanager TO larpmanager;
 
 2. The default database settings should work with the setup above. If you used different credentials, update the `DATABASES` section in `main/settings/dev.py`.
 
-3. In `SLUG_ASSOC`, put the slug of the organization that will be loaded (default is `def`).
+3. In `SINGLE_ORGANIZATION`, put the slug of the organization that will be loaded (default is `def`). It cannot be set together with `MULTI_ORGANIZATION`, see the [Self-hosting Guide](docs/10-self-hosting.md).
 
 
 ### Frontend Dependencies

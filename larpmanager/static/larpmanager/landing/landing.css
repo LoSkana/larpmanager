@@ -2623,3 +2623,143 @@ body.landing .classic-home .guide-video-modal h2 {
   font-size: 1.1rem;
   text-align: left;
 }
+
+/* Directory of the organizations of a multi-organization installation */
+#multi_organization_associations {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.multi-organization-association a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.multi-organization-association img {
+  object-fit: contain;
+}
+
+/* Logo of a multi-organization installation, next to its title */
+body.landing .nav-brand img {
+  width: auto;
+  height: 48px;
+  margin-right: 0.6rem;
+}
+
+/* Coming events of every organization, as tiles scrolling sideways */
+#multi_organization_events {
+  margin: 0 0 2.5rem;
+}
+
+.multi-organization-events-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.multi-organization-events-nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.multi-organization-events-nav button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#multi_organization_events_track {
+  display: grid;
+  grid-auto-columns: minmax(240px, 300px);
+  grid-auto-flow: column;
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0 0 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  list-style: none;
+}
+
+.multi-organization-event {
+  scroll-snap-align: start;
+}
+
+.multi-organization-event a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.multi-organization-event a:hover,
+.multi-organization-event a:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.multi-organization-event-image {
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: var(--paper-soft);
+}
+
+.multi-organization-event-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.multi-organization-event-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem 1rem;
+}
+
+.multi-organization-event-name {
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.multi-organization-event-association,
+.multi-organization-event-dates {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.multi-organization-event-tagline {
+  font-size: 0.95rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .multi-organization-event a {
+    transition: none;
+  }
+}

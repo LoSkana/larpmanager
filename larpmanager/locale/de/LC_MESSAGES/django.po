@@ -188,6 +188,9 @@ msgstr "Männlich"
 msgid "Name"
 msgstr "Name"
 
+msgid "Next"
+msgstr "Weiter"
+
 msgid "None"
 msgstr "Keine"
 
@@ -923,6 +926,9 @@ msgstr "Inhalt"
 msgid "Context"
 msgstr "Kontext"
 
+msgid "Cookies"
+msgstr "Cookies"
+
 msgid "Correct"
 msgstr "Richtig"
 
@@ -991,6 +997,9 @@ msgstr "Identitätskarte"
 
 msgid "Ignored"
 msgstr "Ignoriert"
+
+msgid "Imprint"
+msgstr "Impressum"
 
 msgid "Inflows"
 msgstr "Einnahmen"
@@ -1166,6 +1175,9 @@ msgstr "Systeme"
 
 msgid "Tagline"
 msgstr "Tagline"
+
+msgid "Thanks!"
+msgstr "Danke!"
 
 msgid "Ticket:"
 msgstr "Eintrittskarte:"
@@ -1418,6 +1430,9 @@ msgstr "Plattform"
 
 msgid "Portrait"
 msgstr "Foto-Porträt"
+
+msgid "Previous"
+msgstr "Zurück"
 
 msgid "Priority"
 msgstr "Priorität"
@@ -1700,6 +1715,9 @@ msgstr "Längengrad"
 
 msgid "Mandatory"
 msgstr "Obligatorisch"
+
+msgid "Marketing"
+msgstr "Marketing"
 
 msgid "Milestone"
 msgstr "Meilenstein"
@@ -2141,6 +2159,9 @@ msgstr "Pool-Bezeichnung"
 
 msgid "Pool types"
 msgstr "Pooltypen"
+
+msgid "Powered by"
+msgstr "Unterstützt von"
 
 msgid "Preference"
 msgstr "Präferenz"
@@ -2965,6 +2986,9 @@ msgstr "Annullierungen"
 msgid "Close on date"
 msgstr "Schließdatum"
 
+msgid "Coming events"
+msgstr "Bevorstehende Veranstaltungen"
+
 msgid "Configuration"
 msgstr "Konfiguration"
 
@@ -3096,6 +3120,9 @@ msgstr "Nicht angegeben"
 
 msgid "Options price"
 msgstr "Preis der Optionen"
+
+msgid "Organizations"
+msgstr "Organisationen"
 
 msgid "Original text"
 msgstr "Ursprünglicher Text"
@@ -3738,6 +3765,9 @@ msgstr "Zahlungsmöglichkeiten"
 msgid "Payment summary"
 msgstr "Zahlungsübersicht"
 
+msgid "Personal photos"
+msgstr "Persönliche Fotos"
+
 msgid "Pickup location"
 msgstr "Abholort"
 
@@ -3986,6 +4016,9 @@ msgstr "Senden in Intervallen"
 msgid "Item assignments"
 msgstr "Artikelzuweisungen"
 
+msgid "Languages spoken"
+msgstr "Sprachkenntnisse"
+
 msgid "Letter landscape"
 msgstr "Letter quer"
 
@@ -4009,6 +4042,9 @@ msgstr "Fehlende Frage"
 
 msgid "Multiple systems"
 msgstr "Mehrere Systeme"
+
+msgid "Name and surname"
+msgstr "Vorname und Nachname"
 
 msgid "New Registration"
 msgstr "Neuanmeldung"
@@ -5041,6 +5077,9 @@ msgstr "Internationaler Name"
 msgid "New pre-registration"
 msgstr "Neue Voranmeldung"
 
+msgid "No organization yet."
+msgstr "Noch keine Organisation."
+
 msgid "Not available, kiddo"
 msgstr "Nicht verfügbar, Kleiner"
 
@@ -5076,6 +5115,9 @@ msgstr "Zahlungen zur Genehmigung"
 
 msgid "Personal preferences"
 msgstr "Persönliche Vorlieben"
+
+msgid "Phone contact number"
+msgstr "Telefonnummer"
 
 msgid "Player relationships"
 msgstr "Beziehungen zwischen Spielern"
@@ -5715,6 +5757,9 @@ msgstr "Wähle deine Einstellungen aus"
 msgid "Show available factions"
 msgstr "Verfügbare Fraktionen anzeigen"
 
+msgid "Sign up to a LARP event"
+msgstr "dich zu einer LARP-Veranstaltung anmeldest"
+
 msgid "The ability type's name"
 msgstr "Der Name des Fähigkeitstyps"
 
@@ -5781,6 +5826,9 @@ msgstr "Zeige alle gesendeten E-Mails an"
 msgid "Edit registration status"
 msgstr "Registrierungsstatus bearbeiten"
 
+msgid "ID numbers and documents"
+msgstr "Identifikationsnummern und Dokumente"
+
 msgid "Invalid ticket selection"
 msgstr "Ungültige Ticketauswahl"
 
@@ -5844,6 +5892,9 @@ msgstr "Rabatt für geworbene Freunde"
 msgid "Referrer Reward Discount"
 msgstr "Rabatt für Werbende"
 
+msgid "Register to the platform"
+msgstr "dich auf der Plattform registrierst"
+
 msgid "Registration Installment"
 msgstr "Anmelderate"
 
@@ -5891,6 +5942,9 @@ msgstr "Benutzer ist bereits Mitglied"
 
 msgid "What are you doing here?"
 msgstr "Was machst du hier noch?"
+
+msgid "What data do we collect?"
+msgstr "Welche Daten erfassen wir?"
 
 msgid "When this token was used"
 msgstr "Wann dieser Token verwendet wurde"
@@ -6105,6 +6159,12 @@ msgstr "Gehe zu den Einstellungen für:"
 msgid "Hide unassigned characters"
 msgstr "Nicht zugewiesene Charaktere ausblenden"
 
+msgid "How do we store your data?"
+msgstr "Wie speichern wir deine Daten?"
+
+msgid "How will we use your data?"
+msgstr "Wie werden wir deine Daten nutzen?"
+
 msgid "Manage experience criteria"
 msgstr "Verwalte Erfahrungskriterien"
 
@@ -6157,6 +6217,9 @@ msgstr "Kurzer Name - international"
 
 msgid "Signup requests handled by"
 msgstr "Anmeldeanfragen werden bearbeitet von"
+
+msgid "Social contact information"
+msgstr "Kontaktdaten in den sozialen Medien"
 
 msgid "The collection is growing!"
 msgstr "Die Geldsammlung wächst!"
@@ -6308,6 +6371,9 @@ msgstr "Frage erfolgreich gespeichert"
 msgid "Refund for %(registration)s"
 msgstr "Rückerstattung für %(registration)s"
 
+msgid "Register a new organization"
+msgstr "Eine neue Organisation registrieren"
+
 msgid "Registration form questions"
 msgstr "Fragen zum Anmeldeformular"
 
@@ -6404,6 +6470,9 @@ msgstr "Von eingecheckten Teilnehmern"
 
 msgid "Go to organization dashboard"
 msgstr "Zum Dashboard der Organisation gehen"
+
+msgid "How do we collect your data?"
+msgstr "Wie erfassen wir deine Daten?"
 
 #, python-format
 msgid "Invitation sent to %(email)s"
@@ -7066,6 +7135,9 @@ msgstr "Erinnerungs-E-Mail zur Mitgliedschaftsanfrage"
 msgid "Name to be displayed for credits."
 msgstr "Anzuzeigender Name für Credits."
 
+msgid "Nationality, birth date and place"
+msgstr "Staatsangehörigkeit, Geburtsdatum und -ort"
+
 #, python-format
 msgid "New support request from %(user)s"
 msgstr "Neue Supportanfrage von %(user)s"
@@ -7112,6 +7184,9 @@ msgstr "Überprüfe manuell genehmigte Zahlungen"
 
 msgid "Votes will appear here once cast."
 msgstr "Die Stimmen werden hier angezeigt, sobald sie abgegeben wurden."
+
+msgid "Who is responsible for your data?"
+msgstr "Wer ist für deine Daten verantwortlich?"
 
 msgid "You can now set the taxes options"
 msgstr "Du kannst jetzt die Steueroptionen festlegen"
@@ -7184,6 +7259,9 @@ msgstr "Offen: %(open)s, dringend: %(urgent)s"
 #, python-format
 msgid "Option %(name)s already activated!"
 msgstr "Die Option %(name)s ist bereits aktiviert!"
+
+msgid "Privacy policies of other websites"
+msgstr "Datenschutzerklärungen anderer Websites"
 
 msgid "Promotion: website and advertising"
 msgstr "Werbung: Website und Anzeigen"
@@ -7621,6 +7699,9 @@ msgstr "Aktualisiere deine Registrierungsoptionen!"
 msgid "View the complete list of our events!"
 msgstr "Sieh dir die vollständige Liste unserer Veranstaltungen an!"
 
+msgid "What are your data protection rights?"
+msgstr "Welche Datenschutzrechte hast du?"
+
 msgid "You are currently logged in with the:"
 msgstr "Du bist derzeit angemeldet mit:"
 
@@ -7694,6 +7775,9 @@ msgstr "Für das übergeordnete Element wurde kein Wert ausgewählt."
 msgid "Please select your casting preferences"
 msgstr "Bitte wähle deine Casting-Präferenzen aus"
 
+msgid "Preferred pronouns and gender identity"
+msgstr "Bevorzugte Pronomen und Geschlechtsidentität"
+
 #, python-format
 msgid "Registration for %(event)s by %(user)s"
 msgstr "Anmeldung von %(user)s für %(event)s"
@@ -7762,6 +7846,9 @@ msgstr "Ermöglicht die kostenlose Vorregistrierung für Veranstaltungen"
 
 msgid "Here's the link to the management panel"
 msgstr "Hier ist der Link zum Verwaltungsbereich"
+
+msgid "Historical information on event signups"
+msgstr "Historische Informationen zu Veranstaltungsanmeldungen"
 
 msgid "Link to an external registration system"
 msgstr "Link zu einem externen Registrierungssystem"
@@ -7877,6 +7964,9 @@ msgstr "Aktueller finanzieller Saldo für diese Veranstaltung"
 
 msgid "From participants who filled the debrief"
 msgstr "Von Teilnehmern, die das Debriefing ausgefüllt haben"
+
+msgid "How to contact the appropriate authority"
+msgstr "Beschwerde bei der Aufsichtsbehörde"
 
 msgid "IP address from which the token was used"
 msgstr "IP-Adresse, von der das Token verwendet wurde"
@@ -8063,6 +8153,9 @@ msgstr "Sende eine Massen-E-Mail an die Teilnehmer der Veranstaltung"
 msgid "The modifier's number (unique identifier)"
 msgstr "Die Nummer des Modifikators (eindeutiger Bezeichner)"
 
+msgid "The right of access to your personal data"
+msgstr "Das Recht auf Auskunft über deine personenbezogenen Daten"
+
 msgid "This collection has already been redeemed"
 msgstr "Diese Sammelaktion wurde bereits eingelöst"
 
@@ -8084,6 +8177,9 @@ msgstr "Willkommen im Staff von %(organization)s!"
 
 msgid "Would you like to pay a different amount?"
 msgstr "Möchtest du einen anderen Betrag zahlen?"
+
+msgid "You are entitled to the following rights:"
+msgstr "Dir stehen folgende Rechte zu:"
 
 msgid "You are excluding (none of these filters)"
 msgstr "Du schließt (keinen dieser Filter) aus"
@@ -8186,6 +8282,9 @@ msgstr "Es gibt bereits ein Mitglied mit dieser Nummer"
 msgid "This invitation has already been redeemed."
 msgstr "Diese Einladung ist bereits eingelöst worden."
 
+msgid "Which service providers process your data?"
+msgstr "Welche Dienstleister verarbeiten deine Daten?"
+
 msgid "You can now configure the payment methods."
 msgstr "Du kannst jetzt die Zahlungsmethoden konfigurieren."
 
@@ -8222,6 +8321,10 @@ msgstr "Kopiere diesen Link und gib ihn an deinen Freund weiter:"
 #, python-format
 msgid "%(amount)s%(currency)s within %(days)s days"
 msgstr "%(amount)s%(currency)s innerhalb von %(days)s Tagen"
+
+#, python-format
+msgid "%(controller)s collects the following data:"
+msgstr "%(controller)s erhebt folgende Daten:"
 
 msgid "(Optional) The amount of voluntary donation"
 msgstr "(fakultativ) Der Betrag der freiwilligen Spende"
@@ -8481,6 +8584,9 @@ msgstr "Du musst dich anmelden, um deine Präferenzen auszuwählen!"
 msgid "You will no longer receive messages from us."
 msgstr "Du wirst keine Nachrichten mehr von uns erhalten."
 
+msgid "Your data is stored securely on our servers."
+msgstr "Deine Daten werden sicher auf unseren Servern gespeichert."
+
 #, python-format
 msgid "%(elements)s issued for %(event)s to %(user)s"
 msgstr "%(elements)s für %(event)s an %(user)s vergeben"
@@ -8517,6 +8623,9 @@ msgstr "Gib ein, wie die Ausgaben im Budget zugeordnet werden"
 
 msgid "Extra price applied when this quota is active"
 msgstr "Aufpreis, wenn diese Quote aktiv ist"
+
+msgid "How can I exercise my data protection rights?"
+msgstr "Wie kann ich meine Datenschutzrechte geltend machen?"
 
 msgid "Insert a number of centimeters, like 2 or 1.5"
 msgstr "Gib eine Anzahl von Zentimetern ein, zum Beispiel 2 oder 1.5"
@@ -8614,6 +8723,9 @@ msgstr "Schriftdatei (TTF) für den gesamten übrigen Text."
 
 msgid "Hint: The correct answers to this question are"
 msgstr "Hinweis: Die richtigen Antworten auf diese Frage sind"
+
+msgid "Information on diet, physical or mental health"
+msgstr "Infos zu Ernährung, körperlicher oder psychischer Gesundheit"
 
 msgid "Italian birth province must be a 2-letter code"
 msgstr "Die italienische Geburtsprovinz muss ein zweibuchstabiger Code sein"
@@ -9014,6 +9126,10 @@ msgstr "Die Plätze seiner Optionen sind jetzt wieder verfügbar."
 msgid "This page lets you add or edit an inventory type."
 msgstr ""
 "Auf dieser Seite kannst du einen Inventartyp hinzufügen oder bearbeiten."
+
+#, python-format
+msgid "This privacy policy was last updated on %(date)s."
+msgstr "Diese Datenschutzerklärung wurde zuletzt am %(date)s aktualisiert."
 
 msgid "Tolerance exceeded, proceed with the cancellation"
 msgstr "Toleranz überschritten, fahre mit der Stornierung fort"
@@ -9525,6 +9641,9 @@ msgstr "Markiere die Tabellenzeilen und wähle die anzuwendende Operation"
 msgid "Switch to the latest interface version for your account"
 msgstr "Wechsle zur neuesten Version der Benutzeroberfläche für dein Konto"
 
+msgid "The right to data portability, under certain conditions"
+msgstr "Das Recht auf Datenübertragbarkeit unter bestimmten Voraussetzungen"
+
 msgid "This character is already played by another participant"
 msgstr "Dieser Charakter wird bereits von einem anderen Teilnehmer gespielt"
 
@@ -9563,6 +9682,11 @@ msgstr "Erweiterter Modus aktiviert! Alle Funktionen sind jetzt verfügbar."
 msgid "Application to be given to them to sign and then upload:"
 msgstr ""
 "Antrag, den du ihnen zum Unterschreiben geben und dann hochladen sollst:"
+
+msgid "Choose your organization to see its events and register."
+msgstr ""
+"Wähle deine Organisation aus, um deren Veranstaltungen anzusehen und dich "
+"anzumelden."
 
 msgid "Customize textual elements of the organization interface"
 msgstr "Passe die Textelemente der Organisationsoberfläche an"
@@ -9916,6 +10040,9 @@ msgstr "Symmetrische Tags gelten für beide Charaktere in der Beziehung"
 msgid "The question visibility to participants, allowed values are"
 msgstr "Die Sichtbarkeit der Frage für die Teilnehmer, zulässige Werte sind"
 
+msgid "The right to rectification of inaccurate or incomplete data"
+msgstr "Das Recht auf Berichtigung unrichtiger oder unvollständiger Daten"
+
 msgid "There are no open questions from participants at this time."
 msgstr "Derzeit gibt es keine offenen Fragen von den Teilnehmern."
 
@@ -10154,6 +10281,9 @@ msgstr ""
 
 msgid "No pending questions have been answered in the last 3 months."
 msgstr "In den letzten drei Monaten wurden keine offenen Fragen beantwortet."
+
+msgid "Payment status on the event's tickets and additional services"
+msgstr "Zahlungsstatus für die Veranstaltungstickets und Zusatzleistungen"
 
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr "Wechsle zwischen administrativen Backend- und öffentlichen Seiten"
@@ -10551,6 +10681,10 @@ msgstr ""
 "kannst"
 
 #, python-format
+msgid "Your data is stored securely on servers located in %(location)s."
+msgstr "Deine Daten werden sicher auf Servern in %(location)s gespeichert."
+
+#, python-format
 msgid "%(user)s has received %(amount).2f %(elements)s for '%(reason)s'."
 msgstr "%(user)s hat %(amount).2f %(elements)s für '%(reason)s' erhalten."
 
@@ -10789,6 +10923,11 @@ msgstr ""
 "Weise den gesamten verbleibenden verfügbaren Bestand dieses Artikels einem "
 "Eventbereich zu."
 
+msgid "Choices and preferences on event specific information and questions"
+msgstr ""
+"Entscheidungen und Präferenzen zu veranstaltungsspezifischen Informationen "
+"und Fragen"
+
 msgid "Configure event discounts, discount types, values, and promo codes."
 msgstr ""
 "Richte Event-Rabatte, Rabattarten, Rabattbeträge und Aktionscodes ein."
@@ -10979,9 +11118,19 @@ msgstr ""
 "Teilnehmende können jetzt Erstattungsanfragen erstellen und du kannst sie "
 "prüfen"
 
+msgid "Thank you for getting in touch with us, we'll contact you very soon!"
+msgstr ""
+"Danke, dass du dich bei uns gemeldet hast – wir melden uns ganz bald bei "
+"dir!"
+
 msgid "The maximum must be lower than the number of abilities in the group."
 msgstr ""
 "Das Maximum muss kleiner sein als die Anzahl der Fähigkeiten in der Gruppe."
+
+msgid "The right to erasure of your personal data, under certain conditions"
+msgstr ""
+"Das Recht auf Löschung deiner personenbezogenen Daten unter bestimmten "
+"Voraussetzungen"
 
 msgid "This access link has already been used and cannot be accessed again."
 msgstr ""
@@ -11760,6 +11909,12 @@ msgid ""
 msgstr ""
 "Die benutzerdefinierte Übersetzung, die die Standardübersetzung für diese "
 "Organisation ersetzen wird"
+
+msgid ""
+"The right to withdraw your consent at any time, with effect for the future"
+msgstr ""
+"Das Recht, deine Einwilligung jederzeit mit Wirkung für die Zukunft zu "
+"widerrufen"
 
 msgid ""
 "This discount code is already used in one or more of the selected sessions"
@@ -12550,6 +12705,13 @@ msgstr ""
 " beizutreten"
 
 msgid ""
+"The controller responsible for the processing of your data on this platform "
+"is:"
+msgstr ""
+"Der für die Verarbeitung deiner Daten auf dieser Plattform Verantwortliche "
+"ist:"
+
+msgid ""
 "The event has taken place: archived among past events, registrations are "
 "frozen"
 msgstr ""
@@ -12626,6 +12788,14 @@ msgid ""
 msgstr ""
 "Ermäßigtes Ticket, seine Verfügbarkeit hängt von der Anzahl verkaufter "
 "Unterstützer-Tickets ab"
+
+#, python-format
+msgid ""
+"For any other request, please write to <a "
+"href=\"mailto:%(email)s\">%(email)s</a>."
+msgstr ""
+"Für alle anderen Anliegen schreib uns an <a "
+"href=\"mailto:%(email)s\">%(email)s</a>."
 
 msgid ""
 "If selected, participants must provide a receipt or invoice for manual "
@@ -13298,6 +13468,13 @@ msgstr ""
 "veröffentlicht."
 
 msgid ""
+"The right to restrict the processing of your personal data, under certain "
+"conditions"
+msgstr ""
+"Das Recht, die Verarbeitung deiner personenbezogenen Daten unter bestimmten "
+"Voraussetzungen einzuschränken"
+
+msgid ""
 "When enabled, expense approvals can only be managed from the organization "
 "dashboard."
 msgstr ""
@@ -13380,6 +13557,13 @@ msgid ""
 msgstr ""
 "Die erste Zeile der Datei muss die Spaltennamen enthalten, siehe die "
 "folgenden Beschreibungen:"
+
+msgid ""
+"The right to object to the processing of your personal data, under certain "
+"conditions"
+msgstr ""
+"Das Recht, unter bestimmten Voraussetzungen der Verarbeitung deiner "
+"personenbezogenen Daten zu widersprechen"
 
 msgid ""
 "The secret code may only contain letters (a-z, A-Z), digits, hyphens and "
@@ -13634,6 +13818,13 @@ msgid ""
 msgstr ""
 "Du hast dich registriert, aber dein Konto ist noch inaktiv. Wir haben dir "
 "eine Aktivierungs-E-Mail gesendet."
+
+msgid ""
+"You directly provide us with the data we collect. We collect and process "
+"data when you:"
+msgstr ""
+"Die Daten, die wir erheben, gibst du uns selbst an. Wir erheben und "
+"verarbeiten Daten, wenn du"
 
 msgid ""
 "Attention: the operation is final, please double-check the assignments "
@@ -16137,6 +16328,14 @@ msgstr ""
 "Lade dein Profilfoto hoch. Es wird den anderen Teilnehmern angezeigt. Bitte "
 "wähle ein klares und gut erkennbares Foto aus!"
 
+#, python-format
+msgid ""
+"You have the right to lodge a complaint with a supervisory authority. The "
+"authority responsible for us is the %(name)s."
+msgstr ""
+"Du hast das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu "
+"beschweren. Für uns zuständig ist das %(name)s."
+
 msgid ""
 "Your membership application is being reviewed by the organization. Payment "
 "will be available once it has been approved."
@@ -16401,6 +16600,14 @@ msgstr ""
 "Die ausgewählte Datei ist zu groß, um für den Upload vorbereitet zu werden. "
 "Wenn sie in der Cloud gespeichert ist, lade sie auf dein Gerät herunter und "
 "versuche es erneut."
+
+#, python-format
+msgid ""
+"You can manage at any moment the sharing permissions of your data on <a "
+"href=\"%(privacy_url)s\">your privacy profile page</a>."
+msgstr ""
+"Du kannst die Freigabeberechtigungen für deine Daten jederzeit auf <a "
+"href=\"%(privacy_url)s\">deiner Datenschutz-Profilseite</a> verwalten."
 
 msgid ""
 "Enables 'lottery' tickets with unlimited availability and no cost, from "
@@ -16704,6 +16911,14 @@ msgstr ""
 "Diese Gilde wurde in einem anderen Fenster geändert: Deine Änderungen hier "
 "wurden nicht gespeichert. Kopiere den Text, den du behalten möchtest, und "
 "lade dann die Seite neu."
+
+msgid ""
+"To run the platform we use the following service providers, which process "
+"your data on our behalf and only as needed for their service:"
+msgstr ""
+"Für den Betrieb der Plattform nutzen wir die folgenden Dienstleister, die "
+"deine Daten in unserem Auftrag und ausschließlich im für ihre Dienstleistung"
+" erforderlichen Umfang verarbeiten:"
 
 msgid ""
 "Recovery of deleted data will <b>not</b> be available. <i>If you're not sure"
@@ -17383,6 +17598,16 @@ msgstr ""
 "und die Mitgliedschaft über die Event-Seite verwalten."
 
 msgid ""
+"This platform contains links to other websites. This privacy policy applies "
+"only to this platform: if you click on a link to another website, you should"
+" read its privacy policy."
+msgstr ""
+"Diese Plattform enthält Links zu anderen Websites. Diese "
+"Datenschutzerklärung gilt nur für diese Plattform: Wenn du auf einen Link zu"
+" einer anderen Website klickst, solltest du deren Datenschutzerklärung "
+"lesen."
+
+msgid ""
 "For quantity questions, price of each unit: the participant pays the "
 "quantity times this price (a negative value is a discount for each unit, "
 "allowed only with a maximum quantity)"
@@ -17484,6 +17709,16 @@ msgstr ""
 "bereitgestellt wurden und mit größter Sorgfalt behandelt werden müssen. "
 "Teile sie nur, wenn es unbedingt notwendig ist, und wenn möglich anonym."
 
+msgid ""
+"All passwords are encrypted and non-recoverable. The servers are kept "
+"updated with the latest security patches, and the database containing your "
+"data is not accessible from outside the servers."
+msgstr ""
+"Alle Passwörter sind verschlüsselt und können nicht wiederhergestellt "
+"werden. Die Server werden mit den neuesten Sicherheitsupdates aktuell "
+"gehalten, und die Datenbank mit deinen Daten ist von außerhalb der Server "
+"nicht zugänglich."
+
 #, python-format
 msgid ""
 "Hello! You registered for %(event)s and created your character, but it has "
@@ -17505,6 +17740,16 @@ msgstr ""
 "aufruft!"
 
 msgid ""
+"The organizers of an event can access the data of only the participants that"
+" signed up to at least one of their events, never the data of participants "
+"that never signed up to any of their events."
+msgstr ""
+"Die Veranstalter einer Veranstaltung haben nur Zugriff auf die Daten der "
+"Teilnehmer, die sich für mindestens eine ihrer Veranstaltungen angemeldet "
+"haben – niemals auf die Daten von Teilnehmern, die sich für keine ihrer "
+"Veranstaltungen angemeldet haben."
+
+msgid ""
 "The character on the left has in relationships the one on the right, but the"
 " reverse is not true. Check whether to remove the relationship to the one on"
 " the left, or add it on the one on the right."
@@ -17513,6 +17758,26 @@ msgstr ""
 "in seinen Beziehungen, aber umgekehrt ist das nicht der Fall. Prüfe, ob du "
 "die Beziehung beim Charakter auf der linken Seite entfernen oder sie beim "
 "Charakter auf der rechten Seite hinzufügen sollst."
+
+msgid ""
+"Cookies are text files placed on your computer. We use cookies for the sole "
+"purpose of keeping you signed in; you can set your browser not to accept "
+"cookies, but you will then not be able to sign in."
+msgstr ""
+"Cookies sind Textdateien, die auf deinem Computer gespeichert werden. Wir "
+"verwenden Cookies ausschließlich dazu, deine Anmeldung aufrechtzuerhalten; "
+"du kannst deinen Browser so einstellen, dass er keine Cookies akzeptiert, "
+"dann kannst du dich jedoch nicht anmelden."
+
+#, python-format
+msgid ""
+"When you register to the platform, you have the option to agree to receive "
+"marketing. You may always opt out at a later date, by updating the "
+"preference on <a href=\"%(profile_url)s\">your profile</a>."
+msgstr ""
+"Bei der Registrierung kannst du zustimmen, Werbung von uns zu erhalten. "
+"Diese Zustimmung kannst du jederzeit <a href=\"%(profile_url)s\">in deinem "
+"Profil</a> widerrufen."
 
 msgid ""
 "The ratio between reduced and patron tickets, multiplied by 10. Example: 10 "
@@ -17641,6 +17906,18 @@ msgstr ""
 " referenzieren. Wenn der Text dem Teilnehmer angezeigt wird, wird die Nummer"
 " automatisch durch den Namen des Charakters und einen Link zu dessen Profil "
 "ersetzt. Verwende folgende Formate:"
+
+msgid ""
+"When you confirm the registration to a LARP event on our platform, you are "
+"giving us your permission to share your data with the organizers of that "
+"event. Your data is used to organize the events you sign up to, including "
+"invoicing and payments."
+msgstr ""
+"Wenn du die Anmeldung zu einer LARP-Veranstaltung auf unserer Plattform "
+"bestätigst, erteilst du uns damit die Erlaubnis, deine Daten an die "
+"Veranstalter dieser Veranstaltung weiterzugeben. Deine Daten werden zur "
+"Organisation der Veranstaltungen verwendet, für die du dich anmeldest, "
+"einschließlich Rechnungsstellung und Zahlungen."
 
 msgid ""
 "If you prefer that your real name and surname not be publicly visible, "

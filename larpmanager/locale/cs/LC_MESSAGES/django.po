@@ -188,6 +188,9 @@ msgstr "Mužský"
 msgid "Name"
 msgstr "Jméno"
 
+msgid "Next"
+msgstr "Další"
+
 msgid "None"
 msgstr "Žádné"
 
@@ -923,6 +926,9 @@ msgstr "Obsah"
 msgid "Context"
 msgstr "Kontext"
 
+msgid "Cookies"
+msgstr "Soubory cookie"
+
 msgid "Correct"
 msgstr "Správný"
 
@@ -991,6 +997,9 @@ msgstr "Průkaz totožnosti"
 
 msgid "Ignored"
 msgstr "Ignorováno"
+
+msgid "Imprint"
+msgstr "Vydavatelské údaje"
 
 msgid "Inflows"
 msgstr "Příjmy"
@@ -1166,6 +1175,9 @@ msgstr "Systémy"
 
 msgid "Tagline"
 msgstr "Tagline"
+
+msgid "Thanks!"
+msgstr "Díky!"
 
 msgid "Ticket:"
 msgstr "Vstupenka:"
@@ -1418,6 +1430,9 @@ msgstr "Platforma"
 
 msgid "Portrait"
 msgstr "Fotografický portrét"
+
+msgid "Previous"
+msgstr "Předchozí"
 
 msgid "Priority"
 msgstr "Priorita"
@@ -1700,6 +1715,9 @@ msgstr "Zeměpisná délka"
 
 msgid "Mandatory"
 msgstr "Povinné"
+
+msgid "Marketing"
+msgstr "Marketing"
 
 msgid "Milestone"
 msgstr "Milník"
@@ -2141,6 +2159,9 @@ msgstr "Štítek poolu"
 
 msgid "Pool types"
 msgstr "Typy poolů"
+
+msgid "Powered by"
+msgstr "Provozováno společností"
 
 msgid "Preference"
 msgstr "Preference"
@@ -2965,6 +2986,9 @@ msgstr "Storna"
 msgid "Close on date"
 msgstr "Datum uzavření"
 
+msgid "Coming events"
+msgstr "Nadcházející akce"
+
 msgid "Configuration"
 msgstr "Konfigurace"
 
@@ -3096,6 +3120,9 @@ msgstr "Neuvedeno"
 
 msgid "Options price"
 msgstr "Cena možností"
+
+msgid "Organizations"
+msgstr "Organizace"
 
 msgid "Original text"
 msgstr "Původní text"
@@ -3738,6 +3765,9 @@ msgstr "Platební metody"
 msgid "Payment summary"
 msgstr "Přehled plateb"
 
+msgid "Personal photos"
+msgstr "Osobní fotografie"
+
 msgid "Pickup location"
 msgstr "Místo vyzvednutí"
 
@@ -3986,6 +4016,9 @@ msgstr "Intervalové odesílání"
 msgid "Item assignments"
 msgstr "Přiřazení položek"
 
+msgid "Languages spoken"
+msgstr "Jazyky, kterými mluví"
+
 msgid "Letter landscape"
 msgstr "Letter na šířku"
 
@@ -4009,6 +4042,9 @@ msgstr "Chybějící otázka"
 
 msgid "Multiple systems"
 msgstr "Více systémů"
+
+msgid "Name and surname"
+msgstr "Jméno a příjmení"
 
 msgid "New Registration"
 msgstr "Nová registrace"
@@ -5041,6 +5077,9 @@ msgstr "Mezinárodní název"
 msgid "New pre-registration"
 msgstr "Nová předběžná registrace"
 
+msgid "No organization yet."
+msgstr "Zatím žádná organizace."
+
 msgid "Not available, kiddo"
 msgstr "Není k dispozici, kámo"
 
@@ -5076,6 +5115,9 @@ msgstr "Platby v rámci schvalování"
 
 msgid "Personal preferences"
 msgstr "Osobní preference"
+
+msgid "Phone contact number"
+msgstr "Telefonní číslo"
 
 msgid "Player relationships"
 msgstr "Vztahy mezi hráči"
@@ -5715,6 +5757,9 @@ msgstr "Vyber si své preference"
 msgid "Show available factions"
 msgstr "Zobrazit dostupné frakce"
 
+msgid "Sign up to a LARP event"
+msgstr "Přihlaste se na akci LARP"
+
 msgid "The ability type's name"
 msgstr "Název typu schopnosti"
 
@@ -5781,6 +5826,9 @@ msgstr "Zobrazit všechny odeslané e-maily"
 msgid "Edit registration status"
 msgstr "Uprav stav registrace"
 
+msgid "ID numbers and documents"
+msgstr "Identifikační čísla a doklady"
+
 msgid "Invalid ticket selection"
 msgstr "Neplatný výběr lístku"
 
@@ -5844,6 +5892,9 @@ msgstr "Sleva pro doporučeného přítele"
 msgid "Referrer Reward Discount"
 msgstr "Sleva pro doporučitele"
 
+msgid "Register to the platform"
+msgstr "Zaregistrujte se na platformě"
+
 msgid "Registration Installment"
 msgstr "Registrační splátka"
 
@@ -5891,6 +5942,9 @@ msgstr "Uživatel je již členem"
 
 msgid "What are you doing here?"
 msgstr "Co tady děláš?"
+
+msgid "What data do we collect?"
+msgstr "Jaké údaje shromažďujeme?"
 
 msgid "When this token was used"
 msgstr "Kdy byl tento token použit"
@@ -6105,6 +6159,12 @@ msgstr "Přejdi do předvoleb pro:"
 msgid "Hide unassigned characters"
 msgstr "Skryj nepřiřazené postavy"
 
+msgid "How do we store your data?"
+msgstr "Jak ukládáme vaše údaje?"
+
+msgid "How will we use your data?"
+msgstr "Jak budeme vaše údaje využívat?"
+
 msgid "Manage experience criteria"
 msgstr "Spravovat kritéria zkušeností"
 
@@ -6157,6 +6217,9 @@ msgstr "Krátký název - mezinárodní"
 
 msgid "Signup requests handled by"
 msgstr "Žádosti o registraci zpracovává"
+
+msgid "Social contact information"
+msgstr "Kontaktní údaje na sociálních sítích"
 
 msgid "The collection is growing!"
 msgstr "Sbírka roste!"
@@ -6308,6 +6371,9 @@ msgstr "Otázka byla úspěšně uložena"
 msgid "Refund for %(registration)s"
 msgstr "Vrácení peněz za %(registration)s"
 
+msgid "Register a new organization"
+msgstr "Zaregistrovat novou organizaci"
+
 msgid "Registration form questions"
 msgstr "Otázky k registračnímu formuláři"
 
@@ -6404,6 +6470,9 @@ msgstr "Od odbavených účastníků"
 
 msgid "Go to organization dashboard"
 msgstr "Přejdi na řídicí panel organizace"
+
+msgid "How do we collect your data?"
+msgstr "Jak shromažďujeme vaše údaje?"
 
 #, python-format
 msgid "Invitation sent to %(email)s"
@@ -7066,6 +7135,9 @@ msgstr "E-mail s připomenutím žádosti o členství"
 msgid "Name to be displayed for credits."
 msgstr "Jméno, které se má zobrazit v titulcích."
 
+msgid "Nationality, birth date and place"
+msgstr "Státní příslušnost, datum a místo narození"
+
 #, python-format
 msgid "New support request from %(user)s"
 msgstr "Nová žádost o podporu od %(user)s"
@@ -7112,6 +7184,9 @@ msgstr "Ověřovat ručně schválené platby"
 
 msgid "Votes will appear here once cast."
 msgstr "Jakmile budou hlasy odevzdány, zobrazí se zde."
+
+msgid "Who is responsible for your data?"
+msgstr "Kdo je správcem vašich osobních údajů?"
 
 msgid "You can now set the taxes options"
 msgstr "Nyní můžeš nastavit možnosti daní"
@@ -7184,6 +7259,9 @@ msgstr "Otevřené: %(open)s, urgentní: %(urgent)s"
 #, python-format
 msgid "Option %(name)s already activated!"
 msgstr "Možnost %(name)s je již aktivována!"
+
+msgid "Privacy policies of other websites"
+msgstr "Zásady ochrany osobních údajů jiných webových stránek"
 
 msgid "Promotion: website and advertising"
 msgstr "Propagace: webové stránky a reklama"
@@ -7621,6 +7699,9 @@ msgstr "Aktualizuj zde možnosti registrace!"
 msgid "View the complete list of our events!"
 msgstr "Prohlédni si kompletní seznam našich akcí!"
 
+msgid "What are your data protection rights?"
+msgstr "Jaká jsou vaše práva v oblasti ochrany osobních údajů?"
+
 msgid "You are currently logged in with the:"
 msgstr "V současné době jsi přihlášen/a pomocí:"
 
@@ -7694,6 +7775,9 @@ msgstr "Pro nadřazenou položku nebyla vybrána žádná hodnota."
 msgid "Please select your casting preferences"
 msgstr "Vyber prosím své preference pro casting"
 
+msgid "Preferred pronouns and gender identity"
+msgstr "Preferovaná zájmena a genderová identita"
+
 #, python-format
 msgid "Registration for %(event)s by %(user)s"
 msgstr "Registrace na %(event)s provedená %(user)s"
@@ -7762,6 +7846,9 @@ msgstr "Umožňuje bezplatnou předběžnou registraci na události"
 
 msgid "Here's the link to the management panel"
 msgstr "Tady je odkaz na administrační panel"
+
+msgid "Historical information on event signups"
+msgstr "Historické údaje o registracích na akce"
 
 msgid "Link to an external registration system"
 msgstr "Odkaz na externí registrační systém"
@@ -7877,6 +7964,9 @@ msgstr "Aktuální finanční zůstatek pro tuto akci"
 
 msgid "From participants who filled the debrief"
 msgstr "Od účastníků, kteří vyplnili debrief"
+
+msgid "How to contact the appropriate authority"
+msgstr "Jak se obrátit na příslušný orgán"
 
 msgid "IP address from which the token was used"
 msgstr "IP adresa, ze které byl token použit"
@@ -8063,6 +8153,9 @@ msgstr "Rozeslat hromadný e-mail účastníkům akce"
 msgid "The modifier's number (unique identifier)"
 msgstr "Číslo modifikátoru (jedinečný identifikátor)"
 
+msgid "The right of access to your personal data"
+msgstr "Právo na přístup k vašim osobním údajům"
+
 msgid "This collection has already been redeemed"
 msgstr "Tato sbírka již byla vykoupena"
 
@@ -8084,6 +8177,9 @@ msgstr "Vítej ve staffu organizace %(organization)s!"
 
 msgid "Would you like to pay a different amount?"
 msgstr "Chceš zaplatit jinou částku?"
+
+msgid "You are entitled to the following rights:"
+msgstr "Máte nárok na následující práva:"
 
 msgid "You are excluding (none of these filters)"
 msgstr "Vylučuješ (žádný z těchto filtrů)"
@@ -8186,6 +8282,9 @@ msgstr "Člen s tímto číslem již existuje"
 msgid "This invitation has already been redeemed."
 msgstr "Toto pozvání již bylo uplatněno."
 
+msgid "Which service providers process your data?"
+msgstr "Kteří poskytovatelé služeb zpracovávají vaše údaje?"
+
 msgid "You can now configure the payment methods."
 msgstr "Nyní můžeš nastavit platební metody."
 
@@ -8222,6 +8321,10 @@ msgstr "zkopíruj tento odkaz a dej ho svému příteli:"
 #, python-format
 msgid "%(amount)s%(currency)s within %(days)s days"
 msgstr "%(amount)s%(currency)s do %(days)s dnů"
+
+#, python-format
+msgid "%(controller)s collects the following data:"
+msgstr "%(controller)s shromažďuje následující údaje:"
 
 msgid "(Optional) The amount of voluntary donation"
 msgstr "(Nepovinné) Výše dobrovolného příspěvku"
@@ -8480,6 +8583,9 @@ msgstr "Abys mohl(a) vybrat své preference, musíš se přihlásit!"
 msgid "You will no longer receive messages from us."
 msgstr "Už od nás nebudeš dostávat zprávy."
 
+msgid "Your data is stored securely on our servers."
+msgstr "Tvoje data jsou bezpečně uložena na našich serverech."
+
 #, python-format
 msgid "%(elements)s issued for %(event)s to %(user)s"
 msgstr "%(elements)s vydáno pro %(event)s uživateli %(user)s"
@@ -8516,6 +8622,9 @@ msgstr "Zadej, jak jsou výdaje rozděleny v rozpočtu"
 
 msgid "Extra price applied when this quota is active"
 msgstr "Cena navíc se použije, když je tato kvóta aktivní"
+
+msgid "How can I exercise my data protection rights?"
+msgstr "Jak mohu uplatnit svá práva v oblasti ochrany osobních údajů?"
 
 msgid "Insert a number of centimeters, like 2 or 1.5"
 msgstr "Zadej počet centimetrů, například 2 nebo 1.5"
@@ -8612,6 +8721,9 @@ msgstr "Soubor s fontem (TTF) použitý pro všechen ostatní text."
 
 msgid "Hint: The correct answers to this question are"
 msgstr "Nápověda: Správné odpovědi na tuto otázku jsou tyto"
+
+msgid "Information on diet, physical or mental health"
+msgstr "Informace o stravě, fyzickém či duševním zdraví"
 
 msgid "Italian birth province must be a 2-letter code"
 msgstr "Italská provincie narození musí být dvoupísmenný kód"
@@ -9002,6 +9114,12 @@ msgstr "Místa pro její možnosti jsou nyní znovu k dispozici."
 
 msgid "This page lets you add or edit an inventory type."
 msgstr "Tato stránka ti umožňuje přidat nebo upravit typ inventáře."
+
+#, python-format
+msgid "This privacy policy was last updated on %(date)s."
+msgstr ""
+"Tyto zásady ochrany osobních údajů byly naposledy aktualizovány dne "
+"%(date)s."
 
 msgid "Tolerance exceeded, proceed with the cancellation"
 msgstr "Překročení tolerance, pokračuj ve zrušení"
@@ -9474,6 +9592,9 @@ msgstr "Vyber řádky tabulky a zvol operaci, která se má použít"
 msgid "Switch to the latest interface version for your account"
 msgstr "Přejdi na nejnovější verzi uživatelského rozhraní pro svůj účet"
 
+msgid "The right to data portability, under certain conditions"
+msgstr "Právo na přenositelnost údajů za určitých podmínek"
+
 msgid "This character is already played by another participant"
 msgstr "Tuto postavu už hraje jiný účastník"
 
@@ -9508,6 +9629,11 @@ msgstr "Pokročilý režim aktivován! Nyní jsou k dispozici všechny funkce."
 
 msgid "Application to be given to them to sign and then upload:"
 msgstr "Žádost jim musí být dána k podpisu a pak nahrána:"
+
+msgid "Choose your organization to see its events and register."
+msgstr ""
+"Vyberte si svou organizaci, abyste si mohli prohlédnout její akce a "
+"zaregistrovat se."
 
 msgid "Customize textual elements of the organization interface"
 msgstr "Přizpůsobit textové prvky rozhraní organizace"
@@ -9816,6 +9942,9 @@ msgstr "Symetrické štítky se použijí na obě postavy ve vztahu"
 msgid "The question visibility to participants, allowed values are"
 msgstr "Viditelnost otázky pro účastníky, povolené hodnoty jsou"
 
+msgid "The right to rectification of inaccurate or incomplete data"
+msgstr "Právo na opravu nepřesných nebo neúplných údajů"
+
 msgid "There are no open questions from participants at this time."
 msgstr "V tuto chvíli nejsou žádné otevřené otázky od účastníků."
 
@@ -10010,6 +10139,9 @@ msgstr "Příští splátka: %(quota)s%(currency)s, splatná již %(days)s dní"
 
 msgid "No pending questions have been answered in the last 3 months."
 msgstr "Za poslední 3 měsíce nebyla zodpovězena žádná z otevřených otázek."
+
+msgid "Payment status on the event's tickets and additional services"
+msgstr "Stav platby za vstupenky na akci a doplňkové služby"
 
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr "Přepínání mezi správou backendu a veřejnými stránkami"
@@ -10326,6 +10458,11 @@ msgid "You must register for the event before answering these questions"
 msgstr "Před zodpovězením těchto otázek se musíš na akci zaregistrovat"
 
 #, python-format
+msgid "Your data is stored securely on servers located in %(location)s."
+msgstr ""
+"Tvoje data jsou bezpečně uložena na serverech umístěných v %(location)s."
+
+#, python-format
 msgid "%(user)s has received %(amount).2f %(elements)s for '%(reason)s'."
 msgstr "%(user)s získává %(amount).2f %(elements)s za '%(reason)s'."
 
@@ -10511,6 +10648,11 @@ msgstr "<b>%(type)s</b>: skrytá frakce viditelná pouze pro přiřazené postav
 msgid "Assign all remaining available stock of this item to an event area."
 msgstr "Přiřaď veškeré zbývající dostupné zásoby této položky k oblasti akce."
 
+msgid "Choices and preferences on event specific information and questions"
+msgstr ""
+"Možnosti a preference týkající se informací a otázek souvisejících s "
+"konkrétní událostí"
+
 msgid "Configure event discounts, discount types, values, and promo codes."
 msgstr "Nastav slevy na akce, typy slev, jejich výši a propagační kódy."
 
@@ -10659,8 +10801,14 @@ msgstr ""
 "Účastníci nyní mohou vytvářet žádosti o vrácení peněz a ty je můžeš "
 "zkontrolovat"
 
+msgid "Thank you for getting in touch with us, we'll contact you very soon!"
+msgstr "Děkujeme, že jste se na nás obrátili, brzy se vám ozveme!"
+
 msgid "The maximum must be lower than the number of abilities in the group."
 msgstr "Maximum musí být nižší než počet schopností ve skupině."
+
+msgid "The right to erasure of your personal data, under certain conditions"
+msgstr "Právo na výmaz vašich osobních údajů za určitých podmínek"
 
 msgid "This access link has already been used and cannot be accessed again."
 msgstr ""
@@ -11302,6 +11450,10 @@ msgstr ""
 msgid ""
 "The custom translation that will replace the default for this organization"
 msgstr "Vlastní překlad, který nahradí výchozí překlad pro tuto organizaci"
+
+msgid ""
+"The right to withdraw your consent at any time, with effect for the future"
+msgstr "Právo kdykoli odvolat svůj souhlas s účinkem do budoucna"
 
 msgid ""
 "This discount code is already used in one or more of the selected sessions"
@@ -12018,6 +12170,11 @@ msgid ""
 msgstr "Postava %(character)s odmítla pozvánku do gildy %(guild)s"
 
 msgid ""
+"The controller responsible for the processing of your data on this platform "
+"is:"
+msgstr "Správcem odpovědným za zpracování vašich údajů na této platformě je:"
+
+msgid ""
 "The event has taken place: archived among past events, registrations are "
 "frozen"
 msgstr ""
@@ -12083,6 +12240,14 @@ msgid ""
 msgstr ""
 "Zlevněná vstupenka, její dostupnost závisí na počtu prodaných mecenášských "
 "vstupenek"
+
+#, python-format
+msgid ""
+"For any other request, please write to <a "
+"href=\"mailto:%(email)s\">%(email)s</a>."
+msgstr ""
+"V případě jakýchkoli dalších dotazů prosím napište na adresu <a "
+"href=\"mailto:%(email)s\">%(email)s</a>."
 
 msgid ""
 "If selected, participants must provide a receipt or invoice for manual "
@@ -12722,6 +12887,12 @@ msgstr ""
 "Radar."
 
 msgid ""
+"The right to restrict the processing of your personal data, under certain "
+"conditions"
+msgstr ""
+"Právo na omezení zpracování vašich osobních údajů za určitých podmínek"
+
+msgid ""
 "When enabled, expense approvals can only be managed from the organization "
 "dashboard."
 msgstr ""
@@ -12801,6 +12972,13 @@ msgid ""
 "The first line of the file must contain the column names, see the "
 "descriptions below:"
 msgstr "První řádek souboru musí obsahovat názvy sloupců, viz popisy níže:"
+
+msgid ""
+"The right to object to the processing of your personal data, under certain "
+"conditions"
+msgstr ""
+"Právo vznést námitku proti zpracování vašich osobních údajů za určitých "
+"podmínek"
 
 msgid ""
 "The secret code may only contain letters (a-z, A-Z), digits, hyphens and "
@@ -13044,6 +13222,13 @@ msgid ""
 msgstr ""
 "Nyní jsi zaregistrován/a, ale tvůj účet je neaktivní. Zaslali jsme ti "
 "aktivační e-mail."
+
+msgid ""
+"You directly provide us with the data we collect. We collect and process "
+"data when you:"
+msgstr ""
+"Údaje, které shromažďujeme, nám poskytujete přímo vy. Údaje shromažďujeme a "
+"zpracováváme, když:"
 
 msgid ""
 "Attention: the operation is final, please double-check the assignments "
@@ -15509,6 +15694,14 @@ msgstr ""
 "Nahraj svou profilovou fotku. Bude zobrazena ostatním účastníkům. Vyber "
 "prosím jasnou a dobře rozpoznatelnou fotku!"
 
+#, python-format
+msgid ""
+"You have the right to lodge a complaint with a supervisory authority. The "
+"authority responsible for us is the %(name)s."
+msgstr ""
+"Máte právo podat stížnost u dozorového úřadu. Dozorovým úřadem příslušným "
+"pro nás je %(name)s."
+
 msgid ""
 "Your membership application is being reviewed by the organization. Payment "
 "will be available once it has been approved."
@@ -15760,6 +15953,14 @@ msgid ""
 msgstr ""
 "Vybraný soubor je příliš velký na to, aby se dal připravit k nahrání. Pokud "
 "je uložený v cloudu, stáhni si ho do zařízení a zkus to znovu."
+
+#, python-format
+msgid ""
+"You can manage at any moment the sharing permissions of your data on <a "
+"href=\"%(privacy_url)s\">your privacy profile page</a>."
+msgstr ""
+"Oprávnění ke sdílení svých údajů můžete kdykoli spravovat na stránce <a "
+"href=\"%(privacy_url)s\">svého profilu ochrany osobních údajů</a>."
 
 msgid ""
 "Enables 'lottery' tickets with unlimited availability and no cost, from "
@@ -16041,6 +16242,14 @@ msgid ""
 msgstr ""
 "Tento spolek byl změněn v jiném okně: tvoje změny zde nebyly uloženy. "
 "Zkopíruj text, který chceš zachovat, a pak stránku znovu načti."
+
+msgid ""
+"To run the platform we use the following service providers, which process "
+"your data on our behalf and only as needed for their service:"
+msgstr ""
+"K provozování platformy využíváme následující poskytovatele služeb, kteří "
+"zpracovávají vaše údaje naším jménem a pouze v rozsahu nezbytném pro "
+"poskytování svých služeb:"
 
 msgid ""
 "Recovery of deleted data will <b>not</b> be available. <i>If you're not sure"
@@ -16674,6 +16883,16 @@ msgstr ""
 " stránce události."
 
 msgid ""
+"This platform contains links to other websites. This privacy policy applies "
+"only to this platform: if you click on a link to another website, you should"
+" read its privacy policy."
+msgstr ""
+"Tato platforma obsahuje odkazy na jiné webové stránky. Tyto zásady ochrany "
+"osobních údajů se vztahují pouze na tuto platformu: pokud kliknete na odkaz "
+"vedoucí na jinou webovou stránku, měli byste si přečíst její zásady ochrany "
+"osobních údajů."
+
+msgid ""
 "For quantity questions, price of each unit: the participant pays the "
 "quantity times this price (a negative value is a discount for each unit, "
 "allowed only with a maximum quantity)"
@@ -16772,6 +16991,15 @@ msgstr ""
 "nimi zacházet s maximální opatrností. Sdílej je jen tehdy, když je to "
 "nezbytně nutné, a pokud možno anonymně."
 
+msgid ""
+"All passwords are encrypted and non-recoverable. The servers are kept "
+"updated with the latest security patches, and the database containing your "
+"data is not accessible from outside the servers."
+msgstr ""
+"Všechna hesla jsou šifrovaná a nelze je obnovit. Servery jsou pravidelně "
+"aktualizovány nejnovějšími bezpečnostními záplatami a databáze s tvými daty "
+"není přístupná zvenčí serverů."
+
 #, python-format
 msgid ""
 "Hello! You registered for %(event)s and created your character, but it has "
@@ -16792,12 +17020,41 @@ msgstr ""
 "dárek prostřednictvím tohoto speciálního odkazu!"
 
 msgid ""
+"The organizers of an event can access the data of only the participants that"
+" signed up to at least one of their events, never the data of participants "
+"that never signed up to any of their events."
+msgstr ""
+"Organizátoři akce mají přístup pouze k údajům těch účastníků, kteří se "
+"přihlásili alespoň na jednu z jejich akcí; nikdy nemají přístup k údajům "
+"účastníků, kteří se nepřihlásili na žádnou z jejich akcí."
+
+msgid ""
 "The character on the left has in relationships the one on the right, but the"
 " reverse is not true. Check whether to remove the relationship to the one on"
 " the left, or add it on the one on the right."
 msgstr ""
 "Postava vlevo má ve vztazích tu vpravo, ale naopak to neplatí. Zkontroluj, "
 "zda máš odebrat vztah u postavy vlevo, nebo jej přidat u postavy vpravo."
+
+msgid ""
+"Cookies are text files placed on your computer. We use cookies for the sole "
+"purpose of keeping you signed in; you can set your browser not to accept "
+"cookies, but you will then not be able to sign in."
+msgstr ""
+"Soubory cookie jsou textové soubory ukládané do vašeho počítače. Soubory "
+"cookie používáme výhradně k tomu, abyste zůstali přihlášeni; můžete si v "
+"prohlížeči nastavit, aby soubory cookie nepřijímal, ale v takovém případě se"
+" nebudete moci přihlásit."
+
+#, python-format
+msgid ""
+"When you register to the platform, you have the option to agree to receive "
+"marketing. You may always opt out at a later date, by updating the "
+"preference on <a href=\"%(profile_url)s\">your profile</a>."
+msgstr ""
+"Při registraci na platformě máte možnost vyjádřit souhlas se zasíláním "
+"marketingových sdělení. Svůj souhlas můžete kdykoli později odvolat úpravou "
+"nastavení na <a href=\"%(profile_url)s\">ve svém profilu</a>."
 
 msgid ""
 "The ratio between reduced and patron tickets, multiplied by 10. Example: 10 "
@@ -16918,6 +17175,17 @@ msgstr ""
 "V editorech formátovaného textu můžeš odkazovat na ostatní postavy přímo "
 "pomocí jejich čísla. Když se text zobrazí účastníkovi, číslo se automaticky "
 "nahradí jménem dané postavy a odkazem na její profil. Používej tyto formáty:"
+
+msgid ""
+"When you confirm the registration to a LARP event on our platform, you are "
+"giving us your permission to share your data with the organizers of that "
+"event. Your data is used to organize the events you sign up to, including "
+"invoicing and payments."
+msgstr ""
+"Potvrzením registrace na LARP akci na naší platformě nám udělujete souhlas "
+"se sdílením vašich údajů s organizátory dané akce. Vaše údaje se používají k"
+" organizaci akcí, na které se přihlašujete, včetně vystavování faktur a "
+"provádění plateb."
 
 msgid ""
 "If you prefer that your real name and surname not be publicly visible, "

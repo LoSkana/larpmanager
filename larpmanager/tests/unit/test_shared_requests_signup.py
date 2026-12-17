@@ -49,7 +49,7 @@ class TestSharedRequestsSignup(SharedRequestsTestCase):
             self.get_first_run(event) for event in (self.owner, self.second, self.third)
         )
 
-        site_settings = override_settings(SLUG_ASSOC=self.owner.association.slug)
+        site_settings = override_settings(SINGLE_ORGANIZATION=self.owner.association.slug)
         site_settings.enable()
         self.addCleanup(site_settings.disable)
 

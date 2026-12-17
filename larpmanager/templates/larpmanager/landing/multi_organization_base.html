@@ -1,0 +1,52 @@
+{% extends "larpmanager/landing/base.html" %}
+{% load i18n static %}
+{% block favicon %}
+    {% if main_site.favicon %}
+        <link rel="icon" href="{{ main_site.favicon }}">
+        <link rel="apple-touch-icon" href="{{ main_site.favicon }}">
+    {% else %}
+        {{ block.super }}
+    {% endif %}
+{% endblock favicon %}
+{% block site_nav %}
+    {% if not iframe and not request.GET.in_iframe %}
+        <nav class="site-nav">
+            <div class="wrap">
+                <a class="nav-brand" href="{% url 'home' %}">
+                    {% if main_site.logo %}<img src="{{ main_site.logo }}" alt="" height="48">{% endif %}
+                    {{ main_site.title }}
+                </a>
+                <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}"
+                   href="{% url 'contact' %}">{% trans "Contact" %}</a>
+                {% if not request.user.is_authenticated %}
+                    <a class="nav-link" href="{% url 'login' %}">{% trans "Login" %}</a>
+                {% endif %}
+                <a class="btn btn-primary"
+                   href="{% url 'get_started_real' %}">{% trans "Register a new organization" %}</a>
+            </div>
+        </nav>
+    {% endif %}
+{% endblock site_nav %}
+{% block landing_final %}
+{% endblock landing_final %}
+{% block site_footer %}
+    {% if not iframe and not request.GET.in_iframe %}
+        <footer class="site-footer">
+            <div class="wrap">
+                <div class="footer-links">
+                    <a href="{% url 'contact' %}">{% trans "Contact" %}</a>
+                    {% if main_site.imprint_url %}
+                        <a href="{{ main_site.imprint_url }}">{% trans "Imprint" %}</a>
+                    {% endif %}
+                    {% if main_site.gdpr %}
+                        {% url 'privacy' as privacy_page %}
+                        <a href="{{ main_site.privacy_url|default:privacy_page }}">{% trans "Privacy Policy" %}</a>
+                    {% endif %}
+                </div>
+                <p>
+                    {% trans "Powered by" %} <a href="https://larpmanager.com">LarpManager</a>
+                </p>
+            </div>
+        </footer>
+    {% endif %}
+{% endblock site_footer %}

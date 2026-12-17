@@ -211,7 +211,7 @@ class TestSidebarUsage(BaseTestCase):
             name="Characters", slug="orga_characters", descr="Characters", feature=feature, module=permission_module
         )
         self.client.force_login(self.member.user)
-        site_settings = override_settings(SLUG_ASSOC=self.get_association().slug)
+        site_settings = override_settings(SINGLE_ORGANIZATION=self.get_association().slug)
         site_settings.enable()
         self.addCleanup(site_settings.disable)
         response = self.client.post(reverse("sidebar_pin"), {"scope": "event", "slug": "orga_characters", "pin": "1"})
@@ -314,7 +314,7 @@ class TestSidebarModules(BaseTestCase):
         """The module view accepts only known modules and scopes."""
         PermissionModule.objects.create(name="Writing", slug="writing_test", icon="pen")
         self.client.force_login(self.member.user)
-        site_settings = override_settings(SLUG_ASSOC=self.get_association().slug)
+        site_settings = override_settings(SINGLE_ORGANIZATION=self.get_association().slug)
         site_settings.enable()
         self.addCleanup(site_settings.disable)
         response = self.client.post(
