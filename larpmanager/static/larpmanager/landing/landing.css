@@ -1362,7 +1362,7 @@ body.landing .blog-date {
   color: var(--text-dim);
 }
 
-/* ---------- Anchor nav (discover, faqs) ---------- */
+/* ---------- Anchor nav (tutorials) ---------- */
 
 body.landing .anchor-nav {
   display: flex;
@@ -1383,113 +1383,6 @@ body.landing .anchor-nav a {
 
 body.landing .anchor-nav a:hover {
   border-color: var(--teal-deep);
-  color: var(--teal-deep);
-}
-
-/* ---------- Discover ---------- */
-
-body.landing #discover {
-  text-align: left;
-}
-
-body.landing #discover h2 {
-  font-size: 1.4rem;
-  margin: 1.5rem 0 0.8rem;
-}
-
-body.landing #discover strong,
-body.landing #discover em {
-  color: var(--teal-deep);
-}
-
-body.landing #discover .left,
-body.landing #discover .right {
-  width: 25%;
-  border-radius: 10%;
-}
-
-body.landing #discover .left {
-  float: left;
-  margin: 0 2rem 2rem 0;
-}
-
-body.landing #discover .right {
-  float: right;
-  margin: 0 0 2rem 2rem;
-}
-
-body.landing #discover hr {
-  clear: both;
-  border: 0;
-  border-top: 1px solid var(--line);
-  margin: 2rem 0;
-}
-
-@media (max-width: 1000px) {
-  body.landing #discover .left,
-  body.landing #discover .right {
-    display: none;
-  }
-}
-
-/* ---------- FAQs ---------- */
-
-body.landing .faq {
-  text-align: left;
-}
-
-body.landing .faq .que a {
-  color: var(--teal-deep);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-body.landing .faq .que a:hover {
-  text-decoration: underline;
-}
-
-/* ---------- Features ---------- */
-
-body.landing .feature-mod {
-  text-align: left;
-  margin-top: 1.5rem;
-}
-
-body.landing .feature-mod h3 a {
-  color: var(--text);
-  text-decoration: none;
-}
-
-body.landing .feature-mod h3 a:hover {
-  color: var(--teal-deep);
-}
-
-body.landing .feature-mod h3 .fa-chevron-down {
-  color: var(--teal-deep);
-  font-size: 0.8em;
-}
-
-body.landing .feature-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.92rem;
-  background: var(--card);
-  border: 1px solid var(--line);
-}
-
-body.landing .feature-table th,
-body.landing .feature-table td {
-  padding: 0.5rem 0.8rem;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
-  vertical-align: top;
-}
-
-body.landing .feature-table thead th {
-  background: var(--paper-soft);
-}
-
-body.landing .feature-table a {
   color: var(--teal-deep);
 }
 

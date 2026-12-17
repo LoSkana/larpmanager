@@ -43,7 +43,7 @@ class TestSitemap(BaseTestCase):
 
         assert "<loc>https://larpmanager.com/</loc>" in xml
         assert "https://larpmanager.com//" not in xml
-        for path in ("guides/", "tutorials/", "concepts/", "discover/", "guide/guide/", "tutorials/tutorial/"):
+        for path in ("guides/", "tutorials/", "concepts/", "guide/guide/", "tutorials/tutorial/"):
             assert f"<loc>https://larpmanager.com/{path}</loc>" in xml
         assert "guide/draft/" not in xml
         assert "<loc>https://larpmanager.com/blog/post/</loc><lastmod>" in xml

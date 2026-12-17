@@ -30,11 +30,6 @@ urlpatterns = [
         name="ses_notification",
     ),
     path(
-        "event-report/",
-        views_lm.event_report,
-        name="event_report",
-    ),
-    path(
         "csp-report/",
         views_lm.csp_report,
         name="csp_report",
@@ -53,11 +48,6 @@ urlpatterns = [
         "join/",
         RedirectView.as_view(pattern_name="get_started", permanent=True),
         name="join",
-    ),
-    path(
-        "discover/",
-        views_lm.discover,
-        name="discover",
     ),
     path(
         "guides/",

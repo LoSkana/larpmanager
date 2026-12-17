@@ -32,18 +32,13 @@ from larpmanager.models.larpmanager import (
     LarpManagerDemoHint,
     LarpManagerDemoHintDismissal,
     LarpManagerDemoType,
-    LarpManagerDiscover,
-    LarpManagerEventReport,
     LarpManagerFaq,
-    LarpManagerFaqType,
     LarpManagerGuide,
     LarpManagerHighlight,
     LarpManagerNewsletter,
     LarpManagerPartner,
     LarpManagerProfiler,
     LarpManagerReview,
-    LarpManagerScreenshot,
-    LarpManagerShowcase,
     LarpManagerText,
     LarpManagerTicket,
     LarpManagerTutorial,
@@ -83,9 +78,7 @@ class LarpManagerDemoHintDismissalAdmin(DefModelAdmin):
 class LarpManagerFaqAdmin(CSRFTinyMCEModelAdmin):
     """Admin interface for LarpManagerFaq model."""
 
-    list_display: ClassVar[tuple] = ("question_red", "typ", "number", "answer_red")
-    list_filter = ("typ",)
-    autocomplete_fields: ClassVar[list] = ["typ"]
+    list_display: ClassVar[tuple] = ("question_red", "number", "answer_red")
 
     @staticmethod
     def question_red(instance: LarpManagerFaq) -> str:
@@ -96,14 +89,6 @@ class LarpManagerFaqAdmin(CSRFTinyMCEModelAdmin):
     def answer_red(instance: LarpManagerFaq) -> str:
         """Return truncated answer for admin display."""
         return instance.answer[:100] if instance.answer else ""
-
-
-@admin.register(LarpManagerFaqType)
-class LarpManagerFaqTypeAdmin(DefModelAdmin):
-    """Admin interface for LarpManagerFaqType model."""
-
-    list_display = ("name", "order")
-    search_fields: ClassVar[list] = ["id", "name"]
 
 
 @admin.register(LarpManagerTutorial)
@@ -155,44 +140,11 @@ class LarpManagerHighlightAdmin(DefModelAdmin):
     search_fields: ClassVar[list] = ["id", "info"]
 
 
-@admin.register(LarpManagerScreenshot)
-class LarpManagerScreenshotAdmin(DefModelAdmin):
-    """Admin interface for LarpManagerScreenshot model."""
-
-    list_display = ("caption", "order", "show_reduced")
-    search_fields: ClassVar[list] = ["id", "caption"]
-
-
-@admin.register(LarpManagerShowcase)
-class LarpManagerShowcaseAdmin(CSRFTinyMCEModelAdmin):
-    """Admin interface for LarpManagerShowcase model."""
-
-    list_display = ("title", "number", "text_red", "blog")
-    autocomplete_fields: ClassVar[list] = ["blog"]
-
-
 @admin.register(LarpManagerProfiler)
 class LarpManagerProfilerAdmin(DefModelAdmin):
     """Admin interface for LarpManagerProfiler model."""
 
     list_display = ("id", "view_func_name", "domain", "duration")
-
-
-@admin.register(LarpManagerDiscover)
-class LarpManagerDiscoverAdmin(CSRFTinyMCEModelAdmin):
-    """Admin interface for LarpManagerDiscover model."""
-
-    list_display = ("name", "order", "text_red", "text_len")
-
-    @staticmethod
-    def text_red(instance: LarpManagerDiscover) -> str:
-        """Return truncated text for admin display."""
-        return instance.text[:100] if instance.text else ""
-
-    @staticmethod
-    def text_len(instance: LarpManagerDiscover) -> int:
-        """Return text length for admin display."""
-        return len(instance.text) if instance.text else 0
 
 
 @admin.register(LarpManagerReview)
@@ -288,12 +240,3 @@ class LarpManagerChatLogAdmin(DefModelAdmin):
 
     list_display = ("member", "question")
     search_fields: ClassVar[list] = ["id", "question"]
-
-
-@admin.register(LarpManagerEventReport)
-class LarpManagerEventReportAdmin(DefModelAdmin):
-    """Admin interface for the run summaries received from other installations."""
-
-    list_display = ("association_name", "event_name", "association_uuid", "run_uuid", "updated")
-    search_fields: ClassVar[list] = ["association_name", "event_name", "association_uuid", "run_uuid"]
-    readonly_fields = ("association_uuid", "run_uuid", "association_name", "event_name", "data")
