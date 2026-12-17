@@ -587,12 +587,19 @@
       <p><img src="/static/tutorials/110_registration-form_01.webp" alt="New registration question" width="1260" height="604"></p>
       <p>Input the following data:</p>
       <ul>
-      <li><strong>Type:</strong> can be <em>Single choice</em>, <em>Multiple choice</em>, <em>Single-line text</em><em>, Multi-line text</em>, <em>Advanced text editor</em> (rendered as a WYSIWYG editor), <em>Likert scale, Ranking</em>;</li>
+      <li><strong>Type:</strong> can be <em>Single choice</em>, <em>Multiple choice</em>, <em>Single-line text</em><em>, Multi-line text</em>, <em>Advanced text editor</em> (rendered as a WYSIWYG editor), <em>Quantity</em> (a whole number), <em>Likert scale, Ranking</em>;</li>
       <li><strong>Name:</strong> the label that is shown for the question;</li>
       <li><strong>Description:</strong> the text that is shown as help text under the question;</li>
       <li><strong>Status:</strong> can be <em>Optional</em> (active but not required), <em>Mandatory</em> (active and required), <em>Disabled</em> (shown but not editable), <em>Hidden</em> (not shown)<em>.</em></li>
-      <li><strong>Maximum length:</strong> the maximum length of the text, or the maximum amount of choices.</li>
+      <li><strong>Maximum length:</strong> the maximum length of the text, the maximum amount of choices, or the maximum quantity.</li>
+      <li><strong>Minimum length:</strong> the minimum length of the text, the minimum amount of choices, or the minimum quantity; it is checked only when the question is answered.</li>
+      <li><strong>Unit price:</strong> only for <em>Quantity</em> questions, see below.</li>
       </ul>
+      <hr>
+      <h2>Quantity questions</h2>
+      <p>A <em>Quantity</em> question asks for a number, for example the number of meals or of days of attendance.</p>
+      <p>If you set a <strong>Unit price</strong>, the participant pays the quantity times this price, added to the registration fee. A negative unit price is a discount for each unit (for example for each day spent helping the staff): it is allowed only with a <strong>Maximum length</strong>, that limits the units discounted, and the registration fee never goes below zero.</p>
+      <p>When the unit price or the maximum quantity changes, the fees of the registrations already made are recalculated.</p>
       <hr>
       <p>Here's an example of a<em> Single-line text:</em></p>
       <p><img src="/static/tutorials/110_registration-form_02.webp" alt="Single-line text question" width="947" height="136"></p>

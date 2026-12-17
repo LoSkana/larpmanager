@@ -1215,6 +1215,9 @@ msgstr "Schrijven"
 msgid "Zoom in"
 msgstr "Inzoomen"
 
+msgid "options"
+msgstr "opties"
+
 msgid "1 - OPEN"
 msgstr "1 - OPEN"
 
@@ -2247,6 +2250,9 @@ msgstr "Token naam"
 msgid "Total paid"
 msgstr "Totaal betaald"
 
+msgid "Unit price"
+msgstr "Eenheidsprijs"
+
 msgid "Usage date"
 msgstr "Gebruiksdatum"
 
@@ -2480,6 +2486,9 @@ msgstr "Deelnemer"
 
 msgid "Past events"
 msgstr "Afgelopen evenementen"
+
+msgid "Per unit of"
+msgstr "Per eenheid van"
 
 msgid "Pickup date"
 msgstr "Ophaaldatum"
@@ -3373,6 +3382,9 @@ msgstr "Lid herroepen"
 msgid "Membership fee"
 msgstr "Ledencontributie"
 
+msgid "Minimum length"
+msgstr "Minimale lengte"
+
 msgid "Multiplication"
 msgstr "Vermenigvuldiging"
 
@@ -3687,6 +3699,9 @@ msgstr "Lidmaatschapsdatum"
 msgid "Membership fees"
 msgstr "Lidmaatschapsgelden"
 
+msgid "Minimum options"
+msgstr "Minimaal aantal opties"
+
 msgid "Multi-line text"
 msgstr "Meerregelige tekst"
 
@@ -3846,6 +3861,10 @@ msgstr "Je personages"
 msgid "membership fees"
 msgstr "lidmaatschapsgelden"
 
+#, python-format
+msgid "minimum %(min)s"
+msgstr "minimaal %(min)s"
+
 msgid "printable sheet"
 msgstr "afdrukbaar vel"
 
@@ -3976,11 +3995,17 @@ msgstr "Letter liggend"
 msgid "Lite Mode active"
 msgstr "Lite-modus actief"
 
+msgid "Maximum quantity"
+msgstr "Maximale hoeveelheid"
+
 msgid "Maximum reserves"
 msgstr "Maximale reserves"
 
 msgid "Member approved!"
 msgstr "Lid goedgekeurd!"
+
+msgid "Minimum quantity"
+msgstr "Minimale hoeveelheid"
 
 msgid "Missing question"
 msgstr "Ontbrekende vraag"
@@ -4723,6 +4748,10 @@ msgstr "Je organisaties"
 
 msgid "Your date of birth"
 msgstr "Je geboortedatum"
+
+#, python-format
+msgid "minimum %(number)d"
+msgstr "minimaal %(number)d"
 
 msgid "this is important!"
 msgstr "dit is belangrijk!"
@@ -6584,6 +6613,10 @@ msgstr "Je kunt nu personages maken"
 msgid "Your last name or family name"
 msgstr "Je achternaam of familienaam"
 
+#, python-format
+msgid "%(price)s%(currency)s per unit"
+msgstr "%(price)s%(currency)s per eenheid"
+
 msgid "(Optional) Cost of the ability"
 msgstr "(Optioneel) Kosten van de vaardigheid"
 
@@ -6770,6 +6803,10 @@ msgstr "Keuze beschikbaar, klik om te vergrendelen"
 
 msgid "Discover the guilds of the game"
 msgstr "Ontdek de gilden in het spel"
+
+#, python-format
+msgid "Enter at least %(number)d, or 0"
+msgstr "Vul minstens %(number)d in, of 0"
 
 msgid "Manage all plots for this event"
 msgstr "Beheer alle verhaallijnen voor dit evenement"
@@ -7190,6 +7227,10 @@ msgstr "Bekijk persoonsgegevens van deelnemers"
 msgid "Search by player or character name"
 msgstr "Zoeken op naam van speler of personage"
 
+#, python-format
+msgid "Select at least %(number)d options"
+msgstr "Selecteer minstens %(number)d opties"
+
 msgid "Set the registration external link"
 msgstr "De externe link voor registratie instellen"
 
@@ -7384,6 +7425,10 @@ msgstr "Toon alle gebruikersgegevens voor de verzekering"
 
 msgid "Elements to avoid in the assignment:"
 msgstr "Elementen om te vermijden bij de toewijzing:"
+
+#, python-format
+msgid "Enter at least %(number)d characters"
+msgstr "Vul minstens %(number)d tekens in"
 
 msgid "Error processing payment, contact us"
 msgstr "Fout bij het verwerken van betaling, neem contact met ons op"
@@ -8661,6 +8706,9 @@ msgstr "Som van ontvangen betalingen met betaalmiddelen"
 msgid "The character field of computed type to update"
 msgstr "Het bij te werken personageveld van het berekende type"
 
+msgid "The minimum cannot be greater than the maximum"
+msgstr "Het minimum mag niet groter zijn dan het maximum"
+
 msgid "The user has been assigned the specified role."
 msgstr "De gebruiker heeft de opgegeven rol toegewezen gekregen."
 
@@ -8943,6 +8991,9 @@ msgstr "Uitgelichte afbeelding op de startpagina van de portal"
 
 msgid "Full event description with all important details"
 msgstr "Volledige beschrijving van het evenement met alle belangrijke details"
+
+msgid "Highest number that can be entered (0 = no limit)"
+msgstr "Hoogste getal dat je kunt invullen (0 = geen limiet)"
 
 msgid "If selected, the tagline is shown for each event."
 msgstr "Indien geselecteerd, wordt de slogan voor elk evenement getoond."
@@ -11491,6 +11542,12 @@ msgstr ""
 "evenement te betalen"
 
 msgid ""
+"Minimum number of characters, checked only when answered (0 = no minimum)"
+msgstr ""
+"Minimaal aantal tekens, alleen gecontroleerd als er een antwoord is (0 = "
+"geen minimum)"
+
+msgid ""
 "No badges have been created yet. Use the button above to add a new badge."
 msgstr ""
 "Er zijn nog geen badges aangemaakt. Gebruik de knop hierboven om een nieuwe "
@@ -12232,6 +12289,13 @@ msgstr ""
 " in het evenementpaneel."
 
 msgid ""
+"Lowest number that can be entered, checked only when answered (0 = no "
+"minimum)"
+msgstr ""
+"Laagste getal dat je kunt invullen, alleen gecontroleerd als er een antwoord"
+" is (0 = geen minimum)"
+
+msgid ""
 "Manage speed-larp scenes, their stations, prompt text, and assigned "
 "characters"
 msgstr ""
@@ -12514,6 +12578,13 @@ msgid ""
 msgstr ""
 "Beheer de vragen die deelnemers na het evenement beantwoorden om hun "
 "feedback te geven"
+
+msgid ""
+"Minimum number of options to select, checked only when answered (0 = no "
+"minimum)"
+msgstr ""
+"Minimaal aantal te selecteren opties, alleen gecontroleerd als er een "
+"antwoord is (0 = geen minimum)"
 
 msgid ""
 "No albums created yet. Add an album to organize and share photos for this "
@@ -12855,6 +12926,13 @@ msgid ""
 "email."
 msgstr ""
 "Deze afmeldlink is niet meer geldig. Gebruik de link uit een recente e-mail."
+
+msgid ""
+"A negative unit price (discount) requires a maximum quantity, to limit the "
+"discount"
+msgstr ""
+"Een negatieve eenheidsprijs (korting) vereist een maximale hoeveelheid, om "
+"de korting te beperken"
 
 msgid ""
 "Acquiring it with its prerequisites would exceed the maximum of an exclusive"
@@ -14654,6 +14732,13 @@ msgstr ""
 "met de geüploade gegevens."
 
 msgid ""
+"Optional - Character field of quantity type: the amount is applied once for "
+"each unit entered in it"
+msgstr ""
+"Optioneel - Personageveld van het type hoeveelheid: het bedrag wordt één "
+"keer toegepast voor elke eenheid die erin is ingevuld"
+
+msgid ""
 "The member must have already confirmed their consent to share personal data "
 "with your organization."
 msgstr ""
@@ -15104,6 +15189,13 @@ msgid ""
 msgstr ""
 "Om totale controle over je inkomsten te garanderen, behandelt of int dit "
 "platform nooit geld namens je."
+
+msgid ""
+"(Optional) Name of a character field of quantity type: the amount counts "
+"once for each unit entered in it"
+msgstr ""
+"(Optioneel) Naam van een personageveld van het type hoeveelheid: het bedrag "
+"telt één keer voor elke eenheid die erin is ingevuld"
 
 msgid ""
 "Adds 'Patron' and 'Reduced' ticket types. Each Patron ticket purchased makes"
@@ -17045,6 +17137,15 @@ msgstr ""
 " aangepaste CSS) van het meest recente evenement van de campagne."
 
 msgid ""
+"Optional - For quantity questions, price of each unit (0 = no extra cost; a "
+"negative value is a discount for each unit, allowed only with a maximum "
+"quantity)"
+msgstr ""
+"Optioneel - Voor hoeveelheidsvragen, prijs per eenheid (0 = geen extra "
+"kosten; een negatieve waarde is een korting per eenheid, alleen toegestaan "
+"met een maximale hoeveelheid)"
+
+msgid ""
 "If set, players send their signup request to the selected event instead of "
 "this one; its organizers choose which events to admit them to when they "
 "approve it."
@@ -17116,6 +17217,15 @@ msgstr ""
 "Maakt beveiligde streaming van video/audio-inhoud mogelijk via eenmalige "
 "toegangstokens. Elk token kan maar één keer worden gebruikt en houdt bij "
 "wie, wanneer en waar toegang heeft gehad tot de inhoud"
+
+msgid ""
+"Optional - For text questions, minimum number of characters; For multiple "
+"options, minimum number of options; For quantity questions, minimum quantity"
+" (0 = no minimum)"
+msgstr ""
+"Optioneel - Voor tekstvragen, minimaal aantal tekens; voor meerkeuzevragen, "
+"minimaal aantal opties; voor hoeveelheidsvragen, minimale hoeveelheid (0 = "
+"geen minimum)"
 
 msgid ""
 "If enabled, lets you define reusable tags (e.g. love, rivalry) to apply to "
@@ -17228,6 +17338,15 @@ msgstr ""
 " het lidmaatschap beheren via de evenementpagina."
 
 msgid ""
+"For quantity questions, price of each unit: the participant pays the "
+"quantity times this price (a negative value is a discount for each unit, "
+"allowed only with a maximum quantity)"
+msgstr ""
+"Voor hoeveelheidsvragen, prijs per eenheid: de deelnemer betaalt de "
+"hoeveelheid maal deze prijs (een negatieve waarde is een korting per "
+"eenheid, alleen toegestaan met een maximale hoeveelheid)"
+
+msgid ""
 "Select a file with extension csv. The first column contains the amounts, the"
 " second the receipts. Get this data from the bank or an equivalent entity to"
 " verify the marked entries."
@@ -17253,6 +17372,15 @@ msgstr ""
 "Als je op een van de speciale referentiesymbolen drukt, krijg je een pop-"
 "upvenster met het referentienummer van een personage; je kunt ook een "
 "referentienummer selecteren om de naam van het personage te zien."
+
+msgid ""
+"For text questions, minimum number of characters; For multiple options, "
+"minimum number of options; For quantity questions, minimum quantity (0 = no "
+"minimum, checked only when answered)"
+msgstr ""
+"Voor tekstvragen, minimaal aantal tekens; voor meerkeuzevragen, minimaal "
+"aantal opties; voor hoeveelheidsvragen, minimale hoeveelheid (0 = geen "
+"minimum, alleen gecontroleerd als er een antwoord is)"
 
 msgid ""
 "If enabled, the fixed installments apply only to the ticket price; the "

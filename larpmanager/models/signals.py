@@ -48,6 +48,8 @@ from larpmanager.accounting.registration import (
     process_accounting_discount_post_save,
     process_registration_option_post_save,
     process_registration_pre_save,
+    process_registration_question_post_save,
+    store_registration_question_previous_charge,
 )
 from larpmanager.accounting.token_credit import (
     is_balance_payment,
@@ -1631,10 +1633,21 @@ def post_save_registration_section(sender: type, instance: RegistrationSection, 
     clear_registration_questions_cache(instance.event_id)
 
 
+@receiver(pre_save, sender=RegistrationQuestion)
+def pre_save_registration_question(sender: type, instance: RegistrationQuestion, **kwargs: dict) -> None:
+    """Remember the unit price and maximum quantity charged by the question before save."""
+    if is_clone_active():
+        return
+    store_registration_question_previous_charge(instance)
+
+
 @receiver(post_save, sender=RegistrationQuestion)
 def post_save_registration_question(sender: type, instance: RegistrationQuestion, **kwargs: dict) -> None:
     """Process registration question post-save signal."""
     clear_registration_questions_cache(instance.event_id)
+    if is_clone_active():
+        return
+    process_registration_question_post_save(instance, created=kwargs.get("created", False))
 
 
 @receiver(post_save, sender=RegistrationOption)
@@ -1887,6 +1900,14 @@ def post_save_writing_question_reset(sender: type, instance: Any, **kwargs: Any)
     )
     if modifier_ids:
         refresh_modifier_rels_dirty_background(modifier_ids)
+
+
+@receiver(post_softdelete, sender=WritingQuestion)
+def post_softdelete_writing_question_per_unit(sender: type, instance: WritingQuestion, **kwargs: Any) -> None:
+    """Remove the deleted quantity field from the rules and criteria counting per unit of it."""
+    for element in [*instance.rules_per_unit.all(), *instance.criterions_per_unit.all()]:
+        element.per_unit = None
+        element.save()
 
 
 def on_faction_characters_refs_changed(

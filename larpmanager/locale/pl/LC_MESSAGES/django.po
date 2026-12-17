@@ -1215,6 +1215,9 @@ msgstr "Pisanie"
 msgid "Zoom in"
 msgstr "Powiększ"
 
+msgid "options"
+msgstr "opcje"
+
 msgid "1 - OPEN"
 msgstr "1 – OTWÓRZ"
 
@@ -2247,6 +2250,9 @@ msgstr "Nazwa tokena"
 msgid "Total paid"
 msgstr "Łączna kwota zapłacona"
 
+msgid "Unit price"
+msgstr "Cena jednostkowa"
+
 msgid "Usage date"
 msgstr "Data użycia"
 
@@ -2480,6 +2486,9 @@ msgstr "Uczestnik"
 
 msgid "Past events"
 msgstr "Wydarzenia z przeszłości"
+
+msgid "Per unit of"
+msgstr "Za jednostkę z"
 
 msgid "Pickup date"
 msgstr "Data odbioru"
@@ -3373,6 +3382,9 @@ msgstr "Członek odwołany"
 msgid "Membership fee"
 msgstr "Opłata członkowska"
 
+msgid "Minimum length"
+msgstr "Minimalna długość"
+
 msgid "Multiplication"
 msgstr "Mnożenie"
 
@@ -3687,6 +3699,9 @@ msgstr "Data przystąpienia"
 msgid "Membership fees"
 msgstr "Opłaty członkowskie"
 
+msgid "Minimum options"
+msgstr "Minimalna liczba opcji"
+
 msgid "Multi-line text"
 msgstr "Tekst wielowierszowy"
 
@@ -3846,6 +3861,10 @@ msgstr "Twoje postacie"
 msgid "membership fees"
 msgstr "składki członkowskie"
 
+#, python-format
+msgid "minimum %(min)s"
+msgstr "minimum %(min)s"
+
 msgid "printable sheet"
 msgstr "arkusz do druku"
 
@@ -3976,11 +3995,17 @@ msgstr "Letter poziomo"
 msgid "Lite Mode active"
 msgstr "Aktywny tryb Lite"
 
+msgid "Maximum quantity"
+msgstr "Maksymalna ilość"
+
 msgid "Maximum reserves"
 msgstr "Maksymalne rezerwy"
 
 msgid "Member approved!"
 msgstr "Członek zatwierdzony!"
+
+msgid "Minimum quantity"
+msgstr "Minimalna ilość"
 
 msgid "Missing question"
 msgstr "Brakujące pytanie"
@@ -4723,6 +4748,10 @@ msgstr "Twoje organizacje"
 
 msgid "Your date of birth"
 msgstr "Twoja data urodzenia"
+
+#, python-format
+msgid "minimum %(number)d"
+msgstr "minimum %(number)d"
 
 msgid "this is important!"
 msgstr "to jest ważne!"
@@ -6584,6 +6613,10 @@ msgstr "Możesz teraz tworzyć postacie"
 msgid "Your last name or family name"
 msgstr "Twoje nazwisko lub nazwisko rodzinne"
 
+#, python-format
+msgid "%(price)s%(currency)s per unit"
+msgstr "%(price)s%(currency)s za jednostkę"
+
 msgid "(Optional) Cost of the ability"
 msgstr "(Opcjonalnie) Koszt zdolności"
 
@@ -6770,6 +6803,10 @@ msgstr "Dostępny wybór, kliknij, aby zablokować"
 
 msgid "Discover the guilds of the game"
 msgstr "Poznaj gildie w tej grze"
+
+#, python-format
+msgid "Enter at least %(number)d, or 0"
+msgstr "Wpisz co najmniej %(number)d lub 0"
 
 msgid "Manage all plots for this event"
 msgstr "Zarządzaj wszystkimi wątkami fabularnymi dla tego wydarzenia"
@@ -7190,6 +7227,10 @@ msgstr "Przeglądaj dane osobowe uczestników"
 msgid "Search by player or character name"
 msgstr "Szukaj według imienia gracza lub postaci"
 
+#, python-format
+msgid "Select at least %(number)d options"
+msgstr "Wybierz co najmniej %(number)d opcji"
+
 msgid "Set the registration external link"
 msgstr "Ustaw zewnętrzny link do rejestracji"
 
@@ -7384,6 +7425,10 @@ msgstr "Wyświetl dane wszystkich użytkowników do celów ubezpieczeniowych"
 
 msgid "Elements to avoid in the assignment:"
 msgstr "Elementy do uniknięcia w przydziale:"
+
+#, python-format
+msgid "Enter at least %(number)d characters"
+msgstr "Wpisz co najmniej %(number)d znaków"
 
 msgid "Error processing payment, contact us"
 msgstr "Błąd przetwarzania płatności, skontaktuj się z nami"
@@ -8658,6 +8703,9 @@ msgstr "Suma płatności otrzymanych za pomocą środków płatniczych"
 msgid "The character field of computed type to update"
 msgstr "Pole postaci typu obliczanego do zaktualizowania"
 
+msgid "The minimum cannot be greater than the maximum"
+msgstr "Minimum nie może być większe niż maksimum"
+
 msgid "The user has been assigned the specified role."
 msgstr "Użytkownikowi przypisano określoną rolę."
 
@@ -8937,6 +8985,9 @@ msgstr "Wyróżniony obraz wyświetlany na stronie głównej portalu"
 
 msgid "Full event description with all important details"
 msgstr "Pełny opis wydarzenia ze wszystkimi ważnymi szczegółami"
+
+msgid "Highest number that can be entered (0 = no limit)"
+msgstr "Największa liczba, jaką można wpisać (0 = bez limitu)"
 
 msgid "If selected, the tagline is shown for each event."
 msgstr "Jeśli zaznaczone, dla każdego wydarzenia wyświetlane jest hasło."
@@ -11354,6 +11405,12 @@ msgstr ""
 "rejestrację na wydarzenie"
 
 msgid ""
+"Minimum number of characters, checked only when answered (0 = no minimum)"
+msgstr ""
+"Minimalna liczba znaków, sprawdzana tylko po udzieleniu odpowiedzi (0 = brak"
+" minimum)"
+
+msgid ""
 "No badges have been created yet. Use the button above to add a new badge."
 msgstr ""
 "Nie utworzono jeszcze żadnych badges. Skorzystaj z przycisku powyżej, żeby "
@@ -12066,6 +12123,13 @@ msgstr ""
 "wydarzenia."
 
 msgid ""
+"Lowest number that can be entered, checked only when answered (0 = no "
+"minimum)"
+msgstr ""
+"Najmniejsza liczba, jaką można wpisać, sprawdzana tylko po udzieleniu "
+"odpowiedzi (0 = brak minimum)"
+
+msgid ""
 "Manage speed-larp scenes, their stations, prompt text, and assigned "
 "characters"
 msgstr ""
@@ -12343,6 +12407,13 @@ msgid ""
 msgstr ""
 "Zarządzaj pytaniami, na które uczestnicy odpowiadają po wydarzeniu, aby "
 "przekazać swoją opinię"
+
+msgid ""
+"Minimum number of options to select, checked only when answered (0 = no "
+"minimum)"
+msgstr ""
+"Minimalna liczba opcji do wybrania, sprawdzana tylko po udzieleniu "
+"odpowiedzi (0 = brak minimum)"
 
 msgid ""
 "No albums created yet. Add an album to organize and share photos for this "
@@ -12682,6 +12753,13 @@ msgid ""
 msgstr ""
 "Ten link do rezygnacji z subskrypcji już nie działa. Skorzystaj z linku z "
 "ostatniego e-maila."
+
+msgid ""
+"A negative unit price (discount) requires a maximum quantity, to limit the "
+"discount"
+msgstr ""
+"Ujemna cena jednostkowa (zniżka) wymaga ustawienia maksymalnej ilości, aby "
+"ograniczyć zniżkę"
 
 msgid ""
 "Acquiring it with its prerequisites would exceed the maximum of an exclusive"
@@ -14469,6 +14547,13 @@ msgstr ""
 "nadpisane przesłanymi danymi."
 
 msgid ""
+"Optional - Character field of quantity type: the amount is applied once for "
+"each unit entered in it"
+msgstr ""
+"Opcjonalne - Pole postaci typu ilość: kwota jest naliczana raz za każdą "
+"wpisaną w nim jednostkę"
+
+msgid ""
 "The member must have already confirmed their consent to share personal data "
 "with your organization."
 msgstr ""
@@ -14921,6 +15006,13 @@ msgid ""
 msgstr ""
 "Aby zapewnić ci całkowitą kontrolę nad przychodami, ta platforma nigdy nie "
 "obsługuje ani nie pobiera środków w twoim imieniu."
+
+msgid ""
+"(Optional) Name of a character field of quantity type: the amount counts "
+"once for each unit entered in it"
+msgstr ""
+"(Opcjonalne) Nazwa pola postaci typu ilość: kwota jest liczona raz za każdą "
+"wpisaną w nim jednostkę"
 
 msgid ""
 "Adds 'Patron' and 'Reduced' ticket types. Each Patron ticket purchased makes"
@@ -16841,6 +16933,15 @@ msgstr ""
 "kampanii."
 
 msgid ""
+"Optional - For quantity questions, price of each unit (0 = no extra cost; a "
+"negative value is a discount for each unit, allowed only with a maximum "
+"quantity)"
+msgstr ""
+"Opcjonalne - W pytaniach o ilość cena każdej jednostki (0 = brak dodatkowego"
+" kosztu; wartość ujemna to zniżka za każdą jednostkę, dozwolona tylko przy "
+"ustawionej maksymalnej ilości)"
+
+msgid ""
 "If set, players send their signup request to the selected event instead of "
 "this one; its organizers choose which events to admit them to when they "
 "approve it."
@@ -16910,6 +17011,15 @@ msgstr ""
 "Umożliwia bezpieczne strumieniowanie treści wideo/audio za pomocą "
 "jednorazowych tokenów dostępu. Każdy token może być użyty tylko raz i "
 "śledzi, kto uzyskał dostęp do treści, kiedy i skąd"
+
+msgid ""
+"Optional - For text questions, minimum number of characters; For multiple "
+"options, minimum number of options; For quantity questions, minimum quantity"
+" (0 = no minimum)"
+msgstr ""
+"Opcjonalne - W pytaniach tekstowych minimalna liczba znaków; w pytaniach "
+"wielokrotnego wyboru minimalna liczba opcji; w pytaniach o ilość minimalna "
+"ilość (0 = brak minimum)"
 
 msgid ""
 "If enabled, lets you define reusable tags (e.g. love, rivalry) to apply to "
@@ -17018,6 +17128,15 @@ msgstr ""
 "członkostwem na stronie wydarzenia."
 
 msgid ""
+"For quantity questions, price of each unit: the participant pays the "
+"quantity times this price (a negative value is a discount for each unit, "
+"allowed only with a maximum quantity)"
+msgstr ""
+"W pytaniach o ilość cena każdej jednostki: uczestnik płaci ilość pomnożoną "
+"przez tę cenę (wartość ujemna to zniżka za każdą jednostkę, dozwolona tylko "
+"przy ustawionej maksymalnej ilości)"
+
+msgid ""
 "Select a file with extension csv. The first column contains the amounts, the"
 " second the receipts. Get this data from the bank or an equivalent entity to"
 " verify the marked entries."
@@ -17043,6 +17162,15 @@ msgstr ""
 "Po naciśnięciu jednego ze specjalnych symboli referencyjnych wyskakujące "
 "okienko pomoże ci uzyskać numer referencyjny postaci; możesz także wybrać "
 "numer referencyjny, aby zobaczyć nazwę postaci."
+
+msgid ""
+"For text questions, minimum number of characters; For multiple options, "
+"minimum number of options; For quantity questions, minimum quantity (0 = no "
+"minimum, checked only when answered)"
+msgstr ""
+"W pytaniach tekstowych minimalna liczba znaków; w pytaniach wielokrotnego "
+"wyboru minimalna liczba opcji; w pytaniach o ilość minimalna ilość (0 = brak"
+" minimum, sprawdzane tylko po udzieleniu odpowiedzi)"
 
 msgid ""
 "If enabled, the fixed installments apply only to the ticket price; the "

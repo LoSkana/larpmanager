@@ -1215,6 +1215,9 @@ msgstr "Γραφή"
 msgid "Zoom in"
 msgstr "Μεγέθυνση"
 
+msgid "options"
+msgstr "επιλογές"
+
 msgid "1 - OPEN"
 msgstr "1 - ΑΝΟΙΧΤΟ"
 
@@ -2247,6 +2250,9 @@ msgstr "Όνομα token"
 msgid "Total paid"
 msgstr "Συνολικό πληρωμένο"
 
+msgid "Unit price"
+msgstr "Τιμή μονάδας"
+
 msgid "Usage date"
 msgstr "Ημερομηνία χρήσης"
 
@@ -2480,6 +2486,9 @@ msgstr "Συμμετέχων"
 
 msgid "Past events"
 msgstr "Προηγούμενες εκδηλώσεις"
+
+msgid "Per unit of"
+msgstr "Ανά μονάδα του"
 
 msgid "Pickup date"
 msgstr "Ημερομηνία παραλαβής"
@@ -3373,6 +3382,9 @@ msgstr "Ανάκληση ιδιότητας μέλους"
 msgid "Membership fee"
 msgstr "Συνδρομή μέλους"
 
+msgid "Minimum length"
+msgstr "Ελάχιστο μήκος"
+
 msgid "Multiplication"
 msgstr "Πολλαπλασιασμός"
 
@@ -3687,6 +3699,9 @@ msgstr "Ημερομηνία εγγραφής μέλους"
 msgid "Membership fees"
 msgstr "Συνδρομές μελών"
 
+msgid "Minimum options"
+msgstr "Ελάχιστες επιλογές"
+
 msgid "Multi-line text"
 msgstr "Κείμενο πολλών γραμμών"
 
@@ -3846,6 +3861,10 @@ msgstr "Οι χαρακτήρες σου"
 msgid "membership fees"
 msgstr "συνδρομές μέλους"
 
+#, python-format
+msgid "minimum %(min)s"
+msgstr "ελάχιστο %(min)s"
+
 msgid "printable sheet"
 msgstr "εκτυπώσιμο φύλλο"
 
@@ -3976,11 +3995,17 @@ msgstr "Letter οριζόντιο"
 msgid "Lite Mode active"
 msgstr "Η απλή λειτουργία είναι ενεργή"
 
+msgid "Maximum quantity"
+msgstr "Μέγιστη ποσότητα"
+
 msgid "Maximum reserves"
 msgstr "Μέγιστος αριθμός αναπληρωματικών"
 
 msgid "Member approved!"
 msgstr "Το μέλος εγκρίθηκε!"
+
+msgid "Minimum quantity"
+msgstr "Ελάχιστη ποσότητα"
 
 msgid "Missing question"
 msgstr "Λείπει ερώτηση"
@@ -4723,6 +4748,10 @@ msgstr "Οι Οργανισμοί σου"
 
 msgid "Your date of birth"
 msgstr "Η ημερομηνία γέννησής σου"
+
+#, python-format
+msgid "minimum %(number)d"
+msgstr "ελάχιστο %(number)d"
 
 msgid "this is important!"
 msgstr "αυτό είναι σημαντικό!"
@@ -6584,6 +6613,10 @@ msgstr "Τώρα μπορείς να δημιουργήσεις χαρακτήρ
 msgid "Your last name or family name"
 msgstr "Το επώνυμό σου ή οικογενειακό όνομα"
 
+#, python-format
+msgid "%(price)s%(currency)s per unit"
+msgstr "%(price)s%(currency)s ανά μονάδα"
+
 msgid "(Optional) Cost of the ability"
 msgstr "(Προαιρετικό) Κόστος της ικανότητας"
 
@@ -6770,6 +6803,10 @@ msgstr "Επιλογή διαθέσιμη, κάνε κλικ για κλείδω
 
 msgid "Discover the guilds of the game"
 msgstr "Ανακάλυψε τις συντεχνίες του παιχνιδιού"
+
+#, python-format
+msgid "Enter at least %(number)d, or 0"
+msgstr "Βάλε τουλάχιστον %(number)d ή 0"
 
 msgid "Manage all plots for this event"
 msgstr "Διαχειρίσου όλες τις πλοκές για αυτή την εκδήλωση"
@@ -7190,6 +7227,10 @@ msgstr "Έλεγχος προσωπικών δεδομένων συμμετεχ�
 msgid "Search by player or character name"
 msgstr "Αναζήτηση με όνομα παίκτη ή χαρακτήρα"
 
+#, python-format
+msgid "Select at least %(number)d options"
+msgstr "Επίλεξε τουλάχιστον %(number)d επιλογές"
+
 msgid "Set the registration external link"
 msgstr "Όρισε τον εξωτερικό σύνδεσμο εγγραφής"
 
@@ -7384,6 +7425,10 @@ msgstr "Εμφάνιση όλων των δεδομένων χρηστών γι�
 
 msgid "Elements to avoid in the assignment:"
 msgstr "Στοιχεία που πρέπει να αποφευχθούν στην ανάθεση:"
+
+#, python-format
+msgid "Enter at least %(number)d characters"
+msgstr "Γράψε τουλάχιστον %(number)d χαρακτήρες"
 
 msgid "Error processing payment, contact us"
 msgstr "Σφάλμα επεξεργασίας πληρωμής, επικοινώνησε μαζί μας"
@@ -8663,6 +8708,9 @@ msgstr "Σύνολο πληρωμών που ελήφθησαν με μέσα π
 msgid "The character field of computed type to update"
 msgstr "Το πεδίο χαρακτήρα υπολογιζόμενου τύπου προς ενημέρωση"
 
+msgid "The minimum cannot be greater than the maximum"
+msgstr "Το ελάχιστο δεν μπορεί να είναι μεγαλύτερο από το μέγιστο"
+
 msgid "The user has been assigned the specified role."
 msgstr "Ο χρήστης έχει λάβει τον συγκεκριμένο ρόλο."
 
@@ -8947,6 +8995,9 @@ msgstr "Κύρια εικόνα που εμφανίζεται στην αρχι�
 
 msgid "Full event description with all important details"
 msgstr "Πλήρης περιγραφή της εκδήλωσης με όλες τις σημαντικές λεπτομέρειες"
+
+msgid "Highest number that can be entered (0 = no limit)"
+msgstr "Ο μεγαλύτερος αριθμός που μπορεί να καταχωριστεί (0 = χωρίς όριο)"
 
 msgid "If selected, the tagline is shown for each event."
 msgstr "Αν επιλεγεί, εμφανίζεται το σλόγκαν για κάθε εκδήλωση."
@@ -11589,6 +11640,12 @@ msgstr ""
 "των τελών εγγραφής στην εκδήλωση"
 
 msgid ""
+"Minimum number of characters, checked only when answered (0 = no minimum)"
+msgstr ""
+"Ελάχιστος αριθμός χαρακτήρων, ελέγχεται μόνο όταν υπάρχει απάντηση (0 = "
+"χωρίς ελάχιστο)"
+
+msgid ""
 "No badges have been created yet. Use the button above to add a new badge."
 msgstr ""
 "Δεν έχουν δημιουργηθεί ακόμη Badges. Χρησιμοποίησε το παραπάνω κουμπί για να"
@@ -12341,6 +12398,13 @@ msgstr ""
 "εκδηλώσεων."
 
 msgid ""
+"Lowest number that can be entered, checked only when answered (0 = no "
+"minimum)"
+msgstr ""
+"Ο μικρότερος αριθμός που μπορεί να καταχωριστεί, ελέγχεται μόνο όταν υπάρχει"
+" απάντηση (0 = χωρίς ελάχιστο)"
+
+msgid ""
 "Manage speed-larp scenes, their stations, prompt text, and assigned "
 "characters"
 msgstr ""
@@ -12628,6 +12692,13 @@ msgid ""
 msgstr ""
 "Διαχειρίσου τις ερωτήσεις που απαντούν οι συμμετέχοντες μετά την εκδήλωση, "
 "για να δώσουν τα σχόλιά τους"
+
+msgid ""
+"Minimum number of options to select, checked only when answered (0 = no "
+"minimum)"
+msgstr ""
+"Ελάχιστος αριθμός επιλογών προς επιλογή, ελέγχεται μόνο όταν υπάρχει "
+"απάντηση (0 = χωρίς ελάχιστο)"
 
 msgid ""
 "No albums created yet. Add an album to organize and share photos for this "
@@ -12973,6 +13044,13 @@ msgid ""
 msgstr ""
 "Αυτός ο σύνδεσμος κατάργησης εγγραφής δεν είναι πλέον έγκυρος. Χρησιμοποίησε"
 " τον σύνδεσμο από ένα πρόσφατο email."
+
+msgid ""
+"A negative unit price (discount) requires a maximum quantity, to limit the "
+"discount"
+msgstr ""
+"Μια αρνητική τιμή μονάδας (έκπτωση) απαιτεί μέγιστη ποσότητα, για να "
+"περιοριστεί η έκπτωση"
 
 msgid ""
 "Acquiring it with its prerequisites would exceed the maximum of an exclusive"
@@ -14769,6 +14847,13 @@ msgstr ""
 "αντικατασταθούν από τα δεδομένα που ανεβάζεις."
 
 msgid ""
+"Optional - Character field of quantity type: the amount is applied once for "
+"each unit entered in it"
+msgstr ""
+"Προαιρετικό - Πεδίο χαρακτήρα τύπου ποσότητας: το ποσό εφαρμόζεται μία φορά "
+"για κάθε μονάδα που καταχωρίζεται σε αυτό"
+
+msgid ""
 "The member must have already confirmed their consent to share personal data "
 "with your organization."
 msgstr ""
@@ -15219,6 +15304,13 @@ msgid ""
 msgstr ""
 "Για να έχεις πλήρη έλεγχο των εσόδων σου, αυτή η πλατφόρμα δεν διαχειρίζεται"
 " ούτε συλλέγει ποτέ χρήματα για λογαριασμό σου."
+
+msgid ""
+"(Optional) Name of a character field of quantity type: the amount counts "
+"once for each unit entered in it"
+msgstr ""
+"(Προαιρετικό) Όνομα πεδίου χαρακτήρα τύπου ποσότητας: το ποσό μετράει μία "
+"φορά για κάθε μονάδα που καταχωρίζεται σε αυτό"
 
 msgid ""
 "Adds 'Patron' and 'Reduced' ticket types. Each Patron ticket purchased makes"
@@ -17178,6 +17270,15 @@ msgstr ""
 "πιο πρόσφατου event της καμπάνιας."
 
 msgid ""
+"Optional - For quantity questions, price of each unit (0 = no extra cost; a "
+"negative value is a discount for each unit, allowed only with a maximum "
+"quantity)"
+msgstr ""
+"Προαιρετικό - Για ερωτήσεις ποσότητας, τιμή κάθε μονάδας (0 = χωρίς επιπλέον"
+" κόστος· μια αρνητική τιμή είναι έκπτωση για κάθε μονάδα και επιτρέπεται "
+"μόνο με μέγιστη ποσότητα)"
+
+msgid ""
 "If set, players send their signup request to the selected event instead of "
 "this one; its organizers choose which events to admit them to when they "
 "approve it."
@@ -17248,6 +17349,15 @@ msgstr ""
 "Ενεργοποιεί ασφαλές streaming περιεχομένου βίντεο/ήχου μέσω tokens μίας "
 "χρήσης. Κάθε token μπορεί να χρησιμοποιηθεί μόνο μία φορά και καταγράφει "
 "ποιος απέκτησε πρόσβαση στο περιεχόμενο, πότε και από πού"
+
+msgid ""
+"Optional - For text questions, minimum number of characters; For multiple "
+"options, minimum number of options; For quantity questions, minimum quantity"
+" (0 = no minimum)"
+msgstr ""
+"Προαιρετικό - Για ερωτήσεις κειμένου, ελάχιστος αριθμός χαρακτήρων· για "
+"πολλαπλές επιλογές, ελάχιστος αριθμός επιλογών· για ερωτήσεις ποσότητας, "
+"ελάχιστη ποσότητα (0 = χωρίς ελάχιστο)"
 
 msgid ""
 "If enabled, lets you define reusable tags (e.g. love, rivalry) to apply to "
@@ -17362,6 +17472,15 @@ msgstr ""
 "event."
 
 msgid ""
+"For quantity questions, price of each unit: the participant pays the "
+"quantity times this price (a negative value is a discount for each unit, "
+"allowed only with a maximum quantity)"
+msgstr ""
+"Για ερωτήσεις ποσότητας, τιμή κάθε μονάδας: ο συμμετέχων πληρώνει την "
+"ποσότητα επί αυτή την τιμή (μια αρνητική τιμή είναι έκπτωση για κάθε μονάδα "
+"και επιτρέπεται μόνο με μέγιστη ποσότητα)"
+
+msgid ""
 "Select a file with extension csv. The first column contains the amounts, the"
 " second the receipts. Get this data from the bank or an equivalent entity to"
 " verify the marked entries."
@@ -17387,6 +17506,15 @@ msgstr ""
 "Όταν πατήσεις ένα από τα ειδικά σύμβολα αναφοράς, ένα αναδυόμενο παράθυρο θα"
 " σε βοηθήσει να βρεις τον αριθμό αναφοράς ενός χαρακτήρα· μπορείς επίσης να "
 "επιλέξεις έναν αριθμό αναφοράς για να δεις το όνομα του χαρακτήρα."
+
+msgid ""
+"For text questions, minimum number of characters; For multiple options, "
+"minimum number of options; For quantity questions, minimum quantity (0 = no "
+"minimum, checked only when answered)"
+msgstr ""
+"Για ερωτήσεις κειμένου, ελάχιστος αριθμός χαρακτήρων· για πολλαπλές "
+"επιλογές, ελάχιστος αριθμός επιλογών· για ερωτήσεις ποσότητας, ελάχιστη "
+"ποσότητα (0 = χωρίς ελάχιστο, ελέγχεται μόνο όταν υπάρχει απάντηση)"
 
 msgid ""
 "If enabled, the fixed installments apply only to the ticket price; the "

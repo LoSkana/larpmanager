@@ -147,13 +147,23 @@ def export_exclusives(context: Any) -> Any:
 
 def export_criterions(context: Any) -> Any:
     """Export criterions data for an event."""
-    column_headers = ["number", "name", "operation", "amount", "prerequisites", "requirements", "factions", "order"]
+    column_headers = [
+        "number",
+        "name",
+        "operation",
+        "amount",
+        "prerequisites",
+        "requirements",
+        "factions",
+        "per_unit",
+        "order",
+    ]
     multiple_systems = _add_system_header(context, column_headers)
 
     criterion_queryset = (
         get_event_elements(context["event"].id, CriterionExp, context=context)
         .order_by("order")
-        .select_related("system")
+        .select_related("system", "per_unit")
         .prefetch_related("prerequisites", "requirements", "factions")
     )
     criterion_rows = []
@@ -166,6 +176,7 @@ def export_criterions(context: Any) -> Any:
             ", ".join([prereq.name for prereq in criterion.prerequisites.all()]),
             ", ".join([req.name for req in criterion.requirements.all()]),
             ", ".join([faction.name for faction in criterion.factions.all()]),
+            criterion.per_unit.name if criterion.per_unit else "",
             criterion.order,
         ]
         if multiple_systems:
@@ -204,12 +215,12 @@ def export_deliveries(context: Any) -> Any:
 
 def export_rules(context: Any) -> Any:
     """Export rules data for an event."""
-    column_headers = ["number", "abilities", "field", "operation", "amount", "order"]
+    column_headers = ["number", "abilities", "field", "operation", "amount", "per_unit", "order"]
 
     rule_queryset = (
         get_event_elements(context["event"].id, RuleExp, context=context)
         .order_by("order")
-        .select_related("field")
+        .select_related("field", "per_unit")
         .prefetch_related("abilities")
     )
     rule_rows = [
@@ -219,6 +230,7 @@ def export_rules(context: Any) -> Any:
             rule.field.name if rule.field else "",
             rule.operation,
             rule.amount,
+            rule.per_unit.name if rule.per_unit else "",
             rule.order,
         ]
         for rule in rule_queryset

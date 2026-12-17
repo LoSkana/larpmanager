@@ -23,7 +23,7 @@ import html
 import json
 import re
 from collections import defaultdict
-from decimal import Decimal
+from decimal import Decimal, Overflow, localcontext
 from typing import Any
 
 from django.core.exceptions import ObjectDoesNotExist
@@ -51,6 +51,7 @@ from larpmanager.models.form import (
     WritingOption,
     WritingQuestion,
     WritingQuestionType,
+    parse_quantity,
 )
 from larpmanager.models.writing import (
     Character,
@@ -433,17 +434,58 @@ def _apply_criterion_exp(
     ability_ids = current_character_abilities or set()
     choice_ids = current_character_choices or set()
     faction_ids = _get_character_faction_ids(character)
+    quantities = _get_character_quantities(character, criterions)
 
     for criterion in criterions:
         required_faction_ids = {faction.id for faction in criterion.factions.all()}
         if not check_available_ability_exp(criterion, ability_ids, choice_ids, faction_ids, required_faction_ids):
             continue
 
+        # A per unit criterion applies its operation once for each unit entered in its quantity field
+        amount = criterion.amount
+        if criterion.per_unit_id:
+            units = quantities.get(criterion.per_unit_id, 0)
+            if not units:
+                continue
+            amount = _per_unit_amount(amount, criterion.operation, units)
+
         system_id = criterion.system_id
         current_total = deliveries_by_system.get(system_id, 0)
         op_func = _CRITERION_OPERATIONS.get(criterion.operation)
         if op_func:
-            deliveries_by_system[system_id] = op_func(current_total, criterion.amount)
+            deliveries_by_system[system_id] = op_func(current_total, amount)
+
+
+# Bound of the amount of a per unit rule or criterion, as the units entered by players may be unlimited
+_MAX_PER_UNIT_AMOUNT = Decimal(10**8)
+
+
+def _per_unit_amount(amount: Decimal, operation: str, units: int) -> Decimal:
+    """Return the amount equal to applying the operation once for each unit, bounded in magnitude.
+
+    A multiplicative amount is kept between 1 / bound and bound, an additive one below bound.
+    """
+    amount = Decimal(amount)
+    with localcontext() as context:
+        context.traps[Overflow] = False
+        if operation not in (Operation.MULTIPLICATION, Operation.DIVISION):
+            return max(min(amount * units, _MAX_PER_UNIT_AMOUNT), -_MAX_PER_UNIT_AMOUNT)
+        factor = amount**units
+    if not factor:
+        return factor
+    magnitude = max(min(abs(factor), _MAX_PER_UNIT_AMOUNT), 1 / _MAX_PER_UNIT_AMOUNT)
+    return magnitude.copy_sign(factor)
+
+
+def _get_character_quantities(character: Any, elements: list) -> dict[int, int]:
+    """Return question id -> quantity entered by the character, for the quantity fields used by criterions or rules."""
+    question_ids = {element.per_unit_id for element in elements if element.per_unit_id}
+    if not question_ids:
+        return {}
+    answers = WritingAnswer.objects.filter(
+        element_id=character.id, question_id__in=question_ids, question__deleted__isnull=True
+    )
+    return {question_id: parse_quantity(text) for question_id, text in answers.values_list("question_id", "text")}
 
 
 def _build_deliveries_by_system(
@@ -1007,13 +1049,22 @@ def apply_rules_computed(char: Any, character_ability_ids: set[int] | None = Non
         ),
     }
 
-    # Apply each rule to update the corresponding computed field value
+    # Apply each rule to update the corresponding computed field value; a per unit rule applies its operation
+    # once for each unit entered in its quantity field, and is skipped without units
+    applicable_rules = list(applicable_rules)
+    quantities = _get_character_quantities(char, applicable_rules)
     for rule in applicable_rules:
+        amount = rule.amount
+        if rule.per_unit_id:
+            units = quantities.get(rule.per_unit_id, 0)
+            if not units:
+                continue
+            amount = _per_unit_amount(amount, rule.operation, units)
         field_id = rule.field.id
         computed_field_values[field_id] = operations.get(
             rule.operation,
             lambda current_value, _rule_amount: current_value,
-        )(computed_field_values[field_id], rule.amount)
+        )(computed_field_values[field_id], amount)
 
     # Save computed values as WritingAnswer objects with clean formatting
     for question_id, computed_value in computed_field_values.items():

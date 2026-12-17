@@ -1215,6 +1215,9 @@ msgstr "Kirjoittaminen"
 msgid "Zoom in"
 msgstr "Lähennä"
 
+msgid "options"
+msgstr "vaihtoehtoa"
+
 msgid "1 - OPEN"
 msgstr "1 – AUKI"
 
@@ -2247,6 +2250,9 @@ msgstr "Tokenin nimi"
 msgid "Total paid"
 msgstr "Maksettu yhteissumma"
 
+msgid "Unit price"
+msgstr "Yksikköhinta"
+
 msgid "Usage date"
 msgstr "Käyttöpäivä"
 
@@ -2480,6 +2486,9 @@ msgstr "Osallistuja"
 
 msgid "Past events"
 msgstr "Aikaisemmat tapahtumat"
+
+msgid "Per unit of"
+msgstr "Yksikköä kohden"
 
 msgid "Pickup date"
 msgstr "Noutopäivä"
@@ -3373,6 +3382,9 @@ msgstr "Jäsenyys peruutettu"
 msgid "Membership fee"
 msgstr "Jäsenmaksu"
 
+msgid "Minimum length"
+msgstr "Vähimmäispituus"
+
 msgid "Multiplication"
 msgstr "Kertolasku"
 
@@ -3687,6 +3699,9 @@ msgstr "Jäsenyyspäivä"
 msgid "Membership fees"
 msgstr "Jäsenmaksut"
 
+msgid "Minimum options"
+msgstr "Vaihtoehtojen vähimmäismäärä"
+
 msgid "Multi-line text"
 msgstr "Monirivinen teksti"
 
@@ -3846,6 +3861,10 @@ msgstr "Hahmosi"
 msgid "membership fees"
 msgstr "jäsenmaksut"
 
+#, python-format
+msgid "minimum %(min)s"
+msgstr "vähintään %(min)s"
+
 msgid "printable sheet"
 msgstr "Tulostettava arkki"
 
@@ -3976,11 +3995,17 @@ msgstr "Letter vaaka"
 msgid "Lite Mode active"
 msgstr "Lite-tila aktiivinen"
 
+msgid "Maximum quantity"
+msgstr "Enimmäismäärä"
+
 msgid "Maximum reserves"
 msgstr "Enimmäisvarannot"
 
 msgid "Member approved!"
 msgstr "Jäsen hyväksytty!"
+
+msgid "Minimum quantity"
+msgstr "Vähimmäismäärä"
 
 msgid "Missing question"
 msgstr "Puuttuva kysymys"
@@ -4723,6 +4748,10 @@ msgstr "Organisaatiosi"
 
 msgid "Your date of birth"
 msgstr "Syntymäaikasi"
+
+#, python-format
+msgid "minimum %(number)d"
+msgstr "vähintään %(number)d"
 
 msgid "this is important!"
 msgstr "tämä on tärkeää!"
@@ -6584,6 +6613,10 @@ msgstr "Voit nyt luoda hahmoja"
 msgid "Your last name or family name"
 msgstr "Sukunimesi tai perheen nimi"
 
+#, python-format
+msgid "%(price)s%(currency)s per unit"
+msgstr "%(price)s%(currency)s / yksikkö"
+
 msgid "(Optional) Cost of the ability"
 msgstr "(Valinnainen) Kyvyn kustannukset"
 
@@ -6770,6 +6803,10 @@ msgstr "Valinta käytettävissä, klikkaa lukitaksesi"
 
 msgid "Discover the guilds of the game"
 msgstr "Tutustu pelin kiltoihin"
+
+#, python-format
+msgid "Enter at least %(number)d, or 0"
+msgstr "Syötä vähintään %(number)d tai 0"
 
 msgid "Manage all plots for this event"
 msgstr "Hallinnoi kaikkia tämän tapahtuman juonteja"
@@ -7190,6 +7227,10 @@ msgstr "Tarkista osallistujien henkilötiedot"
 msgid "Search by player or character name"
 msgstr "Hae pelaajan tai hahmon nimellä"
 
+#, python-format
+msgid "Select at least %(number)d options"
+msgstr "Valitse vähintään %(number)d vaihtoehtoa"
+
 msgid "Set the registration external link"
 msgstr "Aseta rekisteröinnin ulkoinen linkki"
 
@@ -7384,6 +7425,10 @@ msgstr "Näytä kaikkien käyttäjien tiedot vakuutusta varten"
 
 msgid "Elements to avoid in the assignment:"
 msgstr "Vältettävät elementit roolijaossa:"
+
+#, python-format
+msgid "Enter at least %(number)d characters"
+msgstr "Syötä vähintään %(number)d merkkiä"
 
 msgid "Error processing payment, contact us"
 msgstr "Virhe maksun käsittelyssä, ota yhteyttä"
@@ -8656,6 +8701,9 @@ msgstr "Saatujen maksujen summa maksuvälineillä"
 msgid "The character field of computed type to update"
 msgstr "Päivitettävä laskennallisen tyypin hahmokenttä"
 
+msgid "The minimum cannot be greater than the maximum"
+msgstr "Minimi ei voi olla suurempi kuin maksimi"
+
 msgid "The user has been assigned the specified role."
 msgstr "Käyttäjälle on annettu määritetty rooli."
 
@@ -8937,6 +8985,9 @@ msgstr "Portaalin etusivulla näkyvä esillä oleva kuva"
 
 msgid "Full event description with all important details"
 msgstr "Täydellinen tapahtumakuvaus kaikkine tärkeine yksityiskohtineen"
+
+msgid "Highest number that can be entered (0 = no limit)"
+msgstr "Suurin luku, jonka voit syöttää (0 = ei rajaa)"
 
 msgid "If selected, the tagline is shown for each event."
 msgstr "Jos valittu, jokaiselle tapahtumalle näytetään iskulause."
@@ -11331,6 +11382,12 @@ msgstr ""
 "hyvityksiä"
 
 msgid ""
+"Minimum number of characters, checked only when answered (0 = no minimum)"
+msgstr ""
+"Merkkien vähimmäismäärä, tarkistetaan vain, jos kysymykseen vastataan (0 = "
+"ei minimiä)"
+
+msgid ""
 "No badges have been created yet. Use the button above to add a new badge."
 msgstr ""
 "Badgeja ei ole vielä luotu. Lisää uusi Badge yllä olevan painikkeen avulla."
@@ -12021,6 +12078,13 @@ msgstr ""
 "tapahtumapaneelissa."
 
 msgid ""
+"Lowest number that can be entered, checked only when answered (0 = no "
+"minimum)"
+msgstr ""
+"Pienin luku, jonka voit syöttää, tarkistetaan vain, jos kysymykseen "
+"vastataan (0 = ei minimiä)"
+
+msgid ""
 "Manage speed-larp scenes, their stations, prompt text, and assigned "
 "characters"
 msgstr ""
@@ -12284,6 +12348,13 @@ msgid ""
 msgstr ""
 "Hallinnoi kysymyksiä, joihin osallistujat vastaavat tapahtuman jälkeen "
 "antaakseen palautetta"
+
+msgid ""
+"Minimum number of options to select, checked only when answered (0 = no "
+"minimum)"
+msgstr ""
+"Valittavien vaihtoehtojen vähimmäismäärä, tarkistetaan vain, jos kysymykseen"
+" vastataan (0 = ei minimiä)"
 
 msgid ""
 "No albums created yet. Add an album to organize and share photos for this "
@@ -12619,6 +12690,13 @@ msgid ""
 msgstr ""
 "Tämä tilauksen peruutuslinkki ei ole enää voimassa. Käytäthän tuoreesta "
 "sähköpostiviestistä löytyvää linkkiä."
+
+msgid ""
+"A negative unit price (discount) requires a maximum quantity, to limit the "
+"discount"
+msgstr ""
+"Negatiivinen yksikköhinta (alennus) vaatii enimmäismäärän, jotta alennusta "
+"voidaan rajoittaa"
 
 msgid ""
 "Acquiring it with its prerequisites would exceed the maximum of an exclusive"
@@ -14389,6 +14467,13 @@ msgstr ""
 "ladatuilla tiedoilla."
 
 msgid ""
+"Optional - Character field of quantity type: the amount is applied once for "
+"each unit entered in it"
+msgstr ""
+"Valinnainen - Määrätyyppinen hahmokenttä: summa lasketaan kerran jokaista "
+"siihen syötettyä yksikköä kohden"
+
+msgid ""
 "The member must have already confirmed their consent to share personal data "
 "with your organization."
 msgstr ""
@@ -14839,6 +14924,13 @@ msgid ""
 msgstr ""
 "Jotta voit varmistaa tulojesi täydellisen hallinnan, tämä alusta ei koskaan "
 "käsittele tai kerää varoja puolestasi."
+
+msgid ""
+"(Optional) Name of a character field of quantity type: the amount counts "
+"once for each unit entered in it"
+msgstr ""
+"(Valinnainen) Määrätyyppisen hahmokentän nimi: summa lasketaan kerran "
+"jokaista siihen syötettyä yksikköä kohden"
 
 msgid ""
 "Adds 'Patron' and 'Reduced' ticket types. Each Patron ticket purchased makes"
@@ -16745,6 +16837,15 @@ msgstr ""
 " CSS:n)."
 
 msgid ""
+"Optional - For quantity questions, price of each unit (0 = no extra cost; a "
+"negative value is a discount for each unit, allowed only with a maximum "
+"quantity)"
+msgstr ""
+"Valinnainen - Määräkysymyksissä yksikköhinta (0 = ei lisäkustannusta; "
+"negatiivinen arvo on alennus jokaisesta yksiköstä, sallittu vain, kun "
+"enimmäismäärä on asetettu)"
+
+msgid ""
 "If set, players send their signup request to the selected event instead of "
 "this one; its organizers choose which events to admit them to when they "
 "approve it."
@@ -16815,6 +16916,15 @@ msgstr ""
 "Mahdollistaa videon/audiosisällön turvallisen suoratoiston "
 "kertakäyttötunnusten avulla. Kutakin tokenia voidaan käyttää vain kerran, ja"
 " sen avulla seurataan, kuka on käyttänyt sisältöä, milloin ja mistä"
+
+msgid ""
+"Optional - For text questions, minimum number of characters; For multiple "
+"options, minimum number of options; For quantity questions, minimum quantity"
+" (0 = no minimum)"
+msgstr ""
+"Valinnainen - Tekstikysymyksissä merkkien vähimmäismäärä; monivalinnoissa "
+"vaihtoehtojen vähimmäismäärä; määräkysymyksissä vähimmäismäärä (0 = ei "
+"minimiä)"
 
 msgid ""
 "If enabled, lets you define reusable tags (e.g. love, rivalry) to apply to "
@@ -16926,6 +17036,15 @@ msgstr ""
 "jäsenyyttä tapahtumasivulta."
 
 msgid ""
+"For quantity questions, price of each unit: the participant pays the "
+"quantity times this price (a negative value is a discount for each unit, "
+"allowed only with a maximum quantity)"
+msgstr ""
+"Määräkysymyksissä yksikköhinta: osallistuja maksaa määrän kerrottuna tällä "
+"hinnalla (negatiivinen arvo on alennus jokaisesta yksiköstä, sallittu vain, "
+"kun enimmäismäärä on asetettu)"
+
+msgid ""
 "Select a file with extension csv. The first column contains the amounts, the"
 " second the receipts. Get this data from the bank or an equivalent entity to"
 " verify the marked entries."
@@ -16951,6 +17070,15 @@ msgstr ""
 "Kun painat jotakin erityisistä viitesymboleista, saat ponnahdusikkunan "
 "avulla hahmon viitenumeron; voit myös valita viitenumeron nähdäksesi hahmon "
 "nimen."
+
+msgid ""
+"For text questions, minimum number of characters; For multiple options, "
+"minimum number of options; For quantity questions, minimum quantity (0 = no "
+"minimum, checked only when answered)"
+msgstr ""
+"Tekstikysymyksissä merkkien vähimmäismäärä; monivalinnoissa vaihtoehtojen "
+"vähimmäismäärä; määräkysymyksissä vähimmäismäärä (0 = ei minimiä, "
+"tarkistetaan vain, jos kysymykseen vastataan)"
 
 msgid ""
 "If enabled, the fixed installments apply only to the ticket price; the "

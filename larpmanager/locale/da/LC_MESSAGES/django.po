@@ -1215,6 +1215,9 @@ msgstr "Skrivning"
 msgid "Zoom in"
 msgstr "Zoom ind"
 
+msgid "options"
+msgstr "muligheder"
+
 msgid "1 - OPEN"
 msgstr "1 – ÅBEN"
 
@@ -2247,6 +2250,9 @@ msgstr "Token-navn"
 msgid "Total paid"
 msgstr "Samlet betalt"
 
+msgid "Unit price"
+msgstr "Enhedspris"
+
 msgid "Usage date"
 msgstr "Anvendelsesdato"
 
@@ -2480,6 +2486,9 @@ msgstr "Deltager"
 
 msgid "Past events"
 msgstr "Tidligere events"
+
+msgid "Per unit of"
+msgstr "Pr. enhed af"
 
 msgid "Pickup date"
 msgstr "Afhentningsdato"
@@ -3373,6 +3382,9 @@ msgstr "Medlem fjernet"
 msgid "Membership fee"
 msgstr "Medlemsgebyr"
 
+msgid "Minimum length"
+msgstr "Minimumslængde"
+
 msgid "Multiplication"
 msgstr "Multiplikation"
 
@@ -3687,6 +3699,9 @@ msgstr "Medlemsdato"
 msgid "Membership fees"
 msgstr "Medlemskontingenter"
 
+msgid "Minimum options"
+msgstr "Minimum antal muligheder"
+
 msgid "Multi-line text"
 msgstr "Tekst på flere linjer"
 
@@ -3846,6 +3861,10 @@ msgstr "Dine karakterer"
 msgid "membership fees"
 msgstr "medlemsgebyrer"
 
+#, python-format
+msgid "minimum %(min)s"
+msgstr "minimum %(min)s"
+
 msgid "printable sheet"
 msgstr "printvenligt ark"
 
@@ -3976,11 +3995,17 @@ msgstr "Letter liggende"
 msgid "Lite Mode active"
 msgstr "Lite-tilstand aktiv"
 
+msgid "Maximum quantity"
+msgstr "Maksimalt antal"
+
 msgid "Maximum reserves"
 msgstr "Maksimalt antal reserver"
 
 msgid "Member approved!"
 msgstr "Medlem godkendt!"
+
+msgid "Minimum quantity"
+msgstr "Minimum antal"
 
 msgid "Missing question"
 msgstr "Manglende spørgsmål"
@@ -4723,6 +4748,10 @@ msgstr "Dine organisationer"
 
 msgid "Your date of birth"
 msgstr "Din fødselsdato"
+
+#, python-format
+msgid "minimum %(number)d"
+msgstr "minimum %(number)d"
 
 msgid "this is important!"
 msgstr "dette er vigtigt!"
@@ -6584,6 +6613,10 @@ msgstr "Du kan nu oprette karakterer"
 msgid "Your last name or family name"
 msgstr "Dit efternavn eller familienavn"
 
+#, python-format
+msgid "%(price)s%(currency)s per unit"
+msgstr "%(price)s%(currency)s pr. enhed"
+
 msgid "(Optional) Cost of the ability"
 msgstr "(Valgfrit) Evnens pris"
 
@@ -6770,6 +6803,10 @@ msgstr "Valg tilgængeligt, klik for at låse"
 
 msgid "Discover the guilds of the game"
 msgstr "Opdag spillets guilds"
+
+#, python-format
+msgid "Enter at least %(number)d, or 0"
+msgstr "Indtast mindst %(number)d, eller 0"
 
 msgid "Manage all plots for this event"
 msgstr "Administrer alle historier for dette event"
@@ -7190,6 +7227,10 @@ msgstr "Gennemse deltagernes personlige data"
 msgid "Search by player or character name"
 msgstr "Søg efter spiller- eller karakternavn"
 
+#, python-format
+msgid "Select at least %(number)d options"
+msgstr "Vælg mindst %(number)d muligheder"
+
 msgid "Set the registration external link"
 msgstr "Angiv det eksterne link til tilmelding"
 
@@ -7384,6 +7425,10 @@ msgstr "Vis alle brugerdata til forsikring"
 
 msgid "Elements to avoid in the assignment:"
 msgstr "Elementer, der skal undgås i tildelingen:"
+
+#, python-format
+msgid "Enter at least %(number)d characters"
+msgstr "Indtast mindst %(number)d tegn"
 
 msgid "Error processing payment, contact us"
 msgstr "Fejl ved behandling af betaling, kontakt os"
@@ -8656,6 +8701,9 @@ msgstr "Summen af modtagne betalinger med betalingsmiddel"
 msgid "The character field of computed type to update"
 msgstr "Karakterfeltet af beregnet type, der skal opdateres"
 
+msgid "The minimum cannot be greater than the maximum"
+msgstr "Minimum kan ikke være større end maksimum"
+
 msgid "The user has been assigned the specified role."
 msgstr "Brugeren er blevet tildelt den angivne rolle."
 
@@ -8937,6 +8985,9 @@ msgstr "Fremhævet billede, der vises på portalens startside"
 
 msgid "Full event description with all important details"
 msgstr "Fuld eventbeskrivelse med alle vigtige detaljer"
+
+msgid "Highest number that can be entered (0 = no limit)"
+msgstr "Højeste tal, der kan indtastes (0 = ingen grænse)"
 
 msgid "If selected, the tagline is shown for each event."
 msgstr "Hvis valgt, vises taglinen for hvert event."
@@ -11227,6 +11278,11 @@ msgstr ""
 "tilmeldingsgebyrer"
 
 msgid ""
+"Minimum number of characters, checked only when answered (0 = no minimum)"
+msgstr ""
+"Minimum antal tegn, kontrolleres kun ved besvarelse (0 = intet minimum)"
+
+msgid ""
 "No badges have been created yet. Use the button above to add a new badge."
 msgstr ""
 "Der er endnu ikke oprettet Badges. Brug knappen ovenfor til at tilføje et "
@@ -11928,6 +11984,13 @@ msgstr ""
 "eventpanelet."
 
 msgid ""
+"Lowest number that can be entered, checked only when answered (0 = no "
+"minimum)"
+msgstr ""
+"Laveste tal, der kan indtastes, kontrolleres kun ved besvarelse (0 = intet "
+"minimum)"
+
+msgid ""
 "Manage speed-larp scenes, their stations, prompt text, and assigned "
 "characters"
 msgstr ""
@@ -12198,6 +12261,13 @@ msgid ""
 msgstr ""
 "Administrer de spørgsmål, deltagerne besvarer efter eventet, for at give "
 "deres feedback"
+
+msgid ""
+"Minimum number of options to select, checked only when answered (0 = no "
+"minimum)"
+msgstr ""
+"Minimum antal muligheder, der skal vælges, kontrolleres kun ved besvarelse "
+"(0 = intet minimum)"
 
 msgid ""
 "No albums created yet. Add an album to organize and share photos for this "
@@ -12537,6 +12607,13 @@ msgid ""
 msgstr ""
 "Dette afmeldingslink er ikke længere gyldigt. Brug venligst linket fra en "
 "nyere e-mail."
+
+msgid ""
+"A negative unit price (discount) requires a maximum quantity, to limit the "
+"discount"
+msgstr ""
+"En negativ enhedspris (rabat) kræver et maksimalt antal for at begrænse "
+"rabatten"
 
 msgid ""
 "Acquiring it with its prerequisites would exceed the maximum of an exclusive"
@@ -14322,6 +14399,13 @@ msgstr ""
 "overskrevet med de uploadede data."
 
 msgid ""
+"Optional - Character field of quantity type: the amount is applied once for "
+"each unit entered in it"
+msgstr ""
+"Valgfrit - Karakterfelt af typen antal: beløbet anvendes én gang for hver "
+"enhed, der indtastes i det"
+
+msgid ""
 "The member must have already confirmed their consent to share personal data "
 "with your organization."
 msgstr ""
@@ -14771,6 +14855,13 @@ msgid ""
 msgstr ""
 "For at sikre fuld kontrol over dine indtægter håndterer eller indsamler "
 "denne platform aldrig midler på dine vegne."
+
+msgid ""
+"(Optional) Name of a character field of quantity type: the amount counts "
+"once for each unit entered in it"
+msgstr ""
+"(Valgfrit) Navn på et karakterfelt af typen antal: beløbet tæller én gang "
+"for hver enhed, der indtastes i det"
 
 msgid ""
 "Adds 'Patron' and 'Reduced' ticket types. Each Patron ticket purchased makes"
@@ -16658,6 +16749,15 @@ msgstr ""
 "seneste begivenhed."
 
 msgid ""
+"Optional - For quantity questions, price of each unit (0 = no extra cost; a "
+"negative value is a discount for each unit, allowed only with a maximum "
+"quantity)"
+msgstr ""
+"Valgfrit - For antalsspørgsmål, prisen pr. enhed (0 = ingen ekstra "
+"omkostning; en negativ værdi er en rabat pr. enhed, kun tilladt med et "
+"maksimalt antal)"
+
+msgid ""
 "If set, players send their signup request to the selected event instead of "
 "this one; its organizers choose which events to admit them to when they "
 "approve it."
@@ -16727,6 +16827,15 @@ msgstr ""
 "Aktiverer sikker streaming af video-/lydindhold via engangsadgangstokens. "
 "Hvert token kan kun bruges én gang og registrerer, hvem der tilgik "
 "indholdet, hvornår og hvorfra"
+
+msgid ""
+"Optional - For text questions, minimum number of characters; For multiple "
+"options, minimum number of options; For quantity questions, minimum quantity"
+" (0 = no minimum)"
+msgstr ""
+"Valgfrit - For tekstspørgsmål, minimum antal tegn; For flere valgmuligheder,"
+" minimum antal muligheder; For antalsspørgsmål, minimum antal (0 = intet "
+"minimum)"
 
 msgid ""
 "If enabled, lets you define reusable tags (e.g. love, rivalry) to apply to "
@@ -16837,6 +16946,15 @@ msgstr ""
 "eventsiden."
 
 msgid ""
+"For quantity questions, price of each unit: the participant pays the "
+"quantity times this price (a negative value is a discount for each unit, "
+"allowed only with a maximum quantity)"
+msgstr ""
+"For antalsspørgsmål, prisen pr. enhed: deltageren betaler antallet gange "
+"denne pris (en negativ værdi er en rabat pr. enhed, kun tilladt med et "
+"maksimalt antal)"
+
+msgid ""
 "Select a file with extension csv. The first column contains the amounts, the"
 " second the receipts. Get this data from the bank or an equivalent entity to"
 " verify the marked entries."
@@ -16862,6 +16980,15 @@ msgstr ""
 "Når du trykker på et af de særlige referencesymboler, hjælper en popup dig "
 "med at finde en karakters referencenummer; du kan også vælge et "
 "referencenummer for at se karakterens navn."
+
+msgid ""
+"For text questions, minimum number of characters; For multiple options, "
+"minimum number of options; For quantity questions, minimum quantity (0 = no "
+"minimum, checked only when answered)"
+msgstr ""
+"For tekstspørgsmål, minimum antal tegn; For flere valgmuligheder, minimum "
+"antal muligheder; For antalsspørgsmål, minimum antal (0 = intet minimum, "
+"kontrolleres kun ved besvarelse)"
 
 msgid ""
 "If enabled, the fixed installments apply only to the ticket price; the "
