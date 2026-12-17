@@ -2047,6 +2047,9 @@ msgstr "Laster inn..."
 msgid "Login page"
 msgstr "Innloggingsside"
 
+msgid "Management"
+msgstr "Administrasjon"
+
 msgid "Matchmaker"
 msgstr "Matchmaker"
 
@@ -2199,6 +2202,9 @@ msgstr "Speed larps"
 
 msgid "Start date"
 msgstr "Startdato"
+
+msgid "Start here"
+msgstr "Start her"
 
 msgid "Statistics"
 msgstr "Statistikk"
@@ -6157,6 +6163,9 @@ msgstr "Vi er lei oss for å se deg dra!"
 msgid "What would you like to do?"
 msgstr "Hva har du lyst til å gjøre?"
 
+msgid "You are about to log in as"
+msgstr "Du er i ferd med å logge inn som"
+
 msgid "You can now create inflows"
 msgstr "Du kan nå opprette innbetalinger"
 
@@ -6576,6 +6585,9 @@ msgstr "Aktiver nye plattformfunksjoner"
 msgid "Already existing relationship!"
 msgstr "Allerede eksisterende forhold!"
 
+msgid "And here's where you manage it"
+msgstr "Og her administrerer du det"
+
 msgid "Character Inventory Pool Types"
 msgstr "Typer av karakterinventar-pool"
 
@@ -6793,6 +6805,9 @@ msgstr "Sett opp stemmekonfigurasjonen"
 
 msgid "Surcharge applied to the ticket"
 msgstr "Tillegg på billetten"
+
+msgid "Thanks for joining LarpManager!"
+msgstr "Takk for at du ble med i LarpManager!"
 
 msgid "The date when this event begins"
 msgstr "Datoen da denne hendelsen begynner"
@@ -7387,6 +7402,9 @@ msgstr "Melding sendt, takk for at du skrev!"
 msgid "No questions have been answered yet."
 msgstr "Det er ikke besvart noen spørsmål ennå."
 
+msgid "Not you? Log in with another account"
+msgstr "Ikke deg? Logg inn med en annen konto"
+
 msgid "Only really important communications"
 msgstr "Kun virkelig viktig kommunikasjon"
 
@@ -7620,6 +7638,9 @@ msgstr "Fyll inn relasjonene til din karakter"
 
 msgid "Font file (TTF) applied to the titles."
 msgstr "Fontfil (TTF) som brukes på titlene."
+
+msgid "Here's your organization's public page"
+msgstr "Her er den offentlige siden til organisasjonen din"
 
 msgid "I confirm that I have made the payment"
 msgstr "Jeg bekrefter at jeg har foretatt betalingen"
@@ -13114,6 +13135,13 @@ msgstr ""
 "hoved-e-postadressen."
 
 msgid ""
+"If this is not your account, do not continue: log in with your own "
+"credentials instead."
+msgstr ""
+"Hvis dette ikke er kontoen din, ikke fortsett: logg inn med din egen "
+"brukerinformasjon i stedet."
+
+msgid ""
 "Lets participants cast votes for the election of the organisation's "
 "Executive Committee"
 msgstr ""
@@ -14524,6 +14552,14 @@ msgid ""
 msgstr ""
 "Administrer tilpassede tekster som brukes i hele organisasjonen, for "
 "eksempel i e-poster og på registreringssider, for hvert språk"
+
+#, python-format
+msgid ""
+"Need help or have ideas? Join our <a href=\"%(discord_url)s\">Discord</a>, "
+"or just reply to this email."
+msgstr ""
+"Trenger du hjelp eller har du ideer? Bli med i vår <a "
+"href=\"%(discord_url)s\">Discord</a>, eller bare svar på denne e-posten."
 
 msgid ""
 "No dietary preferences have been submitted yet. They will appear here once "
@@ -17033,6 +17069,18 @@ msgstr ""
 "lyst tema. <b>Eclipse</b>: helt mørkt tema. <b>Halo</b>: tilpasset "
 "(muliggjør tilpasset CSS, farger og bakgrunn).<b>---</b>: bruker "
 "standardverdier"
+
+#, python-format
+msgid ""
+"watch <a href=\"%(guide_url)s\">Your first event</a>, a short video with the"
+" essential steps to create your first event and open registrations. "
+"Following it, you'll complete the \"Lite Mode\" path and unlock all the "
+"features."
+msgstr ""
+"se <a href=\"%(guide_url)s\">Ditt første arrangement</a>, en kort video med "
+"de viktigste stegene for å opprette ditt første arrangement og åpne "
+"påmeldingene. Når du følger den, fullfører du \"Lite Mode\"-løypa og låser "
+"opp alle funksjonene."
 
 msgid ""
 "The text of the element on the left does NOT refer to the character whose "

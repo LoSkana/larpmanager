@@ -20,6 +20,7 @@ dependencies = [
   "asgiref==3.13.0",
   "babel==2.19.0",
   "beautifulsoup4==4.15.0",
+  "bleach[css]==6.4.0",
   "cryptography==51.0.1",
   "deepl==2.0.1",
   "diff-match-patch==20241021",

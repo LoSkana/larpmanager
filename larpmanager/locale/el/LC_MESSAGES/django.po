@@ -2047,6 +2047,9 @@ msgstr "Φόρτωση..."
 msgid "Login page"
 msgstr "Σελίδα σύνδεσης"
 
+msgid "Management"
+msgstr "Διαχείριση"
+
 msgid "Matchmaker"
 msgstr "Matchmaker"
 
@@ -2199,6 +2202,9 @@ msgstr "SpeedLarps"
 
 msgid "Start date"
 msgstr "Ημερομηνία έναρξης"
+
+msgid "Start here"
+msgstr "Ξεκίνα από εδώ"
 
 msgid "Statistics"
 msgstr "Στατιστικά"
@@ -6157,6 +6163,9 @@ msgstr "Λυπούμαστε που σε βλέπουμε να φεύγεις!"
 msgid "What would you like to do?"
 msgstr "Τι θα ήθελες να κάνεις;"
 
+msgid "You are about to log in as"
+msgstr "Πρόκειται να συνδεθείς ως"
+
 msgid "You can now create inflows"
 msgstr "Τώρα μπορείς να δημιουργήσεις εισροές"
 
@@ -6576,6 +6585,9 @@ msgstr "Ενεργοποίησε νέες λειτουργίες της πλατ
 msgid "Already existing relationship!"
 msgstr "Υπάρχει ήδη σχέση!"
 
+msgid "And here's where you manage it"
+msgstr "Και εδώ θα το διαχειρίζεσαι"
+
 msgid "Character Inventory Pool Types"
 msgstr "Τύποι Pools αποθέματος χαρακτήρων"
 
@@ -6793,6 +6805,9 @@ msgstr "Ρύθμισε τη διαμόρφωση ψηφοφορίας"
 
 msgid "Surcharge applied to the ticket"
 msgstr "Προσαύξηση που εφαρμόζεται στο εισιτήριο"
+
+msgid "Thanks for joining LarpManager!"
+msgstr "Ευχαριστούμε που μπήκες στο LarpManager!"
 
 msgid "The date when this event begins"
 msgstr "Η ημερομηνία έναρξης αυτής της εκδήλωσης"
@@ -7387,6 +7402,9 @@ msgstr "Το μήνυμα στάλθηκε, ευχαριστούμε που μα
 msgid "No questions have been answered yet."
 msgstr "Δεν έχουν απαντηθεί ακόμη ερωτήσεις."
 
+msgid "Not you? Log in with another account"
+msgstr "Δεν είσαι εσύ; Συνδέσου με άλλον λογαριασμό"
+
 msgid "Only really important communications"
 msgstr "Μόνο πραγματικά σημαντικές επικοινωνίες"
 
@@ -7620,6 +7638,9 @@ msgstr "Συμπλήρωσε τις σχέσεις του χαρακτήρα σ�
 
 msgid "Font file (TTF) applied to the titles."
 msgstr "Αρχείο γραμματοσειράς (TTF) που εφαρμόζεται στους τίτλους."
+
+msgid "Here's your organization's public page"
+msgstr "Αυτή είναι η δημόσια σελίδα του οργανισμού σου"
 
 msgid "I confirm that I have made the payment"
 msgstr "Επιβεβαιώνω ότι έκανα την πληρωμή"
@@ -13483,6 +13504,13 @@ msgstr ""
 "συμμετέχοντες στην κύρια διεύθυνση email."
 
 msgid ""
+"If this is not your account, do not continue: log in with your own "
+"credentials instead."
+msgstr ""
+"Αν αυτός δεν είναι ο λογαριασμός σου, μη συνεχίσεις: συνδέσου με τα δικά σου"
+" στοιχεία."
+
+msgid ""
 "Lets participants cast votes for the election of the organisation's "
 "Executive Committee"
 msgstr ""
@@ -14897,6 +14925,14 @@ msgid ""
 msgstr ""
 "Διαχειρίσου τα προσαρμοσμένα κείμενα που χρησιμοποιούνται σε όλο τον "
 "οργανισμό, όπως email και σελίδες εγγραφής, ανά γλώσσα"
+
+#, python-format
+msgid ""
+"Need help or have ideas? Join our <a href=\"%(discord_url)s\">Discord</a>, "
+"or just reply to this email."
+msgstr ""
+"Χρειάζεσαι βοήθεια ή έχεις ιδέες; Μπες στο <a "
+"href=\"%(discord_url)s\">Discord</a> μας ή απλώς απάντησε σε αυτό το email."
 
 msgid ""
 "No dietary preferences have been submitted yet. They will appear here once "
@@ -17468,6 +17504,18 @@ msgstr ""
 "πλήρως φωτεινό θέμα. <b>Eclipse</b>: πλήρως σκούρο θέμα. <b>Halo</b>: "
 "προσαρμοσμένο (ενεργοποιεί προσαρμοσμένο CSS, χρώματα και φόντο).<b>---</b>:"
 " θα χρησιμοποιηθούν οι προεπιλεγμένες τιμές. "
+
+#, python-format
+msgid ""
+"watch <a href=\"%(guide_url)s\">Your first event</a>, a short video with the"
+" essential steps to create your first event and open registrations. "
+"Following it, you'll complete the \"Lite Mode\" path and unlock all the "
+"features."
+msgstr ""
+"δες το <a href=\"%(guide_url)s\">Η πρώτη σου εκδήλωση</a>, ένα σύντομο "
+"βίντεο με τα βασικά βήματα για να δημιουργήσεις την πρώτη σου εκδήλωση και "
+"να ανοίξεις τις εγγραφές. Ακολουθώντας το, θα ολοκληρώσεις τη διαδρομή "
+"\"Lite Mode\" και θα ξεκλειδώσεις όλες τις λειτουργίες."
 
 msgid ""
 "The text of the element on the left does NOT refer to the character whose "

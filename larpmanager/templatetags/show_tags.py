@@ -27,6 +27,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from allauth.utils import get_request_param
+from bleach.css_sanitizer import CSSSanitizer
 from django import template
 from django.contrib.auth import REDIRECT_FIELD_NAME
 from django.core.files.storage import default_storage
@@ -705,7 +706,7 @@ _ALLOWED_HTML_TAGS = {
 }
 
 _ALLOWED_HTML_ATTRS: dict[str, set[str]] = {
-    "*": {"class", "id"},
+    "*": {"class", "id", "style"},
     "a": {"href", "title", "target"},
     "img": {"src", "alt", "width", "height"},
     "td": {"colspan", "rowspan"},
@@ -713,6 +714,94 @@ _ALLOWED_HTML_ATTRS: dict[str, set[str]] = {
 }
 
 _DANGEROUS_CSS_PATTERN = re.compile(r"javascript:|expression\s*\(|url\s*\(", re.IGNORECASE)
+
+# Visual and box-model properties only: positioning (position, top, z-index, ...)
+# is excluded so custom texts cannot overlay or spoof other parts of the page.
+_ALLOWED_CSS_PROPERTIES = frozenset(
+    {
+        "align-items",
+        "align-self",
+        "background",
+        "background-color",
+        "border",
+        "border-bottom",
+        "border-collapse",
+        "border-color",
+        "border-left",
+        "border-radius",
+        "border-right",
+        "border-spacing",
+        "border-style",
+        "border-top",
+        "border-width",
+        "box-shadow",
+        "box-sizing",
+        "clear",
+        "color",
+        "column-gap",
+        "display",
+        "flex",
+        "flex-basis",
+        "flex-direction",
+        "flex-grow",
+        "flex-shrink",
+        "flex-wrap",
+        "float",
+        "font",
+        "font-family",
+        "font-size",
+        "font-style",
+        "font-variant",
+        "font-weight",
+        "gap",
+        "grid-column",
+        "grid-row",
+        "grid-template-columns",
+        "grid-template-rows",
+        "height",
+        "justify-content",
+        "letter-spacing",
+        "line-height",
+        "list-style-type",
+        "margin",
+        "margin-bottom",
+        "margin-left",
+        "margin-right",
+        "margin-top",
+        "max-height",
+        "max-width",
+        "min-height",
+        "min-width",
+        "opacity",
+        "overflow",
+        "padding",
+        "padding-bottom",
+        "padding-left",
+        "padding-right",
+        "padding-top",
+        "row-gap",
+        "text-align",
+        "text-decoration",
+        "text-indent",
+        "text-shadow",
+        "text-transform",
+        "vertical-align",
+        "white-space",
+        "width",
+        "word-break",
+    }
+)
+
+_CSS_SANITIZER = CSSSanitizer(allowed_css_properties=_ALLOWED_CSS_PROPERTIES, allowed_svg_properties=frozenset())
+
+
+def _sanitize_style(value: str) -> str:
+    """Keep only allowed CSS declarations; drop the whole style if any value loads or runs code."""
+    cleaned = _CSS_SANITIZER.sanitize_css(value)
+    if _DANGEROUS_CSS_PATTERN.search(cleaned):
+        return ""
+    return cleaned
+
 
 _SAFE_URL_SCHEMES = {"http", "https", "mailto", "tel"}
 
@@ -746,12 +835,13 @@ class _HtmlSanitizer(HTMLParser):
         allowed = _ALLOWED_HTML_ATTRS.get("*", set()) | _ALLOWED_HTML_ATTRS.get(tag, set())
         safe_attrs = []
         has_target = False
-        for attr, val in attrs:
-            if attr not in allowed or val is None:
+        for attr, raw_val in attrs:
+            if attr not in allowed or raw_val is None:
                 continue
-            if attr in ("href", "src") and not _is_safe_url(val):
+            if attr in ("href", "src") and not _is_safe_url(raw_val):
                 continue
-            if attr == "style" and _DANGEROUS_CSS_PATTERN.search(val):
+            val = _sanitize_style(raw_val) if attr == "style" else raw_val
+            if not val and attr == "style":
                 continue
             if tag == "a" and attr == "target":
                 has_target = True

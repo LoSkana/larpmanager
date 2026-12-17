@@ -126,7 +126,7 @@
                                 data-dir="-1">
                             {% include "larpmanager/landing/icon.html" with name="chevron-left" %}
                         </button>
-                        <div class="classic-strip" id="screenStrip" data-autoscroll>
+                        <div class="classic-strip" id="screenStrip">
                             {% for el in screenshots %}
                                 <div class="classic-photo wide">
                                     <button type="button"
@@ -209,6 +209,18 @@
                     </div>
                 </section>
             {% endif %}
+            {% if faqs %}
+                <!-- FAQ -->
+                <h2 class="starter">{{ texts.faqs_title|default:"How does this work" }}</h2>
+                <section class="classic-box classic-faq">
+                    {% for el in faqs %}
+                        <div class="classic-faq-item">
+                            <h3>{{ el.question }}</h3>
+                            <div class="classic-faq-answer">{{ el.answer|safe }}</div>
+                        </div>
+                    {% endfor %}
+                </section>
+            {% endif %}
             {% if reviews %}
                 <!-- Reviews -->
                 <h2 class="starter">{{ texts.quotes_title|default:"What organizers say" }}</h2>
@@ -260,18 +272,6 @@
                     <div class="hero-cta">
                         <a href="{% url 'blogs' %}" class="classic-button alt">All posts</a>
                     </div>
-                </section>
-            {% endif %}
-            {% if faqs %}
-                <!-- FAQ -->
-                <h2 class="starter">Frequently asked questions</h2>
-                <section class="classic-box classic-faq">
-                    {% for el in faqs %}
-                        <details class="classic-faq-item">
-                            <summary>{{ el.question }}</summary>
-                            <div class="classic-faq-answer">{{ el.answer|safe }}</div>
-                        </details>
-                    {% endfor %}
                 </section>
             {% endif %}
             <!-- CTA -->

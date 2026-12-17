@@ -20,6 +20,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import random
 import re
 import unicodedata
@@ -53,7 +54,7 @@ from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
-from django.utils.html import strip_tags
+from django.utils.html import escape, strip_tags
 from django.utils.text import Truncator
 from django.utils.translation import gettext_lazy as _, override
 from django.views.decorators.cache import cache_page
@@ -104,7 +105,9 @@ from larpmanager.models.registration import Registration, TicketTier
 from larpmanager.models.utils import my_uuid_short, safe_image_url
 from larpmanager.utils.auth.admin import check_lm_admin
 from larpmanager.utils.auth.permission import has_association_permission, has_event_permission
+from larpmanager.utils.auth.sso import safe_local_url
 from larpmanager.utils.core.base import get_context, get_event_context
+from larpmanager.utils.core.client_ip import get_client_ip
 from larpmanager.utils.core.common import ensure_timezone_aware
 from larpmanager.utils.core.exceptions import UserPermissionError
 from larpmanager.utils.larpmanager.chat import (
@@ -131,7 +134,6 @@ from larpmanager.utils.larpmanager.tasks import (
     release_suppressed_emails,
     send_mail_exec,
 )
-from larpmanager.utils.publication.api import get_client_ip
 from larpmanager.utils.services.association import _reset_all_association
 from larpmanager.utils.services.demo import clone_association, schedule_demo_cleanup
 from larpmanager.utils.users.accessibility import accessibility_from_post, save_accessibility
@@ -140,6 +142,8 @@ from larpmanager.views.user.member import get_user_backend
 
 if TYPE_CHECKING:
     from uuid import UUID
+
+logger = logging.getLogger(__name__)
 
 # Refuse oversized SNS bodies before parsing them
 MAX_SNS_PAYLOAD_SIZE = 256 * 1024
@@ -194,8 +198,8 @@ def ludomanager(template_context: Any, http_request: Any) -> Any:
 def contact(request: HttpRequest) -> Any:
     """Handle contact form submissions and display contact page.
 
-    Processes contact form data and sends emails to administrators when valid
-    submissions are received.
+    Processes contact form data and sends emails to administrators. Submissions
+    rejected by the form checks are logged and forwarded too, flagged as rejected.
 
     Args:
         request: Django HTTP request object
@@ -210,11 +214,14 @@ def contact(request: HttpRequest) -> Any:
         form = LarpManagerContact(request.POST, request=request)
         if form.is_valid():
             ct = form.cleaned_data["email"]
+            logger.info("Contact submission from %s: %s", ct, form.cleaned_data["content"])
             for _name, email in conf_settings.ADMINS:
                 subj = "LarpManager contact - " + ct
                 body = form.cleaned_data["content"]
                 my_send_mail(subj, body, email)
                 done = True
+        else:
+            _forward_rejected_contact(request, form)
     else:
         form = LarpManagerContact(request=request)
 
@@ -223,6 +230,22 @@ def contact(request: HttpRequest) -> Any:
 
     set_seo_texts(context, "contact")
     return render(request, "larpmanager/landing/contact.html", context)
+
+
+def _forward_rejected_contact(request: HttpRequest, form: LarpManagerContact) -> None:
+    """Log a contact submission rejected by the form checks and forward it to the administrators."""
+    sender = " ".join(str(request.POST.get("email", "")).split())[:200]
+    content = str(request.POST.get("content", ""))[:3000]
+    if not content.strip():
+        return
+
+    errors = {field: [str(error) for error in field_errors] for field, field_errors in form.errors.items()}
+    logger.warning("Contact submission rejected from %s (%s): %s", sender, errors, content)
+
+    errors_html = "".join(f"<li>{escape(field)}: {escape(' '.join(msgs))}</li>" for field, msgs in errors.items())
+    body = f"<p>Rejected by form checks:</p><ul>{errors_html}</ul><hr />{escape(content)}"
+    for _name, email in conf_settings.ADMINS:
+        my_send_mail("LarpManager contact (rejected) - " + sender, body, email)
 
 
 def go_redirect(
@@ -362,6 +385,20 @@ def redr(request: HttpRequest, path: Any) -> Any:
     return choose_run(request, path, list(event_ids), hint_slug=hint_slug)
 
 
+def _feature_activation_next(path: str | None) -> str | None:
+    """Return the local URL to land on after activating a feature, or None if missing or off-site."""
+    path = (path or "").strip("/")
+    if not path:
+        return None
+    return safe_local_url(f"/{path}/")
+
+
+def _render_feature_activation(request: HttpRequest, context: dict, feature: Feature) -> HttpResponse:
+    """Render the confirmation page that activates the feature by posting to the current URL."""
+    context.update({"feature": feature, "permission": True, "activate_url": request.path})
+    return render(request, "exception/feature.html", context)
+
+
 def activate_feature_association(
     request: HttpRequest,
     feature_slug: str,
@@ -399,6 +436,10 @@ def activate_feature_association(
     if not has_association_permission(request, context, "exe_features"):
         raise UserPermissionError
 
+    # Ask for confirmation: the feature is activated only on POST
+    if request.method != "POST":
+        return _render_feature_activation(request, context, feature)
+
     # Get the association from request context and activate the feature
     association = get_object_or_404(Association, pk=context["association_id"])
     association.features.add(feature)
@@ -408,8 +449,9 @@ def activate_feature_association(
     messages.success(request, _("Feature activated:") + feature.name)
 
     # Redirect to specified path or feature's default view
-    if path:
-        return redirect("/" + path)
+    next_url = _feature_activation_next(path)
+    if next_url:
+        return redirect(next_url)
 
     # Use the first associated permission's slug as the default view
     first_permission = feature.association_permissions.first()
@@ -460,6 +502,10 @@ def activate_feature_event(
     if not has_event_permission(request, context, context["event"].slug, "orga_features"):
         raise UserPermissionError
 
+    # Ask for confirmation: the feature is activated only on POST
+    if request.method != "POST":
+        return _render_feature_activation(request, context, feature)
+
     # Add the feature to the event's feature set and persist changes
     context["event"].features.add(feature)
     context["event"].save()
@@ -468,8 +514,9 @@ def activate_feature_event(
     messages.success(request, _("Feature activated:") + feature.name)
 
     # Redirect to custom path if provided, otherwise use feature's default view
-    if path:
-        return redirect("/" + path)
+    next_url = _feature_activation_next(path)
+    if next_url:
+        return redirect(next_url)
 
     # Get the first event permission's slug as the default view name
     first_permission = feature.event_permissions.first()

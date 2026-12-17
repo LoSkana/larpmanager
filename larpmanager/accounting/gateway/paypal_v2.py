@@ -286,11 +286,10 @@ def _paypal_v2_receive_capture(context: dict, invoice: PaymentInvoice, capture: 
     paypal_fee = capture.get("seller_receivable_breakdown", {}).get("paypal_fee", {}).get("value")
     return bool(
         invoice_received_money(
-            invoice.cod,
+            invoice,
             Decimal(amount["value"]),
             Decimal(paypal_fee) if paypal_fee else None,
             capture["id"],
-            expected_amount=invoice.mc_gross,
             payment_method="paypal_v2",
         )
     )

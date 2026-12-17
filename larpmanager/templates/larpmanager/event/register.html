@@ -53,7 +53,7 @@
                     {% endif %}
                 </p>
             {% endif %}
-            {% if custom_text %}{{ custom_text | safe }}{% endif %}
+            {% if custom_text %}{{ custom_text | sanitize_html }}{% endif %}
             <form id="register_form"
                   action="{{ request.path }}"
                   method="post"

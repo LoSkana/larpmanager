@@ -20,6 +20,7 @@
 from __future__ import annotations
 
 import re
+import uuid
 from pathlib import Path
 from typing import Any
 
@@ -40,7 +41,9 @@ def generate_payment_receipt(accounting_item: Any) -> tuple[str, str]:
     receipt template and writes the PDF to disk.
 
     Returns a tuple of (absolute filesystem path, user-facing attachment filename).
-    The on-disk filename uses the internal cod; the attachment name uses a human-readable format.
+    The on-disk filename is the item id plus a random uuid, so it cannot be guessed and
+    items of different types sharing an id never overwrite each other; the attachment
+    name uses a human-readable format.
     """
     year = timezone.localtime(accounting_item.created).year
     receipt_number_key = f"receipt_last_number_{year}"
@@ -83,7 +86,7 @@ def generate_payment_receipt(accounting_item: Any) -> tuple[str, str]:
 
     receipts_dir = Path(conf_settings.MEDIA_ROOT) / "receipts" / str(association_id)
     receipts_dir.mkdir(mode=0o770, parents=True, exist_ok=True)
-    file_path = str(receipts_dir / f"{accounting_item.id}.pdf")
+    file_path = str(receipts_dir / f"{accounting_item.id}_{uuid.uuid4().hex}.pdf")
 
     xhtml_pdf(pdf_context, "pdf/receipt.html", file_path)
 
