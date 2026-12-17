@@ -10118,6 +10118,12 @@ msgstr ""
 msgid "Casting management for:"
 msgstr ""
 
+msgid "Filters"
+msgstr ""
+
+msgid "customized"
+msgstr ""
+
 msgid "Participants:"
 msgstr ""
 

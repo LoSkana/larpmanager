@@ -974,6 +974,9 @@ msgstr "Fazione"
 msgid "Feature"
 msgstr "Funzionalità"
 
+msgid "Filters"
+msgstr "Filtri"
+
 msgid "Gallery"
 msgstr "Galleria"
 
@@ -2282,6 +2285,9 @@ msgstr "clicca qui"
 
 msgid "collection"
 msgstr "colletta"
+
+msgid "customized"
+msgstr "personalizzato"
 
 msgid "membership"
 msgstr "tesseramento"

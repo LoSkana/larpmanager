@@ -974,6 +974,9 @@ msgstr "Παράταξη"
 msgid "Feature"
 msgstr "Λειτουργία"
 
+msgid "Filters"
+msgstr "Φίλτρα"
+
 msgid "Gallery"
 msgstr "Γκαλερί"
 
@@ -2282,6 +2285,9 @@ msgstr "πάτησε εδώ"
 
 msgid "collection"
 msgstr "έρανος"
+
+msgid "customized"
+msgstr "προσαρμοσμένο"
 
 msgid "membership"
 msgstr "ιδιότητα μέλους"
