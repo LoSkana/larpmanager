@@ -36,7 +36,7 @@ from django.utils import timezone
 from larpmanager.cache.config import save_single_config
 from larpmanager.models.access import EventPermission, EventRole, PermissionModule
 from larpmanager.models.accounting import DiscountType
-from larpmanager.models.association import Association
+from larpmanager.models.association import DEFAULT_TIMEZONE, Association
 from larpmanager.models.base import Feature
 from larpmanager.models.event import DevelopStatus, Event, Run
 from larpmanager.models.member import Member, NotificationQueue
@@ -47,6 +47,17 @@ from larpmanager.models.registration import Registration
 @pytest.mark.django_db
 class BaseTestCase(TestCase):
     """Base test case with common test object accessors"""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        """Compute dates in the organizations' timezone, the one requests are served in.
+
+        Otherwise "today" differs between the test and the request around midnight.
+        Set per class, so subclasses overriding setUp without super() still get it.
+        """
+        super().setUpClass()
+        timezone.activate(DEFAULT_TIMEZONE)
+        cls.addClassCleanup(timezone.deactivate)
 
     def get_association(self) -> Any:
         """Get the first association from test fixtures, or create one"""
@@ -182,9 +193,7 @@ class BaseTestCase(TestCase):
         """Create a new run with defaults"""
         if event is None:
             event = self.get_event()
-        from datetime import date
-
-        defaults = {"event": event, "number": 1, "start": date.today(), "end": date.today()}
+        defaults = {"event": event, "number": 1, "start": timezone.localdate(), "end": timezone.localdate()}
         defaults.update(kwargs)
         return Run.objects.create(**defaults)
 

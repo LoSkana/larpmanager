@@ -20,7 +20,7 @@
 
 """Tests for registration creation, modification, and automatic value updates"""
 
-from datetime import date, timedelta
+from datetime import timedelta
 from decimal import Decimal
 from typing import Any
 from unittest.mock import patch
@@ -385,7 +385,7 @@ class TestRegistrationAutomaticUpdates(BaseTestCase):
 
         member = self.get_member()
         run = self.get_run()
-        run.start = date.today() + timedelta(days=60)
+        run.start = timezone.localdate() + timedelta(days=60)
         run.save()
 
         ticket = self.ticket(event=run.event, price=Decimal("100.00"))
@@ -407,12 +407,12 @@ class TestRegistrationAutomaticUpdates(BaseTestCase):
         member = self.get_member()
         run = self.get_run()
         self.ensure_run_active(run)
-        run.start = date.today() + timedelta(days=30)
+        run.start = timezone.localdate() + timedelta(days=30)
         run.save()
 
         # Create surcharge for dates before today
         surcharge = RegistrationSurcharge.objects.create(
-            event=run.event, amount=Decimal("15.00"), date=date.today() - timedelta(days=10), number=1
+            event=run.event, amount=Decimal("15.00"), date=timezone.localdate() - timedelta(days=10), number=1
         )
 
         ticket = self.ticket(event=run.event, price=Decimal("100.00"))
@@ -535,7 +535,7 @@ class TestRegistrationAutomaticUpdates(BaseTestCase):
 
         member = self.get_member()
         run = self.get_run()
-        run.start = date.today() + timedelta(days=90)
+        run.start = timezone.localdate() + timedelta(days=90)
         run.save()
 
         ticket = self.ticket(event=run.event, price=Decimal("200.00"))

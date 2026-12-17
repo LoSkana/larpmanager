@@ -66,7 +66,7 @@ class TestExeBalance(BaseTestCase):
             exp=ExpenseChoices.choices[0][0],
             balance=balance,
             descr="test",
-            payment_date=timezone.now().date(),
+            payment_date=timezone.localdate(),
         )
 
     def test_outflow_without_balance_goes_to_unspecified(self) -> None:
