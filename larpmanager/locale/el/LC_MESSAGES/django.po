@@ -2115,6 +2115,9 @@ msgstr "Δεν υπάρχουν αποτελέσματα"
 msgid "Non active"
 msgstr "Μη ενεργό"
 
+msgid "Not chosen"
+msgstr "Δεν επιλέχθηκαν"
+
 msgid "Organizers"
 msgstr "Διοργανωτές"
 
@@ -2982,6 +2985,9 @@ msgstr "Προθεσμία σε ημέρες"
 
 msgid "Deadline date"
 msgstr "Ημερομηνία προθεσμίας"
+
+msgid "Didn't choose"
+msgstr "Δεν επέλεξαν"
 
 msgid "Document type"
 msgstr "Τύπος εγγράφου"
@@ -4789,9 +4795,6 @@ msgstr "Το περιεχόμενο δεν είναι διαθέσιμο"
 
 msgid "Discounts available"
 msgstr "Διαθέσιμες εκπτώσεις"
-
-msgid "Elements NOT chosen"
-msgstr "Στοιχεία που ΔΕΝ επιλέχθηκαν"
 
 msgid "Email notifications"
 msgstr "Ειδοποιήσεις email"
@@ -8142,9 +8145,6 @@ msgstr "Λήφθηκε πληρωμή συνδρομής μέλους - %(year)s
 msgid "Name as will appear on the receipt header."
 msgstr "Όνομα όπως θα εμφανίζεται στην κεφαλίδα της απόδειξης."
 
-msgid "Participants that DID NOT send preferences"
-msgstr "Συμμετέχοντες που ΔΕΝ έστειλαν προτιμήσεις"
-
 msgid "Preview reset. Using organization version."
 msgstr ""
 "Η προεπισκόπηση επαναφέρθηκε. Χρησιμοποιείται η έκδοση του οργανισμού."
@@ -8821,6 +8821,9 @@ msgstr "Πρέπει να πληρώσεις %(amount)s%(currency)s άμεσα"
 msgid "Your preferences have been saved in the system:"
 msgstr "Οι προτιμήσεις σου αποθηκεύτηκαν στο σύστημα:"
 
+msgid "participants who did not send their preferences"
+msgstr "συμμετέχοντες που δεν έστειλαν τις προτιμήσεις τους"
+
 msgid "Access the pages to manage each different aspect"
 msgstr "Πρόσβαση στις σελίδες για τη διαχείριση κάθε διαφορετικής πτυχής"
 
@@ -8899,6 +8902,9 @@ msgstr "Έχεις ήδη ολοκληρώσει αυτή την ενότητα 
 
 msgid "You have already paid this year's membership fee"
 msgstr "Έχεις ήδη πληρώσει τη φετινή συνδρομή μέλους"
+
+msgid "elements no participant put in their preferences"
+msgstr "στοιχεία που κανένας συμμετέχων δεν έβαλε στις προτιμήσεις του"
 
 msgid "use a subtle pattern or texture for best results"
 msgstr "χρησιμοποίησε ένα διακριτικό μοτίβο ή υφή για καλύτερα αποτελέσματα"

@@ -143,23 +143,24 @@ if (!String.prototype.format) {
 function load_grid() {
     // Display characters that weren't selected by any player
     if (not_chosen.length > 0) {
-        $('#not_chosen').append(trads['ne']);
-        for (var ix = 0; ix < not_chosen.length; ix++) {
-            $('#not_chosen').append(' / ' + esc_html(choices[not_chosen[ix]]));
-        }
+        var $not_chosen = $('#not_chosen');
+        $not_chosen.find('.casting-list-count').text(not_chosen.length);
+        var names = not_chosen.map(function(el) { return esc_html(choices[el]); });
+        $not_chosen.find('.casting-list-items').html(names.join(' / '));
+        $not_chosen.removeClass('hide');
     }
 
     // Display players who didn't submit preferences and their contact emails
     if (didnt_choose.length > 0) {
-        $('#didnt_choose').append(trads['ge']);
-        for (var ix = 0; ix < didnt_choose.length; ix++) {
-            $('#didnt_choose').append(' - ' + esc_html(players[didnt_choose[ix]]['name']) + edit_pref_icon(didnt_choose[ix]));
-        }
-        $('#didnt_choose').append(' - ' + trads['le'] + ': ');
-        for (var ix = 0; ix < didnt_choose.length; ix++) {
-            if (ix > 0) $('#didnt_choose').append(', ');
-            $('#didnt_choose').append(esc_html(players[didnt_choose[ix]]['email']));
-        }
+        var $didnt_choose = $('#didnt_choose');
+        $didnt_choose.find('.casting-list-count').text(didnt_choose.length);
+        var players_html = didnt_choose.map(function(el) {
+            return esc_html(players[el]['name']) + edit_pref_icon(el);
+        });
+        $didnt_choose.find('.casting-list-items').html(players_html.join(' - '));
+        var emails = didnt_choose.map(function(el) { return esc_html(players[el]['email']); });
+        $didnt_choose.find('.casting-list-emails').html(emails.join(', '));
+        $didnt_choose.removeClass('hide');
     }
 
     // Calculate sorting order for players

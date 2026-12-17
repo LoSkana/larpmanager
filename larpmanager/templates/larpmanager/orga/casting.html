@@ -30,8 +30,23 @@
               enctype="multipart/form-data">
             <div class="casting">
                 <p>{{ result }}</p>
-                <p id="not_chosen"></p>
-                <p id="didnt_choose"></p>
+                <details id="not_chosen" class="casting-list hide">
+                    <summary>
+                        <i class="fa-solid fa-user-slash"></i> {% trans "Not chosen" %}: <span class="casting-list-count"></span>
+                        <span class="helptext">({% trans "elements no participant put in their preferences" %})</span>
+                    </summary>
+                    <p class="casting-list-items"></p>
+                </details>
+                <details id="didnt_choose" class="casting-list hide">
+                    <summary>
+                        <i class="fa-solid fa-envelope-open-text"></i> {% trans "Didn't choose" %}: <span class="casting-list-count"></span>
+                        <span class="helptext">({% trans "participants who did not send their preferences" %})</span>
+                    </summary>
+                    <p class="casting-list-items"></p>
+                    <p>
+                        {% trans "Email list" %}: <span class="casting-list-emails"></span>
+                    </p>
+                </details>
                 {% csrf_token %}
                 <details class="casting-filters"
                          {% if form.has_custom_filters or not casting_feasible %}open{% endif %}>
@@ -165,9 +180,6 @@ window['trads'] = {
     'g': '{% filter escapejs %}{% trans "Player" %}{% endfilter %}',
     'p': '{% filter escapejs %}{% trans "Priority" %}{% endfilter %}',
     'e': '{% filter escapejs %}{% trans "Avoid" %}{% endfilter %}',
-    'ne': '{% filter escapejs %}{% trans "Elements NOT chosen" %}{% endfilter %}',
-    'ge': '{% filter escapejs %}{% trans "Participants that DID NOT send preferences" %}{% endfilter %}',
-    'le': '{% filter escapejs %}{% trans "Email list" %}{% endfilter %}',
     'na': '{% filter escapejs %}{% trans "Characters left unassigned by the algorithm" %}{% endfilter %}',
     'op': '{% filter escapejs %}{% trans "Assigned outside expressed preferences" %}{% endfilter %}',
     'ep': '{% filter escapejs %}{% trans "Edit preferences" %}{% endfilter %}',

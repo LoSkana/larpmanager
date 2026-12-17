@@ -2115,6 +2115,9 @@ msgstr "Inga resultat"
 msgid "Non active"
 msgstr "Inaktiv"
 
+msgid "Not chosen"
+msgstr "Inte valda"
+
 msgid "Organizers"
 msgstr "Arrangörer"
 
@@ -2982,6 +2985,9 @@ msgstr "Tidsfrist (dagar)"
 
 msgid "Deadline date"
 msgstr "Slutdatum"
+
+msgid "Didn't choose"
+msgstr "Har inte valt"
 
 msgid "Document type"
 msgstr "Typ av dokument"
@@ -4789,9 +4795,6 @@ msgstr "Innehållet är inte tillgängligt"
 
 msgid "Discounts available"
 msgstr "Tillgängliga rabatter"
-
-msgid "Elements NOT chosen"
-msgstr "Objekt som INTE valts"
 
 msgid "Email notifications"
 msgstr "E-postnotiser"
@@ -8141,9 +8144,6 @@ msgstr "Medlemsavgiften har mottagits – %(year)s"
 msgid "Name as will appear on the receipt header."
 msgstr "Namn som visas i kvittohuvudet."
 
-msgid "Participants that DID NOT send preferences"
-msgstr "Deltagare som INTE skickade preferenser"
-
 msgid "Preview reset. Using organization version."
 msgstr "Förhandsgranskning återställd. Använder organisationsversionen."
 
@@ -8814,6 +8814,9 @@ msgstr "Du måste omedelbart betala %(amount)s%(currency)s"
 msgid "Your preferences have been saved in the system:"
 msgstr "Dina preferenser har sparats i systemet:"
 
+msgid "participants who did not send their preferences"
+msgstr "deltagare som inte har skickat sina preferenser"
+
 msgid "Access the pages to manage each different aspect"
 msgstr "Gå till sidorna för att hantera de olika delarna"
 
@@ -8891,6 +8894,9 @@ msgstr "Du har redan genomfört den här workshopmodulen."
 
 msgid "You have already paid this year's membership fee"
 msgstr "Du har redan betalat årets medlemsavgift"
+
+msgid "elements no participant put in their preferences"
+msgstr "element som ingen deltagare har lagt till i sina preferenser"
 
 msgid "use a subtle pattern or texture for best results"
 msgstr "använd ett subtilt mönster eller textur för bästa resultat"
