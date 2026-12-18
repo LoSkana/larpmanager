@@ -8699,9 +8699,6 @@ msgstr "Vereist bedrag van de volgende betalingstermijn"
 msgid "An ability cannot be a prerequisite of itself."
 msgstr "Een vaardigheid kan geen voorwaarde voor zichzelf zijn."
 
-msgid "Apply this operation to the selected elements?"
-msgstr "Deze bewerking toepassen op de geselecteerde elementen?"
-
 msgid "Are you sure you want to approve this element?"
 msgstr "Weet je zeker dat je dit element wilt goedkeuren?"
 
@@ -9401,6 +9398,10 @@ msgstr "Het unieke subdomein van je organisatie in het platform"
 
 msgid " here the conditions of disenrollment for this event."
 msgstr " Hier de voorwaarden om je af te melden voor dit evenement."
+
+#, python-format
+msgid "Apply this operation to %(number)s selected elements?"
+msgstr "Deze bewerking toepassen op %(number)s geselecteerde elementen?"
 
 msgid "As a final step, we ask you to complete your profile."
 msgstr "Als laatste stap vragen we je om je profiel in te vullen."

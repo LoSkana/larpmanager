@@ -8694,9 +8694,6 @@ msgstr "Výše další požadované splátky"
 msgid "An ability cannot be a prerequisite of itself."
 msgstr "Schopnost nemůže být předpokladem sama sebe."
 
-msgid "Apply this operation to the selected elements?"
-msgstr "Použít tuto operaci na vybrané prvky?"
-
 msgid "Are you sure you want to approve this element?"
 msgstr "Opravdu chceš tento prvek schválit?"
 
@@ -9386,6 +9383,10 @@ msgstr "Jedinečná subdoména tvé organizace v platformě"
 
 msgid " here the conditions of disenrollment for this event."
 msgstr " zde jsou uvedeny podmínky pro odhlášení z této akce."
+
+#, python-format
+msgid "Apply this operation to %(number)s selected elements?"
+msgstr "Chceš použít tuto operaci na %(number)s vybraných prvků?"
 
 msgid "As a final step, we ask you to complete your profile."
 msgstr "V posledním kroku tě požádáme o vyplnění tvého profilu."

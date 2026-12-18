@@ -8701,9 +8701,6 @@ msgstr "Ποσό της επόμενης απαιτούμενης δόσης π�
 msgid "An ability cannot be a prerequisite of itself."
 msgstr "Μια ικανότητα δεν μπορεί να είναι προαπαιτούμενο του εαυτού της."
 
-msgid "Apply this operation to the selected elements?"
-msgstr "Να εφαρμοστεί αυτή η ενέργεια στα επιλεγμένα στοιχεία;"
-
 msgid "Are you sure you want to approve this element?"
 msgstr "Είσαι σίγουρος ότι θέλεις να εγκρίνεις αυτό το στοιχείο;"
 
@@ -9424,6 +9421,10 @@ msgstr "Ο μοναδικός υποτομέας του οργανισμού σ�
 
 msgid " here the conditions of disenrollment for this event."
 msgstr " εδώ τους όρους διαγραφής για αυτή την εκδήλωση."
+
+#, python-format
+msgid "Apply this operation to %(number)s selected elements?"
+msgstr "Να εφαρμοστεί αυτή η λειτουργία σε %(number)s επιλεγμένα στοιχεία;"
 
 msgid "As a final step, we ask you to complete your profile."
 msgstr "Ως τελευταίο βήμα, συμπλήρωσε το προφίλ σου."

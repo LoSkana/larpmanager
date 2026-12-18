@@ -8699,9 +8699,6 @@ msgstr "Importo della prossima rata richiesta"
 msgid "An ability cannot be a prerequisite of itself."
 msgstr "Un'abilità non può essere un prerequisito di per sé."
 
-msgid "Apply this operation to the selected elements?"
-msgstr "Applicare questa operazione agli elementi selezionati?"
-
 msgid "Are you sure you want to approve this element?"
 msgstr "Sei sicuro di voler approvare questo elemento?"
 
@@ -9409,6 +9406,10 @@ msgstr "Il sottodominio unico della tua organizzazione nella piattaforma"
 
 msgid " here the conditions of disenrollment for this event."
 msgstr " qui le condizioni di disiscrizione per questo evento."
+
+#, python-format
+msgid "Apply this operation to %(number)s selected elements?"
+msgstr "Applicare questa operazione a %(number)s elementi selezionati?"
 
 msgid "As a final step, we ask you to complete your profile."
 msgstr "Come ultimo passaggio ti chiediamo di completare il tuo profilo."

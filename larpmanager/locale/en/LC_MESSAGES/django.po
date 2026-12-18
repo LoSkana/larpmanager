@@ -7202,10 +7202,17 @@ msgstr ""
 msgid "Select at least one row first"
 msgstr ""
 
-msgid "Apply this operation to the selected elements?"
+#, python-format
+msgid "Apply this operation to %(number)s selected elements?"
 msgstr ""
 
 msgid "Select the table rows and choose the operation to apply"
+msgstr ""
+
+msgid "Select all"
+msgstr ""
+
+msgid "Deselect all"
 msgstr ""
 
 msgid "Execute"
@@ -10655,12 +10662,6 @@ msgstr ""
 msgid ""
 "Only the selected elements will be copied: elements with the same name are "
 "overwritten, all the others are kept."
-msgstr ""
-
-msgid "Select all"
-msgstr ""
-
-msgid "Deselect all"
 msgstr ""
 
 msgid "View all deadlines that must be met for this event"

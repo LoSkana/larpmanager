@@ -8696,9 +8696,6 @@ msgstr "Wymagana kwota kolejnej raty płatności"
 msgid "An ability cannot be a prerequisite of itself."
 msgstr "Umiejętność nie może być warunkiem wstępnym samej siebie."
 
-msgid "Apply this operation to the selected elements?"
-msgstr "Zastosować tę operację do zaznaczonych elementów?"
-
 msgid "Are you sure you want to approve this element?"
 msgstr "Jesteś pewien, że chcesz zatwierdzić ten element?"
 
@@ -9395,6 +9392,10 @@ msgstr "Unikalna subdomena organizacji na platformie"
 
 msgid " here the conditions of disenrollment for this event."
 msgstr " tutaj warunki wyrejestrowania dla tego zdarzenia."
+
+#, python-format
+msgid "Apply this operation to %(number)s selected elements?"
+msgstr "Zastosować tę operację do %(number)s zaznaczonych elementów?"
 
 msgid "As a final step, we ask you to complete your profile."
 msgstr "W ostatnim kroku prosimy cię o uzupełnienie swojego profilu."
