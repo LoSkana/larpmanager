@@ -562,6 +562,8 @@ class DiscountType(models.TextChoices):
     FRIEND = "f", _("Friend")
     INFLUENCER = "I", _("Influencer")
     GIFT = "g", _("Gift")
+    EASYVEREIN_MEMBER = "m", _("Association member")
+    EASYVEREIN_DEPARTMENT = "d", _("Department member")
 
 
 class Discount(UuidMixin, OrderMixin, BaseModel):
@@ -678,6 +680,11 @@ class AccountingItemDiscount(AccountingItem):
     registration = models.ForeignKey(Registration, on_delete=models.CASCADE, related_name="discount_items")
 
     disc = models.ForeignKey(Discount, on_delete=models.CASCADE, related_name="accounting_items")
+
+    @property
+    def deducted(self) -> Decimal:
+        """Return the amount deducted from the registration fee."""
+        return self.disc.value
 
     class Meta:
         constraints: ClassVar[list] = [

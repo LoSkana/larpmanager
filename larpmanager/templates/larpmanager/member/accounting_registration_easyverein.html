@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% load i18n show_tags %}
+{% block title %}
+    {% trans "Payment" %} - {{ registration.run }}
+{% endblock title %}
+{% block content %}
+    <div class="user_resize platform form_container">
+        {% if easyverein_invoice.pending %}
+            <p id="easyverein_invoice_pending">
+                <i>{% trans "Your invoice is being issued, this page updates by itself in a few seconds." %}</i>
+            </p>
+            <p>
+                {% trans "The total registration fee is:" %} <b>{{ easyverein_invoice.total|format_decimal }}{{ currency_symbol }}</b>
+            </p>
+        {% else %}
+            {% for document in easyverein_invoice.documents %}
+                <h3 class="easyverein_document" id="easyverein_invoice_{{ document.id }}">
+                    {% if document.refund %}
+                        {% trans "Credit note" %}
+                    {% else %}
+                        {% trans "Invoice" %}
+                    {% endif %}
+                    {{ document.number }}
+                </h3>
+                <table class="mob no_csv easyverein_invoice_items">
+                    <tr>
+                        <th>{% trans "Item" %}</th>
+                        <th>{% trans "Quantity" %}</th>
+                        <th>{% trans "Price" %}</th>
+                        <th>{% trans "Total" %}</th>
+                    </tr>
+                    {% for item in document.items %}
+                        <tr>
+                            <td>{{ item.title }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>{{ item.price|format_decimal }}{{ currency_symbol }}</td>
+                            <td>{{ item.total|format_decimal }}{{ currency_symbol }}</td>
+                        </tr>
+                    {% endfor %}
+                    <tr>
+                        <th colspan="3">
+                            {% if document.refund %}
+                                {% trans "Credit note total" %}
+                            {% else %}
+                                {% trans "Invoice total" %}
+                            {% endif %}
+                        </th>
+                        <th>{{ document.total|format_decimal }}{{ currency_symbol }}</th>
+                    </tr>
+                </table>
+                <p>
+                    <a href="{% url 'event_payments_registration_invoice' event_slug=registration.run.get_slug registration_uuid=registration.uuid %}?doc={{ document.id }}"
+                       class="button easyverein_invoice_pdf">{% trans "Download PDF" %}</a>
+                </p>
+            {% endfor %}
+            {% if easyverein_invoice.documents|length > 1 %}
+                <p id="easyverein_invoice_total">
+                    {% trans "Registration fee" %}: <b>{{ easyverein_invoice.total|format_decimal }}{{ currency_symbol }}</b>
+                </p>
+            {% endif %}
+        {% endif %}
+        {% if registration.tot_payed %}
+            <p>
+                {% trans "So far you have paid a total of:" %} <b>{{ registration.tot_payed|format_decimal }}{{ currency_symbol }}</b>
+            </p>
+        {% endif %}
+        <p>
+            {% trans "Amount to pay" %}: <b>{{ easyverein_invoice.open|format_decimal }}{{ currency_symbol }}</b>
+        </p>
+        {% if easyverein_invoice.payment_info %}
+            <hr />
+            <div id="easyverein_payment_info">{{ easyverein_invoice.payment_info }}</div>
+        {% endif %}
+        <p class="helptext">{% trans "Payments are reconciled by the association and shown here within a day." %}</p>
+    </div>
+{% endblock content %}
+{% block js %}
+    {% if easyverein_invoice.pending %}
+        <script nonce="{{ csp_nonce }}">
+// Reload every 5 seconds until the invoice is issued, for about a minute
+(function () {
+    const url = new URL(window.location.href);
+    const attempt = parseInt(url.searchParams.get('invoice_wait') || '0', 10);
+    if (attempt >= 12) {
+        $('#easyverein_invoice_pending i').text('{% filter escapejs %}{% trans "Issuing the invoice takes longer than usual: please reload this page later." %}{% endfilter %}');
+        return;
+    }
+    setTimeout(function () {
+        url.searchParams.set('invoice_wait', attempt + 1);
+        window.location.replace(url.toString());
+    }, 5000);
+})();
+        </script>
+    {% endif %}
+{% endblock js %}

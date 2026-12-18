@@ -323,7 +323,24 @@ class OrgaConfigForm(ConfigForm):
             )
             if error:
                 self.add_error("signup_requests_owner", error)
+        self._clean_easyverein_project(cleaned_data)
         return cleaned_data
+
+    def _clean_easyverein_project(self, cleaned_data: dict) -> None:
+        """Check that the EasyVerein booking project exists; an unreachable EasyVerein does not block saving."""
+        short = str(cleaned_data.get("easyverein_project") or "").strip()
+        if not short or short == str(self.initial.get("easyverein_project") or "").strip():
+            return
+        # Imported here: the EasyVerein services import the PDF utilities, which import the forms
+        from larpmanager.utils.services.easyverein import EasyvereinClient, EasyvereinError  # noqa: PLC0415
+        from larpmanager.utils.services.easyverein_invoice import find_booking_project_id  # noqa: PLC0415
+
+        try:
+            project_id = find_booking_project_id(EasyvereinClient(self.instance.association_id), short)
+        except EasyvereinError:
+            return
+        if not project_id:
+            self.add_error("easyverein_project", _("No EasyVerein project has this short name"))
 
     def save(self, commit: bool = True) -> Event:  # noqa: FBT001, FBT002
         """Save configs to their target, and the ones owned by each campaign event to the event itself."""
@@ -393,6 +410,8 @@ class OrgaConfigForm(ConfigForm):
 
         # 5. Miscellanea
         self.set_config_accounting()
+
+        self.set_config_easyverein()
 
         # 6. Email and communications
         self.set_config_email()
@@ -1246,6 +1265,22 @@ class OrgaConfigForm(ConfigForm):
                 "A measure of how much to favor participants who completed full payment earlier (0=default disabled, 1=normal, 10=strong).",
             )
             self.add_configs("casting_pay_priority", ConfigType.INT, label, help_text)
+
+    def set_config_easyverein(self) -> None:
+        """Configure the EasyVerein booking project of the payments of the event."""
+        if "easyverein" not in self.params["features"]:
+            return
+
+        self.set_section("easyverein", _("EasyVerein"))
+        self.add_configs(
+            "easyverein_project",
+            ConfigType.CHAR,
+            _("Booking project"),
+            _(
+                "Short name of the EasyVerein project: the payments of the registrations, also the bookings "
+                "without amount of cancellations, are assigned to it in EasyVerein, unless they already have one"
+            ),
+        )
 
     def set_config_accounting(self) -> None:
         """Configure event-specific accounting settings.
