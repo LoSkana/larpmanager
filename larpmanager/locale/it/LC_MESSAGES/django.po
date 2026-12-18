@@ -18085,3 +18085,18 @@ msgstr "Eventi del calendario pubblico"
 #: larpmanager/views/user/accounting.py
 msgid "To receive the invoice, please fill in your personal profile."
 msgstr "Per ricevere la fattura, compila il tuo profilo personale."
+
+msgid "Booking project"
+msgstr "Progetto contabile"
+
+msgid ""
+"Short name of the EasyVerein project: the payments of the registrations, also"
+" the bookings without amount of cancellations, are assigned to it in "
+"EasyVerein, unless they already have one"
+msgstr ""
+"Sigla del progetto EasyVerein: i pagamenti delle iscrizioni, anche le "
+"registrazioni senza importo degli annullamenti, vi vengono assegnati in "
+"EasyVerein, se non ne hanno già uno"
+
+msgid "No EasyVerein project has this short name"
+msgstr "Nessun progetto EasyVerein ha questa sigla"

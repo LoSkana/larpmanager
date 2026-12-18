@@ -74,6 +74,7 @@ CONFIG_DEFAULTS: dict[str, Any] = {
     "easyverein_join_date": "",
     "easyverein_invoices": False,
     "easyverein_payment_info": "",
+    "easyverein_project": "",
     "easyverein_sphere": "",
     "easyverein_member_groups": "",
     "easyverein_member_id": "",

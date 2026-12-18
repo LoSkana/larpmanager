@@ -18052,3 +18052,18 @@ msgstr ""
 
 msgid "Public calendar events"
 msgstr "Eventos del calendario público"
+
+msgid "Booking project"
+msgstr "Proyecto contable"
+
+msgid ""
+"Short name of the EasyVerein project: the payments of the registrations, also"
+" the bookings without amount of cancellations, are assigned to it in "
+"EasyVerein, unless they already have one"
+msgstr ""
+"Abreviatura del proyecto de EasyVerein: los pagos de las inscripciones, "
+"también los asientos sin importe de las cancelaciones, se asignan a él en "
+"EasyVerein, si aún no tienen uno"
+
+msgid "No EasyVerein project has this short name"
+msgstr "Ningún proyecto de EasyVerein tiene esta abreviatura"

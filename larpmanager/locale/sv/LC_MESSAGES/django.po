@@ -17758,3 +17758,18 @@ msgstr ""
 
 msgid "Public calendar events"
 msgstr "Evenemang i den offentliga kalendern"
+
+msgid "Booking project"
+msgstr "Bokföringsprojekt"
+
+msgid ""
+"Short name of the EasyVerein project: the payments of the registrations, also"
+" the bookings without amount of cancellations, are assigned to it in "
+"EasyVerein, unless they already have one"
+msgstr ""
+"Förkortning för EasyVerein-projektet: betalningarna för anmälningarna, även "
+"bokningarna utan belopp vid avbokningar, tilldelas det i EasyVerein, om de "
+"inte redan har ett"
+
+msgid "No EasyVerein project has this short name"
+msgstr "Inget EasyVerein-projekt har denna förkortning"
