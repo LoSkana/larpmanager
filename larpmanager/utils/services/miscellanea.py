@@ -167,7 +167,7 @@ def upload_albums_el(alb: models.Model, name: str, main: models.Model, o_path: s
         parent_album = parent_album.parent
     parent_directories.reverse()
 
-    # Media on S3: store the extracted file in the bucket, below the organization
+    # Remote storage: save the extracted file below the organization
     if s3_enabled():
         source_path = Path(o_path, name)
         relative_path = Path("albums", run_cache["slug"], str(run_cache["number"]))

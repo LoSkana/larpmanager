@@ -21,7 +21,9 @@
 """Tests for the uploaded media stored on S3 (LM_S3_BUCKET)."""
 
 import io
+import os
 import tempfile
+from datetime import timedelta
 from io import StringIO
 from pathlib import Path
 from unittest import mock
@@ -31,18 +33,30 @@ from django.core.management.base import CommandError
 from django.http import Http404
 from django.test import RequestFactory, override_settings
 
+from larpmanager.forms.utils import css_delimeter
 from larpmanager.models.event import Event
 from larpmanager.models.member import Member
-from larpmanager.models.utils import UploadToPathAndRename
+from larpmanager.models.utils import (
+    REPLACED_MEDIA_FILES_ATTR,
+    UploadToPathAndRename,
+    delete_old_media_backups,
+    delete_replaced_media_files,
+)
 from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.utils.io.media import (
     SHARED_PREFIX,
+    cached_local_media,
+    copy_stored_file,
+    delete_old_cached_media,
+    delete_old_stored_backups,
+    is_backup_name,
     media_name,
     organization_path,
     resolve_association_slug,
     s3_enabled,
 )
 from larpmanager.utils.io.s3_storage import MediaS3Storage
+from larpmanager.utils.io.upload.images import rotate_stored_image
 from larpmanager.views.media import media_file
 
 
@@ -103,17 +117,107 @@ class TestUploadPath(BaseTestCase):
         self.assertTrue(UploadToPathAndRename("member/")(member, "me.png").startswith(f"{SHARED_PREFIX}/member/"))
 
     @override_settings(LM_S3_BUCKET="bucket")
-    def test_previous_file_moved_to_organization_backup(self) -> None:
-        """On S3 the replaced file is moved below "<organization>/bkp/" through the storage."""
+    def test_previous_file_copied_to_organization_backup(self) -> None:
+        """On S3 the replaced file is copied below "<organization>/bkp/" and queued for deletion."""
         member = self.get_member()
-        Member.objects.filter(pk=member.pk).update(profile=f"{SHARED_PREFIX}/member/old.jpg")
+        old_name = f"{SHARED_PREFIX}/member/old.jpg"
+        Member.objects.filter(pk=member.pk).update(profile=old_name)
         upload_to = Member._meta.get_field("profile").upload_to
-        with mock.patch("larpmanager.models.utils.move_stored_file") as move:
+        with mock.patch("larpmanager.models.utils.copy_stored_file", return_value="bkp") as copy:
             upload_to(member, "new.jpg")
-        move.assert_called_once()
-        old_name, bkp_name = move.call_args.args
-        self.assertEqual(old_name, f"{SHARED_PREFIX}/member/old.jpg")
+        copy.assert_called_once()
+        copied_name, bkp_name = copy.call_args.args
+        self.assertEqual(copied_name, old_name)
         self.assertTrue(bkp_name.startswith(f"{SHARED_PREFIX}/bkp/member/{member.pk}_"))
+        self.assertEqual(member.__dict__[REPLACED_MEDIA_FILES_ATTR], [old_name])
+
+    def test_replaced_stored_file_deleted_after_commit(self) -> None:
+        """Queued storage names are deleted from the storage only once the transaction commits."""
+        member = self.get_member()
+        member.__dict__[REPLACED_MEDIA_FILES_ATTR] = ["_shared/member/old.jpg"]
+        with mock.patch("larpmanager.models.utils.default_storage") as storage:
+            with self.captureOnCommitCallbacks(execute=False) as callbacks:
+                delete_replaced_media_files(member)
+            storage.delete.assert_not_called()
+            for callback in callbacks:
+                callback()
+        storage.delete.assert_called_once_with("_shared/member/old.jpg")
+
+    @override_settings(LM_S3_BUCKET="bucket")
+    def test_file_shared_with_other_instance_kept(self) -> None:
+        """A file still referenced by another instance (e.g. a copied event) is neither copied nor deleted."""
+        member = self.get_member()
+        other = self.create_member(user=self.create_user(username="other", email="other@example.com"))
+        shared_name = f"{SHARED_PREFIX}/member/shared.jpg"
+        Member.objects.filter(pk__in=[member.pk, other.pk]).update(profile=shared_name)
+        upload_to = Member._meta.get_field("profile").upload_to
+        with mock.patch("larpmanager.models.utils.copy_stored_file") as copy:
+            upload_to(member, "new.jpg")
+        copy.assert_not_called()
+        self.assertNotIn(REPLACED_MEDIA_FILES_ATTR, member.__dict__)
+
+    @override_settings(LM_S3_BUCKET="bucket")
+    def test_s3_copy_made_by_bucket(self) -> None:
+        """On S3 the backup is copied server-side, with the object parameters of the storage."""
+        storage = mock.Mock()
+        storage.bucket.name = "bucket"
+        storage.get_object_parameters.return_value = {"ServerSideEncryption": "AES256"}
+        with mock.patch("larpmanager.utils.io.media.default_storage", storage):
+            self.assertEqual(copy_stored_file("org/a.jpg", "org/bkp/1_a.jpg"), "org/bkp/1_a.jpg")
+        storage.bucket.Object.assert_called_once_with("org/bkp/1_a.jpg")
+        storage.bucket.Object.return_value.copy_from.assert_called_once_with(
+            CopySource={"Bucket": "bucket", "Key": "org/a.jpg"}, ServerSideEncryption="AES256"
+        )
+        storage.open.assert_not_called()
+
+    @override_settings(LM_S3_BUCKET="bucket")
+    def test_s3_copy_of_missing_file(self) -> None:
+        """A missing source file gives None."""
+        from botocore.exceptions import ClientError  # noqa: PLC0415
+
+        storage = mock.Mock()
+        storage.get_object_parameters.return_value = {}
+        storage.bucket.Object.return_value.copy_from.side_effect = ClientError(
+            {"Error": {"Code": "NoSuchKey"}}, "CopyObject"
+        )
+        with mock.patch("larpmanager.utils.io.media.default_storage", storage):
+            self.assertIsNone(copy_stored_file("org/a.jpg", "org/bkp/1_a.jpg"))
+
+    @override_settings(LM_S3_BUCKET="bucket")
+    def test_old_stored_backups_deleted_in_batch(self) -> None:
+        """Only old backups below the top-level folders are deleted, in one request."""
+        from django.utils import timezone  # noqa: PLC0415
+
+        now = timezone.now()
+        old = mock.Mock(key="org/bkp/member/1_old.jpg", last_modified=now - timedelta(days=2))
+        recent = mock.Mock(key="org/bkp/member/1_new.jpg", last_modified=now)
+        storage = mock.Mock()
+        storage.bucket.name = "bucket"
+        storage.bucket.meta.client.get_paginator.return_value.paginate.return_value = [
+            {"CommonPrefixes": [{"Prefix": "org/"}, {"Prefix": "_shared/"}]}
+        ]
+        storage.bucket.objects.filter.side_effect = lambda Prefix: [old, recent] if Prefix == "org/bkp/" else []  # noqa: N803
+        with mock.patch("larpmanager.utils.io.media.default_storage", storage):
+            self.assertEqual(delete_old_stored_backups(now - timedelta(days=1)), 1)
+        storage.bucket.delete_objects.assert_called_once_with(
+            Delete={"Objects": [{"Key": "org/bkp/member/1_old.jpg"}], "Quiet": True}
+        )
+
+    def test_remote_error_keeps_local_cleanup(self) -> None:
+        """An error of the remote storage does not stop the cleanup of local backups."""
+        from botocore.exceptions import BotoCoreError  # noqa: PLC0415
+
+        with (
+            tempfile.TemporaryDirectory() as root,
+            override_settings(MEDIA_ROOT=str(Path(root) / "media"), MEDIA_BKP_ROOT=str(Path(root) / "bkp")),
+            mock.patch("larpmanager.models.utils.delete_old_stored_backups", side_effect=BotoCoreError()),
+        ):
+            old_file = Path(root) / "bkp" / "member" / "1_old.jpg"
+            old_file.parent.mkdir(parents=True)
+            old_file.write_bytes(b"jpg")
+            os.utime(old_file, (0, 0))
+            self.assertEqual(delete_old_media_backups(), 1)
+            self.assertFalse((Path(root) / "bkp" / "member").exists())
 
 
 class TestMediaS3Storage(BaseTestCase):
@@ -141,6 +245,17 @@ class TestMediaView(BaseTestCase):
             response = media_file(self.request, "checkin_qr/a.png")
             self.assertEqual(response.status_code, 200)
             self.assertEqual(b"".join(response.streaming_content), b"png")
+            self.assertEqual(response["X-Content-Type-Options"], "nosniff")
+            self.assertTrue(response["Content-Security-Policy"].startswith("sandbox"))
+            self.assertTrue(response["Content-Disposition"].startswith("inline"))
+            response.file_to_stream.close()
+
+    def test_local_file_not_inline_is_attachment(self) -> None:
+        """Local files the browser must not render are served as attachment."""
+        with tempfile.TemporaryDirectory() as root, override_settings(MEDIA_ROOT=root):
+            (Path(root) / "a.html").write_bytes(b"<script></script>")
+            response = media_file(self.request, "a.html")
+            self.assertTrue(response["Content-Disposition"].startswith("attachment"))
             response.file_to_stream.close()
 
     def test_s3_file_redirects_to_presigned_url(self) -> None:
@@ -156,7 +271,21 @@ class TestMediaView(BaseTestCase):
         self.assertEqual(response.status_code, 302)
         self.assertEqual(response["Location"], "https://bucket.s3.amazonaws.com/org/a.jpg?sig=1")
         self.assertIn("max-age=300", response["Cache-Control"])
-        storage.presigned_url.assert_called_once_with("org/a.jpg")
+        storage.presigned_url.assert_called_once_with("org/a.jpg", parameters=None)
+
+    def test_s3_file_not_inline_is_downloaded(self) -> None:
+        """Files the browser must not render (e.g. html, svg) are redirected as attachment."""
+        storage = mock.Mock()
+        storage.presigned_url.return_value = "https://bucket.s3.amazonaws.com/org/a.svg?sig=1"
+        with (
+            tempfile.TemporaryDirectory() as root,
+            override_settings(MEDIA_ROOT=root),
+            mock.patch("larpmanager.views.media.default_storage", storage),
+        ):
+            media_file(self.request, "org/a.svg")
+        storage.presigned_url.assert_called_once_with(
+            "org/a.svg", parameters={"ResponseContentDisposition": "attachment"}
+        )
 
     def test_stylesheet_served_from_own_origin(self) -> None:
         """Stylesheets on S3 are streamed by the site, the CSP allows them only from 'self'."""
@@ -191,11 +320,67 @@ class TestMediaView(BaseTestCase):
         with tempfile.TemporaryDirectory() as root, override_settings(MEDIA_ROOT=root), self.assertRaises(Http404):
             media_file(self.request, "org/a.jpg")
 
+    @override_settings(LM_S3_BUCKET="bucket")
     def test_traversal_and_cache_rejected(self) -> None:
-        """Parent references and the local S3 cache are never served."""
-        for name in ("../secret", "org/../../x", ".s3cache/org/a.jpg"):
+        """Parent references, the local S3 cache and the backups of replaced files are never served."""
+        for name in ("../secret", "org/../../x", ".s3cache/org/a.jpg", "org/bkp/member/1_x.jpg"):
             with self.assertRaises(Http404):
                 media_file(self.request, name)
+
+    @override_settings(LM_S3_BUCKET="bucket")
+    def test_organization_named_like_backup_dir_served(self) -> None:
+        """Only the second segment marks a backup: an organization slug equal to it is served."""
+        self.assertTrue(is_backup_name("org/bkp/a.jpg"))
+        self.assertFalse(is_backup_name("bkp/member/a.jpg"))
+        storage = mock.Mock()
+        storage.presigned_url.return_value = "https://bucket.s3.amazonaws.com/bkp/a.jpg?sig=1"
+        with (
+            tempfile.TemporaryDirectory() as root,
+            override_settings(MEDIA_ROOT=root),
+            mock.patch("larpmanager.views.media.default_storage", storage),
+        ):
+            response = media_file(self.request, "bkp/member/a.jpg")
+        self.assertEqual(response.status_code, 302)
+
+
+class TestLocalCopies(BaseTestCase):
+    """Local copies of remote files used by PDF generation and image rotation."""
+
+    @override_settings(LM_S3_BUCKET="bucket")
+    def test_backup_never_cached(self) -> None:
+        """The PDF generation cannot pull the backups of replaced files."""
+        with (
+            tempfile.TemporaryDirectory() as root,
+            override_settings(MEDIA_ROOT=root),
+            mock.patch("larpmanager.utils.io.media.default_storage") as storage,
+        ):
+            self.assertIsNone(cached_local_media("org/bkp/member/1_x.jpg"))
+        storage.open.assert_not_called()
+
+    def test_old_cached_copies_deleted(self) -> None:
+        """Copies older than the threshold are deleted, recent ones kept."""
+        from django.utils import timezone  # noqa: PLC0415
+
+        with tempfile.TemporaryDirectory() as root, override_settings(MEDIA_ROOT=root):
+            cache_dir = Path(root) / ".s3cache" / "org"
+            cache_dir.mkdir(parents=True)
+            (cache_dir / "a.jpg").write_bytes(b"jpg")
+            self.assertEqual(delete_old_cached_media(timezone.now() - timedelta(days=1)), 0)
+            self.assertEqual(delete_old_cached_media(timezone.now() + timedelta(days=1)), 1)
+            self.assertFalse((cache_dir / "a.jpg").exists())
+
+    def test_rotate_local_file_without_folder(self) -> None:
+        """A local image is rotated into a new file next to it, also when it has no folder."""
+        from PIL import Image  # noqa: PLC0415
+
+        with tempfile.TemporaryDirectory() as root, override_settings(MEDIA_ROOT=root):
+            image = Image.new("RGB", (2, 2))
+            image.putpixel((1, 0), (255, 0, 0))
+            image.save(Path(root) / "a.png")
+            new_name = rotate_stored_image("a.png", 1, 7)
+            self.assertTrue(new_name.startswith("7_"))
+            with Image.open(Path(root) / new_name) as rotated:
+                self.assertEqual(rotated.getpixel((0, 0)), (255, 0, 0))
 
 
 class TestMediaToS3Command(BaseTestCase):
@@ -268,7 +453,8 @@ class TestSkinCssStaysLocal:
         from larpmanager.utils.io.media import skin_css_storage  # noqa: PLC0415
 
         with tempfile.TemporaryDirectory() as root, override_settings(MEDIA_ROOT=root, MEDIA_URL="/media/"):
-            name = skin_css_storage.save("css/org_abc.css", ContentFile("a{}/*@#§*/b{}".encode()))
+            css = f"a{{}}{css_delimeter}b{{}}"
+            name = skin_css_storage.save("css/org_abc.css", ContentFile(css.encode()))
             assert name == "css/org_abc.css"
-            assert (Path(root) / "css" / "org_abc.css").read_text(encoding="utf-8") == "a{}/*@#§*/b{}"
+            assert (Path(root) / "css" / "org_abc.css").read_text(encoding="utf-8") == css
             assert skin_css_url("org", "abc") == "/media/css/org_abc.css"

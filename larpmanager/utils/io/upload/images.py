@@ -184,5 +184,5 @@ def rotate_stored_image(name: str, rotation_angle: int, owner_pk: int) -> str:
         out.save(buffer, format=image_format)
 
     ext = name.rsplit(".", 1)[-1]
-    new_name = f"{Path(name).parent}/{owner_pk}_{uuid4().hex}.{ext}"
+    new_name = str(Path(name).parent / f"{owner_pk}_{uuid4().hex}.{ext}")
     return default_storage.save(new_name, ContentFile(buffer.getvalue()))

@@ -41,6 +41,6 @@ class MediaS3Storage(S3Storage):
         """Return the stable media URL of the file."""
         return f"{conf_settings.MEDIA_URL}{filepath_to_uri(clean_name(name).lstrip('/'))}"
 
-    def presigned_url(self, name: str, expire: int | None = None) -> str:
-        """Return a presigned GET URL of the file, valid for expire seconds."""
-        return super().url(name, expire=expire or conf_settings.LM_S3_URL_EXPIRE)
+    def presigned_url(self, name: str, expire: int | None = None, parameters: dict | None = None) -> str:
+        """Return a presigned GET URL of the file, valid for expire seconds, with extra request parameters."""
+        return super().url(name, parameters=parameters, expire=expire or conf_settings.LM_S3_URL_EXPIRE)

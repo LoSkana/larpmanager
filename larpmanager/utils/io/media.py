@@ -17,11 +17,10 @@
 # commercial@larpmanager.com
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
-"""Helpers for uploaded media files, stored locally or on S3 (LM_S3_BUCKET).
+"""Helpers for uploaded media files, stored in the local media root or in a remote storage.
 
-On S3 every file is stored below the slug of its organization ("<slug>/<path>");
-files not belonging to an organization (e.g. member profiles) go below "_shared/".
-Without S3 the paths stay as they always were.
+In the remote storage (LM_S3_BUCKET) every file is stored below the slug of its organization
+("<slug>/<path>"), files belonging to no organization (e.g. member profiles) below "_shared/".
 """
 
 from __future__ import annotations
@@ -32,22 +31,32 @@ import tempfile
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from django.apps import apps
+from botocore.exceptions import ClientError
 from django.conf import settings as conf_settings
+from django.core.exceptions import ObjectDoesNotExist
 from django.core.files import File
 from django.core.files.storage import FileSystemStorage, default_storage
 
+from larpmanager.cache.basic import get_association_basic_cache, get_event_basic_cache, get_run_basic_cache
+
 if TYPE_CHECKING:
     from collections.abc import Iterator
+    from datetime import datetime
 
 SHARED_PREFIX = "_shared"
 
-# Generated skin stylesheets always stay in the local media root (also with S3 storage):
-# they are small, rewritten on every appearance change and served from the site's own origin.
+# Generated skin stylesheets always stay in the local media root: they are small,
+# rewritten on every appearance change and served from the site's own origin.
 skin_css_storage = FileSystemStorage()
 
-# Local copies of S3 files needed by code working on paths (PDF generation)
+# Local copies of stored files needed by code working on paths (PDF generation)
 S3_CACHE_DIR = ".s3cache"
+
+# Directory, below the organization, of the copies of replaced uploads in the storage
+BACKUP_DIR = "bkp"
+
+# Most keys deleted by a single S3 request
+_S3_DELETE_BATCH = 1000
 
 # Relations followed to find the organization of an instance
 _ORGANIZATION_RELATIONS = (
@@ -65,23 +74,33 @@ _MAX_RELATION_DEPTH = 5
 
 
 def s3_enabled() -> bool:
-    """Return whether uploaded media files are stored on S3."""
+    """Return whether uploaded media files are stored in the remote (S3) storage."""
     return bool(getattr(conf_settings, "LM_S3_BUCKET", ""))
 
 
-def association_slug_by_id(association_id: int | None) -> str | None:
-    """Return the slug of the association with the given id."""
-    if not association_id:
+def _cached_association_slug(instance: Any) -> str | None:
+    """Return the organization slug from the basic caches of the association, event or run ids."""
+    try:
+        association_id = getattr(instance, "association_id", None)
+        if association_id:
+            return get_association_basic_cache(association_id)["slug"]
+        event_id = getattr(instance, "event_id", None)
+        if event_id:
+            return get_event_basic_cache(event_id)["association_slug"]
+        run_id = getattr(instance, "run_id", None)
+        if run_id:
+            return get_run_basic_cache(run_id)["association_slug"]
+    except ObjectDoesNotExist:
         return None
-    association_model = apps.get_model("larpmanager", "Association")
-    return association_model.objects.filter(pk=association_id).values_list("slug", flat=True).first()
+    return None
 
 
 def resolve_association_slug(instance: Any, depth: int = 0) -> str | None:
     """Return the slug of the organization an instance belongs to, None if it belongs to none.
 
-    Follows the association, then event, run, album, upload, registration, character and
-    parent relations, so that e.g. an album image resolves through its album and run.
+    Uses the basic caches of the association, event and run ids, then follows the album,
+    upload, registration, character and parent relations, so that e.g. an album image
+    resolves through its album and run.
     """
     if instance is None or depth > _MAX_RELATION_DEPTH or not hasattr(instance, "_meta"):
         return None
@@ -89,9 +108,9 @@ def resolve_association_slug(instance: Any, depth: int = 0) -> str | None:
     if instance._meta.model_name == "association":  # noqa: SLF001
         return instance.slug or None
 
-    association_id = getattr(instance, "association_id", None)
-    if association_id:
-        return association_slug_by_id(association_id)
+    slug = _cached_association_slug(instance)
+    if slug:
+        return slug
 
     for relation in _ORGANIZATION_RELATIONS:
         if not getattr(instance, f"{relation}_id", None):
@@ -110,7 +129,7 @@ def organization_prefix(instance: Any = None, association_slug: str | None = Non
 
 
 def organization_path(name: str, instance: Any = None, association_slug: str | None = None) -> str:
-    """Return the storage name of a file, below its organization when media are on S3.
+    """Return the storage name of a file, below its organization in the remote storage.
 
     Args:
         name: Path of the file, relative to the media root (e.g. "member/1_abc.jpg").
@@ -190,6 +209,8 @@ def cached_local_media(name: str) -> Path | None:
         return local_path
 
     name = media_name(name)
+    if is_backup_name(name):
+        return None
     root = Path(conf_settings.MEDIA_ROOT).resolve()
     cached = (root / S3_CACHE_DIR / name).resolve()
     if not cached.is_relative_to(root / S3_CACHE_DIR):
@@ -224,12 +245,75 @@ def stored_size(prefix: str) -> int:
     return sum(f.stat().st_size for f in directory.rglob("*") if f.is_file())
 
 
-def move_stored_file(name: str, new_name: str) -> str | None:
-    """Move a stored file to a new name, returning the name used, None if the file is missing."""
+def copy_stored_file(name: str, new_name: str) -> str | None:
+    """Copy a stored file to a new name, returning the name used, None if the file is missing.
+
+    In the remote storage the copy is made by the bucket itself, without downloading the file.
+    """
     name = media_name(name)
-    if not name or not default_storage.exists(name):
+    if not name:
+        return None
+    if s3_enabled():
+        bucket = default_storage.bucket
+        try:
+            bucket.Object(new_name).copy_from(
+                CopySource={"Bucket": bucket.name, "Key": name},
+                **default_storage.get_object_parameters(new_name),
+            )
+        except ClientError as error:
+            if error.response.get("Error", {}).get("Code") in {"404", "NoSuchKey"}:
+                return None
+            raise
+        return new_name
+    if not default_storage.exists(name):
         return None
     with default_storage.open(name, "rb") as source:
-        saved = default_storage.save(new_name, File(source, name=Path(new_name).name))
-    default_storage.delete(name)
-    return saved
+        return default_storage.save(new_name, File(source, name=Path(new_name).name))
+
+
+def is_backup_name(name: str) -> bool:
+    """Return whether a storage name is a copy of a replaced upload ("<organization>/bkp/...")."""
+    parts = media_name(name).split("/")
+    return s3_enabled() and len(parts) > 1 and parts[1] == BACKUP_DIR
+
+
+def delete_old_stored_backups(threshold: datetime) -> int:
+    """Delete the copies of replaced uploads in the remote storage modified before threshold, return how many."""
+    if not s3_enabled():
+        return 0
+    bucket = default_storage.bucket
+    # Top-level folders of the bucket: one per organization, plus SHARED_PREFIX
+    pages = bucket.meta.client.get_paginator("list_objects_v2").paginate(Bucket=bucket.name, Delimiter="/")
+    prefixes = [entry["Prefix"] for page in pages for entry in page.get("CommonPrefixes", [])]
+
+    old_keys = [
+        obj.key
+        for prefix in prefixes
+        for obj in bucket.objects.filter(Prefix=f"{prefix}{BACKUP_DIR}/")
+        if obj.last_modified < threshold
+    ]
+    for start in range(0, len(old_keys), _S3_DELETE_BATCH):
+        batch = old_keys[start : start + _S3_DELETE_BATCH]
+        bucket.delete_objects(Delete={"Objects": [{"Key": key} for key in batch], "Quiet": True})
+    return len(old_keys)
+
+
+def delete_empty_dirs(root: Path) -> None:
+    """Remove the empty folders below root, deepest first so emptied parents go too."""
+    for dir_path in sorted((path for path in root.rglob("*") if path.is_dir()), reverse=True):
+        if not any(dir_path.iterdir()):
+            dir_path.rmdir()
+
+
+def delete_old_cached_media(threshold: datetime) -> int:
+    """Delete the local copies of remote files (S3_CACHE_DIR) downloaded before threshold, return how many."""
+    cache_root = Path(conf_settings.MEDIA_ROOT) / S3_CACHE_DIR
+    if not cache_root.is_dir():
+        return 0
+    deleted = 0
+    for file_path in cache_root.rglob("*"):
+        if file_path.is_file() and file_path.stat().st_mtime < threshold.timestamp():
+            file_path.unlink(missing_ok=True)
+            deleted += 1
+    delete_empty_dirs(cache_root)
+    return deleted

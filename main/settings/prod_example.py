@@ -212,7 +212,8 @@ LARP_RADAR_ORIGIN = os.environ.get('LARP_RADAR_ORIGIN', 'https://larpmanager.com
 # Uploaded media on S3 (optional, for the whole installation). With LM_S3_BUCKET set, uploads are stored in
 # the bucket below the slug of their organization ("_shared/" for files of no organization, e.g. profiles).
 # The bucket stays private: /media/<name> redirects to a presigned URL, so the web server must pass /media/
-# to Django for files not found locally (generated PDFs, QR codes and other caches stay in MEDIA_ROOT).
+# to Django for files not found locally (generated PDFs, QR codes and other caches stay in MEDIA_ROOT),
+# keeping the security headers of the /media/ location: see docs/10-self-hosting.md.
 # Stylesheets and fonts are streamed by Django instead (the CSP allows them only from 'self'), and the
 # organization/event skin CSS always stays in MEDIA_ROOT.
 # Credentials come from the default AWS chain (e.g. ECS task role) and need s3:GetObject, s3:PutObject,
