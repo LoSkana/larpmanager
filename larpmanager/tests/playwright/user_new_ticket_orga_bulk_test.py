@@ -193,6 +193,45 @@ def bulk_questbuilder(live_server: Any, page: Any) -> None:
     submit_confirm(page)
     expect_normalized(page, page.locator("#one"), "T1 t1 Q2 q2")
 
+    bulk_select_all(page)
+
+
+def search_tables(page: Any, text: str) -> None:
+    page.evaluate("text => Object.values(window.datatables).forEach(t => t.search(text).draw())", text)
+
+
+def bulk_select_all(page: Any) -> None:
+    sidebar(page, "Quest")
+    expect_normalized(page, page.locator("#one"), "Q1 q1 t2 Q2 q2 typ")
+
+    # deselect all clears the selection
+    page.get_by_role("link", name="Bulk").click()
+    page.locator("#bulk_select_all").click()
+    expect(page.locator("tr.selected")).to_have_count(2)
+    page.locator("#bulk_deselect_all").click()
+    expect(page.locator("tr.selected")).to_have_count(0)
+
+    # select all applies the operation to every row
+    page.locator("#bulk_select_all").click()
+    page.locator("#main_bulk .objs:not(.hide)").select_option(label="t2")
+    submit_confirm(page)
+    expect_normalized(page, page.locator("#one"), "Q1 q1 t2 Q2 q2 t2")
+
+    # select all only picks the rows matching the search
+    page.get_by_role("link", name="Bulk").click()
+    search_tables(page, "q1")
+    page.locator("#bulk_select_all").click()
+    search_tables(page, "")
+    expect(page.locator("tr.selected")).to_have_count(1)
+
+    # rows selected but hidden by the search are not applied
+    page.locator("#bulk_select_all").click()
+    expect(page.locator("tr.selected")).to_have_count(2)
+    search_tables(page, "q1")
+    page.locator("#main_bulk .objs:not(.hide)").select_option(label="typ")
+    submit_confirm(page)
+    expect_normalized(page, page.locator("#one"), "Q1 q1 typ Q2 q2 t2")
+
 
 def bulk_exp(live_server: Any, page: Any) -> None:
     # create ability type

@@ -8692,9 +8692,6 @@ msgstr "Höhe der nächsten erforderlichen Zahlungsrate"
 msgid "An ability cannot be a prerequisite of itself."
 msgstr "Eine Fähigkeit kann nicht eine Voraussetzung für sich selbst sein."
 
-msgid "Apply this operation to the selected elements?"
-msgstr "Diese Aktion auf die ausgewählten Elemente anwenden?"
-
 msgid "Are you sure you want to approve this element?"
 msgstr "Bist du sicher, dass du dieses Element genehmigen möchtest?"
 
@@ -9412,6 +9409,10 @@ msgstr "Die eindeutige Subdomain deiner Organisation auf der Plattform"
 
 msgid " here the conditions of disenrollment for this event."
 msgstr " hier die Bedingungen zur Abmeldung von dieser Veranstaltung."
+
+#, python-format
+msgid "Apply this operation to %(number)s selected elements?"
+msgstr "Diese Operation auf %(number)s ausgewählte Elemente anwenden?"
 
 msgid "As a final step, we ask you to complete your profile."
 msgstr "Als letzten Schritt bitten wir dich, dein Profil zu vervollständigen."

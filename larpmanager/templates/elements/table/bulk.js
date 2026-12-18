@@ -17,11 +17,20 @@ window.addEventListener('DOMContentLoaded', function() {
             });
         });
 
-        // Select or deselect all the rows matching the current table search, on every page
+        // Datatables shown on the page, skipping the ones in hidden sections
+        function visible_datatables() {
+            return Object.keys(window.datatables).map(function(key) {
+                return window.datatables[key];
+            }).filter(function(table) {
+                return $(table.table().container()).is(":visible");
+            });
+        }
+
+        // Select all the rows matching the current table search, on every page
         $("#main_bulk #bulk_select_all").on("click", function(e) {
             e.preventDefault();
-            Object.keys(window.datatables).forEach(function(key) {
-                window.datatables[key].rows({search: 'applied'}).nodes().to$().addClass('selected');
+            visible_datatables().forEach(function(table) {
+                table.rows({search: 'applied'}).nodes().to$().addClass('selected');
             });
         });
 
@@ -54,7 +63,8 @@ $("#main_bulk #exec").on("click", function(e) {
     return;
   }
 
-  window.lmConfirm("{% filter escapejs %}{% trans "Apply this operation to the selected elements?" %}{% endfilter %}", function() {
+  var confirm_text = "{% filter escapejs %}{% blocktrans trimmed with number="__COUNT__" %}Apply this operation to {{ number }} selected elements?{% endblocktrans %}{% endfilter %}";
+  window.lmConfirm(confirm_text.replace("__COUNT__", payload.uuids.length), function() {
     run_bulk(payload);
   });
 });
@@ -69,11 +79,10 @@ function get_bulk_payload() {
   var $activeObjs = $("#main_bulk .objs").not(".hide").first();
   var target = $activeObjs.find("option:selected").first().val();
 
-  // get ids from selected table rows
+  // get ids from selected rows shown by the current search of the visible tables
   var uuids = [];
-  Object.keys(window.datatables).forEach(function(key) {
-    var table = window.datatables[key];
-    table.rows('.selected').every(function() {
+  visible_datatables().forEach(function(table) {
+    table.rows('.selected', {search: 'applied'}).every(function() {
       var uuid = this.node().id;
       if (uuid) uuids.push(uuid);
     });

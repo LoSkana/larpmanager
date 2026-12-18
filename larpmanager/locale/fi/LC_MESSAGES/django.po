@@ -8691,9 +8691,6 @@ msgstr "Seuraavan vaaditun maksuerän määrä"
 msgid "An ability cannot be a prerequisite of itself."
 msgstr "Kyky ei voi olla edellytys itselleen."
 
-msgid "Apply this operation to the selected elements?"
-msgstr "Haluatko suorittaa tämän toiminnon valituille kohteille?"
-
 msgid "Are you sure you want to approve this element?"
 msgstr "Haluatko varmasti hyväksyä tämän elementin?"
 
@@ -9386,6 +9383,10 @@ msgstr "Organisaatiosi yksilöllinen aliverkkotunnus alustalla"
 
 msgid " here the conditions of disenrollment for this event."
 msgstr " tässä tämän tapahtuman ilmoittautumisen peruutusehdot."
+
+#, python-format
+msgid "Apply this operation to %(number)s selected elements?"
+msgstr "Haluatko soveltaa tätä toimintoa %(number)s valittuun elementtiin?"
 
 msgid "As a final step, we ask you to complete your profile."
 msgstr "Viimeisenä vaiheena pyydämme sinua täyttämään profiilisi."
