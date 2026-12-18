@@ -34,12 +34,13 @@ from axes.helpers import get_lockout_response
 from django.conf import settings as conf_settings
 from django.contrib import messages
 from django.contrib.auth import login, user_logged_in
+from django.contrib.auth.backends import ModelBackend
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User, update_last_login
 from django.contrib.auth.signals import user_login_failed
 from django.contrib.auth.views import redirect_to_login
 from django.core import signing
-from django.core.exceptions import ObjectDoesNotExist, ValidationError
+from django.core.exceptions import ImproperlyConfigured, ObjectDoesNotExist, ValidationError
 from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
 from django.core.validators import URLValidator
@@ -55,6 +56,7 @@ from django.http import (
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.module_loading import import_string
 from django.utils.translation import activate, get_language, gettext_lazy as _
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
@@ -1216,6 +1218,15 @@ def get_user_backend() -> str:
     return "allauth.account.auth_backends.AuthenticationBackend"
 
 
+def _switch_backend() -> str:
+    """Return the first configured backend able to load any user by id, used to switch accounts."""
+    for backend_path in conf_settings.AUTHENTICATION_BACKENDS:
+        if issubclass(import_string(backend_path), ModelBackend):
+            return backend_path
+    msg = "No ModelBackend subclass in AUTHENTICATION_BACKENDS"
+    raise ImproperlyConfigured(msg)
+
+
 def _switch_account(request: HttpRequest, target_user: User, success_message: str) -> HttpResponse:
     """Switch to a different user account (parent or delegated).
 
@@ -1230,9 +1241,9 @@ def _switch_account(request: HttpRequest, target_user: User, success_message: st
     # Disable last login update to avoid tracking when switching accounts
     user_logged_in.disconnect(update_last_login, dispatch_uid="update_last_login")
     try:
-        # Log in as the target user using Django's ModelBackend
-        # We use ModelBackend instead of allauth because delegated users don't have EmailAddress records
-        login(request, target_user, backend="django.contrib.auth.backends.ModelBackend")
+        # Log in as the target user with a configured model backend, since delegated users
+        # have no EmailAddress records and a backend missing from the settings ends the session
+        login(request, target_user, backend=_switch_backend())
         # Explicitly save the session to ensure login persists
         request.session.save()
     finally:

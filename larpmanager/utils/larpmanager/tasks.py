@@ -54,7 +54,7 @@ from larpmanager.models.larpmanager import LarpManagerNewsletter, NewsletterStat
 from larpmanager.models.member import Member, Membership, MembershipStatus, NewsletterChoices
 from larpmanager.models.miscellanea import EmailContent, EmailRecipient
 from larpmanager.utils.core.headers import get_url
-from larpmanager.utils.core.installation import default_mail_sender
+from larpmanager.utils.core.installation import default_mail_sender, delegated_email_domain
 from larpmanager.utils.services.miscellanea import _newsletter_set_non_active
 
 if TYPE_CHECKING:
@@ -836,6 +836,21 @@ def add_unsubscribe_body(unsubscribe_url: str) -> str:
     return html_footer
 
 
+def _recipient_address(recipient: str | Member) -> str:
+    """Return the address a mail is sent to: the one of the main account for delegated accounts."""
+    if isinstance(recipient, Member):
+        if recipient.parent_id:
+            return recipient.parent.email
+        return recipient.email
+    # Only generated addresses of delegated accounts need a lookup
+    if not recipient.lower().endswith("@" + delegated_email_domain().lower()):
+        return recipient
+    parent_email = (
+        Member.objects.filter(email=recipient, parent__isnull=False).values_list("parent__email", flat=True).first()
+    )
+    return parent_email or recipient
+
+
 def my_send_mail(
     subject: str,
     body: str,
@@ -882,9 +897,9 @@ def my_send_mail(
     # Initialize context variables
     association_id, run_id = get_context_elements(context_object)
 
-    # Convert Member instance to email string if needed
-    if isinstance(recipient, Member):
-        recipient = recipient.email
+    # Convert Member instance to email string if needed; delegated accounts have no
+    # mailbox of their own, so their mails go to their main account
+    recipient = _recipient_address(recipient)
 
     # Ensure string types for database storage
     subject_string = str(subject)
