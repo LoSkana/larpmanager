@@ -604,7 +604,7 @@ def prepare_permissions_role(form: BaseModelForm, typ: type) -> None:
             required=False,
             queryset=typ.objects.filter(pk__in=module_permission_ids).order_by("number", "pk"),
             widget=RoleCheckboxWidget(
-                help_text={permission.pk: permission.descr for permission in module_permissions},
+                help_text={permission.pk: _(permission.descr) for permission in module_permissions},
                 feature_map={permission.pk: permission.feature_id for permission in module_permissions},
             ),
             label=label,
