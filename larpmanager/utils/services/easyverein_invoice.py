@@ -575,10 +575,9 @@ def _cancel_invoice(client: EasyvereinClient, invoice: dict, contact_id: int, re
     )
     invoice["cancelled"] = True
     invoice["cancel_id"] = draft["id"]
-    invoice["cancel_number"] = f"{invoice['number']}-S"
-    invoice["cancel_mailed"] = False
     _exclude_from_booking(
         client,
+        registration,
         [invoice["id"], draft["id"]],
         found[0].get("receiver") or str(registration.member),
         _reference_id(found[0].get("bankAccount")),
@@ -586,11 +585,16 @@ def _cancel_invoice(client: EasyvereinClient, invoice: dict, contact_id: int, re
 
 
 def _exclude_from_booking(
-    client: EasyvereinClient, invoice_ids: list[int], receiver: str, bank_account_id: int | None
+    client: EasyvereinClient,
+    registration: Registration,
+    invoice_ids: list[int],
+    receiver: str,
+    bank_account_id: int | None,
 ) -> None:
     """Exclude invoices from booking, as EasyVerein does: with a booking of no amount linked to them.
 
-    The booking is on the bank account of the invoice, with a purpose telling why it has no amount.
+    The booking is on the bank account of the invoice, in the booking project of the event,
+    with a purpose telling why it has no amount.
     """
     payload = {
         "amount": "0.00",
@@ -601,6 +605,14 @@ def _exclude_from_booking(
     }
     if bank_account_id:
         payload["bankAccount"] = bank_account_id
+    try:
+        project_id = _event_booking_project_id(client, registration)
+    except EasyvereinError:
+        # The payment sync assigns it once the project is fixed
+        logger.warning("Booking project of the event of registration %s not found", registration.id)
+        project_id = None
+    if project_id:
+        payload["bookingProject"] = project_id
     try:
         client.post("booking", payload)
     except EasyvereinError:
@@ -819,6 +831,24 @@ def find_booking_project_id(client: EasyvereinClient, short: str) -> int | None:
     return project_id
 
 
+def _event_booking_project_id(client: EasyvereinClient, registration: Registration) -> int | None:
+    """Return the EasyVerein id of the booking project of the event of the registration, None if it has none.
+
+    Raises:
+        EasyvereinError: The event names a booking project that EasyVerein does not have.
+
+    """
+    event_id = get_run_basic_cache(registration.run_id)["event_id"]
+    short = str(get_event_config(event_id, "easyverein_project") or "").strip()
+    if not short:
+        return None
+    project_id = find_booking_project_id(client, short)
+    if not project_id:
+        msg = f"EasyVerein booking project {short} not found"
+        raise EasyvereinError(msg)
+    return project_id
+
+
 def _assign_booking_project(client: EasyvereinClient, registration: Registration, bookings: list[dict]) -> None:
     """Assign the booking project of the event to the bookings of the registration that have none.
 
@@ -827,14 +857,9 @@ def _assign_booking_project(client: EasyvereinClient, registration: Registration
     unassigned = [booking for booking in bookings if not booking.get("bookingProject")]
     if not unassigned:
         return
-    event_id = get_run_basic_cache(registration.run_id)["event_id"]
-    short = str(get_event_config(event_id, "easyverein_project") or "").strip()
-    if not short:
-        return
-    project_id = find_booking_project_id(client, short)
+    project_id = _event_booking_project_id(client, registration)
     if not project_id:
-        msg = f"EasyVerein booking project {short} not found"
-        raise EasyvereinError(msg)
+        return
     for booking in unassigned:
         client.patch(f"booking/{booking['id']}", {"bookingProject": project_id})
 

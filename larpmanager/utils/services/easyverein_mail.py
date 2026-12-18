@@ -21,10 +21,10 @@
 """Mails to the participants of organizations with EasyVerein invoices, sent with the invoices attached.
 
 The mail of a new, updated or cancelled registration waits until the EasyVerein documents of the change
-(invoice, correction or cancellation) are issued and their PDFs available, which can take a while, or
-until a guest has filled in the profile the first invoice waits for. It is then sent with the documents
-the participant did not get yet, and their date of sending is set in EasyVerein. A change that issues no
-document sends the mail right away. Without EasyVerein invoices nothing of this applies.
+are issued and the PDFs of its invoices (also corrections) available, which can take a while, or until a
+guest has filled in the profile the first invoice waits for. It is then sent with the invoices the
+participant did not get yet; cancellation invoices are not attached. A change that issues no invoice
+sends the mail without attachment. Without EasyVerein invoices nothing of this applies.
 """
 
 from __future__ import annotations
@@ -40,7 +40,6 @@ from uuid import uuid4
 import requests
 from django.core.cache import cache
 from django.db import transaction
-from django.utils import timezone
 
 from larpmanager.cache.basic import get_run_basic_cache
 from larpmanager.cache.config import get_member_config, save_single_config
@@ -127,15 +126,16 @@ def _documents_settled(registration: Registration, state: dict, association_id: 
 
 
 def _unmailed_documents(state: dict) -> list[tuple[dict, str, str, str]]:
-    """Return the documents not yet sent to the participant, as (document, id key, number, mailed flag)."""
-    documents = []
-    for document in state["invoices"]:
-        if document.get("mailed") is False and not document.get("deleted"):
-            documents.append((document, "id", document["number"], "mailed"))
-        if document.get("cancel_id") and document.get("cancel_mailed") is False:
-            number = document.get("cancel_number") or f"{document['number']}-S"
-            documents.append((document, "cancel_id", number, "cancel_mailed"))
-    return documents
+    """Return the invoices not yet sent to the participant, as (document, id key, number, mailed flag).
+
+    Cancellation invoices are not sent (the organization sends them from EasyVerein if wanted),
+    and neither are invoices cancelled before they were sent.
+    """
+    return [
+        (document, "id", document["number"], "mailed")
+        for document in state["invoices"]
+        if document.get("mailed") is False and not document.get("deleted") and not document.get("cancelled")
+    ]
 
 
 def send_waiting_registration_mails(registration_id: int, attempt: int = 0) -> None:
@@ -179,10 +179,8 @@ def _send_round(registration: Registration, attempt: int) -> bool:
         return False
 
     _deliver(registration, kinds, attachments)
-    client = EasyvereinClient(association_id) if documents else None
-    for document, id_key, _number, flag in documents:
+    for document, _id_key, _number, flag in documents:
         document[flag] = True
-        _set_date_sent(client, document[id_key])
     if documents:
         _save_invoice_state(registration, state)
     return _done(registration, kinds)
@@ -230,16 +228,6 @@ def _download_documents(
         path.write_bytes(content)
         attachments.append([str(path), path.name])
     return attachments
-
-
-def _set_date_sent(client: EasyvereinClient | None, invoice_id: int) -> None:
-    """Record in EasyVerein that the document was sent to the participant today."""
-    if client is None:
-        return
-    try:
-        client.patch(f"invoice/{invoice_id}", {"dateSent": timezone.localdate().isoformat()})
-    except EasyvereinError:
-        logger.warning("Cannot set the date of sending of the EasyVerein invoice %s", invoice_id)
 
 
 @background_auto(queue="easyverein", schedule=PDF_RETRY_SECONDS, skip_duplicates=True)
