@@ -1364,6 +1364,16 @@ class OrgaConfigForm(ConfigForm):
                 referred_discount_help_text,
             )
 
+        # Base of the age discounts
+        if "discount" in self.params["features"]:
+            self.set_section("discount", _("Discounts"))
+            age_options_label = _("Age discount on options")
+            age_options_help_text = _(
+                "If checked, the age discounts apply to the ticket and to the paid options of the registration "
+                "form; otherwise to the ticket only"
+            )
+            self.add_configs("discount_age_options", ConfigType.BOOL, age_options_label, age_options_help_text)
+
 
 class OrgaAppearanceForm(BaseModelCssForm):
     """Form for customizing event appearance and styling."""

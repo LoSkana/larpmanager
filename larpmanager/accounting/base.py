@@ -95,13 +95,23 @@ def is_registration_provisional(
     return bool("payment" in features and instance.tot_iscr > 0 >= instance.tot_payed)
 
 
-def get_registration_options_total(registration: Registration) -> Decimal:
-    """Return the total price of the options chosen in the registration form, plus the priced quantities."""
-    options_total = RegistrationChoice.objects.filter(
+def get_registration_options_total(registration: Registration, *, percentage_discounts: bool = False) -> Decimal:
+    """Return the total price of the options chosen in the registration form, plus the priced quantities.
+
+    With ``percentage_discounts``, only the questions whose prices the percentage discounts may reduce count.
+    """
+    choices = RegistrationChoice.objects.filter(
         registration=registration, question__typ__in=[BaseQuestionType.SINGLE, BaseQuestionType.MULTIPLE]
-    ).aggregate(total=models.Sum("option__price"))["total"] or Decimal(0)
+    )
+    if percentage_discounts:
+        choices = choices.filter(question__percentage_discounts=True)
+    options_total = choices.aggregate(total=models.Sum("option__price"))["total"] or Decimal(0)
     return options_total + sum(
-        (unit_price * quantity for _question, unit_price, quantity in get_registration_quantities(registration)),
+        (
+            unit_price * quantity
+            for question, unit_price, quantity in get_registration_quantities(registration)
+            if question.percentage_discounts or not percentage_discounts
+        ),
         Decimal(0),
     )
 
