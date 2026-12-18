@@ -72,6 +72,7 @@ class FakeEasyverein:
         self.pdf_url = ""
         self.pdf_requests: list[str] = []
         self.bookings: dict[int, dict] = {}
+        self.projects = [{"id": 31, "short": "Q326"}, {"id": 32, "short": "I"}]
 
     def pay(self, invoice_id: int, amount: float) -> int:
         """Book in EasyVerein a payment (or a refund, if negative) on an invoice."""
@@ -103,6 +104,9 @@ class FakeEasyverein:
     def patch(self, _client: Any, path: str, payload: dict | None = None) -> dict:
         """Record updated contacts and finalized cancellations, linking them as EasyVerein does."""
         self.patches.append((path, payload))
+        booking_id = int(path.split("/")[1]) if path.startswith("booking/") else None
+        if booking_id in self.bookings:
+            self.bookings[booking_id].update(payload)
         invoice_id = int(path.split("/")[1]) if path.startswith("invoice/") else None
         if invoice_id in self.invoices and "relatedBookings" in (payload or {}):
             self.invoices[invoice_id]["relatedBookings"] = [
@@ -127,6 +131,8 @@ class FakeEasyverein:
         """Return the billing account 43010, or the requested invoices."""
         if path == "billing-account":
             return [{"id": 58291, "number": 43010}]
+        if path == "booking-project":
+            return self.projects
         if path == "bank-account":
             return [{"id": 7001, "IBAN": "DE89370400440532013000", "name": "Girokonto", "short": "GK"}]
         ids = params["id__in"].split(",")
@@ -476,6 +482,43 @@ class TestEasyvereinInvoice(BaseTestCase):
         payments = AccountingItemPayment.objects.filter(registration=self.registration).order_by("id")
         assert [payment.value for payment in payments] == [Decimal("150.00"), Decimal("60.00"), Decimal("-20.00")]
         assert payments[0].info == f"EasyVerein {self.number(1)}"
+
+    def test_bookings_assigned_to_the_event_project(self) -> None:
+        """The bookings of the registration get the EasyVerein project of the event, also those without amount."""
+        sync_registration_invoice(self.registration.id)
+        paid = self.fake.pay(502, 150)
+        sync_easyverein_payments()
+        assert self.fake.bookings[paid].get("bookingProject") is None
+
+        save_single_config(self.run.event, "easyverein_project", "Q326")
+        excluded = self.fake.pay(502, 0)
+        own = self.fake.pay(502, 10)
+        self.fake.bookings[own]["bookingProject"] = "https://easyverein.com/api/v2.0/booking-project/32"
+        self.fake.patches.clear()
+        sync_easyverein_payments()
+
+        assert self.fake.bookings[paid]["bookingProject"] == 31
+        assert self.fake.bookings[excluded]["bookingProject"] == 31
+        assert self.fake.bookings[own]["bookingProject"].endswith("/32")
+        assert sorted(path for path, _payload in self.fake.patches if path.startswith("booking/")) == [
+            f"booking/{paid}",
+            f"booking/{excluded}",
+        ]
+
+        # Assigned once: the next sync patches nothing
+        self.fake.patches.clear()
+        sync_easyverein_payments()
+        assert not [path for path, _payload in self.fake.patches if path.startswith("booking/")]
+
+    def test_unknown_project_does_not_block_payments(self) -> None:
+        """With a project short name unknown to EasyVerein the payments are booked all the same."""
+        save_single_config(self.run.event, "easyverein_project", "XXXX")
+        sync_registration_invoice(self.registration.id)
+        paid = self.fake.pay(502, 150)
+        assert sync_easyverein_payments() == 1
+        assert self.fake.bookings[paid].get("bookingProject") is None
+        payments = AccountingItemPayment.objects.filter(registration=self.registration)
+        assert [payment.value for payment in payments] == [Decimal("150.00")]
 
     def test_payments_refreshed_on_payment_page(self) -> None:
         """The payment page books right away the payment of its registration reconciled in EasyVerein."""

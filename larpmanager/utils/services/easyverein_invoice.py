@@ -53,6 +53,7 @@ from django.utils.translation import gettext as _
 from larpmanager.cache.basic import get_run_basic_cache
 from larpmanager.cache.config import (
     get_association_config,
+    get_event_config,
     get_member_config,
     reset_element_configs,
     save_single_config,
@@ -728,10 +729,12 @@ def _reference_id(value: Any) -> int | None:
 
 
 def _group_bookings(client: EasyvereinClient, state: dict) -> tuple[Decimal, list[int]]:
-    """Return the net amount booked in EasyVerein on the documents of a registration, and those bookings.
+    """Return the net amount booked in EasyVerein on the documents of a registration, and those bookings."""
+    return _paid_bookings(state, _related_bookings(client, state))
 
-    Bookings without amount (exclusions from booking) are not counted.
-    """
+
+def _related_bookings(client: EasyvereinClient, state: dict) -> list[dict]:
+    """Return the EasyVerein bookings on the documents of a registration, also those without amount."""
     ids = [str(document["id"]) for document in state["invoices"] if not document.get("deleted")]
     ids += [str(document["cancel_id"]) for document in state["invoices"] if document.get("cancel_id")]
     # Bookings seen before still count if their document was deleted: only a refund pays back
@@ -745,14 +748,64 @@ def _group_bookings(client: EasyvereinClient, state: dict) -> tuple[Decimal, lis
             if (booking_id := _reference_id(reference))
         }
     if not booking_ids:
-        return Decimal(0), []
-    bookings = client.get_all(
-        "booking", {"id__in": ",".join(str(booking_id) for booking_id in sorted(booking_ids)), "query": "{id,amount}"}
+        return []
+    return client.get_all(
+        "booking",
+        {
+            "id__in": ",".join(str(booking_id) for booking_id in sorted(booking_ids)),
+            "query": "{id,amount,bookingProject}",
+        },
     )
+
+
+def _paid_bookings(state: dict, bookings: list[dict]) -> tuple[Decimal, list[int]]:
+    """Return the net amount of the bookings and their ids, tracked in the state.
+
+    Bookings without amount (exclusions from booking) are not counted.
+    """
     paid = [booking for booking in bookings if _decimal(booking.get("amount"))]
     state["booking_ids"] = sorted(int(booking["id"]) for booking in paid)
     total = sum((_decimal(booking.get("amount")) for booking in paid), Decimal(0))
     return total, state["booking_ids"]
+
+
+def find_booking_project_id(client: EasyvereinClient, short: str) -> int | None:
+    """Return the EasyVerein id of the booking project with the given short name, None if there is none.
+
+    Found ids are cached for a day.
+    """
+    short = (short or "").strip()
+    if not short:
+        return None
+    cache_key = f"easyverein_booking_project_{client.association_id}_{short}"
+    project_id = cache.get(cache_key)
+    if project_id:
+        return project_id
+    projects = client.get_all("booking-project", {"query": "{id,short}"})
+    project_id = next((data["id"] for data in projects if str(data.get("short") or "").strip() == short), None)
+    if project_id:
+        cache.set(cache_key, project_id, BILLING_ACCOUNT_CACHE_SECONDS)
+    return project_id
+
+
+def _assign_booking_project(client: EasyvereinClient, registration: Registration, bookings: list[dict]) -> None:
+    """Assign the booking project of the event to the bookings of the registration that have none.
+
+    Also the bookings without amount, e.g. of cancellations, get it. A project chosen in EasyVerein is kept.
+    """
+    unassigned = [booking for booking in bookings if not booking.get("bookingProject")]
+    if not unassigned:
+        return
+    event_id = get_run_basic_cache(registration.run_id)["event_id"]
+    short = str(get_event_config(event_id, "easyverein_project") or "").strip()
+    if not short:
+        return
+    project_id = find_booking_project_id(client, short)
+    if not project_id:
+        msg = f"EasyVerein booking project {short} not found"
+        raise EasyvereinError(msg)
+    for booking in unassigned:
+        client.patch(f"booking/{booking['id']}", {"bookingProject": project_id})
 
 
 def queue_registration_invoice(registration: Registration) -> None:
@@ -827,10 +880,16 @@ def _sync_registration_payments(client: EasyvereinClient, registration: Registra
     state.setdefault("association_id", association_id)
     try:
         reconciled = _reconcile_documents(client, state)
-        booked, _booking_ids = _group_bookings(client, state)
+        bookings = _related_bookings(client, state)
     except EasyvereinError:
         logger.exception("EasyVerein payment sync failed for registration %s", registration.id)
         return False
+    booked, _booking_ids = _paid_bookings(state, bookings)
+    try:
+        _assign_booking_project(client, registration, bookings)
+    except EasyvereinError:
+        # The payments are booked anyway: the project is assigned on the next sync
+        logger.exception("EasyVerein booking project not assigned for registration %s", registration.id)
     changed = _book_payments(registration, state, booked)
     _save_invoice_state(registration, state)
     if reconciled:

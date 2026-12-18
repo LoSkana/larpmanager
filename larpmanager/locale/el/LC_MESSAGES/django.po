@@ -18358,3 +18358,18 @@ msgstr ""
 
 msgid "Public calendar events"
 msgstr "Δημόσιες εκδηλώσεις ημερολογίου"
+
+msgid "Booking project"
+msgstr "Λογιστικό έργο"
+
+msgid ""
+"Short name of the EasyVerein project: the payments of the registrations, also"
+" the bookings without amount of cancellations, are assigned to it in "
+"EasyVerein, unless they already have one"
+msgstr ""
+"Συντομογραφία του έργου EasyVerein: οι πληρωμές των εγγραφών, και οι εγγραφές"
+" χωρίς ποσό από ακυρώσεις, αντιστοιχίζονται σε αυτό στο EasyVerein, εφόσον "
+"δεν έχουν ήδη κάποιο"
+
+msgid "No EasyVerein project has this short name"
+msgstr "Κανένα έργο EasyVerein δεν έχει αυτή τη συντομογραφία"
