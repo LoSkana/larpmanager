@@ -43,6 +43,7 @@ from larpmanager.cache.config import get_association_config
 from larpmanager.models.larpmanager import LarpManagerNewsletter, NewsletterStatus
 from larpmanager.models.member import Badge
 from larpmanager.models.miscellanea import Album, AlbumImage, AlbumUpload, WarehouseItem, WarehouseItemAssignment
+from larpmanager.utils.io.media import organization_path, s3_enabled, save_local_file
 from larpmanager.utils.security import safe_extract_zip
 
 if TYPE_CHECKING:
@@ -165,6 +166,19 @@ def upload_albums_el(alb: models.Model, name: str, main: models.Model, o_path: s
         parent_directories.append(parent_album.id)
         parent_album = parent_album.parent
     parent_directories.reverse()
+
+    # Media on S3: store the extracted file in the bucket, below the organization
+    if s3_enabled():
+        source_path = Path(o_path, name)
+        relative_path = Path("albums", run_cache["slug"], str(run_cache["number"]))
+        relative_path = relative_path.joinpath(*[str(directory_id) for directory_id in parent_directories])
+        with PILImage.open(source_path) as image_file:
+            album_image.width, album_image.height = image_file.size
+        album_image.original = save_local_file(
+            source_path, organization_path(str(relative_path / unique_filename), alb)
+        )
+        album_image.save()
+        return
 
     # Create directory structure for nested albums
     for directory_id in parent_directories:
