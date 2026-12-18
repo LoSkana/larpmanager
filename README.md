@@ -15,7 +15,7 @@ https://larpmanager.com
 - **[Localization Guide](docs/04-localization.md)** - How to write translatable code and manage translations
 - **[Playwright Testing Guide](docs/05-playwright-testing.md)** - How to write and run end-to-end tests
 - **[Feature Descriptions](docs/06-feature-descriptions.md)** - Complete reference of all available features
-- **[Self-hosting Guide](docs/10-self-hosting.md)** - Single or multi-organization installations, mail sender and installation settings
+- **[Self-hosting Guide](docs/10-self-hosting.md)** - Single or multi-organization installations, mail sender, optional S3 media storage and installation settings
 - **[Developer Instructions](#develop)** - Architecture, commands and best practices
 - **[Contributing](#contributing)** - How to contribute to the project
 - **[Deployment](#deploy)** - Production deployment instructions

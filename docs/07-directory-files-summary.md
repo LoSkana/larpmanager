@@ -157,6 +157,8 @@ Django management commands for administrative operations and automation. Key com
 
 **dump_test.py**: Export test database fixtures to SQL file. Normalizes dynamic values (dates, passwords, media tokens) so repeated dumps are identical; `--check` dumps twice and fails if the dumps differ.
 
+**media_to_s3.py**: Copies the uploaded media files from MEDIA_ROOT to the S3 bucket (`LM_S3_BUCKET`), below the slug of their organization (`_shared/` for files of no organization), updates the file fields, config file values and file answers, then generates the missing thumbnails. Idempotent, `--dry-run` lists the copies; local files are kept. Generated skin CSS always stays in the local media root.
+
 **export_features.py**: Export feature flags and permissions to JSON fixtures.
 
 **import_features.py**: Import feature flags and permissions from JSON fixtures.
@@ -304,6 +306,10 @@ Core utility functions used throughout the application. Contains base.py for con
 Input/output utilities for file operations. Contains download.py for file download handling, pdf.py for PDF generation using ReportLab, and upload.py for file upload validation and processing. Handles document generation for invoices, character sheets, event materials, and reports. Manages file uploads for images, documents, and bulk data imports. Provides consistent file handling with validation, security checks, format conversion, and storage management. Integrates with Django's file storage backend and supports both local and cloud storage configurations for media files.
 
 **download.py**: File download utilities.
+
+**media.py**: Helpers for uploaded media stored locally or on S3: organization of an instance and storage prefix (`<slug>/`, `_shared/`), local copies of S3 files for code needing a path (Pillow, PDF generation in `MEDIA_ROOT/.s3cache/`), moves and sizes through the storage API.
+
+**s3_storage.py**: `MediaS3Storage`, the S3 storage enabled for the whole installation by `LM_S3_BUCKET` (`LM_S3_REGION`, `LM_S3_URL_EXPIRE`). The bucket stays private: file URLs stay `/media/<name>` and `views/media.py` answers them with a redirect to a presigned URL, or with the local file for generated files (PDFs, QR codes) kept in MEDIA_ROOT. Credentials come from the default AWS chain (task role).
 
 **pdf.py**: PDF generation utilities using ReportLab.
 
