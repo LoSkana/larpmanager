@@ -3849,6 +3849,9 @@ msgstr "Μεταφρασμένο κείμενο"
 msgid "Underline links"
 msgstr "Υπογράμμιση συνδέσμων"
 
+msgid "Upcoming events"
+msgstr "Επερχόμενες εκδηλώσεις"
+
 msgid "Upload Expenses"
 msgstr "Ανέβασμα εξόδων"
 

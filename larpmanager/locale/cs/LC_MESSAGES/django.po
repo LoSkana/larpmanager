@@ -3849,6 +3849,9 @@ msgstr "Přeložený text"
 msgid "Underline links"
 msgstr "Podtrhnout odkazy"
 
+msgid "Upcoming events"
+msgstr "Nadcházející události"
+
 msgid "Upload Expenses"
 msgstr "Nahrát výdaje"
 

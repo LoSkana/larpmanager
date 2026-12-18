@@ -3849,6 +3849,9 @@ msgstr "Testo tradotto"
 msgid "Underline links"
 msgstr "Sottolinea i link"
 
+msgid "Upcoming events"
+msgstr "Prossimi eventi"
+
 msgid "Upload Expenses"
 msgstr "Carica spese"
 

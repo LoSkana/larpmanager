@@ -3849,6 +3849,9 @@ msgstr "Oversat tekst"
 msgid "Underline links"
 msgstr "Understreg links"
 
+msgid "Upcoming events"
+msgstr "Kommende events"
+
 msgid "Upload Expenses"
 msgstr "Upload udgifter"
 

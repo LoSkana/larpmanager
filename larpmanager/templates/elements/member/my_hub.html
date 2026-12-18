@@ -35,13 +35,56 @@
     {% if registration_list %}
         <div class="hub-card">
             <h3>
-                <i class="fa-solid fa-ticket"></i> {% trans "Registrations" %}
+                <i class="fa-solid fa-ticket"></i> {% trans "Upcoming events" %}
             </h3>
-            {% include "elements/member/registration_list.html" with show_association=True %}
+            <div class="hub-run-grid">
+                {% for registration in registration_list %}
+                    {% with run=registration.run %}
+                        <div class="hub-run-card" data-assoc-slug="{{ run.assoc_slug }}">
+                            <a class="hub-run-cover-link" href="{% url 'event' run.get_slug %}">
+                                {% if run.event.cover %}
+                                    <img class="hub-run-cover"
+                                         src="{{ run.event.cover_thumb.url }}"
+                                         alt="run cover image" />
+                                {% else %}
+                                    <div class="hub-run-cover hub-run-cover-placeholder">
+                                        <i class="fa-solid fa-mask"></i>
+                                    </div>
+                                {% endif %}
+                            </a>
+                            <div class="hub-run-body">
+                                <h4 class="hub-run-title">
+                                    <a href="{% url 'event' run.get_slug %}">{{ run }}</a>
+                                </h4>
+                                <div class="hub-run-meta">
+                                    <i class="fa-solid fa-building"></i> <b>{{ run.assoc_name }}</b>
+                                </div>
+                                <div class="hub-run-meta">
+                                    <i class="fa-solid fa-calendar"></i> {{ run.pretty_dates }}
+                                </div>
+                                {% if run.event.where or run.event.maps_url %}
+                                    <div class="hub-run-meta">
+                                        <i class="fa-solid fa-map-location-dot"></i>
+                                        {% if run.event.where %}{{ run.event.where }}{% endif %}
+                                        {% if run.event.maps_url %}
+                                            <a href="{{ run.event.maps_url }}"
+                                               target="_blank"
+                                               rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                        {% endif %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="hub-run-footer">
+                                {% include "elements/reg_status.html" with run_status=run.status registration=registration %}
+                            </div>
+                        </div>
+                    {% endwith %}
+                {% endfor %}
+            </div>
             <script nonce="{{ csp_nonce }}">
-            document.querySelectorAll('tr[data-assoc-slug]').forEach(function(row) {
-                var slug = row.getAttribute('data-assoc-slug');
-                row.querySelectorAll('a[href]').forEach(function(link) {
+            document.querySelectorAll('.hub-run-card[data-assoc-slug]').forEach(function(card) {
+                var slug = card.getAttribute('data-assoc-slug');
+                card.querySelectorAll('a[href]').forEach(function(link) {
                     var href = link.getAttribute('href');
                     if (!href || href.startsWith('#') || href.startsWith('mailto:')) return;
                     try {

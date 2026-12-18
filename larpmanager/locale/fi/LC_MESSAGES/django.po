@@ -3849,6 +3849,9 @@ msgstr "Käännetty teksti"
 msgid "Underline links"
 msgstr "Alleviivaa linkit"
 
+msgid "Upcoming events"
+msgstr "Tulevat tapahtumat"
+
 msgid "Upload Expenses"
 msgstr "Lataa kuluja"
 
