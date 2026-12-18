@@ -20,10 +20,6 @@
 
 """Tests for switching to a delegated account."""
 
-import ast
-from pathlib import Path
-
-from django.conf import settings
 from django.contrib.auth.models import User
 from django.test import override_settings
 
@@ -31,26 +27,20 @@ from larpmanager.cache.feature import reset_association_features
 from larpmanager.models.base import Feature
 from larpmanager.models.miscellanea import EmailRecipient
 from larpmanager.tests.unit.base import BaseTestCase
+from larpmanager.utils.core.installation import delegated_email_domain
 from larpmanager.utils.larpmanager.tasks import my_send_mail
 
-
-def _production_backends() -> list[str]:
-    """Return the authentication backends of the example production settings."""
-    tree = ast.parse((Path(settings.BASE_DIR) / "settings" / "prod_example.py").read_text())
-    for node in tree.body:
-        if isinstance(node, ast.Assign) and any(
-            isinstance(target, ast.Name) and target.id == "AUTHENTICATION_BACKENDS" for target in node.targets
-        ):
-            return ast.literal_eval(node.value)
-    return []
-
-
-PRODUCTION_BACKENDS = _production_backends()
+# Backends of the example production settings, which do not list the plain ModelBackend
+PRODUCTION_BACKENDS = [
+    "axes.backends.AxesStandaloneBackend",
+    "larpmanager.utils.auth.backend.EmailOrUsernameModelBackend",
+    "allauth.account.auth_backends.AuthenticationBackend",
+]
 
 
 @override_settings(AUTHENTICATION_BACKENDS=PRODUCTION_BACKENDS)
 class TestDelegatedSwitch(BaseTestCase):
-    """Switching to a delegated account keeps a valid session with the backends of the production settings."""
+    """Switching to a delegated account keeps a valid session without the plain ModelBackend configured."""
 
     def test_switch_to_delegated(self) -> None:
         """After switching, the next request is made as the delegated member."""
@@ -77,12 +67,13 @@ class TestDelegatedSwitch(BaseTestCase):
     def test_mails_to_delegated_go_to_main_account(self) -> None:
         """Mails to a delegated account, as member or by its address, go to the main account."""
         parent = self.get_member()
-        child = User.objects.create_user(username="kid", email="kid_muster@larpmanager.com").member
+        child_email = f"kid_muster@{delegated_email_domain()}"
+        child = User.objects.create_user(username="kid", email=child_email).member
         child.parent = parent
         child.save()
 
         my_send_mail("Hello", "Body", child)
-        my_send_mail("Hello", "Body", "kid_muster@larpmanager.com")
+        my_send_mail("Hello", "Body", child_email)
         my_send_mail("Hello", "Body", "someone@example.org")
 
         recipients = list(EmailRecipient.objects.order_by("id").values_list("recipient", flat=True))
