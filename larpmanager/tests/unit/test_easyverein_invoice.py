@@ -285,6 +285,7 @@ class TestEasyvereinInvoice(BaseTestCase):
         assert (exclusion["amount"], exclusion["relatedInvoice"]) == ("0.00", [502, 503])
         assert exclusion["receiver"]
         assert exclusion["bankAccount"] == 7001
+        assert "bookingProject" not in exclusion
         assert exclusion["description"] == "0-\u20ac-Buchung zum Verbuchen einer automatisch stornierten Rechnung"
         cancellation = self.fake.posts[2][1]
         assert (cancellation["kind"], cancellation["totalPrice"], cancellation["isDraft"]) == ("cancel", 0, True)
@@ -513,6 +514,22 @@ class TestEasyvereinInvoice(BaseTestCase):
         sync_easyverein_payments()
         assert not [path for path, _payload in self.fake.patches if path.startswith("booking/")]
 
+    def test_cancellation_booking_in_the_event_project(self) -> None:
+        """The booking without amount of an automatic cancellation is created in the project of the event."""
+        save_single_config(self.run.event, "easyverein_project", "Q326")
+        sync_registration_invoice(self.registration.id)
+        Registration.objects.filter(pk=self.registration.pk).update(pay_what=0)
+        sync_registration_invoice(self.registration.id)
+        assert dict(self.fake.posts)["booking"]["bookingProject"] == 31
+
+        # An unknown project does not prevent the cancellation
+        save_single_config(self.run.event, "easyverein_project", "XXXX")
+        Registration.objects.filter(pk=self.registration.pk).update(pay_what=10)
+        sync_registration_invoice(self.registration.id)
+        exclusions = [payload for path, payload in self.fake.posts if path == "booking"]
+        assert len(exclusions) == 2
+        assert "bookingProject" not in exclusions[1]
+
     def test_unknown_project_does_not_block_payments(self) -> None:
         """With a project short name unknown to EasyVerein the payments are booked all the same."""
         save_single_config(self.run.event, "easyverein_project", "XXXX")
@@ -622,7 +639,7 @@ class TestEasyvereinInvoice(BaseTestCase):
         return list(EmailContent.objects.filter(recipients__recipient=recipient).order_by("id"))
 
     def test_registration_mail_waits_for_the_invoice(self) -> None:
-        """The confirmation waits for the invoice PDF and is sent with it; EasyVerein gets the date of sending."""
+        """The confirmation waits for the invoice PDF and is sent with it."""
         Registration.objects.filter(pk=self.registration.pk).update(modified=1)
         with self.captureOnCommitCallbacks(execute=True):
             update_registration_status(self._refresh())
@@ -639,7 +656,6 @@ class TestEasyvereinInvoice(BaseTestCase):
         assert [name for _path, name in mails[0].extra_attachments] == [f"{self.number(1)}.pdf"]
         invoice = get_current_invoice(self._refresh())
         assert invoice["mailed"] is True
-        assert (f"invoice/{invoice['id']}", {"dateSent": timezone.localdate().isoformat()}) in self.fake.patches
 
         # A change that issues no document is mailed right away, without documents
         Registration.objects.filter(pk=self.registration.pk).update(modified=2)
@@ -649,22 +665,37 @@ class TestEasyvereinInvoice(BaseTestCase):
         assert len(mails) == 2
         assert mails[1].extra_attachments == []
 
-    def test_cancellation_mail_with_the_cancellation_invoice(self) -> None:
-        """The cancellation is mailed with the cancellation invoice once issued, and the invoice never mailed."""
+    def test_cancellation_mail_without_the_cancellation_invoice(self) -> None:
+        """The cancellation is mailed once the invoice is cancelled, without the cancellation invoice."""
         with self._pdf_available():
+            Registration.objects.filter(pk=self.registration.pk).update(modified=1)
+            with self.captureOnCommitCallbacks(execute=True):
+                update_registration_status(self._refresh())
             sync_registration_invoice(self.registration.id)
+            assert [name for _path, name in self._participant_mails()[0].extra_attachments] == [f"{self.number(1)}.pdf"]
+
             Registration.objects.filter(pk=self.registration.pk).update(cancellation_date="2026-01-01")
             with self.captureOnCommitCallbacks(execute=True):
                 update_registration_cancellation(self._refresh())
-            assert self._participant_mails() == []
+            assert len(self._participant_mails()) == 1
 
             sync_registration_invoice(self.registration.id)
         mails = self._participant_mails()
+        assert len(mails) == 2
+        assert mails[1].extra_attachments == []
+        assert get_invoice_state(self._refresh())["invoices"][0]["cancel_id"]
+
+    def test_invoice_cancelled_before_mailing_is_not_sent(self) -> None:
+        """An invoice cancelled before its mail went out is not attached anymore, only the new one."""
+        sync_registration_invoice(self.registration.id)
+        Registration.objects.filter(pk=self.registration.pk).update(pay_what=0, modified=1)
+        with self._pdf_available():
+            with self.captureOnCommitCallbacks(execute=True):
+                update_registration_status(self._refresh())
+            sync_registration_invoice(self.registration.id)
+        mails = self._participant_mails()
         assert len(mails) == 1
-        assert [name for _path, name in mails[0].extra_attachments] == [
-            f"{self.number(1)}.pdf",
-            f"{self.number(1)}-S.pdf",
-        ]
+        assert [name for _path, name in mails[0].extra_attachments] == [f"{self.number(2)}.pdf"]
 
     def test_registration_mail_right_away_without_invoices(self) -> None:
         """Without EasyVerein invoices the confirmation is sent right away, as always."""
