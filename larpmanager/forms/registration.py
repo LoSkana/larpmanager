@@ -222,7 +222,7 @@ class RegistrationForm(BaseRegistrationForm):
             required=False,
             max_length=100,
             label=_("Code 'Bring a friend'"),
-            help_text=help_text_message % {"amount": self.params.get("bring_friend_discount_from", 0)},
+            help_text=help_text_message % {"amount": int(self.params.get("bring_friend_discount_from") or 0)},
         )
 
     def init_questions(self, event: Event, registration_counts: dict[str, Any]) -> None:
