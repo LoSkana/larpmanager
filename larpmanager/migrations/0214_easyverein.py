@@ -43,4 +43,9 @@ class Migration(migrations.Migration):
             name='language',
             field=models.CharField(choices=[('en', 'English'), ('it', 'Italiano'), ('es', 'Español'), ('de', 'Deutsch'), ('fr', 'Français'), ('cs', 'Čeština'), ('pl', 'Polski'), ('nl', 'Nederlands'), ('nb', 'Norsk'), ('sv', 'Svenska'), ('fi', 'suomi'), ('pt', 'Português'), ('el', 'Ελληνικά'), ('da', 'Dansk')], default=larpmanager.models.member.default_member_language, help_text='Preferred navigation language', max_length=3, null=True, verbose_name='Navigation language'),
         ),
+        migrations.AddField(
+            model_name='emailcontent',
+            name='extra_attachments',
+            field=models.JSONField(blank=True, default=list, verbose_name='Further attachments'),
+        ),
     ]

@@ -18222,3 +18222,6 @@ msgstr ""
 
 msgid "No EasyVerein project has this short name"
 msgstr "Geen EasyVerein-project heeft deze afkorting"
+
+msgid "Further attachments"
+msgstr "Overige bijlagen"

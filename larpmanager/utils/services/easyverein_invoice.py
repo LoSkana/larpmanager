@@ -575,6 +575,8 @@ def _cancel_invoice(client: EasyvereinClient, invoice: dict, contact_id: int, re
     )
     invoice["cancelled"] = True
     invoice["cancel_id"] = draft["id"]
+    invoice["cancel_number"] = f"{invoice['number']}-S"
+    invoice["cancel_mailed"] = False
     _exclude_from_booking(
         client,
         [invoice["id"], draft["id"]],
@@ -613,6 +615,15 @@ def _expected_items(registration: Registration, association_id: int) -> list[dic
 
 @background_auto(queue="easyverein", skip_duplicates=True)
 def sync_registration_invoice(registration_id: int) -> None:
+    """Bring the EasyVerein documents of a registration in line with its fee, then send the mails waiting for them."""
+    _sync_registration_invoice(registration_id)
+    # Imported here: the mails of the registrations import these services
+    from larpmanager.utils.services.easyverein_mail import send_waiting_registration_mails  # noqa: PLC0415
+
+    send_waiting_registration_mails(registration_id)
+
+
+def _sync_registration_invoice(registration_id: int) -> None:
     """Bring the EasyVerein documents of a registration in line with its current fee.
 
     All the documents of the registration are taken together. While nothing is paid,
@@ -713,6 +724,8 @@ def _issue_document(
         "total": float(_items_total(items)),
         "items": [{**item, "billingAccount": account_id} if account_id else dict(item) for item in items],
         "amounts": {key: str(amount) for key, amount in _amounts_by_key(items).items()},
+        # Not yet sent to the participant (documents tracked before have no flag and count as sent)
+        "mailed": False,
     }
     state["invoices"].append(document)
     state.pop("pending_number", None)

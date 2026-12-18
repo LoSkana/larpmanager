@@ -17816,3 +17816,6 @@ msgstr ""
 
 msgid "No EasyVerein project has this short name"
 msgstr "Intet EasyVerein-projekt har denne forkortelse"
+
+msgid "Further attachments"
+msgstr "Yderligere vedhæftninger"
