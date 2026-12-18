@@ -595,6 +595,17 @@ class TestEasyvereinInvoice(BaseTestCase):
         self.fake.pdf_url = "https://evil.example/x.pdf"
         assert get_invoice_pdf(self._refresh()) is None
 
+    def test_payment_information_of_members(self) -> None:
+        """Association and department members pay by direct debit, guests by transfer."""
+        sync_registration_invoice(self.registration.id)
+        assert self.fake.posts[-1][1]["paymentInformation"] == "account"
+
+        with patch("larpmanager.utils.services.easyverein_invoice.is_easyverein_association_member", return_value=True):
+            Registration.objects.filter(pk=self.registration.pk).update(pay_what=20)
+            sync_registration_invoice(self.registration.id)
+        issued = [payload for path, payload in self.fake.posts if path == "invoice/create-invoice"]
+        assert issued[-1]["paymentInformation"] == "debit"
+
     def test_display_pending(self) -> None:
         """Until the changed registration is invoiced again, the previous invoice is not shown."""
         save_single_config(self.association, "easyverein_payment_info", "IBAN DE00, reference {number}")

@@ -66,7 +66,11 @@ from larpmanager.models.registration import Registration
 from larpmanager.templatetags.show_tags import _sanitize_html
 from larpmanager.utils.larpmanager.tasks import background_auto
 from larpmanager.utils.services.easyverein import EasyvereinClient, EasyvereinError, is_easyverein_active
-from larpmanager.utils.services.easyverein_member import country_name
+from larpmanager.utils.services.easyverein_member import (
+    country_name,
+    is_easyverein_association_member,
+    is_easyverein_department_member,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -352,6 +356,20 @@ def _difference_items(differences: dict[str, Decimal], items: list[dict], state:
     return lines
 
 
+def _payment_information(registration: Registration) -> str:
+    """Return how the invoice is paid: by direct debit for association and department members, else by transfer.
+
+    EasyVerein prints the matching closing text, the bank details for a transfer.
+    """
+    association_id = get_run_basic_cache(registration.run_id)["association_id"]
+    member_id = registration.member_id
+    if is_easyverein_association_member(member_id, association_id) or is_easyverein_department_member(
+        member_id, association_id
+    ):
+        return "debit"
+    return "account"
+
+
 @translation.override(INVOICE_LANGUAGE)
 def _invoice_payload(
     registration: Registration,
@@ -380,7 +398,7 @@ def _invoice_payload(
         "isDraft": False,
         "isTemplate": False,
         "isRequest": False,
-        "paymentInformation": "account",
+        "paymentInformation": _payment_information(registration),
         "date": today,
         "dateItHappend": today,
         "invoiceItems": items,
