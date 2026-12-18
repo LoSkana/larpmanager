@@ -18253,3 +18253,6 @@ msgstr ""
 
 msgid "No EasyVerein project has this short name"
 msgstr "Κανένα έργο EasyVerein δεν έχει αυτή τη συντομογραφία"
+
+msgid "Further attachments"
+msgstr "Επιπλέον συνημμένα"

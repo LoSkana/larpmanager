@@ -199,6 +199,7 @@ CONFIG_DEFAULT_PREFIXES: list[tuple[str, Any]] = [
     ("open_", "[]"),
     ("added_", "{}"),
     ("easyverein_invoice_", ""),
+    ("easyverein_mails_", ""),
 ]
 CONFIG_DEFAULT_SUFFIXES: list[tuple[str, Any]] = []
 

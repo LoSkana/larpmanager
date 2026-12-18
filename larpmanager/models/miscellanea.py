@@ -795,6 +795,9 @@ class EmailContent(UuidMixin, BaseModel):
 
     attachment_name = models.CharField(max_length=500, blank=True, null=True, verbose_name=_("Attachment Name"))
 
+    # Further attachments, as [absolute path, file name] pairs (e.g. the EasyVerein invoices)
+    extra_attachments = models.JSONField(default=list, blank=True, verbose_name=_("Further attachments"))
+
     search = models.CharField(max_length=500, blank=True, verbose_name=_("Search"))
 
     # Only bulk communications may carry the RFC 8058 one-click unsubscribe marker

@@ -20,8 +20,8 @@
 
 """Tests for the EasyVerein registration invoices and payment reconciliation."""
 
-from decimal import Decimal
 import json
+from decimal import Decimal
 from typing import Any
 from unittest.mock import MagicMock, patch
 
@@ -32,11 +32,13 @@ from django.utils import timezone, translation
 from larpmanager.accounting.registration import get_registration_iscr
 from larpmanager.cache.config import get_member_config, reset_element_configs, save_single_config
 from larpmanager.cache.feature import reset_association_features
+from larpmanager.mail.registration import update_registration_cancellation, update_registration_status
 from larpmanager.models.accounting import AccountingItemDiscount, AccountingItemPayment, Discount, DiscountType
 from larpmanager.models.association import AssociationConfig
 from larpmanager.models.base import Feature
 from larpmanager.models.form import RegistrationChoice, RegistrationOption, RegistrationQuestion
 from larpmanager.models.member import Member, Membership, get_user_membership
+from larpmanager.models.miscellanea import EmailContent
 from larpmanager.models.registration import Registration, RegistrationTicket
 from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.utils.services.easyverein import EasyvereinClient, EasyvereinError, save_easyverein_token
@@ -57,6 +59,7 @@ from larpmanager.utils.services.easyverein_invoice import (
     update_guest_contact,
     waits_for_profile,
 )
+from larpmanager.utils.services.easyverein_mail import send_waiting_registration_mails
 
 
 class FakeEasyverein:
@@ -605,6 +608,73 @@ class TestEasyvereinInvoice(BaseTestCase):
             sync_registration_invoice(self.registration.id)
         issued = [payload for path, payload in self.fake.posts if path == "invoice/create-invoice"]
         assert issued[-1]["paymentInformation"] == "debit"
+
+    def _pdf_available(self) -> Any:
+        """Serve a PDF for every EasyVerein document from now on."""
+        self.fake.pdf_url = "https://easyverein.com/app/file?category=invoice&path=x.pdf"
+        response = MagicMock(headers={"Content-Type": "application/pdf"})
+        response.raw.read.return_value = b"%PDF-1.4"
+        return patch.object(requests.Session, "get", autospec=True, return_value=response)
+
+    def _participant_mails(self) -> list[EmailContent]:
+        """Return the mails queued for the participant, oldest first."""
+        recipient = self.registration.member.email
+        return list(EmailContent.objects.filter(recipients__recipient=recipient).order_by("id"))
+
+    def test_registration_mail_waits_for_the_invoice(self) -> None:
+        """The confirmation waits for the invoice PDF and is sent with it; EasyVerein gets the date of sending."""
+        Registration.objects.filter(pk=self.registration.pk).update(modified=1)
+        with self.captureOnCommitCallbacks(execute=True):
+            update_registration_status(self._refresh())
+        assert self._participant_mails() == []
+
+        # Issued, but EasyVerein has no PDF yet
+        sync_registration_invoice(self.registration.id)
+        assert self._participant_mails() == []
+
+        with self._pdf_available():
+            send_waiting_registration_mails(self.registration.id)
+        mails = self._participant_mails()
+        assert len(mails) == 1
+        assert [name for _path, name in mails[0].extra_attachments] == [f"{self.number(1)}.pdf"]
+        invoice = get_current_invoice(self._refresh())
+        assert invoice["mailed"] is True
+        assert (f"invoice/{invoice['id']}", {"dateSent": timezone.localdate().isoformat()}) in self.fake.patches
+
+        # A change that issues no document is mailed right away, without documents
+        Registration.objects.filter(pk=self.registration.pk).update(modified=2)
+        with self.captureOnCommitCallbacks(execute=True):
+            update_registration_status(self._refresh())
+        mails = self._participant_mails()
+        assert len(mails) == 2
+        assert mails[1].extra_attachments == []
+
+    def test_cancellation_mail_with_the_cancellation_invoice(self) -> None:
+        """The cancellation is mailed with the cancellation invoice once issued, and the invoice never mailed."""
+        with self._pdf_available():
+            sync_registration_invoice(self.registration.id)
+            Registration.objects.filter(pk=self.registration.pk).update(cancellation_date="2026-01-01")
+            with self.captureOnCommitCallbacks(execute=True):
+                update_registration_cancellation(self._refresh())
+            assert self._participant_mails() == []
+
+            sync_registration_invoice(self.registration.id)
+        mails = self._participant_mails()
+        assert len(mails) == 1
+        assert [name for _path, name in mails[0].extra_attachments] == [
+            f"{self.number(1)}.pdf",
+            f"{self.number(1)}-S.pdf",
+        ]
+
+    def test_registration_mail_right_away_without_invoices(self) -> None:
+        """Without EasyVerein invoices the confirmation is sent right away, as always."""
+        save_single_config(self.association, "easyverein_invoices", "")
+        Registration.objects.filter(pk=self.registration.pk).update(modified=1)
+        with self.captureOnCommitCallbacks(execute=True):
+            update_registration_status(self._refresh())
+        mails = self._participant_mails()
+        assert len(mails) == 1
+        assert mails[0].extra_attachments == []
 
     def test_display_pending(self) -> None:
         """Until the changed registration is invoiced again, the previous invoice is not shown."""
