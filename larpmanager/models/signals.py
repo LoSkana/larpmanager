@@ -385,6 +385,7 @@ from larpmanager.utils.services.experience import (
     on_rule_abilities_m2m_changed,
 )
 from larpmanager.utils.services.inventory import generate_base_inventories
+from larpmanager.utils.services.mattermost import queue_registration_mattermost
 from larpmanager.utils.services.miscellanea import auto_rotate_vertical_photos
 from larpmanager.utils.services.writing import replace_character_names_before_save
 from larpmanager.utils.users.member import create_member_profile_for_user, process_membership_status_updates
@@ -1543,6 +1544,10 @@ def post_save_registration_cache(sender: type, instance: Registration, created: 
 
     # Process ticket options, accounting, and caches shared with other registration-save paths
     apply_registration_post_save_updates(instance)
+
+    # Bring confirmed participants into the Mattermost team and channels of the event
+    if not instance.deleted:
+        queue_registration_mattermost(instance)
 
 
 @receiver(character_registration_updated)
