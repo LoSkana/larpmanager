@@ -20,7 +20,7 @@
 
 """Tests for registration accounting functions"""
 
-from datetime import date, timedelta
+from datetime import date, datetime, time, timedelta
 from decimal import Decimal
 from typing import Any
 from unittest.mock import patch
@@ -69,6 +69,15 @@ from larpmanager.models.registration import (
 )
 from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.utils.core.common import get_display_choice
+
+
+def _local_days_ago(days: int) -> datetime:
+    """Return noon of the local day `days` days ago.
+
+    Subtracting ``timedelta(days=...)`` from ``timezone.now()`` moves by 24-hour steps: across a daylight
+    saving change the local date shifts by one day in the hour around midnight.
+    """
+    return timezone.make_aware(datetime.combine(timezone.localdate() - timedelta(days=days), time(12)))
 
 
 class TestRegistrationCalculationFunctions(BaseTestCase):
@@ -1271,7 +1280,7 @@ class TestQuotaCheckFallbackLogic(BaseTestCase):
         # Set event 90 days in future, registration created 10 days ago
         run.start = timezone.localdate() + timedelta(days=90)
         run.save()
-        registration.created = timezone.now() - timedelta(days=10)
+        registration.created = _local_days_ago(10)
 
         # 3 quotas: quota 1 deadline ~18 days, quota 2 ~23 days (both within alert), quota 3 ~56 days
         registration.quotas = 3
@@ -1302,7 +1311,7 @@ class TestQuotaCheckFallbackLogic(BaseTestCase):
         # This creates: quota 1 @ 88 days (beyond alert), quota 2 @ -20 days (overdue), quota 3 @ 40 days (beyond alert)
         run.start = timezone.localdate() + timedelta(days=100)
         run.save()
-        registration.created = timezone.now() - timedelta(days=80)
+        registration.created = _local_days_ago(80)
 
         # 3 quotas
         registration.quotas = 3
@@ -1333,7 +1342,7 @@ class TestQuotaCheckFallbackLogic(BaseTestCase):
         # This creates: quota 1 @ 18 days, quota 2 @ 23 days (both within alert)
         run.start = timezone.localdate() + timedelta(days=90)
         run.save()
-        registration.created = timezone.now() - timedelta(days=10)
+        registration.created = _local_days_ago(10)
 
         # 3 quotas: first two within alert (18, 23 days), third beyond (56 days)
         registration.quotas = 3
@@ -1362,7 +1371,7 @@ class TestQuotaCheckFallbackLogic(BaseTestCase):
         # Event 50 days in future, registration created 60 days ago
         run.start = timezone.localdate() + timedelta(days=50)
         run.save()
-        registration.created = timezone.now() - timedelta(days=60)
+        registration.created = _local_days_ago(60)
 
         # 4 quotas: first 3 overdue, last one within alert
         registration.quotas = 4
@@ -1390,7 +1399,7 @@ class TestQuotaCheckFallbackLogic(BaseTestCase):
         # Event 90 days in future, registration created 20 days ago
         run.start = timezone.localdate() + timedelta(days=90)
         run.save()
-        registration.created = timezone.now() - timedelta(days=20)
+        registration.created = _local_days_ago(20)
 
         # 3 quotas, first one overdue
         registration.quotas = 3
