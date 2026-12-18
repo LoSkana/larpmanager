@@ -1001,6 +1001,100 @@ body.landing .feat p {
   margin: 0;
 }
 
+.my_hub .hub-run-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.my_hub .hub-run-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transition:
+    box-shadow 0.15s,
+    border-color 0.15s;
+}
+
+.my_hub .hub-run-card:hover {
+  border-color: var(--teal-deep);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.my_hub .hub-run-cover-link {
+  display: block;
+  line-height: 0;
+}
+
+.my_hub .hub-run-cover {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.my_hub .hub-run-cover-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper-soft);
+}
+
+.my_hub .hub-run-cover-placeholder i {
+  font-size: 2.5rem;
+  opacity: 0.3;
+}
+
+.my_hub .hub-run-body {
+  flex: 1;
+  padding: 0.85rem 1rem 0.5rem;
+  text-align: center;
+}
+
+.my_hub .hub-run-title {
+  margin: 0 0 0.6em;
+  font-size: 1.05rem;
+}
+
+.my_hub .hub-run-title a {
+  color: var(--teal-dark);
+  text-decoration: none;
+}
+
+.my_hub .hub-run-meta {
+  margin-bottom: 0.3em;
+  font-size: 0.88rem;
+  color: var(--text-dim);
+}
+
+.my_hub .hub-run-meta i {
+  width: 1.1em;
+  color: var(--teal-deep);
+}
+
+.my_hub .hub-run-footer {
+  padding: 0.6rem 1rem;
+  border-top: 1px solid var(--line);
+  background: var(--card);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.my_hub .hub-run-footer .acc_link {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .my_hub .hub-run-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- About page ---------- */
 
 body.landing .about-prose {

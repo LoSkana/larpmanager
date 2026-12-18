@@ -1219,7 +1219,7 @@ def set_seo(context: dict, title: str, description: str) -> None:
 
 
 def get_personal_area(context: dict) -> None:
-    """Retrieves infos for the user's personal registrations, managed orgs, and managed events."""
+    """Retrieves infos for the user's upcoming registrations, managed orgs, and managed events."""
     member = context.get("member")
     if not member:
         return
@@ -1227,8 +1227,8 @@ def get_personal_area(context: dict) -> None:
     # Fetch all memberships in one query, keyed by association_id
     memberships = {m.association_id: m for m in Membership.objects.filter(member=member)}
 
-    # Group registrations by association and build status-annotated list per group
-    all_regs = get_member_registrations(member).order_by("-run__start")
+    # Group upcoming registrations by association and build status-annotated list per group
+    all_regs = get_member_registrations(member).filter(run__end__gte=timezone.localdate()).order_by("run__start")
     regs_by_assoc: dict = {}
     for reg in all_regs:
         regs_by_assoc.setdefault(get_run_association_id(reg.run_id, context=context), []).append(reg)
@@ -1240,7 +1240,7 @@ def get_personal_area(context: dict) -> None:
             membership, _ = Membership.objects.get_or_create(member=member, association_id=association_id)
         registration_list.extend(build_registration_list(member, regs, association_id, membership))
 
-    registration_list.sort(key=lambda r: r.run.start, reverse=True)
+    registration_list.sort(key=lambda r: r.run.start or date.max)
     context["registration_list"] = registration_list
 
     # Retrieve association roles

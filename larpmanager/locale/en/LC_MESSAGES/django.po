@@ -6742,6 +6742,9 @@ msgstr ""
 msgid "Your Events"
 msgstr ""
 
+msgid "Upcoming events"
+msgstr ""
+
 msgid "You don't have any registrations yet."
 msgstr ""
 
