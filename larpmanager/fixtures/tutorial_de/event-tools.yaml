@@ -1,0 +1,56 @@
+name: Werkzeuge für Veranstaltungen
+descr: |-
+  <p>Dieses Tutorial stellt kleinere Werkzeuge vor, die das Team vor und während der Veranstaltung unterstützen: Probleme und Meilensteine verfolgen, Dateien bereitstellen, geschützte Medien teilen und Inhalte aus einer anderen Veranstaltung kopieren.</p>
+  <hr>
+  <h2>Probleme</h2>
+  <p><em>Ein Ticketsystem, um Probleme während der Veranstaltung zu erfassen und nachzuverfolgen.</em> Aktiviere dazu das Feature <a href="/redirect/event/manage/features/problems/on/" target="_blank" rel="noopener"><strong>Probleme</strong></a>.</p>
+  <p>Öffne <a href="/redirect/event/manage/problems/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Probleme</strong></a> und klicke auf „Neu“:</p>
+  <p><img src="/static/tutorials/415_event-tools_01.webp" alt="Neues Problem" width="1260" height="716"></p>
+  <ul>
+  <li><strong>Schweregrad</strong>: von 1 – ROT (am schwerwiegendsten) bis 4 – GRÜN.</li>
+  <li><strong>Status</strong>: OFFEN, IN BEARBEITUNG oder GESCHLOSSEN.</li>
+  <li><strong>Ort</strong>: Wo das Problem aufgetreten ist.</li>
+  <li><strong>Zeitpunkt</strong>: Wann es aufgetreten ist.</li>
+  <li><strong>Was</strong>: Was passiert ist.</li>
+  <li><strong>Wer</strong>: Wer beteiligt ist.</li>
+  </ul>
+  <p>Teammitglieder können Kommentare hinzufügen und sich um ein Problem kümmern, bis es geschlossen ist.</p>
+  <hr>
+  <h2>Meilensteine</h2>
+  <p><em>Verfolge die Vorbereitung der Veranstaltung mit Fristen und Verantwortlichen.</em> Aktiviere dazu das Feature <a href="/redirect/event/manage/features/milestones/on/" target="_blank" rel="noopener"><strong>Meilensteine</strong></a>.</p>
+  <p>Öffne <a href="/redirect/event/manage/milestones/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Meilensteine</strong></a> und klicke auf „Neu“:</p>
+  <p><img src="/static/tutorials/415_event-tools_02.webp" alt="Neuer Meilenstein" width="1260" height="507"></p>
+  <ul>
+  <li><strong>Name</strong>: Was erledigt werden muss.</li>
+  <li><strong>Status</strong>: Zu erledigen, In Bearbeitung oder Abgeschlossen.</li>
+  <li><strong>Beschreibung</strong>: Weitere Einzelheiten.</li>
+  <li><strong>Frist</strong>: Bis wann es erledigt sein muss.</li>
+  <li><strong>Zugewiesen an</strong>: Das verantwortliche Teammitglied.</li>
+  </ul>
+  <hr>
+  <h2>Dateien bereitstellen</h2>
+  <p><em>Lade Dateien zu LarpManager hoch und teile sie über einen Link.</em> Aktiviere dazu das Feature <a href="/redirect/event/manage/features/utils/on/" target="_blank" rel="noopener"><strong>Hilfswerkzeuge</strong></a>.</p>
+  <p>Öffne <a href="/redirect/event/manage/utils/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Dienstprogramm</strong></a> und klicke auf „Neu“:</p>
+  <p><img src="/static/tutorials/415_event-tools_03.webp" alt="Neue bereitgestellte Datei" width="1260" height="256"></p>
+  <p>Jede Datei erhält einen Link, der auf ihrem <strong>Code</strong> basiert. Diesen kannst du mit dem Team oder den Teilnehmenden teilen. Auch Hintergrundbilder für PDF-Characterbögen und Handouts lassen sich so bereitstellen.</p>
+  <hr>
+  <h2>Einmalinhalte</h2>
+  <p><em>Stelle Video- oder Audiodateien über Links bereit, die nur einmal funktionieren.</em> Aktiviere dazu das Feature <a href="/redirect/event/manage/features/onetime_content/on/" target="_blank" rel="noopener"><strong>Einmalinhalte</strong></a>.</p>
+  <p>Lade die Datei unter <a href="/redirect/event/manage/onetimes/content/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Inhalt</strong></a> hoch:</p>
+  <p><img src="/static/tutorials/415_event-tools_04.webp" alt="Neuer Einmalinhalt" width="1260" height="563"></p>
+  <ul>
+  <li><strong>Name des Inhalts</strong>: Aussagekräftiger Name des Inhalts.</li>
+  <li><strong>Beschreibung</strong>: Optionale Beschreibung.</li>
+  <li><strong>Mediendatei</strong>: Video- oder Audiodatei (MP4, WebM oder MP3 empfohlen).</li>
+  <li><strong>Aktiv</strong>: Deaktiviere diese Option, damit der Inhalt nicht verfügbar ist.</li>
+  </ul>
+  <p>Erstelle anschließend unter <a href="/redirect/event/manage/onetimes/tokens/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Wertmarken</strong></a> die Zugriffslinks und füge bei Bedarf eine Notiz hinzu (zum Beispiel den Namen der empfangenden Person). Jeder Link kann nur einmal geöffnet werden. LarpManager protokolliert, wann, von wem und von wo aus er verwendet wurde.</p>
+  <hr>
+  <h2>Aus einer anderen Veranstaltung kopieren</h2>
+  <p><em>Verwende die Einstellungen einer früheren Veranstaltung erneut.</em> Aktiviere dazu das Feature <a href="/redirect/event/manage/features/copy/on/" target="_blank" rel="noopener"><strong>Kopieren</strong></a>.</p>
+  <p>Öffne <a href="/redirect/event/manage/copy/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Kopieren</strong></a>, wähle unter <strong>Vorlage</strong> die Veranstaltung aus, aus der du kopieren möchtest, und wähle unter <strong>Ziel</strong> die zu kopierenden Elemente (Konfiguration, Tickets, Anmeldeformular, Characters, Fraktionen und mehr):</p>
+  <p><img src="/static/tutorials/415_event-tools_05.webp" alt="Elemente aus einer anderen Veranstaltung kopieren" width="992" height="656"></p>
+  <p><em>Hinweis: Elemente dieser Veranstaltung mit demselben Namen werden überschrieben.</em></p>
+  <hr>
+  <p><em>Verwandte Tutorials: <a href="/tutorials/writing-extras/" target="_blank" rel="noopener"><em><strong>Zusatztexte</strong></em></a>, <a href="/tutorials/organization-tools/" target="_blank" rel="noopener"><em><strong>Werkzeuge für die Organisation</strong></em></a>, <a href="/tutorials/checkin/" target="_blank" rel="noopener"><em><strong>Anreise-Check-in</strong></em></a></em></p>
+source_sha256: 0304a6a6051734928a7bb5d18af67b46b1dbd432dd0a13bb820023a1b58863b0

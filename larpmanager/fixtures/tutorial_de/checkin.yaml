@@ -1,0 +1,61 @@
+name: Anreise-Check-in
+descr: |-
+  <p>In diesem Tutorial erfährst du, wie du Teilnehmende vor Ort per QR-Code als anwesend markierst – auch ohne Internetverbindung. Nutze den Check-in, wenn du bei deiner Veranstaltung eine schnelle, papierlose Akkreditierung ermöglichen möchtest.</p>
+  <hr>
+  <h2>Check-in aktivieren</h2>
+  <p>Aktiviere dazu das Feature <a href="/redirect/event/manage/features/checkin/on/" target="_blank" rel="noopener"><strong>Check-in</strong></a>.</p>
+  <p>Im Veranstaltungs-Dashboard wird die neue Seite <a href="/redirect/event/manage/checkin/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Check-in</strong></a> verfügbar.</p>
+  <p><em>Hinweis: Damit auch andere Teammitglieder den Check-in nutzen können, weise ihnen die Berechtigung <strong>Check-in</strong> unter <a href="/redirect/event/manage/roles/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Rollen</strong></a> zu.</em></p>
+  <hr>
+  <h2>QR-Code der Teilnehmenden</h2>
+  <p>Sobald das Feature aktiv ist, erhält jede teilnehmende Person einen persönlichen QR-Code, der mit ihrer Anmeldung verknüpft ist:</p>
+  <ul>
+  <li>Er wird auf der Veranstaltungsseite neben dem Anmeldestatus angezeigt.</li>
+  <li>Er wird als Bild an die Anmeldebestätigung und an Aktualisierungs-E-Mails angehängt.</li>
+  </ul>
+  <p><img src="/static/tutorials/400_checkin_02.webp" alt="Check-in-QR-Code auf der Veranstaltungsseite" width="625" height="340"></p>
+  <p>Bitte die Teilnehmenden, den Code auf dem Smartphone oder ausgedruckt mitzubringen. Der Code ändert sich nicht, wenn die Anmeldung bearbeitet wird.</p>
+  <hr>
+  <h2>Check-in-Seite</h2>
+  <p>Öffne <a href="/redirect/event/manage/checkin/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Check-in</strong></a>.</p>
+  <p><img src="/static/tutorials/400_checkin_03.webp" alt="Check-in-Seite" width="992" height="978"></p>
+  <p>Die Seite listet alle aktiven Anmeldungen der Veranstaltung auf (stornierte Anmeldungen und ausstehende Anmeldeanfragen sind ausgeschlossen). Folgende Spalten werden angezeigt:</p>
+  <ul>
+  <li><strong>Teilnehmende</strong>: Name der teilnehmenden Person.</li>
+  <li><strong>Character</strong>: zugewiesene Characters (mit ihrer Nummer, sofern Characternummern aktiviert sind).</li>
+  <li><strong>Zahlung</strong>: „Bezahlt“, wenn die Teilnahmegebühr vollständig bezahlt wurde, sonst „Ausstehend“.</li>
+  <li><strong>Anwesend</strong>: Gibt an, ob die Person bereits eingecheckt wurde.</li>
+  </ul>
+  <p>Mit dem Suchfeld kannst du die Liste nach Namen von Teilnehmenden oder Characters filtern.</p>
+  <p>Klicke auf das Info-Symbol am Anfang einer Zeile, um die Details der teilnehmenden Person zu öffnen: Ticket, Fraktion, Antworten im Anmeldeformular und Felder des Characterbogens.</p>
+  <p>Am unteren Seitenrand zeigt eine Zusammenfassung die Anzahl der Teilnehmenden mit Status <strong>Anwesend</strong>, <strong>Nicht gescannt</strong> sowie die <strong>Gesamtzahl</strong>.</p>
+  <p><em>Hinweis: Der Zahlungsstatus dient nur zur Information und verhindert den Check-in nicht.</em></p>
+  <hr>
+  <h2>QR-Code scannen</h2>
+  <p>Klicke auf <strong>QR-Code scannen</strong> und erlaube dem Browser, die Kamera zu verwenden. Richte die Kamera auf den QR-Code der teilnehmenden Person.</p>
+  <p><img src="/static/tutorials/400_checkin_04.webp" alt="QR-Code-Scanner nach einem Scan" width="452" height="466"></p>
+  <p>Sobald der Code erkannt wurde, wird die Person sofort als anwesend markiert. Im Pop-up erscheint „Eingecheckt:“ gefolgt von ihrem Namen. Du kannst weitere Codes scannen, ohne das Pop-up zu schließen.</p>
+  <ul>
+  <li>Gehört der Code nicht zu dieser Veranstaltung, erscheint die Meldung „Unbekannter QR-Code für diese Veranstaltung.“</li>
+  <li>Wird eine Person zweimal gescannt, bleibt der Zeitpunkt des ersten Check-ins erhalten.</li>
+  </ul>
+  <hr>
+  <h2>Manueller Check-in</h2>
+  <p>Kann eine teilnehmende Person ihren QR-Code nicht vorzeigen (Telefon verloren, Akku leer), suche sie über das Suchfeld auf <a href="/redirect/event/manage/checkin/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Check-in</strong></a>. Klicke dann in ihrer Zeile auf <strong>Einchecken</strong> und bestätige den Vorgang.</p>
+  <p><img src="/static/tutorials/400_checkin_05.webp" alt="Bestätigung für den manuellen Check-in" width="416" height="316"></p>
+  <hr>
+  <h2>Offline-Modus</h2>
+  <p>Beim Öffnen der Seite wird die gesamte Teilnehmendenliste heruntergeladen. Deshalb funktioniert die Seite auch dann weiter, wenn das Gerät die Verbindung verliert – etwa an abgelegenen oder schwer erreichbaren Veranstaltungsorten.</p>
+  <p>Oben auf der Seite zeigt eine Anzeige, ob du <strong>Online</strong> oder <strong>Offline</strong> bist. Offline werden Scans und manuelle Check-ins sofort in der Liste übernommen und im Browser gespeichert. Der Zähler <strong>Synchronisierung ausstehend</strong> zeigt, wie viele noch übertragen werden müssen.</p>
+  <p><img src="/static/tutorials/400_checkin_06.webp" alt="Offline-Modus mit ausstehenden Check-ins" width="983" height="68"></p>
+  <p>Sobald die Verbindung wiederhergestellt ist, werden ausstehende Check-ins automatisch übertragen; ihre ursprüngliche Scanzeit bleibt erhalten.</p>
+  <p><em>Hinweis: Öffne die Seite, solange du noch eine Verbindung hast, und verwende dasselbe Gerät und denselben Browser, bis alle ausstehenden Check-ins synchronisiert sind. Lösche die Browserdaten bis dahin nicht.</em></p>
+  <hr>
+  <h2>Erfahrungspunkte für die Anwesenheit</h2>
+  <p><em>Dafür muss auch das Feature <a href="/redirect/event/manage/features/experience/on/" target="_blank" rel="noopener"><strong>Erfahrungspunkte</strong></a> aktiviert sein (siehe Tutorial <a href="/tutorials/xp/" target="_blank" rel="noopener"><em><strong>Erfahrungspunkte</strong></em></a>).</em></p>
+  <p>Damit nur die Characters tatsächlich anwesender Teilnehmender Erfahrungspunkte erhalten, öffne <a href="/redirect/event/manage/experience/awards/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Zuweisungen</strong></a>, öffne das Menü <strong>Characters laden</strong> und wähle <strong>Von eingecheckten Teilnehmenden</strong>.</p>
+  <p><img src="/static/tutorials/400_checkin_07.webp" alt="Characters eingecheckter Teilnehmender laden" width="992" height="367"></p>
+  <p>Das neue Auszeichnungsformular wird mit den Characters aller eingecheckten Teilnehmenden vorausgefüllt. Lege die Anzahl der Punkte fest und speichere.</p>
+  <hr>
+  <p><em>Verwandte Tutorials: <a href="/tutorials/registrations/" target="_blank" rel="noopener"><em><strong>Anmeldungen</strong></em></a>, <a href="/tutorials/xp/" target="_blank" rel="noopener"><em><strong>Erfahrungspunkte</strong></em></a>, <a href="/tutorials/event-tools/" target="_blank" rel="noopener"><em><strong>Veranstaltungswerkzeuge</strong></em></a></em></p>
+source_sha256: f5e9c4ad8b0225d2b8c8047b42d724c9478d869a6a4bb2ec85bd2bca02be9583

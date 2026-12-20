@@ -1,0 +1,67 @@
+name: Charactererstellung
+descr: |-
+  <p>Mit der Funktion zur Charactererstellung können Teilnehmende eigene Characters direkt auf der Plattform erstellen und bearbeiten. In dieser Anleitung erfährst du, wie du die maximale Characteranzahl und den Freigabeprozess einstellst und wie der Erstellungsablauf aus Sicht der Teilnehmenden aussieht.</p>
+  <h2>Charactererstellung</h2>
+  <p>Mit dieser Funktion können Teilnehmende Characters erstellen und bearbeiten. Aktiviere dazu die Funktion <a href="/redirect/event/manage/features/user_character/on/" target="_blank" rel="noopener"><strong>Charactererstellung</strong></a>.</p>
+  <p>Unter <a href="/redirect/event/manage/config/user_character/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Konfiguration &gt; Charactererstellung</strong></a> stehen dir folgende Optionen zur Verfügung:</p>
+  <p><img src="/static/tutorials/200_character-creation_01.webp" alt="Einstellungen zur Charactererstellung" width="983" height="295"></p>
+  <hr>
+  <h3>Maximale Anzahl</h3>
+  <p>Mit der Option <strong>Maximale Anzahl</strong> legst du fest, wie viele Characters eine teilnehmende Person erstellen kann:</p>
+  <p>Bei <strong>0</strong> kann die Person keine Characters erstellen, aber von Mitarbeitenden erstellte und ihr zugewiesene Characters bearbeiten.</p>
+  <p>Ist der Wert größer als <strong>0</strong>, ist die Person angemeldet und hat aktuell weniger Characters als die festgelegte Anzahl, wird sie aufgefordert, einen neuen Character zu erstellen.</p>
+  <p><img src="/static/tutorials/200_character-creation_02.webp" alt="Aufforderung, einen Character zu erstellen" width="518" height="62"></p>
+  <hr>
+  <p>Nach der Erstellung eines Characters erscheinen in der Seitenleiste neue Links, über die du die Characterseite öffnen oder den Character bearbeiten kannst:</p>
+  <p><img src="/static/tutorials/200_character-creation_03.webp" alt="Charactereinträge im Menü" width="266" height="86"></p>
+  <p><em>Hinweis: Wenn eine teilnehmende Person einen Character erstellt, wird dieser ihr für die Veranstaltung automatisch zugewiesen.</em></p>
+  <p><em>Hinweis: Ist die Funktion <strong>Kampagne</strong> aktiv und hat die teilnehmende Person in der übergeordneten Veranstaltung einen Character erstellt, wird dieser Character ihr auch bei der Anmeldung zu einer neuen Veranstaltung automatisch zugewiesen.</em></p>
+  <hr>
+  <h2>Freigabe</h2>
+  <p>Du kannst einen Freigabeprozess für Characters einrichten. Dabei muss jede teilnehmende Person ihren Character einreichen und Mitarbeitende müssen ihn freigeben, bevor er verwendet werden kann.</p>
+  <p>Aktiviere dazu die Option <strong>Freigabe</strong>. Beim Bearbeiten von Characters wird ein Feld <strong>Status</strong> unter <a href="/redirect/event/manage/characters/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Characters</strong></a> hinzugefügt.</p>
+
+  <p>Folgende Werte sind möglich:</p>
+  <ul>
+  <li><strong>Erstellung</strong>: Der Character wurde erstellt.</li>
+  <li><strong>Eingereicht</strong>: Die teilnehmende Person hat den Character zur Freigabe durch Mitarbeitende eingereicht.</li>
+  <li><strong>Überarbeitung</strong>: Mitarbeitende haben Änderungen angefordert.</li>
+  <li><strong>Freigegeben</strong>: Der Character wurde freigegeben.</li>
+  </ul>
+  <hr>
+  <p>Im Characterformular der teilnehmenden Person ist <em>nur bei Status „Erstellung“</em> folgender Link verfügbar:</p>
+  <p><img src="/static/tutorials/200_character-creation_05.webp" alt="Aufforderung, den Character einzureichen" width="693" height="62"></p>
+  <p>Nach der Bestätigung erhält der Character den Status <strong>Eingereicht.</strong></p>
+  <hr>
+  <p><em>Characters erscheinen erst in der Galerie, wenn sie den Status <strong>Freigegeben</strong> haben.</em></p>
+  <p><em>Für jede Statusänderung kannst du unter <a href="/redirect/event/manage/texts/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Texte</strong></a> einen eigenen Text festlegen. Wähle dazu den passenden Typ aus.</em></p>
+  <hr>
+  <p>Zusätzlich kannst du für jedes Characterfeld unter <a href="/redirect/event/manage/writing/form/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Blatt</strong></a> festlegen, in welchen Phasen es bearbeitet werden kann:</p>
+  <p><img src="/static/tutorials/200_character-creation_06.webp" alt="Phasen, in denen ein Feld bearbeitet werden kann" width="1260" height="95"></p>
+  <p><em><strong>Wichtig</strong>: Diese Funktion ist für Veranstaltungen mit <strong>einer Sitzung</strong> gedacht. Bei Veranstaltungen mit mehreren Sitzungen, in denen verschiedene Teilnehmende denselben Character spielen, verwende stattdessen die <a href="/tutorials/characters/#character-customization" target="_blank" rel="noopener"><em><strong>Characteranpassung</strong></em></a>.</em></p>
+  <hr>
+  <h2>Aktive und inaktive Characters</h2>
+  <p><em>Diese Funktion ist nur verfügbar, wenn die Funktion <a href="/redirect/manage/features/campaign/on/" target="_blank" rel="noopener"><strong>Kampagne</strong></a> aktiv ist.</em></p>
+  <p>In einer Kampagne kann es vorkommen, dass sich ein Character dauerhaft zur Ruhe setzt, stirbt oder aus einem anderen Grund nicht weiterspielen kann. Du kannst dies abbilden, indem du den Character als <strong>Inaktiv</strong> markierst.</p>
+  <p>Öffne dazu das Bearbeitungsformular des Characters unter <a href="/redirect/event/manage/characters/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Characters</strong></a>. Ist die Kampagnenfunktion aktiv, wird dort ein Kontrollkästchen <strong>Aktiv</strong> angezeigt.</p>
+
+  <p>Standardmäßig sind alle Characters <strong>aktiv</strong>. Entferne das Häkchen, um einen Character als <strong>inaktiv</strong> zu markieren:</p>
+  <ul>
+  <li>Der Character kann keiner teilnehmenden Person mehr manuell oder automatisch zugewiesen werden. Zuweisungen für noch nicht begonnene Veranstaltungen werden automatisch gelöscht.</li>
+  <li>Inaktive Characters werden nicht auf die maximale Characteranzahl der teilnehmenden Person angerechnet. So kann sie einen neuen Character erstellen oder erhalten, ohne das Limit zu überschreiten.</li>
+  </ul>
+  <hr>
+  <p>Unter <a href="/redirect/event/manage/characters/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Characters</strong></a> wird eine Spalte <strong>Aktiv</strong> angezeigt. Blende sie über die Spaltenauswahl ein. Ein Häkchen bedeutet, dass der Character aktiv ist; ohne Häkchen ist er inaktiv.</p>
+  <p>Auch auf der Seite <strong>Characters</strong> der teilnehmenden Person werden Kampagnen-Characters nach Kampagne gruppiert und mit einer Spalte <strong>Aktiv</strong> angezeigt. Ein Häkchen bedeutet, dass der Character noch im Spiel ist; ohne Häkchen ist er aus dem Spiel ausgeschieden.</p>
+  <p><em>Hinweis: Inaktive Characters bleiben sichtbar, damit ihr Characterbogen und ihre Spielgeschichte erhalten bleiben.</em></p>
+  <hr>
+  <h2>Beziehungen zwischen Spielenden</h2>
+  <p>Mit dieser Funktion können Teilnehmende Beziehungen zwischen ihrem Character und anderen Characters beschreiben. Aktiviere dazu die Funktion <a href="/redirect/event/manage/features/player_relationships/on/" target="_blank" rel="noopener"><strong>Beziehungen zwischen Spielenden</strong></a>.</p>
+  <p>Auf der Seite der teilnehmenden Person wird eine Schaltfläche <strong>„Beziehung“</strong> hinzugefügt:</p>
+  <p><img src="/static/tutorials/200_character-creation_08.webp" alt="Beziehungen im Charactermenü" width="266" height="121"></p>
+  <p>Mit einem Klick auf <strong>„Neu“</strong> öffnest du das Beziehungsformular.</p>
+  <p><img src="/static/tutorials/200_character-creation_09.webp" alt="Formular für eine neue Beziehung" width="992" height="688"></p>
+  <p><em>Beziehungen werden am Ende der Characterseite aufgeführt.</em></p>
+  <hr>
+  <p><em>Verwandte Anleitungen: <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a>, <a href="/tutorials/character-form/" target="_blank" rel="noopener"><em><strong>Characterbogen</strong></em></a>, <a href="/tutorials/casting/" target="_blank" rel="noopener"><em><strong>Besetzung</strong></em></a></em></p>
+source_sha256: 29d67b128b57ebaaabf9c8eeed576848715950a2b3833607027d2d0733207e9c

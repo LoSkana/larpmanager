@@ -1,0 +1,26 @@
+name: Organisationseinstellungen
+descr: |-
+  <p>In diesem Tutorial erfährst du, wie du die wichtigsten Einstellungen deiner Organisation änderst, in der alle deine Veranstaltungen verwaltet werden, und wie du Funktionen aktivierst, die für alle Veranstaltungen gelten. Wie du eine neue Organisation erstellst, erfährst du im Tutorial <a href="/tutorials/first-steps/" target="_blank" rel="noopener"><em><strong>Erste Schritte</strong></em></a>.</p>
+  <hr>
+  <h2>Einstellungen der Organisation</h2>
+  <p>Um die Einstellungen deiner Organisation zu ändern, öffne <a href="/redirect/manage/organization/" target="_blank" rel="noopener"><strong>Verein &gt; Verein</strong></a>:</p>
+  <ul>
+  <li><strong>Name der Organisation</strong>: Der vollständige Name deiner Organisation, der überall auf der Plattform angezeigt wird.</li>
+  <li><strong>Logo</strong>: Optional ein Bild als Logo deiner Organisation. Du kannst Bilder in beliebigem Format und beliebiger Größe hochladen; sie werden automatisch skaliert.</li>
+  <li><strong>Kontakt-E-Mail</strong>: Die zentrale E-Mail-Adresse, über die Teilnehmende deine Organisation kontaktieren können.</li>
+  <li><strong>Zahlungswährung</strong>: Die Währung für alle Zahlungen und Preisangaben.</li>
+  <li><strong>Zeitzone</strong>: Die Zeitzone, die beim Eingeben und Anzeigen von Datum und Uhrzeit verwendet wird.</li>
+  <li><strong>Land</strong>: Das Land deiner Organisation. Es aktiviert länderspezifische Funktionen.</li>
+  </ul>
+  <p><em>Hinweis: Die beim Erstellen der Organisation gewählte Subdomain kann hier nicht geändert werden.</em></p>
+  <hr>
+  <h2>Funktionen der Organisation</h2>
+  <p><em>Hinweis: Funktionen stehen zur Verfügung, sobald die Organisation den Lite-Modus verlassen hat (siehe <a href="/tutorials/first-steps/#activation-checklist" target="_blank" rel="noopener"><em><strong>Aktivierungs-Checkliste</strong></em></a>).</em></p>
+  <p>LarpManager bietet über 100 Funktionen, die du nur bei Bedarf aktivierst. Manche gelten für die gesamte Organisation und damit für alle ihre Seiten und Veranstaltungen. Andere gelten für eine einzelne Veranstaltung und sind nur dort aktiv (siehe <a href="/tutorials/manage-events/#event-features" target="_blank" rel="noopener"><em><strong>Veranstaltungen verwalten</strong></em></a>).</p>
+  <p>Um Funktionen für die gesamte Organisation zu aktivieren, öffne <a href="/redirect/manage/features/" target="_blank" rel="noopener"><strong>Verein &gt; Funktionen</strong></a>:</p>
+  <p><img src="/static/tutorials/040_advanced-features_01.webp" alt="Funktionen der Organisation" width="992" height="576"></p>
+  <p>Klicke auf den Namen einer Funktion, um ein Fenster mit ihrer Beschreibung zu öffnen. Wähle die Funktionen aus, die du aktivieren möchtest, und bestätige die Auswahl.</p>
+  <p>Für manche Funktionen sind weitere Einstellungen unter <a href="/redirect/manage/config/" target="_blank" rel="noopener"><strong>Verein &gt; Konfiguration</strong></a> nötig.</p>
+  <hr>
+  <p><em>Verwandte Tutorials: <a href="/tutorials/first-steps/" target="_blank" rel="noopener"><em><strong>Erste Schritte</strong></em></a>, <a href="/tutorials/organization-roles/" target="_blank" rel="noopener"><em><strong>Rollen in der Organisation</strong></em></a>, <a href="/tutorials/organization-appearance/" target="_blank" rel="noopener"><em><strong>Erscheinungsbild der Organisation</strong></em></a>, <a href="/tutorials/manage-events/" target="_blank" rel="noopener"><em><strong>Veranstaltungen verwalten</strong></em></a></em></p>
+source_sha256: 2977128f1cee839fc8a2f8689dca250c88ceed0e5a9b3171c22d681275292b2c

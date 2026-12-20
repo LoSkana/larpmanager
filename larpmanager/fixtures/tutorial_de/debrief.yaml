@@ -1,0 +1,40 @@
+name: Feedback nach der Veranstaltung
+descr: |-
+  <p>In diesem Tutorial erfährst du, wie du nach der Veranstaltung mit einem Feedbackformular Rückmeldungen der Teilnehmenden sammelst und ihre Antworten auswertest. So findest du heraus, was gut lief, was du verbessern kannst und ob die Teilnehmenden wiederkommen möchten.</p>
+  <hr>
+  <h2>Feedback aktivieren</h2>
+  <p>Aktiviere dazu das Feature <a href="/redirect/event/manage/features/debrief/on/" target="_blank" rel="noopener"><strong>Feedback</strong></a>.</p>
+  <p>Im Veranstaltungs-Dashboard wird die neue Seite <a href="/redirect/event/manage/debrief/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Debriefing-Antworten</strong></a> verfügbar. Außerdem wird der neue Formulartyp <strong>Feedback</strong> unter <a href="/redirect/event/manage/form/debrief/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Formular</strong></a> hinzugefügt.</p>
+  <hr>
+  <h2>Feedbackfragen</h2>
+  <p>Öffne <a href="/redirect/event/manage/form/debrief/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Formular</strong></a> und wähle neben „Formular konfigurieren“ den Eintrag <strong>Feedback</strong>. Klicke auf „Neu“, um eine Frage hinzuzufügen.</p>
+  <p><img src="/static/tutorials/410_debrief_01.webp" alt="Feedbackfragen auf der Formularseite" width="992" height="563"></p>
+  <p>Feedbackfragen funktionieren wie Fragen im Anmeldeformular: Du kannst einzeilige und mehrzeilige Texte, Einfach- und Mehrfachauswahl sowie Likert-Skalen verwenden. Jede Frage hat einen Namen, eine Beschreibung und einen Status (siehe Tutorial <a href="/tutorials/registration-form/" target="_blank" rel="noopener"><em><strong>Anmeldeformular</strong></em></a>).</p>
+  <p><em>Tipp: Eine Likert-Skala (zum Beispiel eine Gesamtbewertung von 1 bis 5) stellt die Antworten in einem Diagramm dar; mit einer mehrzeiligen Frage kannst du freie Kommentare sammeln.</em></p>
+  <hr>
+  <h2>Ansicht für Teilnehmende</h2>
+  <p>Alle Teilnehmenden mit einer bestätigten Anmeldung finden im Veranstaltungsmenü den neuen Eintrag <strong>Feedback</strong>:</p>
+  <p><img src="/static/tutorials/410_debrief_02.webp" alt="Feedbackeintrag im Veranstaltungsmenü" width="258" height="43"></p>
+  <p>Auf der Seite werden die Feedbackfragen angezeigt. Während die teilnehmende Person ihre Antworten eingibt, bleiben sie als Entwurf gespeichert. Mit einem Klick auf „Speichern“ werden sie übermittelt. Die Teilnehmenden können später zurückkehren und ihre Antworten ändern.</p>
+  <p><img src="/static/tutorials/410_debrief_03.webp" alt="Feedbackformular für Teilnehmende" width="992" height="769"></p>
+  <p><em>Hinweis: Personen ohne Anmeldung oder mit einer noch ausstehenden Anmeldeanfrage werden zuerst gebeten, sich anzumelden.</em></p>
+  <hr>
+  <h2>Antworten auswerten</h2>
+  <p>Öffne <a href="/redirect/event/manage/debrief/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Debriefing-Antworten</strong></a>. Die Tabelle listet alle Teilnehmenden auf, die mindestens eine Frage beantwortet haben, und enthält für jede Frage eine Spalte. Mit der Suche und den Spaltenfiltern findest du bestimmte Antworten.</p>
+  <p><img src="/static/tutorials/410_debrief_04.webp" alt="Feedbackantworten" width="992" height="400"></p>
+  <p>Unter der Tabelle wird für jede Likert-Skalenfrage ein Diagramm mit der Anzahl der Teilnehmenden je Antwortwert angezeigt:</p>
+  <p><img src="/static/tutorials/410_debrief_05.webp" alt="Verteilung der Antworten auf eine Bewertungsfrage" width="983" height="260"></p>
+  <hr>
+  <h2>Teilnehmende erinnern</h2>
+  <p><em>Dafür muss auch das Feature <a href="/redirect/manage/features/deadlines/on/" target="_blank" rel="noopener"><strong>Fristen</strong></a> aktiviert sein (siehe Tutorial <a href="/tutorials/deadlines/" target="_blank" rel="noopener"><em><strong>Fristen</strong></em></a>).</em></p>
+  <p>Nach der Veranstaltung listet <a href="/redirect/event/manage/deadlines/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Fristen</strong></a> die Teilnehmenden auf, die noch kein Feedback ausgefüllt haben. Die Liste enthält ihre E-Mail-Adressen sowie einen Link zur Feedbackseite, den du ihnen schicken kannst:</p>
+  <p><img src="/static/tutorials/410_debrief_06.webp" alt="Teilnehmende, die noch kein Feedback ausgefüllt haben" width="983" height="143"></p>
+  <hr>
+  <h2>Erfahrungspunkte für Feedback</h2>
+  <p><em>Dafür muss auch das Feature <a href="/redirect/event/manage/features/experience/on/" target="_blank" rel="noopener"><strong>Erfahrungspunkte</strong></a> aktiviert sein (siehe Tutorial <a href="/tutorials/xp/" target="_blank" rel="noopener"><em><strong>Erfahrungspunkte</strong></em></a>).</em></p>
+  <p>Um Teilnehmende zu belohnen, die Feedback ausgefüllt haben, öffne <a href="/redirect/event/manage/experience/awards/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Zuweisungen</strong></a>, öffne das Menü <strong>Characters laden</strong> und wähle <strong>Von Teilnehmenden, die Feedback ausgefüllt haben</strong>.</p>
+  <p><img src="/static/tutorials/410_debrief_07.webp" alt="Characters von Teilnehmenden laden, die Feedback ausgefüllt haben" width="992" height="367"></p>
+  <p>Das neue Auszeichnungsformular wird mit den Characters dieser Teilnehmenden vorausgefüllt. Lege die Anzahl der Punkte fest und speichere.</p>
+  <hr>
+  <p><em>Verwandte Tutorials: <a href="/tutorials/registration-form/" target="_blank" rel="noopener"><em><strong>Anmeldeformular</strong></em></a>, <a href="/tutorials/xp/" target="_blank" rel="noopener"><em><strong>Erfahrungspunkte</strong></em></a>, <a href="/tutorials/deadlines/" target="_blank" rel="noopener"><em><strong>Fristen</strong></em></a></em></p>
+source_sha256: 7781e8f8da4008143a02a5a307b039dad0d503c8e8107e1c3d7980a786f6d5aa

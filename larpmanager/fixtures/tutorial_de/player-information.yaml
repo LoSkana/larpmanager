@@ -1,0 +1,34 @@
+name: Persönliche Daten
+descr: |-
+  <p>LarpManager kann bei der Anmeldung zu deinen Veranstaltungen persönliche Daten der Teilnehmenden erfassen, zum Beispiel Adresse, Geburtsdatum oder Steueridentifikationsnummer. In diesem Tutorial erfährst du, welche Felder verfügbar sind, wie du das Profilformular deiner Organisation konfigurierst und was Teilnehmende beim Ausfüllen sehen.</p>
+  <hr>
+  <h2>Profil der Organisation</h2>
+  <p>Wenn sich jemand für eine deiner Veranstaltungen anmeldet, kann LarpManager bestimmte persönliche Daten erfassen und speichern.</p>
+  <p>Um festzulegen, welche Daten erfasst werden, öffne <a href="/redirect/manage/profile/" target="_blank" rel="noopener"><strong>Verein &gt; Profil</strong></a>.</p>
+  <p>(Vorname und Nachname werden standardmäßig gespeichert.)</p>
+  <p><img src="/static/tutorials/010_player-information_01.webp" alt="Profilfelder" width="992" height="1183"></p>
+  <p>Die verfügbaren Felder im Überblick:</p>
+  <ul>
+  <li><strong>Porträt:</strong> Ein Foto der teilnehmenden Person. Es erscheint in ihrem öffentlichen Profil und in der Spielgalerie.</li>
+  <li><strong>Pseudonym</strong>: Standardmäßig zeigt LarpManager in der öffentlichen Teilnehmendenliste einer Veranstaltung Vor- und Nachnamen an. Wer den echten Namen nicht anzeigen möchte, kann stattdessen ein Pseudonym angeben. (Der echte Name bleibt für die Veranstaltenden und die anderen Teilnehmenden derselben Veranstaltung sichtbar.)</li>
+  <li><strong>Pronomen</strong>: Die bevorzugten Pronomen der teilnehmenden Person, die im öffentlichen Profil angezeigt werden.</li>
+  <li><strong>Kontakt</strong>: Eine Kontaktmöglichkeit für die teilnehmende Person, zum Beispiel E-Mail oder soziale Medien. Wird im öffentlichen Profil angezeigt.</li>
+  <li><strong>Nationalität, Telefonnummer, Geburtsdatum, Geburtsort, Wohnadresse</strong>: Persönliche Daten, die nicht im öffentlichen Profil angezeigt werden.</li>
+  <li><strong>Erste Hilfe</strong>: Gibt an, ob die teilnehmende Person in Erster Hilfe ausgebildet ist. Wird in der Teilnehmendenliste der Veranstaltung angezeigt.</li>
+  <li><strong>Ausweisart, Ausweisnummer, Ausstellungsdatum, Ablaufdatum</strong>: Art, Nummer und Daten eines amtlichen Ausweisdokuments, passend zum Land der teilnehmenden Person.</li>
+  <li><strong>Ernährung</strong>: Ernährungsbedürfnisse oder -einschränkungen. Nur für ausgewählte Veranstaltende sichtbar.</li>
+  <li><strong>Sicherheit</strong>: Angaben zur körperlichen oder psychischen Gesundheit. Nur für ausgewählte Veranstaltende sichtbar.</li>
+  <li><strong>Amtlicher Name:</strong> Wenn eine Person einen anderen Namen als ihren amtlichen Namen verwendet, kann dieser hier eingetragen werden. Er wird nur für von LarpManager erstellte Rechtsdokumente verwendet und ist für andere Teilnehmende nicht sichtbar.</li>
+  <li><strong>Amtliches Geschlecht:</strong> wie in amtlichen Dokumenten angegeben. Es wird nur für interne Verwaltungszwecke verwendet und anderen Teilnehmenden NIEMALS angezeigt.</li>
+  <li><strong>Vorstellung</strong>: Eine kurze persönliche Beschreibung, die von erweiterten Funktionen verwendet wird.</li>
+  </ul><p><em>Hinweis: Wenn eine teilnehmende Person diese Daten bereits bei der Anmeldung zu einer Veranstaltung einer anderen LarpManager-Organisation angegeben hat, werden sie vorausgefüllt.</em></p>
+  <hr>
+  <h2>Sensible Daten</h2>
+  <p>Unter <a href="/redirect/event/manage/sensitive/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Benutzer</strong></a> kannst du alle Daten der Teilnehmenden einer Veranstaltung einsehen.</p>
+  <p><img src="/static/tutorials/010_player-information_02.webp" alt="Benutzerdaten der Veranstaltung" width="993" height="628"></p>
+  <p>Zusätzlich erscheint unter <a href="/redirect/event/manage/registrations/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Anmeldungen</strong></a> neben dem Namen jeder teilnehmenden Person ein Augensymbol. Wenn du darauf klickst, öffnet sich ein Fenster mit allen verfügbaren Daten der Person. Bei einer langen Liste kannst du darin scrollen.</p>
+  <p><em>Hinweis: Sensible Daten sind nur für Personen sichtbar, deren Rolle die Berechtigung „<strong>Sensible Daten</strong>“ enthält.</em></p>
+  <p><img src="/static/tutorials/010_player-information_03.webp" alt="Anmeldungen mit dem Symbol für sensible Daten" width="983" height="301"></p>
+  <hr>
+  <p><em>Verwandte Tutorials: <a href="/tutorials/users/" target="_blank" rel="noopener"><em><strong>Benutzer</strong></em></a>, <a href="/tutorials/registrations/" target="_blank" rel="noopener"><em><strong>Anmeldungen</strong></em></a>, <a href="/tutorials/membership/" target="_blank" rel="noopener"><em><strong>Mitgliedschaft</strong></em></a></em></p>
+source_sha256: addc4814ceebd032ed43d14cba5d93580711cc76759b52fefe6d4760b54af419

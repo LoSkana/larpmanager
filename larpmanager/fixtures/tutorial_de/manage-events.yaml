@@ -1,0 +1,101 @@
+name: Veranstaltungen verwalten
+descr: |-
+  <p>Veranstaltungen sind die einzelnen LARP-Termine, die deine Organisation durchführt. In diesem Tutorial erfährst du, wie du sie erstellst und konfigurierst, Termine, Anmeldestatus und Erscheinungsbild festlegst und Veranstaltungen zu einer Kampagne verknüpfst.</p>
+  <h2>Veranstaltung erstellen</h2>
+  <p>Um eine neue Veranstaltung zu erstellen, öffne <a href="/redirect/manage/events/" target="_blank" rel="noopener"><strong>Verein &gt; Veranstaltungen</strong></a>.</p>
+  <p>Auf dieser Seite siehst du alle deine Veranstaltungen. Klicke auf „New event“, um eine neue Veranstaltung zu erstellen.</p>
+  <p><img src="/static/tutorials/050_manage-events_01.webp" alt="Formular für eine neue Veranstaltung" width="1260" height="597"></p>
+  <h2>Einstellungen der Veranstaltung</h2>
+  <p>Gib die folgenden Werte ein:</p>
+  <ul>
+  <li><strong>Name</strong>: Der vollständige Name der neuen Veranstaltung.</li>
+  <li><strong>URL-Kennung</strong>: Ein vereinfachter Name, aus dem die URL der Veranstaltungsseiten erstellt wird. Verwende nur Buchstaben und Zahlen, keine Leerzeichen oder Sonderzeichen.</li>
+  <li><strong>Beschreibung</strong>: Eine kurze Zusammenfassung der Veranstaltung (höchstens 1000 Zeichen).</li>
+  <li><strong>Maximale Teilnehmendenzahl:</strong> Die höchstmögliche Zahl an Teilnehmenden. Gib 0 ein, wenn es keine Begrenzung gibt.</li>
+  <li><strong>Vorlage:</strong> Wähle eine der grundlegenden Veranstaltungsvorlagen oder lasse das Feld leer, um alles selbst zu konfigurieren.</li>
+  <li><strong>Beginn:</strong> das Startdatum der Veranstaltung;</li>
+  <li><strong>Ende:</strong> das Enddatum der Veranstaltung (darf mit dem Startdatum übereinstimmen).</li>
+  <li><strong>Status</strong>: Wer die Veranstaltung sehen kann. Die Optionen <strong>Abgesagt</strong> und <strong>Abgeschlossen</strong> sind verfügbar, sobald Beginn und Ende der Veranstaltung festgelegt sind.
+  <ul>
+  <li><strong>Verborgen</strong>: Die Veranstaltung wird vorbereitet. Sie ist auf der Startseite und im Kalender nicht sichtbar und kann nur vom Team und bereits angemeldeten Teilnehmenden aufgerufen werden.</li>
+  <li><strong>Sichtbar</strong>: Die Veranstaltung ist veröffentlicht. Sie wird auf der Startseite und im Kalender aufgeführt und ist für alle sichtbar.</li>
+  <li><strong>Abgesagt</strong>: Die Veranstaltung findet nicht statt. Sie ist für Teilnehmende verborgen und wird in der Abrechnung nicht berücksichtigt.</li>
+  <li><strong>Abgeschlossen</strong>: Die Veranstaltung hat stattgefunden. Sie wird unter den vergangenen Veranstaltungen archiviert und ihr Saldo wird zur Abrechnung der Organisation hinzugefügt.</li>
+  </ul>
+  </li>
+  <li><strong>Anmeldestatus</strong>: Wann sich Teilnehmende anmelden können.
+  <ul>
+  <li><strong>Geschlossen</strong>: Teilnehmende können sich nicht anmelden. Auf der Veranstaltungsseite wird angezeigt, dass die Anmeldungen geschlossen sind.</li>
+  <li><strong>Offen</strong>: Teilnehmende können sich sofort über das Anmeldeformular anmelden, bis die maximale Teilnehmendenzahl erreicht ist.</li>
+  <li><strong>Voranmeldung</strong>: Teilnehmende können sich noch nicht anmelden, aber ihr Interesse bekunden und benachrichtigt werden, wenn die Anmeldungen öffnen. Diese Option erscheint, wenn die Funktion <a href="/redirect/manage/features/pre_register/on/" target="_blank" rel="noopener"><strong>Voranmeldung</strong></a> aktiviert ist. Siehe <a href="/tutorials/registrations/#pre-registration" target="_blank" rel="noopener"><em><strong>Voranmeldung</strong></em></a>.</li>
+  <li><strong>Externe Website</strong>: Die Anmeldungen werden auf einer anderen Website verwaltet. Gib die Adresse unter <strong>Externer Anmeldelink</strong> ein. Neue Teilnehmende werden dorthin weitergeleitet, bereits angemeldete behalten den Zugriff auf ihre Anmeldung.</li>
+  <li><strong>Ab Datum öffnen</strong>: Die Anmeldungen bleiben bis zum <strong>Anmeldedatum</strong> geschlossen und werden dann automatisch geöffnet.</li>
+  <li><strong>Ab Datum schließen</strong>: Die Anmeldungen bleiben bis zum <strong>Anmeldedatum</strong> geöffnet und werden dann automatisch geschlossen.</li>
+  </ul>
+  </li>
+  </ul>
+  <hr>
+  <p><em>Bei abgesagten und abgeschlossenen Veranstaltungen können Teilnehmende sich weder anmelden noch eine Anmeldung ändern. Bestehende Anmeldungen bleiben weiterhin lesbar. Diese Veranstaltungen erscheinen nicht mehr in der Schnellzugriffsleiste der Veranstaltenden.</em></p>
+  <hr>
+  <p>Wenn du die Funktion <em>Characters</em> und die Konfiguration <strong>Sichtbarkeit der Felder</strong> aktiviert hast, kannst du im Formular auch festlegen, welche bestimmten Textelemente den Teilnehmenden angezeigt werden. Diese Einstellungen gelten nur für den jeweiligen Termin. Du kannst die Felder also für einen Termin anzeigen und für einen anderen ausblenden.</p>
+  <p><img src="/static/tutorials/170_characters_03.webp" alt="Für Spielende sichtbare Characterfelder" width="1260" height="164"></p>
+  <p>Wenn du „Name“ auswählst, wird den Teilnehmenden die Liste der Textelemente angezeigt. Für jedes Feld kannst du außerdem festlegen, ob es für alle Teilnehmenden sichtbar ist (wenn das Feld auf „Öffentlich“ gesetzt ist) oder nur für die Person, der das Textelement zugewiesen wurde (wenn das Feld auf „Privat“ gesetzt ist).</p>
+  <hr>
+  <p><em>Wenn du eine neue Veranstaltung erstellst, wird deinem Benutzerkonto automatisch die Rolle „Organizer“ für diese Veranstaltung zugewiesen.</em></p>
+  <hr>
+  <p>Du kannst Datum, <strong>Status</strong> und <strong>Anmeldestatus</strong> auch direkt unter <a href="/redirect/event/manage/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Dashboard</strong></a> ändern. Klicke dazu neben dem jeweiligen Wert auf den Stift.</p>
+  <p><img src="/static/tutorials/050_manage-events_03.webp" alt="Veranstaltungskarte auf dem Dashboard" width="325" height="313"></p>
+  <hr>
+  <h2>Seiten für Teilnehmende</h2>
+  <p><em>Was Teilnehmende sehen und wie sie deine Veranstaltungen finden.</em></p>
+  <p>Auf der Startseite deiner Organisation unter <code>https://&lt;subdomain&gt;.larpmanager.com/</code> (mit der beim Erstellen der Organisation gewählten Subdomain) werden die bevorstehenden Termine mit Namen, Datum und Anmeldestatus aufgeführt:</p>
+  <p><img src="/static/tutorials/050_manage-events_08.webp" alt="Bevorstehende Veranstaltungen auf der Startseite der Organisation" width="992" height="483"></p>
+  <p>Ein Termin wird auf der Startseite aufgeführt, wenn:</p>
+  <ul>
+  <li>sein <strong>Status</strong> auf <em>Sichtbar</em> gesetzt ist (ein <em>verborgener</em> Termin wird nur Personen angezeigt, die bereits dafür angemeldet sind);</li>
+  <li>er nicht <em>abgesagt</em> ist;</li>
+  <li>sein Enddatum noch nicht verstrichen ist.</li>
+  </ul>
+  <p>Um oben auf der Startseite einen Text einzufügen, erstelle unter <a href="/redirect/manage/texts/" target="_blank" rel="noopener"><strong>Verein &gt; Texte</strong></a> einen Text vom Typ „Calendar“. Wie du auf jeder Karte weitere Angaben (Ort, Website, Autorinnen und Autoren, Genre, Slogan) oder einen Link zu vergangenen Veranstaltungen anzeigen kannst, erfährst du im Tutorial <a href="/tutorials/organization-appearance/" target="_blank" rel="noopener"><em><strong>Erscheinungsbild der Organisation</strong></em></a>.</p>
+  <hr>
+  <p>Wenn du auf einen Termin klickst, öffnet sich die Veranstaltungsseite unter <code>https://&lt;subdomain&gt;.larpmanager.com/&lt;URL identifier&gt;/</code>. Dort werden der Anmeldestatus, die Termine und die <strong>Beschreibung</strong> der Veranstaltung angezeigt:</p>
+  <p><img src="/static/tutorials/050_manage-events_09.webp" alt="Veranstaltungsseite für Teilnehmende" width="992" height="418"></p>
+  <p>Veranstaltende können die Seite über <a href="/redirect/event/manage/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Dashboard</strong></a> öffnen: entweder über das Linksymbol neben dem Namen der Veranstaltung oder über den Schalter „User“ in der oberen Leiste.</p>
+  <hr>
+  <p>Über das Anmeldefeld auf der Veranstaltungsseite gelangen Teilnehmende zur Anmeldeseite. Dort wählen sie ein Ticket aus und beantworten die Fragen im Anmeldeformular:</p>
+  <p><img src="/static/tutorials/050_manage-events_10.webp" alt="Anmeldeseite" width="992" height="537"></p>
+  <p>Ob Teilnehmende sich anmelden können, hängt vom <strong>Anmeldestatus</strong> des Termins ab (siehe <a href="/tutorials/manage-events/#event-settings" target="_blank" rel="noopener"><em><strong>Einstellungen der Veranstaltung</strong></em></a> oben). Wie du Tickets und Fragen konfigurierst, erfährst du in den Tutorials <a href="/tutorials/manage-ticket/" target="_blank" rel="noopener"><em><strong>Anmeldungsticket</strong></em></a> und <a href="/tutorials/registration-form/" target="_blank" rel="noopener"><em><strong>Anmeldeformular</strong></em></a>.</p>
+  <p><em>Hinweis: Damit ausgewählte Personen sich für einen noch nicht öffentlichen Termin anmelden können, teile mit ihnen den geheimen Link (siehe <a href="/tutorials/registrations/#secret-registration-link" target="_blank" rel="noopener"><em><strong>Geheimer Anmeldelink</strong></em></a> im Tutorial „Anmeldungen“).</em></p>
+  <hr>
+  <h2>Funktionen der Veranstaltung</h2>
+  <p>Um Funktionen für eine bestimmte Veranstaltung zu aktivieren, öffne <a href="/redirect/event/manage/features/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Funktionen</strong></a>:</p>
+  <p><img src="/static/tutorials/040_advanced-features_02.webp" alt="Funktionen der Veranstaltung" width="992" height="576"></p>
+  <p>Die Seite funktioniert wie die Seite der Organisation (siehe <a href="/tutorials/create-organization/#organization-features" target="_blank" rel="noopener"><em><strong>Funktionen der Organisation</strong></em></a>). Für manche Funktionen sind weitere Einstellungen unter <a href="/redirect/event/manage/config/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Konfiguration</strong></a> nötig.</p>
+  <hr>
+  <h2>Veranstaltungstermine</h2>
+  <p>Eine Veranstaltung kann mehrere Termine haben (auch „Durchführungen“ oder „Ausgaben“ genannt). Jeder Termin hat eigene Daten, Anmeldungen und Abrechnung. Die grundlegende Konfiguration der Veranstaltung – etwa Funktionen, Konfiguration, Rollen, Tickets und Formulare – wird von allen Terminen gemeinsam genutzt.</p>
+  <p>Um einen neuen Termin für eine bestehende Veranstaltung zu erstellen, öffne <a href="/redirect/manage/events/" target="_blank" rel="noopener"><strong>Verein &gt; Veranstaltungen</strong></a> und klicke auf „New session“.</p>
+  <p><img src="/static/tutorials/050_manage-events_04.webp" alt="Formular für einen neuen Termin" width="1260" height="634"></p>
+  <p>Wähle die übergeordnete <strong>Veranstaltung</strong> aus und gib die Angaben für diesen neuen Termin ein.</p>
+  <hr>
+  <h2>Veranstaltungsvorlage</h2>
+  <p>Um die Erstellung von Veranstaltungen zu vereinfachen, kannst du Vorlagen einrichten. Beim Erstellen einer Veranstaltung kannst du eine Vorlage auswählen, um deren Funktionen, Rollen und Konfiguration automatisch zu übernehmen.</p>
+  <p>Aktiviere zuerst die Funktion <a href="/redirect/manage/features/template/on/" target="_blank" rel="noopener"><strong>Template</strong></a> und öffne dann <a href="/redirect/manage/template/" target="_blank" rel="noopener"><strong>Verein &gt; Vorlage</strong></a>. Klicke auf „New“, um eine Vorlage zu erstellen.</p>
+  <p><img src="/static/tutorials/050_manage-events_05.webp" alt="Formular für eine neue Vorlage" width="1260" height="636"></p>
+  <p>Wähle den <strong>Namen</strong> der Vorlage und die <strong>Standardfunktionen</strong>, die für daraus erstellte Veranstaltungen aktiviert werden sollen.</p>
+  <p>Für jede Vorlage kannst du außerdem Rollen und Konfiguration festlegen. Diese Einstellungen werden in alle damit erstellten Veranstaltungen übernommen.</p>
+  <p><img src="/static/tutorials/050_manage-events_06.webp" alt="Vorlagenliste" width="992" height="336"></p>
+  <p><em>Diese Einstellungen werden in alle damit erstellten Veranstaltungen übernommen.</em></p>
+  <hr>
+  <h2>Kampagne</h2>
+  <p>Standardmäßig gehören Characters zu einer einzelnen Veranstaltung, das heißt, jede Veranstaltung hat ihren eigenen, unabhängigen Characterbestand. Um Characters über mehrere Veranstaltungen hinweg gemeinsam zu nutzen, aktiviere die Funktion <a href="/redirect/manage/features/campaign/on/" target="_blank" rel="noopener"><strong>Campaign</strong></a>. Unter <a href="/redirect/event/manage/event/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Veranstaltung</strong></a> erscheint dann ein neues Feld:</p>
+  <p><img src="/static/tutorials/050_manage-events_07.webp" alt="Feld für die übergeordnete Kampagne" width="1260" height="137"></p>
+  <p>Hier kannst du eine <strong>Kampagne</strong> auswählen, also eine vorherige Veranstaltung, mit der die neue Veranstaltung verknüpft wird. Veranstaltungen derselben Kampagne verwenden denselben Characterbestand. Änderungen an Characters werden in allen verknüpften Veranstaltungen übernommen. Wenn du eine erste Veranstaltung festlegst und sie als übergeordnete Veranstaltung für nachfolgende Veranstaltungen bestimmst, erstellst du eine Kampagnenstruktur mit gemeinsam genutzten Characters.</p>
+  <p><em>Hinweis: Wenn keine weiteren Veranstaltungen vorhanden sind, wird das Feld „Campaign“ nicht angezeigt.</em></p>
+  <p><em>Hinweis: Die Veranstaltungen einer Kampagne verwenden auch dieselben Funktionen und Konfigurationen. Termine, Orte, Tickets und Optionen im Anmeldeformular können unterschiedlich sein.</em></p>
+  <hr>
+  <h2>Online-Veranstaltungen</h2>
+  <p><em>Für Veranstaltungen, die online stattfinden und für die eine Mitgliedschaft nicht erforderlich ist.</em> Aktiviere für die Veranstaltung die Funktion <a href="/redirect/event/manage/features/laog/on/" target="_blank" rel="noopener"><strong>LAOG</strong></a>. Dadurch ist der jährliche Mitgliedsbeitrag für diese Veranstaltung nicht erforderlich und wird nicht zur Anmeldegebühr hinzugefügt.</p>
+  <hr>
+  <p><em>Verwandte Tutorials: <a href="/tutorials/event-roles/" target="_blank" rel="noopener"><em><strong>Rollen in der Veranstaltung</strong></em></a>, <a href="/tutorials/event-appearance/" target="_blank" rel="noopener"><em><strong>Erscheinungsbild der Veranstaltung</strong></em></a>, <a href="/tutorials/registrations/" target="_blank" rel="noopener"><em><strong>Anmeldungen</strong></em></a>, <a href="/tutorials/manage-ticket/" target="_blank" rel="noopener"><em><strong>Anmeldungsticket</strong></em></a></em></p>
+source_sha256: 7dbd8adda2e8d828cbb344634e6806a5c54a33feb07fa3ac4c5c999313c05fba

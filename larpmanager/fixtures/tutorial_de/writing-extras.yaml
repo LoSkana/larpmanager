@@ -1,0 +1,49 @@
+name: Weitere Schreibinhalte
+descr: |-
+  <p>Neben Characters, Plots und Fraktionen kann LarpManager weitere Inhalte für deine Veranstaltung verwalten: Prologe, Handouts, Speed-Larp-Szenen und Workshops. Dieses Tutorial stellt sie alle vor.</p>
+  <hr>
+  <h2>Prologe</h2>
+  <p><em>Kurze Einführungstexte, jeweils einer pro Akt oder Moment der Veranstaltung, für die betreffenden Characters.</em> Aktiviere dazu das Feature <a href="/redirect/event/manage/features/prologue/on/" target="_blank" rel="noopener"><strong>Prologe</strong></a>.</p>
+  <p>Lege zunächst unter <a href="/redirect/event/manage/prologue_types/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Prologtypen</strong></a> mindestens einen Prologtyp an (zum Beispiel „Akt I“):</p>
+  <p><img src="/static/tutorials/223_writing-extras_01.webp" alt="Neuen Prologtyp anlegen" width="1260" height="97"></p>
+  <p>Erstelle anschließend die Prologe unter <a href="/redirect/event/manage/prologues/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Prologe</strong></a>:</p>
+  <p><img src="/static/tutorials/223_writing-extras_02.webp" alt="Neuen Prolog anlegen" width="1260" height="716"></p>
+  <ul>
+  <li><strong>Typ</strong>: der Prologtyp.</li>
+  <li><strong>Name</strong>: der Name des Prologs.</li>
+  <li><strong>Text</strong>: der Prolog selbst.</li>
+  <li><strong>Characters</strong>: die Characters, die den Prolog erhalten.</li>
+  </ul>
+  <p>Teilnehmende lesen ihre Prologe auf der Seite ihres Characters.</p>
+  <hr>
+  <h2>Handouts</h2>
+  <p><em>Dokumente zu einem Plot oder zur Spielwelt, die mit deinem eigenen Layout als PDF ausgegeben werden.</em> Aktiviere dazu das Feature <a href="/redirect/event/manage/features/handout/on/" target="_blank" rel="noopener"><strong>Handout</strong></a>.</p>
+  <p>Lege zunächst unter <a href="/redirect/event/manage/handout_templates/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Handout-Modelle</strong></a> eine Handout-Vorlage an: Im Bereich <strong>PDF</strong> bestimmst du Seitengröße und Ränder, Kopf- und Fußzeile, Hintergrundbild, Schriftarten, Schriftgrößen und Farben – dieselben Optionen wie bei den Characterbögen. Das <strong>CSS</strong> wird zuletzt angewendet und ermöglicht weitere Anpassungen.</p>
+  <p><img src="/static/tutorials/223_writing-extras_03.webp" alt="Neue Handout-Vorlage" width="1260" height="262"></p>
+  <p>Erstelle anschließend unter <a href="/redirect/event/manage/handouts/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Handouts</strong></a> die Handouts und wähle jeweils ihre Vorlage aus:</p>
+  <p><img src="/static/tutorials/223_writing-extras_04.webp" alt="Neues Handout" width="1260" height="302"></p>
+  <p>In der Liste kannst du jedes Handout als druckfertiges PDF herunterladen.</p>
+  <hr>
+  <h2>Speed-Larp</h2>
+  <p><em>Kurze Szenen, die vor der Veranstaltung gespielt werden, damit die Teilnehmenden ihre Characters kennenlernen.</em> Aktiviere dazu das Feature <a href="/redirect/event/manage/features/speedlarp/on/" target="_blank" rel="noopener"><strong>Speed Larp</strong></a>.</p>
+  <p>Gehe zu <a href="/redirect/event/manage/speedlarps/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Speed larp</strong></a> und klicke auf „Neu“:</p>
+  <p><img src="/static/tutorials/223_writing-extras_05.webp" alt="Neue Speed-Larp-Szene" width="1260" height="716"></p>
+  <ul>
+  <li><strong>Name</strong>: der Name der Szene.</li>
+  <li><strong>Text</strong>: die Szenenbeschreibung.</li>
+  <li><strong>Typ</strong>: die Runde der Szene. Szenen derselben Runde werden gleichzeitig gespielt.</li>
+  <li><strong>Station</strong>: der Ort, an dem die Szene spielt.</li>
+  <li><strong>Characters</strong>: die Characters in der Szene.</li>
+  </ul>
+  <p>Teilnehmende sehen ihre Szenen auf der Seite ihres Characters. Wenn die Option <strong>Prüfen</strong> aktiviert ist, weist <a href="/redirect/event/manage/check/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Prüfen</strong></a> auf Characters hin, die in zwei Szenen derselben Runde vorkommen oder in einer Runde fehlen.</p>
+  <hr>
+  <h2>Workshops</h2>
+  <p><em>Fragen im Quizformat, die Teilnehmende vor der Veranstaltung beantworten, um ihr Wissen über Regeln oder Spielwelt zu überprüfen.</em> Aktiviere dazu das Feature <a href="/redirect/event/manage/features/workshop/on/" target="_blank" rel="noopener"><strong>Workshop</strong></a>.</p>
+  <p>Lege unter <a href="/redirect/event/manage/workshops/modules/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Module</strong></a> die Module an. Erstelle dann unter <a href="/redirect/event/manage/workshops/questions/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Fragen</strong></a> die Fragen und unter <a href="/redirect/event/manage/workshops/options/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Antworten</strong></a> die möglichen Antworten; markiere dabei die richtigen:</p>
+  <p><img src="/static/tutorials/223_writing-extras_06.webp" alt="Neues Workshop-Modul" width="1260" height="164"></p>
+  <p>Im Veranstaltungsmenü finden Teilnehmende nun den neuen Eintrag <strong>Workshop</strong>. Unter <a href="/redirect/event/manage/workshops/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Workshops</strong></a> siehst du, welche Teilnehmenden noch nicht alle Module des letzten Jahres abgeschlossen haben.</p>
+  <p>Informationen zum Import oder Export von Prologen als CSV-Dateien findest du im Tutorial <a href="/tutorials/characters/#import-and-export" target="_blank" rel="noopener"><em><strong>Import und Export</strong></em></a> zu den Characters.</p>
+  <hr>
+  <hr>
+  <p><em>Verwandte Tutorials: <a href="/tutorials/plots/" target="_blank" rel="noopener"><em><strong>Plots</strong></em></a>, <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a>, <a href="/tutorials/event-tools/" target="_blank" rel="noopener"><em><strong>Veranstaltungswerkzeuge</strong></em></a></em></p>
+source_sha256: 72c4be1a06b19bc3eded72f3b1e0f39a0ab78e25800eabbacb331b01d89ad62a

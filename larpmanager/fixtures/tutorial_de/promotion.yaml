@@ -1,0 +1,29 @@
+name: Bewerbung
+descr: |-
+  <p>Um deine Veranstaltungen bekannt zu machen, kannst du ihre Informationen automatisch an Larp-Verzeichnisse exportieren:</p>
+  <ul>
+  <li><a href="https://www.larpdatabase.com/" target="_blank" rel="noopener"><strong>LarpDatabase</strong></a> (ILDB): Ein internationales Archiv und eine Suchmaschine rund um die Larp-Kultur. Die Datenbank enthält Organisationen, Veranstaltungen, Autor*innen, Teilnehmende und vieles mehr, um die LARP-Kultur abzubilden und zu würdigen.</li>
+  <li><a href="https://larp-radar.com/" target="_blank" rel="noopener"><strong>LarpRadar</strong></a>: Eine Plattform zur Entdeckung von LARP-Veranstaltungen mit interaktiver Karte und ausführlichem Kalender. Teilnehmende können damit Veranstaltungen in ihrer Nähe finden, sich mit anderen Teilnehmenden vernetzen und Bewertungen aus der Community lesen.</li>
+  </ul>
+  <hr>
+  <h2>Konfiguration</h2>
+  <p>Aktiviere zunächst die Funktion <a href="/redirect/manage/features/publisher/on/" target="_blank" rel="noopener"><strong>Bewerbung</strong></a>.</p>
+  <p>Lege unter <a href="/redirect/manage/config/publication/" target="_blank" rel="noopener"><strong>Verein &gt; Konfiguration &gt; Förderung</strong></a> die folgenden Werte fest:</p>
+  <p><img src="/static/tutorials/085_promotion_01.webp" alt="Konfiguration der Bewerbung" width="983" height="509"></p>
+  <ul>
+  <li><strong>Team veröffentlichen:</strong> Wenn diese Option aktiviert ist, wird auch die Liste der Teammitglieder in den jeweiligen Veranstaltungsrollen geteilt;</li>
+  <li><strong>Teilnehmende veröffentlichen</strong>: Wenn diese Option aktiviert ist, wird auch die Liste der Teilnehmenden mit ihren Characters geteilt. Zum Schutz ihrer Identität wird, sofern vorhanden, der Nickname verwendet;</li>
+  <li><strong>ILDB – API-Schlüssel</strong>: Füge das bei ILDB erstellte Token ein: Gehe zu „Change profile“ / „Create API Token“. Achte darauf, alle Berechtigungen auszuwählen.</li>
+  <li><strong>ILDB – Team-ID</strong>: Füge die ID deines Teams bzw. deiner Organisation bei ILDB ein. Du findest sie in der URL, wenn du „Your organization“ aufrufst: Es ist die Zahl nach „https://www.larpdatabase.com/teams/“.</li>
+  </ul>
+  <hr>
+  <h2>Veranstaltungsdaten</h2>
+  <p>Unter <a href="/redirect/event/manage/promotion/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Förderung</strong></a> kannst du die Informationen zu deiner Veranstaltung eingeben, die du teilen möchtest:</p>
+  <p><img src="/static/tutorials/085_promotion_02.webp" alt="Angaben zur Veranstaltungsbewerbung" width="992" height="616"></p>
+  <p>Wenn du auf „Bestätigen“ klickst, werden die Daten automatisch aktualisiert und geteilt.</p>
+  <hr>
+  <h2>ILDB</h2>
+  <p>Auf LarpDatabase.com (ILDB) wird die Veranstaltung als <em>Entwurf</em> angelegt. Du kannst sie anschließend überprüfen und ihre Veröffentlichung bestätigen.</p>
+  <hr>
+  <p><em>Verwandte Tutorials: <a href="/tutorials/manage-events/" target="_blank" rel="noopener"><em><strong>Veranstaltungen verwalten</strong></em></a>, <a href="/tutorials/event-appearance/" target="_blank" rel="noopener"><em><strong>Erscheinungsbild der Veranstaltung</strong></em></a></em></p>
+source_sha256: ea50793a293e7d377e61fd18f303845ef338918b5571513df21ff0bd2be8de10

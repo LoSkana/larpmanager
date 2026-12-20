@@ -1,0 +1,87 @@
+name: Nutzer
+descr: |-
+  <p>Dieses Tutorial behandelt die Funktionen zur Verwaltung von Teilnehmenden und Nutzenden. Es erklärt, wie du die Nutzenden deiner Organisation prüfst, Hilfsanfragen von Teilnehmenden direkt auf der Plattform beantwortest, dem Sicherheits- und Verpflegungsteam Zugriff auf vertrauliche Teilnehmendendaten gibst, private Nachrichten zwischen Nutzenden ermöglichst, Newsletterkontakte verwaltest und delegierte Konten einrichtest, die Nutzende für andere Personen führen können.</p>
+  <h2>Nutzerliste</h2>
+  <p>Unter <a href="/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Verein &gt; Benutzer</strong></a> findest du alle Nutzenden, die ihre Daten mit deiner Organisation geteilt haben: alle Personen mit einer Anmeldung, einem Abrechnungseintrag oder einer Rolle in der Organisation.</p>
+  <p><img src="/static/tutorials/260_users_11.webp" alt="Nutzende der Organisation" width="992" height="511"></p>
+  <p>Über die Symbole neben den einzelnen Nutzenden gelangst du zu:</p>
+  <ul>
+  <li><strong>Profil</strong>: den persönlichen Daten, die deine Organisation erfasst hat (nur lesbar).</li>
+  <li><strong>Abrechnung</strong>: Zahlungen, Guthaben, Token und Rabatten der Person in deiner Organisation.</li>
+  <li><strong>Anmeldungen</strong>: allen Anmeldungen der Person zu deinen Veranstaltungen.</li>
+  </ul>
+  <p><img src="/static/tutorials/260_users_12.webp" alt="Nutzerprofil" width="992" height="636"></p>
+  <p><em>Hinweis: Wenn das Feature <a href="/tutorials/membership/" target="_blank" rel="noopener"><em><strong>Mitgliedschaft</strong></em></a> aktiviert ist, werden auf derselben Seite auch der Mitgliedschaftsstatus der einzelnen Nutzenden und ausstehende Anträge angezeigt.</em></p>
+  <hr>
+  <h2>Hilfe</h2>
+  <p>Um Hilfsanfragen von Teilnehmenden direkt auf der Plattform zu verwalten, aktiviere das Feature <a href="/redirect/manage/features/help/on/" target="_blank" rel="noopener"><strong>Hilfe</strong></a>.</p>
+  <p>Teilnehmende sehen nun am unteren Rand jeder Seite der Oberfläche den Link „Du brauchst Hilfe?“.</p>
+
+  <p>Mit einem Klick auf „Du brauchst Hilfe?“ öffnet sich eine neue Seite:</p>
+  <p><img src="/static/tutorials/260_users_02.webp" alt="Formular für eine Hilfsanfrage" width="992" height="785"></p>
+  <p>Darunter sehen sie außerdem alle bisherigen Nachrichten und Antworten des Teams:</p>
+  <p><img src="/static/tutorials/260_users_03.webp" alt="Bisherige Hilfsanfragen" width="983" height="845"></p>
+  <hr>
+  <p>Zum Antworten kannst du entweder für jede Veranstaltung <a href="/redirect/event/manage/questions/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Fragen</strong></a> oder für alle Veranstaltungen <a href="/redirect/manage/questions/" target="_blank" rel="noopener"><strong>Verein &gt; Fragen</strong></a> verwenden:</p>
+  <p><img src="/static/tutorials/260_users_04.webp" alt="Zu beantwortende Hilfsanfragen" width="992" height="366"></p>
+  <p>Du kannst die Anfragen beantworten oder schließen, wenn keine weiteren Schritte nötig sind.</p>
+  <hr>
+  <h2>Sicherheit</h2>
+  <p>Wenn du unter <a href="/redirect/manage/profile/" target="_blank" rel="noopener"><strong>Verein &gt; Profil</strong></a> das Feld „Hinweise an die Orga“ ausgewählt hast (siehe <a href="/tutorials/player-information/#organization-profile" target="_blank" rel="noopener"><em><strong>Profil der Organisation</strong></em></a> im Tutorial zu den persönlichen Daten), gibt es für jede Veranstaltung die neue Seite <a href="/redirect/event/manage/safety/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Hinweise an die Orga</strong></a>:</p>
+  <p><img src="/static/tutorials/260_users_05.webp" alt="Sicherheitsinformationen" width="992" height="513"></p>
+  <p>Du kannst diese Seite ausschließlich mit dem Sicherheitsteam teilen, damit nur dessen Mitglieder auf diese vertraulichen Informationen zugreifen können.</p>
+  <hr>
+  <h2>Ernährung</h2>
+  <p>Wenn du unter <a href="/redirect/manage/profile/" target="_blank" rel="noopener"><strong>Verein &gt; Profil</strong></a> das Feld „Ernährung“ ausgewählt hast (siehe <a href="/tutorials/player-information/#organization-profile" target="_blank" rel="noopener"><em><strong>Profil der Organisation</strong></em></a> im Tutorial zu den persönlichen Daten), gibt es für jede Veranstaltung die neue Seite <a href="/redirect/event/manage/diet/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Ernährung</strong></a>:</p>
+  <p><img src="/static/tutorials/260_users_06.webp" alt="Informationen zur Ernährung" width="992" height="690"></p>
+  <p>Du kannst diese Seite ausschließlich mit dem Verpflegungsteam teilen, damit nur dessen Mitglieder auf diese vertraulichen Informationen zugreifen können.</p>
+  <hr>
+  <h2>Chat</h2>
+  <p>Um Nutzenden zu ermöglichen, sich sicher über die Plattform Nachrichten zu schicken, aktiviere das Feature <a href="/redirect/manage/features/chat/on/" target="_blank" rel="noopener"><strong>Chat</strong></a>.</p>
+  <p>Im Profil jeder Person (das du über einen Klick auf sie in der Veranstaltungsgalerie aufrufst) gibt es dann einen neuen Link:</p>
+  <p><img src="/static/tutorials/260_users_07.webp" alt="Öffentliches Profil mit Chat-Link" width="992" height="436"></p>
+  <p>Über diesen Link können andere Nutzende eine private Nachricht senden.</p>
+  <p><em>Hinweis: Die Nachrichten werden direkt an die E-Mail-Adresse der Person geschickt, ohne sie der absendenden Person offenzulegen.</em></p>
+  <hr>
+  <h2>Newsletter</h2>
+  <p>Um die E-Mail-Adressen der Nutzenden zu verwalten, die der Weitergabe ihrer Daten an deine Organisation zugestimmt haben, aktiviere das Feature <a href="/redirect/manage/features/newsletter/on/" target="_blank" rel="noopener"><strong>Newsletter</strong></a>.</p>
+  <p>Unter <a href="/redirect/manage/newsletter/" target="_blank" rel="noopener"><strong>Verein &gt; Newsletter</strong></a> findest du die Kontakte, sortiert nach ihrer angegebenen Präferenz und Sprache:</p>
+  <p><img src="/static/tutorials/260_users_08.webp" alt="Newsletterlisten" width="992" height="435"></p>
+  <p><em>Hinweis: Berücksichtige beim Versenden von Nachrichten die Newsletter-Einstellungen der Nutzenden.</em></p>
+  <hr>
+  <h2>Delegierte Konten</h2>
+  <p>Um Nutzenden die Verwaltung delegierter Konten zu ermöglichen (zum Beispiel für Freund*innen oder Kinder), aktiviere das Feature <a href="/redirect/manage/features/delegated_members/on/" target="_blank" rel="noopener"><strong>Delegierte Konten</strong></a>.</p>
+  <p>Nutzende finden nun im Nutzermenü die neue Option „Delegierte Nutzende“.</p>
+
+  <p>Über diesen Eintrag gelangen sie auf eine Seite zur Verwaltung delegierter Nutzender:</p>
+  <p><img src="/static/tutorials/260_users_10.webp" alt="Delegierte Konten" width="992" height="552"></p>
+  <p>Sie können nun neue delegierte Nutzende anlegen oder auf „Anmelden“ klicken, um die Plattform mit diesem Konto zu nutzen und damit Anmeldungen vorzunehmen …</p>
+  <hr>
+  <p><em>Hinweis: Delegierte Nutzende können später eigenständige Konten erhalten, indem sie bei der Plattformadministration einen Antrag stellen.</em></p>
+  <hr>
+  <h2>Abzeichen</h2>
+  <p><em>Verleihe Nutzenden Abzeichen und zeige sie in einer öffentlichen Rangliste.</em> Aktiviere dazu das Feature <a href="/redirect/manage/features/badge/on/" target="_blank" rel="noopener"><strong>Abzeichen</strong></a>.</p>
+  <p>Gehe zu <a href="/redirect/manage/badges/" target="_blank" rel="noopener"><strong>Verein &gt; Badges</strong></a> und klicke auf „Neu“:</p>
+  <p><img src="/static/tutorials/900_sections_04.webp" alt="Neues Abzeichen" width="1260" height="716"></p>
+  <ul>
+  <li><strong>Name</strong>: Kurzname des Abzeichens (mit internationaler Version).</li>
+  <li><strong>Beschreibung</strong>: wofür das Abzeichen verliehen wird (mit internationaler Version).</li>
+  <li><strong>Code</strong>: interner Code ohne Leer- oder Sonderzeichen.</li>
+  <li><strong>Bild</strong>: das Bild des Abzeichens.</li>
+  </ul>
+  <p>Weise Nutzenden das Abzeichen auf der Bearbeitungsseite zu. Sie sehen ihre Abzeichen im Profil; die Rangliste ist für alle sichtbar.</p>
+  <hr>
+  <h2>Abstimmung</h2>
+  <p><em>Ermögliche den Mitgliedern, den Vorstand deines Vereins online zu wählen.</em> Aktiviere dazu das Feature <a href="/redirect/manage/features/vote/on/" target="_blank" rel="noopener"><strong>Abstimmung</strong></a>.</p>
+  <p>Lege unter <a href="/redirect/manage/config/vote/" target="_blank" rel="noopener"><strong>Verein &gt; Konfiguration &gt; Abstimmung</strong></a> Folgendes fest:</p>
+  <p><img src="/static/tutorials/900_sections_05.webp" alt="Abstimmung konfigurieren" width="983" height="550"></p>
+  <ul>
+  <li><strong>Aktiv</strong>: Wenn diese Option aktiviert ist, können Mitglieder abstimmen.</li>
+  <li><strong>Kandidierende</strong>: die Personen, die zur Wahl stehen.</li>
+  <li><strong>Mindestanzahl Stimmen</strong>: die Mindestanzahl an Kandidierenden, die jedes Mitglied auswählen muss.</li>
+  <li><strong>Höchstanzahl Stimmen</strong>: die Höchstanzahl an Kandidierenden, die jedes Mitglied auswählen darf.</li>
+  </ul>
+  <p>Während die Abstimmung aktiv ist, finden Mitglieder in ihrem Profil einen Link zur Abstimmungsseite. Die Ergebnisse werden unter <a href="/redirect/manage/vote/" target="_blank" rel="noopener"><strong>Verein &gt; Abstimmung</strong></a> angezeigt.</p>
+  <hr>
+  <p><em>Verwandte Tutorials: <a href="/tutorials/user-flags/" target="_blank" rel="noopener"><em><strong>Nutzerkennzeichnungen</strong></em></a>, <a href="/tutorials/player-information/" target="_blank" rel="noopener"><em><strong>Persönliche Daten</strong></em></a>, <a href="/tutorials/membership/" target="_blank" rel="noopener"><em><strong>Mitgliedschaft</strong></em></a></em></p>
+source_sha256: 95295b2d7ae148199b649f2f85dae3c91fed8e0f4ca7c5bd40f83a0e4846cdc6

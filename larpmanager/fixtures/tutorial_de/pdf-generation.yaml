@@ -1,0 +1,79 @@
+name: PDF-Erstellung
+descr: |-
+  <p>Mit der PDF-Erstellung kannst du Characterbögen, die Charactergalerie und Teilnehmendenprofile in druckbare PDF-Dateien umwandeln und das Layout selbst gestalten: Seitengröße, Ränder, Kopf- und Fußzeile, Hintergrund, Schriftarten und Farben. In dieser Anleitung lernst du die Optionen kennen und erfährst, wie du gängige Effekte erzielst.</p>
+  <hr>
+  <h2>PDF-Erstellung aktivieren</h2>
+  <p>Aktiviere dazu die Funktion <a href="/redirect/event/manage/features/print_pdf/on/" target="_blank" rel="noopener"><strong>PDF-Erstellung</strong></a>. Das PDF jedes Characterbogens wird automatisch neu erstellt, sobald der Character aktualisiert wird.</p>
+  <p>Damit Teilnehmende ihren Characterbogen auf ihrer Characterseite herunterladen können, wähle unter den Elementen, die Teilnehmenden angezeigt werden, <strong>PDF</strong> in <a href="/redirect/event/manage/event/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Veranstaltung</strong></a> aus.</p>
+  <hr>
+  <h2>Downloads und Testgenerierung</h2>
+  <p>Öffne <a href="/redirect/event/manage/pdf/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; PDF</strong></a>:</p>
+  <p><img src="/static/tutorials/180_pdf-generation_01.webp" alt="PDF-Downloads und Testgenerierung" width="992" height="401"></p>
+  <p>Oben kannst du Folgendes herunterladen:</p>
+  <ul>
+  <li><strong>PDF-Galerie</strong>: die Porträts aller Characters (oder <strong>Galerie testen</strong>, um sie als Webseite in der Vorschau anzusehen);</li>
+  <li><strong>PDF-Profile</strong>: die Profile aller Teilnehmenden;</li>
+  <li><strong>Sammeldownload</strong>: eine ZIP-Datei mit den von dir ausgewählten Dateien (Galerie, Profile, Characterbögen, Fraktionsbögen, Handouts);</li>
+  <li><strong>Alle druckbaren Bögen</strong>: eine ZIP-Datei mit den druckfertigen Bögen aller Characters.</li>
+  </ul>
+  <p>Wähle unter „Bogenerstellung testen“ einen Character aus, um seinen Bogen zu erstellen:</p>
+  <ul>
+  <li><strong>Vollständiger Bogen</strong>: der vollständige Bogen in deinem Layout;</li>
+  <li><strong>Schlanker Bogen</strong>: eine einfachere Version, die automatisch gut lesbar und druckbar formatiert wird.</li>
+  </ul>
+  <p>Über die Links „(Test)“ wird der Bogen als Webseite angezeigt, die sich viel schneller als das PDF öffnet. Nutze sie, während du das Layout anpasst.</p>
+  <hr>
+  <h2>Layoutoptionen</h2>
+  <p>Die PDF-Optionen weiter unten werden sofort gespeichert, sobald du sie änderst. So kannst du das Ergebnis direkt ausprobieren.</p>
+  <p><img src="/static/tutorials/180_pdf-generation_02.webp" alt="PDF-Optionen" width="983" height="916"></p>
+  <ul>
+  <li><strong>Seitengröße</strong>: A4, A5 oder Letter, jeweils auch im Querformat.</li>
+  <li><strong>Seitenrand</strong>: der Abstand zum Seitenrand in Zentimetern (zum Beispiel 2 oder 1,5).</li>
+  <li><strong>Kopfzeile</strong>: zeigt oben auf jeder Seite den Namen der Organisation, des Characters und der Veranstaltung.</li>
+  <li><strong>Fußzeile</strong>: zeigt unten auf jeder Seite den Namen der Veranstaltung und die Seitenzahl.</li>
+  <li><strong>Hintergrundbild</strong>: ein Bild, das über die ganze Seite gezogen wird (JPEG, PNG, GIF oder WebP).</li>
+  <li><strong>Titelschrift</strong> und <strong>Textschrift</strong>: Schriftdateien (TTF oder OTF) für den Namen des Characters und die Überschriften sowie für alle anderen Texte.</li>
+  <li><strong>Titelgröße</strong> und <strong>Textgröße</strong>: als Prozentsatz der Standardgröße (100 = Standard).</li>
+  <li><strong>Titelfarbe</strong>, <strong>Textfarbe</strong>, <strong>Linkfarbe</strong>, <strong>Hervorhebungsfarbe</strong> (fetter Text) und <strong>Trennlinienfarbe</strong> (Linien unter der Kopfzeile, über der Fußzeile und zwischen Abschnitten).</li>
+  <li><strong>CSS</strong>: eigene Stilregeln, die nach allen obigen Optionen angewendet werden (siehe unten).</li>
+  </ul>
+  <p>Lass eine Option leer, um das Standardlayout beizubehalten. Klicke nach einer Layoutänderung unten auf <strong>Neu erstellen (erstellt alle PDFs neu: langsam)</strong>, um alle vorhandenen PDFs neu zu erstellen. Das kann etwas dauern.</p>
+  <p>Mit Kopf- und Fußzeile, einer braunen Titelfarbe und einer hellen Trennlinienfarbe erhältst du zum Beispiel diesen Bogen:</p>
+  <p><img src="/static/tutorials/180_pdf-generation_03.webp" alt="Vollständiger Bogen mit Kopfzeile, Fußzeile und Farben" width="1280" height="568"></p>
+  <hr>
+  <h2>Vorschläge für Effekte</h2>
+  <p>Die meisten Looks lassen sich allein mit den Optionen erzielen:</p>
+  <ul>
+  <li><em>Altes Pergament oder Briefpapier</em>: Lade unter <strong>Hintergrundbild</strong> eine Papierstruktur hoch, wähle unter <strong>Titelschrift</strong> eine Handschrift- oder Kalligrafieschrift und stelle eine dunkelbraune <strong>Titelfarbe</strong> ein. Wähle einen ausreichend großen <strong>Seitenrand</strong> (2–2,5 cm), damit der Text innerhalb der Papierkanten des Bildes bleibt.</li>
+  <li><em>Zum Thema passender Bogen</em>: Verwende die Farben deiner Veranstaltung für <strong>Titelfarbe</strong> und <strong>Trennlinienfarbe</strong> sowie die Schrift deiner Veranstaltung als <strong>Titelschrift</strong>. Wähle eine schlichte, gut lesbare <strong>Textschrift</strong>.</li>
+  <li><em>Heft (A5)</em>: Wähle als <strong>Seitengröße</strong> A5, einen kleineren Rand (1–1,5 cm) und eine <strong>Textgröße</strong> von etwa 90. Aktiviere die <strong>Fußzeile</strong> für die Seitenzahlen.</li>
+  <li><em>Druckerfreundlich</em>: kein Hintergrund, schwarze <strong>Textfarbe</strong> und eine helle <strong>Trennlinienfarbe</strong>, um Tinte zu sparen.</li>
+  </ul>
+  <p><em>Tipp: Verwende für den Hintergrund ein Bild mit denselben Proportionen wie die Seite (etwa 1:1,41 für A4 und A5) und einer Breite von mindestens 1240 Pixeln, damit es weder verzerrt noch unscharf dargestellt wird.</em></p>
+  <hr>
+  <h2>Eigenes CSS</h2>
+  <p>Für alles Weitere kannst du eigene Regeln in der Option <strong>CSS</strong> schreiben. Die wichtigsten Elemente des Bogens sind:</p>
+  <ul>
+  <li><code>#char_name</code>: der Name des Characters oben auf der Seite;</li>
+  <li><code>#char_present</code>: die Vorstellung und die Felder unter dem Namen;</li>
+  <li><code>h1</code>: die Abschnittsüberschriften (Plots, Fraktionen, Beziehungen usw.);</li>
+  <li><code>h2</code>: die Überschriften innerhalb der Texte;</li>
+  <li><code>.plot</code>: der Text jedes Plots;</li>
+  <li><code>#header_content</code> und <code>#footer_content</code>: Kopf- und Fußzeile.</li>
+  </ul>
+  <p>Hier sind einige Beispiele, die du kopieren und anpassen kannst:</p>
+  <ul>
+  <li>Überschriften innerhalb der Texte unterstreichen: <code>h2 { border-bottom: 1px solid #c9a36b; }</code></li>
+  <li>Jeden Abschnitt auf einer neuen Seite beginnen: <code>h1 { page-break-before: always; }</code></li>
+  <li>Eine Überschrift mit dem folgenden Text zusammenhalten: <code>h2 { -pdf-keep-with-next: true; }</code></li>
+  <li>Vorstellung und Felder ausblenden: <code>#char_present { display: none; }</code></li>
+  <li>Text im Blocksatz ausrichten: <code>p { text-align: justify; }</code></li>
+  </ul>
+  <p>Wenn du eigene Bilder oder Schriftarten nur an bestimmten Stellen verwenden möchtest, lade sie zuerst in <a href="/redirect/event/manage/utils/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Dienstprogramm</strong></a> hoch (siehe <a href="/tutorials/event-tools/#hosting-files" target="_blank" rel="noopener"><em><strong>Veranstaltungswerkzeuge</strong></em></a>). Schreibe dann ihren Code zwischen zwei <code>#</code>-Zeichen. Er wird durch die Adresse der Datei ersetzt. Zum Beispiel für eine Schriftart mit dem hochgeladenen Code <code>quill</code>:</p>
+  <p><code>@font-face { font-family: quill; src: url('#quill#'); } #char_name { font-family: quill; }</code></p>
+  <p>Regeln in der Option <strong>CSS</strong> haben immer Vorrang vor den obigen Optionen. Wenn du die Seite selbst festlegen möchtest (Größe, Ränder, Rahmen für Kopf- und Fußzeile), schreibe eine eigene <code>@page</code>-Regel. Die Optionen ergänzen nur, was deine Regel nicht festlegt. Zum Beispiel:</p>
+  <p><code>@page { size: A4; @frame content_frame { margin: 2cm; } }</code></p>
+  <p><em>Hinweis: Das PDF wird mit xhtml2pdf erstellt, das nur einen Teil von CSS unterstützt (zum Beispiel weder Flexbox noch Grid). Eine Übersicht aller unterstützten Eigenschaften findest du in der <a href="https://xhtml2pdf.readthedocs.io/en/latest/format_html.html" target="_blank" rel="noopener">xhtml2pdf-Dokumentation</a>.</em></p>
+  <hr>
+  <p><em>Verwandte Anleitungen: <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a>, <a href="/tutorials/writing-extras/" target="_blank" rel="noopener"><em><strong>Zusätze zum Schreiben</strong></em></a>, <a href="/tutorials/event-tools/" target="_blank" rel="noopener"><em><strong>Veranstaltungswerkzeuge</strong></em></a></em></p>
+source_sha256: ef4d54e11e980b094f64df44bdf23ff55496aad4871ee3cff64fd4ec1c32b387

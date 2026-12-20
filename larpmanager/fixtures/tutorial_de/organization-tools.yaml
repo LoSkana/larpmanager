@@ -1,0 +1,53 @@
+name: Werkzeuge der Organisation
+descr: |-
+  <p>Dieses Tutorial behandelt organisationsweite Werkzeuge: Shuttle-Anfragen, das Lager, Kurzlinks, die Integration mit einer externen App und das Aktivitätsprotokoll.</p>
+  <hr>
+  <h2>Shuttle</h2>
+  <p><em>Ermögliche Teilnehmenden, um eine Abholung zu bitten, und organisiere die Fahrten.</em> Aktiviere dazu die Funktion <a href="/redirect/manage/features/shuttle/on/" target="_blank" rel="noopener"><strong>Shuttle</strong></a>.</p>
+  <p>Teilnehmende finden in ihrem Menü eine neue Seite „Shuttle“, auf der sie eine Anfrage stellen:</p>
+  <p><img src="/static/tutorials/420_organization-tools_05.webp" alt="Shuttle-Anfrageformular" width="992" height="716"></p>
+  <ul>
+  <li><strong>Anzahl der Mitfahrenden</strong>: Wie viele Personen eine Fahrt benötigen.</li>
+  <li><strong>Abholort</strong>: Die Adresse oder der Ort der Abholung.</li>
+  <li><strong>Zusätzliche Angaben</strong>: Details, an denen du die Personen erkennst (Kleidung, Gepäck, Treffpunkt).</li>
+  <li><strong>Abholdatum</strong>: Der Tag der Fahrt.</li>
+  <li><strong>Abholzeit</strong>: Die Uhrzeit der Fahrt.</li>
+  </ul>
+  <p>Das Shuttle-Team sieht alle Anfragen auf derselben Seite und aktualisiert ihren Status: „Warteliste“, „Wir kommen“ oder „Sicher angekommen“. Außerdem kann es Hinweise für die Mitfahrenden hinzufügen, zum Beispiel das Automodell.</p>
+  <hr>
+  <h2>Lager</h2>
+  <p><em>Behalte Requisiten, Kostüme und Ausrüstung im Blick.</em> Aktiviere dazu die Funktion <a href="/redirect/manage/features/warehouse/on/" target="_blank" rel="noopener"><strong>Lager</strong></a>.</p>
+  <p>Lege unter <a href="/redirect/manage/warehouse/containers/" target="_blank" rel="noopener"><strong>Verein &gt; Container</strong></a> die Lagerorte an:</p>
+  <p><img src="/static/tutorials/420_organization-tools_02.webp" alt="Neuer Lagerbehälter" width="1260" height="421"></p>
+  <p>Füge anschließend unter <a href="/redirect/manage/warehouse/items/" target="_blank" rel="noopener"><strong>Verein &gt; Artikel</strong></a> die Gegenstände hinzu, jeweils mit Behälter, Schlagwörtern und Foto:</p>
+  <p><img src="/static/tutorials/420_organization-tools_03.webp" alt="Neuer Lagergegenstand" width="1260" height="557"></p>
+  <p>Unter <a href="/redirect/manage/warehouse/tags/" target="_blank" rel="noopener"><strong>Verein &gt; Tags</strong></a> kannst du Gegenstände gruppieren. Unter <a href="/redirect/manage/warehouse/movements/" target="_blank" rel="noopener"><strong>Verein &gt; Bewegungen</strong></a> hältst du fest, wann Gegenstände das Lager verlassen oder zurückkommen. Für jede Veranstaltung kannst du unter <a href="/redirect/event/manage/warehouse/area/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Bereich</strong></a>, <a href="/redirect/event/manage/warehouse/items/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Artikel</strong></a>, <a href="/redirect/event/manage/warehouse/checks/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Prüfungen</strong></a> und <a href="/redirect/event/manage/warehouse/manifest/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Manifest</strong></a> planen, welche Gegenstände wohin kommen, und sie vor und nach der Veranstaltung überprüfen.</p>
+  <hr>
+  <h2>Kurzlinks</h2>
+  <p><em>Erstelle kurze Links zu langen Adressen.</em> Aktiviere dazu die Funktion <a href="/redirect/manage/features/urlshortner/on/" target="_blank" rel="noopener"><strong>Kurzlinks</strong></a>.</p>
+  <p>Öffne <a href="/redirect/manage/urlshortner/" target="_blank" rel="noopener"><strong>Verein &gt; URL-Verkürzer</strong></a> und klicke auf „Neu“:</p>
+  <p><img src="/static/tutorials/420_organization-tools_01.webp" alt="Neuer Kurzlink" width="1260" height="260"></p>
+  <ul>
+  <li><strong>Name</strong>: Eine Bezeichnung für den Link.</li>
+  <li><strong>Kürzel</strong>: Der Kurzcode des Links.</li>
+  <li><strong>URL</strong>: Die lange Adresse, zu der weitergeleitet wird.</li>
+  </ul>
+  <hr>
+  <h2>App-Integration</h2>
+  <p><em>Füge eine Schaltfläche in der oberen Leiste hinzu, über die angemeldete Personen zu deiner eigenen Anwendung gelangen.</em> Aktiviere dazu die Funktion <a href="/redirect/manage/features/app_integration/on/" target="_blank" rel="noopener"><strong>App-Integration</strong></a>.</p>
+  <p>Lege unter <a href="/redirect/manage/config/app_integration/" target="_blank" rel="noopener"><strong>Verein &gt; Konfiguration &gt; App-Integration</strong></a> Folgendes fest:</p>
+  <p><img src="/static/tutorials/420_organization-tools_04.webp" alt="Konfiguration der App-Integration" width="983" height="559"></p>
+  <ul>
+  <li><strong>Schaltflächentext</strong>: Die Beschriftung der Schaltfläche in der oberen Leiste.</li>
+  <li><strong>Weiterleitungs-URL</strong>: Die Adresse deiner Anwendung.</li>
+  <li><strong>Gemeinsamer geheimer Schlüssel</strong>: Der Schlüssel zum Signieren des Anmeldetokens, falls deine Anwendung Single Sign-on unterstützt.</li>
+  <li><strong>Algorithmus</strong>: Der Signaturalgorithmus des Tokens (Standard: HS256).</li>
+  </ul>
+  <hr>
+  <h2>Aktivitätsprotokoll</h2>
+  <p><em>Sieh nach, wer was erstellt, geändert oder gelöscht hat.</em> Aktiviere dazu die Funktion <a href="/redirect/manage/features/logs/on/" target="_blank" rel="noopener"><strong>Aktivitätsprotokoll</strong></a>.</p>
+  <p>Das Protokoll der gesamten Organisation findest du unter <a href="/redirect/manage/logs/" target="_blank" rel="noopener"><strong>Verein &gt; Aktivitätsprotokoll</strong></a>, das Protokoll einer einzelnen Veranstaltung unter <a href="/redirect/event/manage/logs/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Aktivitätsprotokoll</strong></a>:</p>
+  <p><img src="/static/tutorials/420_organization-tools_06.webp" alt="Aktivitätsprotokoll" width="992" height="452"></p>
+  <hr>
+  <p><em>Verwandte Tutorials: <a href="/tutorials/event-tools/" target="_blank" rel="noopener"><em><strong>Werkzeuge der Veranstaltung</strong></em></a>, <a href="/tutorials/users/" target="_blank" rel="noopener"><em><strong>Benutzende</strong></em></a></em></p>
+source_sha256: 1779176f4ab5a948d11596053df083f71c12bddab2f37fbd0445a2f61d3b475a

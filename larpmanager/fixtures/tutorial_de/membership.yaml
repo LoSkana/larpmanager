@@ -1,0 +1,80 @@
+name: Mitgliedschaft
+descr: |-
+  <p>Mit der Mitgliedschaftsfunktion richtest du einen formellen Aufnahmeprozess für Mitglieder deines Vereins ein. Nur bestätigte Mitglieder können bezahlen und an Veranstaltungen der Organisation teilnehmen. Neue Teilnehmende werden gebeten, ein vorausgefülltes Beitrittsformular herunterzuladen, zu unterschreiben und die unterschriebene Kopie zur Prüfung durch das Team hochzuladen.</p>
+  <p>Du kannst außerdem einen jährlichen Mitgliedsbeitrag festlegen und den Status aller Mitglieder direkt in den Anmeldungen der einzelnen Veranstaltungen nachverfolgen.</p>
+  <h2>Mitgliedschaft</h2>
+  <p>Um für Mitglieder, die sich zu einer Veranstaltung anmelden, einen formellen Aufnahmeprozess einzurichten, aktiviere das Feature <a href="/redirect/manage/features/membership/on/" target="_blank" rel="noopener"><strong>Mitgliedschaft</strong></a>.</p>
+  <p>Lege die Werte unter <a href="/redirect/manage/config/membership/" target="_blank" rel="noopener"><strong>Verein &gt; Konfiguration &gt; Mitglieder</strong></a> fest:</p>
+  <p><img src="/static/tutorials/270_membership_01.webp" alt="Mitgliedschaft konfigurieren" width="983" height="585"></p>
+  <ul>
+  <li><strong>Mindestalter:</strong> Mindestalter für eine Mitgliedschaft (kann leer bleiben).</li>
+  <li><strong>Jahresbeitrag:</strong> Jährlicher Mitgliedsbeitrag, berechnet ab Beginn des Mitgliedsjahres (kann leer bleiben, wenn kein Beitrag festgelegt ist). Für die Teilnahme an einer Veranstaltung innerhalb eines Mitgliedsjahres muss der Mitgliedsbeitrag bezahlt sein. Ist er noch offen, wird er der ersten Zahlung für eine Veranstaltungsanmeldung in diesem Jahr hinzugefügt.</li>
+  <li><strong>Beginn des Mitgliedsjahres:</strong> Kalendertag, an dem das Mitgliedsjahr offiziell beginnt. Format: DD-MM (zum Beispiel 01-01 für den 1. Januar).</li>
+  <li><strong>Zeitraum für separate Zahlung:</strong> Normalerweise können Nutzende den Mitgliedsbeitrag nur bezahlen, wenn sie für eine Veranstaltung im aktuellen Mitgliedsjahr angemeldet sind. Wenn du ihnen einen Zeitraum einräumen möchtest, in dem sie den Beitrag auch unabhängig davon bezahlen können, lege hier den Zeitraum fest (kann leer bleiben).</li>
+  </ul><hr>
+  <h2>Vorlage für den Mitgliedsantrag</h2>
+  <p>Richte den Vorlagentext für das Mitgliedschaftsdokument ein. Öffne <a href="/redirect/manage/texts/" target="_blank" rel="noopener"><strong>Verein &gt; Texte</strong></a>. Dort findest du einen neuen Texttyp:</p>
+  <p><img src="/static/tutorials/270_membership_02.webp" alt="Vorlage für den Mitgliedsantrag" width="1260" height="837"></p>
+  <p>Lege in diesem Feld die Vorlage für das Beitrittsformular fest. Ein Beispiel:</p>
+  <hr>
+  <p><em>Ich, die/der Unterzeichnende {{ member.surname }} {{ member.name }}, geboren am {{ member.birth_date }} in {{ member.birth_place }}, wohnhaft unter {{ member.get_residence }}, Inhaber/in des Dokuments {{ member.get_document_type_display }} Nr. {{ member.document }}, Telefon {{ member.phone_contact }}, E-Mail {{ member.user.email }}, beantrage hiermit beim Vorstand die Aufnahme als Mitglied des Vereins.</em></p>
+  <hr>
+  <p>Wenn sich eine Person zum ersten Mal für eine Veranstaltung der Organisation anmeldet, wird das Beitrittsformular automatisch mit ihren Daten vorausgefüllt. Die Person lädt das PDF herunter, unterschreibt es und lädt die unterschriebene Kopie hoch.</p>
+  <p><img src="/static/tutorials/270_membership_03.webp" alt="Mitgliedsantrag für Teilnehmende" width="992" height="841"></p>
+  <hr>
+  <p>Nach einer Bestätigungsseite wird der Antrag an den Vorstand übermittelt.</p>
+
+  <hr>
+  <p>Um die Mitgliedsanträge zu prüfen, öffne <a href="/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Verein &gt; Benutzer</strong></a>. Neue Anträge stehen oben in der Liste:</p>
+  <p><img src="/static/tutorials/270_membership_05b.webp" alt="Zu prüfende Mitgliedsanträge" width="992" height="536"></p>
+  <p>Wenn du auf „Antrag“ klickst, öffnet sich eine Seite, auf der du den Antrag <strong>Genehmigen</strong> und die Person damit als neues Mitglied aufnehmen kannst. Unten kannst du ihn auch <strong>Ablehnen</strong>, zum Beispiel wenn die Unterlagen nicht korrekt sind. Die Person kann danach einen neuen Antrag stellen.</p>
+  <p><img src="/static/tutorials/270_membership_06b.webp" alt="Mitgliedsantrag prüfen" width="992" height="491"></p>
+  <hr>
+  <h2>Mitgliedsbeitrag</h2>
+  <p>Wenn du einen jährlichen Mitgliedsbeitrag festgelegt hast, werden Teilnehmende an Veranstaltungen im aktuellen Jahr gebeten, ihn zu bezahlen. Für Anmeldungen auf einer Warteliste und für ein Ticket vom Typ <strong>Publikum</strong> wird kein Mitgliedsbeitrag verlangt.</p>
+  <p>Unter <a href="/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Verein &gt; Benutzer</strong></a> kannst du prüfen, wer den Beitrag bereits bezahlt hat, und Zahlungen per Überweisung oder als sonstige Zahlung bestätigen.</p>
+  <p>Über die Schaltflächen „Mitgliedschaftsdokument hochladen“ und „Mitgliedsbeitrag hochladen“ oben in der Liste kannst du auch Mitgliedschaftsdokumente oder den Zahlungsbeleg für den Mitgliedsbeitrag einer Person hochladen. Auf der Buchhaltungsseite des jeweiligen Mitglieds werden die eingegangenen Mitgliedsbeiträge oberhalb der Veranstaltungszahlungen aufgeführt.</p>
+
+  <hr>
+  <p>Unter <a href="/redirect/event/manage/registrations/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Anmeldungen</strong></a> findest du für jede Veranstaltung außerdem eine Spalte mit dem Mitgliedschaftsstatus:</p>
+  <p><img src="/static/tutorials/270_membership_08.webp" alt="Mitgliedschaftsstatus in den Anmeldungen" width="983" height="301"></p>
+  <p>Folgende Werte sind möglich:</p>
+  <ul>
+  <li><strong>Inaktiv (E)</strong>: Noch keine Mitgliedschaftsdaten vorhanden.</li>
+  <li><strong>Inaktiv (J)</strong>: Die Person hat der Weitergabe ihrer Daten zugestimmt, aber noch keinen Mitgliedsantrag hochgeladen (erster Schritt).</li>
+  <li><strong>Inaktiv (U)</strong>: Die Person hat den Antrag hochgeladen, aber noch nicht bestätigt (zweiter Schritt).</li>
+  <li><strong>Prüfung</strong>: Die Person hat den Antrag bestätigt; er wartet auf deine Genehmigung (dritter Schritt).</li>
+  <li><strong>Aufgenommen</strong>: Die Person ist Mitglied.</li>
+  <li><strong>Entfernt</strong>: Die Mitgliedschaft wurde widerrufen.</li>
+  </ul>
+  <hr>
+  <h2>Fristen für die Mitgliedschaft</h2>
+  <p>Wenn du auch das Feature <strong>Fristen</strong> aktiviert hast, findest du unter <a href="/redirect/manage/deadlines/" target="_blank" rel="noopener"><strong>Verein &gt; Fristen</strong></a> eine Übersicht über Nutzende, die ihren Mitgliedsantrag noch nicht eingereicht oder – sofern ein Jahresbeitrag festgelegt wurde – diesen noch nicht bezahlt haben:</p>
+  <p><img src="/static/tutorials/270_membership_09.webp" alt="Fristen für die Mitgliedschaft" width="992" height="367"></p>
+  <h2>Zusätzliche Texte</h2>
+  <p>Wenn die Mitgliedschaft aktiviert ist, stehen unter <a href="/redirect/manage/texts/" target="_blank" rel="noopener"><strong>Verein &gt; Texte</strong></a> drei weitere Texttypen zur Verfügung:</p>
+  <ul>
+  <li><strong>Vereinssatzung:</strong> Optionaler Text am Ende der Mitgliedschaftsseite, der <em>bereits aufgenommenen Mitgliedern</em> angezeigt wird. Hier kannst du die Vereinssatzung oder Informationen für Vollmitglieder anzeigen.</li>
+  <li><strong>E-Mail-Erinnerung an den Mitgliedsantrag:</strong> Text der automatischen Erinnerungs-E-Mail an angemeldete Teilnehmende, die ihren Mitgliedsantrag noch nicht abgeschlossen haben. Bleibt das Feld leer, wird eine integrierte Standardnachricht mit einem direkten Link zur Antragsseite verwendet.</li>
+  <li><strong>E-Mail-Erinnerung an den Mitgliedsbeitrag:</strong> Text der automatischen Erinnerungs-E-Mail an angemeldete Teilnehmende, die den jährlichen Mitgliedsbeitrag noch nicht bezahlt haben. Bleibt das Feld leer, wird eine integrierte Standardnachricht mit einem Link zur Zahlungsseite und einem Hinweis zur Versicherungspflicht verwendet.</li>
+  </ul><p><em>Hinweis: Die Erinnerungs-E-Mails werden automatisch durch den täglichen Automatisierungslauf versendet. Informationen dazu, wann sie verschickt werden, findest du im Tutorial <a href="/tutorials/deadlines/" target="_blank" rel="noopener"><em><strong>Fristen</strong></em></a>.</em></p>
+  <hr>
+  <h2>Mitgliederdetails</h2>
+  <p>Unter <a href="/redirect/manage/membership/" target="_blank" rel="noopener"><strong>Verein &gt; Benutzer</strong></a> öffnen die Symbole neben den einzelnen Personen deren schreibgeschütztes Profil, Anmeldungen und Buchhaltung. Diese Ansicht ist auch ohne das Mitgliedschafts-Feature verfügbar:</p>
+  <ul>
+  <li><strong>Profil:</strong> Die vom Verein erfassten persönlichen Daten sowie der hochgeladene Mitgliedsantrag und das Dokument.</li>
+  <li><strong>Anmeldungen:</strong> Alle Veranstaltungsanmeldungen des Mitglieds innerhalb des Vereins, einschließlich Kosten und Zahlungsstatus.</li>
+  <li><strong>Buchhaltung:</strong> Vollständiger Zahlungs- und Buchhaltungsverlauf des Mitglieds innerhalb des Vereins (Zahlungen, Tokens, Credits, Rabatte).</li>
+  <li><strong>Mitgliedschaft:</strong> Mitgliedschaftsstatus, hochgeladener Antrag und Dokument, Mitgliedsnummer und Newsletter-Einstellung.</li>
+  </ul>
+  <hr>
+  <h2>Mitgliederverzeichnis</h2>
+  <p>Unter <a href="/redirect/manage/registry/" target="_blank" rel="noopener"><strong>Verein &gt; Verzeichnis</strong></a> werden alle aufgenommenen Mitglieder mit zugewiesener Mitgliedsnummer sortiert nach Mitgliedsnummer aufgelistet. Das Verzeichnis ist als offizielles Mitgliederregister des Vereins gedacht.</p>
+  <p>Um darauf zuzugreifen, muss die Berechtigung <strong>Verzeichnis</strong> unter <a href="/redirect/manage/roles/" target="_blank" rel="noopener"><strong>Verein &gt; Rollen</strong></a> aktiviert sein.</p>
+  <hr>
+  <h2>Versicherungsliste</h2>
+  <p>Unter <a href="/redirect/manage/enrolment/" target="_blank" rel="noopener"><strong>Verein &gt; Versicherungsdaten</strong></a> werden die Mitglieder aufgelistet, die den jährlichen Mitgliedsbeitrag für das aktuelle Jahr bezahlt haben, zusammen mit ihrer Mitgliedsnummer und dem Aufnahmedatum. Diese Liste ist hilfreich, wenn die Versicherung an die jährliche Zahlung des Mitgliedsbeitrags gekoppelt ist.</p>
+  <p>Um darauf zuzugreifen, muss die Berechtigung <strong>Versicherungsdaten</strong> unter <a href="/redirect/manage/roles/" target="_blank" rel="noopener"><strong>Verein &gt; Rollen</strong></a> aktiviert sein.</p>
+  <hr>
+  <p><em>Verwandte Tutorials: <a href="/tutorials/users/" target="_blank" rel="noopener"><em><strong>Nutzende</strong></em></a>, <a href="/tutorials/user-flags/" target="_blank" rel="noopener"><em><strong>Nutzerkennzeichen</strong></em></a>, <a href="/tutorials/deadlines/" target="_blank" rel="noopener"><em><strong>Fristen</strong></em></a>, <a href="/tutorials/payments/" target="_blank" rel="noopener"><em><strong>Zahlungen</strong></em></a></em></p>
+source_sha256: ca2ab3f84fb3f685445385e05083687f8a2ba88ce3d5aa07aba67e2ccd136793

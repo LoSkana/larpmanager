@@ -1,0 +1,22 @@
+name: Rollen in der Organisation
+descr: |-
+  <p>Mit Rollen kannst du die Verwaltung der Plattform an andere Teammitglieder delegieren, ohne ihnen uneingeschränkten Zugriff zu geben. Jede Rolle ist eine benannte Sammlung von Berechtigungen. Zugewiesene Personen können nur auf die Bereiche zugreifen, die du festlegst. In diesem Tutorial erfährst du, wie du Rollen erstellst und Personen zuweist.</p>
+  <hr>
+  <h2>Rollen in der Organisation</h2>
+  <p>Um Rollen zu verwalten und anderen Personen Berechtigungen zu erteilen, öffne <a href="/redirect/manage/roles/" target="_blank" rel="noopener"><strong>Verein &gt; Rollen</strong></a>.</p>
+  <p>Die Rolle „Admin“ wird automatisch erstellt und der Person zugewiesen, die die Organisation erstellt hat. Standardmäßig verfügt diese Rolle über alle Berechtigungen.</p>
+  <p><img src="/static/tutorials/020_organization-roles_01.webp" alt="Rollen in der Organisation" width="992" height="336"></p>
+  <p><em>(Hinweis: Du kannst einer Rolle nur Personen hinzufügen, die der Organisation erlaubt haben, ihre Daten zu teilen. Wenn die Organisation neu erstellt wurde, ist die Liste leer. Über das Einladungssymbol kannst du Personen einladen.)</em></p>
+  <p>Du kannst Personen zu einer bestehenden Rolle hinzufügen, indem du auf das Bearbeitungssymbol klickst, oder über „New“ eine neue Rolle erstellen.</p>
+  <p>(<em>Hinweis: Einer Person können mehrere Rollen zugewiesen werden. Ihre Berechtigungen ergeben sich aus der Summe aller zugewiesenen Rollen.)</em></p>
+  <p><img src="/static/tutorials/020_organization-roles_02.webp" alt="Neue Rolle in der Organisation" width="1260" height="571"></p>
+  <p>Gib den Rollennamen unter „<strong>Name</strong>“ ein, wähle unter „<strong>Members</strong>“ die Personen aus, die du der Rolle zuweisen möchtest, und markiere die Verwaltungsseiten, auf die sie zugreifen dürfen.</p>
+  <p><em>Hinweis: Wenn du neue Funktionen aktivierst, kommen weitere Berechtigungen hinzu.</em></p>
+  <hr>
+  <h2>Neue Personen einladen</h2>
+  <p>Um jemanden hinzuzufügen, der noch nicht in der Liste steht, klicke in der Zeile der Rolle auf das Briefumschlagsymbol und gib die E-Mail-Adresse der Person ein. Sie erhält eine E-Mail mit einem Link, über den sie die Einladung annehmen kann. Sobald sie sich mit dieser E-Mail-Adresse anmeldet oder ein Konto erstellt und dem Teilen ihrer Daten mit deiner Organisation zustimmt, wird sie der Rolle hinzugefügt.</p>
+  <p>Ausstehende Einladungen werden unter der jeweiligen Rolle angezeigt, bis sie angenommen wurden.</p>
+  <p><em>Hinweis: Eine Einladung kann nur einmal und nur von der E-Mail-Adresse verwendet werden, an die sie gesendet wurde. Sie läuft nach einiger Zeit ab.</em></p>
+  <hr>
+  <p><em>Verwandte Tutorials: <a href="/tutorials/event-roles/" target="_blank" rel="noopener"><em><strong>Rollen in der Veranstaltung</strong></em></a>, <a href="/tutorials/create-organization/" target="_blank" rel="noopener"><em><strong>Organisationseinstellungen</strong></em></a>, <a href="/tutorials/user-flags/" target="_blank" rel="noopener"><em><strong>Benutzerkennzeichnungen</strong></em></a></em></p>
+source_sha256: 0f5b896583fcbf22901267e73919f12f64604492af94d66031eb8a293725c6d7

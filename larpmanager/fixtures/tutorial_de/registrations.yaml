@@ -1,0 +1,51 @@
+name: Anmeldungen
+descr: |-
+  <p><a href="/redirect/event/manage/registrations/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Anmeldungen</strong></a> ist deine zentrale Anlaufstelle, um den Überblick über die Anmeldungen zu einer Veranstaltung zu behalten. Hier kannst du den Anmeldestatus prüfen, Antworten auf Anmeldefragen lesen, Zahlungen verwalten und Stornierungen bearbeiten.</p>
+  <h2>Anmeldungen verwalten</h2>
+  <p>Alle Anmeldungen kannst du unter <a href="/redirect/event/manage/registrations/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Anmeldungen</strong></a> einsehen.</p>
+  <p><img src="/static/tutorials/090_registrations_01.webp" alt="Anmeldeliste" width="992" height="581"></p>
+  <hr>
+  <p>Wenn du Anmeldefragen eingerichtet hast, erscheint für jede Frage unter „Anmeldefragen“ eine Schaltfläche. Wenn du darauf klickst, werden die Antworten aller angemeldeten Teilnehmenden angezeigt.</p>
+  <hr>
+  <p>Mit einem Klick auf „Buchhaltung“ kannst du die finanzielle Situation jeder Anmeldung im Detail einsehen, einschließlich des offenen Betrags, des bereits bezahlten Betrags, der gesamten Anmeldegebühr sowie der Anteile für Ticket und ausgewählte Optionen.</p>
+  <hr>
+  <p>Mit einem Klick auf das Bearbeitungssymbol kannst du die Daten einer Anmeldung ändern. Um eine neue Anmeldung hinzuzufügen, klicke auf „Neu“.</p>
+  <p>Wenn die Funktion <a href="/redirect/event/manage/features/character/on/" target="_blank" rel="noopener"><strong>Characters</strong></a> aktiviert ist (siehe das Tutorial <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a>), kannst du einen Character zuweisen, indem du seinen Namen in das Feld „Character“ eingibst.</p>
+  <p><img src="/static/tutorials/090_registrations_02.webp" alt="Anmeldung mit zugewiesenem Character" width="1260" height="284"></p>
+  <hr>
+  <h2>Import und Export</h2>
+  <p><em>Füge mehrere Anmeldungen auf einmal aus einer CSV-Datei hinzu oder aktualisiere sie und lade sie für deine Unterlagen herunter.</em></p>
+  <p>Am unteren Rand von <a href="/redirect/event/manage/registrations/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Anmeldungen</strong></a> findest du zwei Schaltflächen:</p>
+  <ul>
+  <li><strong>Hochladen</strong>: Importiert Anmeldungen aus einer UTF-8-codierten CSV-Datei. Die Seite erklärt die einzelnen Spalten, listet Anmeldefragen auf, die du als zusätzliche Spalten hinzufügen kannst, und bietet eine Beispielvorlage zum Herunterladen. Bereits vorhandene Anmeldungen mit derselben E-Mail-Adresse werden durch die importierten Daten überschrieben.</li>
+  <li><strong>Herunterladen</strong>: Exportiert alle Anmeldungen samt Antworten und Buchhaltungsdaten als CSV-Dateien in einem ZIP-Archiv.</li>
+  </ul>
+  <p><em>Hinweis: Eine Anmeldung wird nur importiert, wenn die betreffende Person zugestimmt hat, ihre Daten mit deiner Organisation zu teilen. Andernfalls wird die Zeile übersprungen.</em></p>
+  <p>Dieselbe Schaltfläche <strong>Hochladen</strong> gibt es auch unter <a href="/redirect/event/manage/tickets/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Karten</strong></a> und <a href="/redirect/event/manage/form/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Formular</strong></a>, um Tickets und Anmeldefragen samt Optionen zu importieren.</p>
+  <hr>
+  <h2>Stornierungen</h2>
+  <p>Um eine Anmeldung unter <a href="/redirect/event/manage/registrations/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Anmeldungen</strong></a> zu stornieren, klicke auf das Symbol „Löschen“. Teilnehmende finden den Link dafür auf ihrer Anmeldeseite.</p>
+  <p>Stornierte Anmeldungen kannst du unter <a href="/redirect/event/manage/cancellations/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Annullierungen</strong></a> verwalten:</p>
+  <p><img src="/static/tutorials/090_registrations_03.webp" alt="Stornierte Anmeldungen" width="992" height="250"></p>
+  <p>Wenn die Veranstaltung nicht stattfinden wird, setze ihren Status unter <a href="/redirect/event/manage/event/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Veranstaltung</strong></a> auf „Abgesagt“. Klicke anschließend unter <a href="/redirect/event/manage/cancellations/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Annullierungen</strong></a> auf „Alle Anmeldungen stornieren“: Alle Anmeldungen werden storniert und verwendete Tokens sowie Guthaben werden den Teilnehmenden zurückerstattet. Wenn die Funktion <a href="/redirect/manage/features/credits/on/" target="_blank" rel="noopener"><strong>Guthaben</strong></a> aktiviert ist, wird bezahltes Geld als Guthaben zurückerstattet.</p>
+  <hr>
+  <h2>Zusätzliche Tickets</h2>
+  <p>Um Teilnehmenden zu ermöglichen, zusätzlich zu ihrem eigenen Ticket weitere Tickets anzumelden, aktiviere die Funktion <a href="/redirect/event/manage/features/additional_tickets/on/" target="_blank" rel="noopener"><strong>Zusätzliche Tickets</strong></a>.</p>
+  <p>Auf der Anmeldeseite erscheint dann ein neues Feld, <strong>Zusätzlich</strong>, in dem Teilnehmende auswählen, wie viele weitere Tickets sie reservieren möchten.</p>
+  <p>Die reservierten zusätzlichen Tickets werden auf die zulässige Höchstzahl angerechnet. Hat das Ticket einen Preis, wird dieser zur Anmeldegebühr der betreffenden Person addiert.</p>
+  <hr>
+  <h2>Vorabanmeldung</h2>
+  <p>Um Teilnehmenden eine Vorabanmeldung für Veranstaltungen zu ermöglichen, die sie interessieren, aktiviere die Funktion <a href="/redirect/manage/features/pre_register/on/" target="_blank" rel="noopener"><strong>Vorabanmeldung</strong></a>.</p>
+  <p>Für die Veranstaltungen, bei denen die Vorabanmeldung möglich sein soll, findest du anschließend unter <a href="/redirect/event/manage/event/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Veranstaltung</strong></a> einen neuen Wert für den Anmeldestatus:</p>
+  <p><img src="/static/tutorials/090_registrations_05.webp" alt="Anmeldestatus auf Vorabanmeldung gesetzt" width="1260" height="575"></p>
+  <p>Unter <a href="/redirect/event/manage/pre_registrations/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Voranmeldungen</strong></a> findest du dann die vollständige Liste der Vorabanmeldungen sowie den Link, über den sich Teilnehmende vorab anmelden können.</p>
+  <hr>
+  <h2>Geheimer Anmeldelink</h2>
+  <p>Wenn ausgewählte Teilnehmende sich auch dann anmelden können sollen, wenn Anmeldungen nicht öffentlich geöffnet sind, aktiviere die Funktion <a href="/redirect/event/manage/features/registration_secret/on/" target="_blank" rel="noopener"><strong>Geheimer Link</strong></a>.</p>
+  <p>Unter <a href="/redirect/event/manage/event/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Veranstaltung</strong></a> findest du dann das neue Feld <strong>Geheimer Anmeldecode</strong>.</p>
+  <p>Das Feld ist bereits mit einem zufällig generierten Code ausgefüllt. Du kannst bei Bedarf einen anderen Code eingeben (nur englische Buchstaben und Ziffern, keine Leerzeichen oder Sonderzeichen).</p>
+  <p>Kopiere zum Schluss den Link unter <a href="/redirect/event/manage/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Dashboard</strong></a>, um ihn mit den Teilnehmenden zu teilen.</p>
+  <p><img src="/static/tutorials/090_registrations_07.webp" alt="Geheimer Anmeldelink im Dashboard" width="325" height="189"></p>
+  <hr>
+  <p><em>Verwandte Tutorials: <a href="/tutorials/manage-ticket/" target="_blank" rel="noopener"><em><strong>Anmeldetickets</strong></em></a>, <a href="/tutorials/registration-form/" target="_blank" rel="noopener"><em><strong>Anmeldeformular</strong></em></a>, <a href="/tutorials/registration-accounting/" target="_blank" rel="noopener"><em><strong>Anmeldebuchhaltung</strong></em></a>, <a href="/tutorials/checkin/" target="_blank" rel="noopener"><em><strong>Check-in</strong></em></a></em></p>
+source_sha256: 74c7dc9c8574f61147894a20f8d9d69d687bbdcb7ede1a250cdd6f767fade41f

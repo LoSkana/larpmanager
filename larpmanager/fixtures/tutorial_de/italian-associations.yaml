@@ -1,0 +1,40 @@
+name: Vereine in Italien
+descr: |-
+  <p>Dieses Tutorial behandelt Funktionen für Vereine mit Sitz in Italien: steuerliche Quittungen, das Register der Freiwilligen, die Prüfung der Steuernummer und den jährlichen Steuerbericht.</p>
+  <hr>
+  <h2>Jährlicher Steuerbericht</h2>
+  <p><em>Eine jährliche Zusammenfassung deiner steuerlichen Aktivitäten für das RUNTS.</em> Aktiviere dazu das Feature <a href="/redirect/manage/features/ita_balance/on/" target="_blank" rel="noopener"><strong>Jährlicher Steuerbericht</strong></a> und öffne anschließend <a href="/redirect/manage/balance/" target="_blank" rel="noopener"><strong>Verein &gt; Saldo</strong></a>.</p>
+  <p>Alle steuerlichen Bewegungen des Vereins werden im Format „rendiconto per cassa“ aufbereitet und können so in das RUNTS-Portal hochgeladen werden.</p>
+  <hr>
+  <h2>Steuernummer prüfen</h2>
+  <p><em>Prüfe die Steuernummern deiner Vereinsmitglieder.</em> Aktiviere dazu das Feature <a href="/redirect/manage/features/fiscal_code_check/on/" target="_blank" rel="noopener"><strong>Steuernummernprüfung</strong></a>. Unter <a href="/redirect/manage/check_membership/" target="_blank" rel="noopener"><strong>Verein &gt; Daten prüfen</strong></a> werden Mitglieder aufgeführt, deren Steuernummer nicht zu ihren persönlichen Daten passt.</p>
+  <hr>
+  <h2>Quittungen</h2>
+  <p><em>Erstelle für jede Zahlung eine steuerliche PDF-Quittung, wie es das italienische Recht vorschreibt.</em> Aktiviere dazu das Feature <a href="/redirect/manage/features/receipts/on/" target="_blank" rel="noopener"><strong>Quittungen</strong></a>.</p>
+  <p>Lege unter <a href="/redirect/manage/config/receipts/" target="_blank" rel="noopener"><strong>Verein &gt; Konfiguration &gt; Quittungen</strong></a> die Daten fest, die auf den Quittungen erscheinen sollen:</p>
+  <p><img src="/static/tutorials/995_italian-associations_01.webp" alt="Konfiguration der Quittungen" width="983" height="559"></p>
+  <ul>
+  <li><strong>Vollständiger Name</strong>: Name des Vereins, wie er im Kopf der Quittung erscheinen soll.</li>
+  <li><strong>Rechtliche Anschrift</strong>: Vollständige Adresse des Vereins.</li>
+  <li><strong>Steuernummer</strong>: Steuernummer des Vereins.</li>
+  <li><strong>RUNTS-Eintragung</strong>: Angaben zur Eintragung, zum Beispiel „Iscritta al RUNTS sez. APS“.</li>
+  </ul>
+  <hr>
+  <h2>Register der Freiwilligen</h2>
+  <p><em>Führe das nach den RUNTS-Vorschriften erforderliche Register der Freiwilligen.</em> Aktiviere dazu das Feature <a href="/redirect/manage/features/volunteer_registry/on/" target="_blank" rel="noopener"><strong>Register der Freiwilligen</strong></a>.</p>
+  <p>Öffne <a href="/redirect/manage/volunteer_registry/" target="_blank" rel="noopener"><strong>Verein &gt; Freiwillige</strong></a>, um Freiwillige hinzuzufügen und das Register auszudrucken:</p>
+  <p><img src="/static/tutorials/995_italian-associations_02.webp" alt="Register der Freiwilligen" width="992" height="337"></p>
+  <hr>
+  <h2>Osterei</h2>
+  <p><em>Zeige Nutzenden gelegentlich eine besondere Seite und verleihe ihnen optional ein Abzeichen.</em> Aktiviere dazu das Feature <a href="/redirect/manage/features/centauri/on/" target="_blank" rel="noopener"><strong>Osterei</strong></a>.</p>
+  <p>Lege unter <a href="/redirect/manage/config/centauri/" target="_blank" rel="noopener"><strong>Verein &gt; Konfiguration &gt; Easter Egg</strong></a> Folgendes fest:</p>
+  <p><img src="/static/tutorials/995_italian-associations_03.webp" alt="Konfiguration des Ostereis" width="983" height="737"></p>
+  <ul>
+  <li><strong>Wahrscheinlichkeit</strong>: Wie oft die Seite bei tausend Seitenaufrufen angezeigt wird.</li>
+  <li><strong>Abzeichen</strong>: Abzeichen, das Nutzende erhalten, wenn sie die Seite sehen (siehe „Abzeichen“ im Tutorial „Nutzende“).</li>
+  <li><strong>Beschreibung</strong>: Text, der auf der besonderen Seite angezeigt wird.</li>
+  <li><strong>Seite</strong>: Inhalt der besonderen Seite.</li>
+  </ul>
+  <hr>
+  <p><em>Verwandte Tutorials: <a href="/tutorials/accounting/" target="_blank" rel="noopener"><em><strong>Buchhaltung</strong></em></a>, <a href="/tutorials/membership/" target="_blank" rel="noopener"><em><strong>Mitgliedschaft</strong></em></a>, <a href="/tutorials/payments/" target="_blank" rel="noopener"><em><strong>Zahlungen</strong></em></a></em></p>
+source_sha256: 5bca3ca6e7f6a7ca886ed3c4773696c97acacae057b1a31422cbd09ee2555d7c

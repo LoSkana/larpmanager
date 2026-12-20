@@ -1,0 +1,61 @@
+name: Anmeldetickets
+descr: |-
+  <p>Tickets legen die verfügbaren Teilnahmekategorien einer Veranstaltung fest. Jedes Ticket hat einen eigenen Namen, Preis und eine maximale Anzahl von Plätzen. In diesem Tutorial erfährst du, wie du Tickets erstellst und festlegst, wann und wie Teilnehmende sie auswählen können.</p>
+  <h2>Tickets verwalten</h2>
+  <p>Um die Anmeldetickets einer Veranstaltung zu verwalten, gehe zu <a href="/redirect/event/manage/tickets/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Karten</strong></a>. Klicke auf „Neu“, um ein Ticket hinzuzufügen:</p>
+  <p><img src="/static/tutorials/100_manage-ticket_01.webp" alt="Formular für ein neues Ticket" width="1260" height="716"></p>
+  <p>Gib die folgenden Daten ein:</p>
+  <ul>
+  <li><strong>Name:</strong> der Name des Tickets;</li>
+  <li><strong>Details:</strong> eine kurze Beschreibung des Tickets;</li>
+  <li><strong>Preis:</strong> der Preis des Tickets (angezeigt in der unter den Einstellungen der Organisation festgelegten Währung);</li>
+  <li><strong>Gesamtverfügbarkeit:</strong> die maximale Anzahl von Anmeldungen mit diesem Ticket;</li>
+  <li><strong>Sichtbar:</strong> ob das Ticket für Teilnehmende sichtbar und auswählbar ist.</li>
+  </ul>
+  <hr>
+  <p>Du kannst verschiedene Ticketkategorien („Tiers“) auswählen. Aktiviere sie unter <a href="/redirect/event/manage/config/tickets/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Konfiguration &gt; Karten</strong></a>.</p>
+  <p><img src="/static/tutorials/100_manage-ticket_02.webp" alt="Ticketkonfiguration" width="983" height="579"></p>
+  <p>Das Ticket-Bearbeitungsformular enthält dann das neue Feld <strong>Kategorie</strong>:</p>
+  <p><img src="/static/tutorials/100_manage-ticket_03.webp" alt="Ticketkategorien" width="1260" height="415"></p>
+  <p><em>Hinweis: „<strong>Standard</strong>“ ist die Standardkategorie für Benutzer*innen bzw. Teilnehmende.</em></p>
+  <p><em>Hinweis: Die für die Veranstaltung festgelegte maximale Anzahl von Plätzen umfasst keine Team-Tickets.</em></p>
+  <hr>
+  <p>So sieht die Auswahl für Teilnehmende zum Beispiel aus:</p>
+  <p><img src="/static/tutorials/100_manage-ticket_04.webp" alt="Ticket-Auswahl für Teilnehmende" width="947" height="230"></p>
+  <hr>
+  <h2>Förder- und ermäßigte Tickets</h2>
+  <p>Mit dieser Funktion kannst du <em>ermäßigte</em> Tickets anbieten. Ihre Verfügbarkeit richtet sich dynamisch nach der Anzahl der zuvor von Teilnehmenden ausgewählten <em>Fördertickets</em>. Aktiviere zunächst die Funktion <a href="/redirect/event/manage/features/reduced/on/" target="_blank" rel="noopener"><strong>Förder- und ermäßigte Tickets</strong></a>.</p>
+  <p>Unter <strong>Kategorie</strong> findest du dann die beiden neuen Typen <strong>Ermäßigt</strong> und <strong>Förderticket</strong>.</p>
+  <p>Unter <a href="/redirect/event/manage/config/reduced/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Konfiguration &gt; Gönner / Ermäßigt</strong></a> kannst du das Verhältnis der beiden Tickets festlegen:</p>
+  <p><img src="/static/tutorials/100_manage-ticket_06.webp" alt="Konfiguration der Förder- und ermäßigten Tickets" width="983" height="247"></p>
+  <p>LarpManager berechnet jederzeit die Gesamtzahl der verfügbaren ermäßigten Tickets, indem die Anzahl der gekauften Fördertickets mit dem festgelegten Verhältnis multipliziert, das Ergebnis durch 10 geteilt und abgerundet wird.</p>
+  <hr>
+  <h2>Reserve</h2>
+  <p>Mit dieser Funktion kannst du „leichte“ Tickets für eine weniger umfangreiche Spielerfahrung anbieten. Sie dienen außerdem als Reserve für die Hauptcharacters, falls jemand abspringt.</p>
+  <p>Aktiviere dazu zunächst die Funktion <a href="/redirect/event/manage/features/filler/on/" target="_blank" rel="noopener"><strong>Reserve</strong></a>. Danach steht unter <strong>Kategorie</strong> der neue Typ <strong>Reserve</strong> zur Verfügung.</p>
+  <p>Unter <a href="/redirect/event/manage/event/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Veranstaltung</strong></a> kannst du außerdem im Feld <strong>Maximale Anzahl Reserveplätze</strong> die Gesamtzahl der Reserveplätze festlegen.</p>
+  <p>Solange die Anzahl der Anmeldungen unter der <strong>Maximalen Teilnehmendenzahl</strong> liegt, wird das <em>Reserve</em>-Ticket nicht angezeigt. Sobald die Höchstzahl erreicht ist, werden alle Ticketarten außer den <em>Reserve</em>-Tickets deaktiviert. Wenn auch die Anmeldungen mit <em>Reserve</em>-Tickets die festgelegte <strong>Maximale Anzahl Reserveplätze</strong> erreichen, werden die Anmeldungen geschlossen.</p>
+  <hr>
+  <h2>Warteliste</h2>
+  <p>Mit dieser Funktion kannst du Tickets für eine Warteliste anbieten. Wird durch einen Rücktritt ein regulärer Platz frei, können Wartelisten-Tickets hochgestuft werden. Aktiviere zunächst die Funktion <a href="/redirect/event/manage/features/waiting/on/" target="_blank" rel="noopener"><strong>Warteliste</strong></a>.</p>
+  <p>Unter <strong>Kategorie</strong> steht dann der neue Typ <strong>Warteliste</strong> zur Verfügung.</p>
+  <p>Unter <a href="/redirect/event/manage/event/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Veranstaltung</strong></a> kannst du außerdem im Feld <strong>Maximale Wartelistenplätze</strong> die Gesamtzahl der Wartelistenplätze festlegen.</p>
+  <p>Solange die Anzahl der Anmeldungen unter der <strong>Maximalen Teilnehmendenzahl</strong> liegt, wird das <em>Wartelisten-Ticket</em> nicht angezeigt. Sobald die Höchstzahl erreicht ist, werden alle Ticketarten außer den <em>Wartelisten-Tickets</em> deaktiviert. Wenn auch die Anmeldungen auf der Warteliste die <strong>Maximale Wartelistenplätze</strong> erreichen, werden die Anmeldungen geschlossen.</p>
+  <p>Teilnehmenden auf der Warteliste werden keine Anmeldefragen gestellt. Wenn im Anmeldeformular die Funktion <strong>Ticketauswahl</strong> aktiviert ist, erhalten sie nur die Fragen, die mit einem <em>Wartelisten</em>-Ticket verknüpft sind.</p>
+  <hr>
+  <p>Hinweis: Wenn sowohl <strong>Reserve</strong>- als auch <strong>Wartelisten</strong>-Tickets aktiviert sind, gilt die folgende Reihenfolge:</p>
+  <p><em>Bis zur maximalen Teilnehmendenzahl:</em> Alle Tickets außer Reserve und Warteliste sind verfügbar.<br><em>Zwischen der Teilnehmendengrenze und der Reservegrenze:</em> Nur Reserve-Tickets sind verfügbar.<br><em>Zwischen der Reserve- und der Wartelistengrenze:</em> Nur Wartelisten-Tickets sind verfügbar.</p>
+  <hr>
+  <h2>Verlosung</h2>
+  <p>Mit dieser Funktion kannst du ein Verlosungssystem einrichten: Teilnehmende melden sich zunächst für die Verlosung an, und einige werden zufällig ausgewählt, um ein reguläres Ticket zu erhalten. Aktiviere dazu die Funktion <a href="/redirect/event/manage/features/lottery/on/" target="_blank" rel="noopener"><strong>Verlosung</strong></a>.</p>
+  <p>Unter <strong>Kategorie</strong> steht dann der neue Typ <strong>Verlosung</strong> zur Verfügung.</p>
+  <p>Unter <a href="/redirect/event/manage/config/lottery/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Konfiguration &gt; Lotterie</strong></a> kannst du festlegen, wie viele Tickets verlost werden und zu welchem regulären Ticket die Gewinner*innen hochgestuft werden:</p>
+  <p><img src="/static/tutorials/100_manage-ticket_12.webp" alt="Konfiguration der Verlosung" width="983" height="319"></p>
+  <p>Unter <a href="/redirect/event/manage/lottery/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Lotterie</strong></a> kannst du die Ziehung durchführen. Beim ersten Aufruf wird die Auslosung ausgeführt und zur Bestätigung angezeigt. Nach der Bestätigung werden die ausgewählten Tickets hochgestuft.</p>
+  <hr>
+  <h2>Tickets für neue Teilnehmende</h2>
+  <p><em>Ein Ticket, das für Personen reserviert ist, die noch nie an einer Veranstaltung deiner Organisation teilgenommen haben, zum Beispiel zu einem ermäßigten Preis.</em> Aktiviere dazu die Funktion <a href="/redirect/event/manage/features/new_player/on/" target="_blank" rel="noopener"><strong>Neue Teilnehmende</strong></a>.</p>
+  <p>Beim Erstellen eines Tickets steht dann die neue Kategorie <strong>Neue Teilnehmende</strong> zur Verfügung. Das Ticket wird nur Benutzer*innen ohne frühere Anmeldungen zu Veranstaltungen deiner Organisation angezeigt. Anmeldungen für die Warteliste sowie als Teammitglied oder NSC zählen nicht.</p>
+  <hr>
+  <p><em>Verwandte Tutorials: <a href="/tutorials/registrations/" target="_blank" rel="noopener"><em><strong>Anmeldungen</strong></em></a>, <a href="/tutorials/registration-accounting/" target="_blank" rel="noopener"><em><strong>Anmeldebuchhaltung</strong></em></a>, <a href="/tutorials/casting/" target="_blank" rel="noopener"><em><strong>Besetzung</strong></em></a></em></p>
+source_sha256: 9f429391c7dd6cffa02ed9638bc761efa72e7f64f295010cc8cdf4d903f09468

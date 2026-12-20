@@ -1,0 +1,88 @@
+name: Anmeldeformular
+descr: |-
+  <p>Mit Anmeldefragen kannst du bei der Anmeldung benutzerdefinierte Angaben von Teilnehmenden erfassen: Antworten mit Einfach- oder Mehrfachauswahl, längere und kürzere Texte und mehr. Dieses Tutorial zeigt, wie du Fragen erstellst, konfigurierst und sortierst.</p>
+  <h2>Fragen verwalten</h2>
+  <p>Um die Anmeldefragen der Veranstaltung zu verwalten, öffne <a href="/redirect/event/manage/form/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Formular</strong></a>.</p>
+  <p>Diese Fragen können Teilnehmende während der Anmeldung beantworten.</p>
+  <p>Du kannst vorhandene Fragen bearbeiten oder über „New“ eine neue Frage hinzufügen.</p>
+  <p><img src="/static/tutorials/110_registration-form_01.webp" alt="Neue Anmeldefrage" width="1260" height="604"></p>
+  <p>Gib die folgenden Angaben ein:</p>
+  <ul>
+  <li><strong>Typ:</strong> Einfachauswahl, Mehrfachauswahl, einzeiliger Text, mehrzeiliger Text, erweiterter Texteditor (wird als WYSIWYG-Editor angezeigt), Menge (eine ganze Zahl), Likert-Skala oder Rangfolge;</li>
+  <li><strong>Name:</strong> die Bezeichnung, die bei der Frage angezeigt wird;</li>
+  <li><strong>Beschreibung:</strong> der Hilfetext, der unter der Frage angezeigt wird;</li>
+  <li><strong>Status:</strong> Optional (aktiv, aber nicht verpflichtend), Pflichtfeld (aktiv und verpflichtend), Deaktiviert (wird angezeigt, kann aber nicht bearbeitet werden) oder Verborgen (wird nicht angezeigt).</li>
+  <li><strong>Maximale Länge:</strong> die maximale Textlänge, die maximale Anzahl an Auswahlmöglichkeiten oder die maximale Anzahl;</li>
+  <li><strong>Mindestlänge:</strong> die minimale Textlänge, die minimale Anzahl an Auswahlmöglichkeiten oder die Mindestanzahl; geprüft wird sie nur, wenn die Frage beantwortet wird;</li>
+  <li><strong>Stückpreis:</strong> nur für Fragen vom Typ <em>Menge</em>, siehe unten.</li>
+  </ul>
+  <hr>
+  <h2>Fragen vom Typ „Menge“</h2>
+  <p>Bei einer Frage vom Typ <em>Menge</em> wird eine Zahl abgefragt, zum Beispiel die Anzahl der Mahlzeiten oder der Anwesenheitstage.</p>
+  <p>Wenn du einen <strong>Stückpreis</strong> festlegst, zahlt die teilnehmende Person die Anzahl multipliziert mit diesem Preis zusätzlich zur Anmeldegebühr. Ein negativer Stückpreis ist ein Rabatt pro Einheit (zum Beispiel pro Tag, an dem jemand das Team unterstützt). Er ist nur mit einer <strong>Maximale Länge</strong> zulässig, die die rabattierten Einheiten begrenzt. Die Anmeldegebühr sinkt nie unter null.</p>
+  <p>Wenn sich der Stückpreis oder die Höchstanzahl ändert, werden die Gebühren bereits erstellter Anmeldungen neu berechnet.</p>
+  <hr>
+  <p>Hier ein Beispiel für ein <em>einzeiliges Textfeld:</em></p>
+  <p><img src="/static/tutorials/110_registration-form_02.webp" alt="Frage mit einzeiligem Textfeld" width="947" height="136"></p>
+  <hr>
+  <p>Hier ein Beispiel für ein <em>mehrzeiliges Textfeld:</em></p>
+  <p><img src="/static/tutorials/110_registration-form_03.webp" alt="Frage mit mehrzeiligem Textfeld" width="947" height="220"></p>
+  <p>Hier ein Beispiel für den erweiterten Texteditor (klicke auf „Show“, um ihn anzuzeigen):</p>
+  <p><img src="/static/tutorials/110_registration-form_04.webp" alt="Frage mit erweitertem Texteditor" width="947" height="361"></p>
+  <p>Und hier ein Beispiel für die Likert-Skala:</p>
+  <p><img src="/static/tutorials/110_registration-form_05.webp" alt="Frage mit Likert-Skala" width="947" height="116"></p>
+  <p>Und hier ein Beispiel für eine Rangfolge:</p>
+  <p><img src="/static/tutorials/110_registration-form_06x.webp" alt="Beispiel einer Frage mit Rangfolge" width="1393" height="476"></p>
+  <hr>
+  <h2>Auswahlmöglichkeiten verwalten</h2>
+  <p>Für Fragen mit <em>Einfachauswahl</em> und <em>Mehrfachauswahl</em> musst du auch die Auswahlmöglichkeiten festlegen. Die Liste der Auswahlmöglichkeiten und den Link zum Hinzufügen findest du direkt beim Bearbeiten der Frage:</p>
+  <p><img src="/static/tutorials/110_registration-form_06.webp" alt="Auswahlmöglichkeiten einer Auswahlfrage" width="1260" height="322"></p>
+  <p>Gib die folgenden Angaben ein:</p>
+  <ul>
+  <li><strong>Name:</strong> der Text, der für diese Auswahlmöglichkeit angezeigt wird;</li>
+  <li><strong>Beschreibung:</strong> eine optionale Beschreibung (wird im Hilfetext der Frage angezeigt);</li>
+  <li><strong>Preis:</strong> der Betrag, um den sich die Anmeldegebühr durch diese Auswahl erhöht (bei 0 wird er nicht angezeigt);</li>
+  <li><strong>Maximum:</strong> die maximale Anzahl an Anmeldungen mit dieser Auswahlmöglichkeit (bei 0 gibt es keine Begrenzung).</li>
+  </ul>
+  <hr>
+  <p>Hier ein Beispiel für eine Frage mit <em>Einfachauswahl</em> und eine mit <em>Mehrfachauswahl</em>:</p>
+  <p><img src="/static/tutorials/110_registration-form_07.webp" alt="Fragen mit Auswahlmöglichkeiten" width="947" height="519"></p>
+  <hr>
+  <p><em>Wenn du Fragen oder Auswahlmöglichkeiten neu sortieren möchtest, halte das Symbol mit den sechs Punkten links gedrückt.</em></p>
+  <hr>
+  <h2>Abschnitte</h2>
+  <p>Um die Fragen eines Formulars in Abschnitte zu gliedern, aktiviere zuerst die Funktion <a href="/redirect/event/manage/features/reg_que_sections/on/" target="_blank" rel="noopener"><strong>Abschnitte</strong></a>. Jedes Formular hat eigene Abschnitte: für die Anmeldung und – sofern aktiviert – für Anfragen zur Anmeldung, das Matchmaking und die Nachbesprechung.</p>
+  <p>Unter <a href="/redirect/event/manage/sections/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Sektionen</strong></a> kannst du die Abschnitte des Anmeldeformulars erstellen. Für ein anderes Formular wählst du es neben „Configure form“ aus oder klickst auf der Formularseite dieses Formulars auf <strong>Abschnitte</strong>:</p>
+  <p><img src="/static/tutorials/110_registration-form_08b.webp" alt="Neuer Abschnitt" width="1260" height="373"></p>
+  <p>Wähle anschließend im Bearbeitungsformular jeder Frage im Feld <strong>Abschnitt</strong> den passenden Abschnitt aus. Es werden nur Abschnitte des Formulars angezeigt, zu dem die Frage gehört.</p>
+  <p>In den Formularen für Teilnehmende werden die Abschnitte einklappbar angezeigt. Klicke auf die Überschrift, um die Fragen des Abschnitts ein- oder auszublenden.</p>
+  <p><img src="/static/tutorials/110_registration-form_10.webp" alt="Abschnitt im Anmeldeformular" width="947" height="616"></p>
+  <p>Wenn du die Funktion <strong>Abschnitte</strong> deaktivierst, werden die Abschnitte nicht mehr angezeigt und die Fragen folgen ihrer eigenen Reihenfolge. Die Abschnitte bleiben erhalten und erscheinen wieder, sobald du die Funktion erneut aktivierst.</p>
+  <hr>
+  <h2>Weitere Einstellungen</h2>
+  <p>Unter <a href="/redirect/event/manage/config/registrations/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Konfiguration &gt; Anmeldungen</strong></a> findest du folgende Einstellungen:</p>
+  <p><img src="/static/tutorials/110_registration-form_11.webp" alt="Einstellungen für Anmeldungen" width="983" height="983"></p>
+  <p>Die Einstellungen im Überblick:</p>
+  <ul>
+  <li><strong>Gruppierung deaktivieren:</strong> Standardmäßig werden Anmeldungen je nach Status in verschiedenen Tabellen angezeigt. Ist diese Einstellung aktiviert, erscheinen sie stattdessen in einer einzigen Tabelle;</li>
+  <li><strong>Berechtigte:</strong> Ist die Einstellung aktiviert, erhält jede Anmeldefrage ein Feld, in dem du festlegst, welche Teammitglieder die Antworten der Teilnehmenden sehen dürfen.</li>
+  <li><strong>Nicht verfügbare ausblenden:</strong> Standardmäßig werden Auswahlmöglichkeiten, deren Auswahlgrenze erreicht ist, deaktiviert angezeigt. Mit dieser Einstellung werden sie vollständig ausgeblendet.</li>
+  <li><strong>Fraktionsauswahl:</strong> Fügt jeder Anmeldefrage ein Feld „Fraktionen“ hinzu. Wenn du es ausfüllst, wird die Frage nur Teilnehmenden angezeigt, denen ein Character aus einer der ausgewählten Fraktionen zugewiesen wurde.</li>
+  <li><strong>Ticketauswahl:</strong> Fügt jeder Anmeldefrage ein Feld „Tickets“ hinzu. Wenn du es ausfüllst, wird die Frage nur Teilnehmenden angezeigt, die eine der angegebenen Ticketarten gewählt haben. Personen auf der Warteliste sehen nur Fragen, bei denen in diesem Feld ein <em>Wartelisten</em>-Ticket angegeben ist.</li>
+  <li><strong>Altersauswahl:</strong> Fügt jeder Anmeldefrage ein Feld „Mindestalter“ hinzu. Wenn du es festlegst, wird die Frage nur Teilnehmenden angezeigt, die mindestens dieses Alter erreicht haben.</li>
+  <li><strong>Abmeldung deaktivieren:</strong> Ist diese Einstellung aktiviert, können Teilnehmende ihre Anmeldung nicht selbst stornieren. Wenn sie auf die Schaltfläche klicken, wird stattdessen eine Anfrage an die Veranstaltenden gesendet, die die Anmeldung manuell stornieren können.</li>
+  <li><strong>Genehmigungsverfahren:</strong> siehe nächsten Abschnitt.</li>
+  </ul>
+  <h2>Genehmigungsverfahren</h2>
+  <p>Wenn das Genehmigungsverfahren unter <a href="/redirect/event/manage/config/registrations/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Konfiguration &gt; Anmeldungen</strong></a> aktiviert ist, können sich Teilnehmende nicht direkt für die Veranstaltung anmelden.</p>
+  <p>Auf der Anmeldeseite sehen neue Teilnehmende stattdessen Folgendes:</p>
+  <p><img src="/static/tutorials/110_registration-form_12.webp" alt="Anfrage zur Anmeldung" width="992" height="399"></p>
+  <p>Es gibt nun die Seite <a href="/redirect/event/manage/registrations/requests/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Anfragen</strong></a>. Dort können Veranstaltende die Anfragen prüfen. Wird eine Anfrage genehmigt, darf sich die betreffende Person über das normale Anmeldeformular anmelden.</p>
+  <p><img src="/static/tutorials/110_registration-form_13.webp" alt="Zu prüfende Anfragen zur Anmeldung" width="992" height="250"></p>
+  <p>Um den E-Mails, die beim Eingang, bei der Genehmigung oder Ablehnung einer Anfrage gesendet werden, einen eigenen Text hinzuzufügen, erstelle unter <a href="/redirect/event/manage/texts/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Texte</strong></a> einen Text vom Typ „Registration approval request“, „Registration request approved email“ oder „Registration request declined email“.</p>
+  <p>Eine Veranstaltung kann die Anfragen anderer Veranstaltungen bearbeiten. Lege dazu unter <a href="/redirect/event/manage/config/registrations/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Konfiguration &gt; Anmeldungen</strong></a> jeder dieser Veranstaltungen bei <strong>Anfragen bearbeitet von</strong> die zuständige Veranstaltung fest. Teilnehmende senden ihre Anfrage dann dorthin. Bei jeder Veranstaltung muss das <strong>Genehmigungsverfahren</strong> aktiviert sein. Beim Genehmigen einer Anfrage wählen die Veranstaltenden der zuständigen Veranstaltung eine oder mehrere Veranstaltungen aus. Um eine teilnehmende Person später zu einer weiteren Veranstaltung hinzuzufügen, öffne dort <a href="/redirect/event/manage/registrations/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Anmeldungen</strong></a> und klicke auf „New“.</p>
+  <p>Die teilnehmende Person erhält für jede ausgewählte Veranstaltung eine E-Mail mit dem Link zum Abschließen der Anmeldung. Die E-Mail endet mit dem Text „Registration request approved email“ dieser Veranstaltung oder – falls dort keiner vorhanden ist – der Veranstaltung, die die Anfragen bearbeitet. E-Mails über eingegangene oder abgelehnte Anfragen verwenden immer die Texte der zuständigen Veranstaltung.</p>
+  <p>Bis eine Anfrage genehmigt oder abgelehnt wird, sehen Teilnehmende sie auf der Startseite und auf der Veranstaltungsseite jeder der betreffenden Veranstaltungen als ausstehend.</p>
+  <hr>
+  <p><em>Verwandte Tutorials: <a href="/tutorials/registrations/" target="_blank" rel="noopener"><em><strong>Anmeldungen</strong></em></a>, <a href="/tutorials/manage-ticket/" target="_blank" rel="noopener"><em><strong>Anmeldeticket</strong></em></a>, <a href="/tutorials/matchmaker/" target="_blank" rel="noopener"><em><strong>Matchmaking</strong></em></a>, <a href="/tutorials/debrief/" target="_blank" rel="noopener"><em><strong>Nachbesprechung</strong></em></a></em></p>
+source_sha256: 34bc9f17c295f3704e3cc79f1de03afa7112877f12a329071904a513631245a5

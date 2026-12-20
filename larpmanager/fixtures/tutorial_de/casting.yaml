@@ -1,0 +1,74 @@
+name: Casting
+descr: |-
+  <p>Mit dem Feature <em><strong>Casting</strong></em> können Teilnehmende angeben, welche Characters sie gern spielen würden. Ein Algorithmus weist ihnen anschließend anhand dieser Präferenzen automatisch Characters zu. Dieses Tutorial erklärt die Einrichtung, den Ablauf für Teilnehmende sowie das Starten und Prüfen der Zuweisung.</p>
+  <h2>Casting-Algorithmus</h2>
+  <p>Um Präferenzen für Characters zu verwalten und die Zuweisung per Algorithmus durchzuführen, aktiviere das Feature <a href="/redirect/event/manage/features/casting/on/" target="_blank" rel="noopener"><strong>Casting-Algorithmus</strong></a>.</p>
+  <p>Lege unter <a href="/redirect/event/manage/config/casting/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Konfiguration &gt; Casting</strong></a> folgende Werte fest:</p>
+  <p><img src="/static/tutorials/230_casting_01.webp" alt="Casting-Konfiguration" width="983" height="680"></p>
+  <p><img src="/static/tutorials/230_casting_02.webp" alt="Casting-Prioritäten und Sichtbarkeit" width="983" height="567"></p>
+  <hr>
+  <p>Wenn eine Person angemeldet ist und ihr weniger Characters zugewiesen wurden als unter <strong>Zuweisungen</strong> festgelegt, erscheint in der Navigation eine zusätzliche Schaltfläche. Darüber kann sie weitere Characters anfragen oder auswählen.</p>
+  <p><img src="/static/tutorials/230_casting_03.webp" alt="Characterpräferenzen für Teilnehmende" width="992" height="716"></p>
+  <p>Für jede Präferenz wählt die Person zuerst links eine Fraktion und anschließend rechts einen Character aus.</p>
+  <p>Sobald die Anzahl der angegebenen Präferenzen zwischen den festgelegten Werten für <strong>Minimale Präferenzen</strong> und <strong>Maximale Präferenzen</strong> liegt, können sie abgeschickt werden.</p>
+  <p><em>Teilnehmende können ihre Präferenzen jederzeit ändern, bis die Characters zugewiesen werden.</em></p>
+  <hr>
+  <p>Empfohlene Anzahl an Präferenzen:</p>
+  <ul>
+  <li><strong>3–4</strong>, wenn die Veranstaltung weniger als 30 Characters hat</li>
+  <li><strong>5–6</strong>, wenn es 30 bis 50 Characters gibt</li>
+  <li><strong>7–8</strong>, wenn es mehr als 50 Characters gibt</li>
+  </ul><hr>
+  <p>Wenn <strong>Statistiken anzeigen</strong> aktiviert ist, wird für jeden noch nicht zugewiesenen Character ein Diagramm angezeigt, das zeigt, wie viele Teilnehmende ihn als Präferenz ausgewählt haben.</p>
+  <p><img src="/static/tutorials/230_casting_04.webp" alt="Präferenzstatistik zu einem Character" width="992" height="576"></p>
+  <hr>
+  <h2>Casting</h2>
+  <p>Wenn du die Characters zuweisen möchtest, gehe zu <a href="/redirect/event/manage/casting/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Casting</strong></a>.</p>
+  <p>Oben auf der Seite siehst du eine Zusammenfassung: Sie zeigt an, ob Teilnehmende ihre Präferenzen noch nicht abgeschickt haben oder ob für Characters keine Präferenzen eingegangen sind.</p>
+  <p><em>Hinweis: Die Zahl der verfügbaren Characters wird berechnet, indem von allen Characters diejenigen abgezogen werden, für die keine Präferenzen eingegangen sind. Ist diese Zahl größer als die Zahl der Teilnehmenden, die Präferenzen abgeschickt haben, schlägt der Algorithmus fehl.</em></p>
+  <hr>
+  <p>Du kannst die Ticketarten und den Zahlungsstatus auswählen. Wenn das Feature „Fraktionen“ aktiviert ist, kannst du außerdem festlegen, welche Characters für die Zuweisung verfügbar sein sollen:</p>
+  <p><img src="/static/tutorials/230_casting_05.webp" alt="Casting-Filter" width="992" height="378"></p>
+  <p>Die Liste mit den Präferenzen der Teilnehmenden wird in der Mitte der Seite angezeigt:</p>
+  <p><img src="/static/tutorials/230_casting_06.webp" alt="Präferenzen der Teilnehmenden" width="983" height="623"></p>
+  <p>In der ersten Spalte wählst du aus, welche Teilnehmenden in die Zuweisung aufgenommen werden.<br>Die nächste Spalte zeigt die Zuweisungspriorität anhand des von der teilnehmenden Person ausgewählten Tickets. Sie erscheint nur, wenn Tickets mit unterschiedlichen Prioritäten vorhanden sind.<br>Die folgenden Spalten enthalten die Characterpräferenzen der einzelnen Teilnehmenden.</p>
+  <hr>
+  <p>Standardmäßig berücksichtigt der Algorithmus alle Präferenzen (<strong>JA</strong>). Klicke auf eine Präferenz, um sie zu sperren und auf <strong>NEIN</strong> zu setzen; sie wird dann nicht berücksichtigt. Ein erneuter Klick aktiviert sie wieder.</p>
+
+  <hr>
+  <p>Mit einem Klick auf <strong>„Algorithmus starten“</strong> simulierst du die Zuweisung anhand der aktuellen Auswahl der Teilnehmenden, ihrer Präferenzen und der Konfiguration.</p>
+  <p><img src="/static/tutorials/230_casting_08.webp" alt="Algorithmus starten" width="983" height="68"></p>
+  <p>Am Ende der Seite siehst du die Simulationsergebnisse:</p>
+  <p><img src="/static/tutorials/230_casting_09.webp" alt="Vorgeschlagene Zuweisung" width="983" height="137"></p>
+  <p>Prüfe die Simulationsergebnisse sorgfältig. Wenn alles passt, klicke auf <strong>„Hochladen“</strong>, um die Zuweisung abzuschließen.</p>
+  <hr>
+  <p>Wenn <strong>Feld für Ausschlüsse</strong> ausgewählt ist, wird den Präferenzen der Teilnehmenden ein zusätzliches Feld hinzugefügt. Darin können sie bestimmte Themen ausdrücklich ausschließen.</p>
+  <p><img src="/static/tutorials/230_casting_10.webp" alt="Zu vermeidende Elemente" width="947" height="99"></p>
+  <p>Diese Angaben erscheinen anschließend in der Casting-Liste in der Spalte „Vermeiden“.</p>
+
+  <p>Nutze die verfügbaren Daten und Verteilungsanzeigen, um fundiert zu entscheiden, welche Characterpräferenzen du für einzelne Teilnehmende sperrst.</p>
+  <hr>
+  <p>Damit der Algorithmus eine Lösung findet, müssen die Präferenzen einigermaßen gleichmäßig auf die Characters verteilt sein. Wählen zu viele Teilnehmende dieselben wenigen Characters aus, kann der Algorithmus scheitern.</p>
+  <p>Lege in diesem Fall in der Konfiguration einen Wert für <strong>Zusätzliche Präferenzen</strong> fest. Dadurch erhält jede Person zufällig eine Auswahl von Präferenzen aus den Characters, für die keine eingegangen sind. Das erhöht die Chance auf eine Lösung, kann aber dazu führen, dass Teilnehmende Characters zugewiesen bekommen, die sie nicht ausgewählt haben.</p>
+  <hr>
+  <h2>Priorität</h2>
+  <p>Du kannst jeder Ticketart eine Priorität zuweisen. So haben Teilnehmende mit bestimmten Tickets eine höhere Chance, ihre Wunsch-Characters zu erhalten.</p>
+  <p>Im Ticket-Bearbeitungsformular steht dafür das neue Feld <strong>Casting-Priorität</strong> zur Verfügung.</p>
+
+  <p>Zusätzlich kannst du festlegen, wie stark der Algorithmus Teilnehmende bevorzugt, die:</p>
+  <ul>
+  <li>sich früher angemeldet haben (Option <strong>Anmeldepriorität</strong>)</li>
+  <li>früher vollständig bezahlt haben (Option <strong>Zahlungspriorität</strong>)</li>
+  </ul>
+  <p>Für beide Optionen kannst du folgende Werte festlegen: 0 (Standard, deaktiviert und wird nicht berücksichtigt), 1 (normale Priorität), 10 (hohe Priorität).</p>
+  <hr>
+  <h2>Spiegelung</h2>
+  <p>Mit dem Feature <strong>Spiegelung</strong> können Teilnehmende Präferenzen auswählen, ohne dass die Characters dabei geheimnisvolle Details preisgeben.</p>
+  <p>Wenn das Feature aktiviert ist, erscheint im Formular zum Bearbeiten eines Characters das Feld <strong>Spiegelung</strong>. Damit legst du eine gespiegelte Version des Characters fest, die den Teilnehmenden anstelle des eigentlichen Characters angezeigt wird.</p>
+
+  <p>Beispiel: In deinem Spiel ist der Bäcker heimlich der Mörder, aber du möchtest das vor den Teilnehmenden verbergen. Lege zuerst den öffentlich sichtbaren Character <strong>„Der Bäcker“</strong> an und erstelle dann einen weiteren Character <strong>„Der Mörder“</strong>. Wähle im Feld „Spiegelung“ den Character <strong>„Der Bäcker“</strong> aus.</p>
+  <p>Teilnehmende, die den Gegenspieler spielen möchten, geben Präferenzen für <strong>„Der Mörder“</strong> an. Weist der Casting-Algorithmus einer Person <strong>„Der Mörder“</strong> zu, erhält sie tatsächlich <strong>„Der Bäcker“</strong>.</p>
+  <p><em>Direkte Präferenzen für <strong>„Der Bäcker“</strong> werden ignoriert. So wird dieser Character nicht an Personen vergeben, die nicht ausdrücklich die geheime Rolle spielen wollten.</em></p>
+  <hr>
+  <p><em>Verwandte Tutorials: <a href="/tutorials/matchmaker/" target="_blank" rel="noopener"><em><strong>Matchmaker</strong></em></a>, <a href="/tutorials/quests/" target="_blank" rel="noopener"><em><strong>Quests und Merkmale</strong></em></a>, <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a>, <a href="/tutorials/manage-ticket/" target="_blank" rel="noopener"><em><strong>Anmeldungsticket</strong></em></a></em></p>
+source_sha256: f30cb76372dbf10b1ade8023ff0843b0c628773d80e10e34aabd81c824912d50

@@ -1,0 +1,64 @@
+name: Erste Schritte
+descr: |-
+  <p>In diesem Tutorial erfährst du, wie du deine Organisation und ihre erste Veranstaltung erstellst, dich bei deinem ersten Besuch in der Verwaltungsoberfläche zurechtfindest und die Aktivierungs-Checkliste abschließt, um alle Funktionen von LarpManager freizuschalten.</p>
+  <hr>
+  <h2>Deine Organisation erstellen</h2>
+  <p>Deine Organisation ist der Bereich, in dem alle deine Veranstaltungen verwaltet werden. Um sie zu erstellen, öffne die Seite <a href="/get-started/#get-started-real" target="_blank" rel="noopener"><strong>Get started</strong></a> und fülle das Formular aus:</p>
+  <p><img src="/static/tutorials/000_first-steps_01.webp" alt="Formular zum Erstellen deiner Organisation" width="942" height="1022"></p>
+  <ul>
+  <li><strong>Name</strong>: Der vollständige Name deiner Organisation.</li>
+  <li><strong>Logo</strong>: Optional ein Bild als Logo deiner Organisation. Du kannst Bilder in beliebigem Format und beliebiger Größe hochladen; sie werden automatisch skaliert.</li>
+  <li><strong>Subdomain</strong>: Die Subdomain deiner Organisation. Wenn du zum Beispiel „lp“ wählst, befinden sich alle deine Seiten unter <code>https://lp.larpmanager.com</code>. Verwende nur Buchstaben und Zahlen, keine Leerzeichen oder Sonderzeichen.</li>
+  <li><strong>Zahlungswährung</strong>: Die Währung für alle Zahlungen und Preisangaben.</li>
+  </ul>
+  <p>Klicke auf „Senden“, um deine Subdomain zu erstellen. Du wirst anschließend zu <a href="/redirect/manage/" target="_blank" rel="noopener"><strong>Verein &gt; Dashboard</strong></a> weitergeleitet.</p>
+  <p>Du kannst diese Einstellungen jederzeit ändern (siehe das Tutorial <a href="/tutorials/create-organization/" target="_blank" rel="noopener"><em><strong>Organisationseinstellungen</strong></em></a>).</p>
+  <hr>
+  <h2>Deine erste Veranstaltung erstellen</h2>
+  <p>Bei deinem ersten Besuch bittet dich das Dashboard nur um eines. Klicke auf „Erstelle deine erste Veranstaltung“:</p>
+  <p><img src="/static/tutorials/000_first-steps_10.webp" alt="Deine erste Veranstaltung erstellen" width="983" height="210"></p>
+  <p>Gib den <strong>Namen der Veranstaltung</strong> sowie ihr <strong>Startdatum</strong> und <strong>Enddatum</strong> ein. Die übrigen Felder sind optional und können später ausgefüllt werden:</p>
+  <p><img src="/static/tutorials/000_first-steps_11.webp" alt="Formular für die erste Veranstaltung" width="992" height="716"></p>
+  <p>Bestätige, um die Veranstaltung zu erstellen. Deine erste Veranstaltung erscheint auf deiner Startseite und die Anmeldungen werden automatisch geöffnet. Beides kannst du jederzeit unter <a href="/redirect/event/manage/" target="_blank" rel="noopener"><strong>Veranstaltung &gt; Dashboard</strong></a> ändern (siehe <a href="/tutorials/manage-events/" target="_blank" rel="noopener"><em><strong>Veranstaltungen verwalten</strong></em></a>).</p>
+  <hr>
+  <h2>Orientierung</h2>
+  <p><em>Hinweis: Die Screenshots in diesen Tutorials zeigen eine Beispielorganisation namens „Test Organization“ mit einer Veranstaltung namens „Test Event“. Auf deinen Seiten siehst du die Namen deiner eigenen Organisation und Veranstaltungen.</em></p>
+  <p>Oben befindet sich die obere Leiste. Sie ist nur für Personen sichtbar, die eine Verwaltungsrolle in der Organisation oder einer ihrer Veranstaltungen haben. Links werden der Name deiner Organisation und die von dir verwalteten Veranstaltungen angezeigt. Klicke auf einen Eintrag, um die zugehörigen Verwaltungsseiten zu öffnen.</p>
+  <p><img src="/static/tutorials/000_first-steps_02.webp" alt="Auswahl von Organisation und Veranstaltung" width="304" height="49"></p>
+  <p>Rechts wechselt der Schalter <strong>Benutzer</strong> / <strong>Admin</strong> zwischen den Verwaltungsseiten und den Seiten, die Teilnehmende sehen:</p>
+  <p><img src="/static/tutorials/000_first-steps_03.webp" alt="Schalter zwischen User und Admin" width="132" height="48"></p>
+  <p>Links auf der Seite befindet sich die Seitenleiste mit Links zu allen aktiven Funktionen der Organisation oder Veranstaltung, die du verwaltest. Bei deinem ersten Besuch werden dort nur die wichtigsten Seiten angezeigt:</p>
+  <p><img src="/static/tutorials/000_first-steps_04.webp" alt="Verwaltungsseitenleiste im Lite-Modus" width="260" height="198"></p>
+  <p><em>Auf dem Smartphone öffnet die linke Schaltfläche die Seitenleiste und die rechte die obere Leiste:</em></p>
+  <p><img src="/static/tutorials/000_first-steps_05.webp" alt="Navigation auf dem Smartphone" width="383" height="79"></p>
+  <p>Wenn du Hilfe brauchst, klicke auf das Fragezeichen in der oberen Leiste. Dort findest du deine Rollen, die Tutorials, die Anleitungen und weitere Hilfeseiten zu LarpManager.</p>
+  <p><img src="/static/tutorials/000_first-steps_06.webp" alt="Hilfemenü" width="214" height="457"></p>
+  <hr>
+  <h2>Lite-Modus</h2>
+  <p>Eine neue Organisation startet im Lite-Modus, einer vereinfachten Umgebung mit den wichtigsten Funktionen: Veranstaltungen, Tickets, Anmeldeformular, Anmeldungen, Zahlungsmethoden und Characters. Die übrigen Verwaltungsseiten sind zunächst nicht verfügbar. Wenn du eine davon öffnest, erscheint eine Meldung mit der Aufforderung, die Aktivierungs-Checkliste abzuschließen.</p>
+  <p>Das Dashboard zeigt, wie viel von der Aktivierungs-Checkliste du bereits erledigt hast:</p>
+  <p><img src="/static/tutorials/000_first-steps_07.webp" alt="Fortschritt im Lite-Modus auf dem Dashboard" width="983" height="82"></p>
+  <p>Klicke hier oder auf der Aktivierungsseite auf „Sieh dir die Videoanleitung an“, um die Anleitung <a href="/guide/first/" target="_blank" rel="noopener"><em><strong>Deine erste Veranstaltung</strong></em></a> anzusehen. Sie führt dich durch alle Schritte der Checkliste.</p>
+  <hr>
+  <h2>Aktivierungs-Checkliste</h2>
+  <p>Klicke auf den Link im Dashboard oder öffne <a href="/redirect/manage/activation/" target="_blank" rel="noopener"><strong>Verein &gt; Freischaltung</strong></a>. Auf der Seite siehst du, welche Funktionen du mit der Checkliste freischaltest:</p>
+  <p><img src="/static/tutorials/000_first-steps_08.webp" alt="Mit der Aktivierung freigeschaltete Funktionen" width="992" height="487"></p>
+  <p>Darunter findest du die Checkliste mit dem Status der einzelnen Schritte:</p>
+  <p><img src="/static/tutorials/000_first-steps_09.webp" alt="Aktivierungs-Checkliste" width="983" height="573"></p>
+  <ul>
+  <li><strong>Veranstaltung erstellen</strong>: Erstelle deine erste Veranstaltung (siehe <a href="/tutorials/first-steps/#create-your-first-event" target="_blank" rel="noopener"><em><strong>Deine erste Veranstaltung erstellen</strong></em></a>).</li>
+  <li><strong>Zahlungsmethoden</strong>: Wähle aus, wie Teilnehmende bezahlen, und trage die Angaben für jede Methode ein (siehe <a href="/tutorials/payments/" target="_blank" rel="noopener"><em><strong>Zahlungen</strong></em></a>).</li>
+  <li><strong>Anmeldungstickets</strong>: Lege den Preis des Standardtickets fest oder füge weitere Tickets hinzu (siehe <a href="/tutorials/manage-ticket/" target="_blank" rel="noopener"><em><strong>Tickets</strong></em></a>).</li>
+  <li><strong>Anmeldeformular</strong>: Füge mindestens eine Frage für Teilnehmende hinzu (siehe <a href="/tutorials/registration-form/" target="_blank" rel="noopener"><em><strong>Anmeldeformular</strong></em></a>).</li>
+  <li><strong>Erste Anmeldung</strong>: Melde dich für deine Veranstaltung an, zum Beispiel selbst, um den gesamten Ablauf auszuprobieren.</li>
+  <li><strong>Erster Character</strong>: Erstelle einen Character für deine Veranstaltung (siehe <a href="/tutorials/characters/" target="_blank" rel="noopener"><em><strong>Characters</strong></em></a>).</li>
+  <li><strong>Erste Characterzuweisung</strong>: Weise den Character einer Anmeldung zu (siehe <a href="/tutorials/registrations/" target="_blank" rel="noopener"><em><strong>Anmeldungen</strong></em></a>).</li>
+  </ul>
+  <p>Klicke auf „Los“, um die Seite eines noch offenen Schritts zu öffnen, oder auf „Tutorial“, um zu erfahren, wie du ihn abschließt. Ein Schritt wird als erledigt markiert, sobald du ihn abgeschlossen hast.</p>
+  <hr>
+  <h2>Erweiterter Modus</h2>
+  <p>Wenn alle Schritte erledigt sind, klicke unten auf <a href="/redirect/manage/activation/" target="_blank" rel="noopener"><strong>Verein &gt; Freischaltung</strong></a> auf „Erweiterten Modus aktivieren“. Danach stehen alle Verwaltungsseiten zur Verfügung, darunter Funktionen, Konfiguration, E-Mails und Erscheinungsbild.</p>
+  <p>Aktiviere von nun an nur die Funktionen, die du brauchst: für die gesamte Organisation (siehe <a href="/tutorials/create-organization/#organization-features" target="_blank" rel="noopener"><em><strong>Funktionen der Organisation</strong></em></a>) oder für eine einzelne Veranstaltung (siehe <a href="/tutorials/manage-events/#event-features" target="_blank" rel="noopener"><em><strong>Funktionen der Veranstaltung</strong></em></a>).</p>
+  <hr>
+  <p><em>Verwandte Tutorials: <a href="/tutorials/create-organization/" target="_blank" rel="noopener"><em><strong>Organisationseinstellungen</strong></em></a>, <a href="/tutorials/manage-events/" target="_blank" rel="noopener"><em><strong>Veranstaltungen verwalten</strong></em></a>, <a href="/tutorials/registrations/" target="_blank" rel="noopener"><em><strong>Anmeldungen</strong></em></a></em></p>
+source_sha256: f8978e6d33baf743431eef859cd9be8a7852f75b07d51aad5dc04e9859a57f6f
