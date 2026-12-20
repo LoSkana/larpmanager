@@ -2,6 +2,60 @@
 msgid ""
 msgstr "Content-Type: text/plain; charset=UTF-8\n"
 
+msgid "All posts"
+msgstr "Alle Beiträge"
+
+msgid "Backup"
+msgstr "Sicherung"
+
+msgid "Close (Esc)"
+msgstr "Schließen (Esc)"
+
+msgid "Enlarge photo"
+msgstr "Foto vergrößern"
+
+msgid "Next partners"
+msgstr "Nächste Partner"
+
+msgid "Next photos"
+msgstr "Nächste Fotos"
+
+msgid "Next screenshots"
+msgstr "Nächste Screenshots"
+
+msgid "Next testimonials"
+msgstr "Nächste Erfahrungsberichte"
+
+msgid "Previous partners"
+msgstr "Vorherige Partner"
+
+msgid "Previous photos"
+msgstr "Vorherige Fotos"
+
+msgid "Previous screenshots"
+msgstr "Vorherige Screenshots"
+
+msgid "Previous testimonials"
+msgstr "Vorherige Erfahrungsberichte"
+
+msgid "Reset cache"
+msgstr "Cache zurücksetzen"
+
+msgid "Share"
+msgstr "Teilen"
+
+msgid "Toggle fullscreen"
+msgstr "Vollbild umschalten"
+
+msgid "Toggle sidebar"
+msgstr "Seitenleiste ein- oder ausblenden"
+
+msgid "Try a demo"
+msgstr "Demo ausprobieren"
+
+msgid "Zoom in/out"
+msgstr "Vergrößern oder verkleinern"
+
 msgid "Filter"
 msgstr "Filtern"
 

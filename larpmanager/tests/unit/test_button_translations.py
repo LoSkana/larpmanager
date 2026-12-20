@@ -58,3 +58,14 @@ def test_inventory_transfer_button_uses_verb(language: str, label: str) -> None:
     with translation.override(language):
         html = render_to_string("larpmanager/orga/ci/inventory.html", context)
     assert f">{label}</button>" in html
+
+
+@pytest.mark.parametrize(
+    ("language", "label"),
+    [("de", "Seitenleiste ein- oder ausblenden"), ("en", "Toggle sidebar")],
+)
+def test_sidebar_button_has_translated_accessible_label(language: str, label: str) -> None:
+    """Screen readers receive the sidebar button label in the active language."""
+    with translation.override(language):
+        html = render_to_string("elements/structure/sidebar-header.html", {})
+    assert f'aria-label="{label}"' in html

@@ -187,7 +187,9 @@
                             <a href="{% url 'usage' %}">Pricing</a>
                             {% if recent_blogs %}<a href="{% url 'blogs' %}">Blog</a>{% endif %}
                             <a href="{% url 'contact' %}">Contact</a>
-                            <a class="footer-cta" href="{% url 'get_started' %}" title="Get started">Get started</a>
+                            <a class="footer-cta"
+                               href="{% url 'get_started' %}"
+                               title="{% trans "Get started" %}">{% trans "Get started" %}</a>
                         </div>
                         <p>© 2026 LarpManager. All rights reserved.</p>
                     </div>
