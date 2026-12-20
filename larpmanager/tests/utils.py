@@ -42,7 +42,7 @@ SHORT_TIMEOUT = 10_000
 LONG_TIMEOUT = 60_000
 
 def logout(page: Any) -> None:
-    sidebar(page, "Logout")
+    page.locator("#sidebar a.logout-link").click()
 
 
 def login_orga(page: Any, live_server: Any) -> None:
