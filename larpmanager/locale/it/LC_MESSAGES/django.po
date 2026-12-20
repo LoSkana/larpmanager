@@ -2,6 +2,37 @@
 msgid ""
 msgstr "Content-Type: text/plain; charset=UTF-8\n"
 
+msgid "Filter"
+msgstr "Filtra"
+
+msgid "Log out"
+msgstr "Esci"
+
+msgid "Back to list"
+msgstr "Torna alla lista"
+
+msgid "Get started"
+msgstr "Inizia"
+
+msgid "Talk to us"
+msgstr "Parla con noi"
+
+msgid "View on GitHub"
+msgstr "Vedi su GitHub"
+
+msgid "Delete event"
+msgstr "Elimina evento"
+
+msgid "Delete association"
+msgstr "Elimina organizzazione"
+
+msgid "Get OTP Challenge"
+msgstr "Richiedi verifica OTP"
+
+msgctxt "button"
+msgid "Transfer"
+msgstr "Trasferisci"
+
 msgid "Go"
 msgstr "Vai"
 

@@ -35,11 +35,11 @@
                 <span class="step-links">
                     {% if page.has_previous %}
                         <a href="?page={{ albums.previous_page_number }}"
-                           class="waves-effect waves-light btn btn-large">Previous</a>
+                           class="waves-effect waves-light btn btn-large">{% trans "Previous" %}</a>
                     {% endif %}
                     {% if page.has_next %}
                         <a href="?page={{ albums.next_page_number }}"
-                           class="waves-effect waves-light btn btn-large">Next</a>
+                           class="waves-effect waves-light btn btn-large">{% trans "Next" %}</a>
                     {% endif %}
                 </span>
             </div>

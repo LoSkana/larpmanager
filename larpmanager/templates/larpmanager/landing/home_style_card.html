@@ -1,4 +1,5 @@
 {% comment %}Home page card for one way of running a larp: plays the video of its guide, or links the guide.{% endcomment %}
+{% load i18n %}
 <section class="home-style-card{% if guide.video_id %} has-video{% endif %}">
     <h3>{{ tab }}</h3>
     <p>{{ text }}</p>
@@ -9,7 +10,7 @@
                 data-title="{{ guide.title }}"
                 data-url="{% url 'guide' guide.slug %}">
             {% include "larpmanager/landing/icon.html" with name="play" %}
-            Watch: {{ label }}
+            {% trans "Watch" %}: {{ label }}
         </button>
     {% else %}
         <a href="{% url 'guide' slug %}">Guide: {{ label }}</a>

@@ -20,11 +20,11 @@
         <div class="alert alert-success">
             <strong>Deleted successfully.</strong>
         </div>
-        <a href="{{ cancel_url }}" class="btn btn-primary">Back to list</a>
+        <a href="{{ cancel_url }}" class="btn btn-primary">{% trans "Back to list" %}</a>
     {% else %}
         <div class="alert alert-info">
             <strong>Deletion in progress...</strong> Page refreshes automatically every 10 seconds.
         </div>
-        <a href="{{ cancel_url }}" class="btn btn-secondary">Back to list</a>
+        <a href="{{ cancel_url }}" class="btn btn-secondary">{% trans "Back to list" %}</a>
     {% endif %}
 {% endblock content %}
