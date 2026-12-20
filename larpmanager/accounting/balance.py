@@ -416,6 +416,8 @@ def get_run_accounting(run: Run, context: dict) -> tuple[dict, dict]:
 
     # Process discounts: accumulate all participation fee reductions
     if "discount" in features:
+        from larpmanager.accounting.registration import get_registration_iscr  # noqa: PLC0415
+
         details["dis"] = get_accounting_detail(
             _("Discount"),
             run,
@@ -424,6 +426,14 @@ def get_run_accounting(run: Run, context: dict) -> tuple[dict, dict]:
             None,
             None,
             filter_by_registration=True,
+        )
+        discount_items = AccountingItemDiscount.objects.filter(registration__run=run)
+        registrations = Registration.objects.filter(id__in=discount_items.values("registration_id")).select_related(
+            "ticket"
+        )
+        details["dis"]["tot"] = sum(
+            get_registration_iscr(registration, apply_discounts=False) - get_registration_iscr(registration)
+            for registration in registrations
         )
 
     # Process registrations: get theoretical total based on selected ticket tiers

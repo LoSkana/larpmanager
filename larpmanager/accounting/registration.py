@@ -82,7 +82,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-def get_registration_iscr(registration: Registration) -> int:
+def get_registration_iscr(registration: Registration, *, apply_discounts: bool = True) -> int:
     """Calculate total registration signup fee including discounts.
 
     Computes the total registration fee by summing base ticket price, additional
@@ -92,6 +92,7 @@ def get_registration_iscr(registration: Registration) -> int:
     Args:
         registration: Registration instance to calculate fee for. Must have attributes:
             ticket, additionals, pay_what, member_id, run_id, redeem_code, surcharge
+        apply_discounts: Whether to deduct the registration's discounts
 
     Returns:
         int: Total signup fee after applying discounts and surcharges, minimum 0
@@ -118,7 +119,7 @@ def get_registration_iscr(registration: Registration) -> int:
     total_registration_fee += registration.options_total
 
     # Apply discounts only for non-gifted registrations
-    if not registration.redeem_code:
+    if apply_discounts and not registration.redeem_code:
         discount_items = AccountingItemDiscount.objects.filter(registration_id=registration.id)
         for discount_item in discount_items.select_related("disc"):
             total_registration_fee -= discount_item.disc.value

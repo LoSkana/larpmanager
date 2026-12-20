@@ -346,7 +346,8 @@ class TestRunAccountingFunctions(BaseTestCase):
         )
         discount.runs.add(run)
 
-        registration = self.create_registration(member=member, run=run)
+        ticket = self.ticket(event=run.event, price=Decimal("100.00"))
+        registration = self.create_registration(member=member, run=run, ticket=ticket)
         AccountingItemDiscount.objects.create(
             registration=registration, disc=discount, value=Decimal("20.00"), association=association
         )
@@ -355,6 +356,63 @@ class TestRunAccountingFunctions(BaseTestCase):
 
         self.assertIn("dis", details)
         self.assertEqual(details["dis"]["tot"], Decimal("20.00"))
+
+    @patch("larpmanager.accounting.balance.get_event_features")
+    def test_discounts_report_only_the_effective_reduction(self, mock_features: Any) -> None:
+        """Report discounts up to the amount actually deducted from each registration."""
+        mock_features.return_value = {"discount": True}
+        run = self.get_run()
+        association = self.get_association()
+        discount = Discount.objects.create(
+            name="Discount", value=Decimal("5.00"), max_redeem=0, typ=DiscountType.STANDARD, event=run.event, number=1
+        )
+        second_discount = Discount.objects.create(
+            name="Second", value=Decimal("5.00"), max_redeem=0, typ=DiscountType.STANDARD, event=run.event, number=2
+        )
+        for index, price in enumerate((0, 0, 0, 3, 10, 7)):
+            user = self.create_user(username=f"discount-user-{index}", email=f"discount-{index}@example.com")
+            member = self.create_member(user=user)
+            ticket = self.ticket(event=run.event, price=Decimal(price))
+            registration = self.create_registration(member=member, run=run, ticket=ticket)
+            AccountingItemDiscount.objects.create(
+                registration=registration, disc=discount, value=Decimal("5.00"), association=association
+            )
+            if price == 7:
+                AccountingItemDiscount.objects.create(
+                    registration=registration, disc=second_discount, value=Decimal("5.00"), association=association
+                )
+            if index == 2:
+                _summary, details = get_run_accounting(run, {})
+                self.assertEqual(details["dis"]["num"], 3)
+                self.assertEqual(details["dis"]["tot"], Decimal("0.00"))
+
+        _summary, details = get_run_accounting(run, {})
+
+        self.assertEqual(details["dis"]["num"], 7)
+        self.assertEqual(details["dis"]["tot"], Decimal("15.00"))
+
+    @patch("larpmanager.accounting.balance.get_event_features")
+    def test_discounts_respect_surcharges_and_gifted_registrations(self, mock_features: Any) -> None:
+        """Match the fee calculation for surcharges and gifted registrations."""
+        mock_features.return_value = {"discount": True}
+        run = self.get_run()
+        association = self.get_association()
+        discount = Discount.objects.create(
+            name="Discount", value=Decimal("5.00"), max_redeem=0, typ=DiscountType.STANDARD, event=run.event, number=1
+        )
+        ticket = self.ticket(event=run.event, price=Decimal("0.00"))
+        registration = self.create_registration(run=run, ticket=ticket)
+        AccountingItemDiscount.objects.create(
+            registration=registration, disc=discount, value=Decimal("5.00"), association=association
+        )
+        type(registration).objects.filter(pk=registration.pk).update(surcharge=3)
+
+        _summary, details = get_run_accounting(run, {})
+        self.assertEqual(details["dis"]["tot"], Decimal("3.00"))
+
+        type(registration).objects.filter(pk=registration.pk).update(redeem_code="gift")
+        _summary, details = get_run_accounting(run, {})
+        self.assertEqual(details["dis"]["tot"], Decimal("0.00"))
 
     @patch("larpmanager.accounting.balance.get_event_features")
     def test_get_run_accounting_calculates_balance(self, mock_features: Any) -> None:
