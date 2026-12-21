@@ -257,6 +257,18 @@ window.addEventListener('DOMContentLoaded', function() {
 
     }
 
+    // The tour stays pending until reported as shown; keepalive completes the request if the page is left
+    function markTourSeen() {
+        if (!document.querySelector('.driver-popover')) return;
+
+        fetch("{% url 'intro_driver_seen' %}", {
+            method: 'POST',
+            headers: { 'X-CSRFToken': '{{ csrf_token }}' },
+            body: new URLSearchParams({ tour: '{{ intro_driver | escapejs }}' }),
+            keepalive: true,
+        }).catch(function() {});
+    }
+
     {% if intro_driver == "welcome" %}
     driverWelcome();
     {% elif intro_driver == "first_event" %}
@@ -267,6 +279,9 @@ window.addEventListener('DOMContentLoaded', function() {
     driverOverview('{% filter escapejs %}{% trans "Quick tour" %}{% endfilter %}', '{{ overview_intro | escapejs }}');
     {% elif intro_driver == "advanced_unlock" %}
     driverUnlocked();
+    {% endif %}
+    {% if intro_driver %}
+    markTourSeen();
     {% endif %}
 
 });

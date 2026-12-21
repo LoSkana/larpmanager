@@ -13726,6 +13726,13 @@ msgstr ""
 "con un limite di capienza separato"
 
 msgid ""
+"For the best experience, we recommend trying the demo on a computer rather "
+"than a phone."
+msgstr ""
+"Per un'esperienza ottimale, ti consigliamo di provare la demo da computer "
+"anziché da telefono."
+
+msgid ""
 "If you don't find a user, save the role and then invite them by clicking on "
 "this symbol:"
 msgstr ""

@@ -13830,6 +13830,13 @@ msgstr ""
 " avec une limite de places séparée"
 
 msgid ""
+"For the best experience, we recommend trying the demo on a computer rather "
+"than a phone."
+msgstr ""
+"Pour une expérience optimale, nous te conseillons d'essayer la démo sur un "
+"ordinateur plutôt que sur un téléphone."
+
+msgid ""
 "If you don't find a user, save the role and then invite them by clicking on "
 "this symbol:"
 msgstr ""

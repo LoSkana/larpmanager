@@ -58,7 +58,7 @@ from larpmanager.utils.auth.sso import (
     protect_token_response,
     safe_local_url,
 )
-from larpmanager.utils.core.base import get_context
+from larpmanager.utils.core.base import get_context, mark_intro_driver_seen
 from larpmanager.utils.core.common import welcome_user
 from larpmanager.utils.larpmanager.versions import LATEST_AVAILABLE_VERSION
 from larpmanager.utils.services.miscellanea import check_centauri
@@ -389,6 +389,18 @@ def sidebar_pin(request: HttpRequest) -> JsonResponse:
 
     if not set_sidebar_pin(request.user.member, association_id, scope, slug, pinned=request.POST.get("pin") == "1"):
         return JsonResponse({"res": "ko", "msg": _("You have reached the maximum number of pinned pages")})
+    return JsonResponse({"res": "ok"})
+
+
+@require_POST
+@login_required
+def intro_driver_seen(request: HttpRequest) -> JsonResponse:
+    """Record that the dashboard tour was shown to a member with a management role."""
+    context = get_context(request)
+    if not context.get("association_role") and not context.get("event_role"):
+        return JsonResponse({"res": "ko", "msg": "not allowed"}, status=403)
+
+    mark_intro_driver_seen(context["member"], context["association_id"], request.POST.get("tour", ""))
     return JsonResponse({"res": "ok"})
 
 

@@ -13390,6 +13390,13 @@ msgstr ""
 " separat kapacitetsgrænse"
 
 msgid ""
+"For the best experience, we recommend trying the demo on a computer rather "
+"than a phone."
+msgstr ""
+"For den bedste oplevelse anbefaler vi, at du prøver demoen på en computer i "
+"stedet for en telefon."
+
+msgid ""
 "If you don't find a user, save the role and then invite them by clicking on "
 "this symbol:"
 msgstr ""

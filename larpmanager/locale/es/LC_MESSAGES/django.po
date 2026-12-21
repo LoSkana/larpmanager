@@ -13705,6 +13705,13 @@ msgstr ""
 "límite de plazas propio"
 
 msgid ""
+"For the best experience, we recommend trying the demo on a computer rather "
+"than a phone."
+msgstr ""
+"Para una mejor experiencia, te recomendamos probar la demo en un ordenador "
+"en lugar de en un teléfono."
+
+msgid ""
 "If you don't find a user, save the role and then invite them by clicking on "
 "this symbol:"
 msgstr ""
