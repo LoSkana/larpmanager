@@ -29,6 +29,7 @@ from typing import Any, NoReturn
 from urllib.parse import parse_qs, urlparse
 
 import pandas as pd
+from django.utils import translation
 from playwright.sync_api import Error as PlaywrightError, expect
 
 logger = logging.getLogger(__name__)
@@ -42,7 +43,7 @@ SHORT_TIMEOUT = 10_000
 LONG_TIMEOUT = 60_000
 
 def logout(page: Any) -> None:
-    sidebar(page, "Logout")
+    page.locator("#sidebar a.logout-link").click()
 
 
 def login_orga(page: Any, live_server: Any) -> None:
@@ -233,15 +234,20 @@ def check_pdf_zip_download(page: Any, link: str, locator: Any = None) -> None:
 
 
 def fill_tinymce(page, iframe_id, text, show=True) -> None:
-    """In test setting tinymce is not rendered, just fill the textarea."""
+    """In test setting tinymce is not rendered, just fill the textarea.
+
+    With show, the field is expanded first if it is collapsed behind its "Show" link.
+    """
 
     input_element = page.locator(f"#{iframe_id}")
 
     if show:
         show_link_selector = f'a.my_toggle[tog="f_{iframe_id}"]'
         show_link = page.locator(show_link_selector)
-        show_link.wait_for(state="visible")
-        show_link.click()
+        # short texts of the player form are already expanded, without link
+        expect(show_link.or_(input_element).filter(visible=True).first).to_be_visible()
+        if not input_element.is_visible():
+            show_link.click()
         input_element.wait_for(state="visible")
 
     input_element.fill(f"<p>{text}</p>", force=True)
@@ -262,6 +268,15 @@ def _checkboxes(page: Any, check: Any = True) -> None:
     submit_confirm(page)
 
 
+def _submit_labels_pattern(page: Any) -> re.Pattern:
+    """Match the labels of the submit buttons, in English and in the page language."""
+    labels = ["Confirm", "Submit", "Execute"]
+    language = page.locator("html").first.get_attribute("lang") or "en"
+    with translation.override(language):
+        labels += [translation.gettext(label) for label in labels]
+    return re.compile(rf"^\s*({'|'.join(re.escape(label) for label in labels)})\s*$", re.IGNORECASE)
+
+
 def submit_confirm(page: Any, container_id: str = None) -> None:
     scope = page
     if container_id:
@@ -272,10 +287,10 @@ def submit_confirm(page: Any, container_id: str = None) -> None:
     if overlay.is_visible():
         expect(overlay).to_be_hidden(timeout=SHORT_TIMEOUT)
 
-    # Use a generic locator with a regex filter covering both text and role fallbacks
+    # Match the labels in the page language, or in English when not translated
     submit_btn = (
         scope.locator("button, input[type='submit'], a")
-        .filter(has_text=re.compile(r"^\s*(Confirm|Submit|Conferma|Execute)\s*$", re.IGNORECASE))
+        .filter(has_text=_submit_labels_pattern(page))
         .first
     )
 

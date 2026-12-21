@@ -1,3 +1,4 @@
+{% load i18n %}
 <form class="contact"
       action="{% url 'contact' %}"
       method="post"
@@ -6,6 +7,6 @@
     <div>
         <p>Would you like to get in touch with us?</p>
         {{ contact_form.as_p }}
-        <input id="cnt" type="submit" value="Contact us" class="fit" />
+        <input id="cnt" type="submit" value="{% trans "Contact us" %}" class="fit" />
     </div>
 </form>

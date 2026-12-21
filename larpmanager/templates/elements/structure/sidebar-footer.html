@@ -4,12 +4,12 @@
         <span class="sidebar-link-wrap">
             <a class="sidebar-link logout-link" href="{% url 'logout' %}">
                 <i class="fa-solid fa-right-from-bracket"></i>
-                <span>Logout</span>
+                <span>{% trans "Log out" %}</span>
             </a>
         </span>
         <form method="post" action="{% url 'logout' %}" class="hide logout-form">
             {% csrf_token %}
-            <button type="submit">logout</button>
+            <button type="submit">{% trans "Log out" %}</button>
         </form>
     {% endif %}
     {% if "help" in association.features %}

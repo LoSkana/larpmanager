@@ -859,6 +859,21 @@ msgstr ""
 msgid "Signing algorithm for the JWT token (default: HS256)."
 msgstr ""
 
+msgid "Server"
+msgstr ""
+
+msgid "Address of the Mattermost server, for example https://chat.example.org"
+msgstr ""
+
+msgid "Access token"
+msgstr ""
+
+msgid ""
+"Personal access token of a Mattermost account allowed to add users to teams "
+"and channels and to invite by email. It is stored encrypted; leave empty to "
+"keep the current one."
+msgstr ""
+
 msgid "Receipts"
 msgstr ""
 
@@ -1313,6 +1328,14 @@ msgstr ""
 msgid ""
 "If enabled, does not send a notification to the participant when a character "
 "is assigned."
+msgstr ""
+
+msgid "Team"
+msgstr ""
+
+msgid ""
+"Name of the Mattermost team (as in its address) that participants with a "
+"confirmed registration join. The channels are set in each ticket."
 msgstr ""
 
 msgid "Ensemble"
@@ -2924,6 +2947,14 @@ msgid "User already has a registration for this event!"
 msgstr ""
 
 msgid "Configure ticket types, pricing, and tiers for participants."
+msgstr ""
+
+msgid "Mattermost channels"
+msgstr ""
+
+msgid ""
+"Names of the channels (as in their address) of the event team that "
+"participants with this ticket join, separated by commas"
 msgstr ""
 
 msgid "Regular participant ticket"
@@ -7103,6 +7134,9 @@ msgstr ""
 msgid "Reset"
 msgstr ""
 
+msgid "Contact us"
+msgstr ""
+
 msgid "Role:"
 msgstr ""
 
@@ -7139,6 +7173,9 @@ msgstr ""
 msgid "Profiling"
 msgstr ""
 
+msgid "Log out"
+msgstr ""
+
 msgid "Log In"
 msgstr ""
 
@@ -7158,6 +7195,12 @@ msgid "Privacy Policy"
 msgstr ""
 
 msgid "Legal Notice"
+msgstr ""
+
+msgid "Dashboard"
+msgstr ""
+
+msgid "Toggle sidebar"
 msgstr ""
 
 msgid "Access the event dashboard"
@@ -7312,6 +7355,30 @@ msgid "Change"
 msgstr ""
 
 msgid "View photos and media from the event"
+msgstr ""
+
+msgid "Previous"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "Close (Esc)"
+msgstr ""
+
+msgid "Share"
+msgstr ""
+
+msgid "Toggle fullscreen"
+msgstr ""
+
+msgid "Zoom in/out"
+msgstr ""
+
+msgid "Previous (arrow left)"
+msgstr ""
+
+msgid "Next (arrow right)"
 msgstr ""
 
 msgid "Go to the casting for:"
@@ -8765,9 +8832,6 @@ msgstr ""
 msgid "Tell me more"
 msgstr ""
 
-msgid "Contact us"
-msgstr ""
-
 msgid "Message sent, thanks for writing us!"
 msgstr ""
 
@@ -8977,9 +9041,6 @@ msgstr ""
 msgid "Platform"
 msgstr ""
 
-msgid "Dashboard"
-msgstr ""
-
 msgid ""
 "The management home, showing what needs your attention. Use the top bar to "
 "switch between the organization and each event."
@@ -9027,6 +9088,11 @@ msgid ""
 "you want. This takes a few seconds."
 msgstr ""
 
+msgid ""
+"For the best experience, we recommend trying the demo on a computer rather "
+"than a phone."
+msgstr ""
+
 msgid "Proceed"
 msgstr ""
 
@@ -9068,12 +9134,6 @@ msgid "Choose your organization to see its events and register."
 msgstr ""
 
 msgid "Coming events"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "Next"
 msgstr ""
 
 msgid "Organizations"
@@ -9295,7 +9355,19 @@ msgstr ""
 msgid "Permanently delete %(name)s?"
 msgstr ""
 
+msgid "Delete association"
+msgstr ""
+
+msgid "Delete event"
+msgstr ""
+
+msgid "Back to list"
+msgstr ""
+
 msgid "Show inactive"
+msgstr ""
+
+msgid "Filter"
 msgstr ""
 
 msgid "Confirm this payment?"
@@ -9307,6 +9379,9 @@ msgstr ""
 msgid "Create your first event"
 msgstr ""
 
+msgid "Reset cache"
+msgstr ""
+
 msgid "Feature activated"
 msgstr ""
 
@@ -9314,6 +9389,9 @@ msgid "You have activated the following features. Here are the relevant links:"
 msgstr ""
 
 msgid "All the pages of this section, with a summary of their content"
+msgstr ""
+
+msgid "Backup"
 msgstr ""
 
 msgid "Accept role invitation"
@@ -10590,6 +10668,10 @@ msgstr ""
 msgid "Currencies & Materials"
 msgstr ""
 
+msgid "Transfer"
+msgstr ""
+
+msgctxt "button"
 msgid "Transfer"
 msgstr ""
 
@@ -11940,6 +12022,9 @@ msgstr ""
 msgid "Forgotten your password or username?"
 msgstr ""
 
+msgid "Get OTP Challenge"
+msgstr ""
+
 msgid "You are about to log in as"
 msgstr ""
 
@@ -12700,6 +12785,20 @@ msgstr ""
 msgid ""
 "Now you can configure the integration button and the external application "
 "settings"
+msgstr ""
+
+msgid "Mattermost"
+msgstr ""
+
+msgid ""
+"Participants with a confirmed registration automatically join the Mattermost "
+"team of the event and the channels of their ticket, or are invited by email "
+"if they have no account yet"
+msgstr ""
+
+msgid ""
+"Now you can configure the Mattermost server and access token, then the team "
+"in each event and the channels in each ticket"
 msgstr ""
 
 msgid "Track event milestones"
@@ -15464,37 +15563,4 @@ msgid "You cannot redeem a membership, you are already a member!"
 msgstr ""
 
 msgid "Your gifted registration has been redeemed!"
-msgstr ""
-
-msgid "Server"
-msgstr ""
-
-msgid "Address of the Mattermost server, for example https://chat.example.org"
-msgstr ""
-
-msgid "Access token"
-msgstr ""
-
-msgid "Personal access token of a Mattermost account allowed to add users to teams and channels and to invite by email. It is stored encrypted; leave empty to keep the current one."
-msgstr ""
-
-msgid "Team"
-msgstr ""
-
-msgid "Name of the Mattermost team (as in its address) that participants with a confirmed registration join. The channels are set in each ticket."
-msgstr ""
-
-msgid "Mattermost channels"
-msgstr ""
-
-msgid "Names of the channels (as in their address) of the event team that participants with this ticket join, separated by commas"
-msgstr ""
-
-msgid "Mattermost"
-msgstr ""
-
-msgid "Participants with a confirmed registration automatically join the Mattermost team of the event and the channels of their ticket, or are invited by email if they have no account yet"
-msgstr ""
-
-msgid "Now you can configure the Mattermost server and access token, then the team in each event and the channels in each ticket"
 msgstr ""

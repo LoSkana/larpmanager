@@ -255,6 +255,9 @@ msgstr "Trinn"
 msgid "Tags"
 msgstr "Tagger"
 
+msgid "Team"
+msgstr "Team"
+
 msgid "Text"
 msgstr "Tekst"
 
@@ -473,6 +476,9 @@ msgstr "Lagret"
 msgid "Scale"
 msgstr "Skala"
 
+msgid "Share"
+msgstr "Del"
+
 msgid "Sheet"
 msgstr "Ark"
 
@@ -583,6 +589,9 @@ msgstr "Svar"
 msgid "Awards"
 msgstr "Tildelinger"
 
+msgid "Backup"
+msgstr "Sikkerhetskopi"
+
 msgid "Badge:"
 msgstr "Badge:"
 
@@ -642,6 +651,9 @@ msgstr "Kvinne"
 
 msgid "Fields"
 msgstr "Felt"
+
+msgid "Filter"
+msgstr "Filtrer"
 
 msgid "Footer"
 msgstr "Bunntekst"
@@ -795,6 +807,9 @@ msgstr "Velg"
 
 msgid "Seller"
 msgstr "Selger"
+
+msgid "Server"
+msgstr "Server"
 
 msgid "Simple"
 msgstr "Enkel"
@@ -1009,6 +1024,9 @@ msgstr "Invers"
 
 msgid "Invited"
 msgstr "Invitert"
+
+msgid "Log out"
+msgstr "Logg ut"
 
 msgid "Lottery"
 msgstr "Lotteri"
@@ -1554,6 +1572,10 @@ msgstr "Tidssone"
 msgid "Transfer"
 msgstr "Overføring"
 
+msgctxt "button"
+msgid "Transfer"
+msgstr "Overfør"
+
 msgid "Treasury"
 msgstr "Kasse"
 
@@ -2082,6 +2104,9 @@ msgstr "Administrasjon"
 msgid "Matchmaker"
 msgstr "Matchmaker"
 
+msgid "Mattermost"
+msgstr "Mattermost"
+
 msgid "Media file"
 msgstr "Mediefil"
 
@@ -2388,6 +2413,9 @@ msgstr "Karakterer:"
 msgid "Checked in:"
 msgstr "Sjekket inn:"
 
+msgid "Close (Esc)"
+msgstr "Lukk (Esc)"
+
 msgid "Collections"
 msgstr "Innsamlinger"
 
@@ -2556,6 +2584,9 @@ msgstr "Registrer deg for"
 msgid "Registrants"
 msgstr "Påmeldte"
 
+msgid "Reset cache"
+msgstr "Tilbakestill hurtigbuffer"
+
 msgid "Responsible"
 msgstr "Ansvarlig"
 
@@ -2631,6 +2662,9 @@ msgstr "Hvor det er"
 msgid "Your Events"
 msgstr "Dine arrangementer"
 
+msgid "Zoom in/out"
+msgstr "Zoom inn/ut"
+
 msgid "collections"
 msgstr "innsamlinger"
 
@@ -2649,6 +2683,9 @@ msgstr "Ferdighetstre"
 msgid "Ability type"
 msgstr "Ferdighetstype"
 
+msgid "Access token"
+msgstr "Tilgangstoken"
+
 msgid "Activity Log"
 msgstr "Aktivitetslogg"
 
@@ -2663,6 +2700,9 @@ msgstr "Tilgjengelighet"
 
 msgid "Average rank"
 msgstr "Gjennomsnittlig rangering"
+
+msgid "Back to list"
+msgstr "Tilbake til listen"
 
 msgid "Bank address"
 msgstr "Bankens adresse"
@@ -2702,6 +2742,9 @@ msgstr "Deling av data"
 
 msgid "Debrief Form"
 msgstr "Debriefskjema"
+
+msgid "Delete event"
+msgstr "Slett arrangement"
 
 msgid "Description:"
 msgstr "Beskrivelse:"
@@ -3511,6 +3554,9 @@ msgstr "Vis snarveier"
 
 msgid "Tax code check"
 msgstr "Kontroll av skattekode"
+
+msgid "Toggle sidebar"
+msgstr "Vis/skjul sidefelt"
 
 msgid "Token balance:"
 msgstr "Tokensaldo:"
@@ -4342,6 +4388,9 @@ msgstr "Fra deltakere"
 msgid "Generating Bundle"
 msgstr "Oppretter pakke"
 
+msgid "Get OTP Challenge"
+msgstr "Få OTP-utfordring"
+
 msgid "Give a new answer"
 msgstr "Gi et nytt svar"
 
@@ -4517,6 +4566,9 @@ msgstr "Spørsmålets navn"
 msgid "The ticket's name"
 msgstr "Billettens navn"
 
+msgid "Toggle fullscreen"
+msgstr "Fullskjerm av/på"
+
 msgid "Total collection:"
 msgstr "Total innsamling:"
 
@@ -4588,6 +4640,9 @@ msgstr "Opprett et nytt laug"
 
 msgid "Delegated accounts"
 msgstr "Delegerte kontoer"
+
+msgid "Delete association"
+msgstr "Slett forening"
 
 msgid "Disable assignment"
 msgstr "Deaktiver tildeling"
@@ -4664,6 +4719,9 @@ msgstr "Forespørsel om ny registrering"
 
 msgid "New refund request"
 msgstr "Ny forespørsel om refusjon"
+
+msgid "Next (arrow right)"
+msgstr "Neste (høyrepil)"
 
 msgid "Organizational fee"
 msgstr "Organisasjonsavgift"
@@ -4872,6 +4930,9 @@ msgstr "Historikk over preferanser"
 
 msgid "How it is organized"
 msgstr "Slik er det organisert"
+
+msgid "Mattermost channels"
+msgstr "Mattermost-kanaler"
 
 msgid "Maximum preferences"
 msgstr "Maksimale preferanser"
@@ -5351,6 +5412,9 @@ msgstr "Velg en verdi"
 
 msgid "Pre-registration link"
 msgstr "Lenke til forhåndsregistrering"
+
+msgid "Previous (arrow left)"
+msgstr "Forrige (venstrepil)"
 
 msgid "Read the key concepts"
 msgstr "Les nøkkelbegrepene"
@@ -10986,6 +11050,10 @@ msgstr ""
 "Brukeren din har ikke de nødvendige tillatelsene for å få tilgang til denne "
 "siden."
 
+msgid "Address of the Mattermost server, for example https://chat.example.org"
+msgstr ""
+"Adressen til Mattermost-serveren, for eksempel https://chat.example.org"
+
 msgid "Assign the selected characters to participants? This cannot be undone."
 msgstr ""
 "Vil du tildele de valgte karakterene til deltakerne? Dette kan ikke angres."
@@ -13459,6 +13527,13 @@ msgid ""
 msgstr ""
 "For deltakere som er villige til å erstatte avmeldinger i siste liten, med "
 "en egen kapasitetsgrense"
+
+msgid ""
+"For the best experience, we recommend trying the demo on a computer rather "
+"than a phone."
+msgstr ""
+"For den beste opplevelsen anbefaler vi at du prøver demoen på en datamaskin "
+"i stedet for en telefon."
 
 msgid ""
 "If you don't find a user, save the role and then invite them by clicking on "
@@ -16000,6 +16075,13 @@ msgstr ""
 "Administrer grupper av evner der en karakter bare kan få et maksimalt "
 "antall; staben kan alltid tildele hvilken som helst evne"
 
+msgid ""
+"Now you can configure the Mattermost server and access token, then the team "
+"in each event and the channels in each ticket"
+msgstr ""
+"Nå kan du konfigurere Mattermost-serveren og tilgangstokenet, deretter "
+"teamet i hvert arrangement og kanalene i hver billett"
+
 #, python-format
 msgid ""
 "Thank you for your donation of %(amount)d%(currency)s! We really appreciate "
@@ -16023,6 +16105,13 @@ msgstr ""
 "Gjør det mulig å angi et sett med brukere som skal motta e-poster med "
 "betalingsbekreftelser for alle arrangementer, i stedet for arrangørene av "
 "hvert enkelt arrangement"
+
+msgid ""
+"Names of the channels (as in their address) of the event team that "
+"participants with this ticket join, separated by commas"
+msgstr ""
+"Navn på kanalene (slik de står i adressen) i arrangementets team som "
+"deltakere med denne billetten blir med i, atskilt med komma"
 
 msgid ""
 "The management home, showing what needs your attention. Use the top bar to "
@@ -16521,6 +16610,13 @@ msgid ""
 msgstr ""
 "En organisasjon står bak arrangementene dine, og hvert arrangement kan ha én"
 " eller flere økter. Deltakerne melder seg på en økt ved å velge en billett."
+
+msgid ""
+"Name of the Mattermost team (as in its address) that participants with a "
+"confirmed registration join. The channels are set in each ticket."
+msgstr ""
+"Navnet på Mattermost-teamet (slik det står i adressen) som deltakere med "
+"bekreftet påmelding blir med i. Kanalene angis i hver billett."
 
 msgid ""
 "We confirm that your votes are correctly registered in the system! Thank you"
@@ -17100,6 +17196,15 @@ msgstr ""
 "legger dem til senere."
 
 msgid ""
+"Personal access token of a Mattermost account allowed to add users to teams "
+"and channels and to invite by email. It is stored encrypted; leave empty to "
+"keep the current one."
+msgstr ""
+"Personlig tilgangstoken for en Mattermost-konto som har lov til å legge til "
+"brukere i team og kanaler og til å invitere via e-post. Det lagres kryptert;"
+" la feltet stå tomt for å beholde det nåværende."
+
+msgid ""
 "By accepting this invitation, your profile data (name, email, and other "
 "information you have provided) will be shared with this organization through"
 " the LarpManager platform."
@@ -17152,6 +17257,15 @@ msgstr ""
 "Velg en fil med filtypen csv. Den første kolonnen inneholder beløpene, den "
 "andre kvitteringene. Hent disse opplysningene fra banken eller en "
 "tilsvarende instans for å kontrollere de merkede oppføringene."
+
+msgid ""
+"Participants with a confirmed registration automatically join the Mattermost"
+" team of the event and the channels of their ticket, or are invited by email"
+" if they have no account yet"
+msgstr ""
+"Deltakere med bekreftet påmelding blir automatisk med i arrangementets "
+"Mattermost-team og kanalene for billetten sin, eller blir invitert via "
+"e-post hvis de ikke har en konto ennå"
 
 msgid ""
 "Fill in this field if you follow a personal diet for reasons of choice(e.g. "

@@ -156,10 +156,10 @@ def _test_character_hide(page: Any, live_server: Any, char_counter: list) -> Non
     expect(page.locator("#one")).to_contain_text("VisibleChar")
     expect(page.locator("#one")).not_to_contain_text("HiddenChar")
 
-    # Direct URL to hidden char shows "not found"
+    # Direct URL redirects to gallery with a not visible message
     page.goto(f"{live_server}/test/character/{hidden_uuid}/")
     page.wait_for_load_state("domcontentloaded")
-    expect(page.locator("#one")).to_contain_text("does not exist")
+    expect(page.locator(".jq-toast-single")).to_contain_text("Character not visible at this time")
 
     # As orga: hidden char is visible and accessible
     logout(page)
@@ -244,10 +244,10 @@ def _test_faction_hide(page: Any, live_server: Any, char_counter: list, faction_
     go_to(page, live_server, "test/gallery/")
     expect(page.locator("#one")).not_to_contain_text("FactionHiddenChar")
 
-    # Direct URL shows "not found"
+    # Direct URL redirects to gallery with a not visible message
     page.goto(f"{live_server}/test/character/{char_uuid}/")
     page.wait_for_load_state("domcontentloaded")
-    expect(page.locator("#one")).to_contain_text("does not exist")
+    expect(page.locator(".jq-toast-single")).to_contain_text("Character not visible at this time")
 
     # As orga: character accessible
     logout(page)

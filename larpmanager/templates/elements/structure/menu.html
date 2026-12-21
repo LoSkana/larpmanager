@@ -79,11 +79,11 @@
                 {% endif %}
                 <li>
                     <a class="logout-link"
-                       href="{% url 'logout' %}"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                       href="{% url 'logout' %}"><i class="fa-solid fa-right-from-bracket"></i> {% trans "Log out" %}</a>
                 </li>
                 <form method="post" action="{% url 'logout' %}" class="hide logout-form">
                     {% csrf_token %}
-                    <button type="submit">logout</button>
+                    <button type="submit">{% trans "Log out" %}</button>
                 </form>
             {% else %}
                 <li>
@@ -100,6 +100,6 @@
                 <a href="{% url 'help' %}"><i class="fa-solid fa-circle-question"></i> Help</a>
             </li>
         </ul>
-        <a href="#" class="close">Close</a>
+        <a href="#" class="close">{% trans "Close" %}</a>
     </div>
 </nav>

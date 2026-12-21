@@ -255,6 +255,9 @@ msgstr "Krok"
 msgid "Tags"
 msgstr "Štítky"
 
+msgid "Team"
+msgstr "Tým"
+
 msgid "Text"
 msgstr "Text"
 
@@ -473,6 +476,9 @@ msgstr "Uloženo"
 msgid "Scale"
 msgstr "Škála"
 
+msgid "Share"
+msgstr "Sdílet"
+
 msgid "Sheet"
 msgstr "List"
 
@@ -583,6 +589,9 @@ msgstr "Odpověz"
 msgid "Awards"
 msgstr "Udělení"
 
+msgid "Backup"
+msgstr "Záloha"
+
 msgid "Badge:"
 msgstr "Badge:"
 
@@ -642,6 +651,9 @@ msgstr "Ženský"
 
 msgid "Fields"
 msgstr "Pole"
+
+msgid "Filter"
+msgstr "Filtrovat"
 
 msgid "Footer"
 msgstr "Zápatí"
@@ -795,6 +807,9 @@ msgstr "Vyber"
 
 msgid "Seller"
 msgstr "Prodejce"
+
+msgid "Server"
+msgstr "Server"
 
 msgid "Simple"
 msgstr "Jednoduché"
@@ -1009,6 +1024,9 @@ msgstr "Inverzní"
 
 msgid "Invited"
 msgstr "Pozvaný"
+
+msgid "Log out"
+msgstr "Odhlásit se"
 
 msgid "Lottery"
 msgstr "Loterie"
@@ -1554,6 +1572,10 @@ msgstr "Časové pásmo"
 msgid "Transfer"
 msgstr "Přenos"
 
+msgctxt "button"
+msgid "Transfer"
+msgstr "Převést"
+
 msgid "Treasury"
 msgstr "Pokladna"
 
@@ -2082,6 +2104,9 @@ msgstr "Správa"
 msgid "Matchmaker"
 msgstr "Matchmaker"
 
+msgid "Mattermost"
+msgstr "Mattermost"
+
 msgid "Media file"
 msgstr "Mediální soubor"
 
@@ -2388,6 +2413,9 @@ msgstr "Postavy:"
 msgid "Checked in:"
 msgstr "Odbaveno:"
 
+msgid "Close (Esc)"
+msgstr "Zavřít (Esc)"
+
 msgid "Collections"
 msgstr "Sbírky"
 
@@ -2556,6 +2584,9 @@ msgstr "Zaregistruj se na"
 msgid "Registrants"
 msgstr "Registrovaní uživatelé"
 
+msgid "Reset cache"
+msgstr "Vymazat mezipaměť"
+
 msgid "Responsible"
 msgstr "Odpovědná osoba"
 
@@ -2631,6 +2662,9 @@ msgstr "Kde se nachází"
 msgid "Your Events"
 msgstr "Tvé události"
 
+msgid "Zoom in/out"
+msgstr "Přiblížit/oddálit"
+
 msgid "collections"
 msgstr "sbírky"
 
@@ -2649,6 +2683,9 @@ msgstr "Strom schopností"
 msgid "Ability type"
 msgstr "Typ dovednosti"
 
+msgid "Access token"
+msgstr "Přístupový token"
+
 msgid "Activity Log"
 msgstr "Záznam o činnosti"
 
@@ -2663,6 +2700,9 @@ msgstr "Dostupnost"
 
 msgid "Average rank"
 msgstr "Průměrné pořadí"
+
+msgid "Back to list"
+msgstr "Zpět na seznam"
 
 msgid "Bank address"
 msgstr "Adresa banky"
@@ -2702,6 +2742,9 @@ msgstr "Sdílení dat"
 
 msgid "Debrief Form"
 msgstr "Formulář debriefingu"
+
+msgid "Delete event"
+msgstr "Smazat událost"
 
 msgid "Description:"
 msgstr "Popis:"
@@ -3511,6 +3554,9 @@ msgstr "Zobrazit zkratky"
 
 msgid "Tax code check"
 msgstr "Kontrola daňového kódu"
+
+msgid "Toggle sidebar"
+msgstr "Přepnout postranní panel"
 
 msgid "Token balance:"
 msgstr "Zůstatek žetonů:"
@@ -4342,6 +4388,9 @@ msgstr "Od účastníků"
 msgid "Generating Bundle"
 msgstr "Vytvoření balíčku"
 
+msgid "Get OTP Challenge"
+msgstr "Získat výzvu OTP"
+
 msgid "Give a new answer"
 msgstr "Dej novou odpověď"
 
@@ -4517,6 +4566,9 @@ msgstr "Název otázky"
 msgid "The ticket's name"
 msgstr "Název vstupenky"
 
+msgid "Toggle fullscreen"
+msgstr "Přepnout režim celé obrazovky"
+
 msgid "Total collection:"
 msgstr "Celková sbírka:"
 
@@ -4588,6 +4640,9 @@ msgstr "Vytvořit nový cech"
 
 msgid "Delegated accounts"
 msgstr "Delegované účty"
+
+msgid "Delete association"
+msgstr "Smazat asociaci"
 
 msgid "Disable assignment"
 msgstr "Zakázat přiřazení"
@@ -4664,6 +4719,9 @@ msgstr "Žádost o novou registraci"
 
 msgid "New refund request"
 msgstr "Nová žádost o vrácení peněz"
+
+msgid "Next (arrow right)"
+msgstr "Další (šipka vpravo)"
 
 msgid "Organizational fee"
 msgstr "Organizační poplatek"
@@ -4872,6 +4930,9 @@ msgstr "Historie předvoleb"
 
 msgid "How it is organized"
 msgstr "Jak je to uspořádané"
+
+msgid "Mattermost channels"
+msgstr "Kanály Mattermost"
 
 msgid "Maximum preferences"
 msgstr "Maximální preference"
@@ -5351,6 +5412,9 @@ msgstr "Vyber hodnotu"
 
 msgid "Pre-registration link"
 msgstr "Odkaz na předběžnou registraci"
+
+msgid "Previous (arrow left)"
+msgstr "Předchozí (šipka vlevo)"
 
 msgid "Read the key concepts"
 msgstr "Přečti si klíčové pojmy"
@@ -10896,6 +10960,9 @@ msgstr "Dosáhl/a jsi maximálního počtu postav, které lze vytvořit"
 msgid "Your user does not have the required permissions to access this page."
 msgstr "Tvůj uživatel nemá potřebná oprávnění pro přístup na tuto stránku."
 
+msgid "Address of the Mattermost server, for example https://chat.example.org"
+msgstr "Adresa serveru Mattermost, například https://chat.example.org"
+
 msgid "Assign the selected characters to participants? This cannot be undone."
 msgstr "Přiřadit vybrané postavy účastníkům? Tuto akci nelze vrátit zpět."
 
@@ -13260,6 +13327,13 @@ msgid ""
 msgstr ""
 "Pro účastníky ochotné nahradit ty, kdo se odhlásí na poslední chvíli, se "
 "samostatným limitem kapacity"
+
+msgid ""
+"For the best experience, we recommend trying the demo on a computer rather "
+"than a phone."
+msgstr ""
+"Pro nejlepší zážitek ti doporučujeme vyzkoušet demo na počítači, ne na "
+"telefonu."
 
 msgid ""
 "If you don't find a user, save the role and then invite them by clicking on "
@@ -15785,6 +15859,13 @@ msgstr ""
 "Spravuj skupiny schopností, ze kterých může postava získat jen maximální "
 "počet; staff může vždy přidělit jakoukoli schopnost"
 
+msgid ""
+"Now you can configure the Mattermost server and access token, then the team "
+"in each event and the channels in each ticket"
+msgstr ""
+"Teď můžeš nastavit server Mattermost a přístupový token, potom tým u každé "
+"události a kanály u každé vstupenky"
+
 #, python-format
 msgid ""
 "Thank you for your donation of %(amount)d%(currency)s! We really appreciate "
@@ -15806,6 +15887,13 @@ msgid ""
 msgstr ""
 "Umožňuje zadat sadu uživatelů, kterým budou zasílány e-maily s potvrzením o "
 "platbě pro všechny události namísto organizátorů jednotlivých událostí"
+
+msgid ""
+"Names of the channels (as in their address) of the event team that "
+"participants with this ticket join, separated by commas"
+msgstr ""
+"Názvy kanálů (tak, jak jsou uvedeny v jejich adrese) v týmu události, do "
+"kterých se připojí účastníci s touto vstupenkou, oddělené čárkami"
 
 msgid ""
 "The management home, showing what needs your attention. Use the top bar to "
@@ -16297,6 +16385,14 @@ msgid ""
 msgstr ""
 "Organizace pořádá tvoje akce a každá akce může mít jeden nebo více běhů. "
 "Účastníci se registrují na běh výběrem vstupenky."
+
+msgid ""
+"Name of the Mattermost team (as in its address) that participants with a "
+"confirmed registration join. The channels are set in each ticket."
+msgstr ""
+"Název týmu Mattermost (tak, jak je uveden v jeho adrese), do kterého se "
+"připojí účastníci s potvrzenou registrací. Kanály se nastavují u každé "
+"vstupenky."
 
 msgid ""
 "We confirm that your votes are correctly registered in the system! Thank you"
@@ -16860,6 +16956,15 @@ msgstr ""
 "později."
 
 msgid ""
+"Personal access token of a Mattermost account allowed to add users to teams "
+"and channels and to invite by email. It is stored encrypted; leave empty to "
+"keep the current one."
+msgstr ""
+"Osobní přístupový token účtu Mattermost, který smí přidávat uživatele do "
+"týmů a kanálů a zvát je e-mailem. Ukládá se zašifrovaně; pokud chceš "
+"zachovat stávající, nech pole prázdné."
+
+msgid ""
 "By accepting this invitation, your profile data (name, email, and other "
 "information you have provided) will be shared with this organization through"
 " the LarpManager platform."
@@ -16913,6 +17018,15 @@ msgstr ""
 "Vyber soubor s příponou csv. První sloupec obsahuje částky, druhý doklady. "
 "Tato data si vyžádej od banky nebo obdobného subjektu, aby bylo možné ověřit"
 " označené položky."
+
+msgid ""
+"Participants with a confirmed registration automatically join the Mattermost"
+" team of the event and the channels of their ticket, or are invited by email"
+" if they have no account yet"
+msgstr ""
+"Účastníci s potvrzenou registrací se automaticky připojí k týmu události na "
+"Mattermostu a ke kanálům své vstupenky, nebo dostanou pozvánku e-mailem, "
+"pokud ještě nemají účet"
 
 msgid ""
 "Fill in this field if you follow a personal diet for reasons of choice(e.g. "
