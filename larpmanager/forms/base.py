@@ -26,7 +26,6 @@ from functools import cached_property
 from typing import TYPE_CHECKING, Any
 
 from django import forms
-from django.conf import settings as conf_settings
 from django.core.exceptions import FieldDoesNotExist, ObjectDoesNotExist, ValidationError
 from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
@@ -74,6 +73,7 @@ from larpmanager.models.utils import (
 )
 from larpmanager.models.writing import Faction, get_event_class_parent, get_event_elements
 from larpmanager.utils.core.validators import upload_file_validator
+from larpmanager.utils.io.media import organization_path, skin_css_storage
 from larpmanager.utils.registrations.questions import sanitize_ranking
 
 if TYPE_CHECKING:
@@ -1808,7 +1808,9 @@ class BaseRegistrationForm(BaseModelFormRun):
             return
 
         # New upload: store the file and keep its path in the answer text
-        path = default_storage.save(upload_storage_name("writing_answer", value.name), value)
+        path = default_storage.save(
+            organization_path(upload_storage_name("writing_answer", value.name), instance), value
+        )
 
         if question_id in self.answers:
             self.answers[question_id].text = path
@@ -1936,9 +1938,10 @@ class BaseModelCssForm(BaseModelForm):
 
         # Load and parse existing CSS file
         path = self.get_css_path(self.instance)
-        if default_storage.exists(path):
+        if skin_css_storage.exists(path):
             try:
-                css = default_storage.open(path).read().decode("utf-8")
+                with skin_css_storage.open(path) as css_file:
+                    css = css_file.read().decode("utf-8")
                 # Extract CSS content before delimiter if present
                 if css_delimeter in css:
                     css = css.split(css_delimeter)[0]
@@ -1988,7 +1991,7 @@ class BaseModelCssForm(BaseModelForm):
         if instance.font:
             css += f"""@font-face {{
                 font-family: '{instance.slug}';
-                src: url('{conf_settings.MEDIA_URL}/{instance.font}');
+                src: url('{instance.font.url}');
                 font-display: swap;
            }}"""
             css += f"""h1, h2 {{
@@ -2003,8 +2006,8 @@ class BaseModelCssForm(BaseModelForm):
         if instance.ter_rgb:
             css += f":root {{--ter-rgb: {hex_to_rgb(instance.ter_rgb)}; }}"
 
-        # Save generated CSS content to storage
-        default_storage.save(path, ContentFile(css))
+        # Save generated CSS content to the local media root
+        skin_css_storage.save(path, ContentFile(css.encode("utf-8")))
 
     @staticmethod
     def get_css_path(association_skin: Association | Event) -> str:  # noqa: ARG004
