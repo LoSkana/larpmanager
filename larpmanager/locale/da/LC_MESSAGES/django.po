@@ -473,6 +473,9 @@ msgstr "Gemt"
 msgid "Scale"
 msgstr "Skala"
 
+msgid "Share"
+msgstr "Del"
+
 msgid "Sheet"
 msgstr "Ark"
 
@@ -583,6 +586,9 @@ msgstr "Svar"
 msgid "Awards"
 msgstr "Tildelinger"
 
+msgid "Backup"
+msgstr "Sikkerhedskopi"
+
 msgid "Badge:"
 msgstr "Badge:"
 
@@ -642,6 +648,9 @@ msgstr "Kvinde"
 
 msgid "Fields"
 msgstr "Felter"
+
+msgid "Filter"
+msgstr "Filtrer"
 
 msgid "Footer"
 msgstr "Sidefod"
@@ -1009,6 +1018,9 @@ msgstr "Omvendt"
 
 msgid "Invited"
 msgstr "Inviteret"
+
+msgid "Log out"
+msgstr "Log ud"
 
 msgid "Lottery"
 msgstr "Lotteri"
@@ -1551,6 +1563,10 @@ msgstr "Skabelon"
 msgid "Timezone"
 msgstr "Tidszone"
 
+msgid "Transfer"
+msgstr "Overfør"
+
+msgctxt "button"
 msgid "Transfer"
 msgstr "Overfør"
 
@@ -2388,6 +2404,9 @@ msgstr "Karakterer:"
 msgid "Checked in:"
 msgstr "Checket ind:"
 
+msgid "Close (Esc)"
+msgstr "Luk (Esc)"
+
 msgid "Collections"
 msgstr "Indsamlinger"
 
@@ -2556,6 +2575,9 @@ msgstr "Tilmeld dig"
 msgid "Registrants"
 msgstr "Tilmeldte"
 
+msgid "Reset cache"
+msgstr "Nulstil cache"
+
 msgid "Responsible"
 msgstr "Ansvarlig"
 
@@ -2631,6 +2653,9 @@ msgstr "Hvor det er"
 msgid "Your Events"
 msgstr "Dine events"
 
+msgid "Zoom in/out"
+msgstr "Zoom ind/ud"
+
 msgid "collections"
 msgstr "indsamlinger"
 
@@ -2663,6 +2688,9 @@ msgstr "Tilgængelighed"
 
 msgid "Average rank"
 msgstr "Gennemsnitlig placering"
+
+msgid "Back to list"
+msgstr "Tilbage til listen"
 
 msgid "Bank address"
 msgstr "Bankadresse"
@@ -2702,6 +2730,9 @@ msgstr "Datadeling"
 
 msgid "Debrief Form"
 msgstr "Debriefskema"
+
+msgid "Delete event"
+msgstr "Slet begivenhed"
 
 msgid "Description:"
 msgstr "Beskrivelse:"
@@ -3511,6 +3542,9 @@ msgstr "Vis genveje"
 
 msgid "Tax code check"
 msgstr "Kontrol af skatte-ID"
+
+msgid "Toggle sidebar"
+msgstr "Vis/skjul sidepanel"
 
 msgid "Token balance:"
 msgstr "Tokensaldo:"
@@ -4342,6 +4376,9 @@ msgstr "Fra deltagere"
 msgid "Generating Bundle"
 msgstr "Genererer pakke"
 
+msgid "Get OTP Challenge"
+msgstr "Hent OTP-udfordring"
+
 msgid "Give a new answer"
 msgstr "Giv et nyt svar"
 
@@ -4517,6 +4554,9 @@ msgstr "Spørgsmålets navn"
 msgid "The ticket's name"
 msgstr "Billettens navn"
 
+msgid "Toggle fullscreen"
+msgstr "Slå fuld skærm til/fra"
+
 msgid "Total collection:"
 msgstr "Samlet indsamling:"
 
@@ -4588,6 +4628,9 @@ msgstr "Opret et nyt guild"
 
 msgid "Delegated accounts"
 msgstr "Delegerede konti"
+
+msgid "Delete association"
+msgstr "Slet forening"
 
 msgid "Disable assignment"
 msgstr "Deaktivér tildeling"
@@ -4664,6 +4707,9 @@ msgstr "Anmodning om ny tilmelding"
 
 msgid "New refund request"
 msgstr "Ny refusionsanmodning"
+
+msgid "Next (arrow right)"
+msgstr "Næste (højre piletast)"
 
 msgid "Organizational fee"
 msgstr "Organisationsgebyr"
@@ -5351,6 +5397,9 @@ msgstr "Vælg en værdi"
 
 msgid "Pre-registration link"
 msgstr "Link til forhåndstilmelding"
+
+msgid "Previous (arrow left)"
+msgstr "Forrige (venstre piletast)"
 
 msgid "Read the key concepts"
 msgstr "Læs de vigtigste begreber"

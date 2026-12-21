@@ -29,7 +29,7 @@ from typing import Any
 import pytest
 
 from larpmanager.tests.utils import sidebar
-from larpmanager.tests.utils import fill_tinymce, go_to, login_orga, expect_normalized, \
+from larpmanager.tests.utils import fill_tinymce, go_to, login_orga, submit_confirm, expect_normalized, \
     get_modal_iframe, save_modal, topbar
 
 pytestmark = pytest.mark.e2e
@@ -73,7 +73,7 @@ def test_translations_text(pw_page: Any) -> None:
     go_to(page, live_server, "/language")
     page.get_by_label('Select a language').select_option("it")
     page.get_by_label('Select a language').click()
-    page.get_by_role("button", name="Submit", exact=True).click()
+    submit_confirm(page)
     expect_normalized(page, page.locator("#one"), "BUONGIORNO")
     topbar(page, "Profilo")
     expect_normalized(page, page.locator("#sidebar"), "Dati personali")
@@ -81,14 +81,14 @@ def test_translations_text(pw_page: Any) -> None:
 
     go_to(page, live_server, "/language")
     page.get_by_label("Seleziona una lingua").select_option("fr")
-    page.get_by_role("button", name="Invia", exact=True).click()
+    submit_confirm(page)
     expect_normalized(page, page.locator("#one"), "bonjour")
     topbar(page, "Profil")
     expect_normalized(page, page.locator("#sidebar"), "Informations personnelles")
 
     go_to(page, live_server, "/language")
     page.get_by_label("Sélectionne une langue").select_option("de")
-    page.get_by_role("button", name="Envoyer", exact=True).click()
+    submit_confirm(page)
     expect_normalized(page, page.locator("#one"), "Hello")
     topbar(page, "Profil")
     expect_normalized(page, page.locator("#sidebar"), "Persönliche Angaben")

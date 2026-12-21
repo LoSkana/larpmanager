@@ -3,9 +3,9 @@
     {% if dashboard_href %}
         <a class="sidebar-link sidebar-start"
            href="{{ dashboard_href }}"
-           title="Dashboard">
+           title="{% trans "Dashboard" %}">
             <i class="fa-solid fa-gauge"></i>
-            <span>Dashboard</span>
+            <span>{% trans "Dashboard" %}</span>
         </a>
     {% else %}
         <a class="sidebar-link sidebar-start" href="{% url 'home' %}">

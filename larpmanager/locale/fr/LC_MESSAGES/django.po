@@ -473,6 +473,9 @@ msgstr "Enregistré"
 msgid "Scale"
 msgstr "Échelle"
 
+msgid "Share"
+msgstr "Partager"
+
 msgid "Sheet"
 msgstr "Fiche"
 
@@ -583,6 +586,9 @@ msgstr "Répondre"
 msgid "Awards"
 msgstr "Attributions"
 
+msgid "Backup"
+msgstr "Sauvegarde"
+
 msgid "Badge:"
 msgstr "Badge:"
 
@@ -642,6 +648,9 @@ msgstr "Féminin"
 
 msgid "Fields"
 msgstr "Champs"
+
+msgid "Filter"
+msgstr "Filtrer"
 
 msgid "Footer"
 msgstr "Pied de page"
@@ -1009,6 +1018,9 @@ msgstr "Inverse"
 
 msgid "Invited"
 msgstr "Invité"
+
+msgid "Log out"
+msgstr "Se déconnecter"
 
 msgid "Lottery"
 msgstr "Loterie"
@@ -1553,6 +1565,10 @@ msgstr "Fuseau horaire"
 
 msgid "Transfer"
 msgstr "Transfert"
+
+msgctxt "button"
+msgid "Transfer"
+msgstr "Transférer"
 
 msgid "Treasury"
 msgstr "Trésorerie"
@@ -2388,6 +2404,9 @@ msgstr "Personnages:"
 msgid "Checked in:"
 msgstr "Check-in effectué :"
 
+msgid "Close (Esc)"
+msgstr "Fermer (Échap)"
+
 msgid "Collections"
 msgstr "Collectes"
 
@@ -2556,6 +2575,9 @@ msgstr "S'inscrire à"
 msgid "Registrants"
 msgstr "Personnes inscrites"
 
+msgid "Reset cache"
+msgstr "Réinitialiser le cache"
+
 msgid "Responsible"
 msgstr "Responsable"
 
@@ -2631,6 +2653,9 @@ msgstr "Où se trouve-t-il ?"
 msgid "Your Events"
 msgstr "Tes événements"
 
+msgid "Zoom in/out"
+msgstr "Zoom avant/arrière"
+
 msgid "collections"
 msgstr "collectes"
 
@@ -2663,6 +2688,9 @@ msgstr "Disponibilités"
 
 msgid "Average rank"
 msgstr "Rang moyen"
+
+msgid "Back to list"
+msgstr "Retour à la liste"
 
 msgid "Bank address"
 msgstr "Adresse de la banque"
@@ -2702,6 +2730,9 @@ msgstr "Partage des données"
 
 msgid "Debrief Form"
 msgstr "Formulaire de débriefing"
+
+msgid "Delete event"
+msgstr "Supprimer l'événement"
 
 msgid "Description:"
 msgstr "Description:"
@@ -3511,6 +3542,9 @@ msgstr "Afficher les raccourcis"
 
 msgid "Tax code check"
 msgstr "Vérification du code fiscal"
+
+msgid "Toggle sidebar"
+msgstr "Afficher/masquer la barre latérale"
 
 msgid "Token balance:"
 msgstr "Solde des jetons:"
@@ -4342,6 +4376,9 @@ msgstr "Des participants"
 msgid "Generating Bundle"
 msgstr "Création d'un bundle"
 
+msgid "Get OTP Challenge"
+msgstr "Obtenir le code OTP"
+
 msgid "Give a new answer"
 msgstr "Donner une nouvelle réponse"
 
@@ -4517,6 +4554,9 @@ msgstr "Le nom de la question"
 msgid "The ticket's name"
 msgstr "Nom du billet"
 
+msgid "Toggle fullscreen"
+msgstr "Basculer en plein écran"
+
 msgid "Total collection:"
 msgstr "Collecte totale:"
 
@@ -4588,6 +4628,9 @@ msgstr "Créer une nouvelle guilde"
 
 msgid "Delegated accounts"
 msgstr "Comptes délégués"
+
+msgid "Delete association"
+msgstr "Supprimer l'association"
 
 msgid "Disable assignment"
 msgstr "Désactiver l'affectation"
@@ -4664,6 +4707,9 @@ msgstr "Demande de nouvelle inscription"
 
 msgid "New refund request"
 msgstr "Nouvelle demande de remboursement"
+
+msgid "Next (arrow right)"
+msgstr "Suivant (flèche droite)"
 
 msgid "Organizational fee"
 msgstr "Frais d’organisation"
@@ -5351,6 +5397,9 @@ msgstr "Sélectionne une valeur"
 
 msgid "Pre-registration link"
 msgstr "Lien de pré-inscription"
+
+msgid "Previous (arrow left)"
+msgstr "Précédent (flèche gauche)"
 
 msgid "Read the key concepts"
 msgstr "Lis les concepts clés"

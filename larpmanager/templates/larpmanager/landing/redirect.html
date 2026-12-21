@@ -15,9 +15,6 @@
     <form class="contact-form" action="{{ request.path }}" method="post">
         {% csrf_token %}
         {{ form.as_div }}
-        <input class="btn btn-primary"
-               type="submit"
-               id="id_submit"
-               value="{% trans "Confirm" %}">
+        <input class="btn btn-primary" type="submit" id="id_submit" value="Confirm">
     </form>
 {% endblock landing_content %}

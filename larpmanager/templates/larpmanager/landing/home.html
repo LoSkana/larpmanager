@@ -83,8 +83,8 @@
                 <hr />
                 <div class="hero-cta">
                     <a href="{% url 'get_started' %}"
-                       title="{% trans "Get started" %}"
-                       class="classic-button primary">{% trans "Get started" %}</a>
+                       title="Get started"
+                       class="classic-button primary">Get started</a>
                 </div>
             </section>
             {% if texts.whofor_title %}
@@ -121,7 +121,7 @@
                     <div class="classic-strip-wrap">
                         <button type="button"
                                 class="classic-strip-btn prev"
-                                aria-label="{% trans "Previous screenshots" %}"
+                                aria-label="Previous screenshots"
                                 data-strip="screenStrip"
                                 data-dir="-1">
                             {% include "larpmanager/landing/icon.html" with name="chevron-left" %}
@@ -131,7 +131,7 @@
                                 <div class="classic-photo wide">
                                     <button type="button"
                                             class="image-wrapper classic-zoom"
-                                            aria-label="{% trans "Enlarge photo" %}">
+                                            aria-label="Enlarge photo">
                                         <img src="{% static el.file %}"
                                              alt="{{ el.caption }}"
                                              width="{{ el.width }}"
@@ -144,7 +144,7 @@
                         </div>
                         <button type="button"
                                 class="classic-strip-btn next"
-                                aria-label="{% trans "Next screenshots" %}"
+                                aria-label="Next screenshots"
                                 data-strip="screenStrip"
                                 data-dir="1">
                             {% include "larpmanager/landing/icon.html" with name="chevron-right" %}
@@ -152,8 +152,8 @@
                     </div>
                     <div class="hero-cta">
                         <a href="{% url 'get_started' %}"
-                           title="{% trans "Try a demo" %}"
-                           class="classic-button alt">{% trans "Try a demo" %}</a>
+                           title="Try a demo"
+                           class="classic-button alt">Try a demo</a>
                     </div>
                 </section>
             {% endif %}
@@ -177,7 +177,7 @@
                     <div class="classic-strip-wrap">
                         <button type="button"
                                 class="classic-strip-btn prev"
-                                aria-label="{% trans "Previous photos" %}"
+                                aria-label="Previous photos"
                                 data-strip="gameStrip"
                                 data-dir="-1">
                             {% include "larpmanager/landing/icon.html" with name="chevron-left" %}
@@ -187,7 +187,7 @@
                                 <div class="classic-photo">
                                     <button type="button"
                                             class="image-wrapper classic-zoom"
-                                            aria-label="{% trans "Enlarge photo" %}">
+                                            aria-label="Enlarge photo">
                                         {% if el.reduced_url %}
                                             <img src="{{ el.reduced_url }}"
                                                  alt="{{ el.info }}"
@@ -201,7 +201,7 @@
                         </div>
                         <button type="button"
                                 class="classic-strip-btn next"
-                                aria-label="{% trans "Next photos" %}"
+                                aria-label="Next photos"
                                 data-strip="gameStrip"
                                 data-dir="1">
                             {% include "larpmanager/landing/icon.html" with name="chevron-right" %}
@@ -228,7 +228,7 @@
                     <div class="classic-strip-wrap">
                         <button type="button"
                                 class="classic-strip-btn prev"
-                                aria-label="{% trans "Previous testimonials" %}"
+                                aria-label="Previous testimonials"
                                 data-strip="quoteStrip"
                                 data-dir="-1">
                             {% include "larpmanager/landing/icon.html" with name="chevron-left" %}
@@ -245,7 +245,7 @@
                         </div>
                         <button type="button"
                                 class="classic-strip-btn next"
-                                aria-label="{% trans "Next testimonials" %}"
+                                aria-label="Next testimonials"
                                 data-strip="quoteStrip"
                                 data-dir="1">
                             {% include "larpmanager/landing/icon.html" with name="chevron-right" %}
@@ -270,7 +270,7 @@
                         {% endfor %}
                     </div>
                     <div class="hero-cta">
-                        <a href="{% url 'blogs' %}" class="classic-button alt">{% trans "All posts" %}</a>
+                        <a href="{% url 'blogs' %}" class="classic-button alt">All posts</a>
                     </div>
                 </section>
             {% endif %}
@@ -280,7 +280,7 @@
                 <p>{{ texts.cta_description | safe }}</p>
                 <a class="classic-button primary"
                    href="{% url 'get_started' %}"
-                   title="{% trans "Get started" %}">{% trans "Get started" %}</a>
+                   title="Get started">Get started</a>
             </section>
             {% if partners %}
                 <!-- Partners -->
@@ -289,7 +289,7 @@
                     <div class="classic-strip-wrap">
                         <button type="button"
                                 class="classic-strip-btn prev"
-                                aria-label="{% trans "Previous partners" %}"
+                                aria-label="Previous partners"
                                 data-strip="partnerStrip"
                                 data-dir="-1">
                             {% include "larpmanager/landing/icon.html" with name="chevron-left" %}
@@ -332,7 +332,7 @@
                         </div>
                         <button type="button"
                                 class="classic-strip-btn next"
-                                aria-label="{% trans "Next partners" %}"
+                                aria-label="Next partners"
                                 data-strip="partnerStrip"
                                 data-dir="1">
                             {% include "larpmanager/landing/icon.html" with name="chevron-right" %}
@@ -345,9 +345,7 @@
             <button type="button"
                     class="demo-confirm-close"
                     id="guide-video-close"
-                    aria-label="{% trans "Close" %}">
-                {% include "larpmanager/landing/icon.html" with name="xmark" %}
-            </button>
+                    aria-label="Close">{% include "larpmanager/landing/icon.html" with name="xmark" %}</button>
             <h2 id="guide-video-title"></h2>
             <iframe id="guide-video-frame"
                     title="Video"
@@ -357,9 +355,7 @@
             <a id="guide-video-link" class="guide-video-link" href="#" hidden>Read the full guide</a>
         </dialog>
         <dialog class="classic-lightbox" id="photoLightbox">
-            <button type="button"
-                    class="classic-lightbox-close"
-                    aria-label="{% trans "Close" %}">
+            <button type="button" class="classic-lightbox-close" aria-label="Close">
                 {% include "larpmanager/landing/icon.html" with name="xmark" %}
             </button>
             <p class="image-caption"></p>

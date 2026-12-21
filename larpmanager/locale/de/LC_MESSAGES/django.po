@@ -2,91 +2,6 @@
 msgid ""
 msgstr "Content-Type: text/plain; charset=UTF-8\n"
 
-msgid "All posts"
-msgstr "Alle Beiträge"
-
-msgid "Backup"
-msgstr "Sicherung"
-
-msgid "Close (Esc)"
-msgstr "Schließen (Esc)"
-
-msgid "Enlarge photo"
-msgstr "Foto vergrößern"
-
-msgid "Next partners"
-msgstr "Nächste Partner"
-
-msgid "Next photos"
-msgstr "Nächste Fotos"
-
-msgid "Next screenshots"
-msgstr "Nächste Screenshots"
-
-msgid "Next testimonials"
-msgstr "Nächste Erfahrungsberichte"
-
-msgid "Previous partners"
-msgstr "Vorherige Partner"
-
-msgid "Previous photos"
-msgstr "Vorherige Fotos"
-
-msgid "Previous screenshots"
-msgstr "Vorherige Screenshots"
-
-msgid "Previous testimonials"
-msgstr "Vorherige Erfahrungsberichte"
-
-msgid "Reset cache"
-msgstr "Cache zurücksetzen"
-
-msgid "Share"
-msgstr "Teilen"
-
-msgid "Toggle fullscreen"
-msgstr "Vollbild umschalten"
-
-msgid "Toggle sidebar"
-msgstr "Seitenleiste ein- oder ausblenden"
-
-msgid "Try a demo"
-msgstr "Demo ausprobieren"
-
-msgid "Zoom in/out"
-msgstr "Vergrößern oder verkleinern"
-
-msgid "Filter"
-msgstr "Filtern"
-
-msgid "Log out"
-msgstr "Abmelden"
-
-msgid "Back to list"
-msgstr "Zurück zur Liste"
-
-msgid "Get started"
-msgstr "Loslegen"
-
-msgid "Talk to us"
-msgstr "Sprich mit uns"
-
-msgid "View on GitHub"
-msgstr "Auf GitHub ansehen"
-
-msgid "Delete event"
-msgstr "Veranstaltung löschen"
-
-msgid "Delete association"
-msgstr "Organisation löschen"
-
-msgid "Get OTP Challenge"
-msgstr "OTP-Abfrage anfordern"
-
-msgctxt "button"
-msgid "Transfer"
-msgstr "Übertragen"
-
 msgid "Go"
 msgstr "Los"
 
@@ -558,6 +473,9 @@ msgstr "Gespeichert"
 msgid "Scale"
 msgstr "Skala"
 
+msgid "Share"
+msgstr "Teilen"
+
 msgid "Sheet"
 msgstr "Blatt"
 
@@ -668,6 +586,9 @@ msgstr "Antworten"
 msgid "Awards"
 msgstr "Zuweisungen"
 
+msgid "Backup"
+msgstr "Sicherung"
+
 msgid "Badge:"
 msgstr "Badge:"
 
@@ -727,6 +648,9 @@ msgstr "Weiblich"
 
 msgid "Fields"
 msgstr "Felder"
+
+msgid "Filter"
+msgstr "Filtern"
 
 msgid "Footer"
 msgstr "Fußzeile"
@@ -1094,6 +1018,9 @@ msgstr "Umgekehrt"
 
 msgid "Invited"
 msgstr "Eingeladen"
+
+msgid "Log out"
+msgstr "Abmelden"
 
 msgid "Lottery"
 msgstr "Lotterie"
@@ -1638,6 +1565,10 @@ msgstr "Zeitzone"
 
 msgid "Transfer"
 msgstr "Übertragung"
+
+msgctxt "button"
+msgid "Transfer"
+msgstr "Übertragen"
 
 msgid "Treasury"
 msgstr "Finanzen"
@@ -2473,6 +2404,9 @@ msgstr "Charaktere:"
 msgid "Checked in:"
 msgstr "Eingecheckt:"
 
+msgid "Close (Esc)"
+msgstr "Schließen (Esc)"
+
 msgid "Collections"
 msgstr "Geldsammlungen"
 
@@ -2641,6 +2575,9 @@ msgstr "Registriere dich für"
 msgid "Registrants"
 msgstr "Registrierte Nutzer"
 
+msgid "Reset cache"
+msgstr "Cache zurücksetzen"
+
 msgid "Responsible"
 msgstr "Verantwortlich"
 
@@ -2716,6 +2653,9 @@ msgstr "Wo es ist"
 msgid "Your Events"
 msgstr "Deine Veranstaltungen"
 
+msgid "Zoom in/out"
+msgstr "Vergrößern oder verkleinern"
+
 msgid "collections"
 msgstr "Geldsammlungen"
 
@@ -2748,6 +2688,9 @@ msgstr "Verfügbarkeit"
 
 msgid "Average rank"
 msgstr "Durchschnittlicher Rang"
+
+msgid "Back to list"
+msgstr "Zurück zur Liste"
 
 msgid "Bank address"
 msgstr "Adresse der Bank"
@@ -2787,6 +2730,9 @@ msgstr "Datenaustausch"
 
 msgid "Debrief Form"
 msgstr "Debriefing-Formular"
+
+msgid "Delete event"
+msgstr "Veranstaltung löschen"
 
 msgid "Description:"
 msgstr "Beschreibung:"
@@ -3596,6 +3542,9 @@ msgstr "Tastenkürzel anzeigen"
 
 msgid "Tax code check"
 msgstr "Prüfung der Steuernummer"
+
+msgid "Toggle sidebar"
+msgstr "Seitenleiste ein- oder ausblenden"
 
 msgid "Token balance:"
 msgstr "Token-Guthaben:"
@@ -4427,6 +4376,9 @@ msgstr "Von Teilnehmern"
 msgid "Generating Bundle"
 msgstr "Bundle wird erstellt"
 
+msgid "Get OTP Challenge"
+msgstr "OTP-Abfrage anfordern"
+
 msgid "Give a new answer"
 msgstr "Eine neue Antwort geben"
 
@@ -4602,6 +4554,9 @@ msgstr "Der Name der Frage"
 msgid "The ticket's name"
 msgstr "Der Name des Tickets"
 
+msgid "Toggle fullscreen"
+msgstr "Vollbild umschalten"
+
 msgid "Total collection:"
 msgstr "Gesamte Sammlung:"
 
@@ -4673,6 +4628,9 @@ msgstr "Eine neue Gilde gründen"
 
 msgid "Delegated accounts"
 msgstr "Delegierte Konten"
+
+msgid "Delete association"
+msgstr "Organisation löschen"
 
 msgid "Disable assignment"
 msgstr "Zuordnung deaktivieren"
@@ -4749,6 +4707,9 @@ msgstr "Antrag auf Neuanmeldung"
 
 msgid "New refund request"
 msgstr "Neuer Erstattungsantrag"
+
+msgid "Next (arrow right)"
+msgstr "Weiter (Pfeil rechts)"
 
 msgid "Organizational fee"
 msgstr "Organisationsgebühr"
@@ -5436,6 +5397,9 @@ msgstr "Bitte wähle einen Wert aus"
 
 msgid "Pre-registration link"
 msgstr "Link zur Vorregistrierung"
+
+msgid "Previous (arrow left)"
+msgstr "Zurück (Pfeil links)"
 
 msgid "Read the key concepts"
 msgstr "Lies die wichtigsten Konzepte"

@@ -187,4 +187,4 @@ def test_exe_join(pw_page: Any) -> None:
 def select_language(live_server, page, lang):
     go_to(page, live_server, "/language")
     page.locator("#id_language").select_option(lang)
-    page.locator(".form_container button[type=submit]").click()
+    submit_confirm(page)
