@@ -85,6 +85,9 @@ from larpmanager.utils.edit.backend import save_version
 from larpmanager.utils.registrations.characters import will_auto_assign_character
 from larpmanager.utils.services.experience import calculate_character_experience_points
 
+# Length of the plain text over which a rich text field starts collapsed in the player form
+COLLAPSE_TEXT_LENGTH = 500
+
 
 class CharacterForm(WritingForm, BaseWritingForm):
     """Form for Character."""
@@ -280,6 +283,24 @@ class CharacterForm(WritingForm, BaseWritingForm):
         self._init_factions()
         self._init_custom_fields()
         self._mark_gated_options()
+        self._expand_short_texts()
+
+    def _expand_short_texts(self) -> None:
+        """Collapse behind the "Show" link only the fields already holding a long text."""
+        self.show_link = [
+            field_id
+            for field_id in self.show_link
+            if (name := field_id.removeprefix("id_")) in self.fields
+            and len(strip_tags(self[name].value()).strip()) > COLLAPSE_TEXT_LENGTH
+        ]
+
+    def add_error(self, field: str | None, error: Any) -> None:
+        """Add the error, keeping expanded the player fields to be corrected."""
+        super().add_error(field, error)
+        if not self.orga:
+            self.show_link = [
+                field_id for field_id in self.show_link if field_id.removeprefix("id_") not in self._errors
+            ]
 
     def _mark_gated_options(self) -> None:
         """Tell the choice widgets which options start hidden by their unmet requirements.

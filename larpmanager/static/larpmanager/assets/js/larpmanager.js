@@ -95,7 +95,7 @@ window.closeLmModal = function() {
     if (dialog && dialog.open) dialog.close();
 };
 
-// Open the collapsed sections containing a form field and scroll to it.
+// Open the collapsed sections containing a form field, and the field itself, then scroll to it.
 window.show_form_field = function(fieldId) {
     // forms not rendered by the shared templates have no field row id
     let row = $('#' + fieldId + '_tr');
@@ -105,6 +105,13 @@ window.show_form_field = function(fieldId) {
     }
     if (!row.length) return;
     row.parents('.hide').removeClass('hide').show();
+    // the field may be collapsed behind its own "Show" link
+    row.find('.my_toggle').each(function() {
+        const target = row.find('.' + $.escapeSelector($(this).attr('tog')));
+        if (!target.length || target.is(':visible')) return;
+        target.show();
+        $(this).addClass('select').find('.sl-show, .sl-hide').toggleClass('hide');
+    });
     $('.my_toggle').each(function() { syncToggleAria(this); });
     window.jump_to(row);
 };
