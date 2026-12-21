@@ -95,33 +95,60 @@ def is_registration_provisional(
     return bool("payment" in features and instance.tot_iscr > 0 >= instance.tot_payed)
 
 
+def get_registration_gross_fee(registration: Registration, options_total: Decimal) -> Decimal:
+    """Return the registration fee before discounts: tickets, pay-what-you-want, options and surcharge."""
+    gross_fee = options_total + (registration.pay_what or 0) + registration.surcharge
+    if registration.ticket:
+        gross_fee += registration.ticket.price * (1 + (registration.additionals or 0))
+    return gross_fee
+
+
 def get_registration_options_total(registration: Registration) -> Decimal:
     """Return the total price of the options chosen in the registration form, plus the priced quantities."""
-    options_total = RegistrationChoice.objects.filter(
-        registration=registration, question__typ__in=[BaseQuestionType.SINGLE, BaseQuestionType.MULTIPLE]
-    ).aggregate(total=models.Sum("option__price"))["total"] or Decimal(0)
-    return options_total + sum(
-        (unit_price * quantity for _question, unit_price, quantity in get_registration_quantities(registration)),
-        Decimal(0),
+    return get_registrations_options_totals([registration.id])[registration.id]
+
+
+def get_registrations_options_totals(registration_ids: list[int]) -> dict[int, Decimal]:
+    """Return the total price of chosen options and priced quantities of each registration, by registration id."""
+    totals = dict.fromkeys(registration_ids, Decimal(0))
+    choices = RegistrationChoice.objects.filter(
+        registration_id__in=registration_ids,
+        question__typ__in=[BaseQuestionType.SINGLE, BaseQuestionType.MULTIPLE],
     )
+    for registration_id, total in (
+        choices.order_by().values_list("registration_id").annotate(total=models.Sum("option__price"))
+    ):
+        totals[registration_id] += total or Decimal(0)
+
+    for registration_id, quantities in _get_registrations_quantities(registration_ids).items():
+        for _question, unit_price, quantity in quantities:
+            totals[registration_id] += unit_price * quantity
+    return totals
 
 
 def get_registration_quantities(registration: Registration) -> list[tuple[RegistrationQuestion, Decimal, int]]:
     """Return (question, unit price, quantity) of the priced quantity questions answered in the registration."""
+    return _get_registrations_quantities([registration.id]).get(registration.id, [])
+
+
+def _get_registrations_quantities(
+    registration_ids: list[int],
+) -> dict[int, list[tuple[RegistrationQuestion, Decimal, int]]]:
+    """Return the (question, unit price, quantity) entries of each registration, by registration id."""
     answers = (
-        RegistrationAnswer.objects.filter(registration=registration, question__typ=BaseQuestionType.QUANTITY)
+        RegistrationAnswer.objects.filter(registration_id__in=registration_ids, question__typ=BaseQuestionType.QUANTITY)
         .filter(question__applicable=RegistrationQuestionApplicable.REGISTRATION, question__deleted__isnull=True)
         .exclude(question__price=0)
         .select_related("question")
     )
-    quantities = []
+    quantities = {}
     for answer in answers.order_by("question__order"):
         question = answer.question
         if not is_unit_price_allowed(question.price, question.max_length):
             continue
         quantity = get_charged_quantity(answer.text, question.max_length)
         if quantity:
-            quantities.append((answer.question, answer.question.price, quantity))
+            quantities.setdefault(answer.registration_id, []).append((question, question.price, quantity))
     return quantities
 
 
