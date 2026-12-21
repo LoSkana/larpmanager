@@ -24,6 +24,9 @@ from decimal import Decimal
 from typing import Any
 from unittest.mock import patch
 
+from django.db import connection
+from django.test.utils import CaptureQueriesContext
+
 from larpmanager.accounting.balance import (
     association_accounting,
     association_accounting_data,
@@ -44,6 +47,7 @@ from larpmanager.models.accounting import (
     PaymentChoices,
 )
 from larpmanager.models.event import DevelopStatus, Run
+from larpmanager.models.form import BaseQuestionType, RegistrationChoice, RegistrationOption, RegistrationQuestion
 from larpmanager.models.registration import TicketTier
 from larpmanager.tests.unit.base import BaseTestCase
 
@@ -413,6 +417,39 @@ class TestRunAccountingFunctions(BaseTestCase):
         type(registration).objects.filter(pk=registration.pk).update(redeem_code="gift")
         _summary, details = get_run_accounting(run, {})
         self.assertEqual(details["dis"]["tot"], Decimal("0.00"))
+
+    @patch("larpmanager.accounting.balance.get_event_features")
+    def test_discounts_queries_do_not_grow_with_registrations(self, mock_features: Any) -> None:
+        """Compute the discounts total, options included, with a constant number of queries."""
+        mock_features.return_value = {"discount": True}
+        run = self.get_run()
+        association = self.get_association()
+        discount = Discount.objects.create(
+            name="Discount", value=Decimal("5.00"), max_redeem=0, typ=DiscountType.STANDARD, event=run.event, number=1
+        )
+        ticket = self.ticket(event=run.event, price=Decimal("0.00"))
+        question = RegistrationQuestion.objects.create(
+            event=run.event, name="Extra", typ=BaseQuestionType.SINGLE, order=1
+        )
+        option = RegistrationOption.objects.create(
+            event=run.event, question=question, name="Meal", price=Decimal("2.00"), order=1
+        )
+
+        query_counts = []
+        for index in range(5):
+            user = self.create_user(username=f"query-user-{index}", email=f"query-{index}@example.com")
+            registration = self.create_registration(member=self.create_member(user=user), run=run, ticket=ticket)
+            RegistrationChoice.objects.create(registration=registration, question=question, option=option)
+            AccountingItemDiscount.objects.create(
+                registration=registration, disc=discount, value=Decimal("5.00"), association=association
+            )
+            get_run_accounting(run, {})
+            with CaptureQueriesContext(connection) as queries:
+                _summary, details = get_run_accounting(run, {})
+            query_counts.append(len(queries))
+            self.assertEqual(details["dis"]["tot"], Decimal("2.00") * (index + 1))
+
+        self.assertEqual(len(set(query_counts)), 1, query_counts)
 
     @patch("larpmanager.accounting.balance.get_event_features")
     def test_get_run_accounting_calculates_balance(self, mock_features: Any) -> None:

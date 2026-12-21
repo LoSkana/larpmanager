@@ -82,7 +82,15 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-def get_registration_iscr(registration: Registration, *, apply_discounts: bool = True) -> int:
+def get_registration_gross_fee(registration: Registration, options_total: Decimal) -> Decimal:
+    """Return the registration fee before discounts: tickets, pay-what-you-want, options and surcharge."""
+    gross_fee = options_total + (registration.pay_what or 0) + registration.surcharge
+    if registration.ticket:
+        gross_fee += registration.ticket.price * (1 + (registration.additionals or 0))
+    return gross_fee
+
+
+def get_registration_iscr(registration: Registration) -> int:
     """Calculate total registration signup fee including discounts.
 
     Computes the total registration fee by summing base ticket price, additional
@@ -92,7 +100,6 @@ def get_registration_iscr(registration: Registration, *, apply_discounts: bool =
     Args:
         registration: Registration instance to calculate fee for. Must have attributes:
             ticket, additionals, pay_what, member_id, run_id, redeem_code, surcharge
-        apply_discounts: Whether to deduct the registration's discounts
 
     Returns:
         int: Total signup fee after applying discounts and surcharges, minimum 0
@@ -100,32 +107,14 @@ def get_registration_iscr(registration: Registration, *, apply_discounts: bool =
     Side effects:
         Sets registration.options_total with the price of the chosen options
     """
-    # Initialize total registration fee
-    total_registration_fee = 0
-
-    # Add base ticket price and additional tickets
-    if registration.ticket:
-        total_registration_fee += registration.ticket.price
-
-        if registration.additionals:
-            total_registration_fee += registration.ticket.price * registration.additionals
-
-    # Add pay-what-you-want amount
-    if registration.pay_what:
-        total_registration_fee += registration.pay_what
-
-    # Add registration choice options (extras, meals, etc.)
     registration.options_total = get_registration_options_total(registration)
-    total_registration_fee += registration.options_total
+    total_registration_fee = get_registration_gross_fee(registration, registration.options_total)
 
     # Apply discounts only for non-gifted registrations
-    if apply_discounts and not registration.redeem_code:
+    if not registration.redeem_code:
         discount_items = AccountingItemDiscount.objects.filter(registration_id=registration.id)
         for discount_item in discount_items.select_related("disc"):
             total_registration_fee -= discount_item.disc.value
-
-    # Add any surcharges
-    total_registration_fee += registration.surcharge
 
     # Ensure fee is never negative
     return max(0, total_registration_fee)
