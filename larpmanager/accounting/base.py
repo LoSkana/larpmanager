@@ -95,6 +95,14 @@ def is_registration_provisional(
     return bool("payment" in features and instance.tot_iscr > 0 >= instance.tot_payed)
 
 
+def get_registration_gross_fee(registration: Registration, options_total: Decimal) -> Decimal:
+    """Return the registration fee before discounts: tickets, pay-what-you-want, options and surcharge."""
+    gross_fee = options_total + (registration.pay_what or 0) + registration.surcharge
+    if registration.ticket:
+        gross_fee += registration.ticket.price * (1 + (registration.additionals or 0))
+    return gross_fee
+
+
 def get_registration_options_total(registration: Registration) -> Decimal:
     """Return the total price of the options chosen in the registration form, plus the priced quantities."""
     return get_registrations_options_totals([registration.id])[registration.id]

@@ -36,6 +36,7 @@ from django.utils import timezone
 
 from larpmanager.accounting.base import (
     get_registration_extras,
+    get_registration_gross_fee,
     get_registration_options_total,
     is_registration_provisional,
     round_to_nearest_cent,
@@ -80,14 +81,6 @@ if TYPE_CHECKING:
     from larpmanager.models.form import RegistrationOption, RegistrationQuestion
 
 logger = logging.getLogger(__name__)
-
-
-def get_registration_gross_fee(registration: Registration, options_total: Decimal) -> Decimal:
-    """Return the registration fee before discounts: tickets, pay-what-you-want, options and surcharge."""
-    gross_fee = options_total + (registration.pay_what or 0) + registration.surcharge
-    if registration.ticket:
-        gross_fee += registration.ticket.price * (1 + (registration.additionals or 0))
-    return gross_fee
 
 
 def get_registration_iscr(registration: Registration) -> int:

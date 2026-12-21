@@ -31,7 +31,7 @@ from django.db.models import Q
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
-from larpmanager.accounting.base import get_registrations_options_totals
+from larpmanager.accounting.base import get_registration_gross_fee, get_registrations_options_totals
 from larpmanager.cache.basic import get_run_association_id
 from larpmanager.cache.config import get_association_config
 from larpmanager.cache.feature import get_event_features
@@ -221,9 +221,6 @@ def get_accounting_discount_detail(name: str, run: Run, description: str) -> dic
 
     Discounts never bring a fee below zero, and are not applied to gifted registrations.
     """
-    # Imported here to avoid a circular import
-    from larpmanager.accounting.registration import get_registration_gross_fee  # noqa: PLC0415
-
     num = 0
     nominal_discounts = {}
     for registration_id, value in AccountingItemDiscount.objects.filter(registration__run=run).values_list(

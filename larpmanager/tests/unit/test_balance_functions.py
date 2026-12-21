@@ -47,7 +47,13 @@ from larpmanager.models.accounting import (
     PaymentChoices,
 )
 from larpmanager.models.event import DevelopStatus, Run
-from larpmanager.models.form import BaseQuestionType, RegistrationChoice, RegistrationOption, RegistrationQuestion
+from larpmanager.models.form import (
+    BaseQuestionType,
+    RegistrationAnswer,
+    RegistrationChoice,
+    RegistrationOption,
+    RegistrationQuestion,
+)
 from larpmanager.models.registration import TicketTier
 from larpmanager.tests.unit.base import BaseTestCase
 
@@ -417,6 +423,66 @@ class TestRunAccountingFunctions(BaseTestCase):
         type(registration).objects.filter(pk=registration.pk).update(redeem_code="gift")
         _summary, details = get_run_accounting(run, {})
         self.assertEqual(details["dis"]["tot"], Decimal("0.00"))
+
+    @patch("larpmanager.accounting.balance.get_event_features")
+    def test_discounts_cover_every_fee_component(self, mock_features: Any) -> None:
+        """Count additional tickets, pay-what-you-want and priced quantities in the discountable fee."""
+        mock_features.return_value = {"discount": True}
+        run = self.get_run()
+        association = self.get_association()
+        # The discount exceeds every fee, so the effective reduction is the whole fee
+        discount = Discount.objects.create(
+            name="Full", value=Decimal("1000.00"), max_redeem=0, typ=DiscountType.STANDARD, event=run.event, number=1
+        )
+        ticket = self.ticket(event=run.event, price=Decimal("10.00"))
+        question = RegistrationQuestion.objects.create(
+            event=run.event, name="Breakfast", typ=BaseQuestionType.QUANTITY, price=Decimal("2.50"), order=1
+        )
+
+        expected_total = Decimal("0.00")
+        cases = (
+            ("additionals", {"additionals": 2}, None, "30.00"),
+            ("pay_what", {"pay_what": 4}, None, "14.00"),
+            ("quantity", {}, "3", "17.50"),
+        )
+        for name, fields, quantity, fee in cases:
+            with self.subTest(name):
+                user = self.create_user(username=f"fee-{name}", email=f"fee-{name}@example.com")
+                registration = self.create_registration(
+                    member=self.create_member(user=user), run=run, ticket=ticket, **fields
+                )
+                if quantity:
+                    RegistrationAnswer.objects.create(registration=registration, question=question, text=quantity)
+                AccountingItemDiscount.objects.create(
+                    registration=registration, disc=discount, value=discount.value, association=association
+                )
+                expected_total += Decimal(fee)
+
+                _summary, details = get_run_accounting(run, {})
+                self.assertEqual(details["dis"]["tot"], expected_total)
+
+    @patch("larpmanager.accounting.balance.get_event_features")
+    def test_discount_edited_after_signup_matches_recomputed_fee(self, mock_features: Any) -> None:
+        """Report the edited discount value once the registration fee has been recomputed."""
+        mock_features.return_value = {"discount": True}
+        run = self.get_run()
+        discount = Discount.objects.create(
+            name="Discount", value=Decimal("5.00"), max_redeem=0, typ=DiscountType.STANDARD, event=run.event, number=1
+        )
+        ticket = self.ticket(event=run.event, price=Decimal("100.00"))
+        registration = self.create_registration(run=run, ticket=ticket)
+        AccountingItemDiscount.objects.create(
+            registration=registration, disc=discount, value=discount.value, association=self.get_association()
+        )
+
+        discount.value = Decimal("10.00")
+        discount.save()
+        registration.save()
+        registration.refresh_from_db()
+
+        _summary, details = get_run_accounting(run, {})
+        self.assertEqual(registration.tot_iscr, Decimal("90.00"))
+        self.assertEqual(details["dis"]["tot"], Decimal("10.00"))
 
     @patch("larpmanager.accounting.balance.get_event_features")
     def test_discounts_queries_do_not_grow_with_registrations(self, mock_features: Any) -> None:
