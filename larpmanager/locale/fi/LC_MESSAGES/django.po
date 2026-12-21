@@ -473,6 +473,9 @@ msgstr "Tallennettu"
 msgid "Scale"
 msgstr "Asteikko"
 
+msgid "Share"
+msgstr "Jaa"
+
 msgid "Sheet"
 msgstr "Hahmolomake"
 
@@ -583,6 +586,9 @@ msgstr "Vastaa"
 msgid "Awards"
 msgstr "Myönnöt"
 
+msgid "Backup"
+msgstr "Varmuuskopio"
+
 msgid "Badge:"
 msgstr "Badge:"
 
@@ -642,6 +648,9 @@ msgstr "Naispuolinen"
 
 msgid "Fields"
 msgstr "Kentät"
+
+msgid "Filter"
+msgstr "Suodata"
 
 msgid "Footer"
 msgstr "Alatunniste"
@@ -1009,6 +1018,9 @@ msgstr "Käänteinen"
 
 msgid "Invited"
 msgstr "Kutsuttu"
+
+msgid "Log out"
+msgstr "Kirjaudu ulos"
 
 msgid "Lottery"
 msgstr "Arvonta"
@@ -1553,6 +1565,10 @@ msgstr "Aikavyöhyke"
 
 msgid "Transfer"
 msgstr "Siirto"
+
+msgctxt "button"
+msgid "Transfer"
+msgstr "Siirrä"
 
 msgid "Treasury"
 msgstr "Kassanhallinto"
@@ -2388,6 +2404,9 @@ msgstr "Hahmot:"
 msgid "Checked in:"
 msgstr "Sisäänkirjautuneet:"
 
+msgid "Close (Esc)"
+msgstr "Sulje (Esc)"
+
 msgid "Collections"
 msgstr "Keräykset"
 
@@ -2556,6 +2575,9 @@ msgstr "Ilmoittaudu"
 msgid "Registrants"
 msgstr "Rekisteröityneet"
 
+msgid "Reset cache"
+msgstr "Tyhjennä välimuisti"
+
 msgid "Responsible"
 msgstr "Vastuuhenkilö"
 
@@ -2631,6 +2653,9 @@ msgstr "Missä se on"
 msgid "Your Events"
 msgstr "Tapahtumasi"
 
+msgid "Zoom in/out"
+msgstr "Lähennä/loitonna"
+
 msgid "collections"
 msgstr "keräykset"
 
@@ -2663,6 +2688,9 @@ msgstr "Saatavuus"
 
 msgid "Average rank"
 msgstr "Keskimääräinen sijoitus"
+
+msgid "Back to list"
+msgstr "Takaisin luetteloon"
 
 msgid "Bank address"
 msgstr "Pankin osoite"
@@ -2702,6 +2730,9 @@ msgstr "Tietojen jakaminen"
 
 msgid "Debrief Form"
 msgstr "Jälkipuintilomake"
+
+msgid "Delete event"
+msgstr "Poista tapahtuma"
 
 msgid "Description:"
 msgstr "Kuvaus:"
@@ -3511,6 +3542,9 @@ msgstr "Näytä pikanäppäimet"
 
 msgid "Tax code check"
 msgstr "Verotunnuksen tarkistus"
+
+msgid "Toggle sidebar"
+msgstr "Näytä/piilota sivupalkki"
 
 msgid "Token balance:"
 msgstr "Tokenin saldo:"
@@ -4342,6 +4376,9 @@ msgstr "Osallistujilta"
 msgid "Generating Bundle"
 msgstr "Paketin luominen"
 
+msgid "Get OTP Challenge"
+msgstr "Hanki OTP-haaste"
+
 msgid "Give a new answer"
 msgstr "Anna uusi vastaus"
 
@@ -4517,6 +4554,9 @@ msgstr "Kysymyksen nimi"
 msgid "The ticket's name"
 msgstr "Lipun nimi"
 
+msgid "Toggle fullscreen"
+msgstr "Koko näyttö päälle/pois"
+
 msgid "Total collection:"
 msgstr "Kokonaiskeräys:"
 
@@ -4588,6 +4628,9 @@ msgstr "Luo uusi kilta"
 
 msgid "Delegated accounts"
 msgstr "Valtuutetut tilit"
+
+msgid "Delete association"
+msgstr "Poista yhdistys"
 
 msgid "Disable assignment"
 msgstr "Poista määritys käytöstä"
@@ -4664,6 +4707,9 @@ msgstr "Uuden käyttäjän rekisteröintipyyntö"
 
 msgid "New refund request"
 msgstr "Uusi palautuspyyntö"
+
+msgid "Next (arrow right)"
+msgstr "Seuraava (nuoli oikealle)"
 
 msgid "Organizational fee"
 msgstr "Järjestelymaksu"
@@ -5351,6 +5397,9 @@ msgstr "Valitse arvo"
 
 msgid "Pre-registration link"
 msgstr "Ennakkoilmoittautumislinkki"
+
+msgid "Previous (arrow left)"
+msgstr "Edellinen (nuoli vasemmalle)"
 
 msgid "Read the key concepts"
 msgstr "Lue keskeiset käsitteet"

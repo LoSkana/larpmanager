@@ -86,11 +86,13 @@
             {% endif %}
             <div class="submit-row">
                 <label>&nbsp;</label>
-                <input type="submit" value="Log in" />
+                <input type="submit" value="{% trans "Log in" %}" />
                 {% if form.show_otp %}
                     {% if form.get_user %}
                         <label>&nbsp;</label>
-                        <input type="submit" name="otp_challenge" value="Get OTP Challenge" />
+                        <input type="submit"
+                               name="otp_challenge"
+                               value="{% trans "Get OTP Challenge" %}" />
                     {% endif %}
                 {% endif %}
             </div>

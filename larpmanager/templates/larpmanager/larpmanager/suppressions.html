@@ -13,7 +13,7 @@
             Show released
         </label>
         &nbsp;
-        <button type="submit">Filter</button>
+        <button type="submit">{% trans "Filter" %}</button>
     </form>
     {% if suppression_list %}
         <table>
@@ -37,11 +37,11 @@
         <div class="pagination center">
             <span class="step-links">
                 {% if page.has_previous %}
-                    <a href="?page={{ page.previous_page_number }}{% if show_inactive %}&amp;inactive=1{% endif %}">Previous</a>
+                    <a href="?page={{ page.previous_page_number }}{% if show_inactive %}&amp;inactive=1{% endif %}">{% trans "Previous" %}</a>
                 {% endif %}
                 &nbsp;Page {{ page.number }} of {{ page.paginator.num_pages }}&nbsp;
                 {% if page.has_next %}
-                    <a href="?page={{ page.next_page_number }}{% if show_inactive %}&amp;inactive=1{% endif %}">Next</a>
+                    <a href="?page={{ page.next_page_number }}{% if show_inactive %}&amp;inactive=1{% endif %}">{% trans "Next" %}</a>
                 {% endif %}
             </span>
         </div>
@@ -61,6 +61,6 @@
             <br>
             <textarea name="emails" rows="10" cols="50"></textarea>
         </p>
-        <button type="submit">Save</button>
+        <button type="submit">{% trans "Save" %}</button>
     </form>
 {% endblock content %}

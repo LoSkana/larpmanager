@@ -21,7 +21,7 @@
             Non active
         </label>
         &nbsp;
-        <button type="submit">Filter</button>
+        <button type="submit">{% trans "Filter" %}</button>
     </form>
     {% if newsletter_list %}
         <p>
@@ -52,6 +52,6 @@
             <br>
             <textarea name="emails" rows="10" cols="50"></textarea>
         </p>
-        <button type="submit">Save</button>
+        <button type="submit">{% trans "Save" %}</button>
     </form>
 {% endblock content %}

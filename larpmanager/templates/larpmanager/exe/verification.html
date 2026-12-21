@@ -17,7 +17,7 @@
         <table>
             {{ form.as_table }}
         </table>
-        <input type="submit" value="Submit">
+        <input type="submit" value="{% trans "Submit" %}">
     </form>
     <h2>{% trans "List payments to verify" %} ({{ todo | length }})</h2>
     <table id="todo" class="go_datatable">

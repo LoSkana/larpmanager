@@ -473,6 +473,9 @@ msgstr "Zapisano"
 msgid "Scale"
 msgstr "Skala"
 
+msgid "Share"
+msgstr "Udostępnij"
+
 msgid "Sheet"
 msgstr "Arkusz"
 
@@ -583,6 +586,9 @@ msgstr "Odpowiedz"
 msgid "Awards"
 msgstr "Przyznania"
 
+msgid "Backup"
+msgstr "Kopia zapasowa"
+
 msgid "Badge:"
 msgstr "Badge:"
 
@@ -642,6 +648,9 @@ msgstr "Żeński"
 
 msgid "Fields"
 msgstr "Pola"
+
+msgid "Filter"
+msgstr "Filtruj"
 
 msgid "Footer"
 msgstr "Stopka"
@@ -1009,6 +1018,9 @@ msgstr "Odwrotny"
 
 msgid "Invited"
 msgstr "Zaproszony"
+
+msgid "Log out"
+msgstr "Wyloguj się"
 
 msgid "Lottery"
 msgstr "Loteria"
@@ -1553,6 +1565,10 @@ msgstr "Strefa czasowa"
 
 msgid "Transfer"
 msgstr "Transfer"
+
+msgctxt "button"
+msgid "Transfer"
+msgstr "Przenieś"
 
 msgid "Treasury"
 msgstr "Skarbnica"
@@ -2388,6 +2404,9 @@ msgstr "Postacie:"
 msgid "Checked in:"
 msgstr "Zameldowano:"
 
+msgid "Close (Esc)"
+msgstr "Zamknij (Esc)"
+
 msgid "Collections"
 msgstr "Zbiórki"
 
@@ -2556,6 +2575,9 @@ msgstr "Zarejestruj się na"
 msgid "Registrants"
 msgstr "Zarejestrowani użytkownicy"
 
+msgid "Reset cache"
+msgstr "Zresetuj pamięć podręczną"
+
 msgid "Responsible"
 msgstr "Osoba odpowiedzialna"
 
@@ -2631,6 +2653,9 @@ msgstr "Gdzie to jest"
 msgid "Your Events"
 msgstr "Twoje wydarzenia"
 
+msgid "Zoom in/out"
+msgstr "Powiększ/pomniejsz"
+
 msgid "collections"
 msgstr "zbiórki"
 
@@ -2663,6 +2688,9 @@ msgstr "Dostępność"
 
 msgid "Average rank"
 msgstr "Średnia pozycja"
+
+msgid "Back to list"
+msgstr "Wróć do listy"
 
 msgid "Bank address"
 msgstr "Adres banku"
@@ -2702,6 +2730,9 @@ msgstr "Udostępnianie danych"
 
 msgid "Debrief Form"
 msgstr "Formularz podsumowania"
+
+msgid "Delete event"
+msgstr "Usuń wydarzenie"
 
 msgid "Description:"
 msgstr "Opis:"
@@ -3511,6 +3542,9 @@ msgstr "Pokaż skróty"
 
 msgid "Tax code check"
 msgstr "Sprawdzenie kodu podatkowego"
+
+msgid "Toggle sidebar"
+msgstr "Przełącz pasek boczny"
 
 msgid "Token balance:"
 msgstr "Saldo tokenów:"
@@ -4342,6 +4376,9 @@ msgstr "Od uczestników"
 msgid "Generating Bundle"
 msgstr "Tworzenie pakietu"
 
+msgid "Get OTP Challenge"
+msgstr "Pobierz kod OTP"
+
 msgid "Give a new answer"
 msgstr "Podaj nową odpowiedź"
 
@@ -4517,6 +4554,9 @@ msgstr "Nazwa pytania"
 msgid "The ticket's name"
 msgstr "Nazwa biletu"
 
+msgid "Toggle fullscreen"
+msgstr "Przełącz pełny ekran"
+
 msgid "Total collection:"
 msgstr "Łączna kwota zbiórki:"
 
@@ -4588,6 +4628,9 @@ msgstr "Załóż nową gildię"
 
 msgid "Delegated accounts"
 msgstr "Konta delegowane"
+
+msgid "Delete association"
+msgstr "Usuń organizację"
 
 msgid "Disable assignment"
 msgstr "Wyłącz przypisanie"
@@ -4664,6 +4707,9 @@ msgstr "Prośba o nową rejestrację"
 
 msgid "New refund request"
 msgstr "Nowy wniosek o zwrot pieniędzy"
+
+msgid "Next (arrow right)"
+msgstr "Następne (strzałka w prawo)"
 
 msgid "Organizational fee"
 msgstr "Opłata organizacyjna"
@@ -5351,6 +5397,9 @@ msgstr "Wybierz wartość"
 
 msgid "Pre-registration link"
 msgstr "Link do rejestracji wstępnej"
+
+msgid "Previous (arrow left)"
+msgstr "Poprzednie (strzałka w lewo)"
 
 msgid "Read the key concepts"
 msgstr "Przeczytaj kluczowe pojęcia"
