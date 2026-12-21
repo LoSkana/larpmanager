@@ -81,6 +81,15 @@ def reading(live_server: Any, page: Any) -> None:
     page.locator('[id="u2"]').locator(".fa-edit").click()
     edit_iframe = get_modal_iframe(page)
 
+    # jumping to a collapsed field, as the error summary links do, expands it
+    teaser = edit_iframe.locator("#id_teaser")
+    expect(teaser).to_be_hidden()
+    teaser.evaluate("el => window.show_form_field(el.id)")
+    expect(teaser).to_be_visible()
+    teaser_toggle = edit_iframe.locator('a.my_toggle[tog="f_id_teaser"]')
+    expect(teaser_toggle).to_have_text(re.compile("Hide"), use_inner_text=True)
+    expect(teaser_toggle).to_have_attribute("aria-expanded", "true")
+
     fill_tinymce(edit_iframe, "id_teaser", "pppresssent")
 
     fill_tinymce(edit_iframe, "id_text", "totxeet")

@@ -233,15 +233,20 @@ def check_pdf_zip_download(page: Any, link: str, locator: Any = None) -> None:
 
 
 def fill_tinymce(page, iframe_id, text, show=True) -> None:
-    """In test setting tinymce is not rendered, just fill the textarea."""
+    """In test setting tinymce is not rendered, just fill the textarea.
+
+    With show, the field is expanded first if it is collapsed behind its "Show" link.
+    """
 
     input_element = page.locator(f"#{iframe_id}")
 
     if show:
         show_link_selector = f'a.my_toggle[tog="f_{iframe_id}"]'
         show_link = page.locator(show_link_selector)
-        show_link.wait_for(state="visible")
-        show_link.click()
+        # short texts of the player form are already expanded, without link
+        expect(show_link.or_(input_element).filter(visible=True).first).to_be_visible()
+        if not input_element.is_visible():
+            show_link.click()
         input_element.wait_for(state="visible")
 
     input_element.fill(f"<p>{text}</p>", force=True)
