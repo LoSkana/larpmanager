@@ -473,6 +473,9 @@ msgstr "Sparat"
 msgid "Scale"
 msgstr "Skala"
 
+msgid "Share"
+msgstr "Dela"
+
 msgid "Sheet"
 msgstr "Ark"
 
@@ -583,6 +586,9 @@ msgstr "Svara"
 msgid "Awards"
 msgstr "Tilldelningar"
 
+msgid "Backup"
+msgstr "Säkerhetskopia"
+
 msgid "Badge:"
 msgstr "Badge:"
 
@@ -642,6 +648,9 @@ msgstr "Kvinnlig"
 
 msgid "Fields"
 msgstr "Fält"
+
+msgid "Filter"
+msgstr "Filtrera"
 
 msgid "Footer"
 msgstr "Sidfot"
@@ -1009,6 +1018,9 @@ msgstr "Invers"
 
 msgid "Invited"
 msgstr "Inbjuden"
+
+msgid "Log out"
+msgstr "Logga ut"
 
 msgid "Lottery"
 msgstr "Lotteri"
@@ -1553,6 +1565,10 @@ msgstr "Tidszon"
 
 msgid "Transfer"
 msgstr "Överföring"
+
+msgctxt "button"
+msgid "Transfer"
+msgstr "Överför"
 
 msgid "Treasury"
 msgstr "Kassa"
@@ -2388,6 +2404,9 @@ msgstr "Karaktärer:"
 msgid "Checked in:"
 msgstr "Incheckad:"
 
+msgid "Close (Esc)"
+msgstr "Stäng (Esc)"
+
 msgid "Collections"
 msgstr "Penninginsamlingar"
 
@@ -2556,6 +2575,9 @@ msgstr "Anmäl dig till"
 msgid "Registrants"
 msgstr "Anmälda"
 
+msgid "Reset cache"
+msgstr "Återställ cache"
+
 msgid "Responsible"
 msgstr "Ansvarig"
 
@@ -2631,6 +2653,9 @@ msgstr "Var det är"
 msgid "Your Events"
 msgstr "Dina evenemang"
 
+msgid "Zoom in/out"
+msgstr "Zooma in/ut"
+
 msgid "collections"
 msgstr "penninginsamlingar"
 
@@ -2663,6 +2688,9 @@ msgstr "Tillgänglighet"
 
 msgid "Average rank"
 msgstr "Genomsnittlig rang"
+
+msgid "Back to list"
+msgstr "Tillbaka till listan"
 
 msgid "Bank address"
 msgstr "Bankens adress"
@@ -2702,6 +2730,9 @@ msgstr "Datadelning"
 
 msgid "Debrief Form"
 msgstr "Debriefingformulär"
+
+msgid "Delete event"
+msgstr "Ta bort evenemang"
 
 msgid "Description:"
 msgstr "Beskrivning:"
@@ -3511,6 +3542,9 @@ msgstr "Visa genvägar"
 
 msgid "Tax code check"
 msgstr "Kontroll av skattekod"
+
+msgid "Toggle sidebar"
+msgstr "Visa/dölj sidofältet"
 
 msgid "Token balance:"
 msgstr "Token-saldo:"
@@ -4342,6 +4376,9 @@ msgstr "Från deltagare"
 msgid "Generating Bundle"
 msgstr "Skapar paket"
 
+msgid "Get OTP Challenge"
+msgstr "Hämta OTP-utmaning"
+
 msgid "Give a new answer"
 msgstr "Ge ett nytt svar"
 
@@ -4517,6 +4554,9 @@ msgstr "Frågans namn"
 msgid "The ticket's name"
 msgstr "Biljettens namn"
 
+msgid "Toggle fullscreen"
+msgstr "Växla helskärm"
+
 msgid "Total collection:"
 msgstr "Total insamling:"
 
@@ -4588,6 +4628,9 @@ msgstr "Skapa en ny guild"
 
 msgid "Delegated accounts"
 msgstr "Delegerade konton"
+
+msgid "Delete association"
+msgstr "Ta bort förening"
 
 msgid "Disable assignment"
 msgstr "Inaktivera tilldelning"
@@ -4664,6 +4707,9 @@ msgstr "Begäran om ny registrering"
 
 msgid "New refund request"
 msgstr "Ny begäran om återbetalning"
+
+msgid "Next (arrow right)"
+msgstr "Nästa (högerpil)"
 
 msgid "Organizational fee"
 msgstr "Organisationsavgift"
@@ -5351,6 +5397,9 @@ msgstr "Välj ett värde"
 
 msgid "Pre-registration link"
 msgstr "Länk för förhandsregistrering"
+
+msgid "Previous (arrow left)"
+msgstr "Föregående (vänsterpil)"
 
 msgid "Read the key concepts"
 msgstr "Läs nyckelbegreppen"
@@ -13446,6 +13495,13 @@ msgid ""
 msgstr ""
 "För deltagare som är villiga att ersätta avhopp i sista minuten, med en "
 "separat kapacitetsgräns"
+
+msgid ""
+"For the best experience, we recommend trying the demo on a computer rather "
+"than a phone."
+msgstr ""
+"För bästa upplevelse rekommenderar vi att du testar demon på en dator i "
+"stället för på en mobil."
 
 msgid ""
 "If you don't find a user, save the role and then invite them by clicking on "

@@ -42,7 +42,7 @@ static_urls = static(
     document_root=conf_settings.MEDIA_ROOT,
 )
 
-# Media on S3: /media/ is answered by Django (local file or redirect to the bucket)
+# Remote media storage: /media/ is answered by Django (local file or redirect to the stored file)
 if conf_settings.LM_S3_BUCKET:
     static_urls = [path(f"{conf_settings.MEDIA_URL.strip('/')}/<path:name>", media_file, name="media_file")]
 

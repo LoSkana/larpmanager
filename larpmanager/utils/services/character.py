@@ -25,6 +25,7 @@ from typing import Any
 
 from django.db import transaction
 from django.http import Http404
+from django.utils.translation import gettext_lazy as _
 
 from larpmanager.cache.character import get_event_cache_all
 from larpmanager.cache.config import get_event_config
@@ -60,7 +61,7 @@ from larpmanager.models.writing import (
 )
 from larpmanager.utils.auth.permission import has_event_permission
 from larpmanager.utils.core.common import get_element
-from larpmanager.utils.core.exceptions import NotFoundError
+from larpmanager.utils.core.exceptions import HiddenError, NotFoundError
 from larpmanager.utils.larpmanager.tasks import background_auto
 from larpmanager.utils.registrations.characters import check_character_payment_lock
 from larpmanager.utils.services.event import has_access_character
@@ -706,7 +707,8 @@ def get_char_check(
         None: Modifies context in-place, adding 'char' and potentially 'check' keys
 
     Raises:
-        NotFoundError: If character not found in cache or is hidden from user
+        NotFoundError: If character not found in cache
+        HiddenError: If character is hidden from user (not approved, or in a hidden faction)
         Http404: If character access is restricted and user lacks permission
 
     """
@@ -729,7 +731,7 @@ def get_char_check(
         if not is_player:
             # Public access: hidden characters are not accessible
             if context["char"].get("hide", False):
-                raise NotFoundError
+                raise HiddenError(context["run"].get_slug(), _("Character"))
             if deny_public:
                 msg = "Not your character"
                 raise Http404(msg)

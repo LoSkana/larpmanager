@@ -473,6 +473,9 @@ msgstr "Guardado"
 msgid "Scale"
 msgstr "Escala"
 
+msgid "Share"
+msgstr "Compartir"
+
 msgid "Sheet"
 msgstr "Ficha"
 
@@ -583,6 +586,9 @@ msgstr "Responder"
 msgid "Awards"
 msgstr "Asignaciones"
 
+msgid "Backup"
+msgstr "Copia de seguridad"
+
 msgid "Badge:"
 msgstr "Badge:"
 
@@ -642,6 +648,9 @@ msgstr "Femenino"
 
 msgid "Fields"
 msgstr "Campos"
+
+msgid "Filter"
+msgstr "Filtrar"
 
 msgid "Footer"
 msgstr "Pie de página"
@@ -1009,6 +1018,9 @@ msgstr "Inverso"
 
 msgid "Invited"
 msgstr "Invitado"
+
+msgid "Log out"
+msgstr "Cerrar sesión"
 
 msgid "Lottery"
 msgstr "Lotería"
@@ -1553,6 +1565,10 @@ msgstr "Zona horaria"
 
 msgid "Transfer"
 msgstr "Transferencia"
+
+msgctxt "button"
+msgid "Transfer"
+msgstr "Transferir"
 
 msgid "Treasury"
 msgstr "Tesorería"
@@ -2388,6 +2404,9 @@ msgstr "Personajes:"
 msgid "Checked in:"
 msgstr "Check-in realizado:"
 
+msgid "Close (Esc)"
+msgstr "Cerrar (Esc)"
+
 msgid "Collections"
 msgstr "Colectas"
 
@@ -2556,6 +2575,9 @@ msgstr "Inscríbete a"
 msgid "Registrants"
 msgstr "Usuarios registrados"
 
+msgid "Reset cache"
+msgstr "Restablecer caché"
+
 msgid "Responsible"
 msgstr "Responsable"
 
@@ -2631,6 +2653,9 @@ msgstr "Dónde está"
 msgid "Your Events"
 msgstr "Tus eventos"
 
+msgid "Zoom in/out"
+msgstr "Acercar/alejar"
+
 msgid "collections"
 msgstr "colectas"
 
@@ -2663,6 +2688,9 @@ msgstr "Disponibilidad"
 
 msgid "Average rank"
 msgstr "Posición media"
+
+msgid "Back to list"
+msgstr "Volver a la lista"
 
 msgid "Bank address"
 msgstr "Dirección bancaria"
@@ -2702,6 +2730,9 @@ msgstr "Intercambio de datos"
 
 msgid "Debrief Form"
 msgstr "Formulario de evaluación"
+
+msgid "Delete event"
+msgstr "Eliminar evento"
 
 msgid "Description:"
 msgstr "Descripción:"
@@ -3511,6 +3542,9 @@ msgstr "Mostrar accesos directos"
 
 msgid "Tax code check"
 msgstr "Comprobación del NIF"
+
+msgid "Toggle sidebar"
+msgstr "Mostrar/ocultar barra lateral"
 
 msgid "Token balance:"
 msgstr "Saldo de tokens:"
@@ -4342,6 +4376,9 @@ msgstr "De los participantes"
 msgid "Generating Bundle"
 msgstr "Generando paquete"
 
+msgid "Get OTP Challenge"
+msgstr "Obtener código OTP"
+
 msgid "Give a new answer"
 msgstr "Dar una nueva respuesta"
 
@@ -4517,6 +4554,9 @@ msgstr "Nombre de la pregunta"
 msgid "The ticket's name"
 msgstr "Nombre de la entrada"
 
+msgid "Toggle fullscreen"
+msgstr "Alternar pantalla completa"
+
 msgid "Total collection:"
 msgstr "Total de la colecta:"
 
@@ -4588,6 +4628,9 @@ msgstr "Crear un nuevo gremio"
 
 msgid "Delegated accounts"
 msgstr "Cuentas delegadas"
+
+msgid "Delete association"
+msgstr "Eliminar asociación"
 
 msgid "Disable assignment"
 msgstr "Desactivar asignación"
@@ -4664,6 +4707,9 @@ msgstr "Solicitud de nuevo registro"
 
 msgid "New refund request"
 msgstr "Nueva solicitud de devolución"
+
+msgid "Next (arrow right)"
+msgstr "Siguiente (flecha derecha)"
 
 msgid "Organizational fee"
 msgstr "Tarifa de organización"
@@ -5351,6 +5397,9 @@ msgstr "Selecciona un valor"
 
 msgid "Pre-registration link"
 msgstr "Enlace de preinscripción"
+
+msgid "Previous (arrow left)"
+msgstr "Anterior (flecha izquierda)"
 
 msgid "Read the key concepts"
 msgstr "Lee los conceptos clave"
@@ -13703,6 +13752,13 @@ msgid ""
 msgstr ""
 "Para participantes dispuestos a sustituir bajas de última hora, con un "
 "límite de plazas propio"
+
+msgid ""
+"For the best experience, we recommend trying the demo on a computer rather "
+"than a phone."
+msgstr ""
+"Para una mejor experiencia, te recomendamos probar la demo en un ordenador "
+"en lugar de en un teléfono."
 
 msgid ""
 "If you don't find a user, save the role and then invite them by clicking on "

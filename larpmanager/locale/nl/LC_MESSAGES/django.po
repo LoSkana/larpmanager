@@ -473,6 +473,9 @@ msgstr "Opgeslagen"
 msgid "Scale"
 msgstr "Schaal"
 
+msgid "Share"
+msgstr "Delen"
+
 msgid "Sheet"
 msgstr "Blad"
 
@@ -583,6 +586,9 @@ msgstr "Beantwoord"
 msgid "Awards"
 msgstr "Toewijzingen"
 
+msgid "Backup"
+msgstr "Back-up"
+
 msgid "Badge:"
 msgstr "Badge:"
 
@@ -642,6 +648,9 @@ msgstr "Vrouwelijk"
 
 msgid "Fields"
 msgstr "Velden"
+
+msgid "Filter"
+msgstr "Filteren"
 
 msgid "Footer"
 msgstr "Voettekst"
@@ -1009,6 +1018,9 @@ msgstr "Omgekeerd"
 
 msgid "Invited"
 msgstr "Uitgenodigd"
+
+msgid "Log out"
+msgstr "Uitloggen"
 
 msgid "Lottery"
 msgstr "Loterij"
@@ -1553,6 +1565,10 @@ msgstr "Tijdzone"
 
 msgid "Transfer"
 msgstr "Overdracht"
+
+msgctxt "button"
+msgid "Transfer"
+msgstr "Overdragen"
 
 msgid "Treasury"
 msgstr "Schatkist"
@@ -2388,6 +2404,9 @@ msgstr "Personages:"
 msgid "Checked in:"
 msgstr "Ingecheckt:"
 
+msgid "Close (Esc)"
+msgstr "Sluiten (Esc)"
+
 msgid "Collections"
 msgstr "Inzamelingen"
 
@@ -2556,6 +2575,9 @@ msgstr "Aanmelden voor"
 msgid "Registrants"
 msgstr "Geregistreerden"
 
+msgid "Reset cache"
+msgstr "Cache wissen"
+
 msgid "Responsible"
 msgstr "Verantwoordelijke"
 
@@ -2631,6 +2653,9 @@ msgstr "Waar het is"
 msgid "Your Events"
 msgstr "Je evenementen"
 
+msgid "Zoom in/out"
+msgstr "In-/uitzoomen"
+
 msgid "collections"
 msgstr "inzamelingen"
 
@@ -2663,6 +2688,9 @@ msgstr "Beschikbaarheid"
 
 msgid "Average rank"
 msgstr "Gemiddelde positie"
+
+msgid "Back to list"
+msgstr "Terug naar lijst"
 
 msgid "Bank address"
 msgstr "Adres bank"
@@ -2702,6 +2730,9 @@ msgstr "Het delen van gegevens"
 
 msgid "Debrief Form"
 msgstr "Nabesprekingsformulier"
+
+msgid "Delete event"
+msgstr "Evenement verwijderen"
 
 msgid "Description:"
 msgstr "Beschrijving:"
@@ -3511,6 +3542,9 @@ msgstr "Snelkoppelingen weergeven"
 
 msgid "Tax code check"
 msgstr "Belastingcode controleren"
+
+msgid "Toggle sidebar"
+msgstr "Zijbalk in-/uitklappen"
 
 msgid "Token balance:"
 msgstr "Token saldo:"
@@ -4342,6 +4376,9 @@ msgstr "Van deelnemers"
 msgid "Generating Bundle"
 msgstr "Bundel wordt gegenereerd"
 
+msgid "Get OTP Challenge"
+msgstr "OTP-code aanvragen"
+
 msgid "Give a new answer"
 msgstr "Geef een nieuw antwoord"
 
@@ -4517,6 +4554,9 @@ msgstr "De naam van de vraag"
 msgid "The ticket's name"
 msgstr "De naam van het ticket"
 
+msgid "Toggle fullscreen"
+msgstr "Volledig scherm in-/uitschakelen"
+
 msgid "Total collection:"
 msgstr "Totaal ingecasseerd:"
 
@@ -4588,6 +4628,9 @@ msgstr "Maak een nieuwe gilde aan"
 
 msgid "Delegated accounts"
 msgstr "Gedelegeerde accounts"
+
+msgid "Delete association"
+msgstr "Vereniging verwijderen"
 
 msgid "Disable assignment"
 msgstr "Toekenning uitschakelen"
@@ -4664,6 +4707,9 @@ msgstr "Verzoek tot nieuwe aanmelding"
 
 msgid "New refund request"
 msgstr "Nieuw verzoek om terugbetaling"
+
+msgid "Next (arrow right)"
+msgstr "Volgende (pijl rechts)"
 
 msgid "Organizational fee"
 msgstr "Organisatiekosten"
@@ -5351,6 +5397,9 @@ msgstr "Selecteer een waarde"
 
 msgid "Pre-registration link"
 msgstr "Link voor voorinschrijving"
+
+msgid "Previous (arrow left)"
+msgstr "Vorige (pijl links)"
 
 msgid "Read the key concepts"
 msgstr "Lees de belangrijkste concepten"
@@ -13719,6 +13768,13 @@ msgid ""
 msgstr ""
 "Voor deelnemers die last-minute afvallers willen vervangen, met een aparte "
 "capaciteitslimiet"
+
+msgid ""
+"For the best experience, we recommend trying the demo on a computer rather "
+"than a phone."
+msgstr ""
+"Voor de beste ervaring raden we je aan de demo op een computer te proberen "
+"in plaats van op een telefoon."
 
 msgid ""
 "If you don't find a user, save the role and then invite them by clicking on "

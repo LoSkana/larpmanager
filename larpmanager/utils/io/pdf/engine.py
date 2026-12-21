@@ -176,7 +176,7 @@ def link_callback(uri: str, rel: str) -> str:  # noqa: ARG001
 
     # Verify the file actually exists on the filesystem
     if not resolved.is_file():
-        # Media stored on S3: use a local copy kept in the media root
+        # Media not on disk: use a local copy of the stored file
         if uri.startswith(m_url):
             cached = cached_local_media(uri.replace(m_url, "", 1))
             return str(cached) if cached else ""

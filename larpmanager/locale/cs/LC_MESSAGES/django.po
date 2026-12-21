@@ -473,6 +473,9 @@ msgstr "Uloženo"
 msgid "Scale"
 msgstr "Škála"
 
+msgid "Share"
+msgstr "Sdílet"
+
 msgid "Sheet"
 msgstr "List"
 
@@ -583,6 +586,9 @@ msgstr "Odpověz"
 msgid "Awards"
 msgstr "Udělení"
 
+msgid "Backup"
+msgstr "Záloha"
+
 msgid "Badge:"
 msgstr "Badge:"
 
@@ -642,6 +648,9 @@ msgstr "Ženský"
 
 msgid "Fields"
 msgstr "Pole"
+
+msgid "Filter"
+msgstr "Filtrovat"
 
 msgid "Footer"
 msgstr "Zápatí"
@@ -1009,6 +1018,9 @@ msgstr "Inverzní"
 
 msgid "Invited"
 msgstr "Pozvaný"
+
+msgid "Log out"
+msgstr "Odhlásit se"
 
 msgid "Lottery"
 msgstr "Loterie"
@@ -1553,6 +1565,10 @@ msgstr "Časové pásmo"
 
 msgid "Transfer"
 msgstr "Přenos"
+
+msgctxt "button"
+msgid "Transfer"
+msgstr "Převést"
 
 msgid "Treasury"
 msgstr "Pokladna"
@@ -2388,6 +2404,9 @@ msgstr "Postavy:"
 msgid "Checked in:"
 msgstr "Odbaveno:"
 
+msgid "Close (Esc)"
+msgstr "Zavřít (Esc)"
+
 msgid "Collections"
 msgstr "Sbírky"
 
@@ -2556,6 +2575,9 @@ msgstr "Zaregistruj se na"
 msgid "Registrants"
 msgstr "Registrovaní uživatelé"
 
+msgid "Reset cache"
+msgstr "Vymazat mezipaměť"
+
 msgid "Responsible"
 msgstr "Odpovědná osoba"
 
@@ -2631,6 +2653,9 @@ msgstr "Kde se nachází"
 msgid "Your Events"
 msgstr "Tvé události"
 
+msgid "Zoom in/out"
+msgstr "Přiblížit/oddálit"
+
 msgid "collections"
 msgstr "sbírky"
 
@@ -2663,6 +2688,9 @@ msgstr "Dostupnost"
 
 msgid "Average rank"
 msgstr "Průměrné pořadí"
+
+msgid "Back to list"
+msgstr "Zpět na seznam"
 
 msgid "Bank address"
 msgstr "Adresa banky"
@@ -2702,6 +2730,9 @@ msgstr "Sdílení dat"
 
 msgid "Debrief Form"
 msgstr "Formulář debriefingu"
+
+msgid "Delete event"
+msgstr "Smazat událost"
 
 msgid "Description:"
 msgstr "Popis:"
@@ -3511,6 +3542,9 @@ msgstr "Zobrazit zkratky"
 
 msgid "Tax code check"
 msgstr "Kontrola daňového kódu"
+
+msgid "Toggle sidebar"
+msgstr "Přepnout postranní panel"
 
 msgid "Token balance:"
 msgstr "Zůstatek žetonů:"
@@ -4342,6 +4376,9 @@ msgstr "Od účastníků"
 msgid "Generating Bundle"
 msgstr "Vytvoření balíčku"
 
+msgid "Get OTP Challenge"
+msgstr "Získat výzvu OTP"
+
 msgid "Give a new answer"
 msgstr "Dej novou odpověď"
 
@@ -4517,6 +4554,9 @@ msgstr "Název otázky"
 msgid "The ticket's name"
 msgstr "Název vstupenky"
 
+msgid "Toggle fullscreen"
+msgstr "Přepnout režim celé obrazovky"
+
 msgid "Total collection:"
 msgstr "Celková sbírka:"
 
@@ -4588,6 +4628,9 @@ msgstr "Vytvořit nový cech"
 
 msgid "Delegated accounts"
 msgstr "Delegované účty"
+
+msgid "Delete association"
+msgstr "Smazat asociaci"
 
 msgid "Disable assignment"
 msgstr "Zakázat přiřazení"
@@ -4664,6 +4707,9 @@ msgstr "Žádost o novou registraci"
 
 msgid "New refund request"
 msgstr "Nová žádost o vrácení peněz"
+
+msgid "Next (arrow right)"
+msgstr "Další (šipka vpravo)"
 
 msgid "Organizational fee"
 msgstr "Organizační poplatek"
@@ -5351,6 +5397,9 @@ msgstr "Vyber hodnotu"
 
 msgid "Pre-registration link"
 msgstr "Odkaz na předběžnou registraci"
+
+msgid "Previous (arrow left)"
+msgstr "Předchozí (šipka vlevo)"
 
 msgid "Read the key concepts"
 msgstr "Přečti si klíčové pojmy"
@@ -13260,6 +13309,13 @@ msgid ""
 msgstr ""
 "Pro účastníky ochotné nahradit ty, kdo se odhlásí na poslední chvíli, se "
 "samostatným limitem kapacity"
+
+msgid ""
+"For the best experience, we recommend trying the demo on a computer rather "
+"than a phone."
+msgstr ""
+"Pro nejlepší zážitek ti doporučujeme vyzkoušet demo na počítači, ne na "
+"telefonu."
 
 msgid ""
 "If you don't find a user, save the role and then invite them by clicking on "

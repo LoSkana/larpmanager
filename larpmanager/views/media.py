@@ -23,12 +23,12 @@ from __future__ import annotations
 
 import mimetypes
 from pathlib import PurePosixPath
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from django.core.files.storage import default_storage
 from django.http import FileResponse, Http404, HttpResponseRedirect
 
-from larpmanager.utils.io.media import S3_CACHE_DIR, local_media_path
+from larpmanager.utils.io.media import S3_CACHE_DIR, is_backup_name, local_media_path
 
 if TYPE_CHECKING:
     from django.http import HttpRequest, HttpResponse
@@ -41,22 +41,70 @@ MEDIA_REDIRECT_MAX_AGE = 300
 SAME_ORIGIN_EXTENSIONS = {".css", ".woff", ".woff2", ".ttf", ".otf", ".eot"}
 SAME_ORIGIN_MAX_AGE = 3600
 
+# Uploaded files the browser may render inline, as the $media_disposition map of the web server;
+# anything else is downloaded (stylesheets and fonts are still loaded by the pages)
+INLINE_EXTENSIONS = {
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".gif",
+    ".webp",
+    ".bmp",
+    ".ico",
+    ".pdf",
+    ".mp3",
+    ".mp4",
+    ".webm",
+    ".ogg",
+    ".wav",
+    ".ttf",
+    ".otf",
+    ".woff",
+    ".woff2",
+}
+
+# Uploaded files must never run scripts on the organization domain
+MEDIA_CSP = "sandbox; default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'"
+
+
+def _is_inline(name: str) -> bool:
+    """Return whether the file may be shown inline by the browser."""
+    return PurePosixPath(name).suffix.lower() in INLINE_EXTENSIONS
+
+
+def _file_response(file: Any, name: str, max_age: int | None = None) -> FileResponse:
+    """Return a streamed media file with the security headers of uploaded files."""
+    content_type, _encoding = mimetypes.guess_type(name)
+    response = FileResponse(
+        file,
+        content_type=content_type or "application/octet-stream",
+        as_attachment=not _is_inline(name),
+        filename=PurePosixPath(name).name,
+    )
+    response["X-Content-Type-Options"] = "nosniff"
+    response["Content-Security-Policy"] = MEDIA_CSP
+    if max_age:
+        response["Cache-Control"] = f"public, max-age={max_age}"
+    return response
+
 
 def media_file(request: HttpRequest, name: str) -> HttpResponse:  # noqa: ARG001
     """Serve a media file: from the local media root if present, else by redirect to S3.
 
     Generated files (PDFs, QR codes, caches) stay in the local media root, uploads live in the
     private bucket and are answered with a redirect to a short-lived presigned URL. Like the
-    local media folder served by the web server, the files are reachable by whoever knows the name.
+    local media folder served by the web server, the files are reachable by whoever knows the name,
+    with the same security headers.
     """
-    if not name or ".." in name.split("/") or name.startswith(S3_CACHE_DIR + "/"):
+    parts = name.split("/")
+    # Parent references, the local cache and the copies of replaced files are never served
+    if not name or ".." in parts or parts[0] == S3_CACHE_DIR or is_backup_name(name):
         msg = "File not found"
         raise Http404(msg)
 
     local_path = local_media_path(name)
     if local_path:
-        content_type, _encoding = mimetypes.guess_type(local_path.name)
-        return FileResponse(local_path.open("rb"), content_type=content_type or "application/octet-stream")
+        return _file_response(local_path.open("rb"), local_path.name)
 
     presigned_url = getattr(default_storage, "presigned_url", None)
     if presigned_url is None:
@@ -67,13 +115,10 @@ def media_file(request: HttpRequest, name: str) -> HttpResponse:  # noqa: ARG001
         if not default_storage.exists(name):
             msg = "File not found"
             raise Http404(msg)
-        content_type, _encoding = mimetypes.guess_type(name)
-        response = FileResponse(
-            default_storage.open(name, "rb"), content_type=content_type or "application/octet-stream"
-        )
-        response["Cache-Control"] = f"public, max-age={SAME_ORIGIN_MAX_AGE}"
-        return response
+        return _file_response(default_storage.open(name, "rb"), name, SAME_ORIGIN_MAX_AGE)
 
-    response = HttpResponseRedirect(presigned_url(name))
+    # Files not shown inline are downloaded also from the bucket
+    parameters = None if _is_inline(name) else {"ResponseContentDisposition": "attachment"}
+    response = HttpResponseRedirect(presigned_url(name, parameters=parameters))
     response["Cache-Control"] = f"private, max-age={MEDIA_REDIRECT_MAX_AGE}"
     return response

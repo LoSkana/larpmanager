@@ -7103,6 +7103,9 @@ msgstr ""
 msgid "Reset"
 msgstr ""
 
+msgid "Contact us"
+msgstr ""
+
 msgid "Role:"
 msgstr ""
 
@@ -7139,6 +7142,9 @@ msgstr ""
 msgid "Profiling"
 msgstr ""
 
+msgid "Log out"
+msgstr ""
+
 msgid "Log In"
 msgstr ""
 
@@ -7158,6 +7164,12 @@ msgid "Privacy Policy"
 msgstr ""
 
 msgid "Legal Notice"
+msgstr ""
+
+msgid "Dashboard"
+msgstr ""
+
+msgid "Toggle sidebar"
 msgstr ""
 
 msgid "Access the event dashboard"
@@ -7312,6 +7324,30 @@ msgid "Change"
 msgstr ""
 
 msgid "View photos and media from the event"
+msgstr ""
+
+msgid "Previous"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "Close (Esc)"
+msgstr ""
+
+msgid "Share"
+msgstr ""
+
+msgid "Toggle fullscreen"
+msgstr ""
+
+msgid "Zoom in/out"
+msgstr ""
+
+msgid "Previous (arrow left)"
+msgstr ""
+
+msgid "Next (arrow right)"
 msgstr ""
 
 msgid "Go to the casting for:"
@@ -8765,9 +8801,6 @@ msgstr ""
 msgid "Tell me more"
 msgstr ""
 
-msgid "Contact us"
-msgstr ""
-
 msgid "Message sent, thanks for writing us!"
 msgstr ""
 
@@ -8977,9 +9010,6 @@ msgstr ""
 msgid "Platform"
 msgstr ""
 
-msgid "Dashboard"
-msgstr ""
-
 msgid ""
 "The management home, showing what needs your attention. Use the top bar to "
 "switch between the organization and each event."
@@ -9027,6 +9057,11 @@ msgid ""
 "you want. This takes a few seconds."
 msgstr ""
 
+msgid ""
+"For the best experience, we recommend trying the demo on a computer rather "
+"than a phone."
+msgstr ""
+
 msgid "Proceed"
 msgstr ""
 
@@ -9068,12 +9103,6 @@ msgid "Choose your organization to see its events and register."
 msgstr ""
 
 msgid "Coming events"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "Next"
 msgstr ""
 
 msgid "Organizations"
@@ -9295,7 +9324,19 @@ msgstr ""
 msgid "Permanently delete %(name)s?"
 msgstr ""
 
+msgid "Delete association"
+msgstr ""
+
+msgid "Delete event"
+msgstr ""
+
+msgid "Back to list"
+msgstr ""
+
 msgid "Show inactive"
+msgstr ""
+
+msgid "Filter"
 msgstr ""
 
 msgid "Confirm this payment?"
@@ -9307,6 +9348,9 @@ msgstr ""
 msgid "Create your first event"
 msgstr ""
 
+msgid "Reset cache"
+msgstr ""
+
 msgid "Feature activated"
 msgstr ""
 
@@ -9314,6 +9358,9 @@ msgid "You have activated the following features. Here are the relevant links:"
 msgstr ""
 
 msgid "All the pages of this section, with a summary of their content"
+msgstr ""
+
+msgid "Backup"
 msgstr ""
 
 msgid "Accept role invitation"
@@ -10590,6 +10637,10 @@ msgstr ""
 msgid "Currencies & Materials"
 msgstr ""
 
+msgid "Transfer"
+msgstr ""
+
+msgctxt "button"
 msgid "Transfer"
 msgstr ""
 
@@ -11938,6 +11989,9 @@ msgid ""
 msgstr ""
 
 msgid "Forgotten your password or username?"
+msgstr ""
+
+msgid "Get OTP Challenge"
 msgstr ""
 
 msgid "You are about to log in as"

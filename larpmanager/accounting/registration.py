@@ -36,6 +36,7 @@ from django.utils import timezone
 
 from larpmanager.accounting.base import (
     get_registration_extras,
+    get_registration_gross_fee,
     get_registration_options_total,
     is_registration_provisional,
     round_to_nearest_cent,
@@ -99,32 +100,14 @@ def get_registration_iscr(registration: Registration) -> int:
     Side effects:
         Sets registration.options_total with the price of the chosen options
     """
-    # Initialize total registration fee
-    total_registration_fee = 0
-
-    # Add base ticket price and additional tickets
-    if registration.ticket:
-        total_registration_fee += registration.ticket.price
-
-        if registration.additionals:
-            total_registration_fee += registration.ticket.price * registration.additionals
-
-    # Add pay-what-you-want amount
-    if registration.pay_what:
-        total_registration_fee += registration.pay_what
-
-    # Add registration choice options (extras, meals, etc.)
     registration.options_total = get_registration_options_total(registration)
-    total_registration_fee += registration.options_total
+    total_registration_fee = get_registration_gross_fee(registration, registration.options_total)
 
     # Apply discounts only for non-gifted registrations
     if not registration.redeem_code:
         discount_items = AccountingItemDiscount.objects.filter(registration_id=registration.id)
         for discount_item in discount_items.select_related("disc"):
             total_registration_fee -= discount_item.disc.value
-
-    # Add any surcharges
-    total_registration_fee += registration.surcharge
 
     # Ensure fee is never negative
     return max(0, total_registration_fee)

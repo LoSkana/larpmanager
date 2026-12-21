@@ -159,7 +159,7 @@ def submit_character(director: Director, teaser: str, text: str) -> None:
     with director.off_camera():
         for field, value in (("id_teaser", teaser), ("id_text", text)):
             fill_tinymce(page, field, value)
-            page.locator(f'a.my_toggle[tog="f_{field}"]').click()
+            page.locator(f"#{field}").evaluate("el => el.classList.add('hide')")
     director.confirm(page.get_by_role("button", name=CONFIRM), settle=1.5)
 
 

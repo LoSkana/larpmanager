@@ -50,8 +50,8 @@
         <button type="submit"
                 class="btn btn-danger"
                 data-confirm="{% blocktrans with name=run.search %}Permanently delete {{ name }}?{% endblocktrans %}">
-            Delete event
+            {% trans "Delete event" %}
         </button>
-        <a href="{% url 'lm_list' %}" class="btn btn-secondary">Cancel</a>
+        <a href="{% url 'lm_list' %}" class="btn btn-secondary">{% trans "Cancel" %}</a>
     </form>
 {% endblock content %}

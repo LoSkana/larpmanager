@@ -29,16 +29,17 @@ import anthropic
 from django.core.cache import cache
 from django.template.loader import render_to_string
 from django.test import RequestFactory, override_settings
+from django.urls import reverse
 
 from larpmanager.cache.config import save_single_config
 from larpmanager.cache.feature import clear_event_features_cache
-from larpmanager.models.access import EventPermission, PermissionModule
+from larpmanager.models.access import AssociationRole, EventPermission, PermissionModule
 from larpmanager.models.association import AssociationPlan
 from larpmanager.models.base import Feature
 from larpmanager.models.event import Event
 from larpmanager.models.larpmanager import LarpManagerChatLog, LarpManagerGuide, LarpManagerTutorial
 from larpmanager.tests.unit.base import BaseTestCase
-from larpmanager.utils.core.base import add_intro_driver
+from larpmanager.utils.core.base import add_intro_driver, mark_intro_driver_seen
 from larpmanager.utils.core.context_processors import cache_association
 from larpmanager.utils.larpmanager.chat import (
     CHAT_FREE_DAILY_LIMIT,
@@ -81,9 +82,34 @@ class TestIntroDriver(BaseTestCase):
         return context
 
     def test_pending_tour_shown_once(self) -> None:
-        """A pending tour is consumed by the dashboard showing it."""
+        """A pending tour is kept until it is reported as shown."""
         save_single_config(self.get_association(), "intro_driver", "first_event")
         self.assertEqual(self._pick()["intro_driver"], "first_event")
+        self.assertEqual(self._pick()["intro_driver"], "first_event")
+
+        # a report about another tour does not consume it
+        mark_intro_driver_seen(self.get_member(), self.get_association().id, "welcome")
+        self.assertEqual(self._pick()["intro_driver"], "first_event")
+
+        mark_intro_driver_seen(self.get_member(), self.get_association().id, "first_event")
+        self.assertNotIn("intro_driver", self._pick())
+
+    def test_seen_view_requires_role(self) -> None:
+        """Only members with a management role can report a tour as shown."""
+        association = self.get_association()
+        member = self.get_member()
+        save_single_config(association, "intro_driver", "welcome")
+        self.client.force_login(member.user)
+        with override_settings(SINGLE_ORGANIZATION=association.slug):
+            response = self.client.post(reverse("intro_driver_seen"), {"tour": "welcome"})
+            self.assertEqual(response.status_code, 403)
+            self.assertEqual(self._pick()["intro_driver"], "welcome")
+
+            role = AssociationRole.objects.create(association=association, number=2, name="Staff")
+            role.members.add(member)
+            cache.clear()
+            response = self.client.post(reverse("intro_driver_seen"), {"tour": "welcome"})
+            self.assertEqual(response.json()["res"], "ok")
         self.assertNotIn("intro_driver", self._pick())
 
     def test_replay_on_request(self) -> None:

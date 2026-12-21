@@ -473,6 +473,9 @@ msgstr "Αποθηκεύτηκε"
 msgid "Scale"
 msgstr "Κλίμακα"
 
+msgid "Share"
+msgstr "Κοινοποίηση"
+
 msgid "Sheet"
 msgstr "Φύλλο"
 
@@ -583,6 +586,9 @@ msgstr "Απάντηση"
 msgid "Awards"
 msgstr "Απονομές XP"
 
+msgid "Backup"
+msgstr "Αντίγραφο ασφαλείας"
+
 msgid "Badge:"
 msgstr "Badge:"
 
@@ -642,6 +648,9 @@ msgstr "Γυναίκα"
 
 msgid "Fields"
 msgstr "Πεδία"
+
+msgid "Filter"
+msgstr "Φίλτρο"
 
 msgid "Footer"
 msgstr "Υποσέλιδο"
@@ -1009,6 +1018,9 @@ msgstr "Αντίστροφο"
 
 msgid "Invited"
 msgstr "Προσκλήθηκε"
+
+msgid "Log out"
+msgstr "Αποσύνδεση"
 
 msgid "Lottery"
 msgstr "Κλήρωση"
@@ -1551,6 +1563,10 @@ msgstr "Πρότυπο"
 msgid "Timezone"
 msgstr "Ζώνη ώρας"
 
+msgid "Transfer"
+msgstr "Μεταφορά"
+
+msgctxt "button"
 msgid "Transfer"
 msgstr "Μεταφορά"
 
@@ -2388,6 +2404,9 @@ msgstr "Χαρακτήρες:"
 msgid "Checked in:"
 msgstr "Check-in effettuato:"
 
+msgid "Close (Esc)"
+msgstr "Κλείσιμο (Esc)"
+
 msgid "Collections"
 msgstr "Έρανοι"
 
@@ -2556,6 +2575,9 @@ msgstr "Εγγραφή στο"
 msgid "Registrants"
 msgstr "Εγγεγραμμένοι"
 
+msgid "Reset cache"
+msgstr "Επαναφορά κρυφής μνήμης"
+
 msgid "Responsible"
 msgstr "Υπεύθυνος"
 
@@ -2631,6 +2653,9 @@ msgstr "Πού βρίσκεται"
 msgid "Your Events"
 msgstr "Τα Events σου"
 
+msgid "Zoom in/out"
+msgstr "Μεγέθυνση/σμίκρυνση"
+
 msgid "collections"
 msgstr "έρανοι"
 
@@ -2663,6 +2688,9 @@ msgstr "Διαθεσιμότητα"
 
 msgid "Average rank"
 msgstr "Μέση κατάταξη"
+
+msgid "Back to list"
+msgstr "Επιστροφή στη λίστα"
 
 msgid "Bank address"
 msgstr "Διεύθυνση τράπεζας"
@@ -2702,6 +2730,9 @@ msgstr "Κοινοποίηση δεδομένων"
 
 msgid "Debrief Form"
 msgstr "Φόρμα απολογισμού"
+
+msgid "Delete event"
+msgstr "Διαγραφή εκδήλωσης"
 
 msgid "Description:"
 msgstr "Περιγραφή:"
@@ -3511,6 +3542,9 @@ msgstr "Εμφάνιση συντομεύσεων"
 
 msgid "Tax code check"
 msgstr "Έλεγχος φορολογικού κωδικού"
+
+msgid "Toggle sidebar"
+msgstr "Εναλλαγή πλευρικής μπάρας"
 
 msgid "Token balance:"
 msgstr "Υπόλοιπο Token:"
@@ -4342,6 +4376,9 @@ msgstr "Από συμμετέχοντες"
 msgid "Generating Bundle"
 msgstr "Δημιουργία πακέτου"
 
+msgid "Get OTP Challenge"
+msgstr "Λήψη κωδικού OTP"
+
 msgid "Give a new answer"
 msgstr "Δώσε νέα απάντηση"
 
@@ -4517,6 +4554,9 @@ msgstr "Το όνομα της ερώτησης"
 msgid "The ticket's name"
 msgstr "Το όνομα του εισιτηρίου"
 
+msgid "Toggle fullscreen"
+msgstr "Εναλλαγή πλήρους οθόνης"
+
 msgid "Total collection:"
 msgstr "Συνολική συλλογή:"
 
@@ -4588,6 +4628,9 @@ msgstr "Δημιούργησε νέα συντεχνία"
 
 msgid "Delegated accounts"
 msgstr "Εκχωρημένοι λογαριασμοί"
+
+msgid "Delete association"
+msgstr "Διαγραφή οργάνωσης"
 
 msgid "Disable assignment"
 msgstr "Απενεργοποίηση ανάθεσης"
@@ -4664,6 +4707,9 @@ msgstr "Αίτημα νέας εγγραφής"
 
 msgid "New refund request"
 msgstr "Νέο αίτημα επιστροφής εξόδων"
+
+msgid "Next (arrow right)"
+msgstr "Επόμενο (δεξί βέλος)"
 
 msgid "Organizational fee"
 msgstr "Οργανωτική χρέωση"
@@ -5351,6 +5397,9 @@ msgstr "Επίλεξε μια τιμή"
 
 msgid "Pre-registration link"
 msgstr "Σύνδεσμος προεγγραφής"
+
+msgid "Previous (arrow left)"
+msgstr "Προηγούμενο (αριστερό βέλος)"
 
 msgid "Read the key concepts"
 msgstr "Διάβασε τις βασικές έννοιες"
@@ -13844,6 +13893,13 @@ msgid ""
 msgstr ""
 "Για συμμετέχοντες πρόθυμους να αντικαταστήσουν όσους αποχωρούν την τελευταία"
 " στιγμή, με ξεχωριστό όριο χωρητικότητας"
+
+msgid ""
+"For the best experience, we recommend trying the demo on a computer rather "
+"than a phone."
+msgstr ""
+"Για την καλύτερη εμπειρία, σου προτείνουμε να δοκιμάσεις το demo από "
+"υπολογιστή και όχι από κινητό."
 
 msgid ""
 "If you don't find a user, save the role and then invite them by clicking on "
