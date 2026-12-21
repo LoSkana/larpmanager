@@ -9027,6 +9027,11 @@ msgid ""
 "you want. This takes a few seconds."
 msgstr ""
 
+msgid ""
+"For the best experience, we recommend trying the demo on a computer rather "
+"than a phone."
+msgstr ""
+
 msgid "Proceed"
 msgstr ""
 

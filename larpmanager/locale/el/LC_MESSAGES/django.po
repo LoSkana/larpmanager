@@ -13846,6 +13846,13 @@ msgstr ""
 " στιγμή, με ξεχωριστό όριο χωρητικότητας"
 
 msgid ""
+"For the best experience, we recommend trying the demo on a computer rather "
+"than a phone."
+msgstr ""
+"Για την καλύτερη εμπειρία, σου προτείνουμε να δοκιμάσεις το demo από "
+"υπολογιστή και όχι από κινητό."
+
+msgid ""
 "If you don't find a user, save the role and then invite them by clicking on "
 "this symbol:"
 msgstr ""

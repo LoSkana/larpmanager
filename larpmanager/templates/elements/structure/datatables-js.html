@@ -1,6 +1,12 @@
-{% load static %}
-<script src="{% static 'node_modules/pdfmake/build/pdfmake.min.js' %}"></script>
-<script src="{% static 'node_modules/pdfmake/build/vfs_fonts.js' %}"></script>
+{% load i18n static %}
+<script nonce="{{ csp_nonce }}">
+    // Loaded in this order by the PDF export button, on its first use
+    window.pdfmake_scripts = [
+        "{% static 'node_modules/pdfmake/build/pdfmake.min.js' %}",
+        "{% static 'node_modules/pdfmake/build/vfs_fonts.js' %}",
+    ];
+    window.pdfmake_error = '{% filter escapejs %}{% trans "An error occurred" %}{% endfilter %}';
+</script>
 <script src="{% static 'node_modules/jszip/dist/jszip.min.js' %}"></script>
 <script src="{% static 'node_modules/datatables.net/js/dataTables.min.js' %}"></script>
 <script src="{% static 'node_modules/datatables.net-dt/js/dataTables.dataTables.min.js' %}"></script>

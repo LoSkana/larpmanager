@@ -40,7 +40,7 @@ from larpmanager.cache.links import cache_event_links
 from larpmanager.cache.run import get_cache_config_run, get_cache_run
 from larpmanager.models.association import Association, AssociationConfig
 from larpmanager.models.event import Run
-from larpmanager.models.member import get_user_membership
+from larpmanager.models.member import Member, get_user_membership
 from larpmanager.utils.auth.permission import (
     get_index_association_permissions,
     get_index_event_permissions,
@@ -164,9 +164,9 @@ def _check_main_site_access(request: HttpRequest, context: dict, *, check_main_s
 
 
 def add_intro_driver(request: HttpRequest, context: dict) -> None:
-    """Pick the dashboard tour: the pending association one, consumed once, or a replay on request.
+    """Pick the dashboard tour: the pending association one, or a replay on request.
 
-    Called only by the dashboards, the pages rendering the tour, so that no other page can consume it.
+    The pending tour is kept until the browser reports having shown it, see `mark_intro_driver_seen`.
     Pending tours are skipped under pytest, where they would overlay the pages driven by the browser tests.
     """
     if not context["member"] or not context["association_id"]:
@@ -175,27 +175,30 @@ def add_intro_driver(request: HttpRequest, context: dict) -> None:
     intro_value = pending_allowed and get_association_config(context["association_id"], "intro_driver")
     if intro_value:
         context["intro_driver"] = intro_value
-        AssociationConfig.objects.filter(association_id=context["association_id"], name="intro_driver").delete()
     elif request.GET.get("tour"):
         context["intro_driver"] = "overview"
 
 
 def add_first_role_driver(context: dict) -> None:
-    """Show the management tour on the member's first dashboard visit, once per association.
+    """Show the management tour on the dashboard to members not yet introduced to the association.
 
-    A pending association tour takes precedence and counts as the member's introduction.
+    Any other tour takes precedence, and counts as the member's introduction once shown.
     Skipped under pytest, where the tour would overlay the pages driven by the browser tests.
     """
-    if os.getenv("PYTEST_CURRENT_TEST"):
+    if os.getenv("PYTEST_CURRENT_TEST") or context.get("intro_driver"):
         return
 
-    member = context["member"]
     config_name = f"{FIRST_ROLE_DRIVER_CONFIG_PREFIX}{context['association_id']}"
-    if not context.get("role_names") or member.get_config(config_name):
+    if not context.get("role_names") or context["member"].get_config(config_name):
         return
-    if not context.get("intro_driver"):
-        context["intro_driver"] = "first_role"
-    save_single_config(member, config_name, value=True)
+    context["intro_driver"] = "first_role"
+
+
+def mark_intro_driver_seen(member: Member, association_id: int, tour: str) -> None:
+    """Record that a tour was shown: the member is introduced, and the tour is no longer pending."""
+    # Match the value, so that a different tour set in the meantime stays pending
+    AssociationConfig.objects.filter(association_id=association_id, name="intro_driver", value=tour).delete()
+    save_single_config(member, f"{FIRST_ROLE_DRIVER_CONFIG_PREFIX}{association_id}", value=True)
 
 
 def get_context_member(request: HttpRequest, context: dict) -> None:

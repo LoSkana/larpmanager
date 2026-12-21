@@ -18,7 +18,7 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 
-"""Unit tests for forwarding contact submissions rejected by the form checks."""
+"""Unit tests for contact submissions rejected by the form checks."""
 
 from unittest.mock import MagicMock, patch
 
@@ -26,14 +26,14 @@ from django.test import RequestFactory, override_settings
 
 from larpmanager.forms.larpmanager import LarpManagerContact
 from larpmanager.tests.unit.base import BaseTestCase
-from larpmanager.views.larpmanager import _forward_rejected_contact
+from larpmanager.views.larpmanager import _log_rejected_contact
 
 ADMINS = [("Admin", "admin@example.com")]
 
 
 @override_settings(ADMINS=ADMINS)
 class TestContactRejected(BaseTestCase):
-    """Rejected contact submissions are logged and still sent to the administrators."""
+    """Rejected contact submissions are logged, without sending them to the administrators."""
 
     def _rejected_form(self, data: dict) -> tuple:
         """Return the request and the validated (invalid) contact form for the given data."""
@@ -43,24 +43,21 @@ class TestContactRejected(BaseTestCase):
         return request, form
 
     @patch("larpmanager.views.larpmanager.my_send_mail")
-    def test_rejected_submission_is_forwarded(self, mock_send: MagicMock) -> None:
-        """Wrong verification answer still forwards the message, flagged and escaped."""
+    def test_rejected_submission_is_only_logged(self, mock_send: MagicMock) -> None:
+        """Wrong verification answer logs sender, errors and message, and sends no mail."""
         request, form = self._rejected_form(
-            {"email": "player@example.com", "content": "Hello <b>team</b>", "verification": "wrong"}
+            {"email": "player@example.com", "content": "Hello team", "verification": "wrong"}
         )
-        with self.assertLogs("larpmanager.views.larpmanager", level="WARNING"):
-            _forward_rejected_contact(request, form)
+        with self.assertLogs("larpmanager.views.larpmanager", level="WARNING") as logs:
+            _log_rejected_contact(request, form)
 
-        mock_send.assert_called_once()
-        subject, body, recipient = mock_send.call_args.args
-        assert subject == "LarpManager contact (rejected) - player@example.com"
-        assert recipient == "admin@example.com"
-        assert "verification" in body
-        assert "Hello &lt;b&gt;team&lt;/b&gt;" in body
+        mock_send.assert_not_called()
+        assert "player@example.com" in logs.output[0]
+        assert "verification" in logs.output[0]
+        assert "Hello team" in logs.output[0]
 
-    @patch("larpmanager.views.larpmanager.my_send_mail")
-    def test_empty_content_is_not_forwarded(self, mock_send: MagicMock) -> None:
+    def test_empty_content_is_not_logged(self) -> None:
         """Submissions without content are dropped."""
         request, form = self._rejected_form({"email": "player@example.com", "content": "  ", "verification": "larp"})
-        _forward_rejected_contact(request, form)
-        mock_send.assert_not_called()
+        with self.assertNoLogs("larpmanager.views.larpmanager", level="WARNING"):
+            _log_rejected_contact(request, form)

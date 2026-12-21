@@ -1335,6 +1335,50 @@ function show_sidebar_active() {
 
 }
 
+// Load the PDF library and then its fonts, once; a failed load can be retried.
+let pdfmakePromise = null;
+function load_pdfmake() {
+    if (!pdfmakePromise) {
+        pdfmakePromise = window.pdfmake_scripts.reduce(function(previous, src) {
+            return previous.then(function() {
+                return new Promise(function(resolve, reject) {
+                    const script = document.createElement('script');
+                    script.src = src;
+                    script.onload = resolve;
+                    script.onerror = reject;
+                    document.head.appendChild(script);
+                });
+            });
+        }, Promise.resolve()).catch(function(error) {
+            pdfmakePromise = null;
+            throw error;
+        });
+    }
+    return pdfmakePromise;
+}
+
+// DataTables PDF export button, loading its heavy library only when clicked.
+const dt_pdf_button = {
+    extend: 'pdfHtml5',
+    available: function() { return true; },
+    action: function(e, dt, button, config, cb) {
+        const api_button = this;
+        load_pdfmake().then(function() {
+            DataTable.ext.buttons.pdfHtml5.action.call(api_button, e, dt, button, config, cb);
+        }).catch(function() {
+            cb();
+            $.toast({
+                text: window.pdfmake_error,
+                showHideTransition: 'slide',
+                icon: 'error',
+                position: 'top-center',
+                textAlign: 'center',
+                hideAfter: false
+            });
+        });
+    }
+};
+
 // Initialize client-side (go_datatable) and server-side (pagin_datatable) DataTables,
 // applying sort/visibility config, row reorder, tooltips, and saved state.
 function data_tables() {
@@ -1348,7 +1392,7 @@ function data_tables() {
     // when the page already offers an explicit CSV export button (see elements/table/header.html),
     // drop the redundant 'csv' DataTables export button to avoid duplicate export options
     var has_explicit_export = document.querySelector('.orga-buttons a[href*="/export/"]') !== null;
-    var dt_export_buttons = has_explicit_export ? ['copy', 'excel', 'pdf', 'print'] : ['copy', 'csv', 'excel', 'pdf', 'print'];
+    var dt_export_buttons = has_explicit_export ? ['copy', 'excel', dt_pdf_button, 'print'] : ['copy', 'csv', 'excel', dt_pdf_button, 'print'];
 
     $('table.go_datatable').each(function() {
         const $table = $(this);

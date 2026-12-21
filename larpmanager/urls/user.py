@@ -446,6 +446,7 @@ urlpatterns = [
     ),
     path("sidebar_pin/", views_base.sidebar_pin, name="sidebar_pin"),
     path("sidebar_module/", views_base.sidebar_module, name="sidebar_module"),
+    path("intro_driver_seen/", views_base.intro_driver_seen, name="intro_driver_seen"),
     path("upload_media/", views_base.upload_media, name="upload_media"),
     path(
         "watch/<str:token>/",

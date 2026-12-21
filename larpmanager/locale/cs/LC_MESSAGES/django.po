@@ -13262,6 +13262,13 @@ msgstr ""
 "samostatným limitem kapacity"
 
 msgid ""
+"For the best experience, we recommend trying the demo on a computer rather "
+"than a phone."
+msgstr ""
+"Pro nejlepší zážitek ti doporučujeme vyzkoušet demo na počítači, ne na "
+"telefonu."
+
+msgid ""
 "If you don't find a user, save the role and then invite them by clicking on "
 "this symbol:"
 msgstr ""

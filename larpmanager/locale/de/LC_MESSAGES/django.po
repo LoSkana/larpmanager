@@ -13859,6 +13859,13 @@ msgstr ""
 "eigenem Kapazitätslimit"
 
 msgid ""
+"For the best experience, we recommend trying the demo on a computer rather "
+"than a phone."
+msgstr ""
+"Für das beste Erlebnis empfehlen wir dir, die Demo am Computer statt am "
+"Handy auszuprobieren."
+
+msgid ""
 "If you don't find a user, save the role and then invite them by clicking on "
 "this symbol:"
 msgstr ""

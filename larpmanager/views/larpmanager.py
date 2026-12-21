@@ -53,7 +53,7 @@ from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
-from django.utils.html import escape, strip_tags
+from django.utils.html import strip_tags
 from django.utils.text import Truncator
 from django.utils.translation import gettext_lazy as _, override
 from django.views.decorators.cache import cache_page
@@ -228,7 +228,7 @@ def contact(request: HttpRequest) -> Any:
                 my_send_mail(subj, body, email)
                 done = True
         else:
-            _forward_rejected_contact(request, form)
+            _log_rejected_contact(request, form)
     else:
         form = LarpManagerContact(request=request)
 
@@ -239,8 +239,8 @@ def contact(request: HttpRequest) -> Any:
     return render(request, "larpmanager/landing/contact.html", context)
 
 
-def _forward_rejected_contact(request: HttpRequest, form: LarpManagerContact) -> None:
-    """Log a contact submission rejected by the form checks and forward it to the administrators."""
+def _log_rejected_contact(request: HttpRequest, form: LarpManagerContact) -> None:
+    """Log a contact submission rejected by the form checks."""
     sender = " ".join(str(request.POST.get("email", "")).split())[:200]
     content = str(request.POST.get("content", ""))[:3000]
     if not content.strip():
@@ -248,11 +248,6 @@ def _forward_rejected_contact(request: HttpRequest, form: LarpManagerContact) ->
 
     errors = {field: [str(error) for error in field_errors] for field, field_errors in form.errors.items()}
     logger.warning("Contact submission rejected from %s (%s): %s", sender, errors, content)
-
-    errors_html = "".join(f"<li>{escape(field)}: {escape(' '.join(msgs))}</li>" for field, msgs in errors.items())
-    body = f"<p>Rejected by form checks:</p><ul>{errors_html}</ul><hr />{escape(content)}"
-    for _name, email in conf_settings.ADMINS:
-        my_send_mail("LarpManager contact (rejected) - " + sender, body, email)
 
 
 def go_redirect(
