@@ -255,6 +255,9 @@ msgstr "Passo"
 msgid "Tags"
 msgstr "Etichette"
 
+msgid "Team"
+msgstr "Team"
+
 msgid "Text"
 msgstr "Testo"
 
@@ -804,6 +807,9 @@ msgstr "Seleziona"
 
 msgid "Seller"
 msgstr "Venditore"
+
+msgid "Server"
+msgstr "Server"
 
 msgid "Simple"
 msgstr "Semplice"
@@ -2098,6 +2104,9 @@ msgstr "Gestione"
 msgid "Matchmaker"
 msgstr "Matchmaker"
 
+msgid "Mattermost"
+msgstr "Mattermost"
+
 msgid "Media file"
 msgstr "File multimediale"
 
@@ -2673,6 +2682,9 @@ msgstr "Albero delle abilità"
 
 msgid "Ability type"
 msgstr "Tipo abilità"
+
+msgid "Access token"
+msgstr "Token di accesso"
 
 msgid "Activity Log"
 msgstr "Log di attività"
@@ -4918,6 +4930,9 @@ msgstr "Storico preferenze"
 
 msgid "How it is organized"
 msgstr "Come è organizzato"
+
+msgid "Mattermost channels"
+msgstr "Canali Mattermost"
 
 msgid "Maximum preferences"
 msgstr "Massimo preferenze"
@@ -7608,6 +7623,9 @@ msgstr "Seleziona l'evento di questa nuova sessione"
 
 msgid "Thank you for joining our community!"
 msgstr "Grazie per esserti unito alla nostra community!"
+
+msgid "The address must start with https://"
+msgstr "L'indirizzo deve iniziare con https://"
 
 msgid "They need to complete it immediately"
 msgstr "Devono completarlo immediatamente"
@@ -11180,6 +11198,9 @@ msgid "Your user does not have the required permissions to access this page."
 msgstr ""
 "Il tuo utente non dispone dei permessi necessari per accedere a questa "
 "pagina."
+
+msgid "Address of the Mattermost server, for example https://chat.example.org"
+msgstr "Indirizzo del server Mattermost, ad esempio https://chat.example.org"
 
 msgid "Assign the selected characters to participants? This cannot be undone."
 msgstr ""
@@ -16326,6 +16347,13 @@ msgstr ""
 "Gestisci i gruppi di abilità di cui un personaggio può ottenere solo un "
 "numero massimo; lo staff può sempre assegnare qualsiasi abilità"
 
+msgid ""
+"Now you can configure the Mattermost server and access token, then the team "
+"in each event and the channels in each ticket"
+msgstr ""
+"Ora puoi configurare il server Mattermost e il token di accesso, poi il team"
+" in ogni evento e i canali in ogni biglietto"
+
 #, python-format
 msgid ""
 "Thank you for your donation of %(amount)d%(currency)s! We really appreciate "
@@ -16348,6 +16376,13 @@ msgstr ""
 "Consente di specificare un insieme di utenti che ricevono le e-mail di "
 "conferma del pagamento per tutti gli eventi, invece che per gli "
 "organizzatori di ciascun evento"
+
+msgid ""
+"Names of the channels (as in their address) of the event team that "
+"participants with this ticket join, separated by commas"
+msgstr ""
+"Nomi dei canali (come nel loro indirizzo) del team dell'evento a cui si "
+"uniscono i partecipanti con questo biglietto, separati da virgole"
 
 msgid ""
 "The management home, showing what needs your attention. Use the top bar to "
@@ -16860,6 +16895,14 @@ msgid ""
 msgstr ""
 "Un'organizzazione ospita i tuoi eventi e ogni evento può avere una o più "
 "sessioni. I partecipanti si iscrivono a una sessione scegliendo un "
+"biglietto."
+
+msgid ""
+"Name of the Mattermost team (as in its address) that participants with a "
+"confirmed registration join. The channels are set in each ticket."
+msgstr ""
+"Nome del team Mattermost (come nel suo indirizzo) a cui si uniscono i "
+"partecipanti con iscrizione confermata. I canali si impostano in ogni "
 "biglietto."
 
 msgid ""
@@ -17458,6 +17501,15 @@ msgstr ""
 "successiva se le aggiungi in un secondo momento."
 
 msgid ""
+"Personal access token of a Mattermost account allowed to add users to teams "
+"and channels and to invite by email. It is stored encrypted; leave empty to "
+"keep the current one."
+msgstr ""
+"Token di accesso personale di un account Mattermost autorizzato ad "
+"aggiungere utenti a team e canali e a invitarli via email. Viene salvato "
+"cifrato; lascia vuoto per mantenere quello attuale."
+
+msgid ""
 "By accepting this invitation, your profile data (name, email, and other "
 "information you have provided) will be shared with this organization through"
 " the LarpManager platform."
@@ -17511,6 +17563,15 @@ msgstr ""
 "Scegli un file con estensione csv. La prima colonna contiene gli importi, la"
 " seconda le ricevute. Recupera questi dati dalla banca o da un ente "
 "equivalente per verificare le voci contrassegnate."
+
+msgid ""
+"Participants with a confirmed registration automatically join the Mattermost"
+" team of the event and the channels of their ticket, or are invited by email"
+" if they have no account yet"
+msgstr ""
+"I partecipanti con iscrizione confermata entrano automaticamente nel team "
+"Mattermost dell'evento e nei canali del loro biglietto, o vengono invitati "
+"via email se non hanno ancora un account"
 
 msgid ""
 "Fill in this field if you follow a personal diet for reasons of choice(e.g. "

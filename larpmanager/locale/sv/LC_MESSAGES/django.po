@@ -255,6 +255,9 @@ msgstr "Steg"
 msgid "Tags"
 msgstr "Etiketter"
 
+msgid "Team"
+msgstr "Team"
+
 msgid "Text"
 msgstr "Text"
 
@@ -804,6 +807,9 @@ msgstr "Välj"
 
 msgid "Seller"
 msgstr "Säljare"
+
+msgid "Server"
+msgstr "Server"
 
 msgid "Simple"
 msgstr "Enkelt"
@@ -2098,6 +2104,9 @@ msgstr "Hantering"
 msgid "Matchmaker"
 msgstr "Matchmaker"
 
+msgid "Mattermost"
+msgstr "Mattermost"
+
 msgid "Media file"
 msgstr "Mediefil"
 
@@ -2673,6 +2682,9 @@ msgstr "Förmågeträd"
 
 msgid "Ability type"
 msgstr "Typ av färdighet"
+
+msgid "Access token"
+msgstr "Åtkomsttoken"
 
 msgid "Activity Log"
 msgstr "Aktivitetslogg"
@@ -4918,6 +4930,9 @@ msgstr "Preferenshistorik"
 
 msgid "How it is organized"
 msgstr "Så är det organiserat"
+
+msgid "Mattermost channels"
+msgstr "Mattermost-kanaler"
 
 msgid "Maximum preferences"
 msgstr "Maximala preferenser"
@@ -7608,6 +7623,9 @@ msgstr "Välj evenemang för denna nya session"
 
 msgid "Thank you for joining our community!"
 msgstr "Tack för att du har anslutit dig till vår gemenskap!"
+
+msgid "The address must start with https://"
+msgstr "Adressen måste börja med https://"
 
 msgid "They need to complete it immediately"
 msgstr "De måste slutföra det omedelbart"
@@ -11016,6 +11034,9 @@ msgid "Your user does not have the required permissions to access this page."
 msgstr ""
 "Din användare har inte de behörigheter som krävs för att komma åt den här "
 "sidan."
+
+msgid "Address of the Mattermost server, for example https://chat.example.org"
+msgstr "Adress till Mattermost-servern, till exempel https://chat.example.org"
 
 msgid "Assign the selected characters to participants? This cannot be undone."
 msgstr ""
@@ -16042,6 +16063,13 @@ msgstr ""
 "Hantera grupperna av förmågor där en karaktär bara kan få ett maximalt "
 "antal; personalen kan alltid tilldela vilken förmåga som helst"
 
+msgid ""
+"Now you can configure the Mattermost server and access token, then the team "
+"in each event and the channels in each ticket"
+msgstr ""
+"Nu kan du konfigurera Mattermost-servern och åtkomsttoken, och sedan teamet "
+"i varje evenemang och kanalerna i varje biljett"
+
 #, python-format
 msgid ""
 "Thank you for your donation of %(amount)d%(currency)s! We really appreciate "
@@ -16065,6 +16093,13 @@ msgstr ""
 "Låter dig ange en uppsättning användare som får e-postmeddelanden om "
 "betalningsbekräftelse för alla evenemang, i stället för varje evenemangs "
 "arrangörer"
+
+msgid ""
+"Names of the channels (as in their address) of the event team that "
+"participants with this ticket join, separated by commas"
+msgstr ""
+"Namn på de kanaler (som i deras adress) i evenemangets team som deltagare "
+"med den här biljetten går med i, separerade med kommatecken"
 
 msgid ""
 "The management home, showing what needs your attention. Use the top bar to "
@@ -16562,6 +16597,13 @@ msgstr ""
 "En organisation står värd för dina evenemang, och varje evenemang kan ha en "
 "eller flera sessioner. Deltagare anmäler sig till en session genom att välja"
 " en biljett."
+
+msgid ""
+"Name of the Mattermost team (as in its address) that participants with a "
+"confirmed registration join. The channels are set in each ticket."
+msgstr ""
+"Namn på det Mattermost-team (som i dess adress) som deltagare med bekräftad "
+"anmälan går med i. Kanalerna anges i varje biljett."
 
 msgid ""
 "We confirm that your votes are correctly registered in the system! Thank you"
@@ -17139,6 +17181,15 @@ msgstr ""
 "du lägger till dem senare."
 
 msgid ""
+"Personal access token of a Mattermost account allowed to add users to teams "
+"and channels and to invite by email. It is stored encrypted; leave empty to "
+"keep the current one."
+msgstr ""
+"Personlig åtkomsttoken för ett Mattermost-konto som får lägga till användare"
+" i team och kanaler och bjuda in via e-post. Den lagras krypterad; lämna "
+"tomt för att behålla den nuvarande."
+
+msgid ""
 "By accepting this invitation, your profile data (name, email, and other "
 "information you have provided) will be shared with this organization through"
 " the LarpManager platform."
@@ -17192,6 +17243,15 @@ msgstr ""
 "Välj en fil med filändelsen csv. Den första kolumnen innehåller beloppen, "
 "den andra kvittona. Hämta dessa uppgifter från banken eller motsvarande "
 "instans för att kontrollera de markerade posterna."
+
+msgid ""
+"Participants with a confirmed registration automatically join the Mattermost"
+" team of the event and the channels of their ticket, or are invited by email"
+" if they have no account yet"
+msgstr ""
+"Deltagare med bekräftad anmälan går automatiskt med i evenemangets "
+"Mattermost-team och i kanalerna för sin biljett, eller bjuds in via e-post "
+"om de inte har något konto än"
 
 msgid ""
 "Fill in this field if you follow a personal diet for reasons of choice(e.g. "

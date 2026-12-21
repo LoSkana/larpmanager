@@ -859,6 +859,21 @@ msgstr ""
 msgid "Signing algorithm for the JWT token (default: HS256)."
 msgstr ""
 
+msgid "Server"
+msgstr ""
+
+msgid "Address of the Mattermost server, for example https://chat.example.org"
+msgstr ""
+
+msgid "Access token"
+msgstr ""
+
+msgid ""
+"Personal access token of a Mattermost account allowed to add users to teams "
+"and channels and to invite by email. It is stored encrypted; leave empty to "
+"keep the current one."
+msgstr ""
+
 msgid "Receipts"
 msgstr ""
 
@@ -1313,6 +1328,14 @@ msgstr ""
 msgid ""
 "If enabled, does not send a notification to the participant when a character "
 "is assigned."
+msgstr ""
+
+msgid "Team"
+msgstr ""
+
+msgid ""
+"Name of the Mattermost team (as in its address) that participants with a "
+"confirmed registration join. The channels are set in each ticket."
 msgstr ""
 
 msgid "Ensemble"
@@ -2924,6 +2947,14 @@ msgid "User already has a registration for this event!"
 msgstr ""
 
 msgid "Configure ticket types, pricing, and tiers for participants."
+msgstr ""
+
+msgid "Mattermost channels"
+msgstr ""
+
+msgid ""
+"Names of the channels (as in their address) of the event team that "
+"participants with this ticket join, separated by commas"
 msgstr ""
 
 msgid "Regular participant ticket"
@@ -12756,6 +12787,20 @@ msgid ""
 "settings"
 msgstr ""
 
+msgid "Mattermost"
+msgstr ""
+
+msgid ""
+"Participants with a confirmed registration automatically join the Mattermost "
+"team of the event and the channels of their ticket, or are invited by email "
+"if they have no account yet"
+msgstr ""
+
+msgid ""
+"Now you can configure the Mattermost server and access token, then the team "
+"in each event and the channels in each ticket"
+msgstr ""
+
 msgid "Track event milestones"
 msgstr ""
 
@@ -14516,6 +14561,9 @@ msgid ""
 msgstr ""
 
 msgid "Order the factions from your most (top) to least (bottom) preferred"
+msgstr ""
+
+msgid "The address must start with https://"
 msgstr ""
 
 msgid "No changes recorded"

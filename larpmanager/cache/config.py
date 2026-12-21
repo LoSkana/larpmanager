@@ -35,7 +35,9 @@ if TYPE_CHECKING:
     from larpmanager.models.base import BaseModel
 
 # Configs that must always read from the child event, never from the campaign parent (matched as prefixes)
-EVENT_CONFIGS_OWN_CHILD: frozenset[str] = frozenset({"payment_custom_reason", "theme", "pub_", "signup_requests_owner"})
+EVENT_CONFIGS_OWN_CHILD: frozenset[str] = frozenset(
+    {"payment_custom_reason", "theme", "pub_", "signup_requests_owner", "mattermost_"}
+)
 
 
 def is_event_config_own_child(config_name: str) -> bool:
@@ -176,6 +178,7 @@ CONFIG_DEFAULT_PREFIXES: list[tuple[str, Any]] = [
     ("show_", "[]"),
     ("open_", "[]"),
     ("added_", "{}"),
+    ("mattermost_", ""),
 ]
 CONFIG_DEFAULT_SUFFIXES: list[tuple[str, Any]] = []
 

@@ -71,6 +71,7 @@ from larpmanager.utils.core.copy_class import copy_class, match_map, remap_fk, r
 from larpmanager.utils.edit.backend import save_log
 from larpmanager.utils.io.media import skin_css_storage
 from larpmanager.utils.registrations.shared_requests import get_copied_config_ids
+from larpmanager.utils.services.mattermost import copy_ticket_channels
 
 if TYPE_CHECKING:
     from django.http import HttpRequest, HttpResponseRedirect
@@ -386,6 +387,7 @@ def copy_registration(
     ticket_map = {}
     if "ticket" in targets:
         ticket_map = copy_class(target_event_id, source_event_id, RegistrationTicket, source_ids=picks.get("ticket"))
+        copy_ticket_channels(target_event_id, source_event_id, ticket_map)
 
     # Copy registration questions and their options, for each selected form type
     applicables = {

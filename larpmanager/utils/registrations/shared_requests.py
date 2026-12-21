@@ -141,9 +141,16 @@ def get_owner_candidates(event: Event, *, context: dict | None = None) -> list[E
 
 
 def get_copied_config_ids(event_id: int) -> list[int]:
-    """Return the configs of the event to copy to another one: all but the event its signup requests go to."""
+    """Return the configs of the event to copy to another one.
+
+    Left out are the event its signup requests go to, and its Mattermost team and ticket channels:
+    participants of the copy must not join the team of the source event.
+    """
     return list(
-        EventConfig.objects.filter(event_id=event_id).exclude(name="signup_requests_owner").values_list("pk", flat=True)
+        EventConfig.objects.filter(event_id=event_id)
+        .exclude(name="signup_requests_owner")
+        .exclude(name__startswith="mattermost_")
+        .values_list("pk", flat=True)
     )
 
 

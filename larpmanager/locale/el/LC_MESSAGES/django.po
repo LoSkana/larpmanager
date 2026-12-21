@@ -255,6 +255,9 @@ msgstr "Βήμα"
 msgid "Tags"
 msgstr "Ετικέτες"
 
+msgid "Team"
+msgstr "Ομάδα"
+
 msgid "Text"
 msgstr "Κείμενο"
 
@@ -804,6 +807,9 @@ msgstr "Επίλεξε"
 
 msgid "Seller"
 msgstr "Πωλητής"
+
+msgid "Server"
+msgstr "Διακομιστής"
 
 msgid "Simple"
 msgstr "Απλό"
@@ -2098,6 +2104,9 @@ msgstr "Διαχείριση"
 msgid "Matchmaker"
 msgstr "Matchmaker"
 
+msgid "Mattermost"
+msgstr "Mattermost"
+
 msgid "Media file"
 msgstr "Αρχείο πολυμέσων"
 
@@ -2673,6 +2682,9 @@ msgstr "Δέντρο ικανοτήτων"
 
 msgid "Ability type"
 msgstr "Τύπος ικανότητας"
+
+msgid "Access token"
+msgstr "Διακριτικό πρόσβασης"
 
 msgid "Activity Log"
 msgstr "Αρχείο δραστηριότητας"
@@ -4918,6 +4930,9 @@ msgstr "Ιστορικό προτιμήσεων"
 
 msgid "How it is organized"
 msgstr "Πώς είναι οργανωμένο"
+
+msgid "Mattermost channels"
+msgstr "Κανάλια Mattermost"
 
 msgid "Maximum preferences"
 msgstr "Μέγιστες προτιμήσεις"
@@ -7608,6 +7623,9 @@ msgstr "Επίλεξε το event αυτής της νέας συνεδρίας"
 
 msgid "Thank you for joining our community!"
 msgstr "Σε ευχαριστούμε που γίνεσαι μέλος της κοινότητάς μας!"
+
+msgid "The address must start with https://"
+msgstr "Η διεύθυνση πρέπει να ξεκινά με https://"
 
 msgid "They need to complete it immediately"
 msgstr "Πρέπει να το ολοκληρώσουν αμέσως"
@@ -11286,6 +11304,10 @@ msgid "Your user does not have the required permissions to access this page."
 msgstr ""
 "Ο χρήστης σου δεν έχει τα απαιτούμενα δικαιώματα για πρόσβαση σε αυτή τη "
 "σελίδα."
+
+msgid "Address of the Mattermost server, for example https://chat.example.org"
+msgstr ""
+"Διεύθυνση του διακομιστή Mattermost, για παράδειγμα https://chat.example.org"
 
 msgid "Assign the selected characters to participants? This cannot be undone."
 msgstr ""
@@ -16462,6 +16484,14 @@ msgstr ""
 "αποκτήσει μόνο έναν μέγιστο αριθμό· το staff μπορεί πάντα να αναθέσει "
 "οποιαδήποτε ικανότητα"
 
+msgid ""
+"Now you can configure the Mattermost server and access token, then the team "
+"in each event and the channels in each ticket"
+msgstr ""
+"Τώρα μπορείς να ρυθμίσεις τον διακομιστή Mattermost και το διακριτικό "
+"πρόσβασης, και έπειτα την ομάδα σε κάθε εκδήλωση και τα κανάλια σε κάθε "
+"εισιτήριο"
+
 #, python-format
 msgid ""
 "Thank you for your donation of %(amount)d%(currency)s! We really appreciate "
@@ -16484,6 +16514,14 @@ msgid ""
 msgstr ""
 "Σου επιτρέπει να ορίσεις ένα σύνολο χρηστών που λαμβάνουν email επιβεβαίωσης"
 " πληρωμής για όλες τις εκδηλώσεις, αντί για τους διοργανωτές κάθε εκδήλωσης"
+
+msgid ""
+"Names of the channels (as in their address) of the event team that "
+"participants with this ticket join, separated by commas"
+msgstr ""
+"Ονόματα των καναλιών (όπως εμφανίζονται στη διεύθυνσή τους) της ομάδας της "
+"εκδήλωσης στα οποία εντάσσονται οι συμμετέχοντες με αυτό το εισιτήριο, "
+"χωρισμένα με κόμμα"
 
 msgid ""
 "The management home, showing what needs your attention. Use the top bar to "
@@ -17006,6 +17044,14 @@ msgstr ""
 "Ένας οργανισμός φιλοξενεί τις εκδηλώσεις σου και κάθε εκδήλωση μπορεί να "
 "έχει μία ή περισσότερες συνεδρίες. Οι συμμετέχοντες εγγράφονται σε μια "
 "συνεδρία επιλέγοντας ένα εισιτήριο."
+
+msgid ""
+"Name of the Mattermost team (as in its address) that participants with a "
+"confirmed registration join. The channels are set in each ticket."
+msgstr ""
+"Όνομα της ομάδας Mattermost (όπως εμφανίζεται στη διεύθυνσή της) στην οποία "
+"εντάσσονται οι συμμετέχοντες με επιβεβαιωμένη εγγραφή. Τα κανάλια ορίζονται "
+"σε κάθε εισιτήριο."
 
 msgid ""
 "We confirm that your votes are correctly registered in the system! Thank you"
@@ -17606,6 +17652,15 @@ msgstr ""
 "προσθέσετε αργότερα."
 
 msgid ""
+"Personal access token of a Mattermost account allowed to add users to teams "
+"and channels and to invite by email. It is stored encrypted; leave empty to "
+"keep the current one."
+msgstr ""
+"Προσωπικό διακριτικό πρόσβασης ενός λογαριασμού Mattermost που έχει δικαίωμα"
+" να προσθέτει χρήστες σε ομάδες και κανάλια και να προσκαλεί μέσω email. "
+"Αποθηκεύεται κρυπτογραφημένο· άφησέ το κενό για να διατηρήσεις το τρέχον."
+
+msgid ""
 "By accepting this invitation, your profile data (name, email, and other "
 "information you have provided) will be shared with this organization through"
 " the LarpManager platform."
@@ -17660,6 +17715,15 @@ msgstr ""
 "Επίλεξε ένα αρχείο με επέκταση csv. Η πρώτη στήλη περιέχει τα ποσά, η "
 "δεύτερη τις αποδείξεις. Πάρε αυτά τα δεδομένα από την τράπεζα ή ισοδύναμο "
 "φορέα για να επαληθεύσεις τις επισημασμένες εγγραφές."
+
+msgid ""
+"Participants with a confirmed registration automatically join the Mattermost"
+" team of the event and the channels of their ticket, or are invited by email"
+" if they have no account yet"
+msgstr ""
+"Οι συμμετέχοντες με επιβεβαιωμένη εγγραφή εντάσσονται αυτόματα στην ομάδα "
+"Mattermost της εκδήλωσης και στα κανάλια του εισιτηρίου τους ή προσκαλούνται"
+" μέσω email αν δεν έχουν ακόμη λογαριασμό"
 
 msgid ""
 "Fill in this field if you follow a personal diet for reasons of choice(e.g. "
