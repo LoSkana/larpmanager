@@ -19,9 +19,6 @@ EXCLUDE_PATTERNS=(
     "*.mo"
     "*.po"
     "*.pot"
-    # German tutorial content and its missing-translation notice
-    "larpmanager/fixtures/tutorial_de/*.yaml"
-    "larpmanager/templates/larpmanager/landing/tutorials.html"
     "*.json"
     "**/migrations/**"
     "**/static/**"

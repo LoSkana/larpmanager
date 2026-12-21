@@ -21,6 +21,7 @@
 """Tests for the tutorial and guide fixtures loaded on deploy."""
 
 import re
+import tempfile
 from http import HTTPStatus
 from pathlib import Path
 from unittest.mock import patch
@@ -29,7 +30,9 @@ import yaml
 from bs4 import BeautifulSoup
 from django.conf import settings
 from django.core.management import call_command
+from django.db import connection
 from django.test import override_settings
+from django.test.utils import CaptureQueriesContext
 
 from larpmanager.models.larpmanager import LarpManagerGuide, LarpManagerTutorial
 from larpmanager.tests.unit.base import BaseTestCase
@@ -37,6 +40,7 @@ from larpmanager.utils.larpmanager.tutorial_translation import (
     TutorialTranslation,
     _load_translation,
     get_tutorial_translation,
+    get_tutorial_translation_name,
     tutorial_heading_slugs,
     tutorial_source_hash,
 )
@@ -97,47 +101,11 @@ class TestTutorialFixture(BaseTestCase):
         assert LarpManagerTutorial.objects.count() == len(_fields("tutorial"))
         assert LarpManagerGuide.objects.get(slug="xp").video_id == "eFpxNMqGq1c"
 
-    def test_german_translations_match_sources(self) -> None:
-        """Translations retain source links, screenshots, and the heading structure used for anchors."""
-        translations = FIXTURES / "tutorial_de"
-        tutorials = _fields("tutorial")
-        assert {path.stem for path in translations.glob("*.yaml")} == {entry["slug"] for entry in tutorials}
-        for tutorial in tutorials:
-            path = translations / f"{tutorial['slug']}.yaml"
-            with path.open(encoding="utf-8") as file:
-                translated = yaml.safe_load(file)
-            assert translated["name"], tutorial["slug"]
-            assert translated["source_sha256"] == tutorial_source_hash(tutorial["name"], tutorial["descr"]), tutorial[
-                "slug"
-            ]
-            source = BeautifulSoup(tutorial["descr"], "html.parser")
-            target = BeautifulSoup(translated["descr"], "html.parser")
-            assert not re.search(r"\b(?:Figur|Charakter)\w*", translated["name"] + " " + target.get_text(" ")), (
-                tutorial["slug"]
-            )
-            if tutorial["slug"] == "characters":
-                assert translated["name"] == "Characters"
-            assert [heading.name for heading in source.find_all(["h2", "h3"])] == [
-                heading.name for heading in target.find_all(["h2", "h3"])
-            ], tutorial["slug"]
-            assert [link.get("href") for link in source.find_all("a")] == [
-                link.get("href") for link in target.find_all("a")
-            ], tutorial["slug"]
-            assert [(img.get("src"), img.get("width"), img.get("height")) for img in source.find_all("img")] == [
-                (img.get("src"), img.get("width"), img.get("height")) for img in target.find_all("img")
-            ], tutorial["slug"]
-            for tag in ("code", "pre"):
-                assert [element.get_text() for element in source.find_all(tag)] == [
-                    element.get_text() for element in target.find_all(tag)
-                ], tutorial["slug"]
-            assert re.findall(r"{{.*?}}|{%.*?%}", tutorial["descr"]) == re.findall(
-                r"{{.*?}}|{%.*?%}", translated["descr"]
-            ), tutorial["slug"]
-
 
 class TestTutorialTranslation(BaseTestCase):
-    """Language selection, outdated content and same-origin tutorial rendering."""
+    """Language selection and outdated content."""
 
+    @override_settings(TUTORIAL_TRANSLATION_DIRECTORIES={"de": FIXTURES, "fr": FIXTURES})
     def test_current_and_stale_translation(self) -> None:
         """Only matching translations are used and outdated ones are logged."""
         translation = TutorialTranslation(
@@ -147,17 +115,42 @@ class TestTutorialTranslation(BaseTestCase):
             "larpmanager.utils.larpmanager.tutorial_translation._load_translation", return_value=translation
         ) as load:
             assert get_tutorial_translation("example", "English", "<h2>Section</h2>", "de-at") == translation
-            assert get_tutorial_translation("example", "English", "<h2>Section</h2>", "fr") is None
-            assert load.call_count == 1
+            assert get_tutorial_translation("example", "English", "<h2>Section</h2>", "fr") == translation
+            assert get_tutorial_translation("example", "English", "<h2>Section</h2>", "es") is None
+            assert get_tutorial_translation_name("example", "de-at") == "Deutsch"
+            assert get_tutorial_translation_name("example", "es") is None
+            assert load.call_count == 3
             with self.assertLogs("larpmanager.utils.larpmanager.tutorial_translation", level="WARNING"):
                 assert get_tutorial_translation("example", "English", "<h2>Changed</h2>", "de") is None
 
     def test_missing_translation(self) -> None:
         """A missing file is reported and the source remains available."""
-        with patch("larpmanager.utils.larpmanager.tutorial_translation.TRANSLATION_DIRECTORY", FIXTURES / "missing"):
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            override_settings(TUTORIAL_TRANSLATION_DIRECTORIES={"de": directory}),
+        ):
             _load_translation.cache_clear()
             with self.assertLogs("larpmanager.utils.larpmanager.tutorial_translation", level="WARNING"):
                 assert get_tutorial_translation("missing", "English", "Text", "de") is None
+            _load_translation.cache_clear()
+
+    def test_configured_language_directories_are_independent(self) -> None:
+        """Configured languages and regional variants load the appropriate file."""
+        with tempfile.TemporaryDirectory() as root:
+            root = Path(root)
+            for language in ("de", "fr"):
+                directory = root / language
+                directory.mkdir()
+                (directory / "example.yaml").write_text(
+                    yaml.safe_dump(
+                        {"name": language, "descr": "Text", "source_sha256": tutorial_source_hash("English", "Text")}
+                    ),
+                    encoding="utf-8",
+                )
+            with override_settings(TUTORIAL_TRANSLATION_DIRECTORIES={"de": root / "de", "fr": root / "fr"}):
+                assert get_tutorial_translation("example", "English", "Text", "de-at").name == "de"
+                assert get_tutorial_translation("example", "English", "Text", "fr").name == "fr"
+                assert get_tutorial_translation("example", "English", "Text", "es") is None
             _load_translation.cache_clear()
 
     def test_english_anchor_algorithm(self) -> None:
@@ -167,7 +160,11 @@ class TestTutorialTranslation(BaseTestCase):
             "h3": ["one-two"],
         }
 
-    @override_settings(MULTI_ORGANIZATION=True)
+
+class TestTutorialTranslationView(BaseTestCase):
+    """Same-origin tutorial rendering in configured languages."""
+
+    @override_settings(MULTI_ORGANIZATION=True, TUTORIAL_TRANSLATION_DIRECTORIES={"de": FIXTURES})
     def test_tutorial_is_accessible_on_association_domain_in_selected_language(self) -> None:
         """A same-origin iframe shows the chosen language and warns on stale content."""
         association = self.get_association()
@@ -176,14 +173,28 @@ class TestTutorialTranslation(BaseTestCase):
         session.save()
         source = "<h2>Original heading</h2><p>English text</p>"
         LarpManagerTutorial.objects.create(name="English title", slug="example", descr=source, order=1)
+        LarpManagerTutorial.objects.create(
+            name="Other English title", slug="other-example", descr="<p>Other text</p>", order=2
+        )
         translated = TutorialTranslation(
             "Plots",
             "<h2>\u00dcberschrift</h2><p>Deutscher Text</p>",
             tutorial_source_hash("English title", source),
         )
         with patch("larpmanager.utils.larpmanager.tutorial_translation._load_translation", return_value=translated):
-            response = self.client.get("/tutorials/example/?in_iframe=1", HTTP_ACCEPT_LANGUAGE="de")
+            with (
+                CaptureQueriesContext(connection) as queries,
+                self.assertNoLogs("larpmanager.utils.larpmanager.tutorial_translation", level="WARNING"),
+            ):
+                response = self.client.get("/tutorials/example/?in_iframe=1", HTTP_ACCEPT_LANGUAGE="de")
             assert response.status_code == HTTPStatus.OK
+            tutorial_queries = [
+                query["sql"].lower()
+                for query in queries
+                if f'from "{LarpManagerTutorial._meta.db_table}"' in query["sql"].lower()
+            ]
+            assert len(tutorial_queries) == 2
+            assert sum('"descr"' in query.split(" from ")[0] for query in tutorial_queries) == 1
             assert BeautifulSoup(response.content, "html.parser").select_one("h1").get_text(strip=True) == "Plots"
             assert "Deutscher Text" in response.content.decode()
             assert "original-heading" in response.content.decode()
@@ -193,6 +204,12 @@ class TestTutorialTranslation(BaseTestCase):
             assert response.status_code == HTTPStatus.OK
             assert "English text" in response.content.decode()
             assert "Deutscher Text" not in response.content.decode()
+            assert "No up-to-date translation" not in response.content.decode()
+
+            with override_settings(TUTORIAL_TRANSLATION_DIRECTORIES={}):
+                response = self.client.get("/tutorials/example/?in_iframe=1", HTTP_ACCEPT_LANGUAGE="de")
+            assert "English text" in response.content.decode()
+            assert "keine aktuelle deutsche \u00dcbersetzung" not in response.content.decode()
 
             session = self.client.session
             session["debug_slug"] = "main-domain-without-organization"

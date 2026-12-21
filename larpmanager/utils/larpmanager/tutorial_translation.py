@@ -3,7 +3,7 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 
-"""Load separately maintained German translations of tutorial content."""
+"""Load optional, separately maintained translations of tutorial content."""
 
 import hashlib
 import logging
@@ -15,9 +15,9 @@ from pathlib import Path
 
 import yaml
 from bs4 import BeautifulSoup
+from django.conf import settings
 
 logger = logging.getLogger(__name__)
-TRANSLATION_DIRECTORY = Path(__file__).resolve().parents[2] / "fixtures" / "tutorial_de"
 
 
 @dataclass(frozen=True)
@@ -35,34 +35,56 @@ def tutorial_source_hash(name: str, descr: str) -> str:
 
 
 @lru_cache(maxsize=256)
-def _load_translation(slug: str) -> TutorialTranslation | None:
+def _load_translation(directory: Path, slug: str) -> TutorialTranslation | None:
     if not re.fullmatch(r"[a-zA-Z0-9_-]+", slug):
         msg = f"Invalid tutorial slug: {slug!r}"
         raise ValueError(msg)
-    path = TRANSLATION_DIRECTORY / f"{slug}.yaml"
+    path = directory / f"{slug}.yaml"
     try:
         with path.open(encoding="utf-8") as file:
             data = yaml.safe_load(file)
     except FileNotFoundError:
-        logger.warning("Missing German translation for tutorial %s", slug)
+        if not directory.is_dir():
+            raise
         return None
     if not isinstance(data, dict) or not all(
         isinstance(data.get(key), str) and data[key] for key in ("name", "descr", "source_sha256")
     ):
-        msg = f"Invalid German tutorial translation: {path}"
+        msg = f"Invalid tutorial translation: {path}"
         raise ValueError(msg)
     return TutorialTranslation(data["name"], data["descr"], data["source_sha256"])
 
 
+def tutorial_translation_directory(language: str) -> Path | None:
+    """Resolve a configured language or its base language to a translation directory."""
+    directories = getattr(settings, "TUTORIAL_TRANSLATION_DIRECTORIES", {})
+    language = language.lower().replace("_", "-")
+    directory = directories.get(language) or directories.get(language.split("-")[0])
+    return Path(directory) if directory else None
+
+
 def get_tutorial_translation(slug: str, name: str, descr: str, language: str) -> TutorialTranslation | None:
-    """Return a current German translation, or the English source for other languages."""
-    if language.lower().split("-")[0] != "de":
+    """Return a current translation, or None when the source should be displayed."""
+    directory = tutorial_translation_directory(language)
+    if directory is None:
         return None
-    translation = _load_translation(slug)
-    if translation and translation.source_sha256 != tutorial_source_hash(name, descr):
-        logger.warning("Outdated German translation for tutorial %s", slug)
+    translation = _load_translation(directory, slug)
+    if translation is None:
+        logger.warning("Missing %s translation for tutorial %s", language, slug)
+        return None
+    if translation.source_sha256 != tutorial_source_hash(name, descr):
+        logger.warning("Outdated %s translation for tutorial %s", language, slug)
         return None
     return translation
+
+
+def get_tutorial_translation_name(slug: str, language: str) -> str | None:
+    """Return a tutorial title for navigation without checking its content freshness."""
+    directory = tutorial_translation_directory(language)
+    if directory is None:
+        return None
+    translation = _load_translation(directory, slug)
+    return translation.name if translation else None
 
 
 def _heading_slug(text: str) -> str:
@@ -74,7 +96,7 @@ def _heading_slug(text: str) -> str:
 
 
 def tutorial_heading_slugs(descr: str) -> dict[str, list[str]]:
-    """Preserve English section anchors when headings are displayed in German."""
+    """Preserve English section anchors when headings are translated."""
     soup = BeautifulSoup(descr, "html.parser")
     return {
         tag: [

@@ -132,7 +132,12 @@ from larpmanager.utils.larpmanager.tasks import (
     release_suppressed_emails,
     send_mail_exec,
 )
-from larpmanager.utils.larpmanager.tutorial_translation import get_tutorial_translation, tutorial_heading_slugs
+from larpmanager.utils.larpmanager.tutorial_translation import (
+    get_tutorial_translation,
+    get_tutorial_translation_name,
+    tutorial_heading_slugs,
+    tutorial_translation_directory,
+)
 from larpmanager.utils.services.association import _reset_all_association
 from larpmanager.utils.services.demo import clone_association, schedule_demo_cleanup
 from larpmanager.utils.users.accessibility import accessibility_from_post, save_accessibility
@@ -1018,20 +1023,23 @@ def tutorials(request: HttpRequest, slug: str | None = None) -> HttpResponse:
 
         # Get all tutorials ordered by sequence for navigation
         language = get_language() or "en"
-        translations = {}
+        translated = get_tutorial_translation(tutorial.slug, tutorial.name, tutorial.descr or "", language)
         context["list"] = []
-        que = LarpManagerTutorial.objects.order_by("order").values_list("name", "order", "slug", "descr")
-        for name, item_order, item_slug, descr in que:
-            translated = get_tutorial_translation(item_slug, name, descr or "", language)
-            translations[item_slug] = translated
-            context["list"].append((translated.name if translated else name, item_order, item_slug))
+        que = LarpManagerTutorial.objects.order_by("order").values_list("name", "order", "slug")
+        for name, item_order, item_slug in que:
+            if item_slug == tutorial.slug:
+                translated_name = translated.name if translated else None
+            else:
+                translated_name = get_tutorial_translation_name(item_slug, language)
+            context["list"].append((translated_name or name, item_order, item_slug))
 
-        translated = translations.get(tutorial.slug)
         context["opened"] = {
             "name": translated.name if translated else tutorial.name,
             "descr": translated.descr if translated else tutorial.descr,
         }
-        context["tutorial_translation_missing"] = language.lower().split("-")[0] == "de" and not translated
+        context["tutorial_translation_missing"] = (
+            tutorial_translation_directory(language) is not None and not translated
+        )
         context["tutorial_heading_slugs"] = tutorial_heading_slugs(tutorial.descr or "")
 
         # Initialize navigation links
