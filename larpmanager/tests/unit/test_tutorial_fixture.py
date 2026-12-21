@@ -33,6 +33,7 @@ from django.core.management import call_command
 from django.db import connection
 from django.test import override_settings
 from django.test.utils import CaptureQueriesContext
+from django.utils.translation import override as override_language
 
 from larpmanager.models.larpmanager import LarpManagerGuide, LarpManagerTutorial
 from larpmanager.tests.unit.base import BaseTestCase
@@ -164,6 +165,7 @@ class TestTutorialTranslation(BaseTestCase):
 class TestTutorialTranslationView(BaseTestCase):
     """Same-origin tutorial rendering in configured languages."""
 
+    @override_language("en")
     @override_settings(MULTI_ORGANIZATION=True, TUTORIAL_TRANSLATION_DIRECTORIES={"de": FIXTURES})
     def test_tutorial_is_accessible_on_association_domain_in_selected_language(self) -> None:
         """A same-origin iframe shows the chosen language and warns on stale content."""
