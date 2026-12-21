@@ -7624,6 +7624,9 @@ msgstr "Valitse tämän uuden istunnon tapahtuma"
 msgid "Thank you for joining our community!"
 msgstr "Kiitos, että liityit yhteisöömme!"
 
+msgid "The address must start with https://"
+msgstr "Osoitteen on alettava merkkijonolla https://"
+
 msgid "They need to complete it immediately"
 msgstr "Heidän on saatettava se päätökseen välittömästi"
 

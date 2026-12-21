@@ -56,7 +56,11 @@ from larpmanager.models.association import (
 from larpmanager.models.member import Member
 from larpmanager.utils.larpmanager.versions import VERSIONS
 from larpmanager.utils.publication.radar import is_radar_available
-from larpmanager.utils.services.mattermost import MATTERMOST_TOKEN_CONFIG, encrypt_mattermost_token
+from larpmanager.utils.services.mattermost import (
+    MATTERMOST_TOKEN_CONFIG,
+    encrypt_mattermost_token,
+    validate_mattermost_url,
+)
 
 RESERVED_SUBDOMAINS = frozenset({"admin", "api", "ftp", "mail", "smtp", "staging", "www"})
 NAME_WITHOUT_ALPHANUMERIC_ERROR = _("The name must contain letters or numbers")
@@ -432,7 +436,9 @@ class ExeConfigForm(ConfigForm):
 
         # The access token is never shown back: an empty field keeps the stored one
         if MATTERMOST_TOKEN_CONFIG in self.fields:
-            self.fields[MATTERMOST_TOKEN_CONFIG].widget = forms.PasswordInput(render_value=False)
+            self.fields[MATTERMOST_TOKEN_CONFIG].widget = forms.PasswordInput(
+                render_value=False, attrs={"autocomplete": "new-password"}
+            )
             self.fields[MATTERMOST_TOKEN_CONFIG].initial = ""
             self.initial[MATTERMOST_TOKEN_CONFIG] = ""
 
@@ -990,7 +996,9 @@ class ExeConfigForm(ConfigForm):
 
         field_label = _("Server")
         field_help_text = _("Address of the Mattermost server, for example https://chat.example.org")
-        self.add_configs("mattermost_url", ConfigType.CHAR, field_label, field_help_text)
+        self.add_configs(
+            "mattermost_url", ConfigType.CHAR, field_label, field_help_text, extra_data=[validate_mattermost_url]
+        )
 
         field_label = _("Access token")
         field_help_text = _(

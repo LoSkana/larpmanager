@@ -7624,6 +7624,9 @@ msgstr "Επίλεξε το event αυτής της νέας συνεδρίας"
 msgid "Thank you for joining our community!"
 msgstr "Σε ευχαριστούμε που γίνεσαι μέλος της κοινότητάς μας!"
 
+msgid "The address must start with https://"
+msgstr "Η διεύθυνση πρέπει να ξεκινά με https://"
+
 msgid "They need to complete it immediately"
 msgstr "Πρέπει να το ολοκληρώσουν αμέσως"
 

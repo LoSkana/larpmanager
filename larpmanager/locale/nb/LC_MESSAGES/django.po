@@ -7624,6 +7624,9 @@ msgstr "Velg arrangementet for denne nye økten"
 msgid "Thank you for joining our community!"
 msgstr "Takk for at du har blitt en del av fellesskapet vårt!"
 
+msgid "The address must start with https://"
+msgstr "Adressen må starte med https://"
+
 msgid "They need to complete it immediately"
 msgstr "De må fullføre det umiddelbart"
 

@@ -54,6 +54,7 @@ def test_exe_mattermost_config(pw_page: Any) -> None:
     _open_section(page, live_server, "/manage/config/")
     expect(page.locator("#id_mattermost_url")).to_have_value(re.compile(r"chat\.example\.org"))
     expect(page.locator("#id_mattermost_token")).to_have_attribute("type", "password")
+    expect(page.locator("#id_mattermost_token")).to_have_attribute("autocomplete", "new-password")
     expect(page.locator("#id_mattermost_token")).to_have_value("")
     expect(page.locator("body")).not_to_contain_text("secret-token-value")
 

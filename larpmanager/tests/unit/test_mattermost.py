@@ -23,26 +23,44 @@
 from __future__ import annotations
 
 import json
+import socket
+import threading
 from datetime import timedelta
 from decimal import Decimal
 from typing import Any
 from unittest.mock import patch
 from urllib.parse import unquote
 
+import requests
 from cryptography.fernet import Fernet
+from django.core.exceptions import ValidationError
+from django.test import TestCase, override_settings
 from django.utils import timezone
 
-from larpmanager.cache.config import get_association_config, get_member_config, save_single_config
+from larpmanager.cache.config import (
+    get_association_config,
+    get_event_config,
+    get_member_config,
+    save_single_config,
+)
 from larpmanager.cache.feature import clear_event_features_cache, reset_association_features
 from larpmanager.models.base import Feature
-from larpmanager.models.registration import Registration, TicketTier
+from larpmanager.models.event import EventConfig
+from larpmanager.models.registration import Registration, RegistrationTicket, TicketTier
 from larpmanager.tests.unit.base import BaseTestCase
+from larpmanager.utils.core.copy import copy_registration
+from larpmanager.utils.core.copy_class import copy_class
+from larpmanager.utils.registrations.shared_requests import get_copied_config_ids
 from larpmanager.utils.services.mattermost import (
     MattermostClient,
+    MattermostError,
+    PublicHTTPSAdapter,
     get_mattermost_token,
+    is_public_address,
     save_mattermost_token,
     sync_missing_mattermost,
     ticket_channels_config,
+    validate_mattermost_url,
 )
 
 TOKEN = "test-token-value"  # noqa: S105  # fake token of the simulated server
@@ -75,6 +93,7 @@ class FakeMattermost:
         self.channel_members: set[tuple[str, str]] = set()
         self.invites: list[tuple[str, str]] = []
         self.calls: list[tuple[str, str]] = []
+        self.forbidden: set[str] = set()
         self.tokens: set[str] = set()
 
     def request(self, method: str, url: str, json: Any = None, headers: dict | None = None, **kwargs: Any) -> Any:  # noqa: ARG002
@@ -98,6 +117,8 @@ class FakeMattermost:
         if method == "GET" and parts[0] == "teams" and parts[2:4] == ["channels", "name"]:
             channel_id = self.channels.get((parts[1], parts[4]))
             return FakeResponse(200, {"id": channel_id}) if channel_id else FakeResponse(404, {})
+        if method == "POST" and parts[0] == "channels" and parts[1] in self.forbidden:
+            return FakeResponse(403, {"message": "forbidden"})
         if method == "POST" and parts[0] == "channels" and parts[2] == "members":
             self.channel_members.add((parts[1], json["user_id"]))
             return FakeResponse(201, {})
@@ -167,7 +188,8 @@ class TestMattermost(BaseTestCase):
         assert self.server.channel_members == {("ch1", "u1"), ("ch2", "u1")}
         assert self.server.tokens == {f"Bearer {TOKEN}"}
         state = get_member_config(self.member.id, f"mattermost_{registration.uuid}")
-        assert state.startswith("done:")
+        assert state.startswith("joined:")
+        assert state.endswith(":camp,town-square")
 
     def test_resave_does_not_call_again(self) -> None:
         """Saving a registration already synchronized makes no more calls."""
@@ -213,6 +235,86 @@ class TestMattermost(BaseTestCase):
         self.register()
         assert self.server.channel_members == {("ch1", "u1")}
 
+    def test_missing_channel_is_joined_once_created(self) -> None:
+        """A channel created later is joined by the catch-up, without joining again what was left."""
+        self.server.users["player@example.org"] = "u1"
+        save_single_config(self.event, ticket_channels_config(self.player_ticket.uuid), "town-square, later")
+        self.register()
+        self.server.team_members.clear()
+        self.server.channel_members.clear()
+        assert sync_missing_mattermost() == 1
+        self.server.channels[("team1", "later")] = "ch3"
+        assert sync_missing_mattermost() == 1
+        assert self.server.channel_members == {("ch3", "u1")}
+        assert not self.server.team_members
+        assert sync_missing_mattermost() == 0
+
+    def test_failed_channel_does_not_repeat_the_others(self) -> None:
+        """An error on a channel does not block the next ones, and only that channel is tried again."""
+        self.server.users["player@example.org"] = "u1"
+        self.server.forbidden = {"ch1"}
+        registration = self.register()
+        assert self.server.team_members == {("team1", "u1")}
+        assert self.server.channel_members == {("ch2", "u1")}
+        # The participant leaves: later saves and daily runs do not add them again
+        self.server.team_members.clear()
+        self.server.channel_members.clear()
+        with self.captureOnCommitCallbacks(execute=True):
+            registration.save()
+        assert sync_missing_mattermost() == 1
+        assert not self.server.team_members
+        assert not self.server.channel_members
+        self.server.forbidden.clear()
+        assert sync_missing_mattermost() == 1
+        assert not self.server.team_members
+        assert self.server.channel_members == {("ch1", "u1")}
+        assert sync_missing_mattermost() == 0
+
+    def test_ticket_change_joins_only_new_channels(self) -> None:
+        """A channel added to the ticket does not add again to the team and the channels already joined."""
+        self.server.users["player@example.org"] = "u1"
+        registration = self.register()
+        self.server.team_members.clear()
+        self.server.channel_members.clear()
+        self.server.channels[("team1", "extra")] = "ch3"
+        save_single_config(self.event, ticket_channels_config(self.player_ticket.uuid), "town-square, camp, extra")
+        with self.captureOnCommitCallbacks(execute=True):
+            registration.save()
+        assert not self.server.team_members
+        assert self.server.channel_members == {("ch3", "u1")}
+
+    def test_event_copy_keeps_channels_but_not_team(self) -> None:
+        """Copied tickets keep their channels, while the team of the source event is not copied."""
+        target = self.create_event(name="Mattermost Copy", slug="mmcopy")
+        copy_class(target.id, self.event.id, EventConfig, source_ids=get_copied_config_ids(self.event.id))
+        copy_registration(target.id, self.event.id, ["ticket"], {})
+        ticket = RegistrationTicket.objects.get(event=target, name=self.player_ticket.name)
+        assert ticket.uuid != self.player_ticket.uuid
+        assert get_event_config(target.id, ticket_channels_config(ticket.uuid)) == "town-square, camp"
+        assert not get_event_config(target.id, "mattermost_team")
+        assert not EventConfig.objects.filter(
+            event=target, name=ticket_channels_config(self.player_ticket.uuid)
+        ).exists()
+
+    def test_unexpected_responses_are_errors(self) -> None:
+        """Web pages and redirects in place of the API answer are reported as errors."""
+        page = FakeResponse(200, {})
+        page.json = lambda: json.loads("<html>")
+        client = MattermostClient(self.association.id)
+        for response in (page, FakeResponse(302, {})):
+            client.session.request.side_effect = None
+            client.session.request.return_value = response
+            with self.assertRaises(MattermostError):
+                client.get_team("crew")
+        assert client.session.request.call_args.kwargs["allow_redirects"] is False
+
+    @override_settings(SINGLE_ORGANIZATION=None, SLUG_ASSOC=None)
+    def test_shared_installation_requires_https(self) -> None:
+        """With several organizations, the token is never sent to an unencrypted server."""
+        save_single_config(self.association, "mattermost_url", "http:/chat.example.org")
+        with self.assertRaises(MattermostError):
+            MattermostClient(self.association.id)
+
     def test_past_session_is_ignored(self) -> None:
         """Registrations of sessions already ended are not synchronized."""
         self.server.users["player@example.org"] = "u1"
@@ -254,3 +356,47 @@ class TestMattermost(BaseTestCase):
         reset_association_features(self.association.id)
         self.register()
         assert not self.server.calls
+
+
+class TestMattermostAddress(TestCase):
+    """Test the checks on the server address."""
+
+    def test_validate_url(self) -> None:
+        """Unencrypted addresses are accepted only with a single organization."""
+        with override_settings(SINGLE_ORGANIZATION="def"):
+            validate_mattermost_url("http://chat.example.org")
+        with override_settings(SINGLE_ORGANIZATION=None, SLUG_ASSOC=None):
+            validate_mattermost_url("https:/chat.example.org")
+            validate_mattermost_url("chat.example.org")
+            for url in ("http://chat.example.org", "HTTP:/chat.example.org"):
+                with self.assertRaises(ValidationError):
+                    validate_mattermost_url(url)
+
+    def test_public_addresses(self) -> None:
+        """Loopback, private and link-local addresses are not public."""
+        assert is_public_address("8.8.8.8")
+        assert is_public_address("2606:4700:4700::1111")
+        for address in ("127.0.0.1", "10.0.0.1", "169.254.169.254", "::1", "::ffff:127.0.0.1", "fe80::1%eth0"):
+            assert not is_public_address(address), address
+
+    def test_adapter_sends_nothing_to_private_address(self) -> None:
+        """The connection to a private address is closed before sending anything."""
+        received = []
+        with socket.create_server(("127.0.0.1", 0)) as server:
+            server.settimeout(5)
+
+            def accept() -> None:
+                connection, _address = server.accept()
+                with connection:
+                    connection.settimeout(5)
+                    received.append(connection.recv(100))
+
+            listener = threading.Thread(target=accept)
+            listener.start()
+            session = requests.Session()
+            session.trust_env = False
+            session.mount("https://", PublicHTTPSAdapter())
+            with self.assertRaisesRegex(requests.ConnectionError, "Address not allowed"):
+                session.get(f"https://127.0.0.1:{server.getsockname()[1]}/", timeout=5)
+            listener.join()
+        assert received == [b""]

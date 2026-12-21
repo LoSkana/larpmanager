@@ -28,16 +28,23 @@ team and the channels once their account exists (the daily catch-up tries again)
 from __future__ import annotations
 
 import hashlib
+import ipaddress
 import logging
 import re
 from http import HTTPStatus
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from urllib.parse import quote
 
 import requests
 from cryptography.fernet import Fernet, InvalidToken
+from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
+from requests.adapters import HTTPAdapter
+from urllib3.connection import HTTPSConnection
+from urllib3.connectionpool import HTTPSConnectionPool
+from urllib3.exceptions import NewConnectionError
 
 from larpmanager.accounting.base import is_registration_provisional
 from larpmanager.cache.basic import get_run_basic_cache
@@ -50,20 +57,84 @@ from larpmanager.cache.config import (
 )
 from larpmanager.cache.feature import get_association_features
 from larpmanager.models.association import Association
-from larpmanager.models.event import DevelopStatus
+from larpmanager.models.event import DevelopStatus, Event
 from larpmanager.models.registration import Registration, RegistrationTicket, TicketTier
+from larpmanager.utils.core.installation import single_organization_slug
 from larpmanager.utils.larpmanager.tasks import background_auto
+
+if TYPE_CHECKING:
+    import socket
 
 logger = logging.getLogger(__name__)
 
 MATTERMOST_TOKEN_CONFIG = "mattermost_token"  # noqa: S105  # config name, not a secret
 MATTERMOST_TIMEOUT = 30
-STATE_DONE = "done"
 STATE_INVITED = "invited"
+STATE_JOINED = "joined"
 
 
 class MattermostError(Exception):
     """Raised when the Mattermost API cannot be reached or returns an error."""
+
+
+def normalize_mattermost_url(value: Any) -> str:
+    """Return the server address with its scheme (https if missing) and no trailing slash."""
+    url = str(value or "").strip().rstrip("/")
+    # Config values are stored with "//" collapsed: restore the slashes of the scheme
+    url = re.sub(r"^(https?):/+", r"\1://", url, flags=re.IGNORECASE)
+    if url and not re.match(r"^https?://", url, flags=re.IGNORECASE):
+        url = f"https://{url}"
+    return url
+
+
+def is_https_required() -> bool:
+    """Return whether servers must be public and use https: always, unless there is a single organization."""
+    return not single_organization_slug()
+
+
+def validate_mattermost_url(value: str) -> None:
+    """Refuse an unencrypted server address where several organizations share the installation."""
+    if is_https_required() and normalize_mattermost_url(value).lower().startswith("http://"):
+        raise ValidationError(_("The address must start with https://"))
+
+
+def is_public_address(address: str) -> bool:
+    """Return whether an IP address is reachable on the public internet."""
+    ip_address = ipaddress.ip_address(address.split("%", 1)[0])
+    ip_address = getattr(ip_address, "ipv4_mapped", None) or ip_address
+    return ip_address.is_global and not ip_address.is_multicast
+
+
+class PublicHTTPSConnection(HTTPSConnection):
+    """Connection refusing private addresses.
+
+    The address is checked on the open socket, before anything is sent: a host name cannot resolve
+    to a public address when checked and to a private one when used.
+    """
+
+    def _new_conn(self) -> socket.socket:
+        """Open the socket, closing it if it reached a private address."""
+        connection = super()._new_conn()
+        if not is_public_address(connection.getpeername()[0]):
+            connection.close()
+            msg = "Address not allowed"
+            raise NewConnectionError(self, msg)
+        return connection
+
+
+class PublicHTTPSConnectionPool(HTTPSConnectionPool):
+    """Connection pool refusing private addresses."""
+
+    ConnectionCls = PublicHTTPSConnection
+
+
+class PublicHTTPSAdapter(HTTPAdapter):
+    """Transport adapter refusing private addresses."""
+
+    def init_poolmanager(self, *args: Any, **kwargs: Any) -> None:
+        """Use the connection pool refusing private addresses."""
+        super().init_poolmanager(*args, **kwargs)
+        self.poolmanager.pool_classes_by_scheme = {"https": PublicHTTPSConnectionPool}
 
 
 def ticket_channels_config(ticket_uuid: str) -> str:
@@ -119,17 +190,19 @@ class MattermostClient:
     def __init__(self, association_id: int) -> None:
         """Read server and token of the organization."""
         self.association_id = association_id
-        url = str(get_association_config(association_id, "mattermost_url") or "").strip().rstrip("/")
-        # Config values are stored with "//" collapsed: restore the slashes of the scheme
-        url = re.sub(r"^(https?):/+", r"\1://", url)
-        if url and not re.match(r"^https?://", url):
-            url = f"https://{url}"
-        self.base_url = url
+        self.base_url = normalize_mattermost_url(get_association_config(association_id, "mattermost_url"))
         self.token = get_mattermost_token(association_id)
         if not self.base_url or not self.token:
             msg = f"Mattermost is not configured for organization {association_id}"
             raise MattermostError(msg)
         self.session = requests.Session()
+        if is_https_required():
+            if not self.base_url.lower().startswith("https://"):
+                msg = f"Mattermost server of organization {association_id} does not use https"
+                raise MattermostError(msg)
+            # A proxy of the environment would connect in place of the adapter, skipping its check
+            self.session.trust_env = False
+            self.session.mount("https://", PublicHTTPSAdapter())
 
     def request(self, method: str, path: str, payload: Any = None, *, allow_missing: bool = False) -> Any:
         """Send a request, returning the decoded JSON (None for empty bodies, or not found if allowed)."""
@@ -141,18 +214,23 @@ class MattermostClient:
                 json=payload,
                 headers={"Authorization": f"Bearer {self.token}"},
                 timeout=MATTERMOST_TIMEOUT,
+                allow_redirects=False,
             )
         except requests.RequestException as error:
             msg = f"Mattermost {method} {path} failed: {error}"
             raise MattermostError(msg) from error
         if allow_missing and response.status_code == HTTPStatus.NOT_FOUND:
             return None
-        if response.status_code >= HTTPStatus.BAD_REQUEST:
+        if response.status_code >= HTTPStatus.MULTIPLE_CHOICES:
             msg = f"Mattermost {method} {path} returned {response.status_code}: {response.text[:500]}"
             raise MattermostError(msg)
         if not response.content:
             return None
-        return response.json()
+        try:
+            return response.json()
+        except ValueError as error:
+            msg = f"Mattermost {method} {path} did not return JSON: check the server address"
+            raise MattermostError(msg) from error
 
     def get_team(self, name: str) -> dict | None:
         """Return a team by its name (as in its URL)."""
@@ -184,6 +262,17 @@ def parse_channels(value: Any) -> list[str]:
     return [name.strip() for name in re.split(r"[,\n]", str(value or "")) if name.strip()]
 
 
+def copy_ticket_channels(target_event_id: int, source_event_id: int, ticket_map: dict[int, int]) -> None:
+    """Copy the channels of the source tickets to the corresponding tickets of the target event."""
+    uuids = dict(
+        RegistrationTicket.objects.filter(pk__in=[*ticket_map.keys(), *ticket_map.values()]).values_list("pk", "uuid")
+    )
+    for source_id, target_id in ticket_map.items():
+        channels = get_event_config(source_event_id, ticket_channels_config(uuids[source_id]))
+        if channels:
+            save_single_config_by_id(Event, target_event_id, ticket_channels_config(uuids[target_id]), channels)
+
+
 def _state_config(registration: Registration) -> str:
     """Return the name of the member config holding the Mattermost state of a registration."""
     return f"mattermost_{registration.uuid}"
@@ -199,10 +288,25 @@ def _target(registration: Registration, event_id: int) -> tuple[str, list[str]]:
     return team, channels
 
 
-def _fingerprint(email: str, team: str, channels: list[str]) -> str:
-    """Return a stable fingerprint of what a registration was synchronized with."""
-    data = "|".join([email.lower(), team.lower(), *sorted(channel.lower() for channel in channels)])
-    return hashlib.sha256(data.encode()).hexdigest()[:32]
+def _fingerprint(email: str, team: str) -> str:
+    """Return a stable fingerprint of an email and the team it belongs to."""
+    return hashlib.sha256(f"{email.lower()}|{team.lower()}".encode()).hexdigest()[:32]
+
+
+def _joined_channels(registration: Registration, team: str) -> set[str] | None:
+    """Return the channels already joined through a registration, or None if the team was not joined yet."""
+    state = str(get_member_config(registration.member_id, _state_config(registration)) or "")
+    prefix = f"{STATE_JOINED}:{_fingerprint(registration.member.email, team)}:"
+    if not state.startswith(prefix):
+        return None
+    return set(parse_channels(state.removeprefix(prefix)))
+
+
+def _save_joined_channels(registration: Registration, team: str, joined: set[str]) -> None:
+    """Remember the team and the channels joined through a registration."""
+    fingerprint = _fingerprint(registration.member.email, team)
+    state = f"{STATE_JOINED}:{fingerprint}:{','.join(sorted(joined))}"
+    save_single_config(registration.member, _state_config(registration), state)
 
 
 def _is_eligible(registration: Registration, event_id: int) -> bool:
@@ -221,12 +325,45 @@ def _is_eligible(registration: Registration, event_id: int) -> bool:
 
 
 def mattermost_pending(registration: Registration, event_id: int) -> bool:
-    """Return whether a registration still has to be synchronized with its current team and channels."""
+    """Return whether a registration still has to join its current team or some of its channels."""
     team, channels = _target(registration, event_id)
     if not team or not registration.member.email:
         return False
-    state = str(get_member_config(registration.member_id, _state_config(registration)) or "")
-    return state != f"{STATE_DONE}:{_fingerprint(registration.member.email, team, channels)}"
+    joined = _joined_channels(registration, team)
+    return joined is None or any(channel.lower() not in joined for channel in channels)
+
+
+def _join_channel(client: MattermostClient, team_id: str, user_id: str, name: str) -> bool:
+    """Add an account to a channel of a team, returning whether it succeeded."""
+    try:
+        channel = client.get_channel(team_id, name)
+        if not channel:
+            logger.warning("Mattermost channel %s not found in team %s", name, team_id)
+            return False
+        client.add_channel_member(channel["id"], user_id)
+    except MattermostError:
+        logger.exception("Mattermost channel %s of team %s could not be joined", name, team_id)
+        return False
+    return True
+
+
+def _join_team(
+    client: MattermostClient, registration: Registration, team_id: str, user_id: str, target: tuple[str, list[str]]
+) -> None:
+    """Add an account to a team and its channels, skipping what was already joined through the registration."""
+    team_name, channels = target
+    joined = _joined_channels(registration, team_name)
+    if joined is None:
+        client.add_team_member(team_id, user_id)
+        joined = set()
+        _save_joined_channels(registration, team_name, joined)
+    for channel_name in channels:
+        if channel_name.lower() in joined:
+            continue
+        if _join_channel(client, team_id, user_id, channel_name):
+            # Saved at each step, so an interruption never repeats what was already joined
+            joined.add(channel_name.lower())
+            _save_joined_channels(registration, team_name, joined)
 
 
 @background_auto(queue="mattermost", skip_duplicates=True)
@@ -235,7 +372,8 @@ def sync_registration_mattermost(registration_id: int) -> None:
 
     An account is looked up by the email of the participant: if found, it is added to the team
     and the channels; else the email is invited to the team once, and the channels follow at the
-    next sync after the account is created.
+    next sync after the account is created. The team and each channel are joined only once, so who
+    leaves is not added again; only the channels not found or failed are tried again at the next syncs.
     """
     registration = Registration.objects.select_related("run", "ticket", "member").filter(pk=registration_id).first()
     if not registration:
@@ -249,7 +387,6 @@ def sync_registration_mattermost(registration_id: int) -> None:
 
     member = registration.member
     team_name, channels = _target(registration, event_id)
-    fingerprint = _fingerprint(member.email, team_name, channels)
     state_name = _state_config(registration)
     try:
         client = MattermostClient(association_id)
@@ -260,24 +397,12 @@ def sync_registration_mattermost(registration_id: int) -> None:
         user = client.get_user_by_email(member.email)
         if not user:
             # Invite once per team; the channels follow once the account exists
-            invited = f"{STATE_INVITED}:{_fingerprint(member.email, team_name, [])}"
+            invited = f"{STATE_INVITED}:{_fingerprint(member.email, team_name)}"
             if get_member_config(member.id, state_name) != invited:
                 client.invite_to_team(team["id"], member.email)
                 save_single_config(member, state_name, invited)
             return
-        client.add_team_member(team["id"], user["id"])
-        for channel_name in channels:
-            channel = client.get_channel(team["id"], channel_name)
-            if not channel:
-                logger.warning(
-                    "Mattermost channel %s not found in team %s (registration %s)",
-                    channel_name,
-                    team_name,
-                    registration_id,
-                )
-                continue
-            client.add_channel_member(channel["id"], user["id"])
-        save_single_config(member, state_name, f"{STATE_DONE}:{fingerprint}")
+        _join_team(client, registration, team["id"], user["id"], (team_name, channels))
     except MattermostError:
         logger.exception("Mattermost sync failed for registration %s", registration_id)
 

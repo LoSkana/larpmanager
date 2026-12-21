@@ -7624,6 +7624,9 @@ msgstr "Sélectionne l'événement de cette nouvelle session"
 msgid "Thank you for joining our community!"
 msgstr "Merci d'avoir rejoint notre communauté !"
 
+msgid "The address must start with https://"
+msgstr "L'adresse doit commencer par https://"
+
 msgid "They need to complete it immediately"
 msgstr "Ils doivent l'achever immédiatement"
 

@@ -14563,6 +14563,9 @@ msgstr ""
 msgid "Order the factions from your most (top) to least (bottom) preferred"
 msgstr ""
 
+msgid "The address must start with https://"
+msgstr ""
+
 msgid "No changes recorded"
 msgstr ""
 
