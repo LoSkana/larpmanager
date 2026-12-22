@@ -1,0 +1,12 @@
+{% extends "admin/import_export/change_form.html" %}
+{% block object-tools-items %}
+    {{ block.super }}
+    {% if debug_login_available %}
+        <li>
+            <form method="post" action="{% url 'debug_user' original.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="debug-login">Login as this user</button>
+            </form>
+        </li>
+    {% endif %}
+{% endblock object-tools-items %}

@@ -1,4 +1,7 @@
 import sys
+
+from django.core.exceptions import ImproperlyConfigured
+
 from .base import *
 
 RUNNING_PYTEST = 'pytest' in sys.modules or any('pytest' in arg for arg in sys.argv)
@@ -14,8 +17,16 @@ else:
             from .prod import *
         elif os.environ['env'] == 'staging':
             from .staging import *
+        if SECRET_KEY == 'changeme':
+            msg = 'SECRET_KEY is a publicly known example value: set a fresh secret key'
+            raise ImproperlyConfigured(msg)
     else:
         from .dev import *
+        SECRET_KEY = SECRET_KEY or 'insecure-dev-key'
+
+if not SECRET_KEY:
+    msg = 'SECRET_KEY is not set: define it in the environment or in the settings'
+    raise ImproperlyConfigured(msg)
 
 # Uploaded media on S3, after the settings of the environment so that they can set the bucket too
 if LM_S3_BUCKET:

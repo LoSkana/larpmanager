@@ -50,3 +50,14 @@ class TestPublisherApiLog(BaseTestCase):
         api_key.refresh_from_db()
         assert api_key.usage_count == 2
         assert api_key.last_used is not None
+
+    def test_logging_keeps_key_revoked(self) -> None:
+        """A key revoked while a request is in progress stays revoked."""
+        api_key = PublisherApiKey.objects.create(name="Test key")
+        PublisherApiKey.objects.filter(pk=api_key.pk).update(active=False)
+
+        log_api_access(api_key, RequestFactory().get("/"), 200)
+
+        api_key.refresh_from_db()
+        assert not api_key.active
+        assert api_key.usage_count == 1

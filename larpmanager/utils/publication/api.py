@@ -23,6 +23,7 @@ import json
 
 from django.conf import settings
 from django.core.exceptions import ObjectDoesNotExist
+from django.db.models import F
 from django.http import HttpRequest, JsonResponse
 from django.utils import timezone
 from django.views.decorators.http import require_GET
@@ -79,9 +80,8 @@ def log_api_access(api_key: PublisherApiKey, request: HttpRequest, response_stat
         Log.objects.create(member=system_member, eid=api_key.id, cls="PublisherAPI", dct=json.dumps(log_data))
 
         # Update API key usage statistics
-        api_key.last_used = timezone.now()
-        api_key.usage_count += 1
-        api_key.save()
+        # Only these fields: a full save could reactivate a key revoked during the request
+        PublisherApiKey.objects.filter(pk=api_key.pk).update(last_used=timezone.now(), usage_count=F("usage_count") + 1)
 
     except Exception as err:  # noqa: BLE001 - Logging must never disrupt API functionality
         # Log errors to admin notification system but don't break API functionality
@@ -114,7 +114,7 @@ def validate_api_key(request: HttpRequest) -> tuple[PublisherApiKey | None, Json
 
     # Attempt to retrieve and validate the API key from database
     try:
-        publisher_api_key = PublisherApiKey.objects.get(key=api_key_string, active=True)
+        publisher_api_key = PublisherApiKey.objects.get(key_hash=PublisherApiKey.hash_key(api_key_string), active=True)
     except ObjectDoesNotExist:
         # Return error response for invalid or inactive API keys
         return None, JsonResponse({"error": "Invalid API key"}, status=401)
