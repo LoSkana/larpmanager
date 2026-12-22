@@ -446,6 +446,7 @@ class ExeConfigForm(ConfigForm):
         # The EasyVerein token is stored encrypted and never shown back
         if EASYVEREIN_TOKEN_CONFIG in self.fields:
             self.fields[EASYVEREIN_TOKEN_CONFIG].widget = forms.PasswordInput(render_value=False)
+            self.fields[EASYVEREIN_TOKEN_CONFIG].initial = ""
             self.initial.pop(EASYVEREIN_TOKEN_CONFIG, None)
 
     def _get_custom_field(self, field_definition: dict, result_dict: dict) -> None:
