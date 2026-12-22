@@ -36,22 +36,26 @@ def tutorial_source_hash(name: str, descr: str) -> str:
 
 @lru_cache(maxsize=256)
 def _load_translation(directory: Path, slug: str) -> TutorialTranslation | None:
+    """Read a translation file, or return None if it is missing or unusable."""
     if not re.fullmatch(r"[a-zA-Z0-9_-]+", slug):
-        msg = f"Invalid tutorial slug: {slug!r}"
-        raise ValueError(msg)
+        logger.error("Invalid tutorial slug: %r", slug)
+        return None
     path = directory / f"{slug}.yaml"
     try:
         with path.open(encoding="utf-8") as file:
             data = yaml.safe_load(file)
     except FileNotFoundError:
         if not directory.is_dir():
-            raise
+            logger.exception("Tutorial translation directory not found: %s", directory)
+        return None
+    except (OSError, ValueError, yaml.YAMLError):
+        logger.exception("Unreadable tutorial translation: %s", path)
         return None
     if not isinstance(data, dict) or not all(
         isinstance(data.get(key), str) and data[key] for key in ("name", "descr", "source_sha256")
     ):
-        msg = f"Invalid tutorial translation: {path}"
-        raise ValueError(msg)
+        logger.error("Invalid tutorial translation: %s", path)
+        return None
     return TutorialTranslation(data["name"], data["descr"], data["source_sha256"])
 
 

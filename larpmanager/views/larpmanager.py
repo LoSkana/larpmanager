@@ -55,7 +55,7 @@ from django.utils import timezone
 from django.utils.dateparse import parse_datetime
 from django.utils.html import strip_tags
 from django.utils.text import Truncator
-from django.utils.translation import get_language, gettext_lazy as _
+from django.utils.translation import get_language, gettext_lazy as _, override
 from django.views.decorators.cache import cache_page
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
@@ -988,7 +988,8 @@ def _join_form(context: dict, request: HttpRequest) -> tuple[Association | None,
 def tutorials(request: HttpRequest, slug: str | None = None) -> HttpResponse:
     """Display tutorial pages with navigation.
 
-    Shows individual tutorials with previous/next navigation in the user's language.
+    Shows individual tutorials with previous/next navigation, in the user's language
+    if translations are configured for it, otherwise entirely in English.
 
     Args:
         request: Django HTTP request object.
@@ -1001,6 +1002,15 @@ def tutorials(request: HttpRequest, slug: str | None = None) -> HttpResponse:
         Http404: If tutorial with specified slug doesn't exist.
 
     """
+    language = get_language() or "en"
+    if tutorial_translation_directory(language) is None:
+        language = "en"
+    with override(language):
+        return _render_tutorial(request, slug, language)
+
+
+def _render_tutorial(request: HttpRequest, slug: str | None, language: str) -> HttpResponse:
+    """Render a tutorial page, using the translations available for the language."""
     # Initialize base context with contact information
     context = get_lm_contact(request, allow_association=True)
     context["index"] = True
@@ -1022,7 +1032,6 @@ def tutorials(request: HttpRequest, slug: str | None = None) -> HttpResponse:
         context["seq"] = order
 
         # Get all tutorials ordered by sequence for navigation
-        language = get_language() or "en"
         translated = get_tutorial_translation(tutorial.slug, tutorial.name, tutorial.descr or "", language)
         context["list"] = []
         que = LarpManagerTutorial.objects.order_by("order").values_list("name", "order", "slug")

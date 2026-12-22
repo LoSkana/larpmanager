@@ -135,6 +135,24 @@ class TestTutorialTranslation(BaseTestCase):
                 assert get_tutorial_translation("missing", "English", "Text", "de") is None
             _load_translation.cache_clear()
 
+    def test_unusable_translations_are_ignored(self) -> None:
+        """Broken files and missing directories are logged without raising."""
+        with tempfile.TemporaryDirectory() as root:
+            root = Path(root)
+            (root / "incomplete.yaml").write_text("name: Title\n", encoding="utf-8")
+            (root / "malformed.yaml").write_text("name: [\n", encoding="utf-8")
+            (root / "encoding.yaml").write_bytes(b"name: \xff\n")
+            cases = [(root, "incomplete"), (root, "malformed"), (root, "encoding"), (root / "nope", "example")]
+            for directory, slug in cases:
+                with (
+                    self.subTest(slug=slug),
+                    override_settings(TUTORIAL_TRANSLATION_DIRECTORIES={"de": directory}),
+                    self.assertLogs("larpmanager.utils.larpmanager.tutorial_translation", level="ERROR"),
+                ):
+                    assert get_tutorial_translation_name(slug, "de") is None
+                    assert get_tutorial_translation(slug, "English", "Text", "de") is None
+            _load_translation.cache_clear()
+
     def test_configured_language_directories_are_independent(self) -> None:
         """Configured languages and regional variants load the appropriate file."""
         with tempfile.TemporaryDirectory() as root:
@@ -164,6 +182,33 @@ class TestTutorialTranslation(BaseTestCase):
 
 class TestTutorialTranslationView(BaseTestCase):
     """Same-origin tutorial rendering in configured languages."""
+
+    @override_language("en")
+    @override_settings(MULTI_ORGANIZATION=True, TUTORIAL_TRANSLATION_DIRECTORIES={})
+    def test_unconfigured_language_is_entirely_english(self) -> None:
+        """Without translations the interface and the declared language match the English text."""
+        LarpManagerTutorial.objects.create(name="First", slug="first", descr="<p>English text</p>", order=1)
+        LarpManagerTutorial.objects.create(name="Second", slug="second", descr="<p>Other text</p>", order=2)
+        content = self.client.get("/tutorials/second/", HTTP_ACCEPT_LANGUAGE="it").content.decode()
+        assert '<html lang="en">' in content
+        assert "Prev:" in content
+
+    @override_language("en")
+    @override_settings(MULTI_ORGANIZATION=True)
+    def test_broken_translation_does_not_affect_other_tutorials(self) -> None:
+        """A broken file leaves every tutorial reachable, with the English text marked as such."""
+        for order, slug in enumerate(("first", "second"), 1):
+            LarpManagerTutorial.objects.create(name=slug, slug=slug, descr="<p>English text</p>", order=order)
+        with tempfile.TemporaryDirectory() as directory:
+            (Path(directory) / "second.yaml").write_text("name: Title\n", encoding="utf-8")
+            with override_settings(TUTORIAL_TRANSLATION_DIRECTORIES={"de": directory}):
+                for slug in ("first", "second"):
+                    response = self.client.get(f"/tutorials/{slug}/", HTTP_ACCEPT_LANGUAGE="de")
+                    assert response.status_code == HTTPStatus.OK
+                    soup = BeautifulSoup(response.content, "html.parser")
+                    assert soup.html["lang"] == "de"
+                    assert soup.select_one("#tutorial-descr")["lang"] == "en"
+        _load_translation.cache_clear()
 
     @override_language("en")
     @override_settings(MULTI_ORGANIZATION=True, TUTORIAL_TRANSLATION_DIRECTORIES={"de": FIXTURES})

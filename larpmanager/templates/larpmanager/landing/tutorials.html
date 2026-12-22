@@ -31,7 +31,8 @@
             {% if tutorial_translation_missing %}
                 <p role="status">{% trans "No up-to-date translation is available for this tutorial. It is shown in English." %}</p>
             {% endif %}
-            <div id="tutorial-descr">{{ opened.descr | safe }}</div>
+            <div id="tutorial-descr"
+                 {% if tutorial_translation_missing %}lang="en"{% endif %}>{{ opened.descr | safe }}</div>
             <table class="navig {% if iframe %}hide{% endif %}">
                 <tr>
                     <td>
