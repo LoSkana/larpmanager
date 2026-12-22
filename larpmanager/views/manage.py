@@ -20,8 +20,6 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.forms import ChoiceField, Form
@@ -35,7 +33,6 @@ from django.http import (
 )
 from django.shortcuts import redirect, render
 from django.urls import reverse
-from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django_select2.forms import Select2Widget
 from slugify import slugify
@@ -54,7 +51,7 @@ from larpmanager.cache.wwyltd import (
     get_orga_configs_cache,
     get_tutorials_cache,
 )
-from larpmanager.models.event import RegistrationStatus, Run
+from larpmanager.models.event import Run
 from larpmanager.utils.auth.permission import (
     get_event_roles,
     get_index_association_permissions,
@@ -64,12 +61,15 @@ from larpmanager.utils.auth.permission import (
 )
 from larpmanager.utils.core.base import add_first_role_driver, add_intro_driver, get_context, get_event_context
 from larpmanager.utils.core.checks import check_association_context, check_event_context
-from larpmanager.utils.core.common import format_datetime
 from larpmanager.utils.core.dashboard import _compile, _exe_build_lists, _orga_build_lists
 from larpmanager.utils.core.sticky import dismiss_sticky, get_sticky_messages
 from larpmanager.utils.edit.backend import set_suggestion
-from larpmanager.utils.registrations.availability import registration_available
 from larpmanager.utils.registrations.capacity import get_ticket_taken
+from larpmanager.utils.registrations.phase import (
+    AVAILABLE_PHASES,
+    get_registration_phase,
+    get_registration_phase_label,
+)
 from larpmanager.utils.services.module_recap import set_module_recap
 
 
@@ -82,113 +82,6 @@ def manage(request: HttpRequest, event_slug: str | None = None) -> HttpResponse 
     if event_slug:
         return _orga_manage(request, event_slug)
     return _exe_manage(request)
-
-
-def _get_registration_status_code(run: Run) -> tuple[str, Any]:
-    """Get registration status code for a run with additional value.
-
-    Args:
-        run: Run instance to check status for
-
-    Returns:
-        tuple: (status_code, additional_value) where:
-            - external: (code, register_link)
-            - future: (code, registration_open)
-            - primary/filler/waiting: (code, remaining_count)
-            - others: (code, None)
-
-    """
-    features = get_event_features(run.event_id)
-
-    # Use the registration_status field
-    status = run.registration_status
-
-    # Check external registration link
-    if status == RegistrationStatus.EXTERNAL:
-        return "external", run.register_link
-
-    # Check pre-registration
-    if status == RegistrationStatus.PRE:
-        return "preregister", None
-
-    # Check closed status
-    if status == RegistrationStatus.CLOSED:
-        return "closed", None
-
-    # Check registration opening time (future status)
-    if status == RegistrationStatus.FUTURE:
-        if not run.registration_open:
-            return "not_set", None
-        current_datetime = timezone.now()
-        if run.registration_open and run.registration_open > current_datetime:
-            return "future", run.registration_open
-
-    # Check registration closing time (closing status)
-    if status == RegistrationStatus.CLOSING:
-        if not run.registration_open:
-            return "not_set", None
-        current_datetime = timezone.now()
-        if run.registration_open <= current_datetime:
-            return "closed", None
-
-    # For OPEN status, FUTURE with past opening time, or CLOSING before closing time, check registration availability
-    run_status = {}
-    registration_available(run, features, run_status)
-
-    # Determine status based on availability
-    status_priority = ["primary", "filler", "waiting"]
-    for status_type in status_priority:
-        if status_type in run_status:
-            return status_type, run_status.get("count")
-
-    return "closed", None
-
-
-def _get_registration_status(run: Run) -> str:
-    """Get human-readable registration status for a run.
-
-    This function retrieves the registration status code and returns a localized,
-    user-friendly message describing the current registration state for the given run.
-
-    Args:
-        run: Run instance to check status for. Expected to have registration-related
-             attributes that can be processed by _get_registration_status_code().
-
-    Returns:
-        str: Localized status message describing registration state. Returns one of
-             several predefined messages or a formatted datetime string for future
-             registrations.
-
-    Note:
-        Depends on _get_registration_status_code() to provide the status code and
-        any additional values (like datetime for future registrations).
-
-    """
-    # Get the current status code and any additional data from the run
-    status_code, opening_datetime = _get_registration_status_code(run)
-
-    # Define mapping of status codes to localized human-readable messages
-    status_messages = {
-        "external": _("Registrations on external link"),
-        "preregister": _("Pre-registration active"),
-        "not_set": _("Registrations opening not set"),
-        "primary": _("Registrations open"),
-        "filler": _("Reserve registrations"),
-        "waiting": _("Waiting list registrations"),
-        "closed": _("Registration closed"),
-    }
-
-    # Special handling for future registrations with datetime formatting
-    if status_code == "future":
-        # Check if we have a valid datetime to format
-        if opening_datetime:
-            formatted_opening_date = timezone.localtime(opening_datetime).strftime(format_datetime)
-            return _("Registrations opening on: %(date)s") % {"date": formatted_opening_date}
-        # Fallback when datetime is not available
-        return _("Registrations opening not set")
-
-    # Return the appropriate status message or default to closed
-    return status_messages.get(status_code, _("Registration closed"))
 
 
 def _get_registration_counts(run: Run) -> dict:
@@ -308,9 +201,9 @@ def _orga_manage(request: HttpRequest, event_slug: str) -> HttpResponse:
         get_index_association_permissions(request, context, context["association_id"], enforce_check=False)
 
     # Load registration status
-    context["registration_status"] = _get_registration_status(context["run"])
-    status_code, __ = _get_registration_status_code(context["run"])
-    context["registrations_open"] = status_code in ["primary", "filler", "waiting"]
+    phase, phase_value = get_registration_phase(context["run"])
+    context["registration_status"] = get_registration_phase_label(phase, phase_value)
+    context["registrations_open"] = phase in AVAILABLE_PHASES
 
     # Load registration counts if permitted
     if has_event_permission(request, context, event_slug, "orga_registrations"):

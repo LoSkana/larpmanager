@@ -1135,7 +1135,7 @@ def _get_question_update(context: dict, element: Any) -> str:
         element: Element object with thumb attribute for cover questions
 
     Returns:
-        HTML string for the question update content
+        HTML string for the question update content, with user-provided values escaped
 
     """
     # Handle cover question type - return image thumbnail HTML
@@ -1161,6 +1161,8 @@ def _get_question_update(context: dict, element: Any) -> str:
     # Strip HTML tags for editor and text-based question types
     if context["question"].typ in [WritingQuestionType.TEASER, WritingQuestionType.SHEET, BaseQuestionType.EDITOR]:
         display_value = strip_tags(str(display_value))
+    elif context["question"].typ == BaseQuestionType.PARAGRAPH:
+        display_value = strip_paragraph_tags(str(display_value))
 
     # Handle multiple choice and single choice questions
     if context["question"].typ in [BaseQuestionType.MULTIPLE, BaseQuestionType.SINGLE]:
@@ -1172,16 +1174,17 @@ def _get_question_update(context: dict, element: Any) -> str:
             .filter(uuid__in=display_value)
             .order_by("order")
         )
-        display_value = " | ".join(list(query.values_list("name", flat=True)))
+        display_value = escape(" | ".join(query.values_list("name", flat=True)))
     else:
         # check if it is over the character limit
         display_value = str(display_value)
         character_limit = conf_settings.FIELD_SNIPPET_LIMIT
 
-        # Truncate long values and add expand link
-        if len(display_value) > character_limit:
-            display_value = display_value[:character_limit]
-            display_value += f"... <a href='#' class='post_popup' pop='{context['element'].id}' fie='{question_slug}'><i class='fas fa-eye'></i></a>"
+        # Escape after truncating, so entities are never cut, then add expand link to long values
+        is_truncated = len(display_value) > character_limit
+        display_value = escape(display_value[:character_limit])
+        if is_truncated:
+            display_value += f"... <a href='#' class='post_popup' pop='{context['element'].uuid}' fie='{question_slug}'><i class='fas fa-eye'></i></a>"
 
     return display_value
 

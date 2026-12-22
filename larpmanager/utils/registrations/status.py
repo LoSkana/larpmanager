@@ -34,13 +34,15 @@ from larpmanager.cache.feature import get_event_features
 from larpmanager.models.accounting import AccountingItemMembership, PaymentInvoice, PaymentStatus, PaymentType
 from larpmanager.models.event import DevelopStatus, PreRegistration, RegistrationStatus, Run
 from larpmanager.models.member import Member, Membership, MembershipStatus, get_user_membership
-from larpmanager.utils.core.common import get_time_diff_today
 from larpmanager.utils.core.exceptions import RewokedMembershipError
 from larpmanager.utils.registrations.availability import registration_available
 from larpmanager.utils.registrations.casting_status import registration_status_characters
 from larpmanager.utils.registrations.characters import registration_find
+from larpmanager.utils.registrations.phase import RegistrationPhase, get_registration_phase
 
 if TYPE_CHECKING:
+    from datetime import datetime
+
     from larpmanager.models.registration import Registration
 
 
@@ -536,19 +538,6 @@ def registration_status(context: dict, run: Run, member: Member) -> dict:
         if _status_member_signup(context, run, member, registration, features, register_url, run_status):
             return run_status
 
-    # Concluded and cancelled runs accept no new registrations
-    if run.development in (DevelopStatus.DONE, DevelopStatus.CANC):
-        run_status["open"] = False
-        run_status["text"] = _("Registrations closed")
-        if run.development == DevelopStatus.DONE:
-            run_status["text_long"] = _("This event has concluded")
-        else:
-            run_status["text_long"] = _("This event has been cancelled")
-        return run_status
-
-    if run.end and get_time_diff_today(run.end) < 0:
-        return run_status
-
     return _check_run_status(context, run, member, run_status, register_url)
 
 
@@ -579,107 +568,84 @@ def _status_member_signup(
 
 
 def _check_run_status(context: dict, run: Run, member: Member, run_status: dict, register_url: str) -> dict:
-    """Fill run status dict based on run registrations status field."""
-    # Check registration status field
-    status = run.registration_status
+    """Fill run status dict with the wording of the registration phase, for a member not signed up."""
+    phase, phase_value = get_registration_phase(run, run_status)
 
-    # Handle closed status
-    if status == RegistrationStatus.CLOSED:
-        run_status["open"] = False
-        run_status["text"] = _("Registrations closed")
-        run_status["text_long"] = _("Registrations for this event are currently closed")
-        return run_status
-
-    # Handle external registration - redirect is handled in view layer
-    if status == RegistrationStatus.EXTERNAL:
-        run_status["open"] = True
-        run_status["text"] = _("Registrations are open!")
-        run_status["text_long"] = _("Registrations are open: sign up now to secure your spot!")
-        run_status["url"] = register_url
-        return run_status
-
-    # Handle pre-registration status
-    if status == RegistrationStatus.PRE:
+    if phase == RegistrationPhase.PREREGISTER:
         return _status_preregister(run, member, run_status, context)
 
-    # Handle future registration opening, or normal open
-    return _status_future_open(run, register_url, run_status)
-
-
-def _status_future_open(run: Run, register_url: str, run_status: dict) -> dict:
-    """Update run status based on availability."""
-    if run.registration_status == RegistrationStatus.FUTURE:
-        current_datetime = timezone.now()
-
-        if run.registration_open and run.registration_open > current_datetime:
-            run_status["open"] = False
-            opening_text = _("Registrations will open on %(date)s at %(time)s") % {
-                "date": formats.date_format(timezone.localtime(run.registration_open), "j E Y"),
-                "time": timezone.localtime(run.registration_open).strftime("%H:%M"),
-            }
-            run_status["text"] = run_status.get("text") or opening_text
-            run_status["text_long"] = run_status.get("text_long") or opening_text
-            return run_status
-
-        if not run.registration_open:
-            run_status["open"] = False
-            run_status["text"] = run_status.get("text") or _("Registrations not yet open")
-            run_status["text_long"] = run_status.get("text_long") or _(
-                "Registrations for this event have not opened yet"
-            )
-            return run_status
-
-    if run.registration_status == RegistrationStatus.CLOSING:
-        current_datetime = timezone.now()
-
-        if run.registration_open and run.registration_open < current_datetime:
-            run_status["open"] = False
-            run_status["text"] = run_status.get("text") or _("Registrations closed")
-            run_status["text_long"] = run_status.get("text_long") or _(
-                "Registrations for this event are currently closed"
-            )
-            return run_status
-
-    # signup open, not already signed in
-    messages = {
-        "primary": _("Registrations are open!"),
-        "filler": _("Sign up as a reserve!"),
-        "waiting": _("Join the waiting list!"),
-    }
-    messages_long = {
-        "primary": _("Registrations are open: sign up now to secure your spot!"),
-        "filler": _("Primary spots are sold out, but you can still sign up as a reserve!"),
-        "waiting": _("The event is sold out, but you can join the waiting list to be notified if a spot frees up!"),
-    }
-
-    # pick the first matching message (or None)
-    selected_key = next((key for key in messages if key in run_status), None)
-    selected_message = messages.get(selected_key)
-    selected_message_long = messages_long.get(selected_key)
-
-    # if it's a primary/filler, copy over the additional details
-    if selected_message and any(key in run_status for key in ("primary", "filler")):
-        run_status["details"] = run_status["additional"]
-
-    # wrap in a link if we have a message, otherwise show closed
-    if selected_message:
-        run_status["text"] = selected_message
-        run_status["text_long"] = selected_message_long
-        run_status["url"] = register_url
-        if run.registration_status == RegistrationStatus.CLOSING and run.registration_open:
-            closing_details = _("Registrations close on %(date)s at %(time)s") % {
-                "date": formats.date_format(timezone.localtime(run.registration_open), "j E Y"),
-                "time": timezone.localtime(run.registration_open).strftime("%H:%M"),
-            }
-            if run_status.get("details"):
-                run_status["details"] += " - " + closing_details
-            else:
-                run_status["details"] = closing_details
-    else:
+    if phase == RegistrationPhase.CONCLUDED:
+        _status_concluded(run, run_status)
+    elif phase == RegistrationPhase.FUTURE:
+        run_status["open"] = False
+        opening_text = _("Registrations will open on %(date)s at %(time)s") % _get_date_time_params(phase_value)
+        run_status["text"] = opening_text
+        run_status["text_long"] = opening_text
+    elif phase == RegistrationPhase.NOT_SET:
+        run_status["open"] = False
+        run_status["text"] = _("Registrations not yet open")
+        run_status["text_long"] = _("Registrations for this event have not opened yet")
+    elif phase in (RegistrationPhase.CLOSED, RegistrationPhase.SOLD_OUT):
+        # A sold out run is still open: gifts already bought can be managed
+        run_status["open"] = phase == RegistrationPhase.SOLD_OUT
         run_status["text"] = _("Registrations closed")
         run_status["text_long"] = _("Registrations for this event are currently closed")
+    else:
+        _status_available(run, phase, register_url, run_status)
 
     return run_status
+
+
+def _get_date_time_params(value: datetime) -> dict[str, str]:
+    """Return the local date and time used in the opening and closing messages."""
+    local_value = timezone.localtime(value)
+    return {"date": formats.date_format(local_value, "j E Y"), "time": local_value.strftime("%H:%M")}
+
+
+def _status_concluded(run: Run, run_status: dict) -> None:
+    """Update run status of a concluded or cancelled run; a run only past its end date shows no message."""
+    messages_long = {
+        DevelopStatus.DONE: _("This event has concluded"),
+        DevelopStatus.CANC: _("This event has been cancelled"),
+    }
+    if run.development in messages_long:
+        run_status["open"] = False
+        run_status["text"] = _("Registrations closed")
+        run_status["text_long"] = messages_long[run.development]
+
+
+def _status_available(run: Run, phase: RegistrationPhase, register_url: str, run_status: dict) -> None:
+    """Update run status of a run accepting registrations, with the link to sign up."""
+    open_messages = (
+        _("Registrations are open!"),
+        _("Registrations are open: sign up now to secure your spot!"),
+    )
+    phase_messages = {
+        RegistrationPhase.EXTERNAL: open_messages,
+        RegistrationPhase.PRIMARY: open_messages,
+        RegistrationPhase.FILLER: (
+            _("Sign up as a reserve!"),
+            _("Primary spots are sold out, but you can still sign up as a reserve!"),
+        ),
+        RegistrationPhase.WAITING: (
+            _("Join the waiting list!"),
+            _("The event is sold out, but you can join the waiting list to be notified if a spot frees up!"),
+        ),
+    }
+    run_status["text"], run_status["text_long"] = phase_messages[phase]
+    run_status["url"] = register_url
+
+    if phase in (RegistrationPhase.PRIMARY, RegistrationPhase.FILLER):
+        run_status["details"] = run_status["additional"]
+
+    if run.registration_status == RegistrationStatus.CLOSING and run.registration_open:
+        closing_details = _("Registrations close on %(date)s at %(time)s") % _get_date_time_params(
+            run.registration_open
+        )
+        if run_status.get("details"):
+            run_status["details"] += " - " + closing_details
+        else:
+            run_status["details"] = closing_details
 
 
 def _status_preregister(run: Run, member: Member, run_status: dict, context: dict | None = None) -> dict:

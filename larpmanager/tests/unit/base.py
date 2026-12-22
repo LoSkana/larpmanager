@@ -38,7 +38,7 @@ from larpmanager.models.access import EventPermission, EventRole, PermissionModu
 from larpmanager.models.accounting import DiscountType
 from larpmanager.models.association import DEFAULT_TIMEZONE, Association
 from larpmanager.models.base import Feature
-from larpmanager.models.event import DevelopStatus, Event, Run
+from larpmanager.models.event import DevelopStatus, Event, RegistrationStatus, Run
 from larpmanager.models.member import Member, NotificationQueue
 from larpmanager.models.miscellanea import EmailContent, EmailRecipient
 from larpmanager.models.registration import Registration
@@ -530,9 +530,10 @@ class SharedRequestsTestCase(BaseTestCase):
     """Helpers to build events linked by their signup requests."""
 
     def create_approval_event(self, name: str, **kwargs: Any) -> Event:
-        """Create a visible event with the approval process enabled (its first run is created by signals)."""
+        """Create a visible event with open registrations and approval process (signals create its first run)."""
         event = self.create_event(name=name, **kwargs)
         self.set_development(event, DevelopStatus.SHOW)
+        Run.objects.filter(event=event).update(registration_status=RegistrationStatus.OPEN)
         save_single_config(event, APPROVAL, True)
         return event
 
