@@ -36,7 +36,7 @@ from cryptography.hazmat.decrepit.ciphers.algorithms import TripleDES
 from cryptography.hazmat.primitives.ciphers import Cipher, modes
 from django.urls import reverse
 
-from larpmanager.accounting.gateway import CURRENCY_TO_CENTS_MULTIPLIER
+from larpmanager.accounting.gateway import CURRENCY_TO_CENTS_MULTIPLIER, PaymentGateway
 from larpmanager.accounting.invoice import get_gateway_invoice, invoice_received_money
 from larpmanager.models.accounting import PaymentInvoice
 from larpmanager.models.association import Association
@@ -454,3 +454,10 @@ class RedSysClient:
 
         # Return order number for successful payment processing
         return order_number
+
+
+REDSYS_GATEWAY = PaymentGateway(
+    slug="redsys",
+    required_keys=("redsys_merchant_code", "redsys_merchant_terminal", "redsys_merchant_currency", "redsys_secret_key"),
+    prepare_form=get_redsys_form,
+)

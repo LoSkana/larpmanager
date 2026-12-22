@@ -53,7 +53,7 @@ from django.db import transaction
 from django.urls import reverse
 from httpx import URL, AsyncClient, Auth, Client, Headers, Request, Response
 
-from larpmanager.accounting.gateway import CURRENCY_TO_CENTS_MULTIPLIER, GatewayError
+from larpmanager.accounting.gateway import CURRENCY_TO_CENTS_MULTIPLIER, GatewayError, PaymentGateway
 from larpmanager.accounting.invoice import get_gateway_invoice, invoice_received_money
 from larpmanager.models.accounting import PaymentInvoice, PaymentStatus
 from larpmanager.utils.core.base import get_context, update_payment_details
@@ -454,3 +454,10 @@ def satispay_webhook(request: HttpRequest) -> None:
     payment_id = request.GET.get("payment_id", "")
     context = get_context(request)
     satispay_verify(context, payment_id)
+
+
+SATISPAY_GATEWAY = PaymentGateway(
+    slug="satispay",
+    required_keys=("satispay_key_id",),
+    prepare_form=get_satispay_form,
+)

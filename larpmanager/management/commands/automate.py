@@ -37,6 +37,7 @@ from django.utils import dateparse, timezone
 from imagekit.registry import cachefile_registry, generator_registry
 
 from larpmanager.accounting.balance import check_accounting, check_run_accounting
+from larpmanager.accounting.gateway.registry import PAYMENT_GATEWAYS
 from larpmanager.accounting.token_credit import get_regs, get_regs_paying_incomplete
 from larpmanager.cache.basic import (
     get_association_basic_cache,
@@ -615,7 +616,6 @@ class Command(BaseCommand):
         PaymentInvoice.objects.filter(status=PaymentStatus.CREATED, created__lte=reference_date).delete()
 
     _GATEWAY_STUCK_RATIO_THRESHOLD = 0.5
-    _NON_GATEWAY_METHOD_SLUGS = ("wire", "paypal_nf", "any")
 
     @staticmethod
     def check_gateway_payments() -> None:
@@ -628,7 +628,7 @@ class Command(BaseCommand):
         never-checked invoices points to a gateway integration failure.
         """
         reference_date = timezone.now() - timedelta(days=3)
-        gateway_methods = PaymentMethod.objects.exclude(slug__in=Command._NON_GATEWAY_METHOD_SLUGS)
+        gateway_methods = PaymentMethod.objects.filter(slug__in=PAYMENT_GATEWAYS)
 
         for method in gateway_methods:
             created_count = PaymentInvoice.objects.filter(

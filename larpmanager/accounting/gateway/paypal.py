@@ -31,8 +31,10 @@ from paypal.standard.forms import PayPalPaymentsForm
 from paypal.standard.models import ST_PP_COMPLETED
 
 from larpmanager.accounting.base import get_payment_details
+from larpmanager.accounting.gateway import PaymentGateway
 from larpmanager.accounting.invoice import invoice_received_money
 from larpmanager.models.accounting import PaymentInvoice
+from larpmanager.models.association import Currency
 
 if TYPE_CHECKING:
     from decimal import Decimal
@@ -58,7 +60,7 @@ def get_paypal_form(request: HttpRequest, context: dict, invoice: PaymentInvoice
     paypal_payment_data = {
         "business": context["paypal_id"],
         "amount": amount,
-        "currency_code": context["payment_currency"],
+        "currency_code": context["payment_currency"] or Currency.EUR.label,
         "item_name": invoice.causal,
         "invoice": invoice.cod,
         "notify_url": request.build_absolute_uri(reverse("paypal-ipn")),
@@ -106,8 +108,8 @@ def handle_valid_paypal_ipn(ipn_obj: Any) -> bool | None:
             return None
 
         # Verify payment currency matches expected currency
-        expected_currency = payment_config.get("payment_currency")
-        if expected_currency and ipn_obj.mc_currency != expected_currency:
+        expected_currency = invoice.association.get_payment_currency_display() or Currency.EUR.label
+        if ipn_obj.mc_currency != expected_currency:
             logger.error(
                 "PayPal IPN: Currency mismatch. Expected: %s, Got: %s, Invoice: %s",
                 expected_currency,
@@ -130,3 +132,11 @@ def handle_invalid_paypal_ipn(invalid_ipn_object: Any) -> None:
     """Handle invalid PayPal IPN notifications."""
     invoice_code = getattr(invalid_ipn_object, "invoice", "unknown")
     logger.error("PayPal IPN validation failed for invoice: %s", invoice_code)
+
+
+PAYPAL_GATEWAY = PaymentGateway(
+    slug="paypal",
+    required_keys=("paypal_id",),
+    prepare_form=get_paypal_form,
+    legacy=True,
+)

@@ -30,7 +30,7 @@ from typing import TYPE_CHECKING
 import requests
 from django.urls import reverse
 
-from larpmanager.accounting.gateway import GatewayError
+from larpmanager.accounting.gateway import GatewayError, PaymentGateway
 from larpmanager.accounting.invoice import get_gateway_invoice, invoice_received_money
 from larpmanager.utils.core.base import get_context, update_payment_details
 from larpmanager.utils.larpmanager.tasks import notify_admins
@@ -260,3 +260,10 @@ def sumup_webhook(request: HttpRequest) -> bool:
         return False
 
     return bool(invoice_received_money(invoice, amount, payment_method="sumup"))
+
+
+SUMUP_GATEWAY = PaymentGateway(
+    slug="sumup",
+    required_keys=("sumup_merchant_id", "sumup_client_id", "sumup_client_secret"),
+    prepare_form=get_sumup_form,
+)

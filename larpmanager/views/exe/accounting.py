@@ -37,6 +37,7 @@ from larpmanager.accounting.balance import (
     check_accounting,
     get_run_accounting,
 )
+from larpmanager.accounting.gateway.registry import PAYMENT_GATEWAYS
 from larpmanager.accounting.invoice import invoice_verify
 from larpmanager.cache.basic import get_run_association_id
 from larpmanager.forms.accounting import ExePaymentForm
@@ -1265,7 +1266,7 @@ def exe_verification(request: HttpRequest) -> HttpResponse:
     context["todo"] = (
         PaymentInvoice.objects.filter(association_id=context["association_id"], verified=False)
         .exclude(status=PaymentStatus.CREATED)
-        .exclude(method__slug__in=["redsys", "satispay", "paypal", "paypal_v2", "stripe", "sumup"])
+        .exclude(method__slug__in=PAYMENT_GATEWAYS)
         .select_related("method")
     )
 
