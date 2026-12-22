@@ -203,7 +203,7 @@ class QuestionStatus(models.TextChoices):
     OPTIONAL = "o", _("Optional")
     MANDATORY = "m", _("Mandatory")
     DISABLED = "d", _("Read only")
-    LOCKED = "l", _("Read only once saved")
+    LOCKED = "l", _("Locked once answered")
     HIDDEN = "h", _("Hidden")
 
     @classmethod

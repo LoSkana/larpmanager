@@ -102,6 +102,13 @@
                                     <h3>{% trans "Summary" %}</h3>
                                 </th>
                             </tr>
+                            {% if form.has_final_choices %}
+                                <tr>
+                                    <td>
+                                        <i>{% trans "Some choices of this registration are final: once saved, they cannot be changed anymore." %}</i>
+                                    </td>
+                                </tr>
+                            {% endif %}
                             {% if "membership" in association.features %}
                                 {% if not features.laog and membership_amount %}
                                     {% if membership_fee == "done" %}

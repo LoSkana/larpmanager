@@ -4820,15 +4820,6 @@ INSERT INTO public.auth_user VALUES (2, 'banana', '2025-01-01 00:00:00.000000+01
 INSERT INTO public.auth_user VALUES (3, 'banana', NULL, false, 'user@test.it', '', '', 'user@test.it', false, true, '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.auth_user VALUES (4, 'banana', NULL, false, 'player@test.it', '', '', 'player@test.it', false, true, '2025-01-01 00:00:00.000000+01');
 
-INSERT INTO public.background_task VALUES (1, 'larpmanager.utils.larpmanager.tasks.my_send_mail_bkg', '[[1], {"active_timezone": "UTC"}]', '9cd540e16df43a6f30cf2f70867c63843f39cfb8', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'mail', 0, NULL, '', NULL, NULL, NULL, NULL);
-INSERT INTO public.background_task VALUES (2, 'larpmanager.utils.publication.base.publish_event', '[[1], {"active_timezone": "UTC"}]', '5b557bba5c005da79b5e14165bd7f29b86643397', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'pub', 0, NULL, '', NULL, NULL, NULL, NULL);
-INSERT INTO public.background_task VALUES (3, 'larpmanager.accounting.registration.check_registration_background', '[[""], {"active_timezone": "UTC"}]', 'd515623a2f07a9974857b92edbf961ad409bdeb4', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'acc', 0, NULL, '', NULL, NULL, NULL, NULL);
-INSERT INTO public.background_task VALUES (4, 'larpmanager.utils.publication.base.publish_event_role', '[[1], {"active_timezone": "UTC"}]', '29df7ce9ebb8397820823eceb11b4882a7c20cca', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'pub', 0, NULL, '', NULL, NULL, NULL, NULL);
-INSERT INTO public.background_task VALUES (5, 'larpmanager.utils.larpmanager.tasks.my_send_mail_bkg', '[[2], {"active_timezone": "UTC"}]', '7d18a51d0a72825ea5dd44453e4506859f6f41d2', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'mail', 0, NULL, '', NULL, NULL, NULL, NULL);
-INSERT INTO public.background_task VALUES (6, 'larpmanager.accounting.registration.check_registration_background', '[[""], {"active_timezone": "UTC"}]', 'd515623a2f07a9974857b92edbf961ad409bdeb4', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'acc', 0, NULL, '', NULL, NULL, NULL, NULL);
-INSERT INTO public.background_task VALUES (7, 'larpmanager.cache.rels.refresh_character_relationships_background', '[[1], {"active_timezone": "UTC"}]', 'f5b20c558089cd47e5b87b0e6402e6b57adb3631', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'cache-rels', 0, NULL, '', NULL, NULL, NULL, NULL);
-INSERT INTO public.background_task VALUES (8, 'larpmanager.utils.services.character.update_character_referenced_chars_background', '[[1], {"active_timezone": "UTC"}]', 'b087c725f1429ec0db3cd4088ec2987c01430984', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'cache-rels', 0, NULL, '', NULL, NULL, NULL, NULL);
-
 INSERT INTO public.django_migrations VALUES (1, 'contenttypes', '0001_initial', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (2, 'auth', '0001_initial', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (3, 'account', '0001_initial', '2025-01-01 00:00:00.000000+01');
@@ -4924,7 +4915,6 @@ INSERT INTO public.django_migrations VALUES (92, 'larpmanager', '0044_alter_fact
 INSERT INTO public.django_migrations VALUES (93, 'larpmanager', '0045_association_demo', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (94, 'larpmanager', '0046_alter_faction_typ', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (95, 'larpmanager', '0047_alter_registrationquestion_status_and_more', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (272, 'socialaccount', '0001_initial', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (96, 'larpmanager', '0048_remove_quest_open_show_remove_trait_keywords_and_more', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (97, 'larpmanager', '0049_alter_association_sec_rgb', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (98, 'larpmanager', '0050_character_access_token', '2025-01-01 00:00:00.000000+01');
@@ -5093,21 +5083,22 @@ INSERT INTO public.django_migrations VALUES (260, 'larpmanager', '0208_larpmanag
 INSERT INTO public.django_migrations VALUES (261, 'larpmanager', '0209_secure_media_paths', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (262, 'larpmanager', '0210_eventbutton_new_tab', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (263, 'larpmanager', '0211_quantity_question', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (264, 'larpmanager', '0212_alter_member_gender', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (265, 'otp_static', '0001_initial', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (266, 'otp_static', '0002_throttling', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (267, 'otp_static', '0003_add_timestamps', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (268, 'otp_totp', '0001_initial', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (269, 'otp_totp', '0002_auto_20190420_0723', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (270, 'otp_totp', '0003_add_timestamps', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (271, 'sessions', '0001_initial', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (273, 'socialaccount', '0002_token_max_lengths', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (274, 'socialaccount', '0003_extra_data_default_dict', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (275, 'socialaccount', '0004_app_provider_id_settings', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (276, 'socialaccount', '0005_socialtoken_nullable_app', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (277, 'socialaccount', '0006_alter_socialaccount_extra_data', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (282, 'larpmanager', '0212_remove_unused_models', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (283, 'larpmanager', '0213_publisher_api_key_hash', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (264, 'larpmanager', '0212_remove_unused_models', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (265, 'larpmanager', '0213_publisher_api_key_hash', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (266, 'larpmanager', '0214_question_status_locked', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (267, 'otp_static', '0001_initial', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (268, 'otp_static', '0002_throttling', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (269, 'otp_static', '0003_add_timestamps', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (270, 'otp_totp', '0001_initial', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (271, 'otp_totp', '0002_auto_20190420_0723', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (272, 'otp_totp', '0003_add_timestamps', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (273, 'sessions', '0001_initial', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (274, 'socialaccount', '0001_initial', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (275, 'socialaccount', '0002_token_max_lengths', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (276, 'socialaccount', '0003_extra_data_default_dict', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (277, 'socialaccount', '0004_app_provider_id_settings', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (278, 'socialaccount', '0005_socialtoken_nullable_app', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (279, 'socialaccount', '0006_alter_socialaccount_extra_data', '2025-01-01 00:00:00.000000+01');
 
 INSERT INTO public.larpmanager_association VALUES (1, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Test Orga', 'def', '2025-01-01 00:00:00.000000+01', 'association/d3f86006e94d41849dfd79d1172b9074.jpg', '', '', 'test@test.it', 'e', '', '', '', '', NULL, NULL, NULL, 'f', '', false, false, '\x5049644e665a4348497a436f4934724659396a76514c744f7254724c31564232717746464351364c566e343d', '', 1, false, 'u1', NULL, 'Europe/Rome');
 
@@ -5180,8 +5171,8 @@ INSERT INTO public.larpmanager_characterconfig VALUES (1, NULL, false, '2025-01-
 INSERT INTO public.larpmanager_emailcontent VALUES (1, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', '[Test Orga] Role approval Admin', 'Access the management panel <a href=''https://def.larpmanager.com/manage/''>from here</a>!', NULL, '[Test Orga] Role approval Admin', 1, NULL, 'u1', NULL, NULL, false);
 INSERT INTO public.larpmanager_emailcontent VALUES (2, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', '[Test Orga] Role approval Organizer per Test Larp', 'Access the management panel <a href=''https://def.larpmanager.com/test/manage/''>from here</a>!', NULL, '[Test Orga] Role approval Organizer per Test Larp', 1, 1, 'u2', NULL, NULL, false);
 
-INSERT INTO public.larpmanager_emailrecipient VALUES (1, NULL, false, 'u1', '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'admin@test.it', NULL, 'en', 1, NULL);
-INSERT INTO public.larpmanager_emailrecipient VALUES (2, NULL, false, 'u2', '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'admin@test.it', NULL, 'en', 2, NULL);
+INSERT INTO public.larpmanager_emailrecipient VALUES (1, NULL, false, 'u1', '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'admin@test.it', NULL, 'en', 1, 'forbidden');
+INSERT INTO public.larpmanager_emailrecipient VALUES (2, NULL, false, 'u2', '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'admin@test.it', NULL, 'en', 2, 'forbidden');
 
 INSERT INTO public.larpmanager_event VALUES (1, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'test', 'Test Larp', NULL, NULL, NULL, '<p>testone</p>', '', true, '', '', '', '', 10, 0, 0, '', '', '', NULL, NULL, NULL, false, 1, NULL, 'u1');
 
@@ -8316,13 +8307,13 @@ SELECT pg_catalog.setval('public.axes_accesslog_id_seq', 1, false);
 
 SELECT pg_catalog.setval('public.background_task_completedtask_id_seq', 1, false);
 
-SELECT pg_catalog.setval('public.background_task_id_seq', 8, true);
+SELECT pg_catalog.setval('public.background_task_id_seq', 1, false);
 
 SELECT pg_catalog.setval('public.django_admin_log_id_seq', 1, false);
 
 SELECT pg_catalog.setval('public.django_content_type_id_seq', 1, false);
 
-SELECT pg_catalog.setval('public.django_migrations_id_seq', 283, true);
+SELECT pg_catalog.setval('public.django_migrations_id_seq', 279, true);
 
 SELECT pg_catalog.setval('public.larpmanager_abilityexp_visible_characters_id_seq', 1, false);
 
@@ -12948,4 +12939,4 @@ ALTER TABLE ONLY public.socialaccount_socialaccount
     ADD CONSTRAINT socialaccount_socialaccount_user_id_8146e70c_fk_auth_user_id FOREIGN KEY (user_id) REFERENCES public.auth_user(id) DEFERRABLE INITIALLY DEFERRED;
 
 
--- LARPMANAGER_SCHEMA_VERSION: 0213_publisher_api_key_hash
+-- LARPMANAGER_SCHEMA_VERSION: 0214_question_status_locked

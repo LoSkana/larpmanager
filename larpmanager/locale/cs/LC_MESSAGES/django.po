@@ -369,6 +369,9 @@ msgstr "Událost"
 msgid "Field"
 msgstr "Pole"
 
+msgid "Flags"
+msgstr "Vlajky"
+
 msgctxt "event"
 msgid "Genre"
 msgstr "Žánr"
@@ -2671,6 +2674,9 @@ msgstr "sbírky"
 msgid "text length"
 msgstr "délka textu"
 
+msgid "unsubscribe"
+msgstr "odhlásit se"
+
 msgid "A4 landscape"
 msgstr "A4 na šířku"
 
@@ -2769,6 +2775,9 @@ msgstr "Sekce formuláře"
 
 msgid "Full payment"
 msgstr "Úplná platba"
+
+msgid "Guild invite"
+msgstr "Pozvánka do cechu"
 
 #, python-format
 msgid "Hi %(name)s,"
@@ -4572,6 +4581,9 @@ msgstr "Přepnout režim celé obrazovky"
 msgid "Total collection:"
 msgstr "Celková sbírka:"
 
+msgid "Unknown character"
+msgstr "Neznámý znak"
+
 msgid "Your character is"
 msgstr "Tvoje postava je"
 
@@ -4767,6 +4779,9 @@ msgstr "Registrační e-mail"
 
 msgid "Registrations open"
 msgstr "Registrace jsou otevřeny"
+
+msgid "Removed from guild"
+msgstr "Vyloučen z cechu"
 
 msgid "Request submitted:"
 msgstr "Odeslana žádost:"
@@ -5113,6 +5128,9 @@ msgstr "Datum posledního členství"
 
 msgid "List of other users:"
 msgstr "Seznam dalších uživatelů:"
+
+msgid "Locked once answered"
+msgstr "Po zodpovězení se zamkne"
 
 msgid "Mail added to queue!"
 msgstr "Mail přidán do fronty!"
@@ -8692,6 +8710,9 @@ msgstr "Zadej, jak jsou výdaje rozděleny v rozpočtu"
 
 msgid "Extra price applied when this quota is active"
 msgstr "Cena navíc se použije, když je tato kvóta aktivní"
+
+msgid "Final choice, it cannot be changed once saved"
+msgstr "Konečný výběr, po uložení jej již nelze změnit"
 
 msgid "How can I exercise my data protection rights?"
 msgstr "Jak mohu uplatnit svá práva v oblasti ochrany osobních údajů?"
@@ -12765,6 +12786,13 @@ msgstr ""
 "informoval/a o své platbě."
 
 msgid ""
+"The question can be filled while it has no answer, then the player cannot "
+"change it"
+msgstr ""
+"Otázku lze vyplnit, i když na ni zatím není odpověď; hráč ji pak nemůže "
+"změnit."
+
+msgid ""
 "The ticket cost will be divided equally among the indicated number of "
 "installments."
 msgstr "Cena vstupenky bude rozdělena rovnoměrně mezi uvedený počet splátek."
@@ -13371,6 +13399,13 @@ msgid ""
 "uploaded data."
 msgstr ""
 "Pozor, existující volání se stejným názvem budou přepsána nahranými daty."
+
+msgid ""
+"Some choices of this registration are final: once saved, they cannot be "
+"changed anymore."
+msgstr ""
+"Některá nastavení v tomto registračním formuláři jsou konečná: jakmile je "
+"uložíte, již je nelze změnit."
 
 msgid ""
 "Total amount of money expected if all registered participants fully pay "
@@ -17420,12 +17455,3 @@ msgstr ""
 "fobií), spouštěcích témat ('čar a závojů', nemůžeme slíbit, že na ně během "
 "akce nenarazíš, ale zajistíme, aby nebyly součástí tvých hlavních Questů). "
 "Pokud nemáš věci k nahlášení, nech prázdné!"
-
-msgid "Read only once saved"
-msgstr "Přečíst až po uložení"
-
-msgid ""
-"The question can be filled when first saved, then the player cannot change "
-"it"
-msgstr ""
-"Otázku lze vyplnit při prvním uložení, poté ji hráč již nemůže změnit."

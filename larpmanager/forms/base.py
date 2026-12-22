@@ -254,6 +254,7 @@ class BaseModelForm(FormMixin, forms.ModelForm):
         self.unavail = {}
         self.max_lengths = {}
         self._has_mandatory = False
+        self.has_final_choices = False
 
     @property
     def has_mandatory(self) -> bool:
@@ -1089,6 +1090,10 @@ class BaseRegistrationForm(BaseModelFormRun):
         if not field_key:
             return field_key
 
+        # A locked question is read only once it has a saved value, until then the choice is final once saved
+        if not is_organizer and question["status"] == QuestionStatus.LOCKED:
+            is_field_active = self._lock_saved_choice(field_key)
+
         # Apply user-specific field state (disabled/enabled)
         if not is_organizer:
             self._apply_field_state(field_key, is_field_active=is_field_active)
@@ -1126,11 +1131,30 @@ class BaseRegistrationForm(BaseModelFormRun):
                 return None
             return False, False
 
-        # Locked questions are filled on creation (the ticket always being required), then shown read only
+        # Locked questions can be filled while they have no value (the ticket always being required)
         if question["status"] == QuestionStatus.LOCKED:
-            return (False, False) if self._is_edit else (True, question["typ"] == RegistrationQuestionType.TICKET)
+            return True, question["typ"] == RegistrationQuestionType.TICKET
 
         return True, question["status"] == QuestionStatus.MANDATORY
+
+    def _lock_saved_choice(self, field_key: str) -> bool:
+        """Return whether a locked field can still be filled, marking it final or read only.
+
+        Only a value saved on the instance locks the field: a new instance, or a question added after
+        the instance was saved, can still be filled. Values prefilled on a new form do not count.
+        """
+        value = self.initial.get(field_key) if self._is_edit else None
+        if value not in (None, "", [], (), {}):
+            self.fields[field_key].required = False
+            return False
+
+        self.has_final_choices = True
+        hint = _("Final choice, it cannot be changed once saved")
+        help_text = self.fields[field_key].help_text
+        self.fields[field_key].help_text = f'<span class="choice-hint">{hint}</span>' + (
+            f" - {help_text}" if help_text else ""
+        )
+        return True
 
     def _apply_field_state(self, field_key: str, *, is_field_active: bool) -> None:
         """Mark the field as disabled and add a read only hint to its help text when not editable.

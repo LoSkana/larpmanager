@@ -14,12 +14,12 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='registrationquestion',
             name='status',
-            field=models.CharField(choices=[('o', 'Optional'), ('m', 'Mandatory'), ('d', 'Read only'), ('l', 'Read only once saved'), ('h', 'Hidden')], default='o', max_length=1, verbose_name='Status'),
+            field=models.CharField(choices=[('o', 'Optional'), ('m', 'Mandatory'), ('d', 'Read only'), ('l', 'Locked once answered'), ('h', 'Hidden')], default='o', max_length=1, verbose_name='Status'),
         ),
         migrations.AlterField(
             model_name='writingquestion',
             name='status',
-            field=models.CharField(choices=[('o', 'Optional'), ('m', 'Mandatory'), ('d', 'Read only'), ('l', 'Read only once saved'), ('h', 'Hidden')], default='o', max_length=1, verbose_name='Status'),
+            field=models.CharField(choices=[('o', 'Optional'), ('m', 'Mandatory'), ('d', 'Read only'), ('l', 'Locked once answered'), ('h', 'Hidden')], default='o', max_length=1, verbose_name='Status'),
         ),
         migrations.AlterField(
             model_name='member',

@@ -369,6 +369,9 @@ msgstr "Εκδήλωση"
 msgid "Field"
 msgstr "Πεδίο"
 
+msgid "Flags"
+msgstr "Σημαίες"
+
 msgctxt "event"
 msgid "Genre"
 msgstr "Είδος"
@@ -2671,6 +2674,9 @@ msgstr "έρανοι"
 msgid "text length"
 msgstr "μήκος κειμένου"
 
+msgid "unsubscribe"
+msgstr "κατάργηση εγγραφής"
+
 msgid "A4 landscape"
 msgstr "A4 οριζόντιο"
 
@@ -2769,6 +2775,9 @@ msgstr "Ενότητα φόρμας"
 
 msgid "Full payment"
 msgstr "Πλήρης πληρωμή"
+
+msgid "Guild invite"
+msgstr "Πρόσκληση σε συντεχνία"
 
 #, python-format
 msgid "Hi %(name)s,"
@@ -4572,6 +4581,9 @@ msgstr "Εναλλαγή πλήρους οθόνης"
 msgid "Total collection:"
 msgstr "Συνολική συλλογή:"
 
+msgid "Unknown character"
+msgstr "Άγνωστος χαρακτήρας"
+
 msgid "Your character is"
 msgstr "Ο χαρακτήρας σου είναι"
 
@@ -4767,6 +4779,9 @@ msgstr "Email εγγραφής"
 
 msgid "Registrations open"
 msgstr "Οι εγγραφές είναι ανοιχτές"
+
+msgid "Removed from guild"
+msgstr "Αποβλήθηκε από τη συντεχνία"
 
 msgid "Request submitted:"
 msgstr "Υποβλήθηκε αίτημα:"
@@ -5113,6 +5128,9 @@ msgstr "Ημερομηνία τελευταίας εγγραφής μέλους"
 
 msgid "List of other users:"
 msgstr "Λίστα άλλων χρηστών:"
+
+msgid "Locked once answered"
+msgstr "Κλειδώνεται μόλις απαντηθεί"
 
 msgid "Mail added to queue!"
 msgstr "Το email προστέθηκε στην ουρά!"
@@ -8697,6 +8715,9 @@ msgstr "Εισήγαγε πώς κατανέμονται οι δαπάνες σ�
 
 msgid "Extra price applied when this quota is active"
 msgstr "Επιπλέον τιμή που εφαρμόζεται όταν αυτή η ποσόστωση είναι ενεργή"
+
+msgid "Final choice, it cannot be changed once saved"
+msgstr "Τελική επιλογή, δεν μπορεί να τροποποιηθεί μετά την αποθήκευση"
 
 msgid "How can I exercise my data protection rights?"
 msgstr ""
@@ -13328,6 +13349,13 @@ msgstr ""
 "ειδοποιήσεις για την πληρωμή σου."
 
 msgid ""
+"The question can be filled while it has no answer, then the player cannot "
+"change it"
+msgstr ""
+"Το ερώτημα μπορεί να συμπληρωθεί ακόμα και αν δεν έχει απάντηση· σε αυτή την"
+" περίπτωση, ο παίκτης δεν μπορεί να το αλλάξει"
+
+msgid ""
 "The ticket cost will be divided equally among the indicated number of "
 "installments."
 msgstr ""
@@ -13957,6 +13985,13 @@ msgid ""
 msgstr ""
 "Σημείωσε ότι οι υπάρχουσες κλήσεις με το ίδιο όνομα θα αντικατασταθούν με τα"
 " δεδομένα που ανεβάζεις."
+
+msgid ""
+"Some choices of this registration are final: once saved, they cannot be "
+"changed anymore."
+msgstr ""
+"Ορισμένες επιλογές αυτής της εγγραφής είναι οριστικές: μόλις αποθηκευτούν, "
+"δεν μπορούν πλέον να τροποποιηθούν."
 
 msgid ""
 "Total amount of money expected if all registered participants fully pay "
@@ -18132,13 +18167,3 @@ msgstr ""
 "αποτελούν trigger («lines and veils», δεν μπορούμε να υποσχεθούμε ότι δεν θα"
 " τα συναντήσεις στην εκδήλωση, αλλά θα φροντίσουμε να μην αποτελούν μέρος "
 "των κύριων Quest σου). Άφησέ το κενό αν δεν έχεις κάτι να αναφέρεις!"
-
-msgid "Read only once saved"
-msgstr "Διαβάζεται μόνο αφού αποθηκευτεί"
-
-msgid ""
-"The question can be filled when first saved, then the player cannot change "
-"it"
-msgstr ""
-"Το πεδίο μπορεί να συμπληρωθεί κατά την πρώτη αποθήκευση, και στη συνέχεια ο"
-" παίκτης δεν μπορεί να το αλλάξει"

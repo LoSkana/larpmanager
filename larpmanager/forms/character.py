@@ -1430,7 +1430,7 @@ class OrgaWritingQuestionForm(MinLengthQuestionFormMixin, BaseModelForm):
                 QuestionStatus.MANDATORY: _("The question needs to be filled by the player"),
                 QuestionStatus.DISABLED: _("The question is shown read only, the player cannot change it"),
                 QuestionStatus.LOCKED: _(
-                    "The question can be filled when first saved, then the player cannot change it"
+                    "The question can be filled while it has no answer, then the player cannot change it"
                 ),
                 QuestionStatus.HIDDEN: _("The question is not shown to the player"),
             }

@@ -97,6 +97,9 @@ msgstr ""
 msgid "Free donation"
 msgstr ""
 
+msgid "Available"
+msgstr ""
+
 msgid "Player"
 msgstr ""
 
@@ -1001,13 +1004,13 @@ msgstr ""
 msgid "You have exceeded the maximum text length"
 msgstr ""
 
-msgid "Available"
-msgstr ""
-
 msgid "Option no longer available"
 msgstr ""
 
 msgid "Invalid ticket selection"
+msgstr ""
+
+msgid "Final choice, it cannot be changed once saved"
 msgstr ""
 
 msgid "Read only"
@@ -1087,6 +1090,11 @@ msgid "The question needs to be filled by the player"
 msgstr ""
 
 msgid "The question is shown read only, the player cannot change it"
+msgstr ""
+
+msgid ""
+"The question can be filled while it has no answer, then the player cannot "
+"change it"
 msgstr ""
 
 msgid "The question is not shown to the player"
@@ -1367,9 +1375,9 @@ msgid "Patron / Reduced"
 msgstr ""
 
 msgid ""
-"The ratio between reduced and patron tickets, multiplied by 10. Example: 10 -"
-"> 1 reduced ticket for 1 patron ticket. 20 -> 2 reduced tickets for 1 patron "
-"ticket. 5 -> 1 reduced ticket for 2 patron tickets"
+"The ratio between reduced and patron tickets, multiplied by 10. Example: 10 "
+"-> 1 reduced ticket for 1 patron ticket. 20 -> 2 reduced tickets for 1 "
+"patron ticket. 5 -> 1 reduced ticket for 2 patron tickets"
 msgstr ""
 
 msgid "Count unpaid tickets"
@@ -4926,6 +4934,9 @@ msgstr ""
 msgid "Mandatory"
 msgstr ""
 
+msgid "Locked once answered"
+msgstr ""
+
 msgid "Searchable"
 msgstr ""
 
@@ -7813,6 +7824,11 @@ msgid "Event website"
 msgstr ""
 
 msgid "If you have a discount code, enter it here and press enter."
+msgstr ""
+
+msgid ""
+"Some choices of this registration are final: once saved, they cannot be "
+"changed anymore."
 msgstr ""
 
 #, python-format
@@ -13310,6 +13326,9 @@ msgstr ""
 msgid "No elements are currently available"
 msgstr ""
 
+msgid "Unknown character"
+msgstr ""
+
 msgid "Hidden character"
 msgstr ""
 
@@ -13997,6 +14016,9 @@ msgstr ""
 msgid "Plot Roles"
 msgstr ""
 
+msgid "unsubscribe"
+msgstr ""
+
 #, python-format
 msgid ""
 "If you are not interested in further communications from us, please %(link)s."
@@ -14646,6 +14668,9 @@ msgstr ""
 msgid "Place of birth not included in the ISTAT list"
 msgstr ""
 
+msgid "Flags"
+msgstr ""
+
 msgid "Registration completed successfully!"
 msgstr ""
 
@@ -15291,6 +15316,9 @@ msgstr ""
 msgid "This character is already a member or has a pending invite"
 msgstr ""
 
+msgid "Guild invite"
+msgstr ""
+
 #, python-format
 msgid ""
 "You have been invited to join the guild %(guild)s with your character "
@@ -15331,6 +15359,9 @@ msgid "Invite declined"
 msgstr ""
 
 msgid "Cannot kick the last admin of the guild"
+msgstr ""
+
+msgid "Removed from guild"
 msgstr ""
 
 #, python-format
@@ -15566,11 +15597,4 @@ msgid "You cannot redeem a membership, you are already a member!"
 msgstr ""
 
 msgid "Your gifted registration has been redeemed!"
-msgstr ""
-
-msgid "Read only once saved"
-msgstr ""
-
-msgid ""
-"The question can be filled when first saved, then the player cannot change it"
 msgstr ""

@@ -369,6 +369,9 @@ msgstr "Evenement"
 msgid "Field"
 msgstr "Veld"
 
+msgid "Flags"
+msgstr "Vlaggen"
+
 msgctxt "event"
 msgid "Genre"
 msgstr "Genre"
@@ -2671,6 +2674,9 @@ msgstr "inzamelingen"
 msgid "text length"
 msgstr "tekstlengte"
 
+msgid "unsubscribe"
+msgstr "afmelden"
+
 msgid "A4 landscape"
 msgstr "A4 liggend"
 
@@ -2769,6 +2775,9 @@ msgstr "Formulier sectie"
 
 msgid "Full payment"
 msgstr "Volledige betaling"
+
+msgid "Guild invite"
+msgstr "Uitnodiging voor de gilde"
 
 #, python-format
 msgid "Hi %(name)s,"
@@ -4572,6 +4581,9 @@ msgstr "Volledig scherm in-/uitschakelen"
 msgid "Total collection:"
 msgstr "Totaal ingecasseerd:"
 
+msgid "Unknown character"
+msgstr "Onbekend teken"
+
 msgid "Your character is"
 msgstr "Je personage is"
 
@@ -4767,6 +4779,9 @@ msgstr "Registratie-e-mail"
 
 msgid "Registrations open"
 msgstr "Registraties geopend"
+
+msgid "Removed from guild"
+msgstr "Uit het gilde gezet"
 
 msgid "Request submitted:"
 msgstr "Ingediend verzoek:"
@@ -5113,6 +5128,9 @@ msgstr "Laatste lidmaatschapsdatum"
 
 msgid "List of other users:"
 msgstr "Lijst van andere gebruikers:"
+
+msgid "Locked once answered"
+msgstr "Vergrendeld zodra er is gereageerd"
 
 msgid "Mail added to queue!"
 msgstr "Mail toegevoegd aan wachtrij!"
@@ -8696,6 +8714,11 @@ msgstr "Voer in hoe de uitgaven in de begroting worden toegewezen"
 
 msgid "Extra price applied when this quota is active"
 msgstr "Extra prijs toegepast wanneer dit quotum actief is"
+
+msgid "Final choice, it cannot be changed once saved"
+msgstr ""
+"Definitieve keuze, deze kan niet meer worden gewijzigd zodra je het hebt "
+"opgeslagen"
 
 msgid "How can I exercise my data protection rights?"
 msgstr ""
@@ -13200,6 +13223,13 @@ msgstr ""
 "verzenden om ons op de hoogte te stellen van je betaling."
 
 msgid ""
+"The question can be filled while it has no answer, then the player cannot "
+"change it"
+msgstr ""
+"De vraag kan worden ingevuld zolang er nog geen antwoord op is; daarna kan "
+"de speler het niet meer wijzigen"
+
+msgid ""
 "The ticket cost will be divided equally among the indicated number of "
 "installments."
 msgstr ""
@@ -13831,6 +13861,13 @@ msgid ""
 msgstr ""
 "Let op: bestaande calls met dezelfde naam worden overschreven met de "
 "geüploade gegevens."
+
+msgid ""
+"Some choices of this registration are final: once saved, they cannot be "
+"changed anymore."
+msgstr ""
+"Sommige keuzes bij deze registratie staan vast: zodra je ze hebt opgeslagen,"
+" kun je ze niet meer wijzigen."
 
 msgid ""
 "Total amount of money expected if all registered participants fully pay "
@@ -17983,13 +18020,3 @@ msgstr ""
 " en sluiers', we kunnen niet beloven dat je ze niet tegenkomt tijdens het "
 "evenement, maar we zullen ervoor zorgen dat ze geen deel uitmaken van je "
 "hoofdquests). Laat leeg als je niets te melden hebt!"
-
-msgid "Read only once saved"
-msgstr "Lees pas nadat je het hebt opgeslagen"
-
-msgid ""
-"The question can be filled when first saved, then the player cannot change "
-"it"
-msgstr ""
-"Het antwoord kan worden ingevuld zodra je het voor het eerst opslaat; daarna"
-" kan de speler het niet meer wijzigen"

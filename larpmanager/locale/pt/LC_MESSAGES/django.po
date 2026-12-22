@@ -369,6 +369,9 @@ msgstr "Evento"
 msgid "Field"
 msgstr "Campo"
 
+msgid "Flags"
+msgstr "Bandeiras"
+
 msgctxt "event"
 msgid "Genre"
 msgstr "Género"
@@ -2671,6 +2674,9 @@ msgstr "coletas"
 msgid "text length"
 msgstr "comprimento do texto"
 
+msgid "unsubscribe"
+msgstr "cancelar subscrição"
+
 msgid "A4 landscape"
 msgstr "A4 horizontal"
 
@@ -2769,6 +2775,9 @@ msgstr "Secção do formulário"
 
 msgid "Full payment"
 msgstr "Pagamento integral"
+
+msgid "Guild invite"
+msgstr "Convite para a guilda"
 
 #, python-format
 msgid "Hi %(name)s,"
@@ -4572,6 +4581,9 @@ msgstr "Alternar tela cheia"
 msgid "Total collection:"
 msgstr "Total da coleta:"
 
+msgid "Unknown character"
+msgstr "Caractere desconhecido"
+
 msgid "Your character is"
 msgstr "A tua personagem é"
 
@@ -4767,6 +4779,9 @@ msgstr "E-mail de inscrição"
 
 msgid "Registrations open"
 msgstr "Inscrições abertas"
+
+msgid "Removed from guild"
+msgstr "Excluído da guilda"
 
 msgid "Request submitted:"
 msgstr "Pedido enviado:"
@@ -5113,6 +5128,9 @@ msgstr "Data da última adesão"
 
 msgid "List of other users:"
 msgstr "Lista de outros utilizadores:"
+
+msgid "Locked once answered"
+msgstr "Fica bloqueado assim que responderes"
 
 msgid "Mail added to queue!"
 msgstr "E-mail adicionado à fila!"
@@ -8692,6 +8710,9 @@ msgstr "Indica como a despesa é distribuída no orçamento"
 
 msgid "Extra price applied when this quota is active"
 msgstr "Preço adicional aplicado quando esta quota está ativa"
+
+msgid "Final choice, it cannot be changed once saved"
+msgstr "Escolha final, não pode ser alterada depois de guardada"
 
 msgid "How can I exercise my data protection rights?"
 msgstr "Como posso exercer os meus direitos em matéria de proteção de dados?"
@@ -13063,6 +13084,13 @@ msgstr ""
 "notificares do teu pagamento."
 
 msgid ""
+"The question can be filled while it has no answer, then the player cannot "
+"change it"
+msgstr ""
+"A pergunta pode ser preenchida enquanto não tiver resposta; depois disso, o "
+"jogador já não pode alterá-la"
+
+msgid ""
 "The ticket cost will be divided equally among the indicated number of "
 "installments."
 msgstr ""
@@ -13686,6 +13714,13 @@ msgid ""
 msgstr ""
 "Observe que as chamadas existentes com o mesmo nome serão sobrescritas com "
 "os dados enviados."
+
+msgid ""
+"Some choices of this registration are final: once saved, they cannot be "
+"changed anymore."
+msgstr ""
+"Algumas opções deste registo são definitivas: depois de guardadas, já não "
+"podem ser alteradas."
 
 msgid ""
 "Total amount of money expected if all registered participants fully pay "
@@ -17794,13 +17829,3 @@ msgstr ""
 "fobias), temas desencadeadores ('lines and veils', não podemos prometer que "
 "não os encontres no evento, mas garantiremos que não fazem parte das tuas "
 "quests principais). Deixa em branco se não tiveres nada a comunicar!"
-
-msgid "Read only once saved"
-msgstr "Só se lê depois de guardado"
-
-msgid ""
-"The question can be filled when first saved, then the player cannot change "
-"it"
-msgstr ""
-"A resposta pode ser preenchida quando guardares pela primeira vez; depois "
-"disso, já não podes alterá-la"

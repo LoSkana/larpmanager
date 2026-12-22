@@ -369,6 +369,9 @@ msgstr "Arrangement"
 msgid "Field"
 msgstr "Felt"
 
+msgid "Flags"
+msgstr "Flagg"
+
 msgctxt "event"
 msgid "Genre"
 msgstr "Sjanger"
@@ -2671,6 +2674,9 @@ msgstr "innsamlinger"
 msgid "text length"
 msgstr "tekstlengde"
 
+msgid "unsubscribe"
+msgstr "avmeld"
+
 msgid "A4 landscape"
 msgstr "A4 liggende"
 
@@ -2769,6 +2775,9 @@ msgstr "Skjemadelen"
 
 msgid "Full payment"
 msgstr "Full betaling"
+
+msgid "Guild invite"
+msgstr "Invitasjon til klan"
 
 #, python-format
 msgid "Hi %(name)s,"
@@ -4572,6 +4581,9 @@ msgstr "Fullskjerm av/på"
 msgid "Total collection:"
 msgstr "Total innsamling:"
 
+msgid "Unknown character"
+msgstr "Ukjent tegn"
+
 msgid "Your character is"
 msgstr "Karakteren din er"
 
@@ -4767,6 +4779,9 @@ msgstr "Registrerings-e-post"
 
 msgid "Registrations open"
 msgstr "Registreringene er åpne"
+
+msgid "Removed from guild"
+msgstr "Fjernet fra klanen"
 
 msgid "Request submitted:"
 msgstr "Innsendt forespørsel:"
@@ -5113,6 +5128,9 @@ msgstr "Siste dato for medlemskap"
 
 msgid "List of other users:"
 msgstr "Liste over andre brukere:"
+
+msgid "Locked once answered"
+msgstr "Låses etter at det er svart"
 
 msgid "Mail added to queue!"
 msgstr "Mail lagt til i køen!"
@@ -8694,6 +8712,9 @@ msgstr "Angi hvordan utgiftene fordeles i budsjettet"
 
 msgid "Extra price applied when this quota is active"
 msgstr "Ekstra pris gjelder når denne kvoten er aktiv"
+
+msgid "Final choice, it cannot be changed once saved"
+msgstr "Endelig valg – kan ikke endres etter at det er lagret"
 
 msgid "How can I exercise my data protection rights?"
 msgstr "Hvordan kan jeg utøve mine rettigheter knyttet til personvern?"
@@ -12949,6 +12970,13 @@ msgstr ""
 "oss om betalingen din."
 
 msgid ""
+"The question can be filled while it has no answer, then the player cannot "
+"change it"
+msgstr ""
+"Spørsmålet kan fylles ut selv om det ikke har noe svar, men spilleren kan "
+"ikke endre det"
+
+msgid ""
 "The ticket cost will be divided equally among the indicated number of "
 "installments."
 msgstr "Billettkostnaden deles likt på det angitte antallet avdrag."
@@ -13572,6 +13600,13 @@ msgid ""
 msgstr ""
 "Merk at eksisterende kall med samme navn blir overskrevet med de opplastede "
 "dataene."
+
+msgid ""
+"Some choices of this registration are final: once saved, they cannot be "
+"changed anymore."
+msgstr ""
+"Noen av valgene i denne registreringen er endelige: Når de er lagret, kan de"
+" ikke lenger endres."
 
 msgid ""
 "Total amount of money expected if all registered participants fully pay "
@@ -17674,13 +17709,3 @@ msgstr ""
 "love at du ikke vil støte på dem i løpet av arrangementet, men vi vil sørge "
 "for at de ikke er en del av hoved-Questene dine). La feltet stå tomt hvis du"
 " ikke har noe å rapportere!"
-
-msgid "Read only once saved"
-msgstr "Leses først etter at den er lagret"
-
-msgid ""
-"The question can be filled when first saved, then the player cannot change "
-"it"
-msgstr ""
-"Spørsmålet kan fylles ut når det lagres for første gang, og deretter kan "
-"ikke spilleren endre det"

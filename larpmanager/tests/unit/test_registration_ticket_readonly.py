@@ -22,8 +22,8 @@
 
 from django.core.cache import cache
 
-from larpmanager.forms.registration import OrgaRegistrationQuestionForm, RegistrationForm
-from larpmanager.models.form import QuestionStatus, RegistrationQuestion, RegistrationQuestionType
+from larpmanager.forms.registration import OrgaRegistrationForm, OrgaRegistrationQuestionForm, RegistrationForm
+from larpmanager.models.form import QuestionStatus, RegistrationChoice, RegistrationQuestion, RegistrationQuestionType
 from larpmanager.tests.unit.base import BaseTestCase
 
 
@@ -97,20 +97,50 @@ class TestRegistrationTicketReadonly(BaseTestCase):
         assert form.cleaned_data.get("ticket") == self.standard
 
     def test_locked_question(self) -> None:
-        """A question read only once saved is filled at registration, then shown read only."""
-        question, *_options = self.question_with_options(event=self.event, status=QuestionStatus.LOCKED)
+        """A locked question is final once answered: filled at registration, then shown read only."""
+        question, hotel, camping = self.question_with_options(event=self.event, status=QuestionStatus.LOCKED)
         key = f"que_{question.uuid}"
 
         form = RegistrationForm(context=self._context())
+        assert not form.fields[key].disabled
+        assert form.has_final_choices
+        assert "Final choice" in form.fields[key].help_text
+
+        registration = self.create_registration(member=self.member, run=self.run, ticket=self.standard)
+        RegistrationChoice.objects.create(question=question, option=hotel, registration=registration)
+        form = RegistrationForm(context=self._context(), instance=registration)
+        assert form.fields[key].disabled
+        assert not form.has_final_choices
+
+        data = {"ticket": str(self.standard.uuid), key: str(camping.uuid)}
+        form = RegistrationForm(data=data, context=self._context(), instance=registration)
+        form.is_valid()
+        assert form.cleaned_data.get(key) == str(hotel.uuid)
+
+    def test_locked_question_without_answer(self) -> None:
+        """A locked question added after the registration was saved can still be answered once."""
+        registration = self.create_registration(member=self.member, run=self.run, ticket=self.standard)
+        question, *_options = self.question_with_options(event=self.event, status=QuestionStatus.LOCKED)
+        key = f"que_{question.uuid}"
+
+        form = RegistrationForm(context=self._context(), instance=registration)
+        assert not form.fields[key].disabled
+        assert form.has_final_choices
+
+    def test_locked_question_editable_by_organizer(self) -> None:
+        """The organizer can still change an answered locked question."""
+        question, hotel, _camping = self.question_with_options(event=self.event, status=QuestionStatus.LOCKED)
+        registration = self.create_registration(member=self.member, run=self.run, ticket=self.standard)
+        RegistrationChoice.objects.create(question=question, option=hotel, registration=registration)
+
+        context = {**self._context(), "association_id": self.event.association_id}
+        form = OrgaRegistrationForm(context=context, instance=registration)
+        key = f"que_{question.uuid}"
         assert key in form.fields
         assert not form.fields[key].disabled
 
-        registration = self.create_registration(member=self.member, run=self.run, ticket=self.standard)
-        form = RegistrationForm(context=self._context(), instance=registration)
-        assert form.fields[key].disabled
-
     def test_locked_ticket(self) -> None:
-        """A ticket read only once saved stays mandatory at registration, then is kept."""
+        """A locked ticket stays mandatory at registration, then is kept."""
         self.question.status = QuestionStatus.LOCKED
         self.question.save()
         form = RegistrationForm(context=self._context())
@@ -120,3 +150,18 @@ class TestRegistrationTicketReadonly(BaseTestCase):
         registration = self.create_registration(member=self.member, run=self.run, ticket=self.standard)
         form = RegistrationForm(context=self._context(), instance=registration)
         assert form.fields["ticket"].disabled
+
+        data = {"ticket": str(self.vip.uuid)}
+        form = RegistrationForm(data=data, context=self._context(), instance=registration)
+        form.is_valid()
+        assert form.cleaned_data.get("ticket") == self.standard
+
+    def test_locked_ticket_prefilled(self) -> None:
+        """A ticket prefilled on a new registration (link with a ticket) can still be chosen."""
+        self.question.status = QuestionStatus.LOCKED
+        self.question.save()
+        context = self._context()
+        context["ticket"] = str(self.vip.uuid)
+        form = RegistrationForm(context=context)
+        assert form.initial["ticket"] == str(self.vip.uuid)
+        assert not form.fields["ticket"].disabled
