@@ -30,11 +30,13 @@ from django.http import Http404
 from django.test import RequestFactory
 
 from larpmanager.accounting.balance import get_accounting_discount_detail
-from larpmanager.accounting.discount import age_on
+from larpmanager.accounting.base import get_registration_extras
+from larpmanager.accounting.discount import age_on, get_registrations_waiting_discount
 from larpmanager.accounting.registration import cancel_reg, handle_registration_accounting_updates
 from larpmanager.cache.config import save_single_config
 from larpmanager.forms.accounting import OrgaDiscountForm
 from larpmanager.models.accounting import AccountingItemDiscount, Discount, DiscountType
+from larpmanager.models.base import Feature
 from larpmanager.models.event import Event, Run
 from larpmanager.models.form import (
     RegistrationAnswer,
@@ -43,7 +45,7 @@ from larpmanager.models.form import (
     RegistrationQuestion,
 )
 from larpmanager.models.member import Member
-from larpmanager.models.registration import Registration, RegistrationTicket
+from larpmanager.models.registration import Registration, RegistrationTicket, TicketTier
 from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.utils.core.copy import copy_registration
 from larpmanager.views.orga.registration import orga_registration_discount_add, orga_registration_discounts
@@ -123,6 +125,7 @@ class TestAgeDiscount(BaseTestCase):
         )
         handle_registration_accounting_updates(self._born(date(2017, 1, 1)))
         assert self._age_discounts() == [("Age 7-12", Decimal("45.00"))]
+        assert get_accounting_discount_detail("Discount", self.run, "")["tot"] == Decimal("55.00")
 
     def test_options_when_configured(self) -> None:
         """The paid options count only if the event is so configured."""
@@ -170,6 +173,50 @@ class TestAgeDiscount(BaseTestCase):
         Registration.objects.filter(pk=self.registration.pk).update(redeem_code="gift")
         handle_registration_accounting_updates(self._born(date(2017, 1, 1)))
         assert self._age_discounts() == []
+
+    def test_excluded_ticket_tiers(self) -> None:
+        """Waiting list, staff and NPC tickets take no use of a limited age discount, until moved to another ticket."""
+        discount = Discount.objects.get(typ=DiscountType.AGE, name="Age 7-12")
+        discount.max_redeem = 1
+        discount.save()
+        for number, tier in enumerate((TicketTier.WAITING, TicketTier.STAFF, TicketTier.NPC), start=92):
+            ticket = RegistrationTicket.objects.create(
+                event=self.event, name=tier.label, tier=tier, price=Decimal(10), number=number
+            )
+            Registration.objects.filter(pk=self.registration.pk).update(ticket=ticket)
+            self._born(date(2017, 1, 1)).save()
+            assert self._age_discounts() == []
+            assert get_registrations_waiting_discount(discount, self.run) == []
+
+        registration = Registration.objects.get(pk=self.registration.pk)
+        registration.ticket = self.ticket
+        registration.save()
+        assert self._age_discounts() == [("Age 7-12", Decimal("50.00"))]
+
+    def test_feature_toggle(self) -> None:
+        """Deactivating the feature withdraws the age discounts, activating it applies them again."""
+        self._born(date(2017, 1, 1)).save()
+        assert self._fee() == Decimal(50)
+        feature, _created = Feature.objects.get_or_create(slug="discount", defaults={"name": "Discount", "order": 1})
+
+        self.event.features.add(feature)
+        with (
+            patch("larpmanager.accounting.registration.get_event_features", return_value={}),
+            self.captureOnCommitCallbacks(execute=True),
+        ):
+            self.event.features.remove(feature)
+        assert self._age_discounts() == []
+        assert self._fee() == Decimal(100)
+
+        with self.captureOnCommitCallbacks(execute=True):
+            self.event.features.add(feature)
+        assert self._age_discounts() == [("Age 7-12", Decimal("50.00"))]
+        assert self._fee() == Decimal(50)
+
+    def test_displayed_value(self) -> None:
+        """Percentages are displayed with their decimals."""
+        assert Discount(name="d", value=Decimal("12.50"), percentage=True).show()["display_value"] == "12.5%"
+        assert Discount(name="d", value=Decimal("12.50")).show()["display_value"] == "12.50"
 
     def _fee(self) -> Decimal:
         return Registration.objects.get(pk=self.registration.pk).tot_iscr
@@ -438,6 +485,70 @@ class TestAgeDiscount(BaseTestCase):
         discount.max_redeem = 2
         discount.save()
         assert Registration.objects.get(pk=second.pk).tot_iscr == Decimal(50)
+
+    def _limited_discount_queue(self) -> tuple[Discount, list[Registration]]:
+        """Give the only use of the age discount to the first registration, with two others waiting for it."""
+        discount = Discount.objects.get(typ=DiscountType.AGE, name="Age 7-12")
+        discount.max_redeem = 1
+        discount.save()
+        self._born(date(2017, 1, 1)).save()
+        waiting = []
+        for name in ("second-child", "third-child"):
+            member = self.create_user(username=name, email=f"{name}@example.com").member
+            Member.objects.filter(pk=member.pk).update(birth_date=date(2017, 1, 1))
+            member.refresh_from_db()
+            waiting.append(self.create_registration(member=member, run=self.run, ticket=self.ticket))
+        assert self._holders(discount) == [self.registration.pk]
+        return discount, waiting
+
+    def _holders(self, discount: Discount) -> list[int]:
+        items = AccountingItemDiscount.objects.filter(disc=discount).order_by("registration_id")
+        return list(items.values_list("registration_id", flat=True))
+
+    def test_cancellation_reassigns_to_oldest(self) -> None:
+        """The use freed by a cancellation goes at once to the oldest registration waiting for it."""
+        discount, (second, third) = self._limited_discount_queue()
+        cancel_reg(Registration.objects.get(pk=self.registration.pk))
+        assert self._holders(discount) == [second.pk]
+        assert Registration.objects.get(pk=second.pk).tot_iscr == Decimal(50)
+
+        Registration.objects.get(pk=third.pk).save()
+        assert self._holders(discount) == [second.pk]
+        assert Registration.objects.get(pk=third.pk).tot_iscr == Decimal(100)
+
+    def test_deletion_reassigns_to_oldest(self) -> None:
+        """A deleted registration keeps no age discount, and frees its use for the oldest waiting."""
+        discount, (second, _third) = self._limited_discount_queue()
+        Registration.objects.get(pk=self.registration.pk).delete()
+        assert self._holders(discount) == [second.pk]
+
+    def test_birth_date_change_reassigns_to_oldest(self) -> None:
+        """A registration that no longer matches frees its use for the oldest waiting."""
+        discount, (second, _third) = self._limited_discount_queue()
+        self._born(date(1990, 1, 1)).save()
+        assert self._holders(discount) == [second.pk]
+
+    def test_restored_registration(self) -> None:
+        """Restoring a deleted registration computes its age discount again, without duplicates."""
+        self._born(date(2017, 1, 1)).save()
+        Registration.objects.get(pk=self.registration.pk).delete()
+        assert self._age_discounts() == []
+
+        Registration.all_objects.get(pk=self.registration.pk).undelete()
+        assert self._age_discounts() == [("Age 7-12", Decimal("50.00"))]
+        assert self._fee() == Decimal(50)
+
+    def test_extras_net_of_percentage_discounts(self) -> None:
+        """The extras of the first installment are reduced by the part of the percentages on the options."""
+        question = RegistrationQuestion.objects.create(event=self.event, typ="s", name="Beds", order=1)
+        option = RegistrationOption.objects.create(event=self.event, question=question, name="Bed", price=100, order=1)
+        RegistrationChoice.objects.create(registration=self.registration, question=question, option=option)
+        self._give(self._discount("half", 50, 98, percentage=True))
+        assert get_registration_extras(Registration.objects.get(pk=self.registration.pk)) == Decimal(100)
+
+        save_single_config(self.event, "discount_percentage_options", "True")
+        assert self._fee() == Decimal(100)
+        assert get_registration_extras(Registration.objects.get(pk=self.registration.pk)) == Decimal(50)
 
     def test_copy_to_another_event(self) -> None:
         """Copied discounts are active on the sessions of the target event only."""

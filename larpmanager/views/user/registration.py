@@ -36,7 +36,11 @@ from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
 
 from larpmanager.accounting.base import has_installment_extras, is_registration_provisional
-from larpmanager.accounting.discount import AUTOMATIC_DISCOUNT_TYPES, matching_age_discount
+from larpmanager.accounting.discount import (
+    AUTOMATIC_DISCOUNT_TYPES,
+    NO_AGE_DISCOUNT_TIERS,
+    matching_age_discount,
+)
 from larpmanager.accounting.member import info_accounting
 from larpmanager.accounting.registration import cancel_reg
 from larpmanager.cache.association_text import get_association_text
@@ -848,14 +852,21 @@ def discount_list(request: HttpRequest, event_slug: str) -> JsonResponse:
 
     percentage_options = bool(get_event_config(context["event"].id, "discount_percentage_options", context=context))
 
+    no_age_discount_tickets = [
+        str(ticket["uuid"])
+        for ticket in get_registration_tickets(context["event"].id)
+        if ticket["tier"] in NO_AGE_DISCOUNT_TIERS
+    ]
+
     def entry(disc: Discount, expires: str = "") -> dict:
         """Return the discount entry; the summary computes percentages on the chosen ticket (and options)."""
+        excluded_tickets = no_age_discount_tickets if disc.typ == DiscountType.AGE else []
+        common = {"name": disc.name, "expires": expires, "excluded_tickets": excluded_tickets}
         if not disc.percentage:
-            return {"name": disc.name, "value": disc.value, "expires": expires}
+            return {**common, "value": disc.value}
         return {
-            "name": disc.name,
+            **common,
             "value": 0,
-            "expires": expires,
             "kind": "percentage",
             "percent": disc.value,
             "options": percentage_options,

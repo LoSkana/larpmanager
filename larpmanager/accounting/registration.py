@@ -42,7 +42,13 @@ from larpmanager.accounting.base import (
     is_registration_provisional,
     round_to_nearest_cent,
 )
-from larpmanager.accounting.discount import AUTOMATIC_DISCOUNT_TYPES, update_registration_discounts
+from larpmanager.accounting.discount import (
+    AUTOMATIC_DISCOUNT_TYPES,
+    get_registrations_waiting_discount,
+    has_uses_left,
+    update_registration_discounts,
+    withdraw_age_discounts,
+)
 from larpmanager.accounting.token_credit import handle_tokes_credits
 from larpmanager.cache.basic import get_run_association_id, get_run_basic_cache, get_run_event_id
 from larpmanager.cache.config import get_event_config
@@ -683,9 +689,13 @@ def cancel_reg(registration: Registration) -> None:
 
     Side effects:
         Sets cancellation date, deletes characters, traits, discounts,
-        bonus items, and resets event links
+        bonus items, and resets event links. The automatic discounts it had
+        go to the oldest registrations waiting for them
 
     """
+    applied_discounts = AccountingItemDiscount.objects.filter(registration_id=registration.id)
+    applied_discount_ids = list(applied_discounts.values_list("disc_id", flat=True))
+
     registration.cancellation_date = timezone.now()
     registration.save()
 
@@ -697,6 +707,7 @@ def cancel_reg(registration: Registration) -> None:
 
     # delete discounts
     AccountingItemDiscount.objects.filter(registration_id=registration.id).delete()
+    reassign_released_discounts(applied_discount_ids)
 
     # delete bonus credits / tokens
     AccountingItemOther.objects.filter(ref_addit=registration.id).delete()
@@ -808,6 +819,9 @@ def handle_registration_accounting_updates(registration: Registration) -> None:
         # Send confirmation email if registration status changed from provisional to confirmed
         if was_provisional_before_update and not is_registration_provisional(registration):
             update_registration_status_bkg(registration.id)
+
+    # Outside the transaction, not to lock other registrations along with this one
+    reassign_released_discounts(getattr(registration, "released_discounts", []))
 
 
 def process_accounting_discount_post_save(discount_item: AccountingItemDiscount) -> Registration | None:
@@ -942,6 +956,31 @@ def check_automatic_discounts_runs(run_ids: Iterable[int], *, discounts: Iterabl
     automatic = automatic.filter(runs__in=run_ids) if discounts is None else automatic.filter(id__in=discounts)
     if automatic.exists():
         check_registration_background(_get_open_registration_ids(Q(run_id__in=run_ids)))
+
+
+def reassign_released_discounts(discount_ids: Iterable[int]) -> None:
+    """Give the free uses of automatic discounts to the registrations waiting for them, oldest first.
+
+    Only discounts with a maximum number of uses matter: the others are never waited for.
+    """
+    if not discount_ids:
+        return
+    discounts = Discount.objects.filter(
+        id__in=discount_ids, typ__in=AUTOMATIC_DISCOUNT_TYPES, max_redeem__gt=0, value__gt=0
+    )
+    for discount in discounts:
+        if "discount" not in get_event_features(discount.event_id):
+            continue
+        for run in discount.runs.exclude(development__in=[DevelopStatus.CANC, DevelopStatus.DONE]):
+            for registration_id in get_registrations_waiting_discount(discount, run):
+                if not has_uses_left(discount, run):
+                    break
+                trigger_registration_accounting(registration_id)
+
+
+def process_registration_deleted_discounts(registration: Registration) -> None:
+    """Remove the automatic discounts of a deleted registration, and give them to who is waiting for them."""
+    reassign_released_discounts(withdraw_age_discounts(registration))
 
 
 def check_automatic_discounts_member(member_id: int) -> None:

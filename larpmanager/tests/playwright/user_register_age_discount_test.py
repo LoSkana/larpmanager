@@ -35,7 +35,7 @@ from larpmanager.cache.config import save_single_config
 from larpmanager.models.accounting import Discount, DiscountType
 from larpmanager.models.event import Event, Run
 from larpmanager.models.member import Member
-from larpmanager.models.registration import Registration, RegistrationSurcharge, RegistrationTicket
+from larpmanager.models.registration import Registration, RegistrationSurcharge, RegistrationTicket, TicketTier
 from larpmanager.tests.utils import _wait_lm_ready, expect_normalized, go_to, login_orga, submit_register
 
 pytestmark = pytest.mark.e2e
@@ -70,6 +70,8 @@ def _register(page: Any, live_server: Any, run: Run, total: str) -> Registration
     go_to(page, live_server, "/test/register")
     _wait_lm_ready(page)
     expect(page.locator("#discount_tbl")).to_contain_text("Kids (50%)")
+    # The amount deducted is shown before the summary, also when the list is loaded again
+    expect(page.locator("#discount_tbl .discount_ac")).to_have_text("50.00")
     page.locator("#confirm").click()
     expect_normalized(page, page.locator("#riepilogo"), total)
 
@@ -82,6 +84,24 @@ def test_user_register_age_discount(pw_page: Any) -> None:
     page, live_server, _ = pw_page
     run = _prepare_event()
     assert _register(page, live_server, run, "50").tot_iscr == 50
+
+
+def test_user_register_age_discount_staff_ticket(pw_page: Any) -> None:
+    """The age discount is hidden, and not deducted, when a staff ticket is selected."""
+    page, live_server, _ = pw_page
+    run = _prepare_event()
+    staff = RegistrationTicket.objects.create(
+        event=run.event, name="Crew", tier=TicketTier.STAFF, price=30, number=90, order=90
+    )
+    login_orga(page, live_server)
+    go_to(page, live_server, "/test/manage/features/discount/on")
+    go_to(page, live_server, f"/test/register/ticket/{staff.uuid}")
+    _wait_lm_ready(page)
+    expect(page.locator("#discount_tbl .discount_ac")).to_have_count(1)
+    expect(page.locator("#discount_riep")).to_be_hidden()
+    submit_register(page)
+    registration = Registration.objects.get(member__user__email="orga@test.it", run=run, cancellation_date__isnull=True)
+    assert registration.tot_iscr == 30
 
 
 def test_user_register_age_discount_surcharge(pw_page: Any) -> None:

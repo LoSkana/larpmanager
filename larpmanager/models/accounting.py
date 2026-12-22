@@ -682,8 +682,8 @@ class Discount(UuidMixin, OrderMixin, BaseModel):
         return Decimal(0) if self.percentage else self.value
 
     def show(self) -> dict:
-        """Return dictionary representation with value, percentage, max_redeem, and name attributes."""
-        js = {"value": self.value, "percentage": self.percentage, "max_redeem": self.max_redeem}
+        """Return dictionary representation with value, display_value, max_redeem, and name attributes."""
+        js = {"value": self.value, "display_value": self.display_value, "max_redeem": self.max_redeem}
         for s in ["name"]:
             self.upd_js_attr(js, s)
         return js

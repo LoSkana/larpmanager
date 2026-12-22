@@ -36,6 +36,7 @@ from larpmanager.cache.config import get_association_config, get_event_config
 from larpmanager.cache.feature import get_event_features
 from larpmanager.models.accounting import (
     AccountingItemCollection,
+    AccountingItemDiscount,
     AccountingItemPayment,
     AccountingItemTransaction,
     Collection,
@@ -164,11 +165,33 @@ def _get_registrations_quantities(
     return quantities
 
 
+def get_options_percentage_deduction(registration: Registration) -> Decimal:
+    """Return the part of the percentage discounts that reduces the options, in proportion to their price."""
+    if registration.redeem_code:
+        return Decimal(0)
+
+    items = AccountingItemDiscount.objects.filter(registration_id=registration.id, disc__percentage=True)
+    deducted = items.aggregate(total=models.Sum("value"))["total"]
+    if not deducted:
+        return Decimal(0)
+    event_id = get_run_event_id(registration.run_id)
+    if not get_event_config(event_id, "discount_percentage_options", bypass_cache=True):
+        return Decimal(0)
+
+    options = get_registration_options_total(registration, percentage_discounts=True)
+    if options <= 0:
+        return Decimal(0)
+    ticket_price = Decimal(registration.ticket.price or 0) if registration.ticket else Decimal(0)
+    share = deducted * options / (ticket_price + options)
+    return min(share, options).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
 def get_registration_extras(registration: Registration) -> Decimal:
-    """Return the voluntary donation plus the price of the options chosen in the registration form."""
+    """Return the voluntary donation plus the chosen options, net of the percentage discounts on them."""
     if not hasattr(registration, "options_total"):
         registration.options_total = get_registration_options_total(registration)
-    return max(Decimal(registration.pay_what or 0) + registration.options_total, Decimal(0))
+    options_total = registration.options_total - get_options_percentage_deduction(registration)
+    return max(Decimal(registration.pay_what or 0) + options_total, Decimal(0))
 
 
 def has_installment_extras(event_id: int, features: dict, context: dict | None = None) -> bool:

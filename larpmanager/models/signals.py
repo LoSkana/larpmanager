@@ -50,6 +50,7 @@ from larpmanager.accounting.registration import (
     log_registration_ticket_saved,
     process_accounting_discount_post_save,
     process_discount_post_save,
+    process_registration_deleted_discounts,
     process_registration_option_post_save,
     process_registration_pre_save,
     process_registration_question_post_save,
@@ -1635,6 +1636,15 @@ def post_softdelete_registration_publication(sender: type, instance: Registratio
         return
 
     publish_registration(instance.id, instance.run_id)
+
+
+@receiver(post_softdelete, sender=Registration)
+def post_softdelete_registration_discounts(sender: type, instance: Registration, **kwargs: Any) -> None:
+    """Remove the automatic discounts of a registration after it is soft deleted."""
+    if is_clone_active():
+        return
+
+    process_registration_deleted_discounts(instance)
 
 
 @receiver(post_save, sender=RegistrationCharacterRel)

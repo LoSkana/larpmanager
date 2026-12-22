@@ -29,22 +29,27 @@ from __future__ import annotations
 from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING
 
+from django.db.models import Q
 from django.utils import timezone
+from safedelete.config import DELETED_VISIBLE
 
 from larpmanager.accounting.base import get_registration_options_total
 from larpmanager.cache.config import get_event_config
 from larpmanager.models.accounting import AccountingItemDiscount, Discount, DiscountType
 from larpmanager.models.base import auto_set_uuid, update_model_search_field
+from larpmanager.models.registration import Registration, TicketTier
 
 if TYPE_CHECKING:
     from datetime import date
 
     from larpmanager.models.event import Run
     from larpmanager.models.member import Member
-    from larpmanager.models.registration import Registration
 
 # Discounts applied automatically, never redeemable by code nor added by hand
 AUTOMATIC_DISCOUNT_TYPES = (DiscountType.AGE,)
+
+# Tickets that get no age discount, not to use up those with a maximum number of uses
+NO_AGE_DISCOUNT_TIERS = (TicketTier.WAITING, TicketTier.STAFF, TicketTier.NPC)
 
 
 def age_on(birth_date: date, reference_date: date) -> int:
@@ -56,7 +61,7 @@ def age_on(birth_date: date, reference_date: date) -> int:
     )
 
 
-def _has_uses_left(discount: Discount, run: Run, registration: Registration | None) -> bool:
+def has_uses_left(discount: Discount, run: Run, registration: Registration | None = None) -> bool:
     """Check if an age discount can still be applied on the run, by its maximum number of uses.
 
     A registration that already has the discount keeps it. When applying it to a registration the
@@ -77,6 +82,25 @@ def _has_uses_left(discount: Discount, run: Run, registration: Registration | No
     return uses.count() < discount.max_redeem
 
 
+def _is_age_discount_allowed(registration: Registration) -> bool:
+    """Check if a registration can get an age discount: not if gifted, nor with a ticket of the excluded tiers."""
+    if registration.redeem_code:
+        return False
+    return not registration.ticket or registration.ticket.tier not in NO_AGE_DISCOUNT_TIERS
+
+
+def _is_age_in_range(discount: Discount, age: int) -> bool:
+    """Check if an age is in the range of an age discount."""
+    return (discount.min_age is None or age >= discount.min_age) and (
+        discount.max_age is None or age <= discount.max_age
+    )
+
+
+def _discount_rank(discount: Discount) -> tuple[bool, Decimal]:
+    """Return the sorting key of age discounts: percentages before amounts, then the highest value."""
+    return discount.percentage, discount.value
+
+
 def matching_age_discount(member: Member, run: Run, registration: Registration | None = None) -> Discount | None:
     """Return the age discount of the run matching the age of the member, the highest if several.
 
@@ -91,29 +115,74 @@ def matching_age_discount(member: Member, run: Run, registration: Registration |
         for discount in Discount.objects.filter(
             event_id=run.event_id, runs__id=run.id, typ=DiscountType.AGE, value__gt=0
         )
-        if (discount.min_age is None or age >= discount.min_age)
-        and (discount.max_age is None or age <= discount.max_age)
+        if _is_age_in_range(discount, age)
     ]
-    discounts.sort(key=lambda discount: (discount.percentage, discount.value), reverse=True)
-    return next((discount for discount in discounts if _has_uses_left(discount, run, registration)), None)
+    discounts.sort(key=_discount_rank, reverse=True)
+    return next((discount for discount in discounts if has_uses_left(discount, run, registration)), None)
 
 
-def sync_age_discount(registration: Registration, association_id: int) -> None:
+def get_registrations_waiting_discount(discount: Discount, run: Run) -> list[int]:
+    """Return the ids of the active registrations of the run that would take an age discount, oldest first.
+
+    They match its age range, and have no age discount as good as it.
+    """
+    if not run.start:
+        return []
+    applied = AccountingItemDiscount.objects.filter(registration__run=run, disc__typ=DiscountType.AGE)
+    applied_ranks = {item.registration_id: _discount_rank(item.disc) for item in applied.select_related("disc")}
+
+    waiting_ids = []
+    registrations = Registration.objects.filter(run=run, cancellation_date__isnull=True, pending=False)
+    for registration in registrations.select_related("member", "ticket").order_by("id"):
+        birth_date = registration.member.birth_date if registration.member else None
+        if not birth_date or not _is_age_discount_allowed(registration):
+            continue
+        if not _is_age_in_range(discount, age_on(birth_date, run.start)):
+            continue
+        applied_rank = applied_ranks.get(registration.id)
+        if applied_rank is None or applied_rank < _discount_rank(discount):
+            waiting_ids.append(registration.id)
+    return waiting_ids
+
+
+def withdraw_age_discounts(registration: Registration) -> list[int]:
+    """Remove the age discounts of a deleted registration, and return their ids.
+
+    The items deleted along with the registration are detached from it: if the registration is
+    restored, its age discount is computed again instead of being restored too.
+    """
+    items = AccountingItemDiscount.all_objects.filter(registration=registration, disc__typ=DiscountType.AGE)
+    items = items.filter(Q(deleted__isnull=True) | Q(deleted_by_cascade=True))
+    item_ids = list(items.values_list("id", flat=True))
+    discount_ids = list(set(items.values_list("disc_id", flat=True)))
+    # Bulk updates skip the deleted rows, unless forced to see them
+    items = AccountingItemDiscount.all_objects.all(force_visibility=DELETED_VISIBLE).filter(id__in=item_ids)
+    items.filter(deleted__isnull=True).update(deleted=timezone.now())
+    items.update(deleted_by_cascade=False)
+    return discount_ids
+
+
+def sync_age_discount(registration: Registration, association_id: int, *, enabled: bool = True) -> None:
     """Add or remove the age discount of a registration, by the age of its member.
 
-    Gifted registrations get no age discount. Items are written without signals: the
-    caller is already updating the accounting of the registration.
+    If the discounts are not enabled on the event, the age discount is only removed. Items are
+    written without signals: the caller is already updating the accounting of the registration.
+
+    Side effects:
+        Sets registration.released_discounts with the ids of the discounts removed, if any
     """
     discount = None
-    if not registration.redeem_code:
+    if enabled and _is_age_discount_allowed(registration):
         discount = matching_age_discount(registration.member, registration.run, registration)
     current = AccountingItemDiscount.objects.filter(registration=registration, disc__typ=DiscountType.AGE)
     applied_ids = set(current.values_list("disc_id", flat=True))
     if applied_ids == ({discount.id} if discount else set()):
         return
 
-    stale_ids = list(current.exclude(disc=discount).values_list("id", flat=True))
+    released_ids = applied_ids - ({discount.id} if discount else set())
+    stale_ids = list(current.filter(disc_id__in=released_ids).values_list("id", flat=True))
     AccountingItemDiscount.objects.filter(id__in=stale_ids).update(deleted=timezone.now())
+    registration.released_discounts = list(released_ids)
     if discount and discount.id not in applied_ids:
         item = AccountingItemDiscount(
             registration=registration, disc=discount, value=discount.initial_deduction, association_id=association_id
@@ -130,7 +199,7 @@ def get_percentage_discounts_base(registration: Registration, event_id: int) -> 
     questions that allow percentage discounts (e.g. not a bed that costs the same for everyone).
     """
     base = Decimal(registration.ticket.price or 0) if registration.ticket else Decimal(0)
-    if get_event_config(event_id, "discount_percentage_options"):
+    if get_event_config(event_id, "discount_percentage_options", bypass_cache=True):
         base += get_registration_options_total(registration, percentage_discounts=True)
     return base
 
@@ -164,6 +233,6 @@ def update_registration_discounts(
     registration: Registration, event_id: int, association_id: int, event_features: dict
 ) -> None:
     """Bring the discounts of a registration up to date with its member, ticket and options."""
-    if "discount" in event_features and not registration.cancellation_date:
-        sync_age_discount(registration, association_id)
+    if not registration.cancellation_date:
+        sync_age_discount(registration, association_id, enabled="discount" in event_features)
     update_percentage_discounts(registration, event_id)

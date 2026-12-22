@@ -753,8 +753,8 @@
       <h2>Age discounts</h2>
       <p>To let children pay less, create one discount of type <em>Age</em> for each age range, for example 0-6 at 100% and 7-12 at 50%. Leave <strong>Minimum age</strong> or <strong>Maximum age</strong> empty for no limit on that side.</p>
       <p>Participants do not enter any code: the discount is applied automatically, by their age on the first day of the event. If more than one matches, only one is applied: percentages are preferred to amounts, then the highest value.</p>
-      <p>If <strong>Max redeem</strong> is set, the discount stops being applied once that many registrations of the session have it; those that already have it keep it.</p>
-      <p><em>Note: participants without birth date, and gifted registrations, get no age discount. Age discounts cannot be added or removed by hand on a single registration.</em></p>
+      <p>If <strong>Max redeem</strong> is set, the discount stops being applied once that many registrations of the session have it; those that already have it keep it. If one of them is cancelled, the discount goes to the oldest matching registration without it.</p>
+      <p><em>Note: participants without birth date, gifted registrations, and waiting list, staff and NPC tickets get no age discount. If the Discount feature is deactivated, the age discounts already applied are withdrawn. Age discounts cannot be added or removed by hand on a single registration.</em></p>
       <hr>
       <h2>Gift</h2>
       <p>With this feature, participants can reserve registrations, complete payment, and later assign them as gifts to other participants. First, activate the <a href="/redirect/event/manage/features/gift/on/" target="_blank" rel="noopener"><strong>Gift</strong></a> feature.</p>
