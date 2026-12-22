@@ -31,7 +31,7 @@ from larpmanager.forms.event import OrgaAppearanceForm, OrgaEventForm
 from larpmanager.models.access import EventRole
 from larpmanager.models.accounting import Discount
 from larpmanager.models.casting import Quest, QuestType, Trait
-from larpmanager.models.event import Event, EventButton, EventConfig, EventText, ProgressStep
+from larpmanager.models.event import Event, EventButton, EventConfig, EventText, ProgressStep, Run
 from larpmanager.models.experience import AbilityExp, AbilityTemplateExp, AbilityTypeExp, DeliveryExp, SystemExp
 from larpmanager.models.form import (
     RegistrationOption,
@@ -401,7 +401,10 @@ def copy_registration(
 
     # Copy discount configurations
     if "discount" in targets:
-        copy_class(target_event_id, source_event_id, Discount, source_ids=picks.get("discount"))
+        discount_map = copy_class(
+            target_event_id, source_event_id, Discount, source_ids=picks.get("discount"), skip_m2m=("runs",)
+        )
+        _assign_discount_runs(target_event_id, discount_map)
 
     # Copy registration quotas
     if "quota" in targets:
@@ -431,6 +434,24 @@ def copy_registration(
             source_ids=picks.get("surcharge"),
             match_fields=("number",),
         )
+
+
+def _assign_discount_runs(target_event_id: int, discount_map: dict[int, int]) -> None:
+    """Activate the copied discounts on the sessions of the target event.
+
+    Discounts already active on some sessions of the target event keep them; the ones not active
+    on any session of the source event are not activated.
+    """
+    target_run_ids = set(Run.objects.filter(event_id=target_event_id).values_list("id", flat=True))
+    sources = Discount.objects.filter(pk__in=discount_map, runs__isnull=False)
+    active_source_ids = set(sources.values_list("id", flat=True))
+    targets = Discount.objects.in_bulk(list(discount_map.values()))
+    for source_id, target_id in discount_map.items():
+        discount = targets[target_id]
+        run_ids = target_run_ids.intersection(discount.runs.values_list("id", flat=True))
+        if not run_ids and source_id in active_source_ids:
+            run_ids = target_run_ids
+        discount.runs.set(run_ids)
 
 
 def _copy_registration_questions(

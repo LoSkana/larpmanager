@@ -155,7 +155,7 @@ def test_registration_accounting(browser_type, live_server) -> None:
     page = sh.goto(sh.page(ORGA), "test/manage/surcharges/new/?frame=1")
     sh.shot(5, page.locator("form table").first, "New surcharge")
     page = sh.goto(sh.page(ORGA), "test/manage/discounts/new/?frame=1")
-    sh.shot(6, page.locator("form table").first, "New discount", max_height=700)
+    sh.shot(6, page.locator("form table").first, "New discount")
 
     page = sh.goto(sh.page(NEWCOMER), "test/register/")
     sh.shot(7, section(page, "Discounts"), "Discount code field")

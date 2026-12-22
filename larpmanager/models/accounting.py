@@ -562,10 +562,13 @@ class DiscountType(models.TextChoices):
     FRIEND = "f", _("Friend")
     INFLUENCER = "I", _("Influencer")
     GIFT = "g", _("Gift")
+    AGE = "y", _("Age")
 
 
 class Discount(UuidMixin, OrderMixin, BaseModel):
     """Represents Discount model."""
+
+    MAX_PERCENTAGE: ClassVar[int] = 100
 
     name = models.CharField(max_length=100, help_text=_("Name of the discount - internal use"))
 
@@ -583,6 +586,15 @@ class Discount(UuidMixin, OrderMixin, BaseModel):
         default=0,
         validators=[MinValueValidator(Decimal("0.00"))],
         help_text=_("The discount value; it will be deducted from the total registration fee"),
+    )
+
+    percentage = models.BooleanField(
+        default=False,
+        verbose_name=_("As percentage"),
+        help_text=_(
+            "If checked, the value is a percentage (at most 100) of the ticket price, and of the paid options if so "
+            "configured, instead of an amount"
+        ),
     )
 
     max_redeem = models.IntegerField(
@@ -622,6 +634,9 @@ class Discount(UuidMixin, OrderMixin, BaseModel):
 
     number = models.IntegerField()
 
+    # Values used only by some discount types (min_age and max_age for age discounts)
+    additionals = models.JSONField(default=dict, blank=True, editable=False)
+
     class Meta:
         constraints: ClassVar[list] = [
             UniqueConstraint(
@@ -638,17 +653,37 @@ class Discount(UuidMixin, OrderMixin, BaseModel):
     def __str__(self) -> str:
         """Return string representation with name, type, value and optional currency symbol."""
         # noinspection PyUnresolvedReferences
-        s = f"{self.name} ({self.get_typ_display()}) {self.value}"
+        s = f"{self.name} ({self.get_typ_display()}) {self.display_value}"
 
-        # Append currency symbol if associated with an event
-        if self.event:
+        # Append currency symbol to amounts, if associated with an event
+        if self.event and not self.percentage:
             # noinspection PyUnresolvedReferences
             s += self.event.association.get_currency_symbol()
         return s
 
+    @property
+    def min_age(self) -> int | None:
+        """Return the minimum age of an age discount, if set."""
+        return self.additionals.get("min_age")
+
+    @property
+    def max_age(self) -> int | None:
+        """Return the maximum age of an age discount, if set."""
+        return self.additionals.get("max_age")
+
+    @property
+    def display_value(self) -> str:
+        """Return the value, followed by the percent sign for percentages."""
+        return f"{Decimal(self.value).normalize():f}%" if self.percentage else str(self.value)
+
+    @property
+    def initial_deduction(self) -> Decimal:
+        """Return the value of a new accounting item: percentages are computed by the accounting update."""
+        return Decimal(0) if self.percentage else self.value
+
     def show(self) -> dict:
-        """Return dictionary representation with value, max_redeem, and name attributes."""
-        js = {"value": self.value, "max_redeem": self.max_redeem}
+        """Return dictionary representation with value, display_value, max_redeem, and name attributes."""
+        js = {"value": self.value, "display_value": self.display_value, "max_redeem": self.max_redeem}
         for s in ["name"]:
             self.upd_js_attr(js, s)
         return js
@@ -658,7 +693,9 @@ class Discount(UuidMixin, OrderMixin, BaseModel):
         return ", ".join([str(c) for c in self.runs.all()])
 
     def clean(self) -> None:
-        """Check uniqueness of discount code across runs."""
+        """Check the maximum of a percentage, and uniqueness of discount code across runs."""
+        if self.percentage and self.value is not None and self.value > self.MAX_PERCENTAGE:
+            raise ValidationError({"value": _("The percentage cannot exceed 100")})
         if self.pk:
             conflict = (
                 Discount.objects.filter(cod=self.cod, runs__in=self.runs.all()).exclude(pk=self.pk).distinct().exists()
@@ -678,6 +715,13 @@ class AccountingItemDiscount(AccountingItem):
     registration = models.ForeignKey(Registration, on_delete=models.CASCADE, related_name="discount_items")
 
     disc = models.ForeignKey(Discount, on_delete=models.CASCADE, related_name="accounting_items")
+
+    @property
+    def deducted(self) -> Decimal:
+        """Return the amount deducted: computed on the registration for percentages, else the discount value."""
+        if self.disc.percentage:
+            return self.value
+        return self.disc.value
 
     class Meta:
         constraints: ClassVar[list] = [

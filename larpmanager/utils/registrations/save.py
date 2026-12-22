@@ -157,7 +157,7 @@ def confirm_reserved_discounts(registration: Registration, association_id: int) 
             registration=registration,
             disc=discount,
             defaults={
-                "value": discount.value,
+                "value": discount.initial_deduction,
                 "association_id": association_id,
             },
         )

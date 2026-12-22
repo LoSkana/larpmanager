@@ -295,7 +295,7 @@
                                 <td>
                                     {% for el in registration.discounts %}
                                         {% include "elements/comma.html" %}
-                                        {{ el.disc.name }} ({{ el.value }})
+                                        {{ el.disc.name }} ({{ el.deducted }})
                                     {% endfor %}
                                 </td>
                             </tr>

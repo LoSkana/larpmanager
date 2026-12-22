@@ -177,12 +177,11 @@ class FeatureForm(BaseModelForm):
             instance: Model instance to save features to
 
         Side effects:
-            Clears existing features and sets new ones based on form data
+            Replaces the features with those in the form data, touching only the ones that change
             Sets self.added_features with newly added feature IDs
 
         """
         old_features = set(instance.features.values_list("id", flat=True))
-        instance.features.clear()
 
         features_id = []
         for module_id in FeatureModule.objects.values_list("pk", flat=True):
