@@ -27,7 +27,7 @@ from django.test import override_settings
 from django.urls import reverse
 
 from larpmanager.cache.config import save_single_config
-from larpmanager.models.event import DevelopStatus, Run
+from larpmanager.models.event import DevelopStatus, RegistrationStatus, Run
 from larpmanager.models.miscellanea import EmailContent
 from larpmanager.models.registration import Registration
 from larpmanager.tests.unit.base import SharedRequestsTestCase
@@ -112,8 +112,12 @@ class TestSharedRequestsSignup(SharedRequestsTestCase):
 
     def test_redirects_to_first_live_run_of_owner(self) -> None:
         """The runs of the owner that are not live are skipped, the earliest of the others is chosen."""
-        next_run = self.create_run(event=self.owner, number=2, development=DevelopStatus.SHOW)
-        self.create_run(event=self.owner, number=3, development=DevelopStatus.SHOW)
+        next_run = self.create_run(
+            event=self.owner, number=2, development=DevelopStatus.SHOW, registration_status=RegistrationStatus.OPEN
+        )
+        self.create_run(
+            event=self.owner, number=3, development=DevelopStatus.SHOW, registration_status=RegistrationStatus.OPEN
+        )
         Run.objects.filter(pk=self.run_a.pk).update(development=DevelopStatus.DONE)
 
         for send in (self.open_request, self.submit_request):
@@ -133,7 +137,9 @@ class TestSharedRequestsSignup(SharedRequestsTestCase):
     def test_past_run_of_owner_is_skipped(self) -> None:
         """A player registered in a run of the owner that already ended can send a request to its next run."""
         self.set_past(self.owner)
-        next_run = self.create_run(event=self.owner, number=2, development=DevelopStatus.SHOW)
+        next_run = self.create_run(
+            event=self.owner, number=2, development=DevelopStatus.SHOW, registration_status=RegistrationStatus.OPEN
+        )
         self.create_registration(member=self.member, run=self.run_a)
 
         for send in (self.open_request, self.submit_request):

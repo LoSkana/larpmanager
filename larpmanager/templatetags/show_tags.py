@@ -22,6 +22,7 @@ from __future__ import annotations
 import contextlib
 import logging
 import re
+from html.entities import html5 as html5_entities
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -869,12 +870,25 @@ class _HtmlSanitizer(HTMLParser):
         return "".join(self._parts)
 
 
+_AMPERSAND_PATTERN = re.compile(r"&(?!#[0-9]+;|#[xX][0-9a-fA-F]+;)(?P<name>[a-zA-Z][a-zA-Z0-9]*;)?")
+
+
+def _escape_plain_symbols(text: str) -> str:
+    """Escape the ampersands not starting a valid entity, and the angle brackets never closed."""
+    text = _AMPERSAND_PATTERN.sub(
+        lambda match: match[0] if match["name"] in html5_entities else f"&amp;{match['name'] or ''}", text
+    )
+    head, closing, tail = text.rpartition(">")
+    return head + closing + tail.replace("<", "&lt;")
+
+
 def _sanitize_html(text: str) -> str:
     """Sanitize HTML to prevent XSS while preserving safe formatting tags."""
     if not text:
         return text
     sanitizer = _HtmlSanitizer()
-    sanitizer.feed(text)
+    sanitizer.feed(_escape_plain_symbols(text))
+    sanitizer.close()
     return sanitizer.get_html()
 
 

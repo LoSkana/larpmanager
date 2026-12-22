@@ -53,8 +53,9 @@ from larpmanager.utils.core.exceptions import UserPermissionError
 from larpmanager.utils.edit.backend import backend_get
 from larpmanager.utils.edit.exe import ExeAction, exe_delete, exe_edit, exe_form, exe_new
 from larpmanager.utils.larpmanager.tasks import delete_run_task, is_last_run
+from larpmanager.utils.registrations.phase import get_registration_phase, get_registration_phase_label
 from larpmanager.utils.users.deadlines import check_run_deadlines
-from larpmanager.views.manage import _get_registration_counts, _get_registration_status
+from larpmanager.views.manage import _get_registration_counts
 from larpmanager.views.orga.event import full_event_edit
 from larpmanager.views.orga.registration import get_pre_registration
 
@@ -72,7 +73,7 @@ def exe_events(request: HttpRequest) -> HttpResponse:
 
     # Add registration status and counts to each run
     for run in context["list"]:
-        run.registration_status = _get_registration_status(run)
+        run.registration_status = get_registration_phase_label(*get_registration_phase(run))
         run.registration_counts = _get_registration_counts(run)
 
     context["can_delete"] = is_association_admin(context)

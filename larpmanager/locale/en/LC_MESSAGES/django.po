@@ -97,31 +97,6 @@ msgstr ""
 msgid "Free donation"
 msgstr ""
 
-msgid "Registrations on external link"
-msgstr ""
-
-msgid "Pre-registration active"
-msgstr ""
-
-msgid "Registrations opening not set"
-msgstr ""
-
-msgid "Registrations open"
-msgstr ""
-
-msgid "Reserve registrations"
-msgstr ""
-
-msgid "Waiting list registrations"
-msgstr ""
-
-msgid "Registration closed"
-msgstr ""
-
-#, python-format
-msgid "Registrations opening on: %(date)s"
-msgstr ""
-
 msgid "Player"
 msgstr ""
 
@@ -7509,6 +7484,9 @@ msgstr ""
 msgid "Select which of your characters you want to access:"
 msgstr ""
 
+msgid "Registration closed"
+msgstr ""
+
 #, python-format
 msgid "The registrations to the event <i>%(run)s</i> are closed!"
 msgstr ""
@@ -14186,6 +14164,28 @@ msgstr ""
 msgid "Discount not combinable with other benefits."
 msgstr ""
 
+#, python-format
+msgid "Registrations opening on: %(date)s"
+msgstr ""
+
+msgid "Registrations on external link"
+msgstr ""
+
+msgid "Pre-registration active"
+msgstr ""
+
+msgid "Registrations opening not set"
+msgstr ""
+
+msgid "Registrations open"
+msgstr ""
+
+msgid "Reserve registrations"
+msgstr ""
+
+msgid "Waiting list registrations"
+msgstr ""
+
 msgid "You have used a friend code."
 msgstr ""
 
@@ -14307,24 +14307,6 @@ msgid ""
 "If you have made a wire transfer, please upload its receipt for processing"
 msgstr ""
 
-msgid "Registrations closed"
-msgstr ""
-
-msgid "This event has concluded"
-msgstr ""
-
-msgid "This event has been cancelled"
-msgstr ""
-
-msgid "Registrations for this event are currently closed"
-msgstr ""
-
-msgid "Registrations are open!"
-msgstr ""
-
-msgid "Registrations are open: sign up now to secure your spot!"
-msgstr ""
-
 #, python-format
 msgid "Registrations will open on %(date)s at %(time)s"
 msgstr ""
@@ -14335,13 +14317,31 @@ msgstr ""
 msgid "Registrations for this event have not opened yet"
 msgstr ""
 
+msgid "Registrations closed"
+msgstr ""
+
+msgid "Registrations for this event are currently closed"
+msgstr ""
+
+msgid "This event has concluded"
+msgstr ""
+
+msgid "This event has been cancelled"
+msgstr ""
+
+msgid "Registrations are open!"
+msgstr ""
+
+msgid "Registrations are open: sign up now to secure your spot!"
+msgstr ""
+
 msgid "Sign up as a reserve!"
 msgstr ""
 
-msgid "Join the waiting list!"
+msgid "Primary spots are sold out, but you can still sign up as a reserve!"
 msgstr ""
 
-msgid "Primary spots are sold out, but you can still sign up as a reserve!"
+msgid "Join the waiting list!"
 msgstr ""
 
 msgid ""
@@ -15511,6 +15511,12 @@ msgid ""
 "The reservation of these discounts has expired, so they were not applied"
 msgstr ""
 
+msgid "The registration code is not active at the moment"
+msgstr ""
+
+msgid "Your signup request has been submitted!"
+msgstr ""
+
 #, python-format
 msgid ""
 "You already have a registration for %(event)s. To join %(other)s as well, "
@@ -15518,12 +15524,6 @@ msgid ""
 msgstr ""
 
 msgid "Signup requests for this event are not open yet"
-msgstr ""
-
-msgid "Your signup request has been submitted!"
-msgstr ""
-
-msgid "The registration code is not active at the moment"
 msgstr ""
 
 msgid "Not available, kiddo"

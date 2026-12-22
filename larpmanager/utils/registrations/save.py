@@ -22,8 +22,7 @@ from __future__ import annotations
 import logging
 from functools import partial
 
-from django.core.exceptions import PermissionDenied
-from django.db import models, transaction
+from django.db import transaction
 from django.http import Http404
 from django.utils.translation import gettext_lazy as _
 
@@ -33,56 +32,17 @@ from larpmanager.cache.discount import (
     get_member_expired_reservations,
     get_member_reservations,
 )
-from larpmanager.cache.registration_lookup import get_active_registrations
 from larpmanager.mail.base import bring_friend_instructions
 from larpmanager.mail.registration import notify_character_full_options, update_registration_status_bkg
 from larpmanager.models.accounting import AccountingItemDiscount, AccountingItemOther, Discount, OtherChoices
 from larpmanager.models.event import Event, Run
-from larpmanager.models.registration import Registration, TicketTier
+from larpmanager.models.registration import Registration
 from larpmanager.models.utils import my_uuid
 from larpmanager.utils.core.common import get_object_uuid
+from larpmanager.utils.registrations.capacity import enforce_capacity_under_lock, get_saved_held_spots
 from larpmanager.utils.registrations.characters import check_assign_character
 
 logger = logging.getLogger(__name__)
-
-_NON_PLAYER_TIERS = TicketTier.non_player_tiers()
-
-
-def _enforce_capacity_under_lock(run: Run, registration: Registration) -> None:
-    """Re-check event and per-ticket capacity under the held run lock.
-
-    Must be called inside the transaction that locked the run row. Raises
-    PermissionDenied if adding this registration would exceed the event's
-    max_pg or the chosen ticket's max_available (closes oversell TOCTOU races
-    left open by the pre-lock, form-level validation).
-    """
-    # Event-wide player cap, counting spots as the registration counts cache does
-    if run.event.max_pg > 0 and registration.ticket and registration.ticket.tier not in _NON_PLAYER_TIERS:
-        other_players = (
-            get_active_registrations(run.id)
-            .filter(ticket__isnull=False)
-            .exclude(ticket__tier__in=_NON_PLAYER_TIERS)
-            .exclude(pk=registration.pk)
-            .aggregate(total=models.Sum(1 + models.F("additionals")))["total"]
-            or 0
-        )
-        if other_players + 1 + registration.additionals > run.event.max_pg:
-            raise PermissionDenied
-
-    # Per-ticket availability cap
-    if registration.ticket and registration.ticket.max_available > 0:
-        other_seats = (
-            Registration.objects.filter(
-                run=run,
-                ticket=registration.ticket,
-                cancellation_date__isnull=True,
-            )
-            .exclude(pk=registration.pk)
-            .aggregate(total=models.Sum(1 + models.F("additionals")))["total"]
-            or 0
-        )
-        if other_seats >= registration.ticket.max_available:
-            raise PermissionDenied
 
 
 def save_registration(
@@ -119,9 +79,9 @@ def save_registration(
 
     # Create or update registration within atomic transaction
     with transaction.atomic():
-        # Lock the run row to serialise concurrent new registrations
-        if is_new:
-            Run.objects.select_for_update().get(pk=run.pk)
+        # Lock the run row to serialise the registrations taking its spots, without blocking the rows pointing to it
+        Run.objects.select_for_update(no_key=True).get(pk=run.pk)
+        held_spots = None if is_new else get_saved_held_spots(registration.pk)
 
         # Initialize new registration if none provided
         if is_new:
@@ -144,12 +104,11 @@ def save_registration(
         # Save standard registration fields and data
         save_registration_standard(context, event, form, registration, gifted=gifted, provisional=provisional)
 
-        # Enforce max_pg and per-ticket availability atomically under the run lock
-        if is_new:
-            _enforce_capacity_under_lock(run, registration)
-
         # Process and save registration-specific questions
         form.save_registration_questions(registration, is_organizer=False)
+
+        # Check the limits of event, ticket and options under the run lock
+        enforce_capacity_under_lock(run, registration, held_spots)
 
         # Confirm discounts reserved by the member on this registration
         context["expired_discounts"] = confirm_reserved_discounts(registration, context["association_id"])

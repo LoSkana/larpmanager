@@ -36,8 +36,8 @@ from larpmanager.utils.core.client_ip import get_client_ip
 from larpmanager.utils.core.common import parse_multi_config
 from larpmanager.utils.larpmanager.tasks import notify_admins
 from larpmanager.utils.publication.ildb import PromotionMood, PromotionSetting
+from larpmanager.utils.registrations.phase import RegistrationPhase, get_registration_phase
 from larpmanager.utils.users.member import get_system_member
-from larpmanager.views.manage import _get_registration_status_code
 
 
 def log_api_access(api_key: PublisherApiKey, request: HttpRequest, response_status: int, events_count: int = 0) -> None:
@@ -197,7 +197,10 @@ def _build_published_event_data(request: HttpRequest, run: Run) -> dict:
     """Build the API data of an upcoming run for the publisher endpoint."""
     event = run.event
     association = event.association
-    run_status = _get_registration_status_code(run)
+    phase, phase_value = get_registration_phase(run)
+    # The published statuses do not tell apart the reasons why registrations are closed
+    if phase in (RegistrationPhase.SOLD_OUT, RegistrationPhase.CONCLUDED):
+        phase = RegistrationPhase.CLOSED
 
     event_data = {
         "id": run.id,
@@ -206,8 +209,8 @@ def _build_published_event_data(request: HttpRequest, run: Run) -> dict:
         "date_end": run.end.isoformat() if run.end else None,
         "association": association.name,
         "signup_url": f"https://{association.slug}.{association.skin.domain}/{run.get_slug()}/register/",
-        "status": run_status[0],
-        "additional": run_status[1],
+        "status": phase.value,
+        "additional": phase_value,
     }
 
     # Add optional event fields if they have values

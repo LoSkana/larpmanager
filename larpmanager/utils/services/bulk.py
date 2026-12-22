@@ -38,7 +38,7 @@ import datetime as dt
 from larpmanager.cache.bulk import get_bulk_options_cache
 from larpmanager.cache.character import clear_event_cache_all_runs
 from larpmanager.cache.config import get_association_config, get_event_config
-from larpmanager.cache.question import get_cached_registration_questions, get_cached_writing_questions
+from larpmanager.cache.question import get_cached_writing_questions
 from larpmanager.cache.registration_counts import clear_registration_counts_cache
 from larpmanager.cache.registration_lookup import get_registration_tickets
 from larpmanager.cache.run import get_event_and_children_runs
@@ -73,6 +73,7 @@ from larpmanager.models.writing import (
 )
 from larpmanager.utils.auth.admin import is_lm_admin
 from larpmanager.utils.core.exceptions import ReturnNowError
+from larpmanager.utils.registrations.questions import get_accessible_cached_questions
 from larpmanager.utils.services.miscellanea import (
     warehouse_add_assignment,
     warehouse_assigned_quantities,
@@ -1262,7 +1263,7 @@ def handle_bulk_ability(request: HttpRequest, context: dict) -> None:
 def _exec_reg_question(operation: Operations, context: dict, target: str, uuids: list[str]) -> str:
     """Update the choices of a registration question for the specified registrations, according to operation."""
     typ, update_choices = QUESTION_CHOICE_ACTIONS[operation]
-    question, option = _find_question_option(get_cached_registration_questions(context["event"].id), target, typ)
+    question, option = _find_question_option(get_accessible_cached_questions(context), target, typ)
     registration_ids = list(_scoped_bulk_queryset(context, Registration, uuids).values_list("id", flat=True))
     with transaction.atomic():
         changed_ids = update_choices(
@@ -1329,4 +1330,4 @@ def handle_bulk_registrations(request: HttpRequest, context: dict) -> None:
         {"uuid": ticket["uuid"], "name": ticket["name"]} for ticket in get_registration_tickets(context["event"].id)
     ]
     context["bulk"] = [_bulk_op(Operations.SET_REG_TICKET, tickets)]
-    context["bulk"].extend(_bulk_question_ops(REG_QUESTION_OPS, get_cached_registration_questions(context["event"].id)))
+    context["bulk"].extend(_bulk_question_ops(REG_QUESTION_OPS, get_accessible_cached_questions(context)))

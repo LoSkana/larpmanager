@@ -22,11 +22,8 @@
 from larpmanager.forms.widgets import RankingWidget
 from larpmanager.models.form import BaseQuestionType, RegistrationAnswer, RegistrationQuestionType
 from larpmanager.tests.unit.base import BaseTestCase
-from larpmanager.utils.registrations.questions import (
-    get_ranking_names,
-    get_transferred_answer_text,
-    sanitize_ranking,
-)
+from larpmanager.utils.registrations.questions import get_transferred_answer_text, sanitize_ranking
+from larpmanager.utils.services.answers import get_ranking_names
 
 UUIDS = ["u1", "u2", "u3"]
 NAMES = {"u1": "Alpha", "u2": "Beta", "u3": "Gamma"}

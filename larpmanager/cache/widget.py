@@ -56,7 +56,7 @@ from larpmanager.models.accounting import (
 )
 from larpmanager.models.association import Association
 from larpmanager.models.casting import Casting, Quest, QuestType
-from larpmanager.models.event import DevelopStatus, Event, ProgressStep, RegistrationStatus, Run
+from larpmanager.models.event import DevelopStatus, Event, ProgressStep, Run
 from larpmanager.models.experience import AbilityTypeExp, DeliveryExp
 from larpmanager.models.form import (
     BaseQuestionType,
@@ -74,7 +74,7 @@ from larpmanager.models.registration import (
     RegistrationTicket,
 )
 from larpmanager.models.writing import Character, CharacterStatus, get_event_elements
-from larpmanager.utils.core.common import format_datetime, get_coming_runs, get_event_features
+from larpmanager.utils.core.common import get_coming_runs
 from larpmanager.utils.publication.ildb import (
     ILDB_CONFIG_KEY,
     ILDB_EXPIRE_CONFIG,
@@ -82,74 +82,8 @@ from larpmanager.utils.publication.ildb import (
     ILDB_TEAM_CONFIG_KEY,
 )
 from larpmanager.utils.publication.radar import RADAR_RUN_CONFIG, get_publishable_runs, is_radar_enabled
-from larpmanager.utils.registrations.availability import registration_available
+from larpmanager.utils.registrations.phase import get_registration_phase, get_registration_phase_label
 from larpmanager.utils.users.deadlines import check_run_deadlines
-
-
-def _compute_registration_status_code(run: Run) -> tuple[str, Any]:
-    """Compute registration status code for a run.
-
-    Returns:
-        tuple: (status_code, additional_value)
-    """
-    features = get_event_features(run.event_id)
-    status = run.registration_status
-
-    # Handle simple status mappings
-    simple_status_map = {
-        RegistrationStatus.EXTERNAL: ("external", run.register_link),
-        RegistrationStatus.PRE: ("preregister", None),
-        RegistrationStatus.CLOSED: ("closed", None),
-    }
-    if status in simple_status_map:
-        return simple_status_map[status]
-
-    # Handle future/closing status with opening time check
-    if status in (RegistrationStatus.FUTURE, RegistrationStatus.CLOSING):
-        if not run.registration_open:
-            return "not_set", None
-        current_datetime = timezone.now()
-        if status == RegistrationStatus.FUTURE and run.registration_open > current_datetime:
-            return "future", run.registration_open
-        if status == RegistrationStatus.CLOSING and run.registration_open <= current_datetime:
-            return "closed", None
-
-    # Check registration availability for OPEN, FUTURE with past opening time, or CLOSING before closing time
-    run_status = {}
-    registration_available(run, features, run_status)
-
-    for status_type in ["primary", "filler", "waiting"]:
-        if status_type in run_status:
-            return status_type, run_status.get("count")
-
-    return "closed", None
-
-
-def _compute_registration_status(run: Run) -> str:
-    """Compute human-readable registration status for a run.
-
-    Returns:
-        str: Localized status message
-    """
-    status_code, opening_datetime = _compute_registration_status_code(run)
-
-    status_messages = {
-        "external": _("Registrations on external link"),
-        "preregister": _("Pre-registration active"),
-        "not_set": _("Registrations opening not set"),
-        "primary": _("Registrations open"),
-        "filler": _("Reserve registrations"),
-        "waiting": _("Waiting list registrations"),
-        "closed": _("Registration closed"),
-    }
-
-    if status_code == "future":
-        if opening_datetime:
-            formatted_opening_date = timezone.localtime(opening_datetime).strftime(format_datetime)
-            return _("Registrations opening on: %(date)s") % {"date": formatted_opening_date}
-        return _("Registrations opening not set")
-
-    return status_messages.get(status_code, _("Registration closed"))
 
 
 def _compute_registration_counts(run: Run) -> dict:
@@ -420,7 +354,7 @@ def _init_exe_actions_cache(association_id: int) -> dict:
             "pretty_dates": run.pretty_dates,
             "parent": parent_names.get(parent_id),
             "development_display": run.get_development_display(),
-            "registration_status": _compute_registration_status(run),
+            "registration_status": get_registration_phase_label(*get_registration_phase(run)),
             "registration_counts": _compute_registration_counts(run),
         }
         ongoing_runs_data.append(run_data)

@@ -27,13 +27,17 @@ from django.core.cache import cache
 from larpmanager.cache.fields import visible_writing_fields
 from larpmanager.models.event import Event
 from larpmanager.models.form import (
-    BaseQuestionType,
     QuestionApplicable,
     WritingAnswer,
     WritingChoice,
     WritingQuestionType,
 )
 from larpmanager.models.writing import RelationshipTag, get_event_elements
+from larpmanager.utils.services.answers import AnswerKind, get_question_types
+
+# Question types shown on the sheets from the answer text; the concept is reserved to the staff
+SHEET_TEXT_TYPES = get_question_types(AnswerKind.TEXT, AnswerKind.FILE) - {WritingQuestionType.CONCEPT}
+SHEET_CHOICE_TYPES = get_question_types(AnswerKind.CHOICE)
 
 
 def get_character_element_fields(
@@ -120,14 +124,7 @@ def get_writing_element_fields_batch(
     text_answers_query = WritingAnswer.objects.filter(
         element_id__in=element_ids,
         question__uuid__in=visible_question_ids,
-        question__typ__in=[
-            BaseQuestionType.TEXT,
-            BaseQuestionType.PARAGRAPH,
-            BaseQuestionType.EDITOR,
-            BaseQuestionType.QUANTITY,
-            WritingQuestionType.COMPUTED,
-            WritingQuestionType.FILE,
-        ],
+        question__typ__in=SHEET_TEXT_TYPES,
     ).select_related("question")
     for element_id, question_uuid, text in text_answers_query.values_list("element_id", "question__uuid", "text"):
         results[element_id][question_uuid] = text
@@ -137,7 +134,7 @@ def get_writing_element_fields_batch(
     choice_answers_query = WritingChoice.objects.filter(
         element_id__in=element_ids,
         question__uuid__in=visible_question_ids,
-        question__typ__in=[BaseQuestionType.SINGLE, BaseQuestionType.MULTIPLE],
+        question__typ__in=SHEET_CHOICE_TYPES,
     ).select_related("question", "option")
     for element_id, question_uuid, option_uuid in choice_answers_query.values_list(
         "element_id", "question__uuid", "option__uuid"
