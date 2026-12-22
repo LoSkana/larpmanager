@@ -35,7 +35,7 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from larpmanager.accounting.payment import unique_invoice_cod
-from larpmanager.accounting.registration import update_member_registrations
+from larpmanager.accounting.recompute import recompute_member_registrations
 from larpmanager.cache.config import get_association_config, get_member_config, save_single_config
 from larpmanager.forms.member import (
     ExeMembershipDocumentForm,
@@ -308,7 +308,7 @@ def exe_membership_evaluation(request: HttpRequest, member_uuid: str) -> HttpRes
                 member.membership.save()
                 save_log(context, Membership, member.membership, None, operation_type=LogOperationType.UPDATE)
                 notify_membership_approved(member, resp)
-                update_member_registrations(member)
+                recompute_member_registrations(member)
                 messages.success(request, _("Member approved!"))
             else:
                 # Reject member and send notifications

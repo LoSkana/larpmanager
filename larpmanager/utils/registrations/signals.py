@@ -24,11 +24,10 @@ from typing import Any
 
 from django.core.exceptions import ObjectDoesNotExist
 
-from larpmanager.accounting.registration import handle_registration_accounting_updates
+from larpmanager.accounting.recompute import recompute_registration
 from larpmanager.cache.accounting import clear_registration_accounting_cache
 from larpmanager.cache.basic import get_run_event_id
 from larpmanager.cache.config import get_event_config
-from larpmanager.cache.links import on_registration_post_save_reset_event_links
 from larpmanager.cache.question import get_cached_registration_questions
 from larpmanager.cache.registration_counts import clear_registration_counts_cache
 from larpmanager.cache.run import get_event_run_ids
@@ -43,8 +42,6 @@ from larpmanager.models.form import (
 from larpmanager.models.registration import Registration, RegistrationTicket, TicketTier
 from larpmanager.models.writing import Character, get_event_elements
 from larpmanager.utils.core.clone_guard import is_clone_active
-from larpmanager.utils.core.nav import invalidate_user_nav_entries
-from larpmanager.utils.publication.base import publish_registration
 from larpmanager.utils.registrations.questions import get_transferred_answer_text
 
 
@@ -260,7 +257,7 @@ def reset_registration_ticket(instance: RegistrationTicket) -> None:
 
 
 def apply_registration_post_save_updates(registration: Registration) -> None:
-    """Apply the cache/accounting updates that must run after a Registration is saved."""
+    """Apply the updates that must run after a registration, or a character assigned to it, is saved."""
     if is_clone_active():
         return
 
@@ -268,16 +265,7 @@ def apply_registration_post_save_updates(registration: Registration) -> None:
     if registration.pending:
         return
 
-    # Soft deleted registrations only need their caches dropped, not their data recomputed
     if not registration.deleted:
         process_character_ticket_options(registration)
-        handle_registration_accounting_updates(registration)
 
-    clear_registration_accounting_cache(registration.run_id)
-    on_registration_post_save_reset_event_links(registration)
-    if registration.member_id:
-        invalidate_user_nav_entries(registration.member_id)
-    clear_registration_counts_cache(registration.run_id)
-
-    if not registration.deleted:
-        publish_registration(registration.id)
+    recompute_registration(registration)

@@ -43,17 +43,16 @@ from larpmanager.accounting.payment import (
     process_payment_invoice_status_change,
     process_refund_request_status_change,
 )
-from larpmanager.accounting.registration import (
+from larpmanager.accounting.recompute import (
     log_registration_ticket_saved,
     process_accounting_discount_post_save,
     process_registration_option_post_save,
-    process_registration_pre_save,
     process_registration_question_post_save,
+    recompute_after_item_saved,
     store_registration_question_previous_charge,
 )
+from larpmanager.accounting.registration import process_registration_pre_save
 from larpmanager.accounting.token_credit import (
-    is_balance_payment,
-    refresh_balances_on_save,
     store_previous_balance_owner,
 )
 from larpmanager.accounting.vat import calculate_payment_vat
@@ -385,7 +384,6 @@ from larpmanager.utils.services.experience import (
     on_rule_abilities_m2m_changed,
 )
 from larpmanager.utils.services.inventory import generate_base_inventories
-from larpmanager.utils.services.mattermost import queue_registration_mattermost
 from larpmanager.utils.services.miscellanea import auto_rotate_vertical_photos
 from larpmanager.utils.services.writing import replace_character_names_before_save
 from larpmanager.utils.users.member import create_member_profile_for_user, process_membership_status_updates
@@ -535,7 +533,7 @@ def post_save_accounting_item_expense(
     """Send expense notification and update credit balance."""
     if created:
         send_expense_notification_email(instance)
-    refresh_balances_on_save(instance)
+    recompute_after_item_saved(instance)
 
 
 @receiver(pre_save, sender=AccountingItemMembership)
@@ -565,7 +563,7 @@ def post_save_other_accounting_cache(
         return
 
     # Update token credit based on the OtherAccounting instance
-    refresh_balances_on_save(instance)
+    recompute_after_item_saved(instance)
 
 
 @receiver(pre_save, sender=AccountingItemPayment)
@@ -588,16 +586,12 @@ def post_save_payment_accounting_cache(
     # Send confirmation payment
     send_payment_confirmation_email(instance)
 
-    # Update token credits first, so the registration recalculation sees the right balances
-    refresh_balances_on_save(instance)
+    # Update the balances and the registrations affected
+    recompute_after_item_saved(instance)
 
-    # Update registration and member accounting cache if payment has associated registration
+    # Update member accounting cache if payment has associated registration
     if instance.registration and instance.registration.run_id:
-        # Balance payments are created while the registration accounting is already being recomputed
-        if not is_balance_payment(instance):
-            instance.registration.save()
-        run_id = instance.registration.run_id
-        refresh_member_accounting_cache(run_id, instance.member_id)
+        refresh_member_accounting_cache(instance.registration.run_id, instance.member_id)
 
     # Calculate and update VAT information for the payment
     calculate_payment_vat(instance)
@@ -1544,10 +1538,6 @@ def post_save_registration_cache(sender: type, instance: Registration, created: 
 
     # Process ticket options, accounting, and caches shared with other registration-save paths
     apply_registration_post_save_updates(instance)
-
-    # Bring confirmed participants into the Mattermost team and channels of the event
-    if not instance.deleted:
-        queue_registration_mattermost(instance)
 
 
 @receiver(character_registration_updated)

@@ -42,7 +42,6 @@ from larpmanager.accounting.base import is_registration_provisional
 from larpmanager.accounting.registration import (
     cancel_reg,
     cancel_run,
-    check_registration_background,
     get_accounting_refund,
     get_cancel_run_summary,
     get_registration_payments,
@@ -110,6 +109,7 @@ from larpmanager.utils.services.answers import (
     strip_paragraph_tags,
 )
 from larpmanager.utils.services.bulk import handle_bulk_registrations
+from larpmanager.utils.services.event import reload_registrations
 from larpmanager.utils.users.member_flags import get_member_flags_html, member_flags_active
 from larpmanager.views.orga.member import member_field_correct
 
@@ -1015,10 +1015,10 @@ def orga_registrations_reload(request: HttpRequest, event_slug: str) -> HttpResp
     context = check_event_context(request, event_slug, "orga_registrations")
 
     # Collect all active (non-pending) registration IDs for the current run
-    registration_ids = [str(registration.id) for registration in get_active_registrations(context["run"].id)]
+    registration_ids = [registration.id for registration in get_active_registrations(context["run"].id)]
 
     # Trigger background registration checks
-    check_registration_background(registration_ids)
+    reload_registrations(registration_ids)
     return redirect("orga_registrations", event_slug=context["run"].get_slug())
 
 

@@ -45,7 +45,6 @@ from larpmanager.accounting.gateway.paypal_v2 import (
     PAYPAL_V2_PENDING,
     PaypalV2AlreadyPaidError,
     PaypalV2CaptureRejectedError,
-    get_paypal_v2_cancel_error,
     is_paypal_v2_order_id,
     is_paypal_v2_pending,
     paypal_v2_capture,
@@ -53,8 +52,9 @@ from larpmanager.accounting.gateway.paypal_v2 import (
     paypal_v2_webhook,
 )
 from larpmanager.accounting.gateway.redsys import redsys_webhook
+from larpmanager.accounting.gateway.registry import PAYMENT_GATEWAYS
 from larpmanager.accounting.gateway.satispay import satispay_verify, satispay_webhook
-from larpmanager.accounting.gateway.stripe import get_stripe_cancel_error, stripe_webhook
+from larpmanager.accounting.gateway.stripe import stripe_webhook
 from larpmanager.accounting.gateway.sumup import sumup_webhook
 from larpmanager.accounting.member import (
     get_membership_fee_for_reg,
@@ -1201,16 +1201,12 @@ def accounting_cancelled(request: HttpRequest) -> HttpResponse:
     payment_details = fetch_payment_details(request.association["id"])
     invoice = _get_cancelled_invoice(request)
 
-    # Only Stripe and PayPal let us tell a user cancellation from a gateway error
+    # Only some gateways let us tell a user cancellation from a gateway error
     gateway_error = None
-    cancel_error_checks = {
-        "stripe": ("stripe_sk_api", get_stripe_cancel_error),
-        "paypal_v2": ("paypal_v2_secret", get_paypal_v2_cancel_error),
-    }
-    if invoice and invoice.status == PaymentStatus.CREATED and invoice.method.slug in cancel_error_checks:
-        required_key, get_cancel_error = cancel_error_checks[invoice.method.slug]
-        if payment_details.get(required_key):
-            gateway_error = get_cancel_error(payment_details, invoice)
+    if invoice and invoice.status == PaymentStatus.CREATED:
+        gateway = PAYMENT_GATEWAYS.get(invoice.method.slug)
+        if gateway and gateway.get_cancel_error and not gateway.missing_keys(payment_details):
+            gateway_error = gateway.get_cancel_error(payment_details, invoice)
 
     if not gateway_error:
         messages.info(request, _("The payment was cancelled. You can try again whenever you want."))

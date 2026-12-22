@@ -22,11 +22,15 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from django.utils.html import escape
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+    from decimal import Decimal
+
     from django.http import HttpRequest
 
     from larpmanager.models.accounting import PaymentInvoice
@@ -34,27 +38,38 @@ if TYPE_CHECKING:
 # Payment gateways typically require amounts in smallest currency unit (cents for EUR/USD)
 CURRENCY_TO_CENTS_MULTIPLIER = 100
 
-# Payment methods kept only for the associations that still use them
-LEGACY_PAYMENT_METHODS = ("paypal",)
-
-# Payment details keys that must be set for each gateway to work
-GATEWAY_REQUIRED_KEYS = {
-    "paypal": ("paypal_id",),
-    "paypal_v2": ("paypal_v2_client_id", "paypal_v2_secret", "paypal_v2_webhook_id"),
-    "stripe": ("stripe_sk_api", "stripe_webhook_secret"),
-    "sumup": ("sumup_merchant_id", "sumup_client_id", "sumup_client_secret"),
-    "redsys": ("redsys_merchant_code", "redsys_merchant_terminal", "redsys_merchant_currency", "redsys_secret_key"),
-    "satispay": ("satispay_key_id",),
-}
-
 
 class GatewayError(Exception):
     """Raised when a payment gateway cannot start a payment."""
 
 
-def missing_gateway_keys(payment_method_slug: str, payment_details: dict) -> list[str]:
-    """Return the required payment details keys of a gateway that are not configured."""
-    return [key for key in GATEWAY_REQUIRED_KEYS.get(payment_method_slug, ()) if not payment_details.get(key)]
+@dataclass(frozen=True)
+class PaymentGateway:
+    """Facts a provider declares about itself, collected in the gateway registry.
+
+    A payment method with a gateway is confirmed automatically by its provider; all the
+    others are confirmed by hand.
+    """
+
+    # Slug of the payment method
+    slug: str
+
+    # Payment details keys that must be set for the gateway to work
+    required_keys: tuple[str, ...]
+
+    # Starts the payment of an invoice, adding to the context what the payment page needs
+    prepare_form: Callable[[HttpRequest, dict, PaymentInvoice, Decimal], None]
+
+    # Returns the gateway error behind a cancelled payment, None if the user cancelled it.
+    # Set only by providers able to tell the two cases apart
+    get_cancel_error: Callable[[dict, PaymentInvoice], str | None] | None = None
+
+    # Offered only to the associations that already use it
+    legacy: bool = False
+
+    def missing_keys(self, payment_details: dict) -> list[str]:
+        """Return the required payment details keys that are not configured."""
+        return [key for key in self.required_keys if not payment_details.get(key)]
 
 
 def payment_error_info(

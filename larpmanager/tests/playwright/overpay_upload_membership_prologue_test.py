@@ -143,9 +143,9 @@ def check_overpay_2(page: Any, live_server: Any) -> None:
     # Check accounting
     sidebar(page, "Registrations")
     click_and_wait_accounting(page)
-    expect_normalized(page, page.locator("#one"), "Admin Test Standard -20 100 80 20 40 40")
+    expect_normalized(page, page.locator("#one"), "Admin Test Standard 80 80 40 40")
 
-    # Perform save
+    # Saving the registration changes nothing
     page.locator(".fa-edit").click()
     edit_iframe = get_modal_iframe(page)
     save_modal(page, edit_iframe)

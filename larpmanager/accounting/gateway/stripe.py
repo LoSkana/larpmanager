@@ -32,7 +32,7 @@ from django.core.cache import cache
 from django.urls import reverse
 from django.utils import timezone
 
-from larpmanager.accounting.gateway import CURRENCY_TO_CENTS_MULTIPLIER
+from larpmanager.accounting.gateway import CURRENCY_TO_CENTS_MULTIPLIER, PaymentGateway
 from larpmanager.accounting.invoice import get_gateway_invoice, invoice_received_money
 from larpmanager.utils.core.base import get_context, update_payment_details
 
@@ -212,3 +212,11 @@ def stripe_webhook(request: HttpRequest) -> HttpResponse | bool:
 
         return invoice_received_money(invoice, stripe_amount, payment_method="stripe")
     return True
+
+
+STRIPE_GATEWAY = PaymentGateway(
+    slug="stripe",
+    required_keys=("stripe_sk_api", "stripe_webhook_secret"),
+    prepare_form=get_stripe_form,
+    get_cancel_error=get_stripe_cancel_error,
+)

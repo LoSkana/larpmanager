@@ -153,7 +153,7 @@ class TestQuantityFee(BaseTestCase):
         run = self.get_run()
         question = self._quantity_question(run.event, "8.50")
 
-        with patch("larpmanager.accounting.registration.check_registration_events") as check_mock:
+        with patch("larpmanager.accounting.recompute.check_registration_events") as check_mock:
             question.name = "Breakfasts"
             question.save()
             check_mock.assert_not_called()
@@ -180,7 +180,7 @@ class TestQuantityFee(BaseTestCase):
         run = self.get_run()
         question = self._quantity_question(run.event, "8.50")
 
-        with patch("larpmanager.accounting.registration.check_registration_events") as check_mock:
+        with patch("larpmanager.accounting.recompute.check_registration_events") as check_mock:
             question.typ = BaseQuestionType.TEXT
             question.save()
             check_mock.assert_called_once_with(run.event.id)
