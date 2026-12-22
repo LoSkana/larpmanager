@@ -554,17 +554,17 @@ def _get_factions_answers_choices(context: dict, fields_data: dict, faction_ids:
             faction_answers_map[faction_id][question__uuid] = answer_text
 
         # Bulk fetch all writing choices and group by faction and question
-        for faction_id, question__uuid, option_id in WritingChoice.objects.filter(
+        for faction_id, question__uuid, option_uuid in WritingChoice.objects.filter(
             element_id__in=faction_ids,
             question__uuid__in=visible_question_ids,
             question__typ__in=[BaseQuestionType.SINGLE, BaseQuestionType.MULTIPLE],
-        ).values_list("element_id", "question__uuid", "option_id"):
+        ).values_list("element_id", "question__uuid", "option__uuid"):
             # Initialize nested dictionary and list structures as needed
             if faction_id not in faction_answers_map:
                 faction_answers_map[faction_id] = {}
             if question__uuid not in faction_answers_map[faction_id]:
                 faction_answers_map[faction_id][question__uuid] = []
-            faction_answers_map[faction_id][question__uuid].append(option_id)
+            faction_answers_map[faction_id][question__uuid].append(option_uuid)
     return faction_answers_map
 
 
@@ -659,16 +659,16 @@ def _get_guilds_answers_choices(context: dict, fields_data: dict, guild_ids: lis
                 guild_answers_map[guild_id] = {}
             guild_answers_map[guild_id][question__uuid] = answer_text
 
-        for guild_id, question__uuid, option_id in WritingChoice.objects.filter(
+        for guild_id, question__uuid, option_uuid in WritingChoice.objects.filter(
             element_id__in=guild_ids,
             question__uuid__in=visible_question_ids,
             question__typ__in=[BaseQuestionType.SINGLE, BaseQuestionType.MULTIPLE],
-        ).values_list("element_id", "question__uuid", "option_id"):
+        ).values_list("element_id", "question__uuid", "option__uuid"):
             if guild_id not in guild_answers_map:
                 guild_answers_map[guild_id] = {}
             if question__uuid not in guild_answers_map[guild_id]:
                 guild_answers_map[guild_id][question__uuid] = []
-            guild_answers_map[guild_id][question__uuid].append(option_id)
+            guild_answers_map[guild_id][question__uuid].append(option_uuid)
     return guild_answers_map
 
 

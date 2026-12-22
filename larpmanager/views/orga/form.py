@@ -59,7 +59,7 @@ from larpmanager.models.registration import (
     RegistrationSection,
     RegistrationSurcharge,
 )
-from larpmanager.models.writing import Faction, get_event_class_parent, get_event_elements
+from larpmanager.models.writing import get_event_class_parent
 from larpmanager.utils.core.checks import check_event_context
 from larpmanager.utils.edit.backend import (
     backend_order,
@@ -83,6 +83,7 @@ from larpmanager.utils.io.download import orga_registration_form_download, orga_
 from larpmanager.utils.registrations.questions import (
     get_ordered_registration_questions,
     get_ranking_names,
+    get_ranking_names_by_question,
     get_registration_answers_by_question,
     get_registration_choices_by_question,
 )
@@ -550,7 +551,7 @@ def _orga_single_applicable_answers(
     answers_by_registration = get_registration_answers_by_question(question_ids, registration__run=context["run"])
     choices_by_registration = get_registration_choices_by_question(question_ids, registration__run=context["run"])
 
-    ranking_names = _get_ranking_names_by_question(context, questions)
+    ranking_names = get_ranking_names_by_question(context, questions)
 
     rows = []
     for registration in registrations:
@@ -576,25 +577,6 @@ def _orga_single_applicable_answers(
     context["ranking_charts"] = _get_ranking_charts(questions, answers_by_registration, rows, ranking_names)
 
     return render(request, template, context)
-
-
-def _get_ranking_names_by_question(context: dict, questions: list) -> dict[int, dict[str, str]]:
-    """Map each ranking question id to its rankable items, as uuid -> name (in display order)."""
-    ranking_names = {}
-    faction_names = None
-    for question in questions:
-        if question.typ == RegistrationQuestionType.RANKING:
-            ranking_names[question.id] = {str(option.uuid): option.name for option in question.options.all()}
-        elif question.typ == RegistrationQuestionType.FACTION_PREFERENCE:
-            if faction_names is None:
-                faction_names = {
-                    str(uuid): name
-                    for uuid, name in get_event_elements(context["event"].id, Faction, context=context)
-                    .order_by("order")
-                    .values_list("uuid", "name")
-                }
-            ranking_names[question.id] = faction_names
-    return ranking_names
 
 
 def _get_ranking_charts(
