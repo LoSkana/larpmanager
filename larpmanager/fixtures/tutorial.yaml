@@ -590,11 +590,12 @@
       <li><strong>Type:</strong> can be <em>Single choice</em>, <em>Multiple choice</em>, <em>Single-line text</em><em>, Multi-line text</em>, <em>Advanced text editor</em> (rendered as a WYSIWYG editor), <em>Quantity</em> (a whole number), <em>Likert scale, Ranking</em>;</li>
       <li><strong>Name:</strong> the label that is shown for the question;</li>
       <li><strong>Description:</strong> the text that is shown as help text under the question;</li>
-      <li><strong>Status:</strong> can be <em>Optional</em> (active but not required), <em>Mandatory</em> (active and required), <em>Disabled</em> (shown but not editable), <em>Hidden</em> (not shown)<em>.</em></li>
+      <li><strong>Status:</strong> can be <em>Optional</em> (active but not required), <em>Mandatory</em> (active and required), <em>Disabled</em> (shown but not editable), <em>Hidden</em> (not shown), or <em>Locked once answered</em> (editable until the participant saves an answer, read only afterwards).</li>
       <li><strong>Maximum length:</strong> the maximum length of the text, the maximum amount of choices, or the maximum quantity.</li>
       <li><strong>Minimum length:</strong> the minimum length of the text, the minimum amount of choices, or the minimum quantity; it is checked only when the question is answered.</li>
       <li><strong>Unit price:</strong> only for <em>Quantity</em> questions, see below.</li>
       </ul>
+      <p><em>Locked once answered</em> is meant for choices that cannot change once made, for example after paying. It does not make an optional question mandatory. As long as the question has no saved answer, the participant can still answer it, also when the question is added after the registration was saved; the question and the registration summary say that the choice is final once saved. A ticket question remains required and cannot be hidden. Organizers can always change the answers.</p>
       <hr>
       <h2>Quantity questions</h2>
       <p>A <em>Quantity</em> question asks for a number, for example the number of meals or of days of attendance.</p>
@@ -1075,10 +1076,11 @@
       <p>If the <a href="/redirect/event/manage/features/user_character/on/" target="_blank" rel="noopener"><strong>Character creation</strong></a> feature is active (see the <a href="/tutorials/character-creation/" target="_blank" rel="noopener"><em><strong>Character Creation</strong></em></a> tutorial), an additional field will appear, specifying how the field should be handled when the participant edits or creates their character:</p>
       <p><img src="/static/tutorials/190_character-form_02.webp" alt="Field status for character creation" width="1260" height="160"></p>
       <ul>
-      <li><strong>Status:</strong> can be Optional (active but not required), Mandatory (active and required), Disabled (shown but not editable), Hidden (not shown in the form).</li>
+      <li><strong>Status:</strong> can be Optional (active but not required), Mandatory (active and required), Disabled (shown but not editable), Hidden (not shown in the form), or Locked once answered (editable until the participant saves a value, read only afterwards).</li>
       <li><strong>Name</strong>: Text shown for this option.</li>
       <li><strong>Description</strong>: Optional help text displayed under the question.</li>
       </ul>
+      <p><em>Locked once answered</em> lets the participant fill the field as long as it has no saved value, also when the field is added after the character was created, then shows it read only. The field says that the choice is final once saved. It does not make the field mandatory, and organizers can always change it.</p>
       <hr>
       <p><em>If you want to reorder either questions or options, click and drag on the leftmost icon.</em></p>
       <hr>
