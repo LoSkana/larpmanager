@@ -22,8 +22,6 @@
 
 from __future__ import annotations
 
-import base64
-import hashlib
 import logging
 import re
 import time
@@ -33,68 +31,38 @@ from urllib.parse import urlparse
 
 import requests
 from cryptography.fernet import Fernet, InvalidToken
-from django.conf import settings as conf_settings
 
-from larpmanager.cache.config import get_association_config, get_config, save_config, save_single_config_by_id
+from larpmanager.cache.config import get_association_config, save_single_config_by_id
 from larpmanager.cache.feature import get_association_features
 from larpmanager.models.association import Association
 
 logger = logging.getLogger(__name__)
 
+EASYVEREIN_HOST = "easyverein.com"
+EASYVEREIN_API_BASE = f"https://{EASYVEREIN_HOST}/api"
+EASYVEREIN_API_VERSION_RE = re.compile(r"^v\d+(\.\d+)*$")
 EASYVEREIN_TIMEOUT = 30
+EASYVEREIN_INTERACTIVE_TIMEOUT = 5
 EASYVEREIN_PAGE_LIMIT = 100
 EASYVEREIN_MAX_RETRIES = 3
 EASYVEREIN_MAX_RETRY_WAIT = 60
 EASYVEREIN_TOKEN_CONFIG = "easyverein_api_token"  # noqa: S105  # config name, not a secret
+EASYVEREIN_ORGS_CONFIG = "easyverein_orgs"
+EASYVEREIN_OIDC_CLIENT_CONFIG = "easyverein_oidc_client_id"
+EASYVEREIN_OIDC_SECRET_CONFIG = "easyverein_oidc_secret"  # noqa: S105  # config name, not a secret
+# Configs stored encrypted with the organization key, never shown back
+EASYVEREIN_SECRET_CONFIGS = (EASYVEREIN_TOKEN_CONFIG, EASYVEREIN_OIDC_SECRET_CONFIG)
 
 
 class EasyvereinError(Exception):
     """Raised when the EasyVerein API cannot be reached or returns an error."""
 
 
-INSTANCE_TOKEN_CONFIG = "easyverein_instance_api_token"  # noqa: S105  # config name, not a secret
-INSTANCE_TOKEN_SEED_CONFIG = "easyverein_instance_api_token_seed"  # noqa: S105  # config name, not a secret
-
-
 def is_easyverein_active(association_id: int) -> bool:
-    """Return whether the organization has the feature enabled and an API token (its own or the instance one)."""
+    """Return whether the organization has the feature enabled and its API token set."""
     if "easyverein" not in get_association_features(association_id):
         return False
-    return bool(get_association_config(association_id, EASYVEREIN_TOKEN_CONFIG) or get_instance_token())
-
-
-def _instance_cipher() -> Fernet:
-    """Return the Fernet cipher of the instance-wide token, derived from the secret key."""
-    digest = hashlib.sha256(f"easyverein-instance-token:{conf_settings.SECRET_KEY}".encode()).digest()
-    return Fernet(base64.urlsafe_b64encode(digest))
-
-
-def save_instance_token(token: str) -> None:
-    """Store the instance-wide API token, encrypted."""
-    save_config(INSTANCE_TOKEN_CONFIG, _instance_cipher().encrypt(token.encode()).decode())
-
-
-def get_instance_token() -> str:
-    """Return the instance-wide API token shared by the organizations without their own one.
-
-    The ``EASYVEREIN_API_TOKEN`` setting seeds it: a seed not adopted yet replaces the
-    stored token, while later refreshes are kept in the database only.
-    """
-    seed = getattr(conf_settings, "EASYVEREIN_API_TOKEN", "") or ""
-    if seed:
-        seed_hash = hashlib.sha256(seed.encode()).hexdigest()
-        if get_config(INSTANCE_TOKEN_SEED_CONFIG) != seed_hash:
-            save_instance_token(seed)
-            save_config(INSTANCE_TOKEN_SEED_CONFIG, seed_hash)
-            return seed
-    encrypted = get_config(INSTANCE_TOKEN_CONFIG)
-    if not encrypted:
-        return ""
-    try:
-        return _instance_cipher().decrypt(encrypted.encode()).decode()
-    except InvalidToken:
-        logger.warning("Cannot decrypt the instance EasyVerein token")
-        return ""
+    return bool(get_association_config(association_id, EASYVEREIN_TOKEN_CONFIG))
 
 
 def _get_cipher(association_id: int) -> Fernet:
@@ -118,21 +86,58 @@ def save_easyverein_token(association_id: int, token: str) -> None:
     )
 
 
-def get_association_token(association_id: int) -> str:
-    """Return the decrypted API token set by an organization, or an empty string."""
-    encrypted = get_association_config(association_id, EASYVEREIN_TOKEN_CONFIG)
+def decrypt_association_secret(association_id: int, config_name: str) -> str:
+    """Return a secret config of an organization decrypted with its key, or an empty string."""
+    encrypted = get_association_config(association_id, config_name)
     if not encrypted:
         return ""
     try:
         return _get_cipher(association_id).decrypt(encrypted.encode()).decode()
     except InvalidToken:
-        logger.warning("Cannot decrypt EasyVerein token of association %s", association_id)
+        logger.warning("Cannot decrypt %s of association %s", config_name, association_id)
         return ""
 
 
-def get_easyverein_token(association_id: int) -> str:
-    """Return the API token used for an organization: its own one, otherwise the instance one."""
-    return get_association_token(association_id) or get_instance_token()
+def get_association_token(association_id: int) -> str:
+    """Return the decrypted API token set by an organization, or an empty string."""
+    return decrypt_association_secret(association_id, EASYVEREIN_TOKEN_CONFIG)
+
+
+def get_easyverein_orgs(association_id: int) -> list[str]:
+    """Return the ids of the EasyVerein organizations reached by the token of an organization (its own first).
+
+    Asked to the API once and stored; saving a new token clears them.
+    """
+    stored = str(get_association_config(association_id, EASYVEREIN_ORGS_CONFIG) or "")
+    if stored:
+        return stored.split(",")
+    if not is_easyverein_active(association_id):
+        return []
+    try:
+        data = EasyvereinClient(association_id).get("organization", {"query": "{id}"})
+    except EasyvereinError as err:
+        logger.warning("Cannot load the EasyVerein organization of association %s: %s", association_id, err)
+        return []
+    if isinstance(data, dict):
+        data = data.get("results", [data] if data.get("id") else [])
+    orgs = [str(org["id"]) for org in data or [] if isinstance(org, dict) and org.get("id")]
+    if orgs:
+        save_single_config_by_id(Association, association_id, EASYVEREIN_ORGS_CONFIG, ",".join(orgs))
+    return orgs
+
+
+def get_org_client(org: str) -> EasyvereinClient | None:
+    """Return the client of an organization whose token reaches the given EasyVerein organization."""
+    if not org:
+        return None
+    for association_id in Association.objects.order_by("id").values_list("id", flat=True):
+        if not is_easyverein_active(association_id) or org not in get_easyverein_orgs(association_id):
+            continue
+        try:
+            return EasyvereinClient(association_id)
+        except EasyvereinError as err:
+            logger.warning("EasyVerein client of association %s not usable: %s", association_id, err)
+    return None
 
 
 class EasyvereinClient:
@@ -142,20 +147,31 @@ class EasyvereinClient:
     ``tokenRefreshNeeded`` response header, rate limiting and pagination.
     """
 
-    def __init__(self, association_id: int) -> None:
-        """Load base URL and token of the organization."""
+    def __init__(self, association_id: int, *, interactive: bool = False) -> None:
+        """Load API version and token of the organization; the host is always EasyVerein itself.
+
+        An interactive client (used while a page is loading) has a short timeout and does not
+        wait for rate limits, failing instead.
+        """
         self.association_id = association_id
-        # The config form collapses "//", turning https://host into https:/host: restore it
-        base_url = get_association_config(association_id, "easyverein_api_url").strip().rstrip("/")
-        self.base_url = re.sub(r"^(https?):/+", r"\1://", base_url)
+        self.timeout = EASYVEREIN_INTERACTIVE_TIMEOUT if interactive else EASYVEREIN_TIMEOUT
+        self.max_retries = 0 if interactive else EASYVEREIN_MAX_RETRIES
+        version = str(get_association_config(association_id, "easyverein_api_version") or "").strip().strip("/")
+        if not EASYVEREIN_API_VERSION_RE.match(version):
+            msg = f"Invalid EasyVerein API version {version!r} for association {association_id}"
+            raise EasyvereinError(msg)
+        self.base_url = f"{EASYVEREIN_API_BASE}/{version}"
         self.token = get_association_token(association_id)
-        self.instance_token = not self.token
-        if self.instance_token:
-            self.token = get_instance_token()
         if not self.token:
             msg = f"EasyVerein token not configured for association {association_id}"
             raise EasyvereinError(msg)
         self.session = requests.Session()
+
+    @property
+    def org(self) -> str:
+        """Return the id of the EasyVerein organization of the token, empty if unknown."""
+        orgs = get_easyverein_orgs(self.association_id)
+        return orgs[0] if orgs else ""
 
     def _url(self, path: str) -> str:
         """Build the absolute URL of an endpoint; absolute URLs must point to the configured host."""
@@ -177,7 +193,7 @@ class EasyvereinClient:
     ) -> Any:
         """Perform a request and return the decoded JSON body (None if empty)."""
         url = self._url(path)
-        for attempt in range(EASYVEREIN_MAX_RETRIES + 1):
+        for attempt in range(self.max_retries + 1):
             try:
                 response = self.session.request(
                     method,
@@ -185,13 +201,13 @@ class EasyvereinClient:
                     params=params,
                     json=payload,
                     headers={"Authorization": f"Bearer {self.token}"},
-                    timeout=EASYVEREIN_TIMEOUT,
+                    timeout=self.timeout,
                 )
             except requests.RequestException as err:
                 msg = f"EasyVerein {method} {path} failed: {err}"
                 raise EasyvereinError(msg) from err
 
-            if response.status_code == HTTPStatus.TOO_MANY_REQUESTS and attempt < EASYVEREIN_MAX_RETRIES:
+            if response.status_code == HTTPStatus.TOO_MANY_REQUESTS and attempt < self.max_retries:
                 time.sleep(self._retry_wait(response))
                 continue
             break
@@ -205,7 +221,11 @@ class EasyvereinClient:
 
         if not response.content:
             return None
-        return response.json()
+        try:
+            return response.json()
+        except ValueError as err:
+            msg = f"EasyVerein {method} {path} returned no JSON: {response.text[:200]}"
+            raise EasyvereinError(msg) from err
 
     @staticmethod
     def _retry_wait(response: requests.Response) -> int:
@@ -225,10 +245,7 @@ class EasyvereinClient:
             return
         if new_token != self.token:
             self.token = new_token
-            if self.instance_token:
-                save_instance_token(new_token)
-            else:
-                save_easyverein_token(self.association_id, new_token)
+            save_easyverein_token(self.association_id, new_token)
 
     def get(self, path: str, params: dict | None = None) -> Any:
         """Perform a GET request."""

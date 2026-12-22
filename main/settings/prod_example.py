@@ -1,7 +1,6 @@
 import os
 from pathlib import Path
 
-from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -81,30 +80,10 @@ SOCIALACCOUNT_PROVIDERS = {
     },
 }
 
-_easyverein_client_id = os.environ.get('EASYVEREIN_OIDC_CLIENT_ID')
-_easyverein_secret = os.environ.get('EASYVEREIN_OIDC_SECRET')
-
-if bool(_easyverein_client_id) != bool(_easyverein_secret):
-    raise ImproperlyConfigured(
-        'Set both EASYVEREIN_OIDC_CLIENT_ID and EASYVEREIN_OIDC_SECRET to enable EasyVerein login.'
-    )
-
-if _easyverein_client_id and _easyverein_secret:
-    SOCIALACCOUNT_PROVIDERS['openid_connect'] = {
-        'APPS': [
-            {
-                'provider_id': 'easyverein',
-                'name': 'EasyVerein',
-                'client_id': _easyverein_client_id,
-                'secret': _easyverein_secret,
-                'settings': {
-                    'server_url': 'https://easyverein.com/oauth2/.well-known/openid-configuration',
-                    # myself and custom carry member id, groups and profile data used by the easyverein feature
-                    'scope': ['openid', 'profile', 'myself', 'custom'],
-                },
-            },
-        ],
-    }
+# EasyVerein: each organization sets the client id and secret of its own EasyVerein OAuth2 application in its
+# configuration. EasyVerein does not verify email addresses, so a login links to an existing account with the
+# same email only for the EasyVerein organizations listed here (ids, as in the "myself.org" claim).
+EASYVEREIN_TRUSTED_ORGS = [org for org in os.environ.get('EASYVEREIN_TRUSTED_ORGS', '').split(',') if org]
 
 # CACHE - select2
 

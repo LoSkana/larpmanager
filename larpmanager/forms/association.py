@@ -56,7 +56,14 @@ from larpmanager.models.association import (
 from larpmanager.models.member import Member
 from larpmanager.utils.larpmanager.versions import VERSIONS
 from larpmanager.utils.publication.radar import is_radar_available
-from larpmanager.utils.services.easyverein import EASYVEREIN_TOKEN_CONFIG, encrypt_easyverein_token
+from larpmanager.utils.services.easyverein import (
+    EASYVEREIN_OIDC_CLIENT_CONFIG,
+    EASYVEREIN_OIDC_SECRET_CONFIG,
+    EASYVEREIN_ORGS_CONFIG,
+    EASYVEREIN_SECRET_CONFIGS,
+    EASYVEREIN_TOKEN_CONFIG,
+    encrypt_easyverein_token,
+)
 from larpmanager.utils.services.mattermost import (
     MATTERMOST_TOKEN_CONFIG,
     encrypt_mattermost_token,
@@ -443,16 +450,17 @@ class ExeConfigForm(ConfigForm):
             self.fields[MATTERMOST_TOKEN_CONFIG].initial = ""
             self.initial[MATTERMOST_TOKEN_CONFIG] = ""
 
-        # The EasyVerein token is stored encrypted and never shown back
-        if EASYVEREIN_TOKEN_CONFIG in self.fields:
-            self.fields[EASYVEREIN_TOKEN_CONFIG].widget = forms.PasswordInput(render_value=False)
-            self.fields[EASYVEREIN_TOKEN_CONFIG].initial = ""
-            self.initial.pop(EASYVEREIN_TOKEN_CONFIG, None)
+        # The EasyVerein token and login secret are stored encrypted and never shown back
+        for key in EASYVEREIN_SECRET_CONFIGS:
+            if key in self.fields:
+                self.fields[key].widget = forms.PasswordInput(render_value=False)
+                self.fields[key].initial = ""
+                self.initial.pop(key, None)
 
     def _get_custom_field(self, field_definition: dict, result_dict: dict) -> None:
         """Store integration tokens encrypted, keeping the existing value if left empty."""
         key = field_definition["key"]
-        if key not in (MATTERMOST_TOKEN_CONFIG, EASYVEREIN_TOKEN_CONFIG):
+        if key not in (MATTERMOST_TOKEN_CONFIG, *EASYVEREIN_SECRET_CONFIGS):
             super()._get_custom_field(field_definition, result_dict)
             return
 
@@ -460,6 +468,9 @@ class ExeConfigForm(ConfigForm):
         if token:
             encrypt = encrypt_mattermost_token if key == MATTERMOST_TOKEN_CONFIG else encrypt_easyverein_token
             result_dict[key] = encrypt(self.instance.id, token)
+            if key == EASYVEREIN_TOKEN_CONFIG:
+                # A new token may belong to another EasyVerein organization: ask it again
+                result_dict[EASYVEREIN_ORGS_CONFIG] = ""
 
     def set_configs(self) -> None:
         """Configure association-level settings."""
@@ -1026,10 +1037,10 @@ class ExeConfigForm(ConfigForm):
         self.set_section("easyverein", _("EasyVerein"))
 
         self.add_configs(
-            "easyverein_api_url",
+            "easyverein_api_version",
             ConfigType.CHAR,
-            _("API URL"),
-            _("Base URL of the EasyVerein API") + " (https://easyverein.com/api/v2.0)",
+            _("API version"),
+            _("Version of the EasyVerein API to use") + " (v2.0)",
         )
 
         self.add_configs(
@@ -1038,7 +1049,28 @@ class ExeConfigForm(ConfigForm):
             _("API token"),
             _(
                 "Token generated in the EasyVerein API settings. It is stored encrypted, leave empty to keep the "
-                "current one. Without a token, the one of the installation is used, if configured"
+                "current one"
+            ),
+        )
+
+        self.add_configs(
+            EASYVEREIN_OIDC_CLIENT_CONFIG,
+            ConfigType.CHAR,
+            _("Login client id"),
+            _(
+                "Client id of the OAuth2 application created in EasyVerein for the login with EasyVerein. Its "
+                "redirect URL is the main domain of the installation followed by "
+                "/accounts/oidc/easyverein/login/callback/"
+            ),
+        )
+
+        self.add_configs(
+            EASYVEREIN_OIDC_SECRET_CONFIG,
+            ConfigType.CHAR,
+            _("Login client secret"),
+            _(
+                "Client secret of the OAuth2 application created in EasyVerein for the login. It is stored "
+                "encrypted, leave empty to keep the current one"
             ),
         )
 

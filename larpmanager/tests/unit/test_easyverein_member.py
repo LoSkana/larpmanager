@@ -23,6 +23,10 @@
 from datetime import date, timedelta
 from unittest.mock import MagicMock, patch
 
+import pytest
+from allauth.core.exceptions import ImmediateHttpResponse
+from django.contrib.messages.storage.fallback import FallbackStorage
+from django.test import RequestFactory, override_settings
 from django.utils import timezone
 
 from larpmanager.cache.config import get_member_config, save_single_config
@@ -45,6 +49,29 @@ from larpmanager.utils.services.easyverein_member import (
 )
 
 
+ORG = "2143"
+
+
+def _api_member(groups: tuple[str, ...] = ("Hauptverein", "Abteilung A"), resignation: str | None = None) -> dict:
+    """Build an EasyVerein API member with fictitious data, joined long ago."""
+    return {
+        "id": 77,
+        "joinDate": "2012-05-01",
+        "resignationDate": resignation,
+        "memberGroups": [{"start": "2012-05-01", "end": None, "memberGroup": {"name": name}} for name in groups],
+        "contactDetails": {},
+    }
+
+
+def _request(association_id: int) -> object:
+    """Build a request of the login page of an organization, with session and messages."""
+    request = RequestFactory().get("/accounts/oidc/easyverein/login/")
+    request.association = {"id": association_id}
+    request.session = {}
+    request._messages = FallbackStorage(request)  # noqa: SLF001
+    return request
+
+
 def _claims(**myself: object) -> dict:
     """Build EasyVerein claims with fictitious data."""
     data = {
@@ -64,6 +91,7 @@ def _claims(**myself: object) -> dict:
         "mobile_phone": "+41 79 123 45 67",
         "private_phone": "+49 30 1234567",
     }
+    data.setdefault("org", ORG)
     data.update(myself)
     return {
         "sub": "77",
@@ -84,6 +112,7 @@ class TestEasyvereinMember(BaseTestCase):
         self.association.features.add(feature)
         reset_association_features(self.association.id)
         save_easyverein_token(self.association.id, "token")
+        save_single_config(self.association, "easyverein_orgs", ORG)
         self.member = self.get_member()
         # The login loads the member from the API: unreachable unless a test says otherwise
         patcher = patch(
@@ -120,13 +149,15 @@ class TestEasyvereinMember(BaseTestCase):
 
     @patch("requests.sessions.Session.get")
     def test_sync_from_login(self, mock_get: MagicMock) -> None:
-        """A login updates profile fields, link, groups and portrait."""
+        """A login updates profile fields, link, organization, groups (from the API) and portrait."""
+        self.api_get.side_effect = None
+        self.api_get.return_value = _api_member()
         mock_get.return_value.headers = {"Content-Type": "image/png"}
         mock_get.return_value.raw.read.return_value = b"\x89PNG"
         Member.objects.filter(pk=self.member.pk).update(profile="")
         self.member.refresh_from_db()
 
-        sync_member_from_login(self.member, {"userinfo": _claims()})
+        sync_member_from_login(self.member, {"userinfo": _claims()}, self.association.id)
 
         self.member.refresh_from_db()
         assert (self.member.name, self.member.surname, self.member.nickname) == ("Erika", "Muster", "Eri")
@@ -135,7 +166,8 @@ class TestEasyvereinMember(BaseTestCase):
         assert self.member.residence_address == "CH|CH-BE|Bern|3000|Musterweg|12a"
         assert is_easyverein_linked(self.member.id)
         assert get_member_config(self.member.id, "easyverein_member_id") == "77"
-        assert get_member_config(self.member.id, "easyverein_contact_id") == "1001"
+        assert get_member_config(self.member.id, "easyverein_org") == ORG
+        assert get_member_config(self.member.id, f"easyverein_contact_id_{ORG}") == "1001"
         assert "Hauptverein" in get_easyverein_groups(self.member.id)
         assert self.member.profile
         # Pictures are served only with the API token, not with the login token of the member
@@ -144,12 +176,14 @@ class TestEasyvereinMember(BaseTestCase):
     @patch("requests.sessions.Session.get")
     def test_picture_rules(self, mock_get: MagicMock) -> None:
         """Pictures on other hosts are ignored, and own portraits are never replaced."""
-        sync_member_from_login(self.member, {"userinfo": _claims(profile_picture="https://evil.example.com/a.png")})
+        sync_member_from_login(
+            self.member, {"userinfo": _claims(profile_picture="https://evil.example.com/a.png")}, self.association.id
+        )
         mock_get.assert_not_called()
 
         Member.objects.filter(pk=self.member.pk).update(profile="member/own.png")
         self.member.refresh_from_db()
-        sync_member_from_login(self.member, {"userinfo": _claims()})
+        sync_member_from_login(self.member, {"userinfo": _claims()}, self.association.id)
         mock_get.assert_not_called()
 
     def test_phone_and_nickname(self) -> None:
@@ -163,7 +197,7 @@ class TestEasyvereinMember(BaseTestCase):
 
         other = self.create_member(user=self.create_user(username="other", email="other@example.com"))
         Member.objects.filter(pk=other.pk).update(phone_contact="+41791234567")
-        sync_member_from_login(self.member, {"userinfo": _claims(profile_picture="")})
+        sync_member_from_login(self.member, {"userinfo": _claims(profile_picture="")}, self.association.id)
         self.member.refresh_from_db()
         assert str(self.member.phone_contact or "") != "+41791234567"
 
@@ -188,7 +222,9 @@ class TestEasyvereinMember(BaseTestCase):
 
     def test_membership_status(self) -> None:
         """Association and department membership follow the configured groups."""
-        sync_member_from_login(self.member, {"userinfo": _claims(profile_picture="")})
+        self.api_get.side_effect = None
+        self.api_get.return_value = _api_member()
+        sync_member_from_login(self.member, {"userinfo": _claims(profile_picture="")}, self.association.id)
 
         # Without configured groups, every linked member is an association member
         assert is_easyverein_association_member(self.member.id, self.association.id)
@@ -203,7 +239,8 @@ class TestEasyvereinMember(BaseTestCase):
         assert not is_easyverein_department_member(self.member.id, self.association.id)
 
         # Resigned members lose every status
-        sync_member_from_login(self.member, {"userinfo": _claims(profile_picture="", resignation_date="2000-01-01")})
+        self.api_get.return_value = _api_member(resignation="2000-01-01")
+        sync_member_from_login(self.member, {"userinfo": _claims(profile_picture="")}, self.association.id)
         assert not is_easyverein_association_member(self.member.id, self.association.id)
 
     def test_dated_groups_and_membership(self) -> None:
@@ -224,7 +261,7 @@ class TestEasyvereinMember(BaseTestCase):
             ],
             "contactDetails": {},
         }
-        sync_member_from_login(self.member, {"userinfo": _claims(profile_picture="")})
+        sync_member_from_login(self.member, {"userinfo": _claims(profile_picture="")}, self.association.id)
         assert self.api_get.call_args.args[0] == "member/77/"
         assert get_easyverein_groups(self.member.id) == ["Abteilung A", "Abteilung D", "Hauptverein"]
 
@@ -250,22 +287,43 @@ class TestEasyvereinMember(BaseTestCase):
             save_single_config(self.member, "easyverein_resignation_date", resignation)
             assert is_easyverein_association_member(self.member.id, self.association.id) is active, (join, resignation)
 
-    def test_login_without_api_uses_claims(self) -> None:
-        """Without the API, the group names of the claims count without dates."""
-        sync_member_from_login(self.member, {"userinfo": _claims(profile_picture="")})
-        assert get_easyverein_groups(self.member.id) == ["Abteilung A", "Hauptverein", "Orga - Abteilung A"]
+    def test_login_without_api_trusts_no_claim_groups(self) -> None:
+        """Without the API, groups and membership dates of the claims are not stored, the earlier ones are kept."""
+        sync_member_from_login(
+            self.member, {"userinfo": _claims(profile_picture="", join_date="2000-01-01")}, self.association.id
+        )
+        assert is_easyverein_linked(self.member.id)
+        assert get_easyverein_groups(self.member.id) == []
+        assert not get_member_config(self.member.id, "easyverein_join_date")
+        assert not is_easyverein_association_member(self.member.id, self.association.id)
+
+        self.api_get.side_effect = None
+        self.api_get.return_value = _api_member()
+        sync_member_from_login(self.member, {"userinfo": _claims(profile_picture="")}, self.association.id)
+        self.api_get.side_effect = EasyvereinError("offline")
+        sync_member_from_login(self.member, {"userinfo": _claims(profile_picture="")}, self.association.id)
+        assert get_easyverein_groups(self.member.id) == ["Abteilung A", "Hauptverein"]
+
+    def test_login_of_unreached_org_not_read_with_other_token(self) -> None:
+        """A member of an organization no token reaches is not looked up with the token of another one."""
+        self.api_get.side_effect = None
+        self.api_get.return_value = _api_member()
+        sync_member_from_login(self.member, {"userinfo": _claims(profile_picture="", org="999")}, self.association.id)
+        self.api_get.assert_not_called()
+        assert get_easyverein_groups(self.member.id) == []
 
     def test_adapter_only_for_easyverein(self) -> None:
         """The adapter synchronizes only EasyVerein logins."""
         sociallogin = MagicMock()
         sociallogin.account.provider = "google"
         sociallogin.account.extra_data = {"userinfo": _claims()}
-        MySocialAccountAdapter.sync_easyverein(self.member.user, sociallogin)
+        request = _request(self.association.id)
+        MySocialAccountAdapter.sync_easyverein(request, self.member.user, sociallogin)
         assert not is_easyverein_linked(self.member.id)
 
         sociallogin.account.provider = "easyverein"
         sociallogin.account.extra_data = {"userinfo": _claims(profile_picture="")}
-        MySocialAccountAdapter.sync_easyverein(self.member.user, sociallogin)
+        MySocialAccountAdapter.sync_easyverein(request, self.member.user, sociallogin)
         assert is_easyverein_linked(self.member.id)
 
     def test_adapter_never_blocks_login(self) -> None:
@@ -273,13 +331,14 @@ class TestEasyvereinMember(BaseTestCase):
         sociallogin = MagicMock()
         sociallogin.account.provider = "easyverein"
         with patch("larpmanager.utils.auth.adapter.sync_member_from_login", side_effect=RuntimeError("boom")):
-            MySocialAccountAdapter.sync_easyverein(self.member.user, sociallogin)
+            MySocialAccountAdapter.sync_easyverein(_request(self.association.id), self.member.user, sociallogin)
 
     def test_periodic_sync(self) -> None:
         """The periodic sync refreshes groups and marks members missing in EasyVerein as resigned."""
-        sync_member_from_login(self.member, {"userinfo": _claims(profile_picture="")})
+        sync_member_from_login(self.member, {"userinfo": _claims(profile_picture="")}, self.association.id)
         other = self.create_member(user=self.create_user(username="other", email="other@example.com"))
         save_single_config(other, "easyverein_member_id", "2002")
+        save_single_config(other, "easyverein_org", ORG)
 
         api_member = {
             "id": 77,
@@ -314,3 +373,78 @@ class TestEasyvereinMember(BaseTestCase):
         assert get_easyverein_groups(self.member.id) == ["Hauptverein"]
         assert get_member_config(other.id, "easyverein_resigned")
         assert not get_member_config(self.member.id, "easyverein_resigned")
+
+    def test_periodic_sync_by_organization(self) -> None:
+        """Members are read with a token of their organization; without organization or token they are left alone."""
+        sync_member_from_login(self.member, {"userinfo": _claims(profile_picture="")}, self.association.id)
+        unknown = self.create_member(user=self.create_user(username="unknown", email="unknown@example.com"))
+        save_single_config(unknown, "easyverein_member_id", "3003")
+        foreign = self.create_member(user=self.create_user(username="foreign", email="foreign@example.com"))
+        save_single_config(foreign, "easyverein_member_id", "4004")
+        save_single_config(foreign, "easyverein_org", "999")
+
+        with patch(
+            "larpmanager.utils.services.easyverein_member.EasyvereinClient.get_all", return_value=[]
+        ) as mock_get_all:
+            assert sync_easyverein_members() == 0
+
+        assert [call.args[1]["id__in"] for call in mock_get_all.call_args_list] == ["77"]
+        assert get_member_config(self.member.id, "easyverein_resigned")
+        assert not get_member_config(unknown.id, "easyverein_resigned")
+        assert not get_member_config(foreign.id, "easyverein_resigned")
+
+
+class TestEasyvereinLoginLinking(BaseTestCase):
+    """Test that EasyVerein logins link existing accounts only when safe."""
+
+    def setUp(self) -> None:
+        """Enable the integration and prepare an existing account with the email of the login."""
+        super().setUp()
+        self.association = self.get_association()
+        feature, _created = Feature.objects.get_or_create(slug="easyverein", defaults={"overall": True})
+        self.association.features.add(feature)
+        reset_association_features(self.association.id)
+        save_easyverein_token(self.association.id, "token")
+        save_single_config(self.association, "easyverein_orgs", ORG)
+        self.existing = self.create_user(username="erika", email="erika@example.com")
+        patcher = patch("larpmanager.utils.auth.adapter.sync_member_from_login")
+        self.sync = patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def _sociallogin(self, org: str = ORG) -> MagicMock:
+        """Build a new EasyVerein login with the email of the existing account."""
+        sociallogin = MagicMock()
+        sociallogin.account.provider = "easyverein"
+        sociallogin.account.extra_data = {"userinfo": _claims(org=org)}
+        sociallogin.user.id = None
+        sociallogin.user.email = "erika@example.com"
+        return sociallogin
+
+    def test_untrusted_org_does_not_link_by_email(self) -> None:
+        """EasyVerein does not verify emails: without trust no existing account is linked."""
+        sociallogin = self._sociallogin()
+        MySocialAccountAdapter().pre_social_login(_request(self.association.id), sociallogin)
+        sociallogin.connect.assert_not_called()
+
+    def test_trusted_org_links_by_email(self) -> None:
+        """A login of a trusted organization is linked to the account with the same email."""
+        sociallogin = self._sociallogin()
+        request = _request(self.association.id)
+        with override_settings(EASYVEREIN_TRUSTED_ORGS=[ORG]):
+            MySocialAccountAdapter().pre_social_login(request, sociallogin)
+        sociallogin.connect.assert_called_once_with(request, self.existing)
+
+    def test_other_org_refused(self) -> None:
+        """A login from an EasyVerein organization the token of the organization does not reach is refused."""
+        sociallogin = self._sociallogin(org="999")
+        with override_settings(EASYVEREIN_TRUSTED_ORGS=["999"]), pytest.raises(ImmediateHttpResponse):
+            MySocialAccountAdapter().pre_social_login(_request(self.association.id), sociallogin)
+        sociallogin.connect.assert_not_called()
+
+    def test_existing_link_of_other_org_refused(self) -> None:
+        """Also an account already linked cannot log in through the login of another organization."""
+        sociallogin = self._sociallogin(org="999")
+        sociallogin.user.id = self.existing.id
+        with pytest.raises(ImmediateHttpResponse):
+            MySocialAccountAdapter().pre_social_login(_request(self.association.id), sociallogin)
+        self.sync.assert_not_called()

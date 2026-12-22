@@ -24,19 +24,18 @@ from typing import Any
 from unittest.mock import MagicMock, patch
 
 from django.core.cache import cache
-from django.test import override_settings
 
-from larpmanager.cache.config import get_association_config, get_config, reset_association_configs, save_single_config
+from larpmanager.cache.config import get_association_config, reset_association_configs, save_single_config
 from larpmanager.cache.feature import reset_association_features
 from larpmanager.models.base import Feature
 from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.utils.services.easyverein import (
     EASYVEREIN_TOKEN_CONFIG,
-    INSTANCE_TOKEN_CONFIG,
     EasyvereinClient,
     EasyvereinError,
-    get_easyverein_token,
-    get_instance_token,
+    get_association_token,
+    get_easyverein_orgs,
+    get_org_client,
     is_easyverein_active,
     save_easyverein_token,
 )
@@ -69,7 +68,7 @@ class TestEasyvereinClient(BaseTestCase):
         """The stored config value is not the plain token, but decrypts to it."""
         stored = get_association_config(self.association.id, EASYVEREIN_TOKEN_CONFIG)
         self.assertNotIn("old-token", stored)
-        self.assertEqual(get_easyverein_token(self.association.id), "old-token")
+        self.assertEqual(get_association_token(self.association.id), "old-token")
         self.assertTrue(is_easyverein_active(self.association.id))
 
     def test_requests_use_bearer_token(self) -> None:
@@ -93,7 +92,7 @@ class TestEasyvereinClient(BaseTestCase):
             client.get("member/1")
 
         self.assertEqual(client.token, "new-token")
-        self.assertEqual(get_easyverein_token(self.association.id), "new-token")
+        self.assertEqual(get_association_token(self.association.id), "new-token")
 
     def test_rate_limit_retry(self) -> None:
         """A 429 response is retried after the Retry-After delay."""
@@ -132,6 +131,42 @@ class TestEasyvereinClient(BaseTestCase):
         with self.assertRaises(EasyvereinError):
             client.get("https://evil.example.com/api/v2.0/member")
 
+    def test_non_json_reply_raises(self) -> None:
+        """A successful reply that is not JSON (e.g. an HTML maintenance page) raises EasyvereinError."""
+        client = EasyvereinClient(self.association.id)
+        response = _response(body="<html>maintenance</html>")
+        response.json.side_effect = ValueError("Expecting value")
+        with patch.object(client.session, "request", return_value=response), self.assertRaises(EasyvereinError):
+            client.get("member/1")
+
+    def test_interactive_client_does_not_wait(self) -> None:
+        """An interactive client has a short timeout and fails on rate limits instead of waiting."""
+        client = EasyvereinClient(self.association.id, interactive=True)
+        assert (client.timeout, client.max_retries) == (5, 0)
+        with (
+            patch.object(
+                client.session, "request", return_value=_response(429, body={}, headers={"Retry-After": "60"})
+            ) as mock_request,
+            patch("larpmanager.utils.services.easyverein.time.sleep") as mock_sleep,
+            self.assertRaises(EasyvereinError),
+        ):
+            client.get("member/1")
+        mock_sleep.assert_not_called()
+        assert mock_request.call_args.kwargs["timeout"] == 5
+
+    def test_organizations_asked_once(self) -> None:
+        """The EasyVerein organizations of the token are asked once and stored; a client of the org is found."""
+        with patch(
+            "larpmanager.utils.services.easyverein.EasyvereinClient.get",
+            return_value={"results": [{"id": 2143}, {"id": 2200}]},
+        ) as mock_get:
+            assert get_easyverein_orgs(self.association.id) == ["2143", "2200"]
+            assert get_easyverein_orgs(self.association.id) == ["2143", "2200"]
+        mock_get.assert_called_once()
+        assert get_org_client("2143").association_id == self.association.id
+        assert get_org_client("999") is None
+        assert get_org_client("") is None
+
     def test_missing_token(self) -> None:
         """A client cannot be built without a token."""
         self.association.configs.filter(name=EASYVEREIN_TOKEN_CONFIG).delete()
@@ -141,8 +176,8 @@ class TestEasyvereinClient(BaseTestCase):
             EasyvereinClient(self.association.id)
 
 
-class TestEasyvereinInstanceToken(BaseTestCase):
-    """Test the instance-wide token shared by the organizations without their own one."""
+class TestEasyvereinActivation(BaseTestCase):
+    """Test that the integration needs the token of the organization itself."""
 
     def setUp(self) -> None:
         """Enable the feature without an organization token."""
@@ -153,45 +188,46 @@ class TestEasyvereinInstanceToken(BaseTestCase):
         self.association.features.add(feature)
         reset_association_features(self.association.id)
 
-    def test_seeded_from_settings_and_encrypted(self) -> None:
-        """The setting seeds the instance token, stored encrypted, and activates the organizations."""
-        with override_settings(EASYVEREIN_API_TOKEN="seed-token"):
-            assert get_instance_token() == "seed-token"
-            assert "seed-token" not in get_config(INSTANCE_TOKEN_CONFIG)
-            assert is_easyverein_active(self.association.id)
-            assert EasyvereinClient(self.association.id).token == "seed-token"
+    def test_inactive_without_own_token(self) -> None:
+        """Without its own token an organization is not active and gets no client."""
+        assert not is_easyverein_active(self.association.id)
+        with self.assertRaises(EasyvereinError):
+            EasyvereinClient(self.association.id)
 
-    def test_refresh_kept_over_same_seed(self) -> None:
-        """A refreshed instance token survives restarts with the same seed, a new seed replaces it."""
-        with override_settings(EASYVEREIN_API_TOKEN="seed-token"):
-            client = EasyvereinClient(self.association.id)
-            responses = [
-                _response(body={"id": 1}, headers={"tokenRefreshNeeded": "True"}),
-                _response(body={"Bearer": "refreshed-token"}),
-            ]
-            with patch.object(client.session, "request", side_effect=responses):
-                client.get("member/1")
-            assert get_instance_token() == "refreshed-token"
-            assert get_association_config(self.association.id, EASYVEREIN_TOKEN_CONFIG) == ""
-
-        with override_settings(EASYVEREIN_API_TOKEN="new-seed"):
-            assert get_instance_token() == "new-seed"
-
-    def test_association_token_has_precedence(self) -> None:
-        """An organization token is used instead of the instance one."""
+    def test_active_with_own_token(self) -> None:
+        """With its own token an organization is active and its client uses it."""
         save_easyverein_token(self.association.id, "own-token")
-        with override_settings(EASYVEREIN_API_TOKEN="seed-token"):
-            client = EasyvereinClient(self.association.id)
-        assert client.token == "own-token"
-        assert not client.instance_token
+        assert is_easyverein_active(self.association.id)
+        assert EasyvereinClient(self.association.id).token == "own-token"
 
 
 class TestEasyvereinBaseUrl(BaseTestCase):
-    """Test the API URL saved through the config form."""
+    """Test that the client always calls EasyVerein, only the API version being configurable."""
 
-    def test_collapsed_scheme_slashes_restored(self) -> None:
-        """The config form turns https://host into https:/host; the client restores it."""
-        association = self.get_association()
-        save_easyverein_token(association.id, "token")
-        save_single_config(association, "easyverein_api_url", "https:/easyverein.com/api/v2.0/")
-        assert EasyvereinClient(association.id).base_url == "https://easyverein.com/api/v2.0"
+    def setUp(self) -> None:
+        """Set a token on the organization."""
+        super().setUp()
+        self.association = self.get_association()
+        save_easyverein_token(self.association.id, "token")
+
+    def test_default_version(self) -> None:
+        """Without a configured version the client uses v2.0 on the EasyVerein host."""
+        assert EasyvereinClient(self.association.id).base_url == "https://easyverein.com/api/v2.0"
+
+    def test_configured_version(self) -> None:
+        """The configured version is used, surrounding slashes ignored."""
+        save_single_config(self.association, "easyverein_api_version", "/v2.1/")
+        assert EasyvereinClient(self.association.id).base_url == "https://easyverein.com/api/v2.1"
+
+    def test_invalid_version_refused(self) -> None:
+        """A version that is not of the form vN[.N] is refused, so no other path or host can be reached."""
+        for version in ("../evil", "v2.0/../x", "https://evil.example/api", "2.0"):
+            save_single_config(self.association, "easyverein_api_version", version)
+            with self.assertRaises(EasyvereinError):
+                EasyvereinClient(self.association.id)
+
+    def test_foreign_absolute_url_refused(self) -> None:
+        """Absolute URLs, e.g. pagination links, must point to EasyVerein."""
+        client = EasyvereinClient(self.association.id)
+        with self.assertRaises(EasyvereinError):
+            client.get("https://evil.example/api/v2.0/member")

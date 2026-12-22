@@ -20,7 +20,7 @@
 
 """Tests for the EasyVerein registration invoices and payment reconciliation."""
 
-import json
+from datetime import timedelta
 from decimal import Decimal
 from typing import Any
 from unittest.mock import MagicMock, patch
@@ -38,11 +38,15 @@ from larpmanager.models.association import AssociationConfig
 from larpmanager.models.base import Feature
 from larpmanager.models.form import RegistrationChoice, RegistrationOption, RegistrationQuestion
 from larpmanager.models.member import Member, Membership, get_user_membership
-from larpmanager.models.miscellanea import EmailContent
+from larpmanager.models.event import Run
+from larpmanager.models.form import RegistrationAnswer
+from larpmanager.models.miscellanea import EasyvereinRegistration, EmailContent
 from larpmanager.models.registration import Registration, RegistrationTicket
 from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.utils.services.easyverein import EasyvereinClient, EasyvereinError, save_easyverein_token
 from larpmanager.utils.services.easyverein_invoice import (
+    _cancel_invoice,
+    _issue_document,
     build_invoice_items,
     epc_qr_payload,
     get_bank_account_id,
@@ -50,16 +54,21 @@ from larpmanager.utils.services.easyverein_invoice import (
     get_invoice_display,
     get_invoice_pdf,
     get_invoice_state,
+    locked_invoice_state,
+    may_issue_first_invoice,
     queue_profile_invoices,
     refresh_registration_payments,
     sync_easyverein_payments,
     sync_member_missing_invoices,
     sync_missing_invoices,
     sync_registration_invoice,
+    safe_document_filename,
     update_guest_contact,
     waits_for_profile,
 )
 from larpmanager.utils.services.easyverein_mail import send_waiting_registration_mails
+
+ORG = "2143"
 
 
 class FakeEasyverein:
@@ -128,6 +137,8 @@ class FakeEasyverein:
         if path.startswith("invoice/"):
             self.pdf_requests.append(path)
             return {"path": self.pdf_url}
+        if path == "organization":
+            return {"results": [{"id": int(ORG)}]}
         return {"results": self.contacts}
 
     def get_all(self, _client: Any, path: str, params: dict | None = None) -> list[dict]:
@@ -138,6 +149,9 @@ class FakeEasyverein:
             return self.projects
         if path == "bank-account":
             return [{"id": 7001, "IBAN": "DE89370400440532013000", "name": "Girokonto", "short": "GK"}]
+        if "invNumber__in" in params:
+            numbers = params["invNumber__in"].split(",")
+            return [invoice for invoice in self.invoices.values() if invoice.get("invNumber") in numbers]
         ids = params["id__in"].split(",")
         if path == "booking":
             return [booking for booking_id, booking in self.bookings.items() if str(booking_id) in ids]
@@ -166,8 +180,12 @@ class TestEasyvereinInvoice(BaseTestCase):
         save_single_config(self.association, "vat_options", "19")
         save_single_config(self.association, "easyverein_billing_account", "43010")
         save_single_config(self.association, "easyverein_sphere", "3")
+        save_single_config(self.association, "easyverein_orgs", ORG)
 
         self.run = self.get_run()
+        today = timezone.localdate()
+        Run.objects.filter(pk=self.run.pk).update(start=today + timedelta(days=30), end=today + timedelta(days=32))
+        self.run.refresh_from_db()
         self.ticket = RegistrationTicket.objects.create(
             event=self.run.event, name="Player", price=Decimal("100.00"), number=90
         )
@@ -194,6 +212,11 @@ class TestEasyvereinInvoice(BaseTestCase):
     def _refresh(self) -> Registration:
         """Reload the test registration."""
         return Registration.objects.select_related("ticket", "run").get(pk=self.registration.pk)
+
+    def _refresh_payments(self) -> bool:
+        """Open the payment page: refresh the payments, ignoring the throttle of earlier page loads."""
+        cache.delete(f"easyverein_payments_refresh_{self.registration.id}")
+        return refresh_registration_payments(self._refresh())
 
     def test_items_match_registration_fee(self) -> None:
         """The invoice items add up to the registration fee, with tax and billing account."""
@@ -252,7 +275,7 @@ class TestEasyvereinInvoice(BaseTestCase):
         assert payload["relatedAddress"] == 501
         assert payload["totalPrice"] == 210.0
         assert all(item["billingAccount"] == 58291 and item["sphere"] == 3 for item in payload["invoiceItems"])
-        assert get_member_config(self.registration.member_id, "easyverein_contact_id") == "501"
+        assert get_member_config(self.registration.member_id, f"easyverein_contact_id_{ORG}") == "501"
         assert get_current_invoice(self._refresh())["number"] == self.number(1)
 
     def test_bank_account_by_iban(self) -> None:
@@ -355,7 +378,7 @@ class TestEasyvereinInvoice(BaseTestCase):
         """A document deleted in EasyVerein stops counting; an invoice whose cancellation was deleted counts again."""
         sync_registration_invoice(self.registration.id)
         self.fake.pay(502, 210)
-        refresh_registration_payments(self._refresh())
+        self._refresh_payments()
         # As done before the corrections: the paid invoice was cancelled and a new one issued
         Registration.objects.filter(pk=self.registration.pk).update(pay_what=0)
         state = get_invoice_state(self._refresh())
@@ -363,10 +386,10 @@ class TestEasyvereinInvoice(BaseTestCase):
         state["invoices"].append(
             {"id": 777, "number": "IDM-OLD", "kind": "revenue", "total": 200.0, "items": [], "amounts": {"x": "200"}}
         )
-        save_single_config(self.registration.member, f"easyverein_invoice_{self.registration.uuid}", json.dumps(state))
+        EasyvereinRegistration.objects.filter(registration=self.registration).update(state=state)
 
         # In EasyVerein the cancellation and the new invoice are deleted: the difference is issued as a correction
-        refresh_registration_payments(self._refresh())
+        self._refresh_payments()
         state = get_invoice_state(self._refresh())
         assert state["invoices"][0].get("cancelled") is False
         assert state["invoices"][1]["deleted"]
@@ -379,7 +402,7 @@ class TestEasyvereinInvoice(BaseTestCase):
         """Saving the registration first follows the documents deleted in EasyVerein."""
         sync_registration_invoice(self.registration.id)
         self.fake.pay(502, 210)
-        refresh_registration_payments(self._refresh())
+        self._refresh_payments()
         del self.fake.invoices[502]
         sync_registration_invoice(self.registration.id)
         state = get_invoice_state(self._refresh())
@@ -388,7 +411,7 @@ class TestEasyvereinInvoice(BaseTestCase):
         added = self.fake.posts[-1][1]
         assert (added["kind"], added["totalPrice"], added["invNumber"]) == ("revenue", 210.0, self.number(2))
         assert self.fake.patches[-1][1] == {"relatedBookings": [9000]}
-        refresh_registration_payments(self._refresh())
+        self._refresh_payments()
         assert not AccountingItemPayment.objects.filter(registration=self.registration, value__lt=0).exists()
 
     def test_paid_cancelled_registration(self) -> None:
@@ -543,10 +566,10 @@ class TestEasyvereinInvoice(BaseTestCase):
     def test_payments_refreshed_on_payment_page(self) -> None:
         """The payment page books right away the payment of its registration reconciled in EasyVerein."""
         sync_registration_invoice(self.registration.id)
-        assert not refresh_registration_payments(self._refresh())
+        assert not self._refresh_payments()
         self.fake.pay(502, 210)
-        assert refresh_registration_payments(self._refresh())
-        assert not refresh_registration_payments(self._refresh())
+        assert self._refresh_payments()
+        assert not self._refresh_payments()
         payments = AccountingItemPayment.objects.filter(registration=self.registration)
         assert [payment.value for payment in payments] == [Decimal("210.00")]
 
@@ -774,7 +797,7 @@ class TestEasyvereinInvoice(BaseTestCase):
         payload = self.fake.posts[0][1]
         assert (payload["mobilePhone"], payload["dateOfBirth"]) == ("+491701234567", "1990-05-17")
         member = Member.objects.get(pk=self.registration.member_id)
-        assert get_member_config(member.id, "easyverein_contact_owned")
+        assert get_member_config(member.id, f"easyverein_contact_owned_{ORG}")
 
         client = EasyvereinClient(self.association.id)
         assert not update_guest_contact(client, member)
@@ -790,7 +813,7 @@ class TestEasyvereinInvoice(BaseTestCase):
         self.fake.contacts = [{"id": 77}]
         sync_registration_invoice(self.registration.id)
         member = Member.objects.get(pk=self.registration.member_id)
-        assert get_member_config(member.id, "easyverein_contact_id") == "77"
+        assert get_member_config(member.id, f"easyverein_contact_id_{ORG}") == "77"
         Member.objects.filter(pk=member.pk).update(surname="Anders")
         member.refresh_from_db()
         assert not update_guest_contact(EasyvereinClient(self.association.id), member)
@@ -831,3 +854,215 @@ class TestEasyvereinInvoice(BaseTestCase):
             queue_profile_invoices(member, self.association.id)
         assert [path for path, _payload in self.fake.patches] == ["contact-details/501"]
         assert self.fake.patches[0][1]["street"] == "Musterweg 12"
+
+    def test_quantity_questions_are_items(self) -> None:
+        """Priced quantity questions are invoice items, so that the invoice matches the registration fee."""
+        question = RegistrationQuestion.objects.create(
+            event=self.run.event, typ="n", name="Extra nights", order=1, price=Decimal(30), max_length=5
+        )
+        RegistrationAnswer.objects.create(registration=self.registration, question=question, text="2")
+        registration = self._refresh()
+
+        items = build_invoice_items(registration, self.association.id)
+        line = next(item for item in items if item["key"] == f"quantity:{question.uuid}")
+        assert (line["title"], line["quantity"], line["unitPrice"], line["taxRate"]) == ("Extra nights", 2, 30.0, 19.0)
+        total = sum(Decimal(str(item["unitPrice"])) * item["quantity"] for item in items)
+        assert total == get_registration_iscr(registration) == Decimal("270.00")
+
+    def test_later_syncs_keep_the_booked_amount(self) -> None:
+        """Invoice syncs and mail rounds work on the current state: a payment is never booked twice."""
+        Registration.objects.filter(pk=self.registration.pk).update(modified=1)
+        with self.captureOnCommitCallbacks(execute=True):
+            update_registration_status(self._refresh())
+        sync_registration_invoice(self.registration.id)
+        self.fake.pay(502, 210)
+        assert sync_easyverein_payments() == 1
+
+        with self._pdf_available():
+            send_waiting_registration_mails(self.registration.id)
+        state = get_invoice_state(self._refresh())
+        assert (state["booked"], state["invoices"][0]["mailed"]) == (210.0, True)
+
+        Registration.objects.filter(pk=self.registration.pk).update(pay_what=20)
+        sync_registration_invoice(self.registration.id)
+        assert get_invoice_state(self._refresh())["booked"] == 210.0
+        assert sync_easyverein_payments() == 0
+        assert self._refresh_payments() is False
+        payments = AccountingItemPayment.objects.filter(registration=self.registration)
+        assert [payment.value for payment in payments] == [Decimal("210.00")]
+
+    def test_locked_state_is_saved_on_exit(self) -> None:
+        """Changes to the locked state are saved, also when the registration had no record yet."""
+        with locked_invoice_state(self.registration) as state:
+            state["booked"] = 5.0
+        assert get_invoice_state(self._refresh())["booked"] == 5.0
+        assert EasyvereinRegistration.objects.filter(registration=self.registration).count() == 1
+
+    def test_no_first_invoice_before_invoicing_or_after_the_run(self) -> None:
+        """Registrations from before invoicing was used, or of ended runs, never get a first invoice."""
+        today = timezone.localdate()
+        save_single_config(self.association, "easyverein_invoices_since", (today + timedelta(days=1)).isoformat())
+        sync_registration_invoice(self.registration.id)
+        assert self.fake.posts == []
+
+        save_single_config(self.association, "easyverein_invoices_since", today.isoformat())
+        Run.objects.filter(pk=self.run.pk).update(start=today - timedelta(days=3), end=today - timedelta(days=1))
+        sync_registration_invoice(self.registration.id)
+        assert self.fake.posts == []
+        assert not may_issue_first_invoice(self._refresh(), build_invoice_items(self._refresh(), self.association.id))
+
+        Run.objects.filter(pk=self.run.pk).update(start=today, end=today)
+        sync_registration_invoice(self.registration.id)
+        assert "invoice/create-invoice" in self.fake.paths()
+
+    def test_invoices_since_set_on_first_use(self) -> None:
+        """The first use of the invoices stores the day, so later runs skip the older registrations."""
+        assert not AssociationConfig.objects.filter(
+            association=self.association, name="easyverein_invoices_since"
+        ).exists()
+        sync_registration_invoice(self.registration.id)
+        config = AssociationConfig.objects.get(association=self.association, name="easyverein_invoices_since")
+        assert config.value == timezone.localdate().isoformat()
+
+    def test_missing_invoice_jobs_skip_paid_registrations(self) -> None:
+        """Fully paid registrations get no missing invoice, neither daily nor at login."""
+        Registration.objects.filter(pk=self.registration.pk).update(tot_iscr=210, tot_payed=210)
+        assert sync_missing_invoices() == 0
+        assert sync_member_missing_invoices(self.registration.member_id) == 0
+        assert self.fake.posts == []
+
+    def test_document_file_names(self) -> None:
+        """Document numbers become safe file names: no folders, no absolute paths."""
+        assert safe_document_filename("LM/2026-1") == "LM_2026-1.pdf"
+        assert safe_document_filename("../x") == "x.pdf"
+        assert safe_document_filename("/etc/IDM-1") == "etc_IDM-1.pdf"
+        assert safe_document_filename("") == "invoice.pdf"
+
+    def test_mail_with_slash_in_prefix(self) -> None:
+        """An invoice prefix with a slash does not block the mail, its PDF stays in the attachments folder."""
+        save_single_config(self.association, "easyverein_invoice_prefix", "LM/")
+        Registration.objects.filter(pk=self.registration.pk).update(modified=1)
+        with self.captureOnCommitCallbacks(execute=True):
+            update_registration_status(self._refresh())
+        with self._pdf_available():
+            sync_registration_invoice(self.registration.id)
+        mails = self._participant_mails()
+        assert len(mails) == 1
+        [(path, name)] = mails[0].extra_attachments
+        assert name == f"LM_{timezone.localdate().year}-1.pdf"
+        assert "larpmanager-easyverein" in path
+
+        invoice_id = get_current_invoice(self._refresh())["id"]
+        self.fake.pdf_url = "https://easyverein.com/app/file?category=invoice&path=x.pdf"
+        response = MagicMock(headers={"Content-Type": "application/pdf"})
+        response.raw.read.return_value = b"%PDF-1.4"
+        with patch.object(requests.Session, "get", autospec=True, return_value=response):
+            assert get_invoice_pdf(self._refresh(), invoice_id)[0] == f"LM_{timezone.localdate().year}-1.pdf"
+
+    def test_payment_page_refresh_throttled_and_interactive(self) -> None:
+        """The payment page asks EasyVerein at most every few minutes, with the interactive client."""
+        sync_registration_invoice(self.registration.id)
+        with patch(
+            "larpmanager.utils.services.easyverein_invoice.EasyvereinClient", wraps=EasyvereinClient
+        ) as client_class:
+            assert not refresh_registration_payments(self._refresh())
+            assert client_class.call_args.kwargs == {"interactive": True}
+            self.fake.pay(502, 210)
+            assert not refresh_registration_payments(self._refresh())
+        assert not AccountingItemPayment.objects.filter(registration=self.registration).exists()
+        assert self._refresh_payments()
+
+    def test_lost_reply_invoice_taken_over(self) -> None:
+        """An invoice created in EasyVerein whose reply was lost is found by its number, not created again."""
+
+        def lost_reply(client: Any, path: str, payload: dict | None = None) -> dict:
+            result = self.fake.post(client, path, payload)
+            if path == "invoice/create-invoice":
+                msg = "timeout"
+                raise EasyvereinError(msg)
+            return result
+
+        with patch.object(EasyvereinClient, "post", new=lost_reply):
+            sync_registration_invoice(self.registration.id)
+        assert get_current_invoice(self._refresh()) is None
+        assert get_invoice_state(self._refresh())["pending_number"] == self.number(1)
+
+        sync_registration_invoice(self.registration.id)
+        assert self.fake.paths().count("invoice/create-invoice") == 1
+        invoice = get_current_invoice(self._refresh())
+        assert (invoice["id"], invoice["number"]) == (502, self.number(1))
+        assert "pending_number" not in get_invoice_state(self._refresh())
+
+    def test_issue_document_reuses_pending_number(self) -> None:
+        """With a reserved number already known to EasyVerein the document is taken over without a request."""
+        self.fake.invoices[700] = {"id": 700, "invNumber": "IDM-X-1", "totalPrice": 210.0}
+        state = {"invoices": [], "pending_number": "IDM-X-1", "association_id": self.association.id}
+        items = build_invoice_items(self._refresh(), self.association.id)
+        client = EasyvereinClient(self.association.id)
+        document = _issue_document(client, state, self._refresh(), 501, "revenue", items)
+        assert (document["id"], document["number"]) == (700, "IDM-X-1")
+        assert self.fake.posts == []
+
+    def test_lost_reply_cancellation_draft_finalized(self) -> None:
+        """A cancellation draft created before, whose reply was lost, is finalized instead of created again."""
+        sync_registration_invoice(self.registration.id)
+        cancel_number = f"{self.number(1)}-S"
+        self.fake.invoices[900] = {"id": 900, "invNumber": cancel_number, "invoiceItems": ["item"]}
+        invoice = get_current_invoice(self._refresh())
+        self.fake.posts.clear()
+        _cancel_invoice(EasyvereinClient(self.association.id), invoice, 501, self._refresh())
+        assert "invoice" not in self.fake.paths()
+        assert "invoice-item" not in self.fake.paths()
+        assert ("invoice/900", {"isDraft": False, "canceledInvoice": 502, "totalPrice": 210.0}) in self.fake.patches
+        assert invoice["cancel_id"] == 900
+
+    def test_member_change_keeps_the_documents(self) -> None:
+        """The documents and booked payments follow the registration when its member changes."""
+        sync_registration_invoice(self.registration.id)
+        self.fake.pay(502, 210)
+        assert sync_easyverein_payments() == 1
+        old_member = self.registration.member_id
+        other = self.create_member(self.create_user(username="other", email="other@example.com"))
+        Registration.objects.filter(pk=self.registration.pk).update(member=other)
+
+        state = get_invoice_state(self._refresh())
+        assert (len(state["invoices"]), state["booked"], state["member_id"]) == (1, 210.0, old_member)
+        sync_registration_invoice(self.registration.id)
+        assert self.fake.paths().count("invoice/create-invoice") == 1
+        assert sync_easyverein_payments() == 0
+        payments = AccountingItemPayment.objects.filter(registration=self.registration)
+        assert [payment.value for payment in payments] == [Decimal("210.00")]
+
+    def test_closed_after_the_run(self) -> None:
+        """A settled registration of a run ended long ago is not synchronized anymore, until it changes."""
+        sync_registration_invoice(self.registration.id)
+        self.fake.pay(502, 210)
+        assert sync_easyverein_payments() == 1
+        record = EasyvereinRegistration.objects.get(registration=self.registration)
+        assert not record.closed
+
+        today = timezone.localdate()
+        Run.objects.filter(pk=self.run.pk).update(start=today - timedelta(days=40), end=today - timedelta(days=35))
+        Registration.objects.filter(pk=self.registration.pk).update(tot_iscr=210, tot_payed=210)
+        sync_easyverein_payments()
+        record.refresh_from_db()
+        assert record.closed
+
+        self.fake.pay(502, 5)
+        assert sync_easyverein_payments() == 0
+        assert AccountingItemPayment.objects.filter(registration=self.registration).count() == 1
+
+        Registration.objects.filter(pk=self.registration.pk).update(pay_what=20)
+        sync_registration_invoice(self.registration.id)
+        record.refresh_from_db()
+        assert not record.closed
+
+    def test_not_closed_with_open_amount(self) -> None:
+        """A registration with something left to pay stays synchronized after its run ended."""
+        sync_registration_invoice(self.registration.id)
+        self.fake.pay(502, 100)
+        today = timezone.localdate()
+        Run.objects.filter(pk=self.run.pk).update(start=today - timedelta(days=40), end=today - timedelta(days=35))
+        Registration.objects.filter(pk=self.registration.pk).update(tot_iscr=210, tot_payed=100)
+        sync_easyverein_payments()
+        assert not EasyvereinRegistration.objects.get(registration=self.registration).closed

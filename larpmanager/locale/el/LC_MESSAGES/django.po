@@ -369,6 +369,9 @@ msgstr "Εκδήλωση"
 msgid "Field"
 msgstr "Πεδίο"
 
+msgid "Flags"
+msgstr "Σημαίες"
+
 msgctxt "event"
 msgid "Genre"
 msgstr "Είδος"
@@ -817,6 +820,9 @@ msgstr "Απλό"
 msgid "Source"
 msgstr "Πηγή"
 
+msgid "Sphere"
+msgstr "Σφαίρα"
+
 msgid "Status"
 msgstr "Κατάσταση"
 
@@ -1024,6 +1030,9 @@ msgstr "Αντίστροφο"
 
 msgid "Invited"
 msgstr "Προσκλήθηκε"
+
+msgid "Invoice"
+msgstr "Τιμολόγιο"
 
 msgid "Log out"
 msgstr "Αποσύνδεση"
@@ -1380,6 +1389,9 @@ msgstr "Ανενεργό"
 msgid "Included"
 msgstr "Περιλαμβάνεται"
 
+msgid "Invoices"
+msgstr "Τιμολόγια"
+
 msgid "Language"
 msgstr "Γλώσσα"
 
@@ -1623,6 +1635,9 @@ msgstr "--- Κενό"
 
 msgid "4 - GREEN"
 msgstr "4 - ΠΡΑΣΙΝΟ"
+
+msgid "API token"
+msgstr "Διακριτικό API"
 
 msgid "Abilities"
 msgstr "Ικανότητες"
@@ -2038,6 +2053,9 @@ msgstr "Παραδόσεις"
 msgid "Easter egg"
 msgstr "Easter egg"
 
+msgid "EasyVerein"
+msgstr "EasyVerein"
+
 msgid "Edit dates"
 msgstr "Επεξεργασία ημερομηνιών"
 
@@ -2350,6 +2368,9 @@ msgstr "απάντησε εδώ"
 msgid "2 - WORKING"
 msgstr "2 - ΣΕ ΕΞΕΛΙΞΗ"
 
+msgid "API version"
+msgstr "Έκδοση API"
+
 msgid "Access Link"
 msgstr "Σύνδεσμος πρόσβασης"
 
@@ -2427,6 +2448,9 @@ msgstr "Συνδέσεις"
 
 msgid "Cover image"
 msgstr "Εικόνα εξωφύλλου"
+
+msgid "Credit note"
+msgstr "Πιστωτικό σημείωμα"
 
 msgid "Custom IBAN"
 msgstr "Προσαρμοσμένο IBAN"
@@ -2671,6 +2695,9 @@ msgstr "έρανοι"
 msgid "text length"
 msgstr "μήκος κειμένου"
 
+msgid "unsubscribe"
+msgstr "κατάργηση εγγραφής"
+
 msgid "A4 landscape"
 msgstr "A4 οριζόντιο"
 
@@ -2703,6 +2730,9 @@ msgstr "Μέση κατάταξη"
 
 msgid "Back to list"
 msgstr "Επιστροφή στη λίστα"
+
+msgid "Bank account"
+msgstr "Τραπεζικός λογαριασμός"
 
 msgid "Bank address"
 msgstr "Διεύθυνση τράπεζας"
@@ -2752,6 +2782,9 @@ msgstr "Περιγραφή:"
 msgid "Deselect all"
 msgstr "Αποεπιλογή όλων"
 
+msgid "Download PDF"
+msgstr "Λήψη PDF"
+
 msgid "Event hidden"
 msgstr "Κρυφό event"
 
@@ -2769,6 +2802,9 @@ msgstr "Ενότητα φόρμας"
 
 msgid "Full payment"
 msgstr "Πλήρης πληρωμή"
+
+msgid "Guild invite"
+msgstr "Πρόσκληση σε συντεχνία"
 
 #, python-format
 msgid "Hi %(name)s,"
@@ -3005,6 +3041,9 @@ msgstr "Προηγμένη λειτουργία"
 msgid "Age selection"
 msgstr "Επιλογή ηλικίας"
 
+msgid "Amount to pay"
+msgstr "Ποσό προς πληρωμή"
+
 msgid "Apply Upgrade"
 msgstr "Εφαρμογή αναβάθμισης"
 
@@ -3122,6 +3161,9 @@ msgstr "Μη έγκυρο Token"
 msgid "Invalid token"
 msgstr "Μη έγκυρο token"
 
+msgid "Invoice total"
+msgstr "Σύνολο τιμολογίου"
+
 msgid "Language Code"
 msgstr "Κωδικός γλώσσας"
 
@@ -3238,6 +3280,9 @@ msgstr "Εμφάνιση συμβουλής βοήθειας"
 
 msgid "Show inactive"
 msgstr "Εμφάνιση ανενεργών"
+
+msgid "Show invoices"
+msgstr "Εμφάνιση τιμολογίων"
 
 msgid "Signup update"
 msgstr "Ενημέρωση εγγραφής"
@@ -3637,6 +3682,12 @@ msgstr "Διαδρομή συνημμένου"
 msgid "Backup ZIP file"
 msgstr "Εφεδρικό αρχείο ZIP"
 
+msgid "Billing account"
+msgstr "Λογαριασμός χρέωσης"
+
+msgid "Booking project"
+msgstr "Λογιστικό έργο"
+
 msgid "Bring a friend!"
 msgstr "Φέρε έναν φίλο!"
 
@@ -3660,6 +3711,9 @@ msgstr "Κάνε κλικ για ανάθεση"
 
 msgid "Collected votes"
 msgstr "Συλλεγμένες ψήφοι"
+
+msgid "Collective item"
+msgstr "Συλλογικό στοιχείο"
 
 msgid "Configure form:"
 msgstr "Ρύθμιση φόρμας:"
@@ -3739,6 +3793,9 @@ msgstr "Η πρόσκληση απορρίφθηκε"
 msgid "Load characters"
 msgstr "Φόρτωση χαρακτήρων"
 
+msgid "Login client id"
+msgstr "Αναγνωριστικό πελάτη σύνδεσης"
+
 msgid "Manage it here!"
 msgstr "Διαχειρίσου τη εδώ!"
 
@@ -3780,6 +3837,9 @@ msgstr "Πολλαπλές επιλογές"
 
 msgid "No gender entry"
 msgstr "Χωρίς ένδειξη φύλου"
+
+msgid "Non-profit area"
+msgstr "Τομέας μη κερδοσκοπικών οργανισμών"
 
 msgid "Non-residential"
 msgstr "Χωρίς διαμονή"
@@ -3964,6 +4024,9 @@ msgstr "Ανάλυση ποσού"
 
 msgid "Approval process"
 msgstr "Διαδικασία έγκρισης"
+
+msgid "Asset management"
+msgstr "Διαχείριση περιουσιακών στοιχείων"
 
 msgid "Back to manifest"
 msgstr "Επιστροφή στο manifest"
@@ -4331,6 +4394,9 @@ msgstr "Δημιούργησε ένα νέο demo"
 msgid "Credit assignment"
 msgstr "Ανάθεση credits"
 
+msgid "Credit note total"
+msgstr "Σύνολο πιστωτικού σημειώματος"
+
 msgid "Current template:"
 msgstr "Τρέχον πρότυπο:"
 
@@ -4339,6 +4405,12 @@ msgstr "Προσαρμοσμένη γραμματοσειρά τίτλων"
 
 msgid "Default view mode"
 msgstr "Προεπιλεγμένη λειτουργία προβολής"
+
+msgid "Department groups"
+msgstr "Ομάδες τμημάτων"
+
+msgid "Department member"
+msgstr "Μέλος του Τμήματος"
 
 msgid "Disable Auto save"
 msgstr "Απενεργοποίηση αυτόματης αποθήκευσης"
@@ -4490,6 +4562,9 @@ msgstr "Το προφίλ ολοκληρώθηκε"
 msgid "Promotional image"
 msgstr "Προωθητική εικόνα"
 
+msgid "Purpose operation"
+msgstr "Σκοπός λειτουργίας"
+
 msgid "Quests and Traits"
 msgstr "Quest e Trait"
 
@@ -4572,6 +4647,9 @@ msgstr "Εναλλαγή πλήρους οθόνης"
 msgid "Total collection:"
 msgstr "Συνολική συλλογή:"
 
+msgid "Unknown character"
+msgstr "Άγνωστος χαρακτήρας"
+
 msgid "Your character is"
 msgstr "Ο χαρακτήρας σου είναι"
 
@@ -4619,6 +4697,9 @@ msgstr "Απαντήσεις: %(count)s"
 
 msgid "Approved character"
 msgstr "Εγκεκριμένος χαρακτήρας"
+
+msgid "Association member"
+msgstr "Μέλος του συλλόγου"
 
 msgid "Available versions"
 msgstr "Διαθέσιμες εκδόσεις"
@@ -4767,6 +4848,9 @@ msgstr "Email εγγραφής"
 
 msgid "Registrations open"
 msgstr "Οι εγγραφές είναι ανοιχτές"
+
+msgid "Removed from guild"
+msgstr "Αποβλήθηκε από τη συντεχνία"
 
 msgid "Request submitted:"
 msgstr "Υποβλήθηκε αίτημα:"
@@ -4919,6 +5003,9 @@ msgstr "Διαμόρφωση εκδήλωσης"
 msgid "Event configuration"
 msgstr "Ρυθμίσεις event"
 
+msgid "Further attachments"
+msgstr "Επιπλέον συνημμένα"
+
 msgid "General information"
 msgstr "Γενικές πληροφορίες"
 
@@ -4930,6 +5017,9 @@ msgstr "Ιστορικό προτιμήσεων"
 
 msgid "How it is organized"
 msgstr "Πώς είναι οργανωμένο"
+
+msgid "Login client secret"
+msgstr "Μυστικό κλειδί σύνδεσης πελάτη"
 
 msgid "Mattermost channels"
 msgstr "Κανάλια Mattermost"
@@ -5174,6 +5264,9 @@ msgstr "Επιβεβαίωση πληρωμής"
 msgid "Payment installments"
 msgstr "Δόσεις πληρωμής"
 
+msgid "Payment instructions"
+msgstr "Οδηγίες πληρωμής"
+
 msgid "Payments in approval"
 msgstr "Πληρωμές υπό έγκριση"
 
@@ -5376,6 +5469,9 @@ msgstr "Handout και πρότυπα"
 msgid "Invalid choice format"
 msgstr "Μη έγκυρη μορφή επιλογής"
 
+msgid "Invoice number prefix"
+msgstr "Πρόθεμα αριθμού τιμολογίου"
+
 msgid "Item area assignments"
 msgstr "Αναθέσεις ειδών σε χώρους"
 
@@ -5384,6 +5480,9 @@ msgstr "Κάνε το αίτημα τώρα!"
 
 msgid "Manage warehouse tags"
 msgstr "Διαχείριση ετικετών αποθήκης"
+
+msgid "Managed in EasyVerein"
+msgstr "Διαχείριση μέσω του EasyVerein"
 
 msgid "No organization found"
 msgstr "Δεν βρέθηκε οργανισμός"
@@ -5619,6 +5718,9 @@ msgstr "Email υπενθύμισης πληρωμής"
 msgid "Personal data updated!"
 msgstr "Τα προσωπικά δεδομένα ενημερώθηκαν!"
 
+msgid "Public calendar events"
+msgstr "Δημόσιες εκδηλώσεις ημερολογίου"
+
 msgid "Register of volunteers"
 msgstr "Μητρώο εθελοντών"
 
@@ -5823,6 +5925,9 @@ msgstr "Επίλεξε τις προτιμήσεις σου"
 
 msgid "Show available factions"
 msgstr "Εμφάνιση διαθέσιμων παρατάξεων"
+
+msgid "Sign in with easyVerein"
+msgstr "Σύνδεση μέσω του easyVerein"
 
 msgid "Sign up to a LARP event"
 msgstr "Εγγραφείτε σε μια εκδήλωση LARP"
@@ -6035,6 +6140,9 @@ msgstr "%(used)s / %(total)s χρησιμοποιήθηκαν"
 msgid "After saving, add another"
 msgstr "Μετά την αποθήκευση, πρόσθεσε άλλο"
 
+msgid "Association member groups"
+msgstr "Ομάδες-μέλη του Συλλόγου"
+
 msgid "Buy the selected ability?"
 msgstr "Θέλεις να αγοράσεις την επιλεγμένη ικανότητα;"
 
@@ -6131,6 +6239,10 @@ msgstr "Ανάγνωση των στοιχείων συγγραφής"
 
 msgid "Registration form options"
 msgstr "Επιλογές φόρμας εγγραφής"
+
+#, python-format
+msgid "Registration to %(event)s"
+msgstr "Εγγραφή στις %(event)s"
 
 msgid "Request sent for approval"
 msgstr "Το αίτημα στάλθηκε για έγκριση"
@@ -6622,6 +6734,9 @@ msgstr "μονόδρομες σχέσεις"
 #, python-format
 msgid "Approval %(user)s as %(role)s"
 msgstr "Έγκριση του %(user)s ως %(role)s"
+
+msgid "Commercial business operation"
+msgstr "Εμπορική δραστηριότητα"
 
 msgid "Commit all remaining quantity"
 msgstr "Οριστικοποίηση όλης της υπόλοιπης ποσότητας"
@@ -7630,6 +7745,9 @@ msgstr "Η διεύθυνση πρέπει να ξεκινά με https://"
 msgid "They need to complete it immediately"
 msgstr "Πρέπει να το ολοκληρώσουν αμέσως"
 
+msgid "Version of the EasyVerein API to use"
+msgstr "Ποια έκδοση του API του EasyVerein πρέπει να χρησιμοποιηθεί"
+
 msgid "View photos and media from the event"
 msgstr "Δες φωτογραφίες και πολυμέσα από το event"
 
@@ -7742,6 +7860,9 @@ msgstr "Ένα σύμβολο περισσότερο ή λιγότερο από 
 
 msgid "Reserved word, please choose another!"
 msgstr "Δεσμευμένη λέξη, διάλεξε κάποια άλλη!"
+
+msgid "SKR42 tax sphere of the invoice items"
+msgstr "SKR42: φορολογική σφαίρα των στοιχείων του τιμολογίου"
 
 msgid "Searching the guides and tutorials..."
 msgstr "Αναζήτηση στους οδηγούς και τα tutorials..."
@@ -8100,6 +8221,9 @@ msgstr "Για να επεξεργαστείς την ακύρωση, κάνε �
 msgid "Value must be greater than or equal to 0"
 msgstr "Η τιμή πρέπει να είναι μεγαλύτερη ή ίση με 0"
 
+msgid "We will transfer the amount back to you."
+msgstr "Θα σας επιστρέψουμε το ποσό."
+
 msgid "Well done, you've completed all modules!"
 msgstr "Μπράβο, ολοκλήρωσες όλες τις ενότητες!"
 
@@ -8195,6 +8319,9 @@ msgstr "Λείπει απάντηση στις παρακάτω ερωτήσει
 
 msgid "Name of the ticket into which to convert."
 msgstr "Όνομα του εισιτηρίου στο οποίο θα γίνει μετατροπή."
+
+msgid "No EasyVerein project has this short name"
+msgstr "Κανένα έργο EasyVerein δεν έχει αυτή τη συντομογραφία"
 
 msgid "No item has conflicting area assignments."
 msgstr "Κανένα αντικείμενο δεν έχει συγκρουόμενες αναθέσεις περιοχών."
@@ -8838,6 +8965,10 @@ msgid "Registration request for %(event)s by %(user)s"
 msgstr "Αίτημα εγγραφής για %(event)s από %(user)s"
 
 #, python-format
+msgid "Registration to %(event)s changed or cancelled"
+msgstr "Η εγγραφή στις εκδηλώσεις %(event)s έχει τροποποιηθεί ή ακυρωθεί"
+
+#, python-format
 msgid "Registration updated for %(event)s by %(user)s"
 msgstr "Ενημερωμένη εγγραφή για %(event)s από %(user)s"
 
@@ -9284,6 +9415,9 @@ msgstr ""
 
 msgid "Minimum age of members (leave empty for no limit)."
 msgstr "Ελάχιστη ηλικία μελών (άφησέ το κενό για κανένα όριο)."
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr "Τώρα μπορείτε να ρυθμίσετε τη σύνδεση με το EasyVerein"
 
 #, python-format
 msgid "Pay %(amount)s%(currency)s within %(counter)s days"
@@ -9819,6 +9953,10 @@ msgstr "Έλεγχος διατροφικών περιορισμών και αλ
 msgid "The initial display mode when opening the ensemble page."
 msgstr "Η αρχική λειτουργία εμφάνισης κατά το άνοιγμα της σελίδας Ensemble."
 
+msgid "The invoice is not available yet, please try again later"
+msgstr ""
+"Το τιμολόγιο δεν είναι ακόμα διαθέσιμο. Παρακαλώ, δοκιμάστε ξανά αργότερα."
+
 msgid "The link will be valid for the following number of days:"
 msgstr "Ο σύνδεσμος θα είναι έγκυρος για τον ακόλουθο αριθμό ημερών:"
 
@@ -9957,6 +10095,10 @@ msgstr ""
 
 msgid "You cannot redeem a membership, you are already a member!"
 msgstr "Δεν μπορείς να εξαργυρώσεις συνδρομή μέλους, είσαι ήδη μέλος!"
+
+msgid "0 EUR booking to settle an automatically cancelled invoice"
+msgstr ""
+"Κράτηση ύψους 0 ευρώ για την εξόφληση ενός τιμολογίου που ακυρώθηκε αυτόματα"
 
 msgid "Allows you to copy any element directly from another event"
 msgstr ""
@@ -10115,6 +10257,9 @@ msgstr "Μέγιστη τιμή της κλίμακας, ξεκινώντας α
 #, python-format
 msgid "Name: %(name)s, slug: %(slug)s, creator: %(user)s %(email)s"
 msgstr "Όνομα: %(name)s, slug: %(slug)s, δημιουργός: %(user)s %(email)s"
+
+msgid "Prefix of the invoice numbers, unique for each organization"
+msgstr "Πρόθεμα των αριθμών τιμολογίων, μοναδικά για κάθε οργανισμό"
 
 msgid "Probability of showing the special page (out of thousands)."
 msgstr "Πιθανότητα εμφάνισης της ειδικής σελίδας (στις χίλιες)."
@@ -10371,6 +10516,15 @@ msgid "Payment status on the event's tickets and additional services"
 msgstr ""
 "Κατάσταση πληρωμής για τα εισιτήρια της εκδήλωσης και τις πρόσθετες "
 "υπηρεσίες"
+
+msgid "This EasyVerein account does not belong to this organization."
+msgstr ""
+"Αυτός ο λογαριασμός στο EasyVerein δεν ανήκει στον συγκεκριμένο οργανισμό."
+
+msgid "To receive the invoice, please fill in your personal profile."
+msgstr ""
+"Για να λάβετε το τιμολόγιο, παρακαλούμε συμπληρώστε τα στοιχεία του "
+"προσωπικού σας προφίλ."
 
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr ""
@@ -10640,6 +10794,10 @@ msgid "Are you sure you want to unsubscribe <strong>%(email)s</strong>?"
 msgstr ""
 "Είσαι σίγουρος ότι θέλεις να καταργήσεις την εγγραφή του "
 "<strong>%(email)s</strong>;"
+
+#, python-format
+msgid "Change of the registration to %(event)s, correcting %(invoices)s"
+msgstr "Αλλαγή της εγγραφής σε %(event)s, διόρθωση των %(invoices)s"
 
 msgid "Close the collection? No further contributions will be possible."
 msgstr "Να κλείσει η συλλογή; Δεν θα είναι δυνατές άλλες συνεισφορές."
@@ -11246,6 +11404,11 @@ msgstr ""
 "Εισήγαγε οποιαδήποτε χρήσιμη πληροφορία για να επαληθεύσουν οι διοργανωτές "
 "την πληρωμή"
 
+msgid "IBAN, name or id of the EasyVerein bank account shown on the invoices"
+msgstr ""
+"IBAN, όνομα ή αριθμός ταυτότητας του τραπεζικού λογαριασμού της EasyVerein "
+"που αναγράφεται στα τιμολόγια"
+
 msgid "If you need to attach a file, indicate it here, otherwise leave blank"
 msgstr ""
 "Αν χρειάζεται να επισυνάψεις αρχείο, δήλωσέ το εδώ, αλλιώς άφησέ το κενό"
@@ -11505,6 +11668,12 @@ msgstr ""
 msgid ""
 "Only lowercase characters and numbers are allowed, no spaces or symbols"
 msgstr "Επιτρέπονται μόνο πεζοί χαρακτήρες και αριθμοί, χωρίς κενά ή σύμβολα"
+
+msgid ""
+"Payments are reconciled by the association and shown here within a day."
+msgstr ""
+"Οι πληρωμές ελέγχονται από τον σύλλογο και εμφανίζονται εδώ εντός μιας "
+"ημέρας."
 
 msgid ""
 "Refunds are unavailable because neither tokens nor credits are enabled."
@@ -11799,6 +11968,11 @@ msgstr ""
 "χαρακτήρων ενός χρήστη."
 
 msgid ""
+"Integration with EasyVerein for members, discounts, invoices and calendar"
+msgstr ""
+"Ενσωμάτωση με το EasyVerein για μέλη, εκπτώσεις, τιμολόγια και ημερολόγιο"
+
+msgid ""
 "Manage custom navigation buttons displayed to participants for this event"
 msgstr ""
 "Διαχειρίσου προσαρμοσμένα κουμπιά πλοήγησης που εμφανίζονται στους "
@@ -11956,6 +12130,12 @@ msgstr ""
 "Δεν είναι ακόμα στο LARP Radar, έλεγξε την περιγραφή και τις συντεταγμένες: "
 "<b>%(list)s</b>."
 
+msgid ""
+"Number of the EasyVerein billing account of the invoice items (e.g. 43010)"
+msgstr ""
+"Αριθμός του λογαριασμού χρέωσης EasyVerein των στοιχείων του τιμολογίου "
+"(π.χ. 43010)"
+
 #, python-format
 msgid ""
 "Staff member %(user)s submitted a new reimbursement request for %(event)s."
@@ -12040,6 +12220,12 @@ msgid ""
 msgstr ""
 "Αν ενεργοποιηθεί, ενεργοποιεί κανόνες για υπολογιζόμενα πεδία χαρακτήρα "
 "βάσει ικανοτήτων."
+
+msgid ""
+"Issuing the invoice takes longer than usual: please reload this page later."
+msgstr ""
+"Η έκδοση του τιμολογίου διαρκεί περισσότερο από το συνηθισμένο: παρακαλώ "
+"ανανεώστε αυτή τη σελίδα αργότερα."
 
 msgid ""
 "No abilities defined yet. Use the button above to create the first ability."
@@ -12136,6 +12322,12 @@ msgid ""
 "You will continue to receive communications related to those registrations."
 msgstr ""
 "Θα συνεχίσεις να λαμβάνεις επικοινωνίες σχετικά με αυτές τις εγγραφές."
+
+msgid ""
+"Your invoice is being issued, this page updates by itself in a few seconds."
+msgstr ""
+"Το τιμολόγιό σας βρίσκεται σε διαδικασία έκδοσης. Αυτή η σελίδα θα ανανεωθεί"
+" αυτόματα σε λίγα δευτερόλεπτα."
 
 #, python-format
 msgid ""
@@ -12363,6 +12555,13 @@ msgstr ""
 " σου."
 
 msgid ""
+"If checked, the calendar events are visible to people outside the "
+"association"
+msgstr ""
+"Εάν είναι επιλεγμένο, τα συμβάντα του ημερολογίου είναι ορατά σε άτομα εκτός"
+" του συλλόγου"
+
+msgid ""
 "If enabled, auto-relationships from character references will not be "
 "created."
 msgstr ""
@@ -12417,6 +12616,13 @@ msgid ""
 msgstr ""
 "Μέγιστος αριθμός ατόμων που επιτρέπονται στη λίστα αναμονής (όρισε 0 για "
 "απεριόριστα)"
+
+msgid ""
+"Names of the EasyVerein member groups of this department, separated by "
+"commas"
+msgstr ""
+"Ονόματα των ομάδων-μελών του EasyVerein αυτού του τμήματος, διαχωρισμένα με "
+"κόμματα"
 
 msgid ""
 "No texts have been created yet. Use the button above to add a new event "
@@ -15782,6 +15988,13 @@ msgstr ""
 " σου σε εκδηλώσεις επιβεβαιώνονται προσωρινά."
 
 msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one"
+msgstr ""
+"Διακριτικό που δημιουργήθηκε στις ρυθμίσεις του API του EasyVerein. "
+"Αποθηκεύεται κρυπτογραφημένο· αφήστε το κενό για να διατηρήσετε το τρέχον."
+
+msgid ""
 "Upload a custom font file for page titles to match your organization's "
 "branding (TTF, OTF, or WOFF formats)"
 msgstr ""
@@ -16998,6 +17211,14 @@ msgstr ""
 "μόνο στο βαθμό που απαιτείται για την παροχή των υπηρεσιών τους:"
 
 msgid ""
+"Client secret of the OAuth2 application created in EasyVerein for the login."
+" It is stored encrypted, leave empty to keep the current one"
+msgstr ""
+"Το μυστικό πελάτη της εφαρμογής OAuth2 που δημιουργήθηκε στο EasyVerein για "
+"τη σύνδεση. Αποθηκεύεται κρυπτογραφημένο· αφήστε το κενό για να διατηρήσετε "
+"το τρέχον"
+
+msgid ""
 "Recovery of deleted data will <b>not</b> be available. <i>If you're not sure"
 " of what you're doing, please contact the system admins</i>."
 msgstr ""
@@ -17422,6 +17643,15 @@ msgstr ""
 "μέσω email"
 
 msgid ""
+"Association member and department member discounts are applied automatically"
+" to the members of the EasyVerein groups set in the organization "
+"configuration"
+msgstr ""
+"Οι εκπτώσεις για τα μέλη του συλλόγου και τα μέλη των τμημάτων εφαρμόζονται "
+"αυτόματα στα μέλη των ομάδων του EasyVerein που έχουν οριστεί στις ρυθμίσεις"
+" του οργανισμού"
+
+msgid ""
 "If selected, visible upcoming events with description and coordinates are "
 "published on LARP Radar, sharing the event data and the organization main "
 "email."
@@ -17505,6 +17735,15 @@ msgstr ""
 " συμμετέχοντες."
 
 msgid ""
+"Names of the EasyVerein member groups of association members, separated by "
+"commas. If empty, every linked member who has not resigned is an association"
+" member"
+msgstr ""
+"Ονόματα των ομάδων μελών του EasyVerein που ανήκουν στον σύλλογο, "
+"διαχωρισμένα με κόμματα. Εάν το πεδίο είναι κενό, κάθε συνδεδεμένο μέλος που"
+" δεν έχει παραιτηθεί θεωρείται μέλος του συλλόγου"
+
+msgid ""
 "Indicate the minimum number of options a form field must have to hide the "
 "unselected ones behind the 'Show other options' link; if empty, the default "
 "of 5 is used."
@@ -17557,6 +17796,15 @@ msgstr ""
 "Ενεργοποιεί ασφαλές streaming περιεχομένου βίντεο/ήχου μέσω tokens μίας "
 "χρήσης. Κάθε token μπορεί να χρησιμοποιηθεί μόνο μία φορά και καταγράφει "
 "ποιος απέκτησε πρόσβαση στο περιεχόμενο, πότε και από πού"
+
+msgid ""
+"Name, short name or identifier of the EasyVerein calendar of the department."
+" If set, the visible sessions are published there, and updated or removed "
+"when they change"
+msgstr ""
+"Όνομα, σύντομο όνομα ή αναγνωριστικό του ημερολογίου EasyVerein του "
+"τμήματος. Εάν έχει οριστεί, οι ορατές συνεδρίες δημοσιεύονται εκεί και "
+"ενημερώνονται ή διαγράφονται όταν αλλάζουν"
 
 msgid ""
 "Optional - For text questions, minimum number of characters; For multiple "
@@ -17650,6 +17898,15 @@ msgstr ""
 "Οι δόσεις αφορούν μόνο την τιμή του εισιτηρίου: η δωρεά και η τιμή των "
 "επιλεγμένων επιλογών προστίθενται στην πρώτη δόση ή στην επόμενη, αν τις "
 "προσθέσετε αργότερα."
+
+msgid ""
+"If checked, each registration gets an invoice in EasyVerein, and the "
+"payments reconciled there are booked on the registration. Do not activate "
+"payment methods in LarpManager"
+msgstr ""
+"Εάν είναι επιλεγμένο, κάθε εγγραφή λαμβάνει ένα τιμολόγιο στο EasyVerein, "
+"και οι πληρωμές που συμφωνούνται εκεί καταχωρούνται στην εγγραφή. Μην "
+"ενεργοποιείτε τρόπους πληρωμής στο LarpManager"
 
 msgid ""
 "Personal access token of a Mattermost account allowed to add users to teams "
@@ -17762,6 +18019,15 @@ msgstr ""
 "έχουν επιλεγεί στη φόρμα εγγραφής προστίθενται στην πρώτη δόση."
 
 msgid ""
+"Short name of the EasyVerein project: the payments of the registrations, "
+"also the bookings without amount of cancellations, are assigned to it in "
+"EasyVerein, unless they already have one"
+msgstr ""
+"Συντομογραφία του έργου EasyVerein: οι πληρωμές των εγγραφών, και οι "
+"εγγραφές χωρίς ποσό από ακυρώσεις, αντιστοιχίζονται σε αυτό στο EasyVerein, "
+"εφόσον δεν έχουν ήδη κάποιο"
+
+msgid ""
 "The following items will have their quantities reduced based on the "
 "assignments for this event. Items marked in red will be deleted because "
 "their final quantity will be zero or negative."
@@ -17854,6 +18120,16 @@ msgstr ""
 "Ο χαρακτήρας στα αριστερά έχει στις σχέσεις του εκείνον στα δεξιά, αλλά το "
 "αντίστροφο δεν ισχύει. Έλεγξε αν πρέπει να αφαιρέσεις τη σχέση από εκείνον "
 "στα αριστερά ή να την προσθέσεις σε εκείνον στα δεξιά."
+
+msgid ""
+"Client id of the OAuth2 application created in EasyVerein for the login with"
+" EasyVerein. Its redirect URL is the main domain of the installation "
+"followed by /accounts/oidc/easyverein/login/callback/"
+msgstr ""
+"Αναγνωριστικό πελάτη της εφαρμογής OAuth2 που δημιουργήθηκε στο EasyVerein "
+"για τη σύνδεση μέσω του EasyVerein. Η διεύθυνση URL ανακατεύθυνσης είναι ο "
+"κύριος τομέας της εγκατάστασης, ακολουθούμενη από "
+"/accounts/oidc/easyverein/login/callback/"
 
 msgid ""
 "Cookies are text files placed on your computer. We use cookies for the sole "
@@ -17989,6 +18265,19 @@ msgstr ""
 " θα εξεταστεί στην επόμενη συνεδρίαση του Διοικητικού Συμβουλίου. Όταν "
 "εγκριθεί, θα μπορείς να τακτοποιήσεις τις πληρωμές για τα events στα οποία "
 "έχεις εγγραφεί!"
+
+#, python-brace-format
+msgid ""
+"Instructions shown to participants to pay their invoice: {number} is "
+"replaced by the invoice number, {amount} by the amount to pay, {iban}, {bic}"
+" and {account_holder} by the bank account and {epc_qr} by the QR code "
+"(GiroCode) for banking apps"
+msgstr ""
+"Οδηγίες που εμφανίζονται στους συμμετέχοντες για την εξόφληση του τιμολογίου"
+" τους: το {number} αντικαθίσταται από τον αριθμό του τιμολογίου, το {amount}"
+" από το ποσό προς πληρωμή, τα {iban}, {bic} και {account_holder} από τα "
+"στοιχεία του τραπεζικού λογαριασμού και το {epc_qr} από τον κωδικό QR "
+"(GiroCode) για τις τραπεζικές εφαρμογές"
 
 msgid ""
 "In rich text editors, you can reference other characters directly using "
@@ -18132,247 +18421,3 @@ msgstr ""
 "αποτελούν trigger («lines and veils», δεν μπορούμε να υποσχεθούμε ότι δεν θα"
 " τα συναντήσεις στην εκδήλωση, αλλά θα φροντίσουμε να μην αποτελούν μέρος "
 "των κύριων Quest σου). Άφησέ το κενό αν δεν έχεις κάτι να αναφέρεις!"
-
-msgid "API URL"
-msgstr "Διεύθυνση URL API"
-
-msgid "API token"
-msgstr "Διακριτικό API"
-
-msgid "Association member groups"
-msgstr "Ομάδες-μέλη του Συλλόγου"
-
-msgid "Base URL of the EasyVerein API"
-msgstr "Βασική διεύθυνση URL του API του EasyVerein"
-
-msgid "Department groups"
-msgstr "Ομάδες τμημάτων"
-
-msgid "EasyVerein"
-msgstr "EasyVerein"
-
-msgid ""
-"Integration with EasyVerein for members, discounts, invoices and calendar"
-msgstr ""
-"Ενσωμάτωση με το EasyVerein για μέλη, εκπτώσεις, τιμολόγια και ημερολόγιο"
-
-msgid "Managed in EasyVerein"
-msgstr "Διαχείριση μέσω του EasyVerein"
-
-msgid ""
-"Names of the EasyVerein member groups of association members, separated by "
-"commas. If empty, every linked member who has not resigned is an association"
-" member"
-msgstr ""
-"Ονόματα των ομάδων μελών του EasyVerein που ανήκουν στον σύλλογο, "
-"διαχωρισμένα με κόμματα. Εάν το πεδίο είναι κενό, κάθε συνδεδεμένο μέλος που"
-" δεν έχει παραιτηθεί θεωρείται μέλος του συλλόγου"
-
-msgid ""
-"Names of the EasyVerein member groups of this department, separated by "
-"commas"
-msgstr ""
-"Ονόματα των ομάδων-μελών του EasyVerein αυτού του τμήματος, διαχωρισμένα με "
-"κόμματα"
-
-msgid "Now you can configure the connection to EasyVerein"
-msgstr "Τώρα μπορείτε να ρυθμίσετε τη σύνδεση με το EasyVerein"
-
-msgid "Sign in with easyVerein"
-msgstr "Σύνδεση μέσω του easyVerein"
-
-msgid ""
-"Token generated in the EasyVerein API settings. It is stored encrypted, "
-"leave empty to keep the current one. Without a token, the one of the "
-"installation is used, if configured"
-msgstr ""
-"Διακριτικό που δημιουργήθηκε στις ρυθμίσεις του API του EasyVerein. "
-"Αποθηκεύεται κρυπτογραφημένο· αφήστε το πεδίο κενό για να διατηρήσετε το "
-"τρέχον. Εάν δεν υπάρχει διακριτικό, χρησιμοποιείται αυτό της εγκατάστασης, "
-"εφόσον έχει ρυθμιστεί"
-
-msgid "Association member"
-msgstr "Μέλος του συλλόγου"
-
-msgid ""
-"Association member and department member discounts are applied automatically"
-" to the members of the EasyVerein groups set in the organization "
-"configuration"
-msgstr ""
-"Οι εκπτώσεις για τα μέλη του συλλόγου και τα μέλη των τμημάτων εφαρμόζονται "
-"αυτόματα στα μέλη των ομάδων του EasyVerein που έχουν οριστεί στις ρυθμίσεις"
-" του οργανισμού"
-
-msgid "Department member"
-msgstr "Μέλος του Τμήματος"
-
-msgid "0 EUR booking to settle an automatically cancelled invoice"
-msgstr ""
-"Κράτηση ύψους 0 ευρώ για την εξόφληση ενός τιμολογίου που ακυρώθηκε αυτόματα"
-
-msgid "Amount to pay"
-msgstr "Ποσό προς πληρωμή"
-
-msgid "Asset management"
-msgstr "Διαχείριση περιουσιακών στοιχείων"
-
-msgid "Bank account"
-msgstr "Τραπεζικός λογαριασμός"
-
-msgid "Billing account"
-msgstr "Λογαριασμός χρέωσης"
-
-#, python-format
-msgid "Change of the registration to %(event)s, correcting %(invoices)s"
-msgstr "Αλλαγή της εγγραφής σε %(event)s, διόρθωση των %(invoices)s"
-
-msgid "Collective item"
-msgstr "Συλλογικό στοιχείο"
-
-msgid "Commercial business operation"
-msgstr "Εμπορική δραστηριότητα"
-
-msgid "Credit note"
-msgstr "Πιστωτικό σημείωμα"
-
-msgid "Credit note total"
-msgstr "Σύνολο πιστωτικού σημειώματος"
-
-msgid "Download PDF"
-msgstr "Λήψη PDF"
-
-msgid "IBAN, name or id of the EasyVerein bank account shown on the invoices"
-msgstr ""
-"IBAN, όνομα ή αριθμός ταυτότητας του τραπεζικού λογαριασμού της EasyVerein "
-"που αναγράφεται στα τιμολόγια"
-
-msgid ""
-"If checked, each registration gets an invoice in EasyVerein, and the "
-"payments reconciled there are booked on the registration. Do not activate "
-"payment methods in LarpManager"
-msgstr ""
-"Εάν είναι επιλεγμένο, κάθε εγγραφή λαμβάνει ένα τιμολόγιο στο EasyVerein, "
-"και οι πληρωμές που συμφωνούνται εκεί καταχωρούνται στην εγγραφή. Μην "
-"ενεργοποιείτε τρόπους πληρωμής στο LarpManager"
-
-#, python-brace-format
-msgid ""
-"Instructions shown to participants to pay their invoice: {number} is "
-"replaced by the invoice number, {amount} by the amount to pay, {iban}, {bic}"
-" and {account_holder} by the bank account and {epc_qr} by the QR code "
-"(GiroCode) for banking apps"
-msgstr ""
-"Οδηγίες που εμφανίζονται στους συμμετέχοντες για την εξόφληση του τιμολογίου"
-" τους: το {number} αντικαθίσταται από τον αριθμό του τιμολογίου, το {amount}"
-" από το ποσό προς πληρωμή, τα {iban}, {bic} και {account_holder} από τα "
-"στοιχεία του τραπεζικού λογαριασμού και το {epc_qr} από τον κωδικό QR "
-"(GiroCode) για τις τραπεζικές εφαρμογές"
-
-msgid "Invoice"
-msgstr "Τιμολόγιο"
-
-msgid "Invoice number prefix"
-msgstr "Πρόθεμα αριθμού τιμολογίου"
-
-msgid "Invoice total"
-msgstr "Σύνολο τιμολογίου"
-
-msgid "Invoices"
-msgstr "Τιμολόγια"
-
-msgid ""
-"Issuing the invoice takes longer than usual: please reload this page later."
-msgstr ""
-"Η έκδοση του τιμολογίου διαρκεί περισσότερο από το συνηθισμένο: παρακαλώ "
-"ανανεώστε αυτή τη σελίδα αργότερα."
-
-msgid "Non-profit area"
-msgstr "Τομέας μη κερδοσκοπικών οργανισμών"
-
-msgid ""
-"Number of the EasyVerein billing account of the invoice items (e.g. 43010)"
-msgstr ""
-"Αριθμός του λογαριασμού χρέωσης EasyVerein των στοιχείων του τιμολογίου "
-"(π.χ. 43010)"
-
-msgid "Payment instructions"
-msgstr "Οδηγίες πληρωμής"
-
-msgid ""
-"Payments are reconciled by the association and shown here within a day."
-msgstr ""
-"Οι πληρωμές ελέγχονται από τον σύλλογο και εμφανίζονται εδώ εντός μιας "
-"ημέρας."
-
-msgid "Prefix of the invoice numbers, unique for each organization"
-msgstr "Πρόθεμα των αριθμών τιμολογίων, μοναδικά για κάθε οργανισμό"
-
-msgid "Purpose operation"
-msgstr "Σκοπός λειτουργίας"
-
-#, python-format
-msgid "Registration to %(event)s"
-msgstr "Εγγραφή στις %(event)s"
-
-#, python-format
-msgid "Registration to %(event)s changed or cancelled"
-msgstr "Η εγγραφή στις εκδηλώσεις %(event)s έχει τροποποιηθεί ή ακυρωθεί"
-
-msgid "SKR42 tax sphere of the invoice items"
-msgstr "SKR42: φορολογική σφαίρα των στοιχείων του τιμολογίου"
-
-msgid "Show invoices"
-msgstr "Εμφάνιση τιμολογίων"
-
-msgid "Sphere"
-msgstr "Σφαίρα"
-
-msgid "The invoice is not available yet, please try again later"
-msgstr ""
-"Το τιμολόγιο δεν είναι ακόμα διαθέσιμο. Παρακαλώ, δοκιμάστε ξανά αργότερα."
-
-msgid "We will transfer the amount back to you."
-msgstr "Θα σας επιστρέψουμε το ποσό."
-
-msgid ""
-"Your invoice is being issued, this page updates by itself in a few seconds."
-msgstr ""
-"Το τιμολόγιό σας βρίσκεται σε διαδικασία έκδοσης. Αυτή η σελίδα θα ανανεωθεί"
-" αυτόματα σε λίγα δευτερόλεπτα."
-
-msgid ""
-"If checked, the calendar events are visible to people outside the "
-"association"
-msgstr ""
-"Εάν είναι επιλεγμένο, τα συμβάντα του ημερολογίου είναι ορατά σε άτομα εκτός"
-" του συλλόγου"
-
-msgid ""
-"Name, short name or identifier of the EasyVerein calendar of the department."
-" If set, the visible sessions are published there, and updated or removed "
-"when they change"
-msgstr ""
-"Όνομα, σύντομο όνομα ή αναγνωριστικό του ημερολογίου EasyVerein του "
-"τμήματος. Εάν έχει οριστεί, οι ορατές συνεδρίες δημοσιεύονται εκεί και "
-"ενημερώνονται ή διαγράφονται όταν αλλάζουν"
-
-msgid "Public calendar events"
-msgstr "Δημόσιες εκδηλώσεις ημερολογίου"
-
-msgid "Booking project"
-msgstr "Λογιστικό έργο"
-
-msgid ""
-"Short name of the EasyVerein project: the payments of the registrations, also"
-" the bookings without amount of cancellations, are assigned to it in "
-"EasyVerein, unless they already have one"
-msgstr ""
-"Συντομογραφία του έργου EasyVerein: οι πληρωμές των εγγραφών, και οι εγγραφές"
-" χωρίς ποσό από ακυρώσεις, αντιστοιχίζονται σε αυτό στο EasyVerein, εφόσον "
-"δεν έχουν ήδη κάποιο"
-
-msgid "No EasyVerein project has this short name"
-msgstr "Κανένα έργο EasyVerein δεν έχει αυτή τη συντομογραφία"
-
-msgid "Further attachments"
-msgstr "Επιπλέον συνημμένα"

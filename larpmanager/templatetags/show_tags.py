@@ -52,6 +52,7 @@ from larpmanager.utils.io.media import skin_css_storage
 from larpmanager.utils.io.pdf import get_trait_character
 from larpmanager.utils.larpmanager.versions import VERSIONS
 from larpmanager.utils.services.association import get_hint_for_slug
+from larpmanager.utils.services.easyverein_login import EASYVEREIN_PROVIDER, is_easyverein_login_enabled
 from larpmanager.utils.services.experience import add_calls_tooltips
 
 _VERSION_BODY_CLASS_START = min(v["number"] for v in VERSIONS)
@@ -1090,14 +1091,16 @@ def _oidc_provider_ids() -> set[str]:
 
 def _provider_login_path(provider: str) -> str:
     """Return the login path of a social provider (OpenID Connect apps live under their provider id)."""
-    if provider in _oidc_provider_ids():
+    if provider == EASYVEREIN_PROVIDER or provider in _oidc_provider_ids():
         return reverse("openid_connect_login", kwargs={"provider_id": provider})
     return reverse(provider + "_login")
 
 
-@register.simple_tag
-def oidc_provider_enabled(provider_id: str) -> bool:
-    """Return whether an OpenID Connect login provider is configured."""
+@register.simple_tag(takes_context=True)
+def oidc_provider_enabled(context: dict, provider_id: str) -> bool:
+    """Return whether an OpenID Connect login provider is configured (EasyVerein: by the current organization)."""
+    if provider_id == EASYVEREIN_PROVIDER:
+        return is_easyverein_login_enabled((context.get("association") or {}).get("id"))
     return provider_id in _oidc_provider_ids()
 
 

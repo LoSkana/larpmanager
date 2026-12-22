@@ -39,13 +39,18 @@ from django.core.files.base import ContentFile
 from django.utils import timezone
 
 from larpmanager.cache.config import get_association_config, get_member_config, save_single_config
-from larpmanager.models.association import Association
 from larpmanager.models.member import Member, MemberConfig
-from larpmanager.utils.services.easyverein import EasyvereinClient, EasyvereinError, is_easyverein_active
+from larpmanager.utils.services.easyverein import (
+    EasyvereinClient,
+    EasyvereinError,
+    get_easyverein_orgs,
+    get_org_client,
+    is_easyverein_active,
+)
+from larpmanager.utils.services.easyverein_login import get_claim_org
 
 logger = logging.getLogger(__name__)
 
-EASYVEREIN_PROVIDER = "easyverein"
 EASYVEREIN_PICTURE_HOST = "easyverein.com"
 EASYVEREIN_PICTURE_MAX_SIZE = 5 * 1024 * 1024
 EASYVEREIN_PICTURE_TIMEOUT = 10
@@ -380,6 +385,7 @@ def profile_from_claims(claims: dict) -> dict:
     return {
         # sub is the EasyVerein member id, myself.id the id of its contact details
         "member_id": str(claims.get("sub") or ""),
+        "org": get_claim_org(claims),
         "contact_id": str(myself.get("id") or ""),
         "name": myself.get("first_name") or claims.get("given_name") or "",
         "surname": myself.get("family_name") or claims.get("family_name") or "",
@@ -439,14 +445,27 @@ def apply_easyverein_profile(member: Member, profile: dict) -> None:
 
     if profile.get("member_id"):
         save_single_config(member, "easyverein_member_id", profile["member_id"])
-    if profile.get("contact_id"):
-        save_single_config(member, "easyverein_contact_id", profile["contact_id"])
+    if profile.get("org"):
+        save_single_config(member, "easyverein_org", profile["org"])
+    if profile.get("contact_id") and profile.get("org"):
+        save_single_config(member, contact_config_name(profile["org"]), profile["contact_id"])
+    if "group_assignments" not in profile:
+        # Groups and membership come only from the EasyVerein API: without it they are kept as they are
+        return
     # Groups and membership are stored with their dates and checked against the current day when used,
     # so that assignments starting or ending later take effect without a new sync
     save_single_config(member, "easyverein_groups", json.dumps(profile.get("group_assignments", [])))
     save_single_config(member, "easyverein_join_date", profile.get("join_date") or "")
     save_single_config(member, "easyverein_resignation_date", profile.get("resignation_date") or "")
     save_single_config(member, "easyverein_resigned", str(bool(profile.get("resigned"))))
+
+
+def contact_config_name(org: str, suffix: str = "id") -> str:
+    """Return the member config name of the EasyVerein contact of a member in an organization.
+
+    Contacts belong to one EasyVerein organization: their ids are kept by organization.
+    """
+    return f"easyverein_contact_{suffix}_{org}"
 
 
 def _phone_taken(member: Member, phone: str) -> bool:
@@ -475,9 +494,13 @@ def get_easyverein_groups(member_id: int) -> list[str]:
 def is_easyverein_active_member(member_id: int) -> bool:
     """Return whether a linked member is a member of the club today.
 
-    The join date must be reached and the resignation date (if any) still ahead.
+    The membership must be confirmed by the API, the join date reached and the resignation
+    date (if any) still ahead.
     """
     if not is_easyverein_linked(member_id) or get_member_config(member_id, "easyverein_resigned"):
+        return False
+    # Groups and membership are written only from the API: a member it never confirmed is no member
+    if not get_member_config(member_id, "easyverein_groups"):
         return False
     return _is_current_period(
         get_member_config(member_id, "easyverein_join_date"),
@@ -549,17 +572,30 @@ def download_easyverein_picture(member: Member, url: str, client: EasyvereinClie
     save_single_config(member, "easyverein_picture", url)
 
 
-def sync_member_from_login(member: Member, extra_data: dict) -> None:
-    """Synchronize a member with the claims received at an EasyVerein login."""
+def _login_client(association_id: int | None, org: str) -> EasyvereinClient | None:
+    """Return the client to read a member who logged in: of the login organization if its token reaches them."""
+    if association_id and is_easyverein_active(association_id) and org in get_easyverein_orgs(association_id):
+        try:
+            return EasyvereinClient(association_id)
+        except EasyvereinError as err:
+            logger.warning("EasyVerein client of association %s not usable: %s", association_id, err)
+    return get_org_client(org)
+
+
+def sync_member_from_login(member: Member, extra_data: dict, association_id: int | None = None) -> None:
+    """Synchronize a member with the claims received at an EasyVerein login.
+
+    Groups and membership dates are taken from the API only, never from the claims alone.
+    """
     claims = get_easyverein_claims(extra_data)
     profile = profile_from_claims(claims)
     if not profile["member_id"]:
         logger.warning("EasyVerein login of member %s without member id claim", member.id)
         return
-    client = get_sync_client()
-    # The login claims list the group names without start and end dates: take groups and
-    # membership dates from the API when available
+    client = _login_client(association_id, profile["org"])
     api_data = fetch_easyverein_member(client, profile["member_id"])
+    for field in EASYVEREIN_DATED_FIELDS:
+        profile.pop(field, None)
     if api_data:
         api_profile = profile_from_api(api_data)
         for field in EASYVEREIN_DATED_FIELDS:
@@ -585,22 +621,12 @@ def fetch_easyverein_member(client: EasyvereinClient | None, easyverein_id: str)
     return data if isinstance(data, dict) else None
 
 
-def get_sync_client() -> EasyvereinClient | None:
-    """Return a client of any organization with the integration active (they share the same account)."""
-    for association_id in Association.objects.order_by("id").values_list("id", flat=True):
-        if not is_easyverein_active(association_id):
-            continue
-        try:
-            return EasyvereinClient(association_id)
-        except EasyvereinError as err:
-            logger.warning("EasyVerein client of association %s not usable: %s", association_id, err)
-    return None
-
-
 def sync_easyverein_members() -> int:
     """Refresh data and status of all the linked members from the EasyVerein API.
 
-    Members no longer returned by EasyVerein are marked as resigned.
+    Each member is read with a token of their EasyVerein organization; members no longer
+    returned by it are marked as resigned. Members without organization, or of organizations
+    no token reaches, are skipped.
 
     Returns:
         Number of members updated.
@@ -611,18 +637,34 @@ def sync_easyverein_members() -> int:
     )
     if not links:
         return 0
-    client = get_sync_client()
-    if not client:
-        return 0
+    orgs = dict(
+        MemberConfig.objects.filter(name="easyverein_org", member_id__in=links.values()).values_list(
+            "member_id", "value"
+        )
+    )
+    by_org: dict[str, list[str]] = {}
+    for easyverein_id, member_id in links.items():
+        by_org.setdefault(orgs.get(member_id, ""), []).append(easyverein_id)
 
     updated = 0
-    easyverein_ids = sorted(links)
+    for org, easyverein_ids in by_org.items():
+        client = get_org_client(org)
+        if not client:
+            logger.warning("No EasyVerein token reaches organization %r: %s members skipped", org, len(easyverein_ids))
+            continue
+        updated += _sync_org_members(client, org, sorted(easyverein_ids), links)
+    return updated
+
+
+def _sync_org_members(client: EasyvereinClient, org: str, easyverein_ids: list[str], links: dict[str, int]) -> int:
+    """Refresh the linked members of one EasyVerein organization; return how many were updated."""
+    updated = 0
     for start in range(0, len(easyverein_ids), EASYVEREIN_SYNC_CHUNK):
         chunk = easyverein_ids[start : start + EASYVEREIN_SYNC_CHUNK]
         try:
             results = client.get_all("member", {"id__in": ",".join(chunk), "query": EASYVEREIN_MEMBER_QUERY})
         except EasyvereinError as err:
-            logger.warning("EasyVerein member sync failed: %s", err)
+            logger.warning("EasyVerein member sync of organization %s failed: %s", org, err)
             return updated
 
         found = set()
@@ -632,6 +674,7 @@ def sync_easyverein_members() -> int:
             if not member_id:
                 continue
             found.add(profile["member_id"])
+            profile["org"] = org
             member = Member.objects.get(pk=member_id)
             apply_easyverein_profile(member, profile)
             download_easyverein_picture(member, profile.get("picture", ""), client)

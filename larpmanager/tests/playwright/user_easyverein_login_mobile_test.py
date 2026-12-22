@@ -26,9 +26,13 @@ Verifies that the button stays visible on mobile browsers other than Chrome (onl
 from typing import Any
 
 import pytest
-from django.conf import settings
-from django.test import override_settings
 from playwright.sync_api import expect
+
+from larpmanager.cache.config import save_single_config
+from larpmanager.cache.feature import reset_association_features
+from larpmanager.models.association import Association
+from larpmanager.models.base import Feature
+from larpmanager.utils.services.easyverein import encrypt_easyverein_token
 
 pytestmark = pytest.mark.e2e
 
@@ -37,24 +41,22 @@ IPHONE_SAFARI = (
     "(KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
 )
 
-EASYVEREIN_APP = {
-    "provider_id": "easyverein",
-    "name": "EasyVerein",
-    "client_id": "client",
-    "secret": "secret",
-    "settings": {"server_url": "https://easyverein.com/oauth2/.well-known/openid-configuration"},
-}
-
 
 def test_user_easyverein_login_mobile(pw_page: Any) -> None:
     page, live_server, _ = pw_page
 
-    providers = {**getattr(settings, "SOCIALACCOUNT_PROVIDERS", {}), "openid_connect": {"APPS": [EASYVEREIN_APP]}}
+    # The organization sets the client of its own EasyVerein login application
+    association = Association.objects.get()
+    feature, _created = Feature.objects.get_or_create(slug="easyverein", defaults={"overall": True})
+    association.features.add(feature)
+    reset_association_features(association.id)
+    save_single_config(association, "easyverein_oidc_client_id", "client")
+    save_single_config(association, "easyverein_oidc_secret", encrypt_easyverein_token(association.id, "secret"))
+
     context = page.context.browser.new_context(user_agent=IPHONE_SAFARI)
     mobile_page = context.new_page()
     try:
-        with override_settings(SOCIALACCOUNT_PROVIDERS=providers):
-            mobile_page.goto(f"{live_server}/login/")
-            expect(mobile_page.locator("#easyverein_login")).to_be_visible()
+        mobile_page.goto(f"{live_server}/login/")
+        expect(mobile_page.locator("#easyverein_login")).to_be_visible()
     finally:
         context.close()

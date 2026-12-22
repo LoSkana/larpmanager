@@ -128,6 +128,23 @@ class Command(BaseCommand):
         except Exception as e:  # noqa: BLE001 - Top-level handler must catch all errors to notify admins
             notify_admins("Automate", "", e)
 
+    @staticmethod
+    def run_easyverein_steps() -> None:
+        """Run the daily EasyVerein synchronizations, isolated so that a failing one does not stop the others."""
+        steps = (
+            sync_easyverein_members,
+            sync_easyverein_payments,
+            sync_missing_invoices,
+            send_all_waiting_mails,
+            sync_missing_calendar_events,
+        )
+        for step in steps:
+            try:
+                step()
+            except Exception as err:
+                logger.exception("EasyVerein step %s failed", step.__name__)
+                notify_admins("Automate EasyVerein", step.__name__, err)
+
     def go(self) -> None:
         """Execute all automated processes.
 
@@ -176,20 +193,9 @@ class Command(BaseCommand):
         self.check_old_payments()
         self.check_gateway_payments()
 
-        # Refresh data and membership status of members linked to EasyVerein
-        sync_easyverein_members()
-
-        # Book the payments reconciled in EasyVerein on the registration invoices
-        sync_easyverein_payments()
-
-        # Issue the EasyVerein invoices that failed before (e.g. while the API was unreachable)
-        sync_missing_invoices()
-
-        # Send the mails to participants still waiting for their EasyVerein invoice
-        send_all_waiting_mails()
-
-        # Publish the sessions whose EasyVerein calendar event failed before
-        sync_missing_calendar_events()
+        # EasyVerein: refresh the linked members, book the reconciled payments, issue the invoices and send the
+        # mails that failed before, publish the missing sessions; each step runs even if another one fails
+        self.run_easyverein_steps()
 
         # Send daily organizer summaries for events with digest mode enabled
         self.send_organizer_summaries()

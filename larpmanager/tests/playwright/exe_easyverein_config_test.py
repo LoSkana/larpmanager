@@ -32,7 +32,7 @@ from playwright.sync_api import expect
 from larpmanager.cache.config import get_association_config
 from larpmanager.models.association import Association
 from larpmanager.tests.utils import go_to, login_orga, submit_confirm
-from larpmanager.utils.services.easyverein import EASYVEREIN_TOKEN_CONFIG, get_easyverein_token
+from larpmanager.utils.services.easyverein import EASYVEREIN_TOKEN_CONFIG, get_association_token
 
 pytestmark = pytest.mark.e2e
 
@@ -55,21 +55,19 @@ def test_exe_easyverein_config(pw_page: Any) -> None:
     go_to(page, live_server, "/manage/features/easyverein/on")
 
     open_easyverein_section(page, live_server)
-    expect(page.locator("#id_easyverein_api_url")).to_be_visible()
+    expect(page.locator("#id_easyverein_api_version")).to_be_visible()
     page.locator("#id_easyverein_api_token").fill("secret-token")
     submit_confirm(page)
 
-    # An empty API URL falls back to the default one
+    # An empty API version falls back to the default one
     association = Association.objects.get()
-    assert get_association_config(association.id, "easyverein_api_url", bypass_cache=True) == (
-        "https://easyverein.com/api/v2.0"
-    )
+    assert get_association_config(association.id, "easyverein_api_version", bypass_cache=True) == "v2.0"
     stored = get_association_config(association.id, EASYVEREIN_TOKEN_CONFIG, bypass_cache=True)
     assert "secret-token" not in stored
-    assert get_easyverein_token(association.id) == "secret-token"
+    assert get_association_token(association.id) == "secret-token"
 
     # The token is never rendered back, and saving with the field empty keeps it
     open_easyverein_section(page, live_server)
     expect(page.locator("#id_easyverein_api_token")).to_have_value("")
     submit_confirm(page)
-    assert get_easyverein_token(association.id) == "secret-token"
+    assert get_association_token(association.id) == "secret-token"

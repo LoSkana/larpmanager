@@ -25,8 +25,8 @@ option, discount and surcharge. When the registration changes, the invoice is
 cancelled and a new one is issued. EasyVerein is the only source of payments:
 the amounts it reconciles on the invoices are booked as registration payments.
 
-The invoices of a registration are tracked as a JSON member config
-``easyverein_invoice_<registration uuid>``.
+The invoices of a registration are tracked in its EasyvereinRegistration, locked
+while they are changed so that concurrent syncs never book a payment twice.
 """
 
 from __future__ import annotations
@@ -36,20 +36,23 @@ import hashlib
 import json
 import logging
 import re
+from contextlib import contextmanager
+from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation
 from io import BytesIO
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from urllib.parse import urlparse
 
 import qrcode
 import requests
 from django.core.cache import cache
-from django.db import transaction
+from django.db import models, transaction
 from django.utils import timezone, translation
 from django.utils.html import escape, format_html, linebreaks
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext as _
 
+from larpmanager.accounting.base import get_registration_quantities
 from larpmanager.cache.basic import get_run_basic_cache
 from larpmanager.cache.config import (
     get_association_config,
@@ -57,25 +60,35 @@ from larpmanager.cache.config import (
     get_member_config,
     reset_element_configs,
     save_single_config,
+    save_single_config_by_id,
 )
 from larpmanager.models.accounting import AccountingItemDiscount, AccountingItemPayment, PaymentChoices
-from larpmanager.models.association import AssociationConfig
+from larpmanager.models.association import Association, AssociationConfig
 from larpmanager.models.form import BaseQuestionType, RegistrationChoice
-from larpmanager.models.member import Member, MemberConfig, Membership
+from larpmanager.models.member import Member, Membership
+from larpmanager.models.miscellanea import EasyvereinRegistration
 from larpmanager.models.registration import Registration
 from larpmanager.templatetags.show_tags import _sanitize_html
 from larpmanager.utils.larpmanager.tasks import background_auto
 from larpmanager.utils.services.easyverein import EasyvereinClient, EasyvereinError, is_easyverein_active
 from larpmanager.utils.services.easyverein_member import (
+    contact_config_name,
     country_name,
     is_easyverein_association_member,
     is_easyverein_department_member,
 )
 
+if TYPE_CHECKING:
+    from collections.abc import Iterator
+
 logger = logging.getLogger(__name__)
 
-INVOICE_CONFIG_PREFIX = "easyverein_invoice_"
 SEQUENCE_CONFIG_PREFIX = "easyverein_invoice_sequence_"
+INVOICES_SINCE_CONFIG = "easyverein_invoices_since"
+# Registrations of runs ended since this many days, with nothing left to pay, are not synchronized anymore
+CLOSE_AFTER_DAYS = 30
+# Payments reconciled in EasyVerein are fetched at most this often when the payment page is opened
+PAGE_REFRESH_SECONDS = 2 * 60
 KIND_REVENUE = "revenue"
 KIND_EXPENSE = "expense"
 BILLING_ACCOUNT_CACHE_SECONDS = 24 * 60 * 60
@@ -124,28 +137,44 @@ def next_invoice_number(association_id: int, prefix: str) -> str:
     return f"{prefix}{year}-{sequence}"
 
 
-def _config_name(registration: Registration) -> str:
-    """Return the member config name tracking the invoices of a registration."""
-    return f"{INVOICE_CONFIG_PREFIX}{registration.uuid}"
-
-
-def get_invoice_state(registration: Registration) -> dict:
-    """Return the tracked EasyVerein invoices of a registration."""
-    raw = get_member_config(registration.member_id, _config_name(registration))
-    try:
-        state = json.loads(raw) if raw else {}
-    except (TypeError, ValueError):
-        state = {}
+def _normalize_state(raw: Any, registration: Registration) -> dict:
+    """Return a tracked state with its default keys."""
+    state = dict(raw) if isinstance(raw, dict) else {}
     state.setdefault("invoices", [])
     state.setdefault("member_id", registration.member_id)
     state.setdefault("booked", 0.0)
     return state
 
 
-def _save_invoice_state(registration: Registration, state: dict) -> None:
-    """Store the tracked EasyVerein invoices of a registration."""
-    member = Member.objects.get(pk=registration.member_id)
-    save_single_config(member, _config_name(registration), json.dumps(state))
+def get_invoice_state(registration: Registration) -> dict:
+    """Return the tracked EasyVerein documents of a registration, to read: changes go through locked_invoice_state."""
+    raw = EasyvereinRegistration.objects.filter(registration_id=registration.id).values_list("state", flat=True).first()
+    return _normalize_state(raw, registration)
+
+
+@contextmanager
+def locked_invoice_state(registration: Registration, *, skip_locked: bool = False) -> Iterator[dict | None]:
+    """Yield the tracked state of a registration, locked against concurrent changes, and save it on exit.
+
+    The state is read inside the lock, so it is never older than the last change; payments
+    booked meanwhile are saved in the same transaction. With skip_locked, None is yielded
+    when another sync holds the lock. An exception discards the changes to the state.
+    """
+    with transaction.atomic():
+        EasyvereinRegistration.objects.get_or_create(registration_id=registration.id)
+        record = (
+            EasyvereinRegistration.objects.select_for_update(skip_locked=skip_locked)
+            .filter(registration_id=registration.id)
+            .first()
+        )
+        if record is None:
+            yield None
+            return
+        state = _normalize_state(record.state, registration)
+        yield state
+        record.state = state
+        record.closed = bool(state.get("closed"))
+        record.save(update_fields=["state", "closed", "updated"])
 
 
 def _active_documents(state: dict) -> list[dict]:
@@ -224,6 +253,17 @@ def _build_invoice_items(registration: Registration, association_id: int) -> lis
             "unitPrice": float(choice.option.price),
         }
         for choice in choices.order_by("question__order", "option__order")
+    )
+
+    items.extend(
+        {
+            "key": f"quantity:{question.uuid}",
+            "taxRate": options_tax,
+            "title": question.name[:300],
+            "quantity": quantity,
+            "unitPrice": float(unit_price),
+        }
+        for question, unit_price, quantity in get_registration_quantities(registration)
     )
 
     if not registration.redeem_code:
@@ -418,7 +458,8 @@ def get_easyverein_contact_id(client: EasyvereinClient, member: Member) -> int:
     Linked members use the contact of their EasyVerein membership; guests are
     matched by email, or created from their profile.
     """
-    stored = get_member_config(member.id, "easyverein_contact_id")
+    org = client.org
+    stored = _contact_config(member, org, "id")
     if stored:
         return int(stored)
 
@@ -438,11 +479,16 @@ def get_easyverein_contact_id(client: EasyvereinClient, member: Member) -> int:
         payload = _contact_payload(member)
         contact_id = client.post("contact-details", payload)["id"]
         # Contacts created here belong to guests: they are kept updated from the profile
-        save_single_config(member, "easyverein_contact_owned", "True")
-        save_single_config(member, "easyverein_contact_hash", _payload_hash(payload))
+        save_single_config(member, contact_config_name(org, "owned"), "True")
+        save_single_config(member, contact_config_name(org, "hash"), _payload_hash(payload))
 
-    save_single_config(member, "easyverein_contact_id", str(contact_id))
+    save_single_config(member, contact_config_name(org, "id"), str(contact_id))
     return int(contact_id)
+
+
+def _contact_config(member: Member, org: str, suffix: str) -> str:
+    """Return a config of the EasyVerein contact of a member in an organization."""
+    return get_member_config(member.id, contact_config_name(org, suffix))
 
 
 def waits_for_profile(member_id: int, association_id: int) -> bool:
@@ -490,17 +536,18 @@ def update_guest_contact(client: EasyvereinClient, member: Member) -> bool:
         Whether the contact was updated.
 
     """
-    contact_id = get_member_config(member.id, "easyverein_contact_id")
-    if not contact_id or not get_member_config(member.id, "easyverein_contact_owned"):
+    org = client.org
+    contact_id = _contact_config(member, org, "id")
+    if not contact_id or not _contact_config(member, org, "owned"):
         return False
     if get_member_config(member.id, "easyverein_member_id"):
         return False
     payload = _contact_payload(member)
     payload_hash = _payload_hash(payload)
-    if get_member_config(member.id, "easyverein_contact_hash") == payload_hash:
+    if _contact_config(member, org, "hash") == payload_hash:
         return False
     client.patch(f"contact-details/{contact_id}", payload)
-    save_single_config(member, "easyverein_contact_hash", payload_hash)
+    save_single_config(member, contact_config_name(org, "hash"), payload_hash)
     return True
 
 
@@ -552,10 +599,12 @@ def _cancel_invoice(client: EasyvereinClient, invoice: dict, contact_id: int, re
         return
 
     today = timezone.localdate().isoformat()
-    draft = client.post(
+    cancel_number = f"{invoice['number']}-S"
+    # A draft created before, whose reply was lost, is finalized instead of created again
+    draft = _find_invoice(client, cancel_number) or client.post(
         "invoice",
         {
-            "invNumber": f"{invoice['number']}-S",
+            "invNumber": cancel_number,
             "relatedAddress": contact_id,
             "cancellationDescription": _("Registration to %(event)s changed or cancelled")
             % {"event": registration.run},
@@ -568,8 +617,9 @@ def _cancel_invoice(client: EasyvereinClient, invoice: dict, contact_id: int, re
             "dateItHappend": today,
         },
     )
-    for item in _strip_keys(invoice.get("items", [])):
-        client.post("invoice-item", {**item, "relatedInvoice": draft["id"]})
+    if not draft.get("invoiceItems"):
+        for item in _strip_keys(invoice.get("items", [])):
+            client.post("invoice-item", {**item, "relatedInvoice": draft["id"]})
     client.patch(
         f"invoice/{draft['id']}", {"isDraft": False, "canceledInvoice": invoice["id"], "totalPrice": invoice["total"]}
     )
@@ -582,6 +632,16 @@ def _cancel_invoice(client: EasyvereinClient, invoice: dict, contact_id: int, re
         found[0].get("receiver") or str(registration.member),
         _reference_id(found[0].get("bankAccount")),
     )
+
+
+def _find_invoice(client: EasyvereinClient, number: str) -> dict | None:
+    """Return the EasyVerein invoice with the given number, None if there is none.
+
+    EasyVerein refuses a second invoice with the same number: an invoice created by a request
+    whose reply was lost is taken over instead of being created again.
+    """
+    found = client.get_all("invoice", {"invNumber__in": number, "query": "{id,invNumber,invoiceItems}"})
+    return next((invoice for invoice in found if invoice.get("invNumber") == number), None)
 
 
 def _exclude_from_booking(
@@ -643,6 +703,7 @@ def _sync_registration_invoice(registration_id: int) -> None:
     cannot change anymore: the difference is issued as a correction, a revenue
     invoice if positive or an expense invoice if negative, linked to the payments of
     the registration so that EasyVerein computes the open amount on all of them.
+    The first invoice is issued only to registrations allowed by may_issue_first_invoice.
     """
     registration = (
         Registration.all_objects.select_related("ticket", "run", "run__event").filter(pk=registration_id).first()
@@ -652,36 +713,70 @@ def _sync_registration_invoice(registration_id: int) -> None:
     association_id = get_run_basic_cache(registration.run_id)["association_id"]
     if not is_easyverein_invoicing(association_id):
         return
-
-    state = get_invoice_state(registration)
     items = _expected_items(registration, association_id)
-    reconciled = False
+    if not get_invoice_state(registration)["invoices"] and not may_issue_first_invoice(registration, items):
+        return
+
+    with locked_invoice_state(registration) as state:
+        _sync_locked_invoice(registration, association_id, state, items)
+
+
+def _sync_locked_invoice(registration: Registration, association_id: int, state: dict, items: list[dict]) -> None:
+    """Bring the documents of the locked state of a registration in line with its fee."""
     if state["invoices"]:
         # Follow first what was deleted or undone in EasyVerein
         try:
-            reconciled = _reconcile_documents(EasyvereinClient(association_id), state)
+            _reconcile_documents(EasyvereinClient(association_id), state)
         except EasyvereinError:
-            logger.exception("EasyVerein invoice sync failed for registration %s", registration_id)
+            logger.exception("EasyVerein invoice sync failed for registration %s", registration.id)
             return
     differences = _differences(_amounts_by_key(items), _issued_amounts(state))
     member_changed = state["member_id"] != registration.member_id
     if not differences and not member_changed:
-        if reconciled:
-            _save_invoice_state(registration, state)
         return
-    if not _active_documents(state) and (
-        _items_total(items) <= 0 or waits_for_profile(registration.member_id, association_id)
-    ):
+    # A changed registration is synchronized again, also after its run ended
+    state["closed"] = False
+    if not _active_documents(state) and not may_issue_first_invoice(registration, items):
         return
 
     try:
         _apply_changes(EasyvereinClient(association_id), state, registration, items, differences)
         state["member_id"] = registration.member_id
     except EasyvereinError:
-        logger.exception("EasyVerein invoice sync failed for registration %s", registration_id)
+        logger.exception("EasyVerein invoice sync failed for registration %s", registration.id)
     finally:
         state["association_id"] = association_id
-        _save_invoice_state(registration, state)
+
+
+def get_invoices_since(association_id: int) -> date:
+    """Return the day since which registrations get EasyVerein invoices: the day invoicing was first used.
+
+    Older registrations (e.g. paid before invoicing was turned on) never get a first invoice.
+    """
+    value = str(get_association_config(association_id, INVOICES_SINCE_CONFIG) or "")
+    try:
+        return date.fromisoformat(value)
+    except ValueError:
+        today = timezone.localdate()
+        save_single_config_by_id(Association, association_id, INVOICES_SINCE_CONFIG, today.isoformat())
+        return today
+
+
+def may_issue_first_invoice(registration: Registration, items: list[dict]) -> bool:
+    """Return whether a registration without documents gets its first invoice.
+
+    It needs an amount to pay, a guest the filled in profile, the registration must date from
+    invoicing on and its run must not have ended.
+    """
+    if not items or _items_total(items) <= 0:
+        return False
+    association_id = get_run_basic_cache(registration.run_id)["association_id"]
+    if waits_for_profile(registration.member_id, association_id):
+        return False
+    if timezone.localdate(registration.created) < get_invoices_since(association_id):
+        return False
+    end = registration.run.end or registration.run.start
+    return not end or end >= timezone.localdate()
 
 
 def _apply_changes(
@@ -723,12 +818,15 @@ def _issue_document(
     )
     prefix = get_association_config(association_id, "easyverein_invoice_prefix")
     # Reserve the number first, so a failed request retries with it and leaves no gap
-    number = state.get("pending_number") or next_invoice_number(association_id, prefix)
-    state["pending_number"] = number
-    created = client.post(
-        "invoice/create-invoice",
-        _invoice_payload(registration, contact_id, number, sent_items, bank_account_id, kind, corrected),
-    )
+    number = state.get("pending_number")
+    created = _find_invoice(client, number) if number else None
+    if not created:
+        number = number or next_invoice_number(association_id, prefix)
+        state["pending_number"] = number
+        created = client.post(
+            "invoice/create-invoice",
+            _invoice_payload(registration, contact_id, number, sent_items, bank_account_id, kind, corrected),
+        )
     document = {
         "id": created["id"],
         "number": created.get("invNumber") or number,
@@ -897,16 +995,14 @@ def _book_payments(registration: Registration, state: dict, booked: Decimal) -> 
 
 
 def sync_easyverein_payments() -> int:
-    """Book the payments reconciled in EasyVerein on all the tracked registration invoices.
+    """Book the payments reconciled in EasyVerein on the tracked registration invoices not closed yet.
 
     Returns:
         Number of registrations with new payments.
 
     """
-    configs = MemberConfig.objects.filter(name__startswith=INVOICE_CONFIG_PREFIX).values_list("name", flat=True)
-    registrations = Registration.objects.filter(
-        uuid__in=[name.removeprefix(INVOICE_CONFIG_PREFIX) for name in configs]
-    ).select_related("run")
+    records = EasyvereinRegistration.objects.filter(closed=False).values_list("registration_id", flat=True)
+    registrations = Registration.objects.filter(pk__in=list(records)).select_related("run")
 
     by_association: dict[int, list[Registration]] = {}
     for registration in registrations:
@@ -928,30 +1024,46 @@ def sync_easyverein_payments() -> int:
     return updated
 
 
-def _sync_registration_payments(client: EasyvereinClient, registration: Registration, association_id: int) -> bool:
-    """Book the payments reconciled in EasyVerein on the invoices of a registration; return whether any was booked."""
-    state = get_invoice_state(registration)
-    if not state["invoices"]:
+def _sync_registration_payments(
+    client: EasyvereinClient, registration: Registration, association_id: int, *, skip_locked: bool = False
+) -> bool:
+    """Book the payments reconciled in EasyVerein on the invoices of a registration; return whether any was booked.
+
+    With skip_locked, nothing is done while another sync of the registration is running.
+    """
+    if not get_invoice_state(registration)["invoices"]:
         return False
-    state.setdefault("association_id", association_id)
-    try:
-        reconciled = _reconcile_documents(client, state)
-        bookings = _related_bookings(client, state)
-    except EasyvereinError:
-        logger.exception("EasyVerein payment sync failed for registration %s", registration.id)
-        return False
-    booked, _booking_ids = _paid_bookings(state, bookings)
-    try:
-        _assign_booking_project(client, registration, bookings)
-    except EasyvereinError:
-        # The payments are booked anyway: the project is assigned on the next sync
-        logger.exception("EasyVerein booking project not assigned for registration %s", registration.id)
-    changed = _book_payments(registration, state, booked)
-    _save_invoice_state(registration, state)
+    with locked_invoice_state(registration, skip_locked=skip_locked) as state:
+        if state is None or not state["invoices"]:
+            return False
+        state.setdefault("association_id", association_id)
+        try:
+            reconciled = _reconcile_documents(client, state)
+            bookings = _related_bookings(client, state)
+        except EasyvereinError:
+            logger.exception("EasyVerein payment sync failed for registration %s", registration.id)
+            return False
+        booked, _booking_ids = _paid_bookings(state, bookings)
+        try:
+            _assign_booking_project(client, registration, bookings)
+        except EasyvereinError:
+            # The payments are booked anyway: the project is assigned on the next sync
+            logger.exception("EasyVerein booking project not assigned for registration %s", registration.id)
+        changed = _book_payments(registration, state, booked)
+        state["closed"] = not reconciled and _is_settled(registration)
     if reconciled:
         # Documents were deleted or their cancellation undone in EasyVerein: bring them in line again
         sync_registration_invoice(registration.id)
     return changed
+
+
+def _is_settled(registration: Registration) -> bool:
+    """Return whether nothing changes anymore on a registration: its run ended a while ago and nothing is open."""
+    end = registration.run.end or registration.run.start
+    if not end or end + timedelta(days=CLOSE_AFTER_DAYS) >= timezone.localdate():
+        return False
+    fresh = Registration.all_objects.filter(pk=registration.pk).values_list("tot_iscr", "tot_payed").first()
+    return bool(fresh) and _decimal(fresh[1]) >= _decimal(fresh[0])
 
 
 def _reconcile_documents(client: EasyvereinClient, state: dict) -> bool:
@@ -983,35 +1095,54 @@ def _reconcile_documents(client: EasyvereinClient, state: dict) -> bool:
 
 
 def refresh_registration_payments(registration: Registration) -> bool:
-    """Book right away the payments reconciled in EasyVerein on a registration (e.g. on its payment page)."""
+    """Book right away the payments reconciled in EasyVerein on a registration (e.g. on its payment page).
+
+    Runs at most every PAGE_REFRESH_SECONDS for a registration, with a short timeout and
+    without waiting for rate limits or for another sync of the registration.
+    """
     association_id = get_run_basic_cache(registration.run_id)["association_id"]
     if not is_easyverein_invoicing(association_id):
         return False
+    if not cache.add(f"easyverein_payments_refresh_{registration.id}", 1, PAGE_REFRESH_SECONDS):
+        return False
     try:
-        client = EasyvereinClient(association_id)
+        client = EasyvereinClient(association_id, interactive=True)
     except EasyvereinError:
         return False
-    return _sync_registration_payments(client, registration, association_id)
+    return _sync_registration_payments(client, registration, association_id, skip_locked=True)
+
+
+def _missing_invoice_registrations(registrations: Any) -> Any:
+    """Restrict registrations to the active ones with something left to pay, of runs not ended."""
+    today = timezone.localdate()
+    return (
+        registrations.filter(cancellation_date__isnull=True, tot_iscr__gt=0, tot_payed__lt=models.F("tot_iscr"))
+        .filter(models.Q(run__end__gte=today) | models.Q(run__end__isnull=True, run__start__gte=today))
+        .select_related("run")
+    )
+
+
+def _schedule_missing_invoice(registration: Registration, association_id: int) -> bool:
+    """Schedule the first invoice of a registration that has none and may get it; return whether scheduled."""
+    if not is_easyverein_invoicing(association_id) or get_current_invoice(registration) is not None:
+        return False
+    if not may_issue_first_invoice(registration, _expected_items(registration, association_id)):
+        return False
+    sync_registration_invoice(registration.id)
+    return True
 
 
 def sync_member_missing_invoices(member_id: int) -> int:
-    """Issue the EasyVerein invoices missing on the active paid registrations of a member."""
+    """Issue the EasyVerein invoices missing on the registrations of a member that may get one."""
     scheduled = 0
-    registrations = Registration.objects.filter(member_id=member_id, cancellation_date__isnull=True, tot_iscr__gt=0)
-    for registration in registrations.select_related("run"):
+    for registration in _missing_invoice_registrations(Registration.objects.filter(member_id=member_id)):
         association_id = get_run_basic_cache(registration.run_id)["association_id"]
-        if (
-            is_easyverein_invoicing(association_id)
-            and get_current_invoice(registration) is None
-            and not waits_for_profile(member_id, association_id)
-        ):
-            sync_registration_invoice(registration.id)
-            scheduled += 1
+        scheduled += _schedule_missing_invoice(registration, association_id)
     return scheduled
 
 
 def sync_missing_invoices() -> int:
-    """Issue the EasyVerein invoices missing on active paid registrations (e.g. after an API failure).
+    """Issue the EasyVerein invoices missing on registrations that may get one (e.g. after an API failure).
 
     Returns:
         Number of registrations scheduled.
@@ -1019,22 +1150,19 @@ def sync_missing_invoices() -> int:
     """
     scheduled = 0
     association_ids = (
-        Registration.objects.filter(cancellation_date__isnull=True, tot_iscr__gt=0)
+        _missing_invoice_registrations(Registration.objects.all())
         .values_list("run__event__association_id", flat=True)
         .distinct()
     )
     for association_id in association_ids:
         if not is_easyverein_invoicing(association_id):
             continue
-        registrations = Registration.objects.filter(
-            run__event__association_id=association_id, cancellation_date__isnull=True, tot_iscr__gt=0
+        since = get_invoices_since(association_id)
+        registrations = _missing_invoice_registrations(
+            Registration.objects.filter(run__event__association_id=association_id, created__date__gte=since)
         )
         for registration in registrations:
-            if get_current_invoice(registration) is None and not waits_for_profile(
-                registration.member_id, association_id
-            ):
-                sync_registration_invoice(registration.id)
-                scheduled += 1
+            scheduled += _schedule_missing_invoice(registration, association_id)
     return scheduled
 
 
@@ -1136,7 +1264,7 @@ def _format_iban(iban: str) -> str:
 def get_configured_bank_account(association_id: int) -> dict:
     """Return IBAN, BIC and holder of the bank account configured for the invoices, or {}."""
     try:
-        client = EasyvereinClient(association_id)
+        client = EasyvereinClient(association_id, interactive=True)
         account_id = get_bank_account_id(
             client, str(get_association_config(association_id, "easyverein_bank_account") or "")
         )
@@ -1187,6 +1315,12 @@ def epc_qr_image(details: dict, number: str, amount: Decimal) -> str:
     return format_html('<img class="epc-qr" src="data:image/png;base64,{}" alt="EPC QR code" />', data)
 
 
+def safe_document_filename(number: str) -> str:
+    """Return the file name of the PDF of a document: its number reduced to letters, digits, dots and dashes."""
+    name = re.sub(r"[^A-Za-z0-9._-]+", "_", str(number or "")).strip("._")
+    return f"{name or 'invoice'}.pdf"
+
+
 def get_invoice_pdf(registration: Registration, document_id: int | None = None) -> tuple[str, bytes] | None:
     """Return file name and content of the PDF of an EasyVerein document of a registration (by default the last).
 
@@ -1208,7 +1342,7 @@ def get_invoice_pdf(registration: Registration, document_id: int | None = None) 
     except (EasyvereinError, requests.RequestException):
         logger.exception("Cannot download the EasyVerein invoice of registration %s", registration.id)
         return None
-    return (f"{document['number']}.pdf", content) if content else None
+    return (safe_document_filename(document["number"]), content) if content else None
 
 
 def _download_pdf(client: EasyvereinClient, invoice_id: int) -> bytes | None:

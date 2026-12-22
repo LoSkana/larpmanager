@@ -585,6 +585,25 @@ class EasyvereinLink(BaseModel):
         return f"{self.kind} {self.object_id} - {self.easyverein_id}"
 
 
+class EasyvereinRegistration(BaseModel):
+    """EasyVerein documents, reconciled payments and waiting mails of a registration.
+
+    Kept on the registration, so that they follow it when its member or run changes.
+    """
+
+    registration = models.OneToOneField(Registration, on_delete=models.CASCADE, related_name="easyverein")
+
+    state = models.JSONField(default=dict)
+
+    mails = models.JSONField(default=list)
+
+    closed = models.BooleanField(default=False)
+
+    def __str__(self) -> str:
+        """Return the registration."""
+        return f"EasyVerein {self.registration_id}"
+
+
 class ShuttleStatus(models.TextChoices):
     """Represents ShuttleStatus model."""
 
