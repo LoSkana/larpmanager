@@ -87,7 +87,7 @@ from larpmanager.models.writing import Character, get_event_class_parent
 from larpmanager.templatetags.show_tags import sanitize_html
 from larpmanager.utils.auth.permission import has_event_permission
 from larpmanager.utils.core.checks import check_event_context
-from larpmanager.utils.core.common import get_discount, get_element_event, get_object_uuid, get_time_diff
+from larpmanager.utils.core.common import get_discount, get_element_event, get_object_uuid, get_time_diff, html_clean
 from larpmanager.utils.edit.backend import save_log
 from larpmanager.utils.io.download import _orga_registrations_acc, download
 from larpmanager.utils.registrations.context import _get_registration_fields, get_pre_registration, get_registration
@@ -103,7 +103,12 @@ from larpmanager.utils.registrations.shared_requests import (
     get_requests_owner_run,
 )
 from larpmanager.utils.security.confirm import confirm_post
-from larpmanager.utils.services.answers import AnswerKind, get_answer_kind, load_registration_answers
+from larpmanager.utils.services.answers import (
+    AnswerKind,
+    get_answer_kind,
+    load_registration_answers,
+    strip_paragraph_tags,
+)
 from larpmanager.utils.services.bulk import handle_bulk_registrations
 from larpmanager.utils.users.member_flags import get_member_flags_html, member_flags_active
 from larpmanager.views.orga.member import member_field_correct
@@ -693,8 +698,8 @@ def orga_registrations_accounting(request: HttpRequest, event_slug: str) -> Json
 def _get_question_form_list(context: dict, question: dict) -> tuple[dict[str, str | list[str]], list[str]]:
     """Map registration uuids to their answer to a question; also return uuids whose answer was truncated.
 
-    Choices are returned as list of option names, any other answer as text. Values are HTML-escaped,
-    since the page inserts them as markup.
+    Choices are returned as list of option names, any other answer as plain text without markup. Values
+    are HTML-escaped, since the page inserts them as markup.
     """
     max_length = 100
     kind = get_answer_kind(question["typ"])
@@ -709,6 +714,10 @@ def _get_question_form_list(context: dict, question: dict) -> tuple[dict[str, st
             res[key] = [escape(name) for name in answers.get_items(question["id"], registration_id)]
             continue
         value = answers.get_value(question["id"], registration_id)
+        if question["typ"] in (BaseQuestionType.PARAGRAPH, BaseQuestionType.EDITOR):
+            value = strip_paragraph_tags(value)
+        if question["typ"] == BaseQuestionType.EDITOR:
+            value = html_clean(value).strip()
         if kind is AnswerKind.TEXT and len(value) >= max_length:
             value = value[:max_length]
             popup.append(key)

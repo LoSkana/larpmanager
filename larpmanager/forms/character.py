@@ -725,8 +725,7 @@ class CharacterForm(WritingForm, BaseWritingForm):
         if max_available <= 0 or not self.takes_run_spot:
             return True
 
-        taken = (self.registration_counts or {}).get(self.get_option_key_count(option), 0)
-        return taken < max_available
+        return self.get_remaining_spots(option, self.registration_counts or {}) > 0
 
     @cached_property
     def takes_run_spot(self) -> bool:

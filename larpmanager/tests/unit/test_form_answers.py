@@ -40,6 +40,7 @@ from larpmanager.models.form import (
     RegistrationAnswer,
     RegistrationChoice,
     RegistrationOption,
+    RegistrationQuestion,
     RegistrationQuestionApplicable,
     RegistrationQuestionType,
     WritingAnswer,
@@ -66,10 +67,12 @@ from larpmanager.utils.services.answers import (
 from larpmanager.utils.services.bulk import Operations, handle_bulk_registrations
 from larpmanager.utils.services.character import get_character_sheet_factions, get_character_sheet_guilds
 from larpmanager.utils.services.writing import writing_popup
-from larpmanager.views.orga import character as character_views
-from larpmanager.views.orga import checkin as checkin_views
-from larpmanager.views.orga import form as form_views
-from larpmanager.views.orga import registration as registration_views
+from larpmanager.views.orga import (
+    character as character_views,
+    checkin as checkin_views,
+    form as form_views,
+    registration as registration_views,
+)
 
 FILE_PATH = "answers/abcdefghijklmnop_map.pdf"
 
@@ -238,7 +241,7 @@ class TestFormAnswers(BaseTestCase):
         questions = self.answer_all()
         expected = {
             **self.expected,
-            "EDITOR": "&lt;p&gt;Rich&lt;/p&gt;",
+            "EDITOR": "Rich",
             "SINGLE": ["Alpha"],
             "MULTIPLE": ["Alpha", "Beta"],
         }
@@ -264,6 +267,31 @@ class TestFormAnswers(BaseTestCase):
         content = json.loads(response.content)
         assert content["res"] == {str(self.registration.uuid): "x" * 100}
         assert content["popup"] == [str(self.registration.uuid)]
+
+    def test_registrations_list_hides_markup(self) -> None:
+        """Tags of paragraph and editor answers are neither shown nor counted, and typed symbols are kept"""
+        cases = (
+            (BaseQuestionType.PARAGRAPH, "<p>Peanut allergy</p>", "Peanut allergy", False),
+            (BaseQuestionType.PARAGRAPH, "<p>One</p><p>a < b</p>", "One\na &lt; b", False),
+            (BaseQuestionType.PARAGRAPH, f"<p>{'x' * 95}</p>", "x" * 95, False),
+            (BaseQuestionType.EDITOR, "<p>Fish &amp; <b>chips</b></p>", "Fish &amp; chips", False),
+            (BaseQuestionType.EDITOR, "<p>&lt;img src=x&gt;</p>", "&lt;img src=x&gt;", False),
+            (BaseQuestionType.EDITOR, f"<p><b>{'x' * 150}</b></p>", "x" * 100, True),
+        )
+        key = str(self.registration.uuid)
+        for order, (typ, text, expected, truncated) in enumerate(cases, start=40):
+            with self.subTest(typ=typ, text=text):
+                question = self.question(event=self.event, name=f"Markup {order}", typ=typ, order=order)
+                RegistrationAnswer.objects.create(question=question, registration=self.registration, text=text)
+                clear_registration_questions_cache(self.event.id)
+                response, _context = self.call_view(
+                    registration_views,
+                    registration_views.orga_registration_form_list,
+                    data={"q_uuid": str(question.uuid)},
+                )
+                content = json.loads(response.content)
+                assert content["res"] == {key: expected}
+                assert content["popup"] == ([key] if truncated else [])
 
     def popup(self, question: Any, context: dict) -> dict:
         """Return the content of the answer popup of the registrations list"""
@@ -500,6 +528,39 @@ class TestFormAnswers(BaseTestCase):
 
                 _prepare_export(context, "registration", [self.registration], all_questions=True)
                 assert "Medical" in [el["name"] for el in context["questions"]]
+
+    def test_restricted_special_questions(self) -> None:
+        """The export leaves out the columns of the special questions the member may not see"""
+        special_types = [
+            RegistrationQuestionType.TICKET,
+            RegistrationQuestionType.ADDITIONAL,
+            RegistrationQuestionType.PWYW,
+            RegistrationQuestionType.QUOTA,
+            RegistrationQuestionType.SURCHARGE,
+        ]
+        RegistrationQuestion.objects.filter(event=self.event, typ__in=special_types).delete()
+        allowed = self.create_member(self.create_user(username="allowed", email="allowed@test.it"))
+        for typ in special_types:
+            self.question(event=self.event, name=f"Special {typ.name}", typ=typ).allowed.add(allowed)
+        clear_registration_questions_cache(self.event.id)
+
+        names = {f"Special {typ.name}" for typ in special_types}
+        defaults = {"Ticket", "Additional tickets", "PWYW", "Next quota", "Surcharge"}
+        staff = {self.run_instance.id: {2: 1}}
+        cases = (
+            ("staff", {}, False, set()),
+            ("allowed", {"member": allowed}, False, names),
+            ("backup", {}, True, names),
+        )
+        for name, overrides, all_questions, expected in cases:
+            with self.subTest(name=name):
+                context = {**self.view_context(), "all_runs": staff, **overrides}
+                extra = ("reg_que_allowed", "pay_what_you_want", "surcharge", "reg_quotas")
+                context["features"] = {**context["features"], **dict.fromkeys(extra, 1)}
+                _prepare_export(context, "registration", [self.registration], all_questions=all_questions)
+                values, headers = _get_applicable_row(context, self.registration, "registration")
+                assert len(values) == len(headers)
+                assert {str(header) for header in headers} & (names | defaults) == expected
 
     def test_signup_requests(self) -> None:
         """The signup requests show the value of every type"""

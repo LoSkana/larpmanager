@@ -86,6 +86,11 @@ from larpmanager.utils.edit.autosave import (
     pop_draft,
     save_draft_from_request,
 )
+from larpmanager.utils.registrations.capacity import (
+    get_remaining_option_spots,
+    get_remaining_ticket_spots,
+    get_ticket_taken,
+)
 from larpmanager.utils.registrations.context import get_checkin_qr_url, with_geo_configs_registrations
 from larpmanager.utils.registrations.shared_requests import get_covered_runs, get_linked_covered_runs
 from larpmanager.utils.registrations.status import registration_status
@@ -872,7 +877,7 @@ def set_sold_tickets(context: dict) -> None:
     for ticket in get_registration_tickets(event_id):
         if ticket["tier"] in excluded_tiers:
             continue
-        number = counts.get(f"tk_{ticket['id']}", 0)
+        number = get_ticket_taken(ticket["id"], counts)
         total += number
         if ticket["show_sold"] and ticket["visible"]:
             sold_tickets.append({"name": ticket["name"], "number": number})
@@ -1233,8 +1238,7 @@ def limitations(request: HttpRequest, event_slug: str) -> HttpResponse:
             "price": ticket["price"],
             "description": ticket["description"],
         }
-        key = f"tk_{ticket['id']}"
-        dt["remaining"] = _remaining(ticket["max_available"], counts.get(key, 0))
+        dt["remaining"] = get_remaining_ticket_spots(ticket["id"], ticket["max_available"], counts)
         context["tickets"].append(dt)
 
     # Build registration options list with availability constraints
@@ -1244,8 +1248,7 @@ def limitations(request: HttpRequest, event_slug: str) -> HttpResponse:
     )
     for option in que:
         dt = option.show()
-        key = f"option_{option.id}"
-        dt["remaining"] = _remaining(option.max_available, counts.get(key, 0))
+        dt["remaining"] = get_remaining_option_spots(option.id, option.max_available, counts)
         context["opts"].append(dt)
 
     return render(request, "larpmanager/event/limitations.html", context)

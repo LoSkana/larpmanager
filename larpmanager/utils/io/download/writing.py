@@ -170,6 +170,7 @@ def _prepare_export(context: dict, model: str, query: QuerySet, *, all_questions
             - applicable: Question applicability filter
             - answers: FormAnswers of the exported elements
             - questions: List of applicable questions for the model
+            - restricted_types: Types of the registration questions left out, as the member may not see them
             - assignments: (character model only) character_id -> member mapping
 
     """
@@ -178,14 +179,15 @@ def _prepare_export(context: dict, model: str, query: QuerySet, *, all_questions
     applicable_questions = QuestionApplicable.get_applicable(model)
 
     questions: list = []
+    restricted_types: set[str] = set()
     answers = None
     event_id = context["event"].id
     if model == "registration":
-        questions = [
-            question
-            for question in get_cached_registration_questions(event_id)
-            if all_questions or can_access_registration_question(context, question.get("allowed_map"))
-        ]
+        for question in get_cached_registration_questions(event_id):
+            if all_questions or can_access_registration_question(context, question.get("allowed_map")):
+                questions.append(question)
+            else:
+                restricted_types.add(question["typ"])
         answers = load_registration_answers(
             event_id, questions, context, registration_id__in={element.id for element in query}
         )
@@ -205,6 +207,7 @@ def _prepare_export(context: dict, model: str, query: QuerySet, *, all_questions
     context["applicable"] = applicable_questions
     context["answers"] = answers
     context["questions"] = questions
+    context["restricted_types"] = restricted_types
 
 
 def _get_applicable_row(context: dict, element: object, model: str, *, member_cover: bool = False) -> tuple[list, list]:
@@ -313,12 +316,13 @@ def _append_member_columns(
 def _row_header_registration(
     context: dict, el: object, member: object | None, header_columns: list, row_values: list
 ) -> None:
-    """Append participant, ticket, and additional registration columns."""
+    """Append participant, ticket, and additional registration columns, except those of restricted questions."""
     _append_member_columns(member, "Participant", "Email", header_columns, row_values)
 
     type_names = _get_reg_type_names(context.get("questions", []))
-    row_values.append(el.ticket.name if el.ticket is not None else "")
-    header_columns.append(type_names.get("ticket", _("Ticket")))
+    if "ticket" not in context.get("restricted_types", ()):
+        row_values.append(el.ticket.name if el.ticket is not None else "")
+        header_columns.append(type_names.get("ticket", _("Ticket")))
 
     _header_regs(context, el, header_columns, row_values, type_names)
 
@@ -378,7 +382,8 @@ def _header_regs(
     key and val lists in-place.
 
     Args:
-        context: Context dictionary containing features configuration and feature names
+        context: Context dictionary containing features configuration, feature names, and
+            the restricted question types whose columns are left out
         registration: Registration element object with registration data and relationships
         column_headers: List to append column headers to (modified in-place)
         column_values: List to append column values to (modified in-place)
@@ -390,6 +395,7 @@ def _header_regs(
     """
     if type_names is None:
         type_names = {}
+    restricted_types = context.get("restricted_types", ())
 
     # Add additional registrations if question exists
     if "additional_tickets" in type_names:
@@ -402,17 +408,18 @@ def _header_regs(
         column_values.append(", ".join([row.character.name for row in registration.rcrs.all()]))
 
     # Add pay-what-you-want pricing if enabled
-    if "pay_what_you_want" in context["features"]:
+    if "pay_what_you_want" in context["features"] and "pay_what_you_want" not in restricted_types:
         column_values.append(registration.pay_what)
         column_headers.append(type_names.get("pay_what_you_want", "PWYW"))
 
     # Include surcharge information if feature is active
-    if "surcharge" in context["features"]:
+    if "surcharge" in context["features"] and "reg_surcharges" not in restricted_types:
         column_values.append(registration.surcharge)
         column_headers.append(type_names.get("reg_surcharges", _("Surcharge")))
 
     # Add quota information for installment or quota-based registrations
-    if "reg_quotas" in context["features"] or "reg_installments" in context["features"]:
+    has_quotas = "reg_quotas" in context["features"] or "reg_installments" in context["features"]
+    if has_quotas and "reg_quotas" not in restricted_types:
         column_values.append(registration.quota)
         column_headers.append(type_names.get("reg_quotas", _("Next quota")))
 

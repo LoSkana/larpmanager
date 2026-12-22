@@ -68,6 +68,7 @@ from larpmanager.models.writing import (
 )
 from larpmanager.utils.core.guard import experience_recalc_deferred
 from larpmanager.utils.core.validators import FileTypeValidator
+from larpmanager.utils.registrations.capacity import get_remaining_character_option_spots
 from larpmanager.utils.services.character import _get_character_cache_id, auto_assign_character_faction
 from larpmanager.utils.services.experience import calculate_character_experience_points
 
@@ -245,9 +246,9 @@ class BaseWritingForm(BaseRegistrationForm):
         # Annotate with array-aggregated tickets for each option
         return options_queryset.annotate(tickets_map=ArrayAgg("tickets__id"))
 
-    def get_option_key_count(self, option: Any) -> str:
-        """Return cache key for tracking option character count."""
-        return f"option_char_{option['id']}"
+    def get_remaining_spots(self, option: dict, counts: dict) -> int:
+        """Return the spots left for a limited character option."""
+        return get_remaining_character_option_spots(option["id"], option.get("max_available", 0), counts)
 
     def save(self, commit: bool = True) -> Any:  # noqa: FBT001, FBT002
         """Save the form and handle registration questions if present.

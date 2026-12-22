@@ -69,6 +69,7 @@ from larpmanager.utils.core.dashboard import _compile, _exe_build_lists, _orga_b
 from larpmanager.utils.core.sticky import dismiss_sticky, get_sticky_messages
 from larpmanager.utils.edit.backend import set_suggestion
 from larpmanager.utils.registrations.availability import registration_available
+from larpmanager.utils.registrations.capacity import get_ticket_taken
 from larpmanager.utils.services.module_recap import set_module_recap
 
 
@@ -197,10 +198,10 @@ def _get_registration_counts(run: Run) -> dict:
     # Create a list of ticket data with name, order, and count
     ticket_data = []
     for ticket_id, ticket_name in counts.get("tickets_map", {}).items():
-        count_key = f"count_ticket_{ticket_id}"
-        if counts.get(count_key):
+        count = get_ticket_taken(ticket_id, counts)
+        if count:
             ticket_order = counts.get("tickets_order", {}).get(ticket_id, 0)
-            ticket_data.append({"name": ticket_name, "order": ticket_order, "count": counts[count_key]})
+            ticket_data.append({"name": ticket_name, "order": ticket_order, "count": count})
 
     # Sort by order field, then by name
     sorted_tickets = sorted(ticket_data, key=lambda x: (x["order"], x["name"]))
