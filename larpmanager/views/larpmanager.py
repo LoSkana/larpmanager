@@ -55,7 +55,7 @@ from django.utils import timezone
 from django.utils.dateparse import parse_datetime
 from django.utils.html import strip_tags
 from django.utils.text import Truncator
-from django.utils.translation import gettext_lazy as _, override
+from django.utils.translation import get_language, gettext_lazy as _, override
 from django.views.decorators.cache import cache_page
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
@@ -133,6 +133,12 @@ from larpmanager.utils.larpmanager.tasks import (
     my_send_mail,
     release_suppressed_emails,
     send_mail_exec,
+)
+from larpmanager.utils.larpmanager.tutorial_translation import (
+    get_tutorial_translation,
+    get_tutorial_translation_name,
+    tutorial_heading_slugs,
+    tutorial_translation_directory,
 )
 from larpmanager.utils.services.association import _reset_all_association
 from larpmanager.utils.services.demo import clone_association, schedule_demo_cleanup
@@ -981,12 +987,11 @@ def _join_form(context: dict, request: HttpRequest) -> tuple[Association | None,
     return None, False
 
 
-@override("en")
 def tutorials(request: HttpRequest, slug: str | None = None) -> HttpResponse:
     """Display tutorial pages with navigation.
 
-    Shows individual tutorials with previous/next navigation.
-    Always rendered in English locale.
+    Shows individual tutorials with previous/next navigation, in the user's language
+    if translations are configured for it, otherwise entirely in English.
 
     Args:
         request: Django HTTP request object.
@@ -999,8 +1004,17 @@ def tutorials(request: HttpRequest, slug: str | None = None) -> HttpResponse:
         Http404: If tutorial with specified slug doesn't exist.
 
     """
+    language = get_language() or "en"
+    if tutorial_translation_directory(language) is None:
+        language = "en"
+    with override(language):
+        return _render_tutorial(request, slug, language)
+
+
+def _render_tutorial(request: HttpRequest, slug: str | None, language: str) -> HttpResponse:
+    """Render a tutorial page, using the translations available for the language."""
     # Initialize base context with contact information
-    context = get_lm_contact(request)
+    context = get_lm_contact(request, allow_association=True)
     context["index"] = True
 
     try:
@@ -1020,8 +1034,24 @@ def tutorials(request: HttpRequest, slug: str | None = None) -> HttpResponse:
         context["seq"] = order
 
         # Get all tutorials ordered by sequence for navigation
-        que = LarpManagerTutorial.objects.order_by("order")
-        context["list"] = que.values_list("name", "order", "slug")
+        translated = get_tutorial_translation(tutorial.slug, tutorial.name, tutorial.descr or "", language)
+        context["list"] = []
+        que = LarpManagerTutorial.objects.order_by("order").values_list("name", "order", "slug")
+        for name, item_order, item_slug in que:
+            if item_slug == tutorial.slug:
+                translated_name = translated.name if translated else None
+            else:
+                translated_name = get_tutorial_translation_name(item_slug, language)
+            context["list"].append((translated_name or name, item_order, item_slug))
+
+        context["opened"] = {
+            "name": translated.name if translated else tutorial.name,
+            "descr": translated.descr if translated else tutorial.descr,
+        }
+        context["tutorial_translation_missing"] = (
+            tutorial_translation_directory(language) is not None and not translated
+        )
+        context["tutorial_heading_slugs"] = tutorial_heading_slugs(tutorial.descr or "")
 
         # Initialize navigation links
         context["next"] = None
@@ -1037,12 +1067,10 @@ def tutorials(request: HttpRequest, slug: str | None = None) -> HttpResponse:
     if context.get("intro") or not tutorial:
         set_seo_texts(context, "tutorials")
     else:
-        set_seo(context, f"{tutorial.name} - LarpManager tutorial", tutorial.descr)
+        set_seo(context, f"{context['opened']['name']} - LarpManager tutorial", context["opened"]["descr"])
 
     # Check if page should be displayed in iframe
     context["iframe"] = request.GET.get("in_iframe") == "1"
-    context["opened"] = tutorial
-
     return render(request, "larpmanager/landing/tutorials.html", context)
 
 
@@ -1190,9 +1218,9 @@ def about_us(request: HttpRequest) -> Any:
     return render(request, "larpmanager/landing/about_us.html", context)
 
 
-def get_lm_contact(request: HttpRequest) -> Any:
+def get_lm_contact(request: HttpRequest, *, allow_association: bool = False) -> Any:
     """Get base context for LarpManager contact pages."""
-    context = get_context(request, check_main_site=True)
+    context = get_context(request, check_main_site=not allow_association or request.association["id"] == 0)
     context.update({"lm": 1, "contact_form": LarpManagerContact(request=request), "platform": "LarpManager"})
     set_seo_texts(context, "")
     return context

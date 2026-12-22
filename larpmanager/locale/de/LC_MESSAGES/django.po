@@ -7727,6 +7727,9 @@ msgstr "Charakter vom Typ Mirror, nicht wählbar"
 msgid "New here? Start from the key concepts"
 msgstr "Neu hier? Starte mit den wichtigsten Konzepten"
 
+msgid "No up-to-date translation is available for this tutorial. It is shown in English."
+msgstr "Für dieses Tutorial ist keine aktuelle deutsche Übersetzung verfügbar. Es wird auf Englisch angezeigt."
+
 msgid "No collections have been created yet."
 msgstr "Es wurden noch keine Sammelaktionen erstellt."
 
