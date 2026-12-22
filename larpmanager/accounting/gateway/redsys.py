@@ -50,6 +50,9 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
+# ISO 4217 numeric code of the euro, used when the merchant has no currency set
+REDSYS_DEFAULT_CURRENCY = 978
+
 
 def redsys_invoice_cod() -> str:
     """Generate a unique Redsys invoice code.
@@ -190,11 +193,23 @@ def redsys_webhook(request: HttpRequest) -> bool:
         # Decode merchant parameters to get payment details
         try:
             payment_data = json.loads(base64.b64decode(merchant_parameters).decode())
+            redsys_currency = int(payment_data.get("Ds_Currency") or 0)
             # Redsys amount is in cents
             redsys_amount = Decimal(str(int(payment_data["Ds_Amount"]))) / Decimal(str(CURRENCY_TO_CENTS_MULTIPLIER))
         except (json.JSONDecodeError, ValueError, KeyError):
-            logger.exception("Redsys webhook: Failed to parse payment amount from merchant parameters")
-            redsys_amount = None
+            logger.exception("Redsys webhook: Failed to parse payment details from merchant parameters")
+            return False
+
+        # Verify currency, as ISO 4217 numeric code
+        expected_currency = int(context["redsys_merchant_currency"]) or REDSYS_DEFAULT_CURRENCY
+        if redsys_currency and redsys_currency != expected_currency:
+            logger.error(
+                "Redsys webhook: Currency mismatch. Expected: %s, Got: %s, Invoice: %s",
+                expected_currency,
+                redsys_currency,
+                order_code,
+            )
+            return False
 
         return invoice_received_money(invoice, redsys_amount, payment_method="redsys")
 
@@ -323,7 +338,7 @@ class RedSysClient:
             ),
             "DS_MERCHANT_ORDER": params["DS_MERCHANT_ORDER"].zfill(10),
             "DS_MERCHANT_MERCHANTCODE": params["DS_MERCHANT_MERCHANTCODE"][:9],
-            "DS_MERCHANT_CURRENCY": params["DS_MERCHANT_CURRENCY"] or 978,  # EUR
+            "DS_MERCHANT_CURRENCY": params["DS_MERCHANT_CURRENCY"] or REDSYS_DEFAULT_CURRENCY,
             "DS_MERCHANT_TRANSACTIONTYPE": (params["DS_MERCHANT_TRANSACTIONTYPE"] or "0"),
             "DS_MERCHANT_TERMINAL": params["DS_MERCHANT_TERMINAL"] or "1",
             "DS_MERCHANT_URLOK": params["DS_MERCHANT_URLOK"][:250],

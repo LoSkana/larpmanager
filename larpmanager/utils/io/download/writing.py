@@ -31,11 +31,14 @@ from larpmanager.cache.config import get_event_config
 from larpmanager.cache.question import get_cached_registration_questions, get_cached_writing_questions
 from larpmanager.models.experience import AbilityExp
 from larpmanager.models.form import (
+    BaseQuestionType,
     QuestionApplicable,
     RegistrationAnswer,
     RegistrationChoice,
+    RegistrationQuestionType,
     WritingAnswer,
     WritingChoice,
+    WritingQuestionType,
 )
 from larpmanager.models.registration import RegistrationCharacterRel
 from larpmanager.models.writing import Character, Plot, PlotCharacterRel, Relationship, get_event_class_parent
@@ -46,6 +49,13 @@ from larpmanager.utils.registrations.questions import get_ranking_names
 
 if TYPE_CHECKING:
     from django.db.models import QuerySet
+
+# Question types whose stored answer text is exported as is
+TEXT_ANSWER_TYPES = BaseQuestionType.get_answer_types() | {
+    RegistrationQuestionType.LIKERT,
+    WritingQuestionType.COMPUTED,
+    WritingQuestionType.CONCEPT,
+}
 
 
 def export_data(context: dict, model_type: type, *, member_cover: bool = False) -> list[tuple[str, list, list]]:
@@ -307,8 +317,8 @@ def _get_question_cell(question: dict, element: object, question_answers: dict, 
     if question["typ"] in question_type_mapping:
         return question_type_mapping[question["typ"]]()
 
-    # Handle text-based question types (paragraph, text, email, computed)
-    if question["typ"] in {"p", "t", "e", "c", "concept"}:
+    # Handle question types whose answer is stored as displayable text
+    if question["typ"] in TEXT_ANSWER_TYPES:
         return element_answers.get(element.id, "")
 
     # Handle ranking question types, as comma-separated ranked option names

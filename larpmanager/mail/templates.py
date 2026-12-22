@@ -566,6 +566,7 @@ def get_registration_options(instance: object) -> list[tuple[str, str]]:
             BaseQuestionType.PARAGRAPH,
             BaseQuestionType.EDITOR,
             BaseQuestionType.QUANTITY,
+            RegistrationQuestionType.LIKERT,
             RegistrationQuestionType.RANKING,
         ],
     ):

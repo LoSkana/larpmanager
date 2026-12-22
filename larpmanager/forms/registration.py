@@ -642,7 +642,24 @@ class RegistrationForm(BaseRegistrationForm):
                     # Add error if friend code not found
                     self.add_error("bring_friend", "I'm sorry, this friend code was not found")
 
+        self._validate_additionals_capacity(form_data)
+
         return form_data
+
+    def _validate_additionals_capacity(self, form_data: dict) -> None:
+        """Check that a new registration and its additional tickets fit in the remaining player spots."""
+        run = self.params["run"]
+        ticket = form_data.get("ticket")
+        additionals = int(form_data.get("additionals") or 0)
+        if self.instance.pk or not additionals or not ticket or run.event.max_pg <= 0:
+            return
+        if ticket.tier in TicketTier.non_player_tiers():
+            return
+
+        remaining = run.event.max_pg - get_registration_counts(run.id, run.event_id).get("count_player", 0)
+        if 1 + additionals > remaining:
+            message = _(" Hurry: only %(num)d tickets available.") % {"num": max(remaining, 0)}
+            self.add_error("additionals", message.strip())
 
     def save(self, commit: bool = True) -> BaseModel:  # noqa: FBT001, FBT002
         """Save form instance with custom field handling."""

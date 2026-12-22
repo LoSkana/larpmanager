@@ -33,6 +33,7 @@ from larpmanager.cache.discount import (
     get_member_expired_reservations,
     get_member_reservations,
 )
+from larpmanager.cache.registration_lookup import get_active_registrations
 from larpmanager.mail.base import bring_friend_instructions
 from larpmanager.mail.registration import notify_character_full_options, update_registration_status_bkg
 from larpmanager.models.accounting import AccountingItemDiscount, AccountingItemOther, Discount, OtherChoices
@@ -55,15 +56,17 @@ def _enforce_capacity_under_lock(run: Run, registration: Registration) -> None:
     max_pg or the chosen ticket's max_available (closes oversell TOCTOU races
     left open by the pre-lock, form-level validation).
     """
-    # Event-wide player cap
+    # Event-wide player cap, counting spots as the registration counts cache does
     if run.event.max_pg > 0 and registration.ticket and registration.ticket.tier not in _NON_PLAYER_TIERS:
-        player_count = (
-            Registration.objects.filter(run=run, cancellation_date__isnull=True)
+        other_players = (
+            get_active_registrations(run.id)
+            .filter(ticket__isnull=False)
             .exclude(ticket__tier__in=_NON_PLAYER_TIERS)
             .exclude(pk=registration.pk)
-            .count()
+            .aggregate(total=models.Sum(1 + models.F("additionals")))["total"]
+            or 0
         )
-        if player_count >= run.event.max_pg:
+        if other_players + 1 + registration.additionals > run.event.max_pg:
             raise PermissionDenied
 
     # Per-ticket availability cap

@@ -42,7 +42,7 @@ from larpmanager.models.form import (
     RegistrationQuestion,
     RegistrationQuestionType,
 )
-from larpmanager.models.writing import get_event_elements
+from larpmanager.models.writing import Faction, get_event_elements
 
 
 def get_ordered_registration_questions(context: dict, applicable: str | None = None) -> QuerySet[RegistrationQuestion]:
@@ -136,6 +136,25 @@ def sanitize_ranking(value: str | None, valid_uuids: list[str], max_rank: int = 
 def get_ranking_names(value: str | None, names_by_uuid: dict[str, str]) -> list[str]:
     """Resolve a comma-separated ranking of uuids into the ordered list of names."""
     return [names_by_uuid[item_uuid] for item_uuid in (value or "").split(",") if item_uuid in names_by_uuid]
+
+
+def get_ranking_names_by_question(context: dict, questions: list) -> dict[int, dict[str, str]]:
+    """Map each ranking question id to its rankable items, as uuid -> name (in display order)."""
+    ranking_names = {}
+    faction_names = None
+    for question in questions:
+        if question.typ == RegistrationQuestionType.RANKING:
+            ranking_names[question.id] = {str(option.uuid): option.name for option in question.options.all()}
+        elif question.typ == RegistrationQuestionType.FACTION_PREFERENCE:
+            if faction_names is None:
+                faction_names = {
+                    str(uuid): name
+                    for uuid, name in get_event_elements(context["event"].id, Faction, context=context)
+                    .order_by("order")
+                    .values_list("uuid", "name")
+                }
+            ranking_names[question.id] = faction_names
+    return ranking_names
 
 
 def remap_ranking(value: str | None, source_question_id: int, target_question: dict) -> str:

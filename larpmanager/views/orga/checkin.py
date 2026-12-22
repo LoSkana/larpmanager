@@ -37,13 +37,14 @@ from larpmanager.accounting.registration import registration_payments_status
 from larpmanager.cache.config import get_event_config
 from larpmanager.cache.registration_lookup import get_active_registrations
 from larpmanager.cache.writing import get_writing_element_fields_batch
-from larpmanager.models.form import BaseQuestionType, QuestionApplicable, RegistrationQuestionType
+from larpmanager.models.form import BaseQuestionType, QuestionApplicable
 from larpmanager.models.registration import CheckIn, Registration
 from larpmanager.models.writing import Faction, FactionType
 from larpmanager.utils.core.checks import check_event_context
 from larpmanager.utils.registrations.questions import (
     get_ordered_registration_questions,
     get_ranking_names,
+    get_ranking_names_by_question,
     get_registration_answers_by_question,
     get_registration_choices_by_question,
 )
@@ -97,7 +98,7 @@ def _registration_addons(
     for question in questions:
         if question.typ in (BaseQuestionType.SINGLE, BaseQuestionType.MULTIPLE):
             value = ", ".join(choices.get(question.id, []))
-        elif question.typ == RegistrationQuestionType.RANKING:
+        elif question.id in ranking_names:
             value = ", ".join(get_ranking_names(answers.get(question.id, ""), ranking_names[question.id]))
         else:
             value = answers.get(question.id, "")
@@ -137,11 +138,7 @@ def _registration_details(context: dict, registrations: list[Registration]) -> d
     question_ids = [question.id for question in questions]
     answers = get_registration_answers_by_question(question_ids, registration_id__in=registration_ids)
     choices = get_registration_choices_by_question(question_ids, registration_id__in=registration_ids)
-    ranking_names = {
-        question.id: {str(option.uuid): option.name for option in question.options.all()}
-        for question in questions
-        if question.typ == RegistrationQuestionType.RANKING
-    }
+    ranking_names = get_ranking_names_by_question(context, questions)
 
     first_characters = {}
     for registration in registrations:

@@ -2916,6 +2916,10 @@ msgstr ""
 msgid "Default"
 msgstr ""
 
+#, python-format
+msgid " Hurry: only %(num)d tickets available."
+msgstr ""
+
 msgid "Request signup"
 msgstr ""
 
@@ -14069,10 +14073,6 @@ msgstr ""
 msgid ""
 "The event <strong>%(event)s</strong> has been automatically published on "
 "LARP Radar."
-msgstr ""
-
-#, python-format
-msgid " Hurry: only %(num)d tickets available."
 msgstr ""
 
 msgid "Complete your payment"

@@ -56,7 +56,7 @@
                         {% if field %}
                             {% if screen or question.printable %}
                                 <div class="go-inline">
-                                    <b>{{ question.name }}:&nbsp;</b>{% get_character_field field options %}
+                                    <b>{{ question.name }}:&nbsp;</b>{% get_character_field field fact.options %}
                                 </div>
                             {% endif %}
                         {% endif %}
