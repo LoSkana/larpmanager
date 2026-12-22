@@ -59,6 +59,7 @@ TEMPLATE_VALUE_MAPPING = {
     RegistrationQuestionType.PWYW: "amount of free donation",
     RegistrationQuestionType.QUOTA: "number of quotas to split the fee",
     RegistrationQuestionType.SURCHARGE: "surcharge applied",
+    RegistrationQuestionType.LIKERT: "whole number within the scale",
     RegistrationQuestionType.RANKING: "option names in order of preference (comma separated)",
 }
 

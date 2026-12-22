@@ -17,7 +17,7 @@
 # commercial@larpmanager.com
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
-"""Registration question ordering and per-registration answer/choice lookups.
+"""Registration question ordering and answer checks.
 
 get_ordered_registration_questions was split out of larpmanager.views.orga.form:
 larpmanager.views.orga.registration needs this function, but importing
@@ -32,8 +32,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from django.db.models import F, QuerySet
+from django.contrib.postgres.aggregates import ArrayAgg
+from django.db.models import F, Prefetch, QuerySet
 
+from larpmanager.cache.question import get_cached_registration_questions
 from larpmanager.models.form import (
     BaseQuestionType,
     RegistrationAnswer,
@@ -42,7 +44,7 @@ from larpmanager.models.form import (
     RegistrationQuestion,
     RegistrationQuestionType,
 )
-from larpmanager.models.writing import Faction, get_event_elements
+from larpmanager.models.writing import get_event_elements
 
 
 def get_ordered_registration_questions(context: dict, applicable: str | None = None) -> QuerySet[RegistrationQuestion]:
@@ -61,21 +63,38 @@ def get_ordered_registration_questions(context: dict, applicable: str | None = N
     return questions.order_by(F("section__order").asc(nulls_first=True), "order")
 
 
-def get_registration_answers_by_question(
-    question_ids: list[int], **registration_filter: Any
-) -> dict[int, dict[int, str]]:
-    """Map registration id -> question id -> answer text, for the given questions.
+def can_access_registration_question(context: dict, allowed_ids: list[int | None] | None) -> bool:
+    """Check if the current member may see the answers of a question restricted to specific organizers.
 
     Args:
-        question_ids: Ids of the registration questions to collect answers for
-        registration_filter: Extra filter kwargs scoping which registrations are considered
-            (e.g. registration_id__in=[...] or registration__run=run)
+        context: View context (must contain "features", "run", "all_runs" and "member")
+        allowed_ids: Ids of the members allowed to see the question, empty if not restricted
 
     """
-    answers_by_registration: dict[int, dict[int, str]] = {}
-    for answer in RegistrationAnswer.objects.filter(question_id__in=question_ids, **registration_filter):
-        answers_by_registration.setdefault(answer.registration_id, {})[answer.question_id] = answer.text
-    return answers_by_registration
+    allowed_ids = [member_id for member_id in allowed_ids or [] if member_id is not None]
+    if "reg_que_allowed" not in context["features"] or not allowed_ids:
+        return True
+    is_organizer = 1 in context["all_runs"].get(context["run"].id, {})
+    return is_organizer or context["member"].id in allowed_ids
+
+
+def get_accessible_cached_questions(context: dict) -> list[dict]:
+    """Get the cached registration questions whose answers the current member may see and change."""
+    return [
+        question
+        for question in get_cached_registration_questions(context["event"].id)
+        if can_access_registration_question(context, question.get("allowed_map"))
+    ]
+
+
+def get_accessible_registration_questions(context: dict, applicable: str | None = None) -> list[RegistrationQuestion]:
+    """Get the ordered registration questions whose answers the current member may see, with their options."""
+    questions = (
+        get_ordered_registration_questions(context, applicable=applicable)
+        .annotate(allowed_map=ArrayAgg("allowed__id"))
+        .prefetch_related(Prefetch("options", queryset=RegistrationOption.objects.order_by("order")))
+    )
+    return [question for question in questions if can_access_registration_question(context, question.allowed_map)]
 
 
 def get_answered_registration_ids(question_ids: list[int], **registration_filter: Any) -> set[int]:
@@ -98,27 +117,6 @@ def get_answered_registration_ids(question_ids: list[int], **registration_filter
     )
 
 
-def get_registration_choices_by_question(
-    question_ids: list[int], **registration_filter: Any
-) -> dict[int, dict[int, list[str]]]:
-    """Map registration id -> question id -> selected choice option names, for the given questions.
-
-    Args:
-        question_ids: Ids of the registration questions to collect choices for
-        registration_filter: Extra filter kwargs scoping which registrations are considered
-            (e.g. registration_id__in=[...] or registration__run=run)
-
-    """
-    choices_by_registration: dict[int, dict[int, list[str]]] = {}
-    for choice in RegistrationChoice.objects.filter(question_id__in=question_ids, **registration_filter).select_related(
-        "option"
-    ):
-        choices_by_registration.setdefault(choice.registration_id, {}).setdefault(choice.question_id, []).append(
-            choice.option.name
-        )
-    return choices_by_registration
-
-
 def sanitize_ranking(value: str | None, valid_uuids: list[str], max_rank: int = 0) -> str:
     """Clean a submitted comma-separated ranking of uuids.
 
@@ -131,30 +129,6 @@ def sanitize_ranking(value: str | None, valid_uuids: list[str], max_rank: int = 
     if max_rank:
         sanitized = sanitized[:max_rank]
     return ",".join(sanitized)
-
-
-def get_ranking_names(value: str | None, names_by_uuid: dict[str, str]) -> list[str]:
-    """Resolve a comma-separated ranking of uuids into the ordered list of names."""
-    return [names_by_uuid[item_uuid] for item_uuid in (value or "").split(",") if item_uuid in names_by_uuid]
-
-
-def get_ranking_names_by_question(context: dict, questions: list) -> dict[int, dict[str, str]]:
-    """Map each ranking question id to its rankable items, as uuid -> name (in display order)."""
-    ranking_names = {}
-    faction_names = None
-    for question in questions:
-        if question.typ == RegistrationQuestionType.RANKING:
-            ranking_names[question.id] = {str(option.uuid): option.name for option in question.options.all()}
-        elif question.typ == RegistrationQuestionType.FACTION_PREFERENCE:
-            if faction_names is None:
-                faction_names = {
-                    str(uuid): name
-                    for uuid, name in get_event_elements(context["event"].id, Faction, context=context)
-                    .order_by("order")
-                    .values_list("uuid", "name")
-                }
-            ranking_names[question.id] = faction_names
-    return ranking_names
 
 
 def remap_ranking(value: str | None, source_question_id: int, target_question: dict) -> str:

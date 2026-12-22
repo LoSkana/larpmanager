@@ -55,3 +55,29 @@ class TestSanitizeHtml(BaseTestCase):
         """Quotes inside a style value stay escaped within the attribute."""
         result = _sanitize_html('<span style="color:red&quot; onmouseover=&quot;alert(1)">x</span>')
         assert ' onmouseover="' not in result
+
+    def test_plain_symbols_are_kept(self) -> None:
+        """Bare ampersands and angle brackets of plain text are escaped, never cut or altered."""
+        cases = {
+            "I work in R&D": "I work in R&amp;D",
+            "I work in R&D and love it": "I work in R&amp;D and love it",
+            "a & b &": "a &amp; b &amp;",
+            "&foo; &#12": "&amp;foo; &amp;#12",
+            "I <3 you": "I &lt;3 you",
+            "x <b": "x &lt;b",
+            "<p>5 < 6</p>": "<p>5 &lt; 6</p>",
+            "&amp; &egrave; &#233; &#xE9;": "&amp; &egrave; &#233; &#xE9;",
+        }
+        for text, expected in cases.items():
+            with self.subTest(text=text):
+                assert _sanitize_html(text) == expected
+
+    def test_link_parameters_are_kept(self) -> None:
+        """Query parameters named as an entity are not decoded."""
+        assert _sanitize_html('<a href="/x?a=1&copy=2">l</a>') == '<a href="/x?a=1&amp;copy=2">l</a>'
+
+    def test_encoded_scheme_is_removed(self) -> None:
+        """A javascript scheme hidden by entities is still dropped."""
+        for scheme in ("javascript&colon;", "&#106;avascript:", "java&Tab;script:"):
+            with self.subTest(scheme=scheme):
+                assert _sanitize_html(f'<a href="{scheme}alert(1)">l</a>') == "<a>l</a>"

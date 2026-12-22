@@ -27,10 +27,10 @@ from django.contrib.postgres.aggregates import ArrayAgg
 from django.core.exceptions import ObjectDoesNotExist
 from django.core.files.storage import default_storage
 from django.db.models import Max, Prefetch
-from django.db.models.functions import Length, Substr
+from django.db.models.functions import Length
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect, JsonResponse
 from django.shortcuts import redirect, render
-from django.utils.html import format_html
+from django.utils.html import escape, format_html
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
 
@@ -88,6 +88,7 @@ from larpmanager.utils.edit.orga import (
     orga_view,
 )
 from larpmanager.utils.io.download import orga_character_form_download
+from larpmanager.utils.services.answers import strip_paragraph_tags
 from larpmanager.utils.services.character import get_chars_relations
 from larpmanager.utils.services.writing import writing_list
 
@@ -376,18 +377,15 @@ def _orga_writing_answers(
     question: WritingQuestion,
     res: dict[str, str],
 ) -> None:
-    """Populate res with truncated text answers, keyed by element uuid, marking long ones for popup display."""
-    # Query answers with text truncation for preview
+    """Populate res with truncated and HTML-escaped text answers, keyed by element uuid, marking long ones for popup display."""
     que = WritingAnswer.objects.filter(question=question, element_id__in=element_ids)
-    que = que.annotate(short_text=Substr("text", 1, max_length))
-    que = que.values("element_id", "short_text")
     # Process each answer and mark long texts for popup display
-    for el in que:
-        answer = el["short_text"]
-        element_uuid = str(element_mapping[el["element_id"]])
-        if len(answer) == max_length:
+    for element_id, text in que.values_list("element_id", "text"):
+        answer = strip_paragraph_tags(text or "")
+        element_uuid = str(element_mapping[element_id])
+        if len(answer) >= max_length:
             popup.append(element_uuid)
-        res[element_uuid] = answer
+        res[element_uuid] = escape(answer[:max_length])
 
 
 def _orga_writing_choices(
@@ -398,7 +396,7 @@ def _orga_writing_choices(
     question: WritingQuestion,
     res: dict[str, list[str]],
 ) -> None:
-    """Populate res with lists of chosen option names, keyed by element uuid, ordered by option order."""
+    """Populate res with lists of HTML-escaped chosen option names, keyed by element uuid, ordered by option order."""
     # Build choice options dictionary
     cho = {}
     for opt in get_event_elements(event.id, WritingOption, context=context).filter(question=question):
@@ -412,7 +410,7 @@ def _orga_writing_choices(
         element_uuid = str(element_mapping[el.element_id])
         if element_uuid not in res:
             res[element_uuid] = []
-        res[element_uuid].append(cho[el.option_id])
+        res[element_uuid].append(escape(cho[el.option_id]))
 
 
 @login_required
@@ -468,13 +466,13 @@ def orga_writing_form_email(request: HttpRequest, event_slug: str, writing_type:
     # Convert option IDs to option names in final result
     n_res = {}
     for opt_id, value in res.items():
-        n_res[cho[opt_id]] = value
+        n_res[escape(cho[opt_id])] = value
 
     return JsonResponse(n_res)
 
 
 def _process_character_choices(context: dict, event: Event, mapping: dict, question: WritingQuestion) -> dict:
-    """Process all character choices for a question."""
+    """Group the characters, and their players, by chosen option of a question, as HTML-escaped values."""
     res = {}
     player_ids = {}
     character_ids = get_event_elements(event.id, Character, context=context).values_list("id", flat=True)
@@ -495,7 +493,7 @@ def _process_character_choices(context: dict, event: Event, mapping: dict, quest
             char_label = f"#{char['number']} {char_label}"
         if char.get("title"):
             char_label += " - " + char["title"]
-        res[el.option_id]["characters"].append(char_label)
+        res[el.option_id]["characters"].append(escape(char_label))
         if char.get("player_id"):
             player_ids[char["player_id"]] = (el.option_id, len(res[el.option_id]["emails"]))
             res[el.option_id]["emails"].append("")
@@ -505,8 +503,8 @@ def _process_character_choices(context: dict, event: Event, mapping: dict, quest
     for member_id, (option_id, idx) in player_ids.items():
         member = members.get(member_id)
         if member:
-            res[option_id]["emails"][idx] = member.email
-            res[option_id]["names"][idx] = member.display_member(context)
+            res[option_id]["emails"][idx] = escape(member.email)
+            res[option_id]["names"][idx] = escape(member.display_member(context))
 
     return res
 

@@ -55,12 +55,14 @@ LONG_TEXT_REG_EDITOR = "REG_EDITOR_" + "AAAAAAA " * 40
 LONG_HTML_REG_EDITOR = "<p>" + LONG_TEXT_REG_EDITOR + "</p>"
 
 LONG_TEXT_REG_PARA = "REG_PARA_" + "BBBBBB " * 40
+LONG_TEXT_REG_TEXT = "REG_TEXT_<b>" + "EEEEEEE " * 40
 LONG_TEXT_CHAR_EDITOR = "CHAR_EDITOR_" + "CCCCCCC " * 40
 LONG_HTML_CHAR_EDITOR = "<p>" + LONG_TEXT_CHAR_EDITOR + "</p>"
 LONG_TEXT_CHAR_PARA = "CHAR_PARA_" + "DDDDDDD " * 40
 
 REG_EDITOR_QUESTION = "reg advanced editor"
 REG_PARA_QUESTION = "reg multiline"
+REG_TEXT_QUESTION = "reg single line"
 CHAR_EDITOR_QUESTION = "char advanced editor"
 CHAR_PARA_QUESTION = "char multiline"
 
@@ -108,6 +110,20 @@ def test_orga_post_popup(pw_page: Any) -> None:
     logout(page)
     login_orga(page, live_server)
     verify_reg_paragraph_popup(page, live_server)
+
+    go_to(page, live_server, "/test/manage/registrations/")
+    delete_modal(page)
+
+    # Registration: single-line text question (t), loaded with an AJAX request
+    create_reg_text_question(page, live_server)
+
+    logout(page)
+    login_user(page, live_server)
+    register_with_long_text_answer(page, live_server)
+
+    logout(page)
+    login_orga(page, live_server)
+    verify_reg_text_popup(page, live_server)
 
 
 #------------------------------------------------------------------------
@@ -189,6 +205,39 @@ def verify_reg_paragraph_popup(page: Any, live_server: Any) -> None:
     popup = page.locator("#lm-modal")
     popup.wait_for(state="visible", timeout=SHORT_TIMEOUT)
     expect(popup).to_contain_text(LONG_TEXT_REG_PARA[:80])
+
+
+#------------------------------------------------------------------------
+# Registration: single-line text question
+#------------------------------------------------------------------------
+
+
+def create_reg_text_question(page: Any, live_server: Any) -> None:
+    go_to(page, live_server, "/test/manage/form/")
+    page.get_by_role("link", name="New").click()
+    edit_iframe = get_modal_iframe(page)
+    edit_iframe.locator("#id_typ").select_option("t")
+    edit_iframe.locator("#id_name").fill(REG_TEXT_QUESTION)
+    save_modal(page, edit_iframe)
+
+
+def register_with_long_text_answer(page: Any, live_server: Any) -> None:
+    go_to(page, live_server, "/test/register/")
+    page.get_by_role("textbox", name=REG_TEXT_QUESTION).fill(LONG_TEXT_REG_TEXT)
+    submit_register(page)
+
+
+def verify_reg_text_popup(page: Any, live_server: Any) -> None:
+    go_to(page, live_server, "/test/manage/registrations/")
+    page.get_by_role("link", name=REG_TEXT_QUESTION).click()
+    # The markup typed by the participant is shown as text, in the cell and in the popup
+    cell = page.locator("td", has_text="REG_TEXT_<b>").first
+    eye_icon = cell.locator(".post_popup")
+    eye_icon.wait_for(state="visible", timeout=SHORT_TIMEOUT)
+    eye_icon.click()
+    popup = page.locator("#lm-modal")
+    popup.wait_for(state="visible", timeout=SHORT_TIMEOUT)
+    expect(popup).to_contain_text(LONG_TEXT_REG_TEXT.strip())
 
 
 #------------------------------------------------------------------------

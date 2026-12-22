@@ -30,8 +30,6 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.postgres.aggregates import ArrayAgg
 from django.core.exceptions import ObjectDoesNotExist
 from django.db import transaction
-from django.db.models import Prefetch
-from django.db.models.functions import Substr
 from django.http import Http404, HttpRequest, HttpResponse, HttpResponseRedirect, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
@@ -77,7 +75,6 @@ from larpmanager.models.form import (
     RegistrationOption,
     RegistrationQuestion,
     RegistrationQuestionApplicable,
-    RegistrationQuestionType,
 )
 from larpmanager.models.member import LogOperationType, Member, Membership, get_user_membership
 from larpmanager.models.registration import (
@@ -86,8 +83,8 @@ from larpmanager.models.registration import (
     RegistrationTicket,
     TicketTier,
 )
-from larpmanager.models.utils import get_option_form_text
 from larpmanager.models.writing import Character, get_event_class_parent
+from larpmanager.templatetags.show_tags import sanitize_html
 from larpmanager.utils.auth.permission import has_event_permission
 from larpmanager.utils.core.checks import check_event_context
 from larpmanager.utils.core.common import get_discount, get_element_event, get_object_uuid, get_time_diff
@@ -96,10 +93,8 @@ from larpmanager.utils.io.download import _orga_registrations_acc, download
 from larpmanager.utils.registrations.context import _get_registration_fields, get_pre_registration, get_registration
 from larpmanager.utils.registrations.features import _save_questbuilder, lottery_info
 from larpmanager.utils.registrations.questions import (
-    get_ordered_registration_questions,
-    get_ranking_names,
-    get_registration_answers_by_question,
-    get_registration_choices_by_question,
+    can_access_registration_question,
+    get_accessible_registration_questions,
 )
 from larpmanager.utils.registrations.shared_requests import (
     assign_request,
@@ -108,6 +103,7 @@ from larpmanager.utils.registrations.shared_requests import (
     get_requests_owner_run,
 )
 from larpmanager.utils.security.confirm import confirm_post
+from larpmanager.utils.services.answers import AnswerKind, get_answer_kind, load_registration_answers
 from larpmanager.utils.services.bulk import handle_bulk_registrations
 from larpmanager.utils.users.member_flags import get_member_flags_html, member_flags_active
 from larpmanager.views.orga.member import member_field_correct
@@ -400,11 +396,14 @@ def registrations_popup(request: HttpRequest, context: dict) -> Any:
                 question = q
                 break
 
-        if not question:
+        if not question or not can_access_registration_question(context, question.get("allowed_map")):
             return JsonResponse({"k": 0})
 
         answer = RegistrationAnswer.objects.get(registration=registration, question_id=question["id"])
-        html_text = f"<h2>{registration} - {question['name']}</h2>" + answer.text
+        # Paragraph and editor answers may hold formatting, any other answer is plain text
+        is_html = question["typ"] in [BaseQuestionType.PARAGRAPH, BaseQuestionType.EDITOR]
+        answer_html = sanitize_html(answer.text) if is_html else escape(answer.text)
+        html_text = f"<h2>{escape(registration)} - {escape(question['name'])}</h2>{answer_html}"
         return JsonResponse({"k": 1, "v": html_text})
     except ObjectDoesNotExist:
         return JsonResponse({"k": 0})
@@ -691,54 +690,29 @@ def orga_registrations_accounting(request: HttpRequest, event_slug: str) -> Json
     return JsonResponse(res)
 
 
-def _get_ranking_form_list(context: dict, question: dict) -> dict[str, str]:
-    """Map registration uuid to the comma-separated ranked option names of a ranking question."""
-    names_by_uuid = {str(option["uuid"]): option["name"] for option in question.get("options", [])}
-    answers = RegistrationAnswer.objects.filter(question_id=question["id"], registration__run=context["run"])
-    return {
-        str(answer["registration__uuid"]): ", ".join(get_ranking_names(answer["text"], names_by_uuid))
-        for answer in answers.values("text", "registration__uuid")
-    }
+def _get_question_form_list(context: dict, question: dict) -> tuple[dict[str, str | list[str]], list[str]]:
+    """Map registration uuids to their answer to a question; also return uuids whose answer was truncated.
 
-
-def _can_access_registration_question(context: dict, question: dict) -> bool:
-    """Check if the user may see answers of a question restricted to specific organizers."""
-    allowed_map = question.get("allowed_map")
-    if "reg_que_allowed" not in context["features"] or not allowed_map or not allowed_map[0]:
-        return True
-    organizer = 1 in context["all_runs"].get(context["run"].id, {})
-    return organizer or context["member"].id in allowed_map
-
-
-def _get_choice_form_list(context: dict, question: dict) -> dict[str, list[str]]:
-    """Map registration uuids to the chosen option texts of a single/multiple choice question."""
-    # Use cached options instead of DB query
-    option_texts = {opt["id"]: get_option_form_text(opt) for opt in question.get("options", [])}
-
-    # Still need to query choices as they're registration-specific
-    res = {}
-    for el in RegistrationChoice.objects.filter(
-        question_id=question["id"], registration__run=context["run"]
-    ).select_related("registration"):
-        res.setdefault(str(el.registration.uuid), []).append(option_texts[el.option_id])
-    return res
-
-
-def _get_text_form_list(context: dict, question: dict) -> tuple[dict[str, str], list[str]]:
-    """Map registration uuids to truncated text answers; also return uuids whose answer was truncated."""
+    Choices are returned as list of option names, any other answer as text. Values are HTML-escaped,
+    since the page inserts them as markup.
+    """
     max_length = 100
-    answers = (
-        RegistrationAnswer.objects.filter(question_id=question["id"], registration__run=context["run"])
-        .annotate(short_text=Substr("text", 1, max_length))
-        .values("registration_id", "short_text", "registration__uuid")
-    )
+    kind = get_answer_kind(question["typ"])
+    answers = load_registration_answers(context["event"].id, [question], context, registration__run=context["run"])
     res = {}
     popup = []
-    for el in answers:
-        answer = el["short_text"]
-        if len(answer) == max_length:
-            popup.append(el["registration__uuid"])
-        res[el["registration__uuid"]] = answer
+    for registration_id, registration_uuid in Registration.objects.filter(run=context["run"]).values_list("id", "uuid"):
+        if not answers.has_answer(question["id"], registration_id):
+            continue
+        key = str(registration_uuid)
+        if kind is AnswerKind.CHOICE:
+            res[key] = [escape(name) for name in answers.get_items(question["id"], registration_id)]
+            continue
+        value = answers.get_value(question["id"], registration_id)
+        if kind is AnswerKind.TEXT and len(value) >= max_length:
+            value = value[:max_length]
+            popup.append(key)
+        res[key] = escape(value)
     return res, popup
 
 
@@ -767,17 +741,10 @@ def orga_registration_form_list(request: HttpRequest, event_slug: str) -> Any:
         ),
         None,
     )
-    if not q or not _can_access_registration_question(context, q):
+    if not q or not can_access_registration_question(context, q.get("allowed_map")):
         return None
 
-    res = {}
-    popup = []
-    if q["typ"] in [BaseQuestionType.SINGLE, BaseQuestionType.MULTIPLE]:
-        res = _get_choice_form_list(context, q)
-    elif q["typ"] in [BaseQuestionType.TEXT, BaseQuestionType.PARAGRAPH, BaseQuestionType.QUANTITY]:
-        res, popup = _get_text_form_list(context, q)
-    elif q["typ"] == RegistrationQuestionType.RANKING:
-        res = _get_ranking_form_list(context, q)
+    res, popup = _get_question_form_list(context, q)
 
     return JsonResponse({"res": res, "popup": popup, "q_uuid": str(q["uuid"])})
 
@@ -787,7 +754,8 @@ def orga_registration_form_email(request: HttpRequest, event_slug: str) -> JsonR
     """Generate email lists for registration question choices in JSON format.
 
     Returns email addresses and names of registrants grouped by their
-    answers to single or multiple choice registration questions.
+    answers to single or multiple choice registration questions. Values are HTML-escaped,
+    since the page inserts them as markup.
 
     Args:
         request: HTTP request object containing POST data with question ID
@@ -839,13 +807,13 @@ def orga_registration_form_email(request: HttpRequest, event_slug: str) -> JsonR
     for el in que.select_related("registration", "registration__member"):
         if el.option_id not in res:
             res[el.option_id] = {"emails": [], "names": []}
-        res[el.option_id]["emails"].append(el.registration.member.email)
-        res[el.option_id]["names"].append(el.registration.member.display_member(context))
+        res[el.option_id]["emails"].append(escape(el.registration.member.email))
+        res[el.option_id]["names"].append(escape(el.registration.member.display_member(context)))
 
     # Convert option IDs to option names in final result
     n_res = {}
     for opt_id, value in res.items():
-        n_res[cho[opt_id]] = value
+        n_res[escape(cho[opt_id])] = value
 
     return JsonResponse(n_res)
 
@@ -1142,36 +1110,13 @@ def orga_registration_requests(request: HttpRequest, event_slug: str) -> HttpRes
         Registration.objects.filter(run=context["run"], pending=True).order_by("-created").select_related("member")
     )
 
-    questions = list(
-        get_ordered_registration_questions(context, applicable=RegistrationQuestionApplicable.REQUEST).prefetch_related(
-            Prefetch("options", queryset=RegistrationOption.objects.order_by("order"))
-        )
-    )
+    questions = get_accessible_registration_questions(context, applicable=RegistrationQuestionApplicable.REQUEST)
     context["questions"] = questions
 
-    question_ids = [question.id for question in questions]
     registration_ids = [registration.id for registration in context["list"]]
-
-    answers_by_registration = get_registration_answers_by_question(question_ids, registration_id__in=registration_ids)
-    choices_by_registration = get_registration_choices_by_question(question_ids, registration_id__in=registration_ids)
-    ranking_names = {
-        question.id: {str(option.uuid): option.name for option in question.options.all()}
-        for question in questions
-        if question.typ == RegistrationQuestionType.RANKING
-    }
-
+    answers = load_registration_answers(context["event"].id, questions, context, registration_id__in=registration_ids)
     for registration in context["list"]:
-        cells = []
-        for question in questions:
-            if question.typ in (BaseQuestionType.SINGLE, BaseQuestionType.MULTIPLE):
-                value = ", ".join(choices_by_registration.get(registration.id, {}).get(question.id, []))
-            elif question.id in ranking_names:
-                raw = answers_by_registration.get(registration.id, {}).get(question.id, "")
-                value = ", ".join(get_ranking_names(raw, ranking_names[question.id]))
-            else:
-                value = answers_by_registration.get(registration.id, {}).get(question.id, "")
-            cells.append(value)
-        registration.request_cells = cells
+        registration.request_cells = [answers.get_value(question.id, registration.id) for question in questions]
 
     return render(request, "larpmanager/orga/registration_requests.html", context)
 

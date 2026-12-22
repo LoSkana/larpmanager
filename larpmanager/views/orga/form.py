@@ -48,7 +48,6 @@ from larpmanager.forms.base import DEFAULT_LIKERT_MAX
 from larpmanager.forms.registration import OrgaRegistrationTicketForm
 from larpmanager.models.form import (
     REGISTRATION_APPLICABLE_TO_TYPE,
-    BaseQuestionType,
     RegistrationOption,
     RegistrationQuestionApplicable,
     RegistrationQuestionType,
@@ -81,13 +80,11 @@ from larpmanager.utils.edit.orga import (
 )
 from larpmanager.utils.io.download import orga_registration_form_download, orga_tickets_download
 from larpmanager.utils.registrations.questions import (
+    get_accessible_registration_questions,
     get_ordered_registration_questions,
-    get_ranking_names,
-    get_ranking_names_by_question,
-    get_registration_answers_by_question,
-    get_registration_choices_by_question,
 )
 from larpmanager.utils.registrations.shared_requests import get_pointing_event_names, get_requests_owner_run
+from larpmanager.utils.services.answers import AnswerKind, FormAnswers, get_answer_kind, load_registration_answers
 
 
 @login_required
@@ -529,43 +526,29 @@ def _orga_single_applicable_answers(
     """Show, per participant, the answers to the questions of a single applicable form.
 
     Shared by matchmaker/debrief (and any future single-applicable-question orga review
-    page): ranking answers (raw comma-separated option uuids, or faction uuids for
-    RegistrationQuestionType.FACTION_PREFERENCE) are resolved into ranked names.
+    page): the items of ranking answers are shown numbered.
     """
     context = check_event_context(request, event_slug, permission_slug)
     context["page_info"] = page_info
 
-    questions = list(
-        get_ordered_registration_questions(context, applicable=applicable).prefetch_related(
-            Prefetch("options", queryset=RegistrationOption.objects.order_by("order"))
-        )
-    )
+    questions = get_accessible_registration_questions(context, applicable=applicable)
     context["questions"] = questions
 
     registrations = (
         get_active_registrations(context["run"].id).select_related("member").order_by("member__name", "member__surname")
     )
 
-    question_ids = [question.id for question in questions]
-
-    answers_by_registration = get_registration_answers_by_question(question_ids, registration__run=context["run"])
-    choices_by_registration = get_registration_choices_by_question(question_ids, registration__run=context["run"])
-
-    ranking_names = get_ranking_names_by_question(context, questions)
+    answers = load_registration_answers(context["event"].id, questions, context, registration__run=context["run"])
 
     rows = []
     for registration in registrations:
         cells = []
         has_answer = False
         for question in questions:
-            if question.typ in (BaseQuestionType.SINGLE, BaseQuestionType.MULTIPLE):
-                value = ", ".join(choices_by_registration.get(registration.id, {}).get(question.id, []))
-            elif question.id in ranking_names:
-                raw = answers_by_registration.get(registration.id, {}).get(question.id, "")
-                names = get_ranking_names(raw, ranking_names[question.id])
-                value = ", ".join(f"{i}. {name}" for i, name in enumerate(names, start=1))
-            else:
-                value = answers_by_registration.get(registration.id, {}).get(question.id, "")
+            items = answers.get_items(question.id, registration.id)
+            if get_answer_kind(question.typ) is AnswerKind.RANKING:
+                items = [f"{i}. {name}" for i, name in enumerate(items, start=1)]
+            value = ", ".join(items)
             if value:
                 has_answer = True
             cells.append(value)
@@ -574,26 +557,24 @@ def _orga_single_applicable_answers(
 
     context["rows"] = rows
     context["likert_charts"] = _get_likert_charts(questions, rows)
-    context["ranking_charts"] = _get_ranking_charts(questions, answers_by_registration, rows, ranking_names)
+    context["ranking_charts"] = _get_ranking_charts(questions, answers, rows)
 
     return render(request, template, context)
 
 
-def _get_ranking_charts(
-    questions: list, answers_by_registration: dict, rows: list, ranking_names: dict[int, dict[str, str]]
-) -> list:
+def _get_ranking_charts(questions: list, answers: FormAnswers, rows: list) -> list:
     """Build per-question average rank of each item, for bar charts (lower is better).
 
     Items left out of a partial ranking are not counted for that participant.
     """
     ranking_charts = []
     for question in questions:
-        if question.id not in ranking_names:
+        if get_answer_kind(question.typ) is not AnswerKind.RANKING:
             continue
-        names_by_uuid = ranking_names[question.id]
+        names_by_uuid = answers.get_ranking_items(question.id)
         positions = {item_uuid: [] for item_uuid in names_by_uuid}
         for row in rows:
-            raw = answers_by_registration.get(row["registration"].id, {}).get(question.id, "")
+            raw = answers.get_text(question.id, row["registration"].id)
             ranked = [item_uuid for item_uuid in raw.split(",") if item_uuid in names_by_uuid]
             for position, item_uuid in enumerate(ranked, start=1):
                 positions[item_uuid].append(position)

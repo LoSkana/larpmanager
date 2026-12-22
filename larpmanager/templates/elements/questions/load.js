@@ -68,7 +68,7 @@ function load_question(el) {
             let vl = data[r];
             if (vl.constructor === Array) vl = vl.join(" | ");
 
-            if (popup.has(parseInt(r)))
+            if (popup.has(r))
                 vl += "... <a href='#' class='post_popup' pop='{0}' fie='{1}'><i class='fas fa-eye'></i></a>".format(r, q_uuid);
 
             Object.keys(window.datatables).forEach(function(key) {
