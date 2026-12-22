@@ -37,16 +37,12 @@ from larpmanager.accounting.registration import registration_payments_status
 from larpmanager.cache.config import get_event_config
 from larpmanager.cache.registration_lookup import get_active_registrations
 from larpmanager.cache.writing import get_writing_element_fields_batch
-from larpmanager.models.form import BaseQuestionType, QuestionApplicable, RegistrationQuestionType
+from larpmanager.models.form import QuestionApplicable
 from larpmanager.models.registration import CheckIn, Registration
 from larpmanager.models.writing import Faction, FactionType
 from larpmanager.utils.core.checks import check_event_context
-from larpmanager.utils.registrations.questions import (
-    get_ordered_registration_questions,
-    get_ranking_names,
-    get_registration_answers_by_question,
-    get_registration_choices_by_question,
-)
+from larpmanager.utils.registrations.questions import get_accessible_registration_questions
+from larpmanager.utils.services.answers import FormAnswers, load_registration_answers
 
 
 def _resolve_registration(run_id: int, registration_uuid: str) -> Registration:
@@ -89,18 +85,11 @@ def _truncate_detail(value: str) -> str:
     return Truncator(value).chars(DETAIL_VALUE_MAX_LENGTH, truncate="...")
 
 
-def _registration_addons(
-    questions: list, answers: dict[int, str], choices: dict[int, list[str]], ranking_names: dict[int, dict]
-) -> list[dict]:
+def _registration_addons(questions: list, answers: FormAnswers, registration_id: int) -> list[dict]:
     """Return the non-empty registration answers of one registration as name/value pairs."""
     addons = []
     for question in questions:
-        if question.typ in (BaseQuestionType.SINGLE, BaseQuestionType.MULTIPLE):
-            value = ", ".join(choices.get(question.id, []))
-        elif question.typ == RegistrationQuestionType.RANKING:
-            value = ", ".join(get_ranking_names(answers.get(question.id, ""), ranking_names[question.id]))
-        else:
-            value = answers.get(question.id, "")
+        value = answers.get_value(question.id, registration_id)
         if value:
             addons.append({"name": question.name, "value": _truncate_detail(value)})
     return addons
@@ -133,15 +122,8 @@ def _registration_details(context: dict, registrations: list[Registration]) -> d
     context["show_all"] = "1"
     registration_ids = [registration.id for registration in registrations]
 
-    questions = list(get_ordered_registration_questions(context).prefetch_related("options"))
-    question_ids = [question.id for question in questions]
-    answers = get_registration_answers_by_question(question_ids, registration_id__in=registration_ids)
-    choices = get_registration_choices_by_question(question_ids, registration_id__in=registration_ids)
-    ranking_names = {
-        question.id: {str(option.uuid): option.name for option in question.options.all()}
-        for question in questions
-        if question.typ == RegistrationQuestionType.RANKING
-    }
+    questions = get_accessible_registration_questions(context)
+    answers = load_registration_answers(context["event"].id, questions, context, registration_id__in=registration_ids)
 
     first_characters = {}
     for registration in registrations:
@@ -158,9 +140,7 @@ def _registration_details(context: dict, registrations: list[Registration]) -> d
 
     details = {}
     for registration in registrations:
-        addons = _registration_addons(
-            questions, answers.get(registration.id, {}), choices.get(registration.id, {}), ranking_names
-        )
+        addons = _registration_addons(questions, answers, registration.id)
 
         faction_name = ""
         character_fields = []

@@ -34,19 +34,32 @@ from larpmanager.utils.io.upload.csv_file import _get_file
 from larpmanager.utils.io.upload.parsing import _is_missing, _to_decimal, _to_int
 from larpmanager.utils.io.upload.writing import _assign_choice_answer, _get_questions
 from larpmanager.utils.registrations.characters import get_character_full_options, get_character_full_options_warning
+from larpmanager.utils.registrations.questions import get_accessible_cached_questions
 
 if TYPE_CHECKING:
     from django.forms import Form
+
+# Columns identifying the participant and their characters, never treated as answers to a question
+_RESERVED_COLUMNS = frozenset({"email", "characters"})
 
 
 def registrations_load(context: dict, uploaded_file_form: Form) -> list[str]:
     """Load registration data from uploaded CSV file."""
     (input_dataframe, processing_logs) = _get_file(context, uploaded_file_form.cleaned_data["first"], 0)
 
-    registration_questions = get_cached_registration_questions(context["event"].id)
-    questions_mapping = _get_questions(registration_questions)
+    accessible_questions = get_accessible_cached_questions(context)
+    questions_mapping = _get_questions(accessible_questions)
 
     if input_dataframe is not None:
+        # Drop the columns of the questions the current member may not see
+        accessible_names = {question["name"].lower() for question in accessible_questions}
+        all_names = {question["name"].lower() for question in get_cached_registration_questions(context["event"].id)}
+        restricted_names = all_names - accessible_names - _RESERVED_COLUMNS
+        restricted = [name for name in input_dataframe.columns if name in restricted_names]
+        if restricted:
+            processing_logs.append(f"WARN - columns ignored: {', '.join(restricted)}")
+            input_dataframe = input_dataframe.drop(columns=restricted)
+
         if len(input_dataframe) > MAX_CSV_ROWS:
             return [f"ERR - File too large: {len(input_dataframe)} rows exceeds limit of {MAX_CSV_ROWS}"]
         for registration_row in input_dataframe.to_dict(orient="records"):

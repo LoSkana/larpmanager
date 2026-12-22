@@ -394,7 +394,7 @@ class TestCacheSignals(BaseTestCase):
 
         mock_reset.assert_called_once_with(role_pk)
 
-    @patch("larpmanager.utils.registrations.signals.clear_registration_accounting_cache")
+    @patch("larpmanager.accounting.recompute.clear_registration_accounting_cache")
     def test_registration_post_save_resets_accounting_cache(self, mock_reset: Any) -> None:
         """Test that Registration post_save signal resets accounting cache"""
         registration = self.get_registration()
@@ -403,7 +403,7 @@ class TestCacheSignals(BaseTestCase):
 
         mock_reset.assert_called_once_with(registration.run_id)
 
-    @patch("larpmanager.utils.registrations.signals.clear_registration_accounting_cache")
+    @patch("larpmanager.accounting.recompute.clear_registration_accounting_cache")
     def test_registration_post_delete_resets_accounting_cache(self, mock_reset: Any) -> None:
         """Test that Registration post_delete signal resets accounting cache"""
         registration = self.get_registration()
@@ -653,7 +653,7 @@ class TestCacheSignals(BaseTestCase):
 
         mock_reset.assert_called_once_with(event.id)
 
-    @patch("larpmanager.utils.registrations.signals.clear_registration_counts_cache")
+    @patch("larpmanager.accounting.recompute.clear_registration_counts_cache")
     def test_registration_post_save_resets_registration_cache(self, mock_reset: Any) -> None:
         """Test that Registration post_save signal resets registration cache"""
         registration = self.get_registration()
@@ -1011,8 +1011,8 @@ class TestSoftDeleteSignals(BaseTestCase):
 
         mock_ctx.assert_called_once()
 
-    @patch("larpmanager.utils.registrations.signals.clear_registration_accounting_cache")
-    @patch("larpmanager.utils.registrations.signals.handle_registration_accounting_updates")
+    @patch("larpmanager.accounting.recompute.clear_registration_accounting_cache")
+    @patch("larpmanager.accounting.recompute.update_registration_accounting")
     def test_registration_soft_delete_skips_accounting_recompute(self, mock_accounting: Any, mock_clear: Any) -> None:
         """Test that soft deleting a registration clears caches without recomputing its accounting"""
         registration = self.create_registration()

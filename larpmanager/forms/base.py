@@ -74,6 +74,7 @@ from larpmanager.models.utils import (
 from larpmanager.models.writing import Faction, get_event_class_parent, get_event_elements
 from larpmanager.utils.core.validators import upload_file_validator
 from larpmanager.utils.io.media import organization_path, skin_css_storage
+from larpmanager.utils.registrations.capacity import get_remaining_option_spots
 from larpmanager.utils.registrations.questions import sanitize_ranking
 
 if TYPE_CHECKING:
@@ -888,13 +889,8 @@ class BaseRegistrationForm(BaseModelFormRun):
 
         # If option wasn't previously chosen, check availability
         if not option_already_chosen:
-            # Get the registration count key for this option
-            option_key = self.get_option_key_count(option)
-            remaining_availability = option.get("max_available", 0)
-
             # Calculate remaining availability based on current registrations
-            if option_key in registration_count_by_option:
-                remaining_availability -= registration_count_by_option[option_key]
+            remaining_availability = self.get_remaining_spots(option, registration_count_by_option)
 
             # Handle unavailable options or add availability info to name
             if remaining_availability <= 0:
@@ -984,10 +980,9 @@ class BaseRegistrationForm(BaseModelFormRun):
             msg = _("Invalid ticket selection")
             raise ValidationError(msg) from err
 
-    def get_option_key_count(self, option: dict | BaseModel) -> str:
-        """Generate counting key for option availability tracking."""
-        option_id = option["id"] if isinstance(option, dict) else option.id
-        return f"option_{option_id}"
+    def get_remaining_spots(self, option: dict, counts: dict) -> int:
+        """Return the spots left for a limited option."""
+        return get_remaining_option_spots(option["id"], option.get("max_available", 0), counts)
 
     def init_orga_fields(self, registration_section: str | None = None) -> list[str]:
         """Initialize form fields for organizer view with registration questions.

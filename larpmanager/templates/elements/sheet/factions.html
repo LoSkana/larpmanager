@@ -51,12 +51,23 @@
                             {% endif %}
                         {% endif %}
                     {% endwith %}
+                {% elif question.typ == "file" %}
+                    {% with fact.fields|get:idx as field %}
+                        {% if field %}
+                            {% if screen or question.printable %}
+                                <div class="go-inline">
+                                    <b>{{ question.name }}:&nbsp;</b><a href="{{ field|storage_url:event }}"
+                                                                        target="_blank">{{ field|storage_filename }}</a>
+                                </div>
+                            {% endif %}
+                        {% endif %}
+                    {% endwith %}
                 {% else %}
                     {% with fact.fields|get:idx as field %}
                         {% if field %}
                             {% if screen or question.printable %}
                                 <div class="go-inline">
-                                    <b>{{ question.name }}:&nbsp;</b>{% get_character_field field options %}
+                                    <b>{{ question.name }}:&nbsp;</b>{% get_character_field field fact.options %}
                                 </div>
                             {% endif %}
                         {% endif %}

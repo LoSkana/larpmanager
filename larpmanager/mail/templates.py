@@ -34,11 +34,10 @@ from larpmanager.cache.config import get_association_config
 from larpmanager.cache.feature import get_event_features
 from larpmanager.cache.question import get_cached_registration_questions, skip_registration_question
 from larpmanager.models.association import Association
-from larpmanager.models.form import BaseQuestionType, RegistrationAnswer, RegistrationChoice, RegistrationQuestionType
 from larpmanager.models.member import Membership, get_user_membership
 from larpmanager.utils.core.headers import get_association_url, get_url, hdr, hdr_run
 from larpmanager.utils.registrations.characters import format_full_options, get_character_full_options
-from larpmanager.utils.registrations.questions import get_ranking_names
+from larpmanager.utils.services.answers import AnswerKind, get_answer_kind, load_registration_answers
 
 if TYPE_CHECKING:
     from larpmanager.models.accounting import AccountingItemExpense, AccountingItemOther, AccountingItemPayment
@@ -515,14 +514,6 @@ def get_password_reset_url(membership: Membership) -> str:
     return get_url(f"reset/{reset_token_parts[0]}/{reset_token_parts[1]}/", membership.association)
 
 
-def _format_text_answer(question: dict, answer_text: str) -> str:
-    """Format a text answer for display, resolving ranking uuids into comma-separated option names."""
-    if question["typ"] != RegistrationQuestionType.RANKING:
-        return answer_text
-    names_by_uuid = {str(option["uuid"]): option["name"] for option in question["options"]}
-    return ", ".join(get_ranking_names(answer_text, names_by_uuid))
-
-
 def get_registration_options(instance: object) -> list[tuple[str, str]]:
     """Get formatted list of registration options and answers for display.
 
@@ -543,58 +534,20 @@ def get_registration_options(instance: object) -> list[tuple[str, str]]:
         Choice questions are formatted as comma-separated option names.
 
     """
-    formatted_results = []
-    applicable_questions = []
-    question_ids_cache = []
-
-    # Get event features and filter applicable questions
     event_id = get_run_event_id(instance.run_id)
     event_features = get_event_features(event_id)
-    for question in get_cached_registration_questions(event_id):
-        if skip_registration_question(question, instance, event_features):
+    questions = [
+        question
+        for question in get_cached_registration_questions(event_id)
+        if not skip_registration_question(question, instance, event_features)
+    ]
+    answers = load_registration_answers(event_id, questions, registration=instance)
+
+    formatted_results = []
+    for question in questions:
+        if not answers.has_answer(question["id"], instance.id):
             continue
-        applicable_questions.append(question)
-        question_ids_cache.append(question["id"])
-
-    # Fetch text answers for all relevant questions
-    text_answers_by_question = {}
-    for answer in RegistrationAnswer.objects.filter(
-        question_id__in=question_ids_cache,
-        registration=instance,
-        question__typ__in=[
-            BaseQuestionType.TEXT,
-            BaseQuestionType.PARAGRAPH,
-            BaseQuestionType.EDITOR,
-            BaseQuestionType.QUANTITY,
-            RegistrationQuestionType.RANKING,
-        ],
-    ):
-        text_answers_by_question[answer.question_id] = answer.text
-
-    # Fetch choice answers and group by question
-    choice_options_by_question = {}
-    for choice in RegistrationChoice.objects.filter(
-        question_id__in=question_ids_cache,
-        registration=instance,
-        question__typ__in=[BaseQuestionType.SINGLE, BaseQuestionType.MULTIPLE],
-    ).select_related(
-        "option",
-    ):
-        if choice.question_id not in choice_options_by_question:
-            choice_options_by_question[choice.question_id] = []
-        choice_options_by_question[choice.question_id].append(choice.option)
-
-    # Build result list with question names and formatted answers
-    if len(applicable_questions) > 0:
-        for question in applicable_questions:
-            # Handle multiple choice questions
-            if question["id"] in choice_options_by_question:
-                formatted_choices = ",".join([option.name for option in choice_options_by_question[question["id"]]])
-                formatted_results.append((question["name"], formatted_choices))
-
-            # Handle text answer questions, resolving ranking uuids into option names
-            if question["id"] in text_answers_by_question:
-                answer_text = _format_text_answer(question, text_answers_by_question[question["id"]])
-                formatted_results.append((question["name"], answer_text))
+        separator = "," if get_answer_kind(question["typ"]) is AnswerKind.CHOICE else ", "
+        formatted_results.append((question["name"], answers.get_value(question["id"], instance.id, separator)))
 
     return formatted_results

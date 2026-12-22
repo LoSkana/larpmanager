@@ -30,25 +30,22 @@ from larpmanager.cache.character import get_event_cache_all
 from larpmanager.cache.config import get_event_config
 from larpmanager.cache.question import get_cached_registration_questions, get_cached_writing_questions
 from larpmanager.models.experience import AbilityExp
-from larpmanager.models.form import (
-    QuestionApplicable,
-    RegistrationAnswer,
-    RegistrationChoice,
-    WritingAnswer,
-    WritingChoice,
-)
+from larpmanager.models.form import QuestionApplicable
 from larpmanager.models.registration import RegistrationCharacterRel
 from larpmanager.models.writing import Character, Plot, PlotCharacterRel, Relationship, get_event_class_parent
 from larpmanager.utils.core.common import check_field
-from larpmanager.utils.edit.backend import _get_values_mapping
+from larpmanager.utils.edit.backend import _get_field_value
 from larpmanager.utils.io.download.columns import _get_reg_type_names
-from larpmanager.utils.registrations.questions import get_ranking_names
+from larpmanager.utils.registrations.questions import can_access_registration_question
+from larpmanager.utils.services.answers import load_registration_answers, load_writing_answers
 
 if TYPE_CHECKING:
     from django.db.models import QuerySet
 
 
-def export_data(context: dict, model_type: type, *, member_cover: bool = False) -> list[tuple[str, list, list]]:
+def export_data(
+    context: dict, model_type: type, *, member_cover: bool = False, all_questions: bool = False
+) -> list[tuple[str, list, list]]:
     """Export model data to structured format with questions and answers.
 
     Processes data export for various model types with question handling,
@@ -58,6 +55,7 @@ def export_data(context: dict, model_type: type, *, member_cover: bool = False) 
         context: Context dictionary containing export configuration and features
         model_type: Model class to export data from
         member_cover: Whether to include member cover images in export
+        all_questions: Whether to include the registration questions the current member may not see
 
     Returns:
         List of tuples containing (model_name, headers, data_rows) for export
@@ -70,7 +68,7 @@ def export_data(context: dict, model_type: type, *, member_cover: bool = False) 
 
     # Apply filters and prepare query based on model type
     queryset = _download_prepare(context, model_name, queryset, model_type)
-    _prepare_export(context, model_name, queryset)
+    _prepare_export(context, model_name, queryset, all_questions=all_questions)
 
     # Process each record to extract data rows
     headers = None
@@ -153,12 +151,11 @@ def export_relationships(context: Any) -> Any:
     return [("relationships", column_headers, relationship_rows)]
 
 
-def _prepare_export(context: dict, model: str, query: QuerySet) -> None:
+def _prepare_export(context: dict, model: str, query: QuerySet, *, all_questions: bool = False) -> None:
     """Prepare data for export operations.
 
-    Processes questions, choices, and answers for data export functionality,
-    organizing the data by question type and element relationships for
-    registration and character model exports.
+    Loads the questions of the model and their answers, and the member assigned
+    to each character for character exports.
 
     Args:
         context: Context dictionary containing export configuration and data.
@@ -166,13 +163,14 @@ def _prepare_export(context: dict, model: str, query: QuerySet) -> None:
         model: String identifier for the Django model to export data from.
             Expected values: "registration", "character", or other model names.
         query: QuerySet containing the filtered data to export.
+        all_questions: Whether to include the registration questions the current member may not see.
 
     Returns:
         None: Function modifies context in-place, adding the following keys:
             - applicable: Question applicability filter
-            - answers: Dictionary mapping question_id -> element_id -> answer_text
-            - choices: Dictionary mapping question_id -> element_id -> [choice_names]
+            - answers: FormAnswers of the exported elements
             - questions: List of applicable questions for the model
+            - restricted_types: Types of the registration questions left out, as the member may not see them
             - assignments: (character model only) character_id -> member mapping
 
     """
@@ -180,51 +178,22 @@ def _prepare_export(context: dict, model: str, query: QuerySet) -> None:
     # noinspection PyProtectedMember
     applicable_questions = QuestionApplicable.get_applicable(model)
 
-    # Initialize data structures for export organization
-    choices_by_question_and_element: dict[int, dict[int, list[str]]] = {}
-    answers_by_question_and_element: dict[int, dict[int, str]] = {}
-    applicable_question_list: list = []
-
-    # Process questions, choices, and answers if applicable or for registration model
-    if applicable_questions or model == "registration":
-        # Determine model-specific classes and field names
-        is_registration_model = model == "registration"
-        choices_class = RegistrationChoice if is_registration_model else WritingChoice
-        answers_class = RegistrationAnswer if is_registration_model else WritingAnswer
-        reference_field_name = "registration_id" if is_registration_model else "element_id"
-
-        # Extract element IDs from query for filtering related objects
-        element_ids = {element.id for element in query}
-
-        # Get applicable questions for the event
-        if is_registration_model:
-            applicable_question_list = get_cached_registration_questions(context["event"].id)
-        else:
-            applicable_question_list = get_cached_writing_questions(context["event"].id, applicable_questions)
-
-        # Extract question IDs for efficient database filtering
-        question_ids = {question["id"] for question in applicable_question_list}
-        filter_kwargs = {"question_id__in": question_ids, f"{reference_field_name}__in": element_ids}
-
-        # Process multiple choice answers and organize by question and element
-        question_choices = choices_class.objects.filter(**filter_kwargs)
-        for choice in question_choices.select_related("option"):
-            element_id = getattr(choice, reference_field_name)
-            # Initialize nested dictionaries as needed
-            if choice.question_id not in choices_by_question_and_element:
-                choices_by_question_and_element[choice.question_id] = {}
-            if element_id not in choices_by_question_and_element[choice.question_id]:
-                choices_by_question_and_element[choice.question_id][element_id] = []
-            choices_by_question_and_element[choice.question_id][element_id].append(choice.option.name)
-
-        # Process text answers and organize by question and element
-        question_answers = answers_class.objects.filter(**filter_kwargs)
-        for answer in question_answers:
-            element_id = getattr(answer, reference_field_name)
-            # Initialize nested dictionary as needed
-            if answer.question_id not in answers_by_question_and_element:
-                answers_by_question_and_element[answer.question_id] = {}
-            answers_by_question_and_element[answer.question_id][element_id] = answer.text
+    questions: list = []
+    restricted_types: set[str] = set()
+    answers = None
+    event_id = context["event"].id
+    if model == "registration":
+        for question in get_cached_registration_questions(event_id):
+            if all_questions or can_access_registration_question(context, question.get("allowed_map")):
+                questions.append(question)
+            else:
+                restricted_types.add(question["typ"])
+        answers = load_registration_answers(
+            event_id, questions, context, registration_id__in={element.id for element in query}
+        )
+    elif applicable_questions:
+        questions = get_cached_writing_questions(event_id, applicable_questions)
+        answers = load_writing_answers(event_id, questions, {element.id for element in query}, context)
 
     # Special handling for character model: build character-to-member assignments
     if model == "character":
@@ -236,9 +205,9 @@ def _prepare_export(context: dict, model: str, query: QuerySet) -> None:
 
     # Update context with all prepared export data
     context["applicable"] = applicable_questions
-    context["answers"] = answers_by_question_and_element
-    context["choices"] = choices_by_question_and_element
-    context["questions"] = applicable_question_list
+    context["answers"] = answers
+    context["questions"] = questions
+    context["restricted_types"] = restricted_types
 
 
 def _get_applicable_row(context: dict, element: object, model: str, *, member_cover: bool = False) -> tuple[list, list]:
@@ -250,8 +219,7 @@ def _get_applicable_row(context: dict, element: object, model: str, *, member_co
     Args:
         context: Context dictionary containing:
             - questions: List of question objects
-            - answers: Dict mapping question IDs to element answers
-            - choices: Dict mapping question IDs to element choice selections
+            - answers: FormAnswers of the exported elements
             - applicable: QuestionApplicable enum value
         element: Element instance (registration, character, etc.) to extract data from
         model: Model type identifier ('registration', 'character', etc.)
@@ -275,10 +243,6 @@ def _get_applicable_row(context: dict, element: object, model: str, *, member_co
         column_headers.append("quest")
         row_values.append(element.quest.name if element.quest else "")
 
-    # Extract answers and choices from context
-    question_answers = context["answers"]
-    question_choices = context["choices"]
-
     # Registration question types that are already handled
     handled_reg_types = {"ticket", "additional_tickets", "pay_what_you_want", "reg_quotas", "reg_surcharges"}
 
@@ -288,39 +252,13 @@ def _get_applicable_row(context: dict, element: object, model: str, *, member_co
             continue
         column_headers.append(question["name"])
 
-        cell_value = _get_question_cell(question, element, question_answers, question_choices)
+        cell_value = _get_field_value(element, question, context["answers"])
 
         # Clean value for export format (remove tabs, convert newlines)
         cell_value = cell_value.replace("\t", "").replace("\n", "<br />")
         row_values.append(cell_value)
 
     return row_values, column_headers
-
-
-def _get_question_cell(question: dict, element: object, question_answers: dict, question_choices: dict) -> str:
-    """Return the export value of a question for the given element."""
-    # Get element-specific value mapping for special question types
-    question_type_mapping = _get_values_mapping(element)
-    element_answers = question_answers.get(question["id"], {})
-
-    # Handle mapped question types (direct element attributes)
-    if question["typ"] in question_type_mapping:
-        return question_type_mapping[question["typ"]]()
-
-    # Handle text-based question types (paragraph, text, email, computed)
-    if question["typ"] in {"p", "t", "e", "c", "concept"}:
-        return element_answers.get(element.id, "")
-
-    # Handle ranking question types, as comma-separated ranked option names
-    if question["typ"] == "r":
-        names_by_uuid = {str(option["uuid"]): option["name"] for option in question["options"]}
-        return ", ".join(get_ranking_names(element_answers.get(element.id, ""), names_by_uuid))
-
-    # Handle choice-based question types (single, multiple)
-    if question["typ"] in {"s", "m"}:
-        return ", ".join(question_choices.get(question["id"], {}).get(element.id, []))
-
-    return ""
 
 
 def _row_header(
@@ -378,12 +316,13 @@ def _append_member_columns(
 def _row_header_registration(
     context: dict, el: object, member: object | None, header_columns: list, row_values: list
 ) -> None:
-    """Append participant, ticket, and additional registration columns."""
+    """Append participant, ticket, and additional registration columns, except those of restricted questions."""
     _append_member_columns(member, "Participant", "Email", header_columns, row_values)
 
     type_names = _get_reg_type_names(context.get("questions", []))
-    row_values.append(el.ticket.name if el.ticket is not None else "")
-    header_columns.append(type_names.get("ticket", _("Ticket")))
+    if "ticket" not in context.get("restricted_types", ()):
+        row_values.append(el.ticket.name if el.ticket is not None else "")
+        header_columns.append(type_names.get("ticket", _("Ticket")))
 
     _header_regs(context, el, header_columns, row_values, type_names)
 
@@ -443,7 +382,8 @@ def _header_regs(
     key and val lists in-place.
 
     Args:
-        context: Context dictionary containing features configuration and feature names
+        context: Context dictionary containing features configuration, feature names, and
+            the restricted question types whose columns are left out
         registration: Registration element object with registration data and relationships
         column_headers: List to append column headers to (modified in-place)
         column_values: List to append column values to (modified in-place)
@@ -455,6 +395,7 @@ def _header_regs(
     """
     if type_names is None:
         type_names = {}
+    restricted_types = context.get("restricted_types", ())
 
     # Add additional registrations if question exists
     if "additional_tickets" in type_names:
@@ -467,17 +408,18 @@ def _header_regs(
         column_values.append(", ".join([row.character.name for row in registration.rcrs.all()]))
 
     # Add pay-what-you-want pricing if enabled
-    if "pay_what_you_want" in context["features"]:
+    if "pay_what_you_want" in context["features"] and "pay_what_you_want" not in restricted_types:
         column_values.append(registration.pay_what)
         column_headers.append(type_names.get("pay_what_you_want", "PWYW"))
 
     # Include surcharge information if feature is active
-    if "surcharge" in context["features"]:
+    if "surcharge" in context["features"] and "reg_surcharges" not in restricted_types:
         column_values.append(registration.surcharge)
         column_headers.append(type_names.get("reg_surcharges", _("Surcharge")))
 
     # Add quota information for installment or quota-based registrations
-    if "reg_quotas" in context["features"] or "reg_installments" in context["features"]:
+    has_quotas = "reg_quotas" in context["features"] or "reg_installments" in context["features"]
+    if has_quotas and "reg_quotas" not in restricted_types:
         column_values.append(registration.quota)
         column_headers.append(type_names.get("reg_quotas", _("Next quota")))
 

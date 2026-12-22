@@ -21,6 +21,7 @@
 """Tests for the PayPal Orders v2 gateway and the gateway configuration check"""
 
 import json
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from typing import Any
@@ -30,7 +31,7 @@ from django.core.cache import cache
 from django.test import RequestFactory
 from django.urls import reverse
 
-from larpmanager.accounting.gateway import GatewayError, missing_gateway_keys
+from larpmanager.accounting.gateway import GatewayError
 from larpmanager.accounting.gateway.paypal_v2 import (
     PaypalV2AlreadyPaidError,
     PaypalV2CaptureRejectedError,
@@ -43,6 +44,7 @@ from larpmanager.accounting.gateway.paypal_v2 import (
     paypal_v2_webhook,
     set_paypal_v2_pending,
 )
+from larpmanager.accounting.gateway.registry import PAYMENT_GATEWAYS, missing_gateway_keys
 from larpmanager.accounting.payment import _prepare_gateway_form, get_payment_form
 from larpmanager.forms.accounting import ExePaymentSettingsForm
 from larpmanager.mail.accounting import notify_gateway_not_configured
@@ -52,6 +54,12 @@ from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.views.user.accounting import _get_cancelled_invoice, accounting_paypal_go
 
 PAYPAL_MODULE = "larpmanager.accounting.gateway.paypal_v2"
+
+
+def _fake_form(slug: str, form: MagicMock) -> Any:
+    """Replace in the registry the form of a gateway with a fake one."""
+    return patch.dict(PAYMENT_GATEWAYS, {slug: replace(PAYMENT_GATEWAYS[slug], prepare_form=form)})
+
 
 
 def _response(status_code: int, data: dict | None = None) -> MagicMock:
@@ -281,8 +289,7 @@ class TestPaypalV2(BaseTestCase):
 
         self.assertIsNone(get_paypal_v2_cancel_error(self.context, self.invoice))
 
-    @patch("larpmanager.accounting.payment.get_stripe_form")
-    def test_payment_blocked_while_capture_pending(self, mock_form: Any) -> None:
+    def test_payment_blocked_while_capture_pending(self) -> None:
         """Test a pending capture blocks any payment method on the same invoice key"""
         set_paypal_v2_pending(self.invoice)
         stripe_invoice = PaymentInvoice.objects.create(
@@ -295,7 +302,9 @@ class TestPaypalV2(BaseTestCase):
         )
         context = {"stripe_sk_api": "sk", "stripe_webhook_secret": "whsec"}
 
-        _prepare_gateway_form(MagicMock(), context, stripe_invoice, Decimal(100), "stripe", require_receipt=False)
+        mock_form = MagicMock()
+        with _fake_form("stripe", mock_form):
+            _prepare_gateway_form(MagicMock(), context, stripe_invoice, Decimal(100), "stripe", require_receipt=False)
 
         self.assertTrue(context["payment_pending"])
         mock_form.assert_not_called()
@@ -564,11 +573,10 @@ class TestGatewayConfiguration(BaseTestCase):
         mock_notify.assert_not_called()
 
     @patch("larpmanager.accounting.payment.notify_gateway_not_configured")
-    @patch("larpmanager.accounting.payment.get_stripe_form")
     @patch("larpmanager.accounting.payment.payment_error_info", return_value="info")
     @patch("larpmanager.accounting.payment.notify_admins")
     def test_unconfigured_gateway_notifies_admins(
-        self, mock_notify: Any, _mock_info: Any, mock_form: Any, mock_notify_exe: Any
+        self, mock_notify: Any, _mock_info: Any, mock_notify_exe: Any
     ) -> None:
         """Test a gateway without credentials notifies admins instead of failing"""
         invoice = self.payment_invoice(method=_method("stripe"))
@@ -576,7 +584,9 @@ class TestGatewayConfiguration(BaseTestCase):
         request.association = {"slug": "test", "id": invoice.association_id}
         context = {"stripe_sk_api": "sk"}
 
-        _prepare_gateway_form(request, context, invoice, Decimal(100), "stripe", require_receipt=False)
+        mock_form = MagicMock()
+        with _fake_form("stripe", mock_form):
+            _prepare_gateway_form(request, context, invoice, Decimal(100), "stripe", require_receipt=False)
 
         self.assertTrue(context["gateway_error"])
         mock_form.assert_not_called()
@@ -602,17 +612,17 @@ class TestGatewayConfiguration(BaseTestCase):
         self.assertIn("secret, webhook_id", str(body))
         self.assertEqual(recipient, executive)
 
-    @patch("larpmanager.accounting.payment.get_paypal_v2_form", side_effect=GatewayError("invalid_client"))
     @patch("larpmanager.accounting.payment.payment_error_info", return_value="info")
     @patch("larpmanager.accounting.payment.notify_admins")
-    def test_gateway_error_notifies_admins(self, mock_notify: Any, mock_info: Any, _mock_form: Any) -> None:
+    def test_gateway_error_notifies_admins(self, mock_notify: Any, mock_info: Any) -> None:
         """Test a gateway refusing the payment notifies admins instead of failing"""
         invoice = self.payment_invoice(method=_method("paypal_v2"))
         request = MagicMock()
         request.association = {"slug": "test", "id": invoice.association_id}
         context = {"paypal_v2_client_id": "id", "paypal_v2_secret": "secret", "paypal_v2_webhook_id": "webhook"}
 
-        _prepare_gateway_form(request, context, invoice, Decimal(100), "paypal_v2", require_receipt=False)
+        with _fake_form("paypal_v2", MagicMock(side_effect=GatewayError("invalid_client"))):
+            _prepare_gateway_form(request, context, invoice, Decimal(100), "paypal_v2", require_receipt=False)
 
         self.assertTrue(context["gateway_error"])
         mock_notify.assert_called_once()

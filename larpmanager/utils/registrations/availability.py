@@ -26,6 +26,7 @@ from django.utils.translation import gettext_lazy as _
 from larpmanager.cache.feature import get_event_features
 from larpmanager.cache.registration_counts import get_registration_counts
 from larpmanager.models.form import QuestionApplicable, WritingOption
+from larpmanager.utils.registrations.capacity import get_remaining_character_option_spots, get_remaining_player_spots
 
 if TYPE_CHECKING:
     from larpmanager.models.event import Run
@@ -59,7 +60,7 @@ def registration_available(run: Run, features: dict, run_status: dict, context: 
         registration_counts = get_registration_counts(run.id, run.event_id)
 
     # Calculate remaining primary tickets
-    remaining_primary_tickets = run.event.max_pg - registration_counts.get("count_player", 0)
+    remaining_primary_tickets = get_remaining_player_spots(run, registration_counts)
 
     # Get event features if not provided
     if not features:
@@ -189,7 +190,7 @@ def get_character_options_availability(run: Run) -> list[dict[str, Any]]:
         {
             "question": option.question.name,
             "name": option.name,
-            "available": option.max_available - counts.get(f"option_char_{option.id}", 0),
+            "available": get_remaining_character_option_spots(option.id, option.max_available, counts),
         }
         for option in options
     ]

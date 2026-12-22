@@ -30,7 +30,6 @@ from typing import TYPE_CHECKING
 
 from django.conf import settings as conf_settings
 from django.contrib.postgres.aggregates import ArrayAgg
-from django.core.exceptions import ObjectDoesNotExist
 from django.db import models, transaction
 from django.utils import timezone
 
@@ -38,7 +37,6 @@ from larpmanager.accounting.base import (
     get_registration_extras,
     get_registration_gross_fee,
     get_registration_options_total,
-    is_registration_provisional,
     round_to_nearest_cent,
 )
 from larpmanager.accounting.token_credit import handle_tokes_credits
@@ -46,8 +44,6 @@ from larpmanager.cache.basic import get_run_association_id, get_run_basic_cache,
 from larpmanager.cache.config import get_event_config
 from larpmanager.cache.feature import get_event_features
 from larpmanager.cache.links import reset_event_links
-from larpmanager.cache.run import get_event_runs
-from larpmanager.mail.registration import update_registration_status_bkg
 from larpmanager.models.accounting import (
     AccountingItemDiscount,
     AccountingItemOther,
@@ -58,27 +54,21 @@ from larpmanager.models.accounting import (
 )
 from larpmanager.models.casting import AssignmentTrait
 from larpmanager.models.event import DevelopStatus, Run
-from larpmanager.models.form import BaseQuestionType, is_unit_price_allowed
-from larpmanager.models.member import Member, MembershipStatus, get_user_membership
+from larpmanager.models.member import MembershipStatus, get_user_membership
 from larpmanager.models.registration import (
     Registration,
     RegistrationCharacterRel,
     RegistrationInstallment,
-    RegistrationQuestionApplicable,
     RegistrationSurcharge,
-    RegistrationTicket,
     TicketTier,
 )
 from larpmanager.utils.core.common import get_time_diff, get_time_diff_today
-from larpmanager.utils.larpmanager.tasks import background_auto
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
     from datetime import date
 
     from django.db.models import QuerySet
 
-    from larpmanager.models.form import RegistrationOption, RegistrationQuestion
 
 logger = logging.getLogger(__name__)
 
@@ -742,192 +732,6 @@ def get_date_surcharge(registration: Registration | None, event_id: int) -> int:
     return total_surcharge
 
 
-def handle_registration_accounting_updates(registration: Registration) -> None:
-    """Handle post-save accounting updates for registrations.
-
-    This function manages the transfer of payments from cancelled registrations,
-    updates accounting calculations, and triggers status notifications when
-    a registration moves from provisional to confirmed status.
-
-    Args:
-        registration: Registration instance that was saved. Must have valid
-            run_id and member_id for payment transfers to work properly.
-
-    Returns:
-        None
-
-    Note:
-        This function performs database updates and may trigger background
-        email notifications for status changes.
-
-    """
-    # Early return if no member associated with registration
-    if not registration.member:
-        return
-
-    # Use atomic transaction to prevent race conditions
-    with transaction.atomic():
-        # Lock the registration to prevent concurrent accounting updates
-        try:
-            registration = Registration.objects.select_for_update().get(pk=registration.pk)
-        except ObjectDoesNotExist:
-            return
-
-        # Transfer payments from cancelled registrations to this active one
-        if not registration.cancellation_date:
-            # Find all cancelled registrations for same run and member
-            cancelled_registrations = Registration.objects.filter(
-                run_id=registration.run_id,
-                member_id=registration.member_id,
-                cancellation_date__isnull=False,
-            )
-            cancelled_registration_ids = list(cancelled_registrations.values_list("pk", flat=True))
-
-            # Transfer both payments and transactions from cancelled registrations using bulk update
-            if cancelled_registration_ids:
-                for accounting_item_type in [AccountingItemPayment, AccountingItemTransaction]:
-                    accounting_item_type.objects.filter(registration__id__in=cancelled_registration_ids).update(
-                        registration=registration
-                    )
-
-        # Store provisional status before accounting updates
-        was_provisional_before_update = is_registration_provisional(registration)
-
-        # Recalculate all accounting fields for this registration
-        update_registration_accounting(registration)
-
-        # Bulk update accounting fields without triggering model save signals
-        updated_fields = {}
-        for field_name in ["tot_payed", "tot_iscr", "quota", "alert", "deadline", "payment_date"]:
-            updated_fields[field_name] = getattr(registration, field_name)
-        Registration.objects.filter(pk=registration.pk).update(**updated_fields)
-
-        # Send confirmation email if registration status changed from provisional to confirmed
-        if was_provisional_before_update and not is_registration_provisional(registration):
-            update_registration_status_bkg(registration.id)
-
-
-def process_accounting_discount_post_save(discount_item: AccountingItemDiscount) -> Registration | None:
-    """Re-save the discount item registration to recompute its accounting.
-
-    Args:
-        discount_item: AccountingItemDiscount instance that was saved
-
-    Returns:
-        The registration of the discount item, if found
-
-    """
-    # Note: Using .save() to trigger accounting recalculation signals
-    registration = (
-        Registration.objects.filter(pk=discount_item.registration_id)
-        .select_related("run", "run__event", "ticket", "member")
-        .first()
-    )
-    if registration:
-        registration.save()
-    return registration
-
-
-def log_registration_ticket_saved(ticket: RegistrationTicket) -> None:
-    """Process registration ticket after save."""
-    logger.debug("RegistrationTicket saved: %s at %s", ticket, timezone.now())
-    check_registration_events(ticket.event_id)
-
-
-def process_registration_option_post_save(option: RegistrationOption) -> None:
-    """Process registration option after save."""
-    logger.debug("RegistrationOption saved: %s at %s", option, timezone.now())
-    check_registration_events(option.question.event_id)
-
-
-def _get_question_charge(question: RegistrationQuestion) -> tuple[Decimal, int]:
-    """Return the unit price and maximum quantity a question charges (zero if it charges nothing)."""
-    if question.deleted:
-        return Decimal(0), 0
-    if question.typ != BaseQuestionType.QUANTITY or question.applicable != RegistrationQuestionApplicable.REGISTRATION:
-        return Decimal(0), 0
-    if not is_unit_price_allowed(question.price, question.max_length):
-        return Decimal(0), 0
-    return question.price, question.max_length or 0
-
-
-def store_registration_question_previous_charge(question: RegistrationQuestion) -> None:
-    """Remember the unit price and maximum quantity charged by the question before save."""
-    if not question.pk:
-        return
-    previous = type(question).all_objects.filter(pk=question.pk).first()
-    if previous:
-        question._previous_charge = _get_question_charge(previous)  # noqa: SLF001
-
-
-def process_registration_question_post_save(question: RegistrationQuestion, *, created: bool) -> None:
-    """Recompute the registrations of the event if the unit price or maximum quantity charged changed.
-
-    A new question has no answers yet, so nothing is recomputed.
-    """
-    if created:
-        return
-    previous_charge = getattr(question, "_previous_charge", (Decimal(0), 0))
-    if previous_charge != _get_question_charge(question):
-        check_registration_events(question.event_id)
-
-
-def check_registration_events(event_id: int) -> None:
-    """Trigger background accounting updates for all registrations in an event."""
-    registration_ids = [
-        str(registration_id)
-        for run in get_event_runs(event_id)
-        for registration_id in run.registrations.values_list("id", flat=True)
-    ]
-    check_registration_background(",".join(registration_ids))
-
-
-@background_auto(queue="acc")
-def check_registration_background(registration_ids: int | str | Iterable[int]) -> None:
-    """Process one or more registration IDs by invoking `check_reg_bkg_go` for each.
-
-    Args:
-        registration_ids (Union[int, str, Iterable[int]]):
-            - int: a single registration ID
-            - str: a comma-separated list of registration IDs
-            - Iterable[int]: a collection (e.g. list, tuple) of registration IDs
-
-    Behavior:
-        - If an int is provided, calls `check_reg_bkg_go` once.
-        - If a string is provided, splits it by commas and processes each ID.
-        - If an iterable is provided, iterates through and processes each ID.
-
-    """
-    if not registration_ids:
-        return
-
-    # Single integer case
-    if isinstance(registration_ids, int):
-        trigger_registration_accounting(registration_ids)
-        return
-
-    # Comma-separated string case
-    if isinstance(registration_ids, str):
-        for registration_id in registration_ids.split(","):
-            trigger_registration_accounting(int(registration_id.strip()))
-        return
-
-    # Iterable of IDs case
-    for registration_id in registration_ids:
-        trigger_registration_accounting(registration_id)
-
-
-def trigger_registration_accounting(registration_id: int | None) -> None:
-    """Update accounting for a single registration in background task."""
-    if not registration_id:
-        return
-    try:
-        registration = Registration.objects.get(pk=registration_id)
-        registration.save()
-    except ObjectDoesNotExist:
-        return
-
-
 def _should_skip_accounting(registration: Registration) -> bool:
     """Check if accounting should be skipped for this registration."""
     return registration.run.development in [DevelopStatus.CANC, DevelopStatus.DONE]
@@ -1014,6 +818,11 @@ def update_registration_accounting(registration: Registration) -> None:
     # Process tokens and credits
     handle_tokes_credits(association_id, event_features, registration, remaining_balance)
 
+    # Check again, as the balances used or returned can settle the payment
+    remaining_balance = registration.tot_iscr - registration.tot_payed
+    if _is_payment_complete(registration, remaining_balance, conf_settings.MAX_ROUNDING_TOLERANCE):
+        return
+
     # Get payment alert threshold from event configuration
     config_context: dict = {}
     alert_days_threshold = int(
@@ -1032,10 +841,3 @@ def update_registration_accounting(registration: Registration) -> None:
 
     # Set alert flag based on deadline proximity
     registration.alert = registration.deadline < alert_days_threshold
-
-
-def update_member_registrations(member: Member) -> None:
-    """Trigger accounting updates for all registrations of a member."""
-    registrations = Registration.objects.filter(member=member).select_related("run", "run__event", "ticket", "member")
-    for registration in registrations:
-        registration.save()

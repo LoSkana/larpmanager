@@ -127,7 +127,7 @@ git pull origin main
 docker exec -it larpmanager scripts/deploy.sh
 ```
 
-It will perform a graceful restart.
+It will perform a graceful restart. If the settings or the migrations fail, it stops before touching the running server.
 
 ---
 
@@ -148,7 +148,7 @@ Some typical options could be:
 
 Set those values:
 - GUNICORN_WORKERS: Rule of thumb is number of processors * 2 + 1
-- SECRET_KEY: A fresh secret key, you can use an [online tool](https://djecrety.ir/)
+- SECRET_KEY: (Required, the server does not start without it) A fresh secret key, you can use an [online tool](https://djecrety.ir/)
 - ADMIN_NAME, ADMIN_EMAIL: Set your own info
 - DB_NAME, DB_USER, DB_PASS, DB_HOST: The database will be generated based on those values if it does not exists
 - TZ: The base timezone of the server

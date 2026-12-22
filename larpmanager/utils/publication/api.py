@@ -23,6 +23,7 @@ import json
 
 from django.conf import settings
 from django.core.exceptions import ObjectDoesNotExist
+from django.db.models import F
 from django.http import HttpRequest, JsonResponse
 from django.utils import timezone
 from django.views.decorators.http import require_GET
@@ -36,8 +37,8 @@ from larpmanager.utils.core.client_ip import get_client_ip
 from larpmanager.utils.core.common import parse_multi_config
 from larpmanager.utils.larpmanager.tasks import notify_admins
 from larpmanager.utils.publication.ildb import PromotionMood, PromotionSetting
+from larpmanager.utils.registrations.phase import RegistrationPhase, get_registration_phase
 from larpmanager.utils.users.member import get_system_member
-from larpmanager.views.manage import _get_registration_status_code
 
 
 def log_api_access(api_key: PublisherApiKey, request: HttpRequest, response_status: int, events_count: int = 0) -> None:
@@ -79,9 +80,8 @@ def log_api_access(api_key: PublisherApiKey, request: HttpRequest, response_stat
         Log.objects.create(member=system_member, eid=api_key.id, cls="PublisherAPI", dct=json.dumps(log_data))
 
         # Update API key usage statistics
-        api_key.last_used = timezone.now()
-        api_key.usage_count += 1
-        api_key.save()
+        # Only these fields: a full save could reactivate a key revoked during the request
+        PublisherApiKey.objects.filter(pk=api_key.pk).update(last_used=timezone.now(), usage_count=F("usage_count") + 1)
 
     except Exception as err:  # noqa: BLE001 - Logging must never disrupt API functionality
         # Log errors to admin notification system but don't break API functionality
@@ -114,7 +114,7 @@ def validate_api_key(request: HttpRequest) -> tuple[PublisherApiKey | None, Json
 
     # Attempt to retrieve and validate the API key from database
     try:
-        publisher_api_key = PublisherApiKey.objects.get(key=api_key_string, active=True)
+        publisher_api_key = PublisherApiKey.objects.get(key_hash=PublisherApiKey.hash_key(api_key_string), active=True)
     except ObjectDoesNotExist:
         # Return error response for invalid or inactive API keys
         return None, JsonResponse({"error": "Invalid API key"}, status=401)
@@ -197,7 +197,10 @@ def _build_published_event_data(request: HttpRequest, run: Run) -> dict:
     """Build the API data of an upcoming run for the publisher endpoint."""
     event = run.event
     association = event.association
-    run_status = _get_registration_status_code(run)
+    phase, phase_value = get_registration_phase(run)
+    # The published statuses do not tell apart the reasons why registrations are closed
+    if phase in (RegistrationPhase.SOLD_OUT, RegistrationPhase.CONCLUDED):
+        phase = RegistrationPhase.CLOSED
 
     event_data = {
         "id": run.id,
@@ -206,8 +209,8 @@ def _build_published_event_data(request: HttpRequest, run: Run) -> dict:
         "date_end": run.end.isoformat() if run.end else None,
         "association": association.name,
         "signup_url": f"https://{association.slug}.{association.skin.domain}/{run.get_slug()}/register/",
-        "status": run_status[0],
-        "additional": run_status[1],
+        "status": phase.value,
+        "additional": phase_value,
     }
 
     # Add optional event fields if they have values

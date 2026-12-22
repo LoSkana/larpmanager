@@ -39,7 +39,7 @@ from django.core.cache import cache
 from django.urls import reverse
 from django.utils.html import escape
 
-from larpmanager.accounting.gateway import GatewayError, missing_gateway_keys
+from larpmanager.accounting.gateway import GatewayError, PaymentGateway
 from larpmanager.accounting.invoice import invoice_received_money
 from larpmanager.models.accounting import PaymentInvoice, PaymentStatus
 from larpmanager.utils.core.base import get_context, update_payment_details
@@ -491,7 +491,7 @@ def paypal_v2_webhook(request: HttpRequest) -> bool:
     """
     context = get_context(request)
     update_payment_details(context)
-    if missing_gateway_keys("paypal_v2", context):
+    if PAYPAL_V2_GATEWAY.missing_keys(context):
         logger.error("PayPal webhook: not configured for association %s", context["association_id"])
         return False
 
@@ -551,3 +551,11 @@ def get_paypal_v2_cancel_error(context: dict, invoice: PaymentInvoice) -> str | 
         return f"Order {order_id} ({order.get('status')}) cancelled {elapsed_seconds} seconds after {since}"
 
     return None
+
+
+PAYPAL_V2_GATEWAY = PaymentGateway(
+    slug="paypal_v2",
+    required_keys=("paypal_v2_client_id", "paypal_v2_secret", "paypal_v2_webhook_id"),
+    prepare_form=get_paypal_v2_form,
+    get_cancel_error=get_paypal_v2_cancel_error,
+)

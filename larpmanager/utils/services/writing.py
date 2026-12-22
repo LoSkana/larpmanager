@@ -29,6 +29,7 @@ from django.core.exceptions import ObjectDoesNotExist
 from django.db.models import Count, Exists, Model, OuterRef, Q
 from django.http import HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import render
+from django.utils.html import escape
 from django.utils.translation import gettext_lazy as _
 
 from larpmanager.cache.character import get_event_cache_all
@@ -64,13 +65,14 @@ from larpmanager.models.writing import (
     get_event_class_parent,
     replace_character_names,
 )
-from larpmanager.templatetags.show_tags import show_char, show_trait
+from larpmanager.templatetags.show_tags import sanitize_html, show_char, show_trait
 from larpmanager.utils.core.common import check_field
 from larpmanager.utils.core.exceptions import ReturnNowError
 from larpmanager.utils.edit.autosave import set_auto_save_writing
 from larpmanager.utils.edit.backend import _setup_char_finder
 from larpmanager.utils.io.download import download
 from larpmanager.utils.io.download.core import csv_response
+from larpmanager.utils.services.answers import strip_paragraph_tags
 from larpmanager.utils.services.bulk import (
     handle_bulk_characters,
     handle_bulk_factions,
@@ -200,7 +202,11 @@ def writing_popup(request: HttpRequest, context: dict, typ: type[Model]) -> Json
         question = questions[attribute_type]
         try:
             writing_answer = WritingAnswer.objects.get(element_id=writing_element.id, question_id=question["id"])
-            html_text = f"<h2>{writing_element} - {question['name']}</h2>" + writing_answer.text
+            # Paragraph and editor answers may hold formatting, any other answer is plain text
+            is_html = question["typ"] in [BaseQuestionType.PARAGRAPH, BaseQuestionType.EDITOR]
+            text = writing_answer.text or ""
+            answer_html = sanitize_html(text) if is_html else escape(strip_paragraph_tags(text))
+            html_text = f"<h2>{escape(writing_element)} - {escape(question['name'])}</h2>{answer_html}"
             return JsonResponse({"k": 1, "v": html_text})
         except ObjectDoesNotExist:
             return JsonResponse({"k": 0})
@@ -211,7 +217,7 @@ def writing_popup(request: HttpRequest, context: dict, typ: type[Model]) -> Json
 
     # Build HTML response with element title and the field name configured in the form
     field_name = next((q["name"] for q in questions_list if q["typ"] == attribute_type), attribute_type)
-    html_content = f"<h2>{writing_element} - {field_name}</h2>"
+    html_content = f"<h2>{escape(writing_element)} - {escape(field_name)}</h2>"
 
     # Render content based on element type (traits/quests vs characters)
     if typ in [Trait, Quest]:

@@ -43,7 +43,7 @@ from larpmanager.cache.basic import get_run_basic_cache
 from larpmanager.cache.config import get_association_config, get_event_config
 from larpmanager.cache.discount import get_member_reservations, reserve_discount
 from larpmanager.cache.event_text import get_event_text
-from larpmanager.cache.feature import get_association_features
+from larpmanager.cache.feature import get_association_features, get_event_features
 from larpmanager.cache.registration_lookup import get_registration_tickets
 from larpmanager.forms.base import get_question_key
 from larpmanager.forms.registration import (
@@ -92,12 +92,14 @@ from larpmanager.utils.edit.autosave import (
 )
 from larpmanager.utils.edit.backend import user_edit
 from larpmanager.utils.larpmanager.tasks import my_send_mail
+from larpmanager.utils.registrations.availability import registration_available
 from larpmanager.utils.registrations.casting_status import casting_preferences_pending
 from larpmanager.utils.registrations.context import (
     _register_prepare,
     get_registration_gift,
 )
 from larpmanager.utils.registrations.discount import _check_discount
+from larpmanager.utils.registrations.phase import AVAILABLE_PHASES, RegistrationPhase, get_registration_phase
 from larpmanager.utils.registrations.save import save_registration
 from larpmanager.utils.registrations.shared_requests import (
     find_group_registration,
@@ -462,6 +464,8 @@ def register(
     if is_new_registration and not context.get("ticket"):
         # If the approval process is enabled, players must submit a signup request instead
         if get_event_config(current_event.id, "registration_approval_process", context=context):
+            _store_signup_secret(request, context, secret_code)
+            request.session.pop(_get_signup_origin_key(current_run), None)
             return redirect("request_signup", event_slug=current_run.get_slug())
 
         redirect_response = _check_redirect_registration(request, context, secret_code)
@@ -590,6 +594,73 @@ def _apply_ticket(context: dict, ticket_uuid: str | None, event_id: int) -> None
         pass
 
 
+def _get_signup_secret_key(run: Run) -> str:
+    """Return the session key of the secret code used to reach the signup request of a run."""
+    return f"signup_secret_{run.pk}"
+
+
+def _store_signup_secret(request: HttpRequest, context: dict, secret_code: str) -> None:
+    """Keep the valid secret code of the registration link for the signup request page, or forget the previous one."""
+    run = context["run"]
+    session_key = _get_signup_secret_key(run)
+    request.session.pop(session_key, None)
+    if not secret_code or "registration_secret" not in context["features"]:
+        return
+
+    if _is_secret_code_valid(run, secret_code):
+        request.session[session_key] = secret_code
+    else:
+        messages.warning(request, _("The registration code is not active at the moment"))
+
+
+def _get_signup_origin_key(owner_run: Run) -> str:
+    """Return the session key of the run whose player was sent to the signup request of the owner run."""
+    return f"signup_origin_{owner_run.pk}"
+
+
+def _is_secret_code_valid(run: Run, secret_code: str) -> bool:
+    """Check the secret code of the run, in constant time to avoid leaking it via timing."""
+    return secrets.compare_digest(str(run.registration_secret or ""), str(secret_code))
+
+
+def _accepts_signup_request(request: HttpRequest, run: Run, availability: dict | None = None) -> bool:
+    """Check if the run takes signup requests from the player: registrations are open, or its secret link was used.
+
+    A sold out, concluded or cancelled run never does: an approved player would find no ticket to choose.
+    """
+    if availability is None:
+        availability = {}
+        registration_available(run, {}, availability)
+
+    phase, phase_value = get_registration_phase(run, availability)
+    if phase == RegistrationPhase.CONCLUDED or "closed" in availability:
+        return False
+
+    secret_code = request.session.get(_get_signup_secret_key(run))
+    if (
+        secret_code
+        and "registration_secret" in get_event_features(run.event_id)
+        and _is_secret_code_valid(run, secret_code)
+    ):
+        return True
+
+    if phase == RegistrationPhase.EXTERNAL:
+        return not phase_value
+    return phase in AVAILABLE_PHASES
+
+
+def _is_sent_by_accepting_run(request: HttpRequest, context: dict) -> bool:
+    """Check if the player was sent here by a run that takes signup requests, and still sends them to this one."""
+    owner_run = context["run"]
+    origin_id = request.session.get(_get_signup_origin_key(owner_run))
+    origin_run = Run.objects.select_related("event").filter(pk=origin_id).first() if origin_id else None
+    return (
+        origin_run is not None
+        and get_requests_owner_run(origin_run.event, context=context) == owner_run
+        and _accepts_signup_request(request, origin_run)
+    )
+
+
 @login_required
 def request_signup(request: HttpRequest, event_slug: str) -> HttpResponse:
     """Player-facing page to submit a signup approval request when the approval process is enabled."""
@@ -600,29 +671,9 @@ def request_signup(request: HttpRequest, event_slug: str) -> HttpResponse:
     if not get_event_config(current_event.id, "registration_approval_process", context=context):
         raise Http404
 
-    # Already has a registration (pending or confirmed): nothing to request
-    if context.get("registration"):
-        return redirect("register", event_slug=current_run.get_slug())
-
-    # Already has a registration in a linked event: nothing to request here either
-    group_registration = find_group_registration(current_run, context["member"], context=context)
-    if group_registration:
-        registered_run = group_registration.run
-        if not group_registration.pending:
-            messages.info(
-                request,
-                _("You already have a registration for %(event)s. To join %(other)s as well, contact the organizers.")
-                % {"event": str(registered_run), "other": str(current_run)},
-            )
-        return redirect("register", event_slug=registered_run.get_slug())
-
-    # Another event takes the requests of this one
-    requests_owner_run = get_requests_owner_run(current_event, context=context)
-    if requests_owner_run:
-        if requests_owner_run.development == DevelopStatus.START:
-            messages.error(request, _("Signup requests for this event are not open yet"))
-            return redirect("event", event_slug=current_run.get_slug())
-        return redirect("request_signup", event_slug=requests_owner_run.get_slug())
+    redirect_response = _check_redirect_request(request, context)
+    if redirect_response:
+        return redirect_response
 
     pending_instance = Registration(run=current_run, member=context["member"])
 
@@ -643,6 +694,53 @@ def request_signup(request: HttpRequest, event_slug: str) -> HttpResponse:
     )
 
     return render(request, "larpmanager/event/request_signup.html", context)
+
+
+def _check_redirect_request(request: HttpRequest, context: dict) -> HttpResponse | None:
+    """Return the redirect or error page if the member can't send a signup request to the run, None otherwise.
+
+    Raises:
+        RewokedMembershipError: When user membership has been revoked
+
+    """
+    if context["membership"].status == MembershipStatus.REWOKED:
+        raise RewokedMembershipError
+
+    current_run = context["run"]
+
+    # Already has a registration (pending or confirmed): nothing to request
+    if context.get("registration"):
+        return redirect("register", event_slug=current_run.get_slug())
+
+    # Already has a registration in a linked event: nothing to request here either
+    group_registration = find_group_registration(current_run, context["member"], context=context)
+    if group_registration:
+        registered_run = group_registration.run
+        if not group_registration.pending:
+            messages.info(
+                request,
+                _("You already have a registration for %(event)s. To join %(other)s as well, contact the organizers.")
+                % {"event": str(registered_run), "other": str(current_run)},
+            )
+        return redirect("register", event_slug=registered_run.get_slug())
+
+    # The run chosen by the player decides if requests are accepted, even when another event takes them
+    if not _accepts_signup_request(request, current_run, context.get("run_status")) and not _is_sent_by_accepting_run(
+        request, context
+    ):
+        # Without a more specific page, the run is sold out
+        return _check_registration_status(request, context) or render(request, "larpmanager/event/closed.html", context)
+
+    # Another event takes the requests of this one
+    requests_owner_run = get_requests_owner_run(context["event"], context=context)
+    if requests_owner_run:
+        if requests_owner_run.development == DevelopStatus.START:
+            messages.error(request, _("Signup requests for this event are not open yet"))
+            return redirect("event", event_slug=current_run.get_slug())
+        request.session[_get_signup_origin_key(requests_owner_run)] = current_run.pk
+        return redirect("request_signup", event_slug=requests_owner_run.get_slug())
+
+    return None
 
 
 def _check_redirect_registration(request: HttpRequest, context: dict, secret_code: str | None) -> HttpResponse | None:
@@ -672,8 +770,7 @@ def _check_redirect_registration(request: HttpRequest, context: dict, secret_cod
 
     # Validate secret code if secret registration is enabled
     if "registration_secret" in context["features"] and secret_code:
-        # Constant-time compare to avoid leaking the code via timing
-        if not secrets.compare_digest(str(context["run"].registration_secret or ""), str(secret_code)):
+        if not _is_secret_code_valid(context["run"], secret_code):
             msg = _("The registration code is not active at the moment")
             messages.warning(request, msg)
             return redirect("register", event_slug=context["event"].slug)
@@ -685,33 +782,28 @@ def _check_redirect_registration(request: HttpRequest, context: dict, secret_cod
 
 def _check_registration_status(request: HttpRequest, context: dict) -> HttpResponse | None:
     """Return the redirect or error page matching the run registration status, None if registration is open."""
-    # Get registration status from run
-    registration_status = context["run"].registration_status
+    run = context["run"]
+    phase, phase_value = get_registration_phase(run, context.get("run_status"))
 
-    # Handle closed status
-    if registration_status == RegistrationStatus.CLOSED:
-        return render(request, "larpmanager/event/not_open.html", context)
+    if phase in AVAILABLE_PHASES:
+        return None
 
-    # Redirect to external registration link if configured
-    # Skip redirect for staff and NPC tiers who register internally
-    if (
-        registration_status == RegistrationStatus.EXTERNAL
-        and context["run"].register_link
-        and ("tier" not in context or context["tier"] not in [TicketTier.STAFF, TicketTier.NPC])
-    ):
-        return redirect(context["run"].register_link)
+    if phase == RegistrationPhase.EXTERNAL:
+        # Staff and NPC tiers register internally, as everyone does if the link is missing
+        if phase_value and context.get("tier") not in [TicketTier.STAFF, TicketTier.NPC]:
+            return redirect(phase_value)
+        return None
 
-    # Check registration timing for future opening
-    if registration_status == RegistrationStatus.FUTURE and (
-        not context["run"].registration_open or context["run"].registration_open > timezone.now()
-    ):
-        return render(request, "larpmanager/event/not_open.html", context)
-
-    # Handle pre-registration status - redirect to pre-register page
-    if registration_status == RegistrationStatus.PRE:
+    if phase == RegistrationPhase.PREREGISTER:
         return redirect("pre_register", event_slug=context["event"].slug)
 
-    return None
+    # Registrations that were open and ended, instead of never opened
+    if phase in (RegistrationPhase.CONCLUDED, RegistrationPhase.SOLD_OUT) or (
+        run.registration_status == RegistrationStatus.CLOSING
+    ):
+        return render(request, "larpmanager/event/closed.html", context)
+
+    return render(request, "larpmanager/event/not_open.html", context)
 
 
 def register_reduced(request: HttpRequest, event_slug: str) -> JsonResponse:
@@ -1014,6 +1106,14 @@ def _form_gift(request: HttpRequest, event_slug: str, gift_uuid: str | None = No
     # Get event context and verify user has gift management permissions
     context = get_event_context(request, event_slug, feature_slug="gift", include_status=True, check_visibility=False)
     check_registration_open(context, request)
+
+    # Gifts already bought can still be managed after the end of the run, new ones can't be added
+    if (
+        not gift_uuid
+        and get_registration_phase(context["run"], context["run_status"])[0] == RegistrationPhase.CONCLUDED
+    ):
+        messages.warning(request, _("Registrations not open!"))
+        return redirect("gift", event_slug=context["run"].get_slug())
 
     # Retrieve the specific gift registration and prepare form context
     registration = get_registration_gift(context, gift_uuid)

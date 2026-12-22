@@ -40,7 +40,7 @@ from larpmanager.forms.utils import EventTraitS2Widget, OrgaEventCharacterS2Widg
 from larpmanager.models.association import Association
 from larpmanager.models.casting import Trait
 from larpmanager.models.event import Run
-from larpmanager.models.form import QuestionApplicable, WritingAnswer, WritingChoice
+from larpmanager.models.form import QuestionApplicable
 from larpmanager.models.member import LogOperationType, Member
 from larpmanager.models.miscellanea import Log
 from larpmanager.models.writing import (
@@ -56,6 +56,7 @@ from larpmanager.utils.auth.admin import is_lm_admin
 from larpmanager.utils.core.base import get_context
 from larpmanager.utils.core.common import get_element, get_object_uuid, html_clean
 from larpmanager.utils.edit.autosave import set_auto_save_writing
+from larpmanager.utils.services.answers import FormAnswers, load_writing_answers
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -194,17 +195,13 @@ def _version_applicable(element: BaseModel, model_type: str) -> str:
     texts = []
     includes_text_field = False
 
-    # Pre-fetch all answers and choices for this element
-    answers_by_question = {a.question_id: a.text for a in WritingAnswer.objects.filter(element_id=element.id)}
-    choices_by_question: dict[int, list[str]] = {}
-    for choice in WritingChoice.objects.filter(element_id=element.id).select_related("option"):
-        choices_by_question.setdefault(choice.question_id, []).append(choice.option.name)
-
     # Collect all applicable questions and their values
-    for question in get_cached_writing_questions(element.event_id, model_type):
+    questions = get_cached_writing_questions(element.event_id, model_type)
+    answers = load_writing_answers(element.event_id, questions, [element.id])
+    for question in questions:
         if question["typ"] == "text":
             includes_text_field = True
-        value = _get_field_value(element, question, answers_by_question, choices_by_question)
+        value = _get_field_value(element, question, answers)
         if not value:
             continue
         value = html_clean(value)
@@ -216,49 +213,13 @@ def _version_applicable(element: BaseModel, model_type: str) -> str:
     return "\n".join(texts)
 
 
-def _get_field_value(
-    element: Any,
-    question: Any,
-    answers_by_question: dict[int, str] | None = None,
-    choices_by_question: dict[int, list[str]] | None = None,
-) -> str | None:
-    """Get the field value for a given element and question.
-
-    Args:
-        element: The element object to get the value for
-        question: The question object containing type and configuration
-        answers_by_question: Pre-fetched mapping of question_id -> answer text
-        choices_by_question: Pre-fetched mapping of question_id -> list of option names
-
-    Returns:
-        The field value as a string, or None if no value found
-
-    """
-    # Get the mapping of question types to their value extraction functions
+def _get_field_value(element: Any, question: dict, answers: FormAnswers) -> str | None:
+    """Return the value of a question for an element, from its attributes or its answers."""
     mapping = _get_values_mapping(element)
-
-    # Check if question type has a direct mapping function
     if question["typ"] in mapping:
         return mapping[question["typ"]]()
 
-    q_id = question["id"]
-
-    # Handle text-based question types (paragraph, text, email)
-    if question["typ"] in {"p", "t", "e"}:
-        if answers_by_question is not None:
-            return answers_by_question.get(q_id, "")
-        answers = WritingAnswer.objects.filter(question_id=q_id, element_id=element.id)
-        return answers.first().text if answers else ""
-
-    # Handle selection-based question types (single, multiple choice)
-    if question["typ"] in {"s", "m"}:
-        if choices_by_question is not None:
-            return ", ".join(choices_by_question.get(q_id, []))
-        return ", ".join(
-            choice.option.name for choice in WritingChoice.objects.filter(question_id=q_id, element_id=element.id)
-        )
-
-    return None
+    return answers.get_value(question["id"], element.id)
 
 
 def _get_values_mapping(element: Any) -> dict[str, callable]:

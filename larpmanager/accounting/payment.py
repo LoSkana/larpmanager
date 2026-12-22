@@ -36,13 +36,9 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from larpmanager.accounting.base import round_decimal
-from larpmanager.accounting.gateway import GatewayError, missing_gateway_keys, payment_error_info
-from larpmanager.accounting.gateway.paypal import get_paypal_form
-from larpmanager.accounting.gateway.paypal_v2 import get_paypal_v2_form, is_paypal_v2_pending
-from larpmanager.accounting.gateway.redsys import get_redsys_form
-from larpmanager.accounting.gateway.satispay import get_satispay_form
-from larpmanager.accounting.gateway.stripe import get_stripe_form
-from larpmanager.accounting.gateway.sumup import get_sumup_form
+from larpmanager.accounting.gateway import GatewayError, payment_error_info
+from larpmanager.accounting.gateway.paypal_v2 import is_paypal_v2_pending
+from larpmanager.accounting.gateway.registry import PAYMENT_GATEWAYS, missing_gateway_keys
 from larpmanager.accounting.member import (
     get_membership_fee_for_reg,
     membership_fee_pending_config_name,
@@ -419,24 +415,8 @@ def _dispatch_gateway_form(
     elif payment_method_slug == "any":
         # Generic payment method form
         context["any_form"] = AnyInvoiceSubmitForm()
-    elif payment_method_slug == "paypal":
-        # PayPal gateway integration
-        get_paypal_form(request, context, invoice, payment_amount)
-    elif payment_method_slug == "paypal_v2":
-        # PayPal Orders v2 gateway
-        get_paypal_v2_form(request, context, invoice, payment_amount)
-    elif payment_method_slug == "stripe":
-        # Stripe payment gateway
-        get_stripe_form(request, context, invoice, payment_amount)
-    elif payment_method_slug == "sumup":
-        # SumUp payment gateway
-        get_sumup_form(request, context, invoice, payment_amount)
-    elif payment_method_slug == "redsys":
-        # Redsys payment gateway (Spanish banks)
-        get_redsys_form(request, context, invoice, payment_amount)
-    elif payment_method_slug == "satispay":
-        # Satispay mobile payment gateway
-        get_satispay_form(request, context, invoice, payment_amount)
+    elif payment_method_slug in PAYMENT_GATEWAYS:
+        PAYMENT_GATEWAYS[payment_method_slug].prepare_form(request, context, invoice, payment_amount)
 
 
 def get_payment_form(

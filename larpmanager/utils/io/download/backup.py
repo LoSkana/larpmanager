@@ -106,7 +106,7 @@ def prepare_backup(context: dict) -> HttpResponse:
     export_files.extend(export_event(context))
 
     # Export registration-related data
-    export_files.extend(export_data(context, Registration))
+    export_files.extend(export_data(context, Registration, all_questions=True))
     export_files.extend(export_registration_form(context))
     export_files.extend(export_tickets(context))
 

@@ -80,6 +80,13 @@ from larpmanager.models.registration import (
 from larpmanager.models.utils import decimal_to_str
 from larpmanager.models.writing import Character, Faction, get_event_elements
 from larpmanager.utils.core.common import get_time_diff_today
+from larpmanager.utils.registrations.capacity import (
+    HeldSpots,
+    get_counts_without,
+    get_exceeded_spots,
+    get_remaining_ticket_spots,
+    get_saved_held_spots,
+)
 from larpmanager.utils.registrations.characters import get_character_full_options, get_character_full_options_warning
 from larpmanager.utils.registrations.signals import get_reduced_available_count
 from larpmanager.utils.services.mattermost import parse_channels, ticket_channels_config
@@ -546,10 +553,7 @@ class RegistrationForm(BaseRegistrationForm):
 
         # If the option has a maximum roof, check has not been reached
         if max_available > 0 and not matches_instance:
-            available = max_available
-            key = f"tk_{ticket_id}"
-            if key in registration_counts:
-                available -= registration_counts[key]
+            available = get_remaining_ticket_spots(ticket_id, max_available, registration_counts)
             # Store available count in ticket dict
             if isinstance(ticket, dict):
                 ticket["available"] = available
@@ -642,7 +646,28 @@ class RegistrationForm(BaseRegistrationForm):
                     # Add error if friend code not found
                     self.add_error("bring_friend", "I'm sorry, this friend code was not found")
 
+        self._validate_capacity(form_data)
+
         return form_data
+
+    def _validate_capacity(self, form_data: dict) -> None:
+        """Check that the ticket and its additional tickets fit in the remaining spots."""
+        run = self.params["run"]
+        ticket = form_data.get("ticket")
+        if not ticket:
+            return
+
+        # Forms without the additional tickets field leave those of the registration unchanged
+        additionals = int(form_data.get("additionals", self.instance.additionals) or 0)
+        held = get_saved_held_spots(self.instance.pk) if self.instance.pk else HeldSpots()
+        others = get_counts_without(get_registration_counts(run.id, run.event_id), held)
+
+        exceeded = get_exceeded_spots(run, ticket, 1 + additionals, held, others)
+        if exceeded is not None:
+            message = _("Option no longer available")
+            if exceeded:
+                message = _(" Hurry: only %(num)d tickets available.") % {"num": exceeded}
+            self.add_error("additionals" if additionals and "additionals" in form_data else "ticket", message.strip())
 
     def save(self, commit: bool = True) -> BaseModel:  # noqa: FBT001, FBT002
         """Save form instance with custom field handling."""

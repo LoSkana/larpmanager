@@ -43,17 +43,16 @@ from larpmanager.accounting.payment import (
     process_payment_invoice_status_change,
     process_refund_request_status_change,
 )
-from larpmanager.accounting.registration import (
+from larpmanager.accounting.recompute import (
     log_registration_ticket_saved,
     process_accounting_discount_post_save,
     process_registration_option_post_save,
-    process_registration_pre_save,
     process_registration_question_post_save,
+    recompute_after_item_saved,
     store_registration_question_previous_charge,
 )
+from larpmanager.accounting.registration import process_registration_pre_save
 from larpmanager.accounting.token_credit import (
-    is_balance_payment,
-    refresh_balances_on_save,
     store_previous_balance_owner,
 )
 from larpmanager.accounting.vat import calculate_payment_vat
@@ -93,24 +92,13 @@ from larpmanager.cache.config import (
 )
 from larpmanager.cache.event_text import update_event_text_cache_on_save
 from larpmanager.cache.experience import (
+    EXP_RELATIONSHIPS,
     clear_event_exp_calls_cache,
     clear_event_exp_exclusives_cache,
     clear_event_exp_systems_cache,
-    on_ability_characters_m2m_changed,
-    on_ability_prerequisites_m2m_changed,
-    on_ability_requirements_m2m_changed,
     on_ability_saved,
     on_character_saved,
-    on_criterion_factions_m2m_changed,
-    on_criterion_prerequisites_m2m_changed,
-    on_criterion_requirements_m2m_changed,
-    on_delivery_characters_m2m_changed,
     on_exclusive_abilities_m2m_changed,
-    on_modifier_abilities_m2m_changed as on_modifier_abilities_m2m_changed_cache,
-    on_modifier_factions_m2m_changed,
-    on_modifier_prerequisites_m2m_changed,
-    on_modifier_requirements_m2m_changed,
-    on_rule_abilities_m2m_changed as on_rule_abilities_m2m_changed_cache,
     on_writing_option_saved,
     refresh_criterion_relationships,
     refresh_delivery_relationships,
@@ -145,14 +133,11 @@ from larpmanager.cache.registration import character_registration_updated, on_ch
 from larpmanager.cache.registration_counts import clear_registration_counts_cache
 from larpmanager.cache.registration_lookup import clear_registration_tickets_cache
 from larpmanager.cache.rels import (
+    EVENT_RELATIONSHIPS,
     clear_event_relationships_cache,
     collect_relationship_tag_characters,
     mark_plot_character_rel_dirty,
-    on_faction_characters_m2m_changed,
-    on_plot_characters_m2m_changed,
-    on_prologue_characters_m2m_changed,
     on_relationship_tags_m2m_changed,
-    on_speedlarp_characters_m2m_changed,
     refresh_character_related_caches,
     refresh_character_relationships,
     refresh_character_relationships_background,
@@ -385,7 +370,6 @@ from larpmanager.utils.services.experience import (
     on_rule_abilities_m2m_changed,
 )
 from larpmanager.utils.services.inventory import generate_base_inventories
-from larpmanager.utils.services.mattermost import queue_registration_mattermost
 from larpmanager.utils.services.miscellanea import auto_rotate_vertical_photos
 from larpmanager.utils.services.writing import replace_character_names_before_save
 from larpmanager.utils.users.member import create_member_profile_for_user, process_membership_status_updates
@@ -535,7 +519,7 @@ def post_save_accounting_item_expense(
     """Send expense notification and update credit balance."""
     if created:
         send_expense_notification_email(instance)
-    refresh_balances_on_save(instance)
+    recompute_after_item_saved(instance)
 
 
 @receiver(pre_save, sender=AccountingItemMembership)
@@ -565,7 +549,7 @@ def post_save_other_accounting_cache(
         return
 
     # Update token credit based on the OtherAccounting instance
-    refresh_balances_on_save(instance)
+    recompute_after_item_saved(instance)
 
 
 @receiver(pre_save, sender=AccountingItemPayment)
@@ -588,16 +572,12 @@ def post_save_payment_accounting_cache(
     # Send confirmation payment
     send_payment_confirmation_email(instance)
 
-    # Update token credits first, so the registration recalculation sees the right balances
-    refresh_balances_on_save(instance)
+    # Update the balances and the registrations affected
+    recompute_after_item_saved(instance)
 
-    # Update registration and member accounting cache if payment has associated registration
+    # Update member accounting cache if payment has associated registration
     if instance.registration and instance.registration.run_id:
-        # Balance payments are created while the registration accounting is already being recomputed
-        if not is_balance_payment(instance):
-            instance.registration.save()
-        run_id = instance.registration.run_id
-        refresh_member_accounting_cache(run_id, instance.member_id)
+        refresh_member_accounting_cache(instance.registration.run_id, instance.member_id)
 
     # Calculate and update VAT information for the payment
     calculate_payment_vat(instance)
@@ -1545,10 +1525,6 @@ def post_save_registration_cache(sender: type, instance: Registration, created: 
     # Process ticket options, accounting, and caches shared with other registration-save paths
     apply_registration_post_save_updates(instance)
 
-    # Bring confirmed participants into the Mattermost team and channels of the event
-    if not instance.deleted:
-        queue_registration_mattermost(instance)
-
 
 @receiver(character_registration_updated)
 def on_character_registration_updated(sender: type, registration: Registration, **kwargs: Any) -> None:
@@ -1937,13 +1913,10 @@ m2m_changed.connect(on_ability_visible_characters_m2m_changed, sender=AbilityExp
 m2m_changed.connect(on_modifier_abilities_m2m_changed, sender=ModifierExp.abilities.through)
 m2m_changed.connect(on_rule_abilities_m2m_changed, sender=RuleExp.abilities.through)
 
-m2m_changed.connect(on_faction_characters_m2m_changed, sender=Faction.characters.through)
+EVENT_RELATIONSHIPS.connect()
 m2m_changed.connect(on_character_factions_m2m_changed, sender=Faction.characters.through)
 m2m_changed.connect(on_faction_characters_refs_changed, sender=Faction.characters.through)
-m2m_changed.connect(on_plot_characters_m2m_changed, sender=Plot.characters.through)
 m2m_changed.connect(on_plot_characters_refs_changed, sender=Plot.characters.through)
-m2m_changed.connect(on_speedlarp_characters_m2m_changed, sender=SpeedLarp.characters.through)
-m2m_changed.connect(on_prologue_characters_m2m_changed, sender=Prologue.characters.through)
 m2m_changed.connect(on_relationship_tags_m2m_changed, sender=Relationship.tags.through)
 
 m2m_changed.connect(on_association_roles_m2m_changed, sender=AssociationRole.members.through)
@@ -1964,18 +1937,7 @@ m2m_changed.connect(on_warehouse_item_tags_m2m_changed, sender=WarehouseItem.tag
 post_save.connect(on_warehouse_item_assignment_changed, sender=WarehouseItemAssignment)
 
 
-m2m_changed.connect(on_ability_characters_m2m_changed, sender=AbilityExp.characters.through)
-m2m_changed.connect(on_ability_prerequisites_m2m_changed, sender=AbilityExp.prerequisites.through)
-m2m_changed.connect(on_ability_requirements_m2m_changed, sender=AbilityExp.requirements.through)
-m2m_changed.connect(on_delivery_characters_m2m_changed, sender=DeliveryExp.characters.through)
-m2m_changed.connect(on_modifier_abilities_m2m_changed_cache, sender=ModifierExp.abilities.through)
-m2m_changed.connect(on_modifier_prerequisites_m2m_changed, sender=ModifierExp.prerequisites.through)
-m2m_changed.connect(on_modifier_requirements_m2m_changed, sender=ModifierExp.requirements.through)
-m2m_changed.connect(on_modifier_factions_m2m_changed, sender=ModifierExp.factions.through)
-m2m_changed.connect(on_rule_abilities_m2m_changed_cache, sender=RuleExp.abilities.through)
-m2m_changed.connect(on_criterion_prerequisites_m2m_changed, sender=CriterionExp.prerequisites.through)
-m2m_changed.connect(on_criterion_requirements_m2m_changed, sender=CriterionExp.requirements.through)
-m2m_changed.connect(on_criterion_factions_m2m_changed, sender=CriterionExp.factions.through)
+EXP_RELATIONSHIPS.connect()
 m2m_changed.connect(on_exclusive_abilities_m2m_changed, sender=ExclusiveExp.abilities.through)
 
 m2m_changed.connect(on_event_features_m2m_changed, sender=Event.features.through)

@@ -23,6 +23,7 @@
 import pytest
 from django.core.cache import cache
 
+from larpmanager.cache.registration_counts import character_option_count_key
 from larpmanager.forms.base import get_question_key
 from larpmanager.forms.character import CharacterForm, OrgaCharacterForm
 from larpmanager.models.form import (
@@ -189,7 +190,7 @@ class TestCharacterOptionDefaults(BaseTestCase):
         )
 
         form = CharacterForm(self._data(self.bunker), instance=character, context=self._context())
-        form.registration_counts = {form.get_option_key_count({"id": self.scout.id}): 1}
+        form.registration_counts = {character_option_count_key(self.scout.id): 1}
 
         assert form.is_valid(), form.errors
         character = form.save()
@@ -202,7 +203,7 @@ class TestCharacterOptionDefaults(BaseTestCase):
         self.scout.save()
 
         form = CharacterForm(self._data(self.bunker), instance=self._character(), context=self._context())
-        form.registration_counts = {form.get_option_key_count({"id": self.scout.id}): 1}
+        form.registration_counts = {character_option_count_key(self.scout.id): 1}
 
         assert form.is_valid(), form.errors
         character = form.save()

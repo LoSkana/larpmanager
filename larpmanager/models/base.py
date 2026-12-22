@@ -18,6 +18,7 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 import contextlib
+import hashlib
 import os
 import secrets
 import sys
@@ -319,11 +320,16 @@ class PaymentMethod(UuidMixin, BaseModel):
 
 
 class PublisherApiKey(BaseModel):
-    """Represents PublisherApiKey model."""
+    """API key of an external publisher, stored only as a hash.
+
+    The key itself is available in `raw_key` only on the instance that generated it.
+    """
+
+    raw_key: str | None = None
 
     name = models.CharField(max_length=100, help_text=_("Descriptive name for this API key"))
 
-    key = models.CharField(max_length=64, unique=True, db_index=True, editable=False)
+    key_hash = models.CharField(max_length=64, unique=True, db_index=True, editable=False)
 
     active = models.BooleanField(default=True)
 
@@ -333,9 +339,15 @@ class PublisherApiKey(BaseModel):
 
     def save(self, *args: Any, **kwargs: Any) -> None:
         """Generate a secure random key if one doesn't exist, then save the instance."""
-        if not self.key:
-            self.key = secrets.token_urlsafe(48)
+        if not self.key_hash:
+            self.raw_key = secrets.token_urlsafe(48)
+            self.key_hash = self.hash_key(self.raw_key)
         super().save(*args, **kwargs)
+
+    @staticmethod
+    def hash_key(raw_key: str) -> str:
+        """Return the SHA-256 hex digest of a key (unsalted, as keys are long random tokens)."""
+        return hashlib.sha256(raw_key.encode()).hexdigest()
 
     def __str__(self) -> str:
         """Return string representation."""

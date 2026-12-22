@@ -24,6 +24,7 @@ from typing import TYPE_CHECKING, Any
 import pandas as pd
 
 from larpmanager.cache.question import get_cached_writing_questions
+from larpmanager.forms.base import DEFAULT_LIKERT_MAX
 from larpmanager.models.casting import Quest, QuestType
 from larpmanager.models.form import (
     BaseQuestionType,
@@ -257,10 +258,21 @@ def _relationships_load(row: dict, chars: dict) -> str:
     return f"OK - Relationship {source_character_name} {target_character_name}"
 
 
+# Question types exported for reference only: an uploaded value is ignored, and the current answer is kept
+READ_ONLY_UPLOAD_TYPES = {
+    WritingQuestionType.FILE,
+    WritingQuestionType.COMPUTED,
+    RegistrationQuestionType.FACTION_PREFERENCE,
+}
+
+
 def _get_questions(questions_queryset: QuerySet) -> dict:
-    """Build a dictionary mapping question names to their metadata."""
+    """Build a dictionary mapping question names to their metadata, for the questions that can be uploaded."""
     questions_by_name = {}
     for question in questions_queryset:
+        if question["typ"] in READ_ONLY_UPLOAD_TYPES:
+            continue
+
         # Extract options as name->id mapping
         options_by_name = {option["name"].lower(): option["id"] for option in question["options"]}
 
@@ -355,6 +367,10 @@ def _assign_choice_answer(
     ]:
         _assign_text_answer(target_element, question, field_value, error_logs, is_registration=is_registration)
 
+    # check if likert
+    elif is_registration and question["typ"] == RegistrationQuestionType.LIKERT:
+        _assign_likert_answer(target_element, field_value, question, error_logs)
+
     # check if ranking
     elif is_registration and question["typ"] == RegistrationQuestionType.RANKING:
         _assign_ranking_answer(target_element, field_name, field_value, question, error_logs)
@@ -392,6 +408,27 @@ def _assign_choice_answer(
                     question_id=question["id"],
                     option_id=option_id,
                 )
+
+
+def _assign_likert_answer(
+    target_element: Registration, field_value: str, question: dict[str, Any], error_logs: list[str]
+) -> None:
+    """Store a Likert answer, a whole number within the scale; a blank value clears the answer.
+
+    An invalid value is reported, and the current answer is kept.
+    """
+    if not str(field_value).strip():
+        RegistrationAnswer.objects.filter(registration_id=target_element.id, question_id=question["id"]).delete()
+        return
+
+    value = _parse_uploaded_quantity(field_value, question["max_length"] or DEFAULT_LIKERT_MAX)
+    if not value:
+        error_logs.append(f"ERR - invalid scale value: {field_value}")
+        return
+
+    RegistrationAnswer.objects.update_or_create(
+        registration_id=target_element.id, question_id=question["id"], defaults={"text": str(value)}
+    )
 
 
 def _assign_ranking_answer(
@@ -542,9 +579,9 @@ def _writing_load_field(
         return
 
     # Wrap plain multiline text in HTML paragraphs so line breaks render correctly.
-    # Only free-text fields need this; factions, choices, and other lookup-based
-    # fields must keep their raw value so name matching against the DB still works.
-    if field_type in [WritingQuestionType.SHEET, *BaseQuestionType.get_answer_types()]:
+    # Only fields holding HTML need this: single-line texts and quantities are plain text, while factions,
+    # choices, and other lookup-based fields must keep their raw value so name matching against the DB still works.
+    if field_type in [WritingQuestionType.SHEET, BaseQuestionType.PARAGRAPH, BaseQuestionType.EDITOR]:
         html_formatted_value = _text_to_html_paragraphs(value)
     else:
         html_formatted_value = str(value).strip()

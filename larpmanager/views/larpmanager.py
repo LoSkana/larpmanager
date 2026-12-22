@@ -35,7 +35,7 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.core.cache import cache
-from django.core.exceptions import ObjectDoesNotExist
+from django.core.exceptions import ObjectDoesNotExist, PermissionDenied
 from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
 from django.db import transaction
 from django.db.models import Avg, Count, Min, Sum
@@ -59,6 +59,7 @@ from django.utils.translation import get_language, gettext_lazy as _, override
 from django.views.decorators.cache import cache_page
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
+from django_otp import user_has_device
 from django_ratelimit.core import is_ratelimited
 from django_ratelimit.decorators import ratelimit
 
@@ -99,13 +100,14 @@ from larpmanager.models.larpmanager import (
     NewsletterStatus,
 )
 from larpmanager.models.member import Member, Membership, MembershipStatus, get_user_membership
-from larpmanager.models.miscellanea import EmailSuppression, SuppressionReason
+from larpmanager.models.miscellanea import EmailSuppression, Log, SuppressionReason
 from larpmanager.models.registration import Registration, TicketTier
 from larpmanager.models.utils import my_uuid_short, safe_image_url
 from larpmanager.utils.auth.admin import check_lm_admin
 from larpmanager.utils.auth.permission import has_association_permission, has_event_permission
 from larpmanager.utils.auth.sso import safe_local_url
 from larpmanager.utils.core.base import get_context, get_event_context
+from larpmanager.utils.core.client_ip import get_client_ip
 from larpmanager.utils.core.common import ensure_timezone_aware
 from larpmanager.utils.core.exceptions import UserPermissionError
 from larpmanager.utils.core.installation import (
@@ -1869,10 +1871,35 @@ def donate(request: HttpRequest) -> Any:
     return render(request, "larpmanager/landing/donate.html", context)
 
 
-def debug_user(request: HttpRequest, member_id: Any) -> HttpResponse:
-    """Login as a specific user for debugging purposes."""
+@require_POST
+def debug_user(request: HttpRequest, member_id: int) -> HttpResponse:
+    """Login as a specific user for debugging purposes, recording it in the audit log.
+
+    Available only in the development and test environments.
+    Admins with an OTP device must have verified it in the current session.
+    """
+    if request.enviro not in ["dev", "test"]:
+        raise Http404
+
     check_lm_admin(request)
-    member = Member.objects.get(pk=member_id)
+    if user_has_device(request.user) and not request.user.is_verified():
+        raise PermissionDenied
+
+    member = get_object_or_404(Member, pk=member_id)
+    Log.objects.create(
+        member=request.user.member,
+        cls="DebugLogin",
+        eid=member.id,
+        element_name=str(member)[:500],
+        dct=json.dumps(
+            {
+                "admin_user_id": request.user.id,
+                "target_user_id": member.user_id,
+                "ip_address": get_client_ip(request),
+                "user_agent": request.META.get("HTTP_USER_AGENT", ""),
+            }
+        ),
+    )
     login(request, member.user, backend=get_user_backend())
     return redirect("/")
 

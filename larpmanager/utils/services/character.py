@@ -31,11 +31,10 @@ from larpmanager.cache.character import get_event_cache_all
 from larpmanager.cache.config import get_event_config
 from larpmanager.cache.experience import get_event_exp_systems
 from larpmanager.cache.feature import get_event_features
-from larpmanager.cache.fields import visible_writing_fields
 from larpmanager.cache.question import get_cached_writing_questions
 from larpmanager.cache.registration import search_player
 from larpmanager.cache.run import get_event_and_children_run_ids
-from larpmanager.cache.writing import get_character_element_fields
+from larpmanager.cache.writing import get_character_element_fields, get_writing_element_fields_batch
 from larpmanager.models.casting import AssignmentTrait, Trait
 from larpmanager.models.form import (
     BaseQuestionType,
@@ -43,7 +42,6 @@ from larpmanager.models.form import (
     QuestionStatus,
     WritingAnswer,
     WritingChoice,
-    WritingQuestionType,
 )
 from larpmanager.models.miscellanea import PlayerRelationship
 from larpmanager.models.registration import RegistrationCharacterRel
@@ -482,7 +480,6 @@ def get_character_sheet_factions(context: dict, *, only_visible: bool = False) -
     all_factions = {}
     if not only_visible:
         faction_event = get_event_class_parent(context["event"].id, "faction", context=context)
-        faction_ids = []
         for faction in context["character"].factions_list.filter(event=faction_event).order_by("order"):
             all_factions[faction.id] = faction.show_complete()
     # Show only public
@@ -492,80 +489,26 @@ def get_character_sheet_factions(context: dict, *, only_visible: bool = False) -
             faction_id = context.get("fac_mapping", {}).get(faction_number)
             all_factions[faction_id] = context["factions"].get(faction_number)
 
-    context["sheet_factions"] = []
+    context["sheet_factions"] = _get_sheet_elements(
+        context, "faction", QuestionApplicable.FACTION, all_factions, only_visible=only_visible
+    )
 
-    # Prepare writing fields query data for faction-applicable questions
-    fields_data = visible_writing_fields(context, QuestionApplicable.FACTION, only_visible=only_visible)
 
-    # Build comprehensive answer mapping: faction_id -> {question_id -> text/choices}
-    faction_ids = list(all_factions.keys())
-    faction_answers_map = _get_factions_answers_choices(context, fields_data, faction_ids)
-
-    # Process each faction and prepare display data
-    for faction_id, faction_data in all_factions.items():
-        if not faction_data:
+def _get_sheet_elements(
+    context: dict, feature_name: str, applicable: str, elements: dict[int, dict], *, only_visible: bool
+) -> list[dict]:
+    """Add the writing fields to the data of the given elements (factions or guilds), keyed by id."""
+    fields_by_id = get_writing_element_fields_batch(
+        context, feature_name, applicable, list(elements), only_visible=only_visible
+    )
+    sheet_elements = []
+    for element_id, element_data in elements.items():
+        if not element_data:
             continue
-
-        # Merge in writing fields from pre-fetched bulk data
-        faction_writing_fields = faction_answers_map.get(faction_id, {})
-        questions = fields_data.get("questions", {})
-        faction_data.update(
-            {
-                "questions": questions,
-                "options": fields_data.get("options", {}),
-                "fields": faction_writing_fields,
-                "only_text": not any(q.get("typ") == "e" for q in questions.values()),
-            },
-        )
-
-        # Add processed faction data to context
-        context["sheet_factions"].append(faction_data)
-
-
-def _get_factions_answers_choices(context: dict, fields_data: dict, faction_ids: list) -> dict:
-    """Build comprehensive answer mapping: faction_id -> {question_id -> text/choices}."""
-    # Determine which questions should be visible based on configuration
-    visible_question_ids = []
-    if "questions" in fields_data:
-        for question_id in fields_data["questions"]:
-            question_config_key = str(question_id)
-            # Skip questions that are not configured to show for factions
-            if "show_all" not in context and question_config_key not in context.get("show_faction", {}):
-                continue
-            visible_question_ids.append(question_id)
-
-    faction_answers_map = {}
-    if visible_question_ids:
-        # Bulk fetch all writing answers for performance
-        for faction_id, question__uuid, answer_text in WritingAnswer.objects.filter(
-            element_id__in=faction_ids,
-            question__uuid__in=visible_question_ids,
-            question__typ__in=[
-                BaseQuestionType.TEXT,
-                BaseQuestionType.PARAGRAPH,
-                BaseQuestionType.EDITOR,
-                BaseQuestionType.QUANTITY,
-                WritingQuestionType.COMPUTED,
-            ],
-        ).values_list("element_id", "question__uuid", "text"):
-            # Initialize nested dictionary structure as needed
-            if faction_id not in faction_answers_map:
-                faction_answers_map[faction_id] = {}
-            faction_answers_map[faction_id][question__uuid] = answer_text
-
-        # Bulk fetch all writing choices and group by faction and question
-        for faction_id, question__uuid, option_id in WritingChoice.objects.filter(
-            element_id__in=faction_ids,
-            question__uuid__in=visible_question_ids,
-            question__typ__in=[BaseQuestionType.SINGLE, BaseQuestionType.MULTIPLE],
-        ).values_list("element_id", "question__uuid", "option_id"):
-            # Initialize nested dictionary and list structures as needed
-            if faction_id not in faction_answers_map:
-                faction_answers_map[faction_id] = {}
-            if question__uuid not in faction_answers_map[faction_id]:
-                faction_answers_map[faction_id][question__uuid] = []
-            faction_answers_map[faction_id][question__uuid].append(option_id)
-    return faction_answers_map
+        element_data.update(fields_by_id[element_id])
+        element_data["only_text"] = not any(q.get("typ") == "e" for q in element_data["questions"].values())
+        sheet_elements.append(element_data)
+    return sheet_elements
 
 
 def get_character_sheet_guilds(context: dict, *, only_visible: bool = False) -> None:
@@ -607,69 +550,9 @@ def get_character_sheet_guilds(context: dict, *, only_visible: bool = False) -> 
             guild_id = context.get("guild_mapping", {}).get(guild_number)
             all_guilds[guild_id] = context["guilds"].get(guild_number)
 
-    context["sheet_guilds"] = []
-
-    fields_data = visible_writing_fields(context, QuestionApplicable.GUILD, only_visible=only_visible)
-
-    guild_ids = list(all_guilds.keys())
-    guild_answers_map = _get_guilds_answers_choices(context, fields_data, guild_ids)
-
-    for guild_id, guild_data in all_guilds.items():
-        if not guild_data:
-            continue
-
-        guild_writing_fields = guild_answers_map.get(guild_id, {})
-        questions = fields_data.get("questions", {})
-        guild_data.update(
-            {
-                "questions": questions,
-                "options": fields_data.get("options", {}),
-                "fields": guild_writing_fields,
-                "only_text": not any(q.get("typ") == "e" for q in questions.values()),
-            },
-        )
-
-        context["sheet_guilds"].append(guild_data)
-
-
-def _get_guilds_answers_choices(context: dict, fields_data: dict, guild_ids: list) -> dict:
-    """Build comprehensive answer mapping: guild_id -> {question_id -> text/choices}."""
-    visible_question_ids = []
-    if "questions" in fields_data:
-        for question_id in fields_data["questions"]:
-            question_config_key = str(question_id)
-            if "show_all" not in context and question_config_key not in context.get("show_guild", {}):
-                continue
-            visible_question_ids.append(question_id)
-
-    guild_answers_map = {}
-    if visible_question_ids:
-        for guild_id, question__uuid, answer_text in WritingAnswer.objects.filter(
-            element_id__in=guild_ids,
-            question__uuid__in=visible_question_ids,
-            question__typ__in=[
-                BaseQuestionType.TEXT,
-                BaseQuestionType.PARAGRAPH,
-                BaseQuestionType.EDITOR,
-                BaseQuestionType.QUANTITY,
-                WritingQuestionType.COMPUTED,
-            ],
-        ).values_list("element_id", "question__uuid", "text"):
-            if guild_id not in guild_answers_map:
-                guild_answers_map[guild_id] = {}
-            guild_answers_map[guild_id][question__uuid] = answer_text
-
-        for guild_id, question__uuid, option_id in WritingChoice.objects.filter(
-            element_id__in=guild_ids,
-            question__uuid__in=visible_question_ids,
-            question__typ__in=[BaseQuestionType.SINGLE, BaseQuestionType.MULTIPLE],
-        ).values_list("element_id", "question__uuid", "option_id"):
-            if guild_id not in guild_answers_map:
-                guild_answers_map[guild_id] = {}
-            if question__uuid not in guild_answers_map[guild_id]:
-                guild_answers_map[guild_id][question__uuid] = []
-            guild_answers_map[guild_id][question__uuid].append(option_id)
-    return guild_answers_map
+    context["sheet_guilds"] = _get_sheet_elements(
+        context, "guild", QuestionApplicable.GUILD, all_guilds, only_visible=only_visible
+    )
 
 
 def get_character_sheet_fields(context: dict) -> None:
