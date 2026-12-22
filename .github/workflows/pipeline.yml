@@ -126,7 +126,8 @@ jobs:
     - name: Python vulnerabilities
       run: |
         uv pip compile -q pyproject.toml --python-version 3.12 --generate-hashes -o requirements-audit.txt
-        uvx pip-audit -r requirements-audit.txt --disable-pip --strict
+        # Pillow ImageMath crash: no fixed release yet, ImageMath is not used. Remove once Pillow is upgraded past 13.0.0
+        uvx pip-audit -r requirements-audit.txt --disable-pip --strict --ignore-vuln CVE-2026-137940
 
     - uses: actions/setup-node@v7
       with:
