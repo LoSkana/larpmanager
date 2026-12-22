@@ -29,7 +29,6 @@ import json
 import logging
 import re
 from decimal import Decimal
-from pprint import pformat
 from typing import TYPE_CHECKING, Any, ClassVar
 
 from cryptography.hazmat.decrepit.ciphers.algorithms import TripleDES
@@ -39,7 +38,6 @@ from django.urls import reverse
 from larpmanager.accounting.gateway import CURRENCY_TO_CENTS_MULTIPLIER, PaymentGateway
 from larpmanager.accounting.invoice import get_gateway_invoice, invoice_received_money
 from larpmanager.models.accounting import PaymentInvoice
-from larpmanager.models.association import Association
 from larpmanager.models.utils import generate_id
 from larpmanager.utils.core.base import get_context, update_payment_details
 from larpmanager.utils.core.common import generate_number
@@ -52,6 +50,17 @@ logger = logging.getLogger(__name__)
 
 # ISO 4217 numeric code of the euro, used when the merchant has no currency set
 REDSYS_DEFAULT_CURRENCY = 978
+
+# Size in bytes of the padded order used to derive the signature key
+REDSYS_ORDER_BYTES = 16
+
+# Maximum length of an unverified value written to the logs
+REDSYS_LOG_MAX_LENGTH = 500
+
+
+def _loggable(value: Any) -> str:
+    """Return an unverified value escaped and truncated, safe to be logged."""
+    return repr(value)[:REDSYS_LOG_MAX_LENGTH]
 
 
 def redsys_invoice_cod() -> str:
@@ -170,17 +179,21 @@ def redsys_webhook(request: HttpRequest) -> bool:
     update_payment_details(context)
 
     # Extract RedSys parameters and signature from POST data
-    merchant_parameters = request.POST["Ds_MerchantParameters"]
-    signature = request.POST["Ds_Signature"]
+    merchant_parameters = request.POST.get("Ds_MerchantParameters")
+    signature = request.POST.get("Ds_Signature")
+
+    # Reject incomplete requests, and requests to organizations without RedSys credentials
+    merchant_code = context.get("redsys_merchant_code")
+    secret_key = context.get("redsys_secret_key")
+    if not all((merchant_parameters, signature, merchant_code, secret_key)):
+        logger.warning("Redsys webhook: missing parameters, signature or merchant credentials")
+        return False
 
     # Initialize RedSys client with merchant credentials
-    redsys_payment_client = RedSysClient(
-        business_code=context["redsys_merchant_code"],
-        secret_key=context["redsys_secret_key"],
-    )
+    redsys_payment_client = RedSysClient(business_code=merchant_code, secret_key=secret_key)
 
     # Validate the webhook signature and extract order code
-    order_code = redsys_payment_client.redsys_check_response(signature, merchant_parameters, context)
+    order_code = redsys_payment_client.redsys_check_response(signature, merchant_parameters)
 
     # Process successful payment if signature validation passed
     if order_code:
@@ -306,7 +319,7 @@ class RedSysClient:
         initialization_vector = b"\0\0\0\0\0\0\0\0"
         decoded_secret_key = base64.b64decode(self.secret_key)
         encryptor = Cipher(TripleDES(decoded_secret_key), modes.CBC(initialization_vector)).encryptor()
-        padded_order = order.encode().ljust(16, b"\0")
+        padded_order = order.encode().ljust(REDSYS_ORDER_BYTES, b"\0")
         return encryptor.update(padded_order) + encryptor.finalize()
 
     @staticmethod
@@ -363,62 +376,39 @@ class RedSysClient:
             "Ds_Signature": signature,
         }
 
-    def redsys_check_response(self, signature: str, b64_merchant_parameters: str, context: dict) -> str | None:
+    def redsys_check_response(self, signature: str, b64_merchant_parameters: str) -> str | None:
         """Verify Redsys payment response signature and extract order number.
 
         Validates the cryptographic signature of payment response from Redsys gateway
-        to ensure authenticity and prevent tampering. Checks payment status and
-        sends notifications to executives on failure.
+        to ensure authenticity and prevent tampering, then checks the payment status.
 
         Args:
             signature: Received HMAC-SHA256 signature from Redsys
             b64_merchant_parameters: Base64-encoded JSON merchant parameters
-            context: Context dictionary containing association ID (a_id)
 
         Returns:
             str: Order number if signature valid and payment successful
             None: If signature invalid or payment failed
 
         Side effects:
-            - Sends error emails to association executives on payment failure
-            - Logs error messages for signature verification failures
+            - Notifies the admins of signed responses reporting a failure
+            - Logs unusable parameters and signature verification failures
 
         """
-        # Decode Base64-encoded merchant parameters from Redsys
+        # Anyone can call the webhook: before the signature is verified only log, never notify
         try:
             merchant_parameters = json.loads(base64.b64decode(b64_merchant_parameters).decode())
-        except (json.JSONDecodeError, ValueError) as e:
-            error_msg = f"Failed to decode Redsys merchant parameters: {e}\nParameters: {b64_merchant_parameters}"
-            logger.exception(error_msg)
-            return notify_admins("Redsys webhook JSON error", error_msg)
-
-        # Get association for executive notifications
-        Association.objects.get(pk=context["association_id"])
-
-        # Validate response code presence
-        if "Ds_Response" not in merchant_parameters:
-            return notify_admins("Ds_Response not found", str(merchant_parameters))
-
-        # Check payment response code (0-99 indicates success)
-        try:
-            response_code = int(merchant_parameters["Ds_Response"])
-        except (ValueError, KeyError):
-            response_code = -1
-
-        # Response codes 0-99 indicate successful payment, anything else is failure
-        max_successful_response_code = 99
-        if response_code < 0 or response_code > max_successful_response_code:
-            error_msg = f"Parameters: {merchant_parameters}"
-            return notify_admins("Invalid Redsys response code", error_msg)
-
-        # Extract order number from merchant parameters
-        try:
             order_number = merchant_parameters["Ds_Order"]
-        except KeyError as e:
-            error_msg = f"Ds_Order not found in merchant parameters: {e}\nParameters: {merchant_parameters}"
-            return notify_admins("Redsys Ds_Order missing", error_msg)
+            valid_order = isinstance(order_number, str) and len(order_number.encode()) <= REDSYS_ORDER_BYTES
+        except (ValueError, KeyError, TypeError, RecursionError) as e:
+            logger.warning(
+                "Redsys webhook: unusable parameters (%s): %s", type(e).__name__, _loggable(b64_merchant_parameters)
+            )
+            return None
+        if not valid_order:
+            logger.warning("Redsys webhook: invalid order: %s", _loggable(order_number))
+            return None
 
-        # Encrypt order number using 3DES for signature verification
         encrypted_order = self.encrypt_order(order_number)
 
         # Use original base64 parameters for signature verification
@@ -431,26 +421,31 @@ class RedSysClient:
         normalized_computed_sig = computed_signature.decode().replace("-", "+").replace("_", "/")
 
         # Verify signature matches to ensure payment authenticity
-        if normalized_received_sig != normalized_computed_sig:
-            # Debug information for signature mismatch
-            debug_info = f"""
-                Signature Verification Failed:
-                - Received signature (original): {signature}
-                - Computed signature (original): {computed_signature.decode()}
-                - Received signature (normalized): {normalized_received_sig}
-                - Computed signature (normalized): {normalized_computed_sig}
-                - Order number: {order_number}
-                - Order length: {len(order_number)}
-                - Encrypted order (hex): {encrypted_order.hex()}
-                - Base64 params (first 100 chars): {b64_merchant_parameters[:100]}...
-                - Merchant parameters: {pformat(merchant_parameters)}
-                """
-            error_message = (
-                f"Redsys Security Alert: Signature Verification Failed - {signature} vs {computed_signature.decode()}"
+        if not hmac.compare_digest(normalized_received_sig.encode(), normalized_computed_sig.encode()):
+            # Never log the computed signature or the encrypted order: they allow forging a valid response
+            logger.error(
+                "Redsys Security Alert: signature verification failed. Order: %s, received signature: %s, parameters: %s",
+                _loggable(order_number),
+                _loggable(signature),
+                _loggable(merchant_parameters),
             )
-            error_message += debug_info
-            logger.error(error_message)
             return None
+
+        # Validate response code presence
+        if "Ds_Response" not in merchant_parameters:
+            return notify_admins("Ds_Response not found", str(merchant_parameters))
+
+        # Check payment response code (0-99 indicates success)
+        try:
+            response_code = int(merchant_parameters["Ds_Response"])
+        except (ValueError, TypeError):
+            response_code = -1
+
+        # Response codes 0-99 indicate successful payment, anything else is failure
+        max_successful_response_code = 99
+        if response_code < 0 or response_code > max_successful_response_code:
+            error_msg = f"Parameters: {merchant_parameters}"
+            return notify_admins("Invalid Redsys response code", error_msg)
 
         # Return order number for successful payment processing
         return order_number

@@ -22,6 +22,7 @@ from typing import Any, ClassVar
 
 from django.contrib import admin, messages
 from django.http import HttpRequest, HttpResponse
+from import_export import resources
 
 from larpmanager.admin.base import CSRFTinyMCEModelAdmin, DefModelAdmin
 from larpmanager.models.base import PublisherApiKey
@@ -180,11 +181,34 @@ class LarpManagerTicketAdmin(DefModelAdmin):
         return instance.content[:100]
 
 
+class PublisherApiKeyResource(resources.ModelResource):
+    """Export resource of the publisher API keys, without their hashes."""
+
+    class Meta:
+        model = PublisherApiKey
+        exclude = ("key_hash",)
+
+
 @admin.register(PublisherApiKey)
 class PublisherApiKeyAdmin(DefModelAdmin):
     """Admin interface for PublisherApiKey model."""
 
-    list_display = ("name", "key", "active", "last_used", "usage_count")
+    list_display = ("name", "active", "last_used", "usage_count")
+    resource_classes: ClassVar[list] = [PublisherApiKeyResource]
+
+    def has_import_permission(self, request: HttpRequest) -> bool:  # noqa: ARG002
+        """Disable the import, as it cannot show the generated keys."""
+        return False
+
+    def save_model(self, request: HttpRequest, obj: PublisherApiKey, form: Any, change: bool) -> None:  # noqa: FBT001
+        """Save the key, showing it once when it is generated."""
+        super().save_model(request, obj, form, change)
+        if obj.raw_key:
+            self.message_user(
+                request,
+                f"API key: {obj.raw_key} - copy it now, it will not be shown again.",
+                level=messages.WARNING,
+            )
 
 
 @admin.register(LarpManagerNewsletter)

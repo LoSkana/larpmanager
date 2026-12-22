@@ -18,13 +18,13 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 
-from typing import ClassVar
+from typing import Any, ClassVar
 
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from django.contrib.auth.models import User
 from django.db.models import QuerySet
-from django.http import HttpRequest
+from django.http import HttpRequest, HttpResponse
 from django.urls import reverse
 from django.utils.html import format_html
 
@@ -76,6 +76,15 @@ admin.site.register(User, MyUserAdmin)
 @admin.register(Member)
 class MemberAdmin(DefModelAdmin):
     """Admin interface for Member model."""
+
+    change_form_template = "admin/member_change_form.html"
+
+    def render_change_form(self, request: HttpRequest, context: dict, *args: Any, **kwargs: Any) -> HttpResponse:
+        """Offer the debug login only where its view is served: main domain, development or test."""
+        # The admin can be served without any association loaded
+        association = getattr(request, "association", None) or {}
+        context["debug_login_available"] = request.enviro in ["dev", "test"] and association.get("id") == 0
+        return super().render_change_form(request, context, *args, **kwargs)
 
     search_fields: ClassVar[tuple] = ("id", "search", "name", "surname", "nickname", "language", "uuid")
     list_display = (
