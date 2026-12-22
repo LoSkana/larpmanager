@@ -92,7 +92,7 @@
                                     {% if inv.id != inventory.id %}<option value="{{ inv.uuid }}">{{ inv.name }}</option>{% endif %}
                                 {% endfor %}
                             </select>
-                            <button type="submit" class="ci-submit-btn">Transfer</button>
+                            <button type="submit" class="ci-submit-btn">{% trans "Transfer" context "button" %}</button>
                         </div>
                         <div class="ci-reason-container">
                             <input type="text"

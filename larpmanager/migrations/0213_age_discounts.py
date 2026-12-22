@@ -13,18 +13,13 @@ class Migration(migrations.Migration):
     operations = [
         migrations.AddField(
             model_name='discount',
-            name='max_age',
-            field=models.PositiveSmallIntegerField(blank=True, help_text='Age discounts only: maximum age of the participant on the first day of the event', null=True, verbose_name='Maximum age'),
-        ),
-        migrations.AddField(
-            model_name='discount',
-            name='min_age',
-            field=models.PositiveSmallIntegerField(blank=True, help_text='Age discounts only: minimum age of the participant on the first day of the event', null=True, verbose_name='Minimum age'),
+            name='additionals',
+            field=models.JSONField(blank=True, default=dict, editable=False),
         ),
         migrations.AddField(
             model_name='discount',
             name='percentage',
-            field=models.BooleanField(default=False, help_text='If checked, the value is a percentage of the fee instead of an amount (age discounts only)', verbose_name='As percentage'),
+            field=models.BooleanField(default=False, help_text='If checked, the value is a percentage (at most 100) of the ticket price, and of the paid options if so configured, instead of an amount', verbose_name='As percentage'),
         ),
         migrations.AlterField(
             model_name='discount',
@@ -39,6 +34,6 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='registrationquestion',
             name='percentage_discounts',
-            field=models.BooleanField(default=True, help_text='If checked, percentage discounts that apply to the options (such as age discounts) also reduce the prices of this question; uncheck it for what costs the same for everyone', verbose_name='Percentage discounts'),
+            field=models.BooleanField(default=True, help_text='If checked, percentage discounts that apply to the options also reduce the prices of this question; uncheck it for what costs the same for everyone', verbose_name='Percentage discounts'),
         ),
     ]

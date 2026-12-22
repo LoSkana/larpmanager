@@ -21,7 +21,7 @@
 """
 Test: Age discount in the registration summary.
 Verifies that the summary deducts the age discount before registering, and that the registration
-gets it when saved.
+gets it when saved. Date surcharges are never reduced, also when percentages apply to the options.
 """
 
 from datetime import date
@@ -31,19 +31,18 @@ from typing import Any
 import pytest
 from playwright.sync_api import expect
 
+from larpmanager.cache.config import save_single_config
 from larpmanager.models.accounting import Discount, DiscountType
 from larpmanager.models.event import Event, Run
 from larpmanager.models.member import Member
-from larpmanager.models.registration import Registration, RegistrationTicket
+from larpmanager.models.registration import Registration, RegistrationSurcharge, RegistrationTicket
 from larpmanager.tests.utils import _wait_lm_ready, expect_normalized, go_to, login_orga, submit_register
 
 pytestmark = pytest.mark.e2e
 
 
-def test_user_register_age_discount(pw_page: Any) -> None:
-    """A participant of 10 years gets 50% off the ticket of 100, shown before and applied when registering."""
-    page, live_server, _ = pw_page
-
+def _prepare_event() -> Run:
+    """Set a ticket of 100 and an age discount of 50% matching the participant."""
     event = Event.objects.get(slug="test")
     RegistrationTicket.objects.filter(event=event).update(price=100)
     run = Run.objects.get(event=event)
@@ -51,8 +50,7 @@ def test_user_register_age_discount(pw_page: Any) -> None:
     discount = Discount.objects.create(
         name="Kids",
         typ=DiscountType.AGE,
-        min_age=7,
-        max_age=12,
+        additionals={"min_age": 7, "max_age": 12},
         value=Decimal(50),
         percentage=True,
         max_redeem=0,
@@ -61,7 +59,11 @@ def test_user_register_age_discount(pw_page: Any) -> None:
     )
     discount.runs.add(run)
     Member.objects.filter(user__email="orga@test.it").update(birth_date=date(2020, 1, 1))
+    return run
 
+
+def _register(page: Any, live_server: Any, run: Run, total: str) -> Registration:
+    """Register checking the discount and the total of the summary, and return the registration."""
     login_orga(page, live_server)
     go_to(page, live_server, "/manage/features/payment/on")
     go_to(page, live_server, "/test/manage/features/discount/on")
@@ -69,8 +71,23 @@ def test_user_register_age_discount(pw_page: Any) -> None:
     _wait_lm_ready(page)
     expect(page.locator("#discount_tbl")).to_contain_text("Kids (50%)")
     page.locator("#confirm").click()
-    expect_normalized(page, page.locator("#riepilogo"), "50")
+    expect_normalized(page, page.locator("#riepilogo"), total)
 
     submit_register(page)
-    registration = Registration.objects.get(member__user__email="orga@test.it", run=run, cancellation_date__isnull=True)
-    assert registration.tot_iscr == 50
+    return Registration.objects.get(member__user__email="orga@test.it", run=run, cancellation_date__isnull=True)
+
+
+def test_user_register_age_discount(pw_page: Any) -> None:
+    """A participant of 10 years gets 50% off the ticket of 100, shown before and applied when registering."""
+    page, live_server, _ = pw_page
+    run = _prepare_event()
+    assert _register(page, live_server, run, "50").tot_iscr == 50
+
+
+def test_user_register_age_discount_surcharge(pw_page: Any) -> None:
+    """A date surcharge of 20 is not reduced by the percentage, in the summary as in the saved registration."""
+    page, live_server, _ = pw_page
+    run = _prepare_event()
+    RegistrationSurcharge.objects.create(event=run.event, number=1, amount=20, date=date(2020, 1, 1))
+    save_single_config(run.event, "discount_percentage_options", "True")
+    assert _register(page, live_server, run, "70").tot_iscr == 70

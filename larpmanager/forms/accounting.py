@@ -536,9 +536,25 @@ class ExeCollectionForm(CollectionNewForm):
 class OrgaDiscountForm(BaseModelForm):
     """Form for OrgaDiscount."""
 
+    AGE_FIELDS = ("min_age", "max_age")
+
     page_info = _("Configure event discounts, discount types, values, and promo codes.")
 
     page_title = _("Discount")
+
+    min_age = forms.IntegerField(
+        required=False,
+        min_value=0,
+        label=_("Minimum age"),
+        help_text=_("Age discounts only: minimum age of the participant on the first day of the event"),
+    )
+
+    max_age = forms.IntegerField(
+        required=False,
+        min_value=0,
+        label=_("Maximum age"),
+        help_text=_("Age discounts only: maximum age of the participant on the first day of the event"),
+    )
 
     class Meta:
         model = Discount
@@ -572,25 +588,38 @@ class OrgaDiscountForm(BaseModelForm):
         else:
             self.initial["runs"] = [self.params["run"].id]
 
+        for field_name in self.AGE_FIELDS:
+            self.initial[field_name] = self.instance.additionals.get(field_name)
+
+        # Show the age range right after the type
+        field_names = [name for name in self.fields if name not in self.AGE_FIELDS]
+        type_position = field_names.index("typ") + 1
+        self.order_fields([*field_names[:type_position], *self.AGE_FIELDS, *field_names[type_position:]])
+
         age_help = _(
             "Age discounts are applied automatically by the age of the participant on the first day of the "
-            "event, after the discounts given as amount; participants without birth date get none"
+            "event; participants without birth date get none"
         )
         self.fields["typ"].help_text = f"{self.fields['typ'].help_text}. {age_help}"
 
     def clean(self) -> dict:
-        """Check the percentage, allowed for age discounts only, and that the age range is consistent."""
+        """Check that the age range is consistent."""
         cleaned_data = super().clean()
-        if cleaned_data.get("percentage"):
-            if cleaned_data.get("typ") != DiscountType.AGE:
-                self.add_error("percentage", _("A percentage is available for age discounts only"))
-            elif (cleaned_data.get("value") or 0) > 100:  # noqa: PLR2004
-                self.add_error("value", _("The percentage cannot exceed 100"))
         if cleaned_data.get("typ") == DiscountType.AGE:
             min_age, max_age = cleaned_data.get("min_age"), cleaned_data.get("max_age")
             if min_age is not None and max_age is not None and min_age > max_age:
                 self.add_error("max_age", _("The maximum age must not be lower than the minimum age"))
         return cleaned_data
+
+    def save(self, commit: bool = True) -> Discount:  # noqa: FBT001, FBT002
+        """Store the age range among the additional values, for age discounts only."""
+        additionals = {key: value for key, value in self.instance.additionals.items() if key not in self.AGE_FIELDS}
+        if self.cleaned_data.get("typ") == DiscountType.AGE:
+            for field_name in self.AGE_FIELDS:
+                if self.cleaned_data.get(field_name) is not None:
+                    additionals[field_name] = self.cleaned_data[field_name]
+        self.instance.additionals = additionals
+        return super().save(commit=commit)
 
 
 class InvoiceSubmitForm(BaseForm):

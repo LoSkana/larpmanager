@@ -182,7 +182,7 @@ No screenshots of its own: the features image is `040_advanced-features_01.webp`
 | 3 | `event/manage/quotas/` > New (Dynamic rates) | Quota form: Quotas, Days available, Surcharge |
 | 4 | `event/manage/quotas/` | Quotas table with three rows |
 | 5 | `event/manage/surcharges/` > New | Surcharge form: Amount, Date |
-| 6 | `event/manage/discounts/` > New | Discount form: Name, Sessions, Value, Max redeem, Code |
+| 6 | `event/manage/discounts/` > New | Discount form, all fields: Name, Sessions, Value, As percentage, Max redeem, Code, Type, Minimum and Maximum age, Visible, Only reg (file `130_registration-accounting_06b.webp`) |
 | 7 | Player, registration form | Discounts code field |
 | 8 | Ticket form (Gift on) | Giftable checkbox |
 | 9 | Player, gift page | Gift page with Add new |

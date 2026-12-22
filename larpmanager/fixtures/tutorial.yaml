@@ -726,23 +726,35 @@
       <p>Indicate the <strong>Amount</strong> of the surcharge, and the deadline <strong>Date</strong>. The surcharge is added to all registrations created after the deadline.</p>
       <hr>
       <h2>Discount</h2>
-      <p>With this feature you can provide discount codes to the participants. First, activate the <a href="/redirect/event/manage/features/discount/on/" target="_blank" rel="noopener"><strong>Discount</strong></a> feature.</p>
+      <p>With this feature you can reduce the registration fee of the participants, with discount codes or automatically by age. First, activate the <a href="/redirect/event/manage/features/discount/on/" target="_blank" rel="noopener"><strong>Discount</strong></a> feature.</p>
       <p>Go to <a href="/redirect/event/manage/discounts/" target="_blank" rel="noopener"><strong>Event &gt; Discounts</strong></a>, and create a new discount clicking on "New":</p>
-      <p><img src="/static/tutorials/130_registration-accounting_06.webp" alt="New discount" width="1260" height="716"></p>
+      <p><img src="/static/tutorials/130_registration-accounting_06b.webp" alt="New discount" width="1260" height="1343"></p>
       <p>Define the following values:</p>
       <ul>
       <li><strong>Name</strong>: Internal name of the discount.</li>
       <li><strong>Sessions</strong>: Sessions where the discount is active.</li>
-      <li><strong>Value</strong>: Amount deducted from the total registration fee.</li>
-      <li><strong>Max redeem</strong>: Maximum number of times this discount can be used.</li>
+      <li><strong>Value</strong>: Amount deducted from the total registration fee, or the percentage if <strong>As percentage</strong> is checked.</li>
+      <li><strong>As percentage</strong>: If checked, the value is a percentage, at most 100 (see below).</li>
+      <li><strong>Max redeem</strong>: Maximum number of times this discount can be used (0 for unlimited uses).</li>
       <li><strong>Code</strong>: Discount code participants must enter (customizable).</li>
-      <li><strong>Type</strong>: Type of discount - <em>Standard</em> or <em>Play Again</em> (usable only if the participant has already participated in another session of the same event).</li>
+      <li><strong>Type</strong>: Type of discount. Select <em>Play Again</em> for a code usable only by participants already registered to another session of the same event, <em>Age</em> for a discount applied automatically by age (see below), <em>Standard</em> for any other code.</li>
+      <li><strong>Minimum age</strong> and <strong>Maximum age</strong>: Age range of the discount, used only by the type <em>Age</em>.</li>
       <li><strong>Visible</strong>: Whether the discount is visible and usable by participants.</li>
       <li><strong>Only reg</strong>: If enabled, the discount can be used only during registration creation, not on later updates.</li>
       </ul>
-      <hr>
-      <p>A field will appear in the registration form where participants can enter a discount code, which will then be reserved for 15 minutes.</p>
+      <p>A field appears in the registration form where participants can enter a discount code, which is then reserved for 15 minutes.</p>
       <p><img src="/static/tutorials/130_registration-accounting_07.webp" alt="Discount code field" width="947" height="230"></p>
+      <hr>
+      <h2>Percentage discounts</h2>
+      <p>A discount of any type can be a percentage: check <strong>As percentage</strong>, and set <strong>Value</strong> to the percentage. It applies to the ticket price, after all the discounts given as amount: with a ticket of 100&euro;, a discount of 10&euro; and one of 50%, the participant pays 45&euro;.</p>
+      <p>Additional tickets, donations and surcharges are not reduced. If the ticket of a registration changes, the amount is computed again.</p>
+      <p>To reduce also the paid options of the registration form, enable <strong>Percentage discounts on options</strong> in <a href="/redirect/event/manage/config/discount/" target="_blank" rel="noopener"><strong>Event &gt; Configuration &gt; Discounts</strong></a>. Then uncheck <strong>Percentage discounts</strong> on the registration questions that cost the same for everyone, such as a bed.</p>
+      <hr>
+      <h2>Age discounts</h2>
+      <p>To let children pay less, create one discount of type <em>Age</em> for each age range, for example 0-6 at 100% and 7-12 at 50%. Leave <strong>Minimum age</strong> or <strong>Maximum age</strong> empty for no limit on that side.</p>
+      <p>Participants do not enter any code: the discount is applied automatically, by their age on the first day of the event. If more than one matches, only one is applied: percentages are preferred to amounts, then the highest value.</p>
+      <p>If <strong>Max redeem</strong> is set, the discount stops being applied once that many registrations of the session have it; those that already have it keep it.</p>
+      <p><em>Note: participants without birth date, and gifted registrations, get no age discount. Age discounts cannot be added or removed by hand on a single registration.</em></p>
       <hr>
       <h2>Gift</h2>
       <p>With this feature, participants can reserve registrations, complete payment, and later assign them as gifts to other participants. First, activate the <a href="/redirect/event/manage/features/gift/on/" target="_blank" rel="noopener"><strong>Gift</strong></a> feature.</p>
@@ -2359,6 +2371,17 @@
       <li><strong>Shared secret</strong>: the key used to sign the login token, if your application supports single sign-on.</li>
       <li><strong>Algorithm</strong>: the signing algorithm of the token (default: HS256).</li>
       </ul>
+      <hr>
+      <h2>Mattermost</h2>
+      <p><em>Bring participants into your Mattermost chat as soon as their registration is confirmed.</em> To use it, activate the <a href="/redirect/manage/features/mattermost/on/" target="_blank" rel="noopener"><strong>Mattermost</strong></a> feature.</p>
+      <p>In <a href="/redirect/manage/config/mattermost/" target="_blank" rel="noopener"><strong>Organization &gt; Configuration &gt; Mattermost</strong></a>, set:</p>
+      <ul>
+      <li><strong>Server</strong>: the address of your Mattermost server.</li>
+      <li><strong>Access token</strong>: a personal access token of a Mattermost account allowed to add users to teams and channels and to invite by email. It is stored encrypted and never shown again; leave the field empty to keep the current one.</li>
+      </ul>
+      <p>Then, in <a href="/redirect/event/manage/config/mattermost/" target="_blank" rel="noopener"><strong>Event &gt; Configuration &gt; Mattermost</strong></a>, set the <strong>Team</strong> of the event, and in <a href="/redirect/event/manage/tickets/" target="_blank" rel="noopener"><strong>Event &gt; Tickets</strong></a> set for each ticket the <strong>Mattermost channels</strong> its participants join, separated by commas.</p>
+      <p>When a registration is confirmed (paid, if payments are active), the participant is added to the team and to the channels of the ticket, looked up by their email. Who has no Mattermost account yet receives one invitation to the team by email, and is added to the team and the channels by the daily check once the account exists. Only sessions not yet ended are considered; cancelled registrations and the waiting list are skipped. Participants are added to the team and to each channel only once: who leaves is not added again. A channel that does not exist yet, or that could not be joined, is tried again by the daily check.</p>
+      <p>When you copy an event, the channels are copied together with its tickets, but the team is not: set it in the new event.</p>
       <hr>
       <h2>Activity log</h2>
       <p><em>See who created, changed or deleted what.</em> To use it, activate the <a href="/redirect/manage/features/logs/on/" target="_blank" rel="noopener"><strong>Activity Log</strong></a> feature.</p>

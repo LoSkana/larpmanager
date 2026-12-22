@@ -31,6 +31,7 @@ from django.db.models import Q
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from larpmanager.accounting.base import get_registration_gross_fee, get_registrations_options_totals
 from larpmanager.cache.basic import get_run_association_id
 from larpmanager.cache.config import get_association_config
 from larpmanager.cache.feature import get_event_features
@@ -213,6 +214,29 @@ def get_accounting_registration_detail(
         accounting_data["tot"] += registration.tot_iscr
 
     return accounting_data
+
+
+def get_accounting_discount_detail(name: str, run: Run, description: str) -> dict[str, Any]:
+    """Get the number of discounts used in a run, and the amount they actually deducted from the fees.
+
+    Discounts never bring a fee below zero, and are not applied to gifted registrations.
+    """
+    num = 0
+    nominal_discounts = {}
+    for item in AccountingItemDiscount.objects.filter(registration__run=run).select_related("disc"):
+        num += 1
+        nominal_discounts[item.registration_id] = nominal_discounts.get(item.registration_id, 0) + item.deducted
+
+    total = 0
+    if nominal_discounts:
+        options_totals = get_registrations_options_totals(list(nominal_discounts))
+        for registration in Registration.objects.filter(id__in=nominal_discounts).select_related("ticket"):
+            if registration.redeem_code:
+                continue
+            gross_fee = get_registration_gross_fee(registration, options_totals[registration.id])
+            total += min(nominal_discounts[registration.id], max(gross_fee, 0))
+
+    return {"tot": total, "num": num, "detail": {}, "name": name, "descr": description}
 
 
 def get_token_details(nm: str, run: Run) -> dict[str, int | dict | str]:
@@ -416,14 +440,10 @@ def get_run_accounting(run: Run, context: dict) -> tuple[dict, dict]:
 
     # Process discounts: accumulate all participation fee reductions
     if "discount" in features:
-        details["dis"] = get_accounting_detail(
+        details["dis"] = get_accounting_discount_detail(
             _("Discount"),
             run,
             _("Total participation fees reduced through discounts"),
-            AccountingItemDiscount,
-            None,
-            None,
-            filter_by_registration=True,
         )
 
     # Process registrations: get theoretical total based on selected ticket tiers

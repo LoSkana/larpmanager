@@ -41,6 +41,7 @@ from django.views.decorators.http import require_POST
 from slugify import slugify
 
 from larpmanager.accounting.base import is_registration_provisional
+from larpmanager.accounting.discount import AUTOMATIC_DISCOUNT_TYPES
 from larpmanager.accounting.registration import (
     cancel_reg,
     cancel_run,
@@ -1056,10 +1057,13 @@ def orga_registration_discounts(request: HttpRequest, event_slug: str, registrat
         registration=context["registration"],
     ).select_related("disc")
 
-    # Get discounts of this run not already applied to the registration
-    context["available"] = context["run"].discounts.exclude(
-        id__in=context["active"].values_list("disc_id", flat=True),
+    # Get discounts of this run not already applied to the registration, nor applied automatically
+    context["available"] = (
+        context["run"]
+        .discounts.exclude(typ__in=AUTOMATIC_DISCOUNT_TYPES)
+        .exclude(id__in=context["active"].values_list("disc_id", flat=True))
     )
+    context["automatic_discount_types"] = AUTOMATIC_DISCOUNT_TYPES
 
     return render(request, "larpmanager/orga/registration/discounts.html", context)
 
@@ -1085,12 +1089,16 @@ def orga_registration_discount_add(
     get_registration(context, registration_uuid)
     get_discount(context, discount_uuid)
 
+    if context["discount"].typ in AUTOMATIC_DISCOUNT_TYPES:
+        msg = "Discount applied automatically"
+        raise Http404(msg)
+
     # Skip if the same discount is already applied to this registration
     (_item, created) = AccountingItemDiscount.objects.get_or_create(
         registration=context["registration"],
         disc=context["discount"],
         defaults={
-            "value": context["discount"].value,
+            "value": context["discount"].initial_deduction,
             "association_id": context["association_id"],
         },
     )

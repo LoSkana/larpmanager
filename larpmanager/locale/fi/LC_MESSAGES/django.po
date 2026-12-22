@@ -255,6 +255,9 @@ msgstr "Vaihe"
 msgid "Tags"
 msgstr "Tunnisteet"
 
+msgid "Team"
+msgstr "Tiimi"
+
 msgid "Text"
 msgstr "Teksti"
 
@@ -473,6 +476,9 @@ msgstr "Tallennettu"
 msgid "Scale"
 msgstr "Asteikko"
 
+msgid "Share"
+msgstr "Jaa"
+
 msgid "Sheet"
 msgstr "Hahmolomake"
 
@@ -583,6 +589,9 @@ msgstr "Vastaa"
 msgid "Awards"
 msgstr "Myönnöt"
 
+msgid "Backup"
+msgstr "Varmuuskopio"
+
 msgid "Badge:"
 msgstr "Badge:"
 
@@ -642,6 +651,9 @@ msgstr "Naispuolinen"
 
 msgid "Fields"
 msgstr "Kentät"
+
+msgid "Filter"
+msgstr "Suodata"
 
 msgid "Footer"
 msgstr "Alatunniste"
@@ -795,6 +807,9 @@ msgstr "Valitse"
 
 msgid "Seller"
 msgstr "Myyjä"
+
+msgid "Server"
+msgstr "Palvelin"
 
 msgid "Simple"
 msgstr "Yksinkertainen"
@@ -1009,6 +1024,9 @@ msgstr "Käänteinen"
 
 msgid "Invited"
 msgstr "Kutsuttu"
+
+msgid "Log out"
+msgstr "Kirjaudu ulos"
 
 msgid "Lottery"
 msgstr "Arvonta"
@@ -1554,6 +1572,10 @@ msgstr "Aikavyöhyke"
 msgid "Transfer"
 msgstr "Siirto"
 
+msgctxt "button"
+msgid "Transfer"
+msgstr "Siirrä"
+
 msgid "Treasury"
 msgstr "Kassanhallinto"
 
@@ -2082,6 +2104,9 @@ msgstr "Hallinta"
 msgid "Matchmaker"
 msgstr "Matchmaker"
 
+msgid "Mattermost"
+msgstr "Mattermost"
+
 msgid "Media file"
 msgstr "Mediatiedosto"
 
@@ -2388,6 +2413,9 @@ msgstr "Hahmot:"
 msgid "Checked in:"
 msgstr "Sisäänkirjautuneet:"
 
+msgid "Close (Esc)"
+msgstr "Sulje (Esc)"
+
 msgid "Collections"
 msgstr "Keräykset"
 
@@ -2469,8 +2497,14 @@ msgstr "Kevyt"
 msgid "Lock events"
 msgstr "Lukitse tapahtumat"
 
+msgid "Maximum age"
+msgstr "Enimmäisikä"
+
 msgid "Media files"
 msgstr "Mediatiedostot"
+
+msgid "Minimum age"
+msgstr "Alaikäraja"
 
 msgid "Nationality"
 msgstr "Kansalaisuus"
@@ -2556,6 +2590,9 @@ msgstr "Ilmoittaudu"
 msgid "Registrants"
 msgstr "Rekisteröityneet"
 
+msgid "Reset cache"
+msgstr "Tyhjennä välimuisti"
+
 msgid "Responsible"
 msgstr "Vastuuhenkilö"
 
@@ -2631,6 +2668,9 @@ msgstr "Missä se on"
 msgid "Your Events"
 msgstr "Tapahtumasi"
 
+msgid "Zoom in/out"
+msgstr "Lähennä/loitonna"
+
 msgid "collections"
 msgstr "keräykset"
 
@@ -2649,6 +2689,9 @@ msgstr "Kykypuu"
 msgid "Ability type"
 msgstr "Taidon tyyppi"
 
+msgid "Access token"
+msgstr "Käyttöoikeustunnus"
+
 msgid "Activity Log"
 msgstr "Aktiviteettiloki"
 
@@ -2663,6 +2706,9 @@ msgstr "Saatavuus"
 
 msgid "Average rank"
 msgstr "Keskimääräinen sijoitus"
+
+msgid "Back to list"
+msgstr "Takaisin luetteloon"
 
 msgid "Bank address"
 msgstr "Pankin osoite"
@@ -2702,6 +2748,9 @@ msgstr "Tietojen jakaminen"
 
 msgid "Debrief Form"
 msgstr "Jälkipuintilomake"
+
+msgid "Delete event"
+msgstr "Poista tapahtuma"
 
 msgid "Description:"
 msgstr "Kuvaus:"
@@ -2964,6 +3013,9 @@ msgstr "Iän valinta"
 
 msgid "Apply Upgrade"
 msgstr "Käytä päivitystä"
+
+msgid "As percentage"
+msgstr "Prosentteina"
 
 msgid "Assign Badges"
 msgstr "Myönnä Badges"
@@ -3511,6 +3563,9 @@ msgstr "Näytä pikanäppäimet"
 
 msgid "Tax code check"
 msgstr "Verotunnuksen tarkistus"
+
+msgid "Toggle sidebar"
+msgstr "Näytä/piilota sivupalkki"
 
 msgid "Token balance:"
 msgstr "Tokenin saldo:"
@@ -4342,6 +4397,9 @@ msgstr "Osallistujilta"
 msgid "Generating Bundle"
 msgstr "Paketin luominen"
 
+msgid "Get OTP Challenge"
+msgstr "Hanki OTP-haaste"
+
 msgid "Give a new answer"
 msgstr "Anna uusi vastaus"
 
@@ -4517,6 +4575,9 @@ msgstr "Kysymyksen nimi"
 msgid "The ticket's name"
 msgstr "Lipun nimi"
 
+msgid "Toggle fullscreen"
+msgstr "Koko näyttö päälle/pois"
+
 msgid "Total collection:"
 msgstr "Kokonaiskeräys:"
 
@@ -4588,6 +4649,9 @@ msgstr "Luo uusi kilta"
 
 msgid "Delegated accounts"
 msgstr "Valtuutetut tilit"
+
+msgid "Delete association"
+msgstr "Poista yhdistys"
 
 msgid "Disable assignment"
 msgstr "Poista määritys käytöstä"
@@ -4664,6 +4728,9 @@ msgstr "Uuden käyttäjän rekisteröintipyyntö"
 
 msgid "New refund request"
 msgstr "Uusi palautuspyyntö"
+
+msgid "Next (arrow right)"
+msgstr "Seuraava (nuoli oikealle)"
 
 msgid "Organizational fee"
 msgstr "Järjestelymaksu"
@@ -4872,6 +4939,9 @@ msgstr "Mieltymysten historia"
 
 msgid "How it is organized"
 msgstr "Miten kaikki on järjestetty"
+
+msgid "Mattermost channels"
+msgstr "Mattermost-kanavat"
 
 msgid "Maximum preferences"
 msgstr "Enimmäispreferenssit"
@@ -5116,6 +5186,9 @@ msgstr "Maksuerät"
 msgid "Payments in approval"
 msgstr "Hyväksyttävät maksut"
 
+msgid "Percentage discounts"
+msgstr "Prosenttialennukset"
+
 msgid "Personal preferences"
 msgstr "Henkilökohtaiset mieltymykset"
 
@@ -5351,6 +5424,9 @@ msgstr "Valitse arvo"
 
 msgid "Pre-registration link"
 msgstr "Ennakkoilmoittautumislinkki"
+
+msgid "Previous (arrow left)"
+msgstr "Edellinen (nuoli vasemmalle)"
 
 msgid "Read the key concepts"
 msgstr "Lue keskeiset käsitteet"
@@ -6880,6 +6956,9 @@ msgstr "Jäsenrekisteröinti on myöhässä"
 msgid "Need any help with LarpManager?"
 msgstr "Tarvitsetko apua LarpManagerin kanssa?"
 
+msgid "Percentage discounts on options"
+msgstr "Prosenttialennukset lisävalinnoista"
+
 msgid "Please correct the error below."
 msgstr "Korjaa alla oleva virhe."
 
@@ -7048,6 +7127,9 @@ msgstr "Seuraavien kautta saatujen maksujen summa"
 
 msgid "Thank you for your contribution!"
 msgstr "Kiitos panoksestasi!"
+
+msgid "The percentage cannot exceed 100"
+msgstr "Prosenttiosuus ei saa ylittää 100:aa"
 
 msgid "Total of recorded money outflows"
 msgstr "Kirjattujen rahamenojen kokonaismäärä"
@@ -7559,6 +7641,9 @@ msgstr "Valitse tämän uuden istunnon tapahtuma"
 
 msgid "Thank you for joining our community!"
 msgstr "Kiitos, että liityit yhteisöömme!"
+
+msgid "The address must start with https://"
+msgstr "Osoitteen on alettava merkkijonolla https://"
 
 msgid "They need to complete it immediately"
 msgstr "Heidän on saatettava se päätökseen välittömästi"
@@ -9530,6 +9615,9 @@ msgstr ""
 msgid "Some features require 'Character', which is not active"
 msgstr "Jotkin ominaisuudet vaativat 'Hahmoa', joka ei ole aktiivinen"
 
+msgid "The maximum age must not be lower than the minimum age"
+msgstr "Enimmäisikä ei saa olla alle vähimmäisikää"
+
 msgid "The question is shown, and can be filled by the player"
 msgstr "Kysymys näytetään, ja pelaaja voi täyttää sen"
 
@@ -11008,6 +11096,9 @@ msgstr "Olet saavuttanut luotavien hahmojen enimmäismäärän"
 msgid "Your user does not have the required permissions to access this page."
 msgstr "Käyttäjälläsi ei ole tarvittavia oikeuksia tälle sivulle pääsyyn."
 
+msgid "Address of the Mattermost server, for example https://chat.example.org"
+msgstr "Mattermost-palvelimen osoite, esimerkiksi https://chat.example.org"
+
 msgid "Assign the selected characters to participants? This cannot be undone."
 msgstr "Määritetäänkö valitut hahmot osallistujille? Tätä ei voi perua."
 
@@ -12415,6 +12506,19 @@ msgstr ""
 "näkyvissä, pilkulla erotettuina"
 
 msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Vain ikäalennukset: osallistujan enimmäisikä tapahtuman ensimmäisenä päivänä"
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Vain ikäalennukset: osallistujan vähimmäisikä tapahtuman ensimmäisenä "
+"päivänä"
+
+msgid ""
 "Cannot be changed after creation; delete this flag and create a new one "
 "instead."
 msgstr ""
@@ -13462,6 +13566,12 @@ msgid ""
 msgstr ""
 "Osallistujille, jotka ovat valmiita korvaamaan viime hetken peruutukset, "
 "erillisellä kapasiteettirajalla"
+
+msgid ""
+"For the best experience, we recommend trying the demo on a computer rather "
+"than a phone."
+msgstr ""
+"Parhaan kokemuksen saat, kun kokeilet demoa tietokoneella puhelimen sijaan."
 
 msgid ""
 "If you don't find a user, save the role and then invite them by clicking on "
@@ -15991,6 +16101,13 @@ msgstr ""
 "Hallitse kykyryhmiä, joista hahmo voi saada vain tietyn enimmäismäärän; "
 "henkilökunta voi aina antaa minkä tahansa kyvyn"
 
+msgid ""
+"Now you can configure the Mattermost server and access token, then the team "
+"in each event and the channels in each ticket"
+msgstr ""
+"Nyt voit määrittää Mattermost-palvelimen ja käyttöoikeustunnuksen, sitten "
+"tiimin kussakin tapahtumassa ja kanavat kussakin lipussa"
+
 #, python-format
 msgid ""
 "Thank you for your donation of %(amount)d%(currency)s! We really appreciate "
@@ -16012,6 +16129,13 @@ msgid ""
 msgstr ""
 "Voit määrittää joukon käyttäjiä, jotka saavat kaikkien tapahtumien "
 "maksuvahvistussähköpostit kunkin tapahtuman järjestäjien sijasta"
+
+msgid ""
+"Names of the channels (as in their address) of the event team that "
+"participants with this ticket join, separated by commas"
+msgstr ""
+"Tapahtuman tiimin kanavien nimet (kuten niiden osoitteessa), joille tämän "
+"lipun osallistujat liittyvät, pilkuilla erotettuina"
 
 msgid ""
 "The management home, showing what needs your attention. Use the top bar to "
@@ -16420,6 +16544,20 @@ msgstr ""
 "ilmoittaa osallistujalle, että maksu on suoritettava. Oletusarvo 30."
 
 msgid ""
+"If checked, the percentage discounts apply to the ticket and to the paid "
+"options of the registration form; otherwise to the ticket only"
+msgstr ""
+"Jos valittuna, prosenttialennukset koskevat lippua ja "
+"ilmoittautumislomakkeen maksullisia lisävalintoja; muuten vain lippua"
+
+msgid ""
+"If checked, the value is a percentage (at most 100) of the ticket price, and"
+" of the paid options if so configured, instead of an amount"
+msgstr ""
+"Jos valittuna, arvo on summan sijaan prosenttiosuus (enintään 100) lipun "
+"hinnasta sekä maksullisista lisävalinnoista, jos niin on määritetty"
+
+msgid ""
 "If enabled, receive a single daily summary email instead of immediate "
 "notifications for registrations, payments, and invoice approvals."
 msgstr ""
@@ -16519,6 +16657,14 @@ msgstr ""
 "tai useampi sessio. Osallistujat ilmoittautuvat sessioon valitsemalla lipun."
 
 msgid ""
+"Name of the Mattermost team (as in its address) that participants with a "
+"confirmed registration join. The channels are set in each ticket."
+msgstr ""
+"Sen Mattermost-tiimin nimi (kuten sen osoitteessa), johon osallistujat "
+"liittyvät, kun heidän ilmoittautumisensa on vahvistettu. Kanavat määritetään"
+" kussakin lipussa."
+
+msgid ""
 "We confirm that your votes are correctly registered in the system! Thank you"
 " for participating in the democratic life of the Organization!"
 msgstr ""
@@ -16578,6 +16724,14 @@ msgid ""
 msgstr ""
 "Yleensä kaikki hahmokentät (julkiset tai yksityiset) näytetään; tällä "
 "asetuksella voit valita, mitkä niistä näytetään kulloinkin."
+
+msgid ""
+"Age discounts are applied automatically by the age of the participant on the"
+" first day of the event; participants without birth date get none"
+msgstr ""
+"Ikäalennukset lisätään automaattisesti sen mukaan, minkä ikäinen osallistuja"
+" on tapahtuman ensimmäisenä päivänä; osallistujat, joilla ei ole "
+"syntymäaikaa, eivät saa alennusta"
 
 msgid ""
 "Enables a button in the topbar to redirect authenticated users to an "
@@ -16710,6 +16864,13 @@ msgstr ""
 "Mahdollistaa \"varahahmojen\" käytön: yksinkertaisemmat hahmolomakkeet, "
 "jotka on osoitettu osallistujille, jotka ovat valmiita korvaamaan viime "
 "hetkellä pois jäävät päähahmot."
+
+msgid ""
+"If checked, percentage discounts that apply to the options also reduce the "
+"prices of this question; uncheck it for what costs the same for everyone"
+msgstr ""
+"Jos valittuna, lisävalintoja koskevat prosenttialennukset alentavat myös "
+"tämän kysymyksen hintoja; poista valinta, jos hinta on kaikille sama"
 
 msgid ""
 "If enabled, show two separate tables on the characters page, one for "
@@ -17098,6 +17259,15 @@ msgstr ""
 "lisäät ne myöhemmin."
 
 msgid ""
+"Personal access token of a Mattermost account allowed to add users to teams "
+"and channels and to invite by email. It is stored encrypted; leave empty to "
+"keep the current one."
+msgstr ""
+"Henkilökohtainen käyttöoikeustunnus Mattermost-tilille, jolla on oikeus "
+"lisätä käyttäjiä tiimeihin ja kanaville sekä kutsua heitä sähköpostitse. Se "
+"tallennetaan salattuna; jätä tyhjäksi, jos haluat säilyttää nykyisen."
+
+msgid ""
 "By accepting this invitation, your profile data (name, email, and other "
 "information you have provided) will be shared with this organization through"
 " the LarpManager platform."
@@ -17151,6 +17321,15 @@ msgstr ""
 "Valitse tiedosto, jonka tiedostotunniste on csv. Ensimmäisessä sarakkeessa "
 "on summat, toisessa kuitit. Hanki nämä tiedot pankista tai vastaavalta "
 "taholta merkittyjen tietojen tarkistamista varten."
+
+msgid ""
+"Participants with a confirmed registration automatically join the Mattermost"
+" team of the event and the channels of their ticket, or are invited by email"
+" if they have no account yet"
+msgstr ""
+"Osallistujat, joiden ilmoittautuminen on vahvistettu, liittyvät "
+"automaattisesti tapahtuman Mattermost-tiimiin ja lippunsa kanaville, tai "
+"heidät kutsutaan sähköpostitse, jos heillä ei ole vielä tiliä"
 
 msgid ""
 "Fill in this field if you follow a personal diet for reasons of choice(e.g. "
@@ -17553,73 +17732,3 @@ msgstr ""
 "verhot' – emme voi luvata, ettei törmää niihin tapahtumassa, mutta "
 "varmistamme, etteivät ne ole osa pää-Questejasi). Jätä tyhjäksi, jos sinulla"
 " ei ole raportoitavaa!"
-
-msgid "A percentage is available for age discounts only"
-msgstr "Prosenttiosuus koskee ainoastaan ikäalennuksia"
-
-msgid "Age discount on options"
-msgstr "Ikäalennus lisäpalveluista"
-
-msgid ""
-"Age discounts only: maximum age of the participant on the first day of the "
-"event"
-msgstr ""
-"Vain ikäalennukset: osallistujan enimmäisikä tapahtuman ensimmäisenä päivänä"
-
-msgid ""
-"Age discounts only: minimum age of the participant on the first day of the "
-"event"
-msgstr ""
-"Vain ikäalennukset: osallistujan vähimmäisikä tapahtuman ensimmäisenä "
-"päivänä"
-
-msgid "As percentage"
-msgstr "Prosentteina"
-
-msgid ""
-"If checked, the age discounts apply to the ticket and to the paid options of"
-" the registration form; otherwise to the ticket only"
-msgstr ""
-"Jos tämä ruutu on valittu, ikäalennukset koskevat sekä lippua että "
-"ilmoittautumislomakkeen maksullisia lisäpalveluita; muussa tapauksessa ne "
-"koskevat vain lippua"
-
-msgid ""
-"If checked, the value is a percentage of the fee instead of an amount (age "
-"discounts only)"
-msgstr ""
-"Jos valinta on valittuna, arvo ilmaistaan prosenttiosuutena maksusta eikä "
-"kiinteänä summana (koskee vain ikäalennuksia)"
-
-msgid "Maximum age"
-msgstr "Enimmäisikä"
-
-msgid "Minimum age"
-msgstr "Alaikäraja"
-
-msgid "The maximum age must not be lower than the minimum age"
-msgstr "Enimmäisikä ei saa olla alle vähimmäisikää"
-
-msgid "The percentage cannot exceed 100"
-msgstr "Prosenttiosuus ei saa ylittää 100:aa"
-
-msgid ""
-"Age discounts are applied automatically by the age of the participant on the "
-"first day of the event, after the discounts given as amount; participants "
-"without birth date get none"
-msgstr ""
-"Ikäalennukset myönnetään automaattisesti osallistujan iän mukaan tapahtuman "
-"ensimmäisenä päivänä, summana annettujen alennusten jälkeen; osallistujat "
-"ilman syntymäaikaa eivät saa alennusta"
-
-msgid "Percentage discounts"
-msgstr "Prosenttialennukset"
-
-msgid ""
-"If checked, percentage discounts that apply to the options (such as age "
-"discounts) also reduce the prices of this question; uncheck it for what costs"
-" the same for everyone"
-msgstr ""
-"Jos valittu, vaihtoehtoihin kohdistuvat prosenttialennukset (kuten "
-"ikäalennukset) alentavat myös tämän kysymyksen hintoja; poista valinta siltä,"
-" mikä maksaa kaikille saman verran"

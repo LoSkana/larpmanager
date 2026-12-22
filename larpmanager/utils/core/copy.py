@@ -25,14 +25,13 @@ from typing import TYPE_CHECKING, Any
 
 from django.contrib import messages
 from django.core.files.base import ContentFile
-from django.core.files.storage import default_storage
 from django.utils.translation import gettext_lazy as _
 
 from larpmanager.forms.event import OrgaAppearanceForm, OrgaEventForm
 from larpmanager.models.access import EventRole
 from larpmanager.models.accounting import Discount
 from larpmanager.models.casting import Quest, QuestType, Trait
-from larpmanager.models.event import Event, EventButton, EventConfig, EventText, ProgressStep
+from larpmanager.models.event import Event, EventButton, EventConfig, EventText, ProgressStep, Run
 from larpmanager.models.experience import AbilityExp, AbilityTemplateExp, AbilityTypeExp, DeliveryExp, SystemExp
 from larpmanager.models.form import (
     RegistrationOption,
@@ -70,7 +69,9 @@ from larpmanager.models.writing import (
 from larpmanager.utils.core.copy_choices import COPY_TARGETS
 from larpmanager.utils.core.copy_class import copy_class, match_map, remap_fk, remap_m2m
 from larpmanager.utils.edit.backend import save_log
+from larpmanager.utils.io.media import skin_css_storage
 from larpmanager.utils.registrations.shared_requests import get_copied_config_ids
+from larpmanager.utils.services.mattermost import copy_ticket_channels
 
 if TYPE_CHECKING:
     from django.http import HttpRequest, HttpResponseRedirect
@@ -386,6 +387,7 @@ def copy_registration(
     ticket_map = {}
     if "ticket" in targets:
         ticket_map = copy_class(target_event_id, source_event_id, RegistrationTicket, source_ids=picks.get("ticket"))
+        copy_ticket_channels(target_event_id, source_event_id, ticket_map)
 
     # Copy registration questions and their options, for each selected form type
     applicables = {
@@ -399,7 +401,10 @@ def copy_registration(
 
     # Copy discount configurations
     if "discount" in targets:
-        copy_class(target_event_id, source_event_id, Discount, source_ids=picks.get("discount"))
+        discount_map = copy_class(
+            target_event_id, source_event_id, Discount, source_ids=picks.get("discount"), skip_m2m=("runs",)
+        )
+        _assign_discount_runs(target_event_id, discount_map)
 
     # Copy registration quotas
     if "quota" in targets:
@@ -429,6 +434,24 @@ def copy_registration(
             source_ids=picks.get("surcharge"),
             match_fields=("number",),
         )
+
+
+def _assign_discount_runs(target_event_id: int, discount_map: dict[int, int]) -> None:
+    """Activate the copied discounts on the sessions of the target event.
+
+    Discounts already active on some sessions of the target event keep them; the ones not active
+    on any session of the source event are not activated.
+    """
+    target_run_ids = set(Run.objects.filter(event_id=target_event_id).values_list("id", flat=True))
+    sources = Discount.objects.filter(pk__in=discount_map, runs__isnull=False)
+    active_source_ids = set(sources.values_list("id", flat=True))
+    targets = Discount.objects.in_bulk(list(discount_map.values()))
+    for source_id, target_id in discount_map.items():
+        discount = targets[target_id]
+        run_ids = target_run_ids.intersection(discount.runs.values_list("id", flat=True))
+        if not run_ids and source_id in active_source_ids:
+            run_ids = target_run_ids
+        discount.runs.set(run_ids)
 
 
 def _copy_registration_questions(
@@ -727,17 +750,18 @@ def copy_css(context: dict, event: Event, parent: Any) -> None:
     source_css_path = appearance_form.get_css_path(parent)
 
     # Exit early if source CSS file doesn't exist
-    if not default_storage.exists(source_css_path):
+    if not skin_css_storage.exists(source_css_path):
         return
 
     # Read CSS content from source file
     try:
-        css_content = default_storage.open(source_css_path).read().decode("utf-8")
+        with skin_css_storage.open(source_css_path) as css_file:
+            css_content = css_file.read().decode("utf-8")
 
         # Generate new CSS ID and save to target event
         event.css_code = generate_id(32)
         target_css_path = appearance_form.get_css_path(event)
-        default_storage.save(target_css_path, ContentFile(css_content))
+        skin_css_storage.save(target_css_path, ContentFile(css_content.encode("utf-8")))
     except (OSError, UnicodeDecodeError, PermissionError):
         logger.exception("Failed to copy CSS file from %s", source_css_path)
         # Continue without copying CSS - event will work without custom CSS

@@ -30,7 +30,11 @@ from larpmanager.cache.config import get_member_config
 from larpmanager.models.access import AssociationRole
 from larpmanager.models.member import MemberConfig
 from larpmanager.tests.unit.base import BaseTestCase
-from larpmanager.utils.core.base import FIRST_ROLE_DRIVER_CONFIG_PREFIX, add_first_role_driver
+from larpmanager.utils.core.base import (
+    FIRST_ROLE_DRIVER_CONFIG_PREFIX,
+    add_first_role_driver,
+    mark_intro_driver_seen,
+)
 
 
 class TestFirstRoleDriver(BaseTestCase):
@@ -58,19 +62,25 @@ class TestFirstRoleDriver(BaseTestCase):
         }
 
     def test_shown_once(self) -> None:
-        """The tour is shown on the first visit and never again."""
+        """The tour is offered until it is reported as shown, and never again."""
         first_visit = self._context()
         add_first_role_driver(first_visit)
         self.assertEqual(first_visit["intro_driver"], "first_role")
-        self.assertTrue(get_member_config(self.get_member().id, self._config_name(), bypass_cache=True))
+        self.assertFalse(get_member_config(self.get_member().id, self._config_name(), bypass_cache=True))
 
+        interrupted_visit = self._context()
+        add_first_role_driver(interrupted_visit)
+        self.assertEqual(interrupted_visit["intro_driver"], "first_role")
+
+        mark_intro_driver_seen(self.get_member(), self.get_association().id, "first_role")
+        self.assertTrue(get_member_config(self.get_member().id, self._config_name(), bypass_cache=True))
         second_visit = self._context()
         add_first_role_driver(second_visit)
         self.assertNotIn("intro_driver", second_visit)
 
     def test_shown_again_in_another_association(self) -> None:
         """Having seen the tour in one association does not affect the others."""
-        add_first_role_driver(self._context())
+        mark_intro_driver_seen(self.get_member(), self.get_association().id, "first_role")
 
         other_association = self._context(association_id=self.get_association().id + 1)
         add_first_role_driver(other_association)
@@ -81,6 +91,7 @@ class TestFirstRoleDriver(BaseTestCase):
         context = self._context(intro_driver="welcome")
         add_first_role_driver(context)
         self.assertEqual(context["intro_driver"], "welcome")
+        mark_intro_driver_seen(self.get_member(), self.get_association().id, "welcome")
 
         next_visit = self._context()
         add_first_role_driver(next_visit)

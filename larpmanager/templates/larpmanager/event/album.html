@@ -35,11 +35,11 @@
                 <span class="step-links">
                     {% if page.has_previous %}
                         <a href="?page={{ albums.previous_page_number }}"
-                           class="waves-effect waves-light btn btn-large">Previous</a>
+                           class="waves-effect waves-light btn btn-large">{% trans "Previous" %}</a>
                     {% endif %}
                     {% if page.has_next %}
                         <a href="?page={{ albums.next_page_number }}"
-                           class="waves-effect waves-light btn btn-large">Next</a>
+                           class="waves-effect waves-light btn btn-large">{% trans "Next" %}</a>
                     {% endif %}
                 </span>
             </div>
@@ -65,14 +65,16 @@
                             <div class="pswp__counter"></div>
                             <button type="button"
                                     class="pswp__button pswp__button--close"
-                                    title="Close (Esc)"></button>
-                            <button type="button" class="pswp__button pswp__button--share" title="Share"></button>
+                                    title="{% trans "Close (Esc)" %}"></button>
+                            <button type="button"
+                                    class="pswp__button pswp__button--share"
+                                    title="{% trans "Share" %}"></button>
                             <button type="button"
                                     class="pswp__button pswp__button--fs"
-                                    title="Toggle fullscreen"></button>
+                                    title="{% trans "Toggle fullscreen" %}"></button>
                             <button type="button"
                                     class="pswp__button pswp__button--zoom"
-                                    title="Zoom in/out"></button>
+                                    title="{% trans "Zoom in/out" %}"></button>
                             <!-- Preloader demo https://codepen.io/dimsemenov/pen/yyBWoR -->
                             <!-- element will get class pswp__preloader--active when preloader is running -->
                             <div class="pswp__preloader">
@@ -88,10 +90,10 @@
                         </div>
                         <button type="button"
                                 class="pswp__button pswp__button--arrow--left"
-                                title="Previous (arrow left)"></button>
+                                title="{% trans "Previous (arrow left)" %}"></button>
                         <button type="button"
                                 class="pswp__button pswp__button--arrow--right"
-                                title="Next (arrow right)"></button>
+                                title="{% trans "Next (arrow right)" %}"></button>
                         <div class="pswp__caption">
                             <div class="pswp__caption__center"></div>
                         </div>

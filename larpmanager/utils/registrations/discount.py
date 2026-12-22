@@ -23,10 +23,10 @@ from typing import TYPE_CHECKING, Any
 
 from django.utils.translation import gettext_lazy as _
 
+from larpmanager.accounting.discount import AUTOMATIC_DISCOUNT_TYPES
 from larpmanager.cache.discount import get_discount_reservations, get_member_reservations
 from larpmanager.models.accounting import AccountingItemDiscount, Discount, DiscountType
 from larpmanager.models.registration import Registration
-from larpmanager.utils.registrations.age_discount import AUTOMATIC_DISCOUNT_TYPES
 
 if TYPE_CHECKING:
     from larpmanager.models.event import Event, Run

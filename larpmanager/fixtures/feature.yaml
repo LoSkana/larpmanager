@@ -1599,6 +1599,22 @@
     dependencies: []
 - model: larpmanager.feature
   fields:
+    name: Mattermost
+    descr: Participants with a confirmed registration automatically join the Mattermost
+      team of the event and the channels of their ticket, or are invited by email if
+      they have no account yet
+    slug: mattermost
+    overall: true
+    placeholder: false
+    order: 93
+    after_text: Now you can configure the Mattermost server and access token, then the
+      team in each event and the channels in each ticket
+    after_link: config/mattermost
+    hidden: false
+    module: miscellany
+    dependencies: []
+- model: larpmanager.feature
+  fields:
     name: Activation
     descr: ''
     slug: exe_activation

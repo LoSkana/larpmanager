@@ -255,6 +255,9 @@ msgstr "Stap"
 msgid "Tags"
 msgstr "Tags"
 
+msgid "Team"
+msgstr "Team"
+
 msgid "Text"
 msgstr "Tekst"
 
@@ -473,6 +476,9 @@ msgstr "Opgeslagen"
 msgid "Scale"
 msgstr "Schaal"
 
+msgid "Share"
+msgstr "Delen"
+
 msgid "Sheet"
 msgstr "Blad"
 
@@ -583,6 +589,9 @@ msgstr "Beantwoord"
 msgid "Awards"
 msgstr "Toewijzingen"
 
+msgid "Backup"
+msgstr "Back-up"
+
 msgid "Badge:"
 msgstr "Badge:"
 
@@ -642,6 +651,9 @@ msgstr "Vrouwelijk"
 
 msgid "Fields"
 msgstr "Velden"
+
+msgid "Filter"
+msgstr "Filteren"
 
 msgid "Footer"
 msgstr "Voettekst"
@@ -795,6 +807,9 @@ msgstr "Selecteer"
 
 msgid "Seller"
 msgstr "Verkoper"
+
+msgid "Server"
+msgstr "Server"
 
 msgid "Simple"
 msgstr "Eenvoudig"
@@ -1009,6 +1024,9 @@ msgstr "Omgekeerd"
 
 msgid "Invited"
 msgstr "Uitgenodigd"
+
+msgid "Log out"
+msgstr "Uitloggen"
 
 msgid "Lottery"
 msgstr "Loterij"
@@ -1554,6 +1572,10 @@ msgstr "Tijdzone"
 msgid "Transfer"
 msgstr "Overdracht"
 
+msgctxt "button"
+msgid "Transfer"
+msgstr "Overdragen"
+
 msgid "Treasury"
 msgstr "Schatkist"
 
@@ -2082,6 +2104,9 @@ msgstr "Beheer"
 msgid "Matchmaker"
 msgstr "Matchmaker"
 
+msgid "Mattermost"
+msgstr "Mattermost"
+
 msgid "Media file"
 msgstr "Mediabestand"
 
@@ -2388,6 +2413,9 @@ msgstr "Personages:"
 msgid "Checked in:"
 msgstr "Ingecheckt:"
 
+msgid "Close (Esc)"
+msgstr "Sluiten (Esc)"
+
 msgid "Collections"
 msgstr "Inzamelingen"
 
@@ -2469,8 +2497,14 @@ msgstr "Lichtgewicht"
 msgid "Lock events"
 msgstr "Evenementen vergrendelen"
 
+msgid "Maximum age"
+msgstr "Maximale leeftijd"
+
 msgid "Media files"
 msgstr "Mediabestanden"
+
+msgid "Minimum age"
+msgstr "Minimumleeftijd"
 
 msgid "Nationality"
 msgstr "Nationaliteit"
@@ -2556,6 +2590,9 @@ msgstr "Aanmelden voor"
 msgid "Registrants"
 msgstr "Geregistreerden"
 
+msgid "Reset cache"
+msgstr "Cache wissen"
+
 msgid "Responsible"
 msgstr "Verantwoordelijke"
 
@@ -2631,6 +2668,9 @@ msgstr "Waar het is"
 msgid "Your Events"
 msgstr "Je evenementen"
 
+msgid "Zoom in/out"
+msgstr "In-/uitzoomen"
+
 msgid "collections"
 msgstr "inzamelingen"
 
@@ -2649,6 +2689,9 @@ msgstr "Vaardighedenboom"
 msgid "Ability type"
 msgstr "Type vaardigheid"
 
+msgid "Access token"
+msgstr "Toegangstoken"
+
 msgid "Activity Log"
 msgstr "Activiteitenlogboek"
 
@@ -2663,6 +2706,9 @@ msgstr "Beschikbaarheid"
 
 msgid "Average rank"
 msgstr "Gemiddelde positie"
+
+msgid "Back to list"
+msgstr "Terug naar lijst"
 
 msgid "Bank address"
 msgstr "Adres bank"
@@ -2702,6 +2748,9 @@ msgstr "Het delen van gegevens"
 
 msgid "Debrief Form"
 msgstr "Nabesprekingsformulier"
+
+msgid "Delete event"
+msgstr "Evenement verwijderen"
 
 msgid "Description:"
 msgstr "Beschrijving:"
@@ -2964,6 +3013,9 @@ msgstr "Leeftijdselectie"
 
 msgid "Apply Upgrade"
 msgstr "Upgrade toepassen"
+
+msgid "As percentage"
+msgstr "Als percentage"
 
 msgid "Assign Badges"
 msgstr "Badges toewijzen"
@@ -3511,6 +3563,9 @@ msgstr "Snelkoppelingen weergeven"
 
 msgid "Tax code check"
 msgstr "Belastingcode controleren"
+
+msgid "Toggle sidebar"
+msgstr "Zijbalk in-/uitklappen"
 
 msgid "Token balance:"
 msgstr "Token saldo:"
@@ -4342,6 +4397,9 @@ msgstr "Van deelnemers"
 msgid "Generating Bundle"
 msgstr "Bundel wordt gegenereerd"
 
+msgid "Get OTP Challenge"
+msgstr "OTP-code aanvragen"
+
 msgid "Give a new answer"
 msgstr "Geef een nieuw antwoord"
 
@@ -4517,6 +4575,9 @@ msgstr "De naam van de vraag"
 msgid "The ticket's name"
 msgstr "De naam van het ticket"
 
+msgid "Toggle fullscreen"
+msgstr "Volledig scherm in-/uitschakelen"
+
 msgid "Total collection:"
 msgstr "Totaal ingecasseerd:"
 
@@ -4588,6 +4649,9 @@ msgstr "Maak een nieuwe gilde aan"
 
 msgid "Delegated accounts"
 msgstr "Gedelegeerde accounts"
+
+msgid "Delete association"
+msgstr "Vereniging verwijderen"
 
 msgid "Disable assignment"
 msgstr "Toekenning uitschakelen"
@@ -4664,6 +4728,9 @@ msgstr "Verzoek tot nieuwe aanmelding"
 
 msgid "New refund request"
 msgstr "Nieuw verzoek om terugbetaling"
+
+msgid "Next (arrow right)"
+msgstr "Volgende (pijl rechts)"
 
 msgid "Organizational fee"
 msgstr "Organisatiekosten"
@@ -4872,6 +4939,9 @@ msgstr "Voorkeurengeschiedenis"
 
 msgid "How it is organized"
 msgstr "Hoe het is georganiseerd"
+
+msgid "Mattermost channels"
+msgstr "Mattermost-kanalen"
 
 msgid "Maximum preferences"
 msgstr "Maximale voorkeuren"
@@ -5116,6 +5186,9 @@ msgstr "Betalingstermijnen"
 msgid "Payments in approval"
 msgstr "Betalingen onder goedkeuring"
 
+msgid "Percentage discounts"
+msgstr "Procentuele kortingen"
+
 msgid "Personal preferences"
 msgstr "Persoonlijke voorkeuren"
 
@@ -5351,6 +5424,9 @@ msgstr "Selecteer een waarde"
 
 msgid "Pre-registration link"
 msgstr "Link voor voorinschrijving"
+
+msgid "Previous (arrow left)"
+msgstr "Vorige (pijl links)"
 
 msgid "Read the key concepts"
 msgstr "Lees de belangrijkste concepten"
@@ -6880,6 +6956,9 @@ msgstr "Lidmaatschapsinschrijving is achterstallig"
 msgid "Need any help with LarpManager?"
 msgstr "Hulp nodig met LarpManager?"
 
+msgid "Percentage discounts on options"
+msgstr "Procentuele kortingen op opties"
+
 msgid "Please correct the error below."
 msgstr "Corrigeer de fout hieronder."
 
@@ -7048,6 +7127,9 @@ msgstr "Som van betalingen ontvangen via"
 
 msgid "Thank you for your contribution!"
 msgstr "Bedankt voor je bijdrage!"
+
+msgid "The percentage cannot exceed 100"
+msgstr "Het percentage mag niet hoger zijn dan 100"
 
 msgid "Total of recorded money outflows"
 msgstr "Totaal van geregistreerde uitgaande geldstromen"
@@ -7559,6 +7641,9 @@ msgstr "Selecteer het evenement van deze nieuwe sessie"
 
 msgid "Thank you for joining our community!"
 msgstr "Bedankt dat je je bij onze community hebt aangesloten!"
+
+msgid "The address must start with https://"
+msgstr "Het adres moet beginnen met https://"
 
 msgid "They need to complete it immediately"
 msgstr "Ze moeten het onmiddellijk voltooien"
@@ -9542,6 +9627,9 @@ msgstr ""
 msgid "Some features require 'Character', which is not active"
 msgstr "Sommige functies vereisen 'Personage', dat niet actief is."
 
+msgid "The maximum age must not be lower than the minimum age"
+msgstr "De maximumleeftijd mag niet lager zijn dan de minimumleeftijd"
+
 msgid "The question is shown, and can be filled by the player"
 msgstr "De vraag wordt getoond en kan door de speler worden ingevuld"
 
@@ -11138,6 +11226,9 @@ msgstr ""
 msgid "Your user does not have the required permissions to access this page."
 msgstr "Je gebruiker heeft niet de vereiste rechten om deze pagina te openen."
 
+msgid "Address of the Mattermost server, for example https://chat.example.org"
+msgstr "Adres van de Mattermost-server, bijvoorbeeld https://chat.example.org"
+
 msgid "Assign the selected characters to participants? This cannot be undone."
 msgstr ""
 "De geselecteerde personages aan deelnemers toewijzen? Dit kan niet ongedaan "
@@ -12648,6 +12739,20 @@ msgstr ""
 " is, gescheiden door komma's"
 
 msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Alleen leeftijdskortingen: maximale leeftijd van de deelnemer op de eerste "
+"dag van het evenement"
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Alleen leeftijdskortingen: minimumleeftijd van de deelnemer op de eerste dag"
+" van het evenement"
+
+msgid ""
 "Cannot be changed after creation; delete this flag and create a new one "
 "instead."
 msgstr ""
@@ -13719,6 +13824,13 @@ msgid ""
 msgstr ""
 "Voor deelnemers die last-minute afvallers willen vervangen, met een aparte "
 "capaciteitslimiet"
+
+msgid ""
+"For the best experience, we recommend trying the demo on a computer rather "
+"than a phone."
+msgstr ""
+"Voor de beste ervaring raden we je aan de demo op een computer te proberen "
+"in plaats van op een telefoon."
 
 msgid ""
 "If you don't find a user, save the role and then invite them by clicking on "
@@ -16272,6 +16384,13 @@ msgstr ""
 "Beheer de groepen vaardigheden waarvan een personage maar een maximaal "
 "aantal kan krijgen; de staf kan altijd elke vaardigheid toekennen"
 
+msgid ""
+"Now you can configure the Mattermost server and access token, then the team "
+"in each event and the channels in each ticket"
+msgstr ""
+"Nu kun je de Mattermost-server en het toegangstoken instellen, daarna het "
+"team in elk evenement en de kanalen in elk ticket"
+
 #, python-format
 msgid ""
 "Thank you for your donation of %(amount)d%(currency)s! We really appreciate "
@@ -16294,6 +16413,13 @@ msgstr ""
 "Hiermee kun je een set gebruikers opgeven die e-mails met "
 "betalingsbevestigingen ontvangen voor alle evenementen, in plaats van de "
 "organisatoren van elk evenement"
+
+msgid ""
+"Names of the channels (as in their address) of the event team that "
+"participants with this ticket join, separated by commas"
+msgstr ""
+"Namen van de kanalen (zoals in hun adres) van het evenementteam waar "
+"deelnemers met dit ticket lid van worden, gescheiden door komma's"
 
 msgid ""
 "The management home, showing what needs your attention. Use the top bar to "
@@ -16709,6 +16835,21 @@ msgstr ""
 "deelnemer op de hoogte stelt om door te gaan met de betaling. Standaard 30."
 
 msgid ""
+"If checked, the percentage discounts apply to the ticket and to the paid "
+"options of the registration form; otherwise to the ticket only"
+msgstr ""
+"Indien aangevinkt, gelden de procentuele kortingen voor het ticket en voor "
+"de betaalde opties van het inschrijfformulier; anders alleen voor het ticket"
+
+msgid ""
+"If checked, the value is a percentage (at most 100) of the ticket price, and"
+" of the paid options if so configured, instead of an amount"
+msgstr ""
+"Indien aangevinkt, is de waarde een percentage (maximaal 100) van de "
+"ticketprijs, en van de betaalde opties als dat zo is ingesteld, in plaats "
+"van een bedrag"
+
+msgid ""
 "If enabled, receive a single daily summary email instead of immediate "
 "notifications for registrations, payments, and invoice approvals."
 msgstr ""
@@ -16809,6 +16950,13 @@ msgstr ""
 " te kiezen."
 
 msgid ""
+"Name of the Mattermost team (as in its address) that participants with a "
+"confirmed registration join. The channels are set in each ticket."
+msgstr ""
+"Naam van het Mattermost-team (zoals in het adres) waar deelnemers met een "
+"bevestigde inschrijving lid van worden. De kanalen stel je per ticket in."
+
+msgid ""
 "We confirm that your votes are correctly registered in the system! Thank you"
 " for participating in the democratic life of the Organization!"
 msgstr ""
@@ -16868,6 +17016,14 @@ msgid ""
 msgstr ""
 "Normaal worden alle personagevelden (openbaar of privé) getoond; met deze "
 "configuratie kun je kiezen welke je op een bepaald moment wilt weergeven."
+
+msgid ""
+"Age discounts are applied automatically by the age of the participant on the"
+" first day of the event; participants without birth date get none"
+msgstr ""
+"Leeftijdskortingen worden automatisch toegepast op basis van de leeftijd van"
+" de deelnemer op de eerste dag van het evenement; deelnemers zonder "
+"geboortedatum krijgen geen korting"
 
 msgid ""
 "Enables a button in the topbar to redirect authenticated users to an "
@@ -17006,6 +17162,14 @@ msgstr ""
 "Schakelt 'Reserve'-personages in: eenvoudigere personagefiches, toegewezen "
 "aan deelnemers die klaarstaan om hoofdpersonages die op het laatste moment "
 "afhaken te vervangen."
+
+msgid ""
+"If checked, percentage discounts that apply to the options also reduce the "
+"prices of this question; uncheck it for what costs the same for everyone"
+msgstr ""
+"Indien aangevinkt, verlagen procentuele kortingen die voor de opties gelden "
+"ook de prijzen van deze vraag; vink het uit voor wat voor iedereen hetzelfde"
+" kost"
 
 msgid ""
 "If enabled, show two separate tables on the characters page, one for "
@@ -17407,6 +17571,15 @@ msgstr ""
 "termijn als je ze later toevoegt."
 
 msgid ""
+"Personal access token of a Mattermost account allowed to add users to teams "
+"and channels and to invite by email. It is stored encrypted; leave empty to "
+"keep the current one."
+msgstr ""
+"Persoonlijk toegangstoken van een Mattermost-account dat gebruikers aan "
+"teams en kanalen mag toevoegen en per e-mail mag uitnodigen. Het wordt "
+"versleuteld opgeslagen; laat leeg om het huidige te behouden."
+
+msgid ""
 "By accepting this invitation, your profile data (name, email, and other "
 "information you have provided) will be shared with this organization through"
 " the LarpManager platform."
@@ -17460,6 +17633,15 @@ msgstr ""
 "Kies een bestand met de extensie csv. De eerste kolom bevat de bedragen, de "
 "tweede de bonnen. Haal deze gegevens op bij de bank of een vergelijkbare "
 "instelling om de gemarkeerde posten te controleren."
+
+msgid ""
+"Participants with a confirmed registration automatically join the Mattermost"
+" team of the event and the channels of their ticket, or are invited by email"
+" if they have no account yet"
+msgstr ""
+"Deelnemers met een bevestigde inschrijving worden automatisch lid van het "
+"Mattermost-team van het evenement en de kanalen van hun ticket, of worden "
+"per e-mail uitgenodigd als ze nog geen account hebben"
 
 msgid ""
 "Fill in this field if you follow a personal diet for reasons of choice(e.g. "
@@ -17867,74 +18049,3 @@ msgstr ""
 " en sluiers', we kunnen niet beloven dat je ze niet tegenkomt tijdens het "
 "evenement, maar we zullen ervoor zorgen dat ze geen deel uitmaken van je "
 "hoofdquests). Laat leeg als je niets te melden hebt!"
-
-msgid "A percentage is available for age discounts only"
-msgstr "Er geldt alleen een kortingspercentage voor leeftijdskortingen"
-
-msgid "Age discount on options"
-msgstr "Leeftijdskorting op opties"
-
-msgid ""
-"Age discounts only: maximum age of the participant on the first day of the "
-"event"
-msgstr ""
-"Alleen leeftijdskortingen: maximale leeftijd van de deelnemer op de eerste "
-"dag van het evenement"
-
-msgid ""
-"Age discounts only: minimum age of the participant on the first day of the "
-"event"
-msgstr ""
-"Alleen leeftijdskortingen: minimumleeftijd van de deelnemer op de eerste dag"
-" van het evenement"
-
-msgid "As percentage"
-msgstr "Als percentage"
-
-msgid ""
-"If checked, the age discounts apply to the ticket and to the paid options of"
-" the registration form; otherwise to the ticket only"
-msgstr ""
-"Als dit vakje is aangevinkt, gelden de leeftijdskortingen voor het ticket en"
-" voor de betaalde opties op het registratieformulier; anders gelden ze "
-"alleen voor het ticket"
-
-msgid ""
-"If checked, the value is a percentage of the fee instead of an amount (age "
-"discounts only)"
-msgstr ""
-"Als dit aangevinkt is, is de waarde een percentage van de vergoeding in "
-"plaats van een vast bedrag (alleen bij leeftijdskortingen)"
-
-msgid "Maximum age"
-msgstr "Maximale leeftijd"
-
-msgid "Minimum age"
-msgstr "Minimumleeftijd"
-
-msgid "The maximum age must not be lower than the minimum age"
-msgstr "De maximumleeftijd mag niet lager zijn dan de minimumleeftijd"
-
-msgid "The percentage cannot exceed 100"
-msgstr "Het percentage mag niet hoger zijn dan 100"
-
-msgid ""
-"Age discounts are applied automatically by the age of the participant on the "
-"first day of the event, after the discounts given as amount; participants "
-"without birth date get none"
-msgstr ""
-"Leeftijdskortingen worden automatisch toegepast op basis van de leeftijd van "
-"de deelnemer op de eerste dag van het evenement, na de kortingen als bedrag; "
-"deelnemers zonder geboortedatum krijgen er geen"
-
-msgid "Percentage discounts"
-msgstr "Procentuele kortingen"
-
-msgid ""
-"If checked, percentage discounts that apply to the options (such as age "
-"discounts) also reduce the prices of this question; uncheck it for what costs"
-" the same for everyone"
-msgstr ""
-"Indien aangevinkt, verlagen procentuele kortingen die op de opties van "
-"toepassing zijn (zoals leeftijdskortingen) ook de prijzen van deze vraag; "
-"vink het uit voor wat voor iedereen hetzelfde kost"

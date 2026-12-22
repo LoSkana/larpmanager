@@ -37,9 +37,11 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 from uuid import uuid4
 
+from botocore.exceptions import BotoCoreError, ClientError
 from cryptography.fernet import Fernet
 from django.conf import settings as conf_settings
 from django.core.exceptions import ValidationError
+from django.core.files.storage import default_storage
 from django.db import transaction
 from django.db.models import FileField, QuerySet, Sum
 from django.utils import timezone
@@ -48,6 +50,16 @@ from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
 from larpmanager.cache.basic import get_run_basic_cache
+from larpmanager.utils.io.media import (
+    BACKUP_DIR,
+    copy_stored_file,
+    delete_empty_dirs,
+    delete_old_cached_media,
+    delete_old_stored_backups,
+    organization_path,
+    s3_enabled,
+    strip_organization_prefix,
+)
 from larpmanager.utils.security import normalize_filename
 
 if TYPE_CHECKING:
@@ -236,6 +248,9 @@ REPLACED_MEDIA_FILES_ATTR = "_replaced_media_files"
 # Days a backup of a replaced upload is kept before being deleted
 MEDIA_BKP_RETENTION_DAYS = 365
 
+# Days a local copy of a remote file, used by the PDF generation, is kept before being downloaded again
+MEDIA_CACHE_RETENTION_DAYS = 30
+
 
 @deconstructible
 class UploadToPathAndRename:
@@ -283,8 +298,8 @@ class UploadToPathAndRename:
         if hasattr(instance, "album") and instance.album:
             path = str(Path(path) / instance.album.slug)
 
-        # Construct final file path
-        new_fn = str(Path(path) / filename)
+        # Construct final file path, below its organization prefix
+        new_fn = organization_path(str(Path(path) / filename), instance)
 
         # Handle backup of existing files for updates
         if instance.pk:
@@ -295,9 +310,9 @@ class UploadToPathAndRename:
     def _backup_previous_file(self, instance: Any) -> None:
         """Copy the file currently stored in the database for this field to the backup directory.
 
-        Only the file referenced by this instance's field is backed up, so files of other
-        instances are never touched, whatever their name. The original is queued on the
-        instance and deleted by delete_replaced_media_files once the save succeeds.
+        Only the file referenced by this instance's field is backed up, and a file still
+        referenced by another instance (e.g. of a copied event) is left in place. The original
+        is queued on the instance and deleted by delete_replaced_media_files once the save succeeds.
         """
         field_names = [
             field.attname
@@ -307,10 +322,21 @@ class UploadToPathAndRename:
         if not field_names:
             return
 
-        previous_values = (
-            type(instance)._base_manager.filter(pk=instance.pk).values_list(*field_names).first()  # noqa: SLF001
-        )
+        base_manager = type(instance)._base_manager  # noqa: SLF001
+        previous_values = base_manager.filter(pk=instance.pk).values_list(*field_names).first()
         if not previous_values:
+            return
+
+        # Files shared with other instances are neither backed up nor deleted
+        previous_values = [
+            previous_name
+            if previous_name and not base_manager.filter(**{field_name: previous_name}).exclude(pk=instance.pk).exists()
+            else None
+            for field_name, previous_name in zip(field_names, previous_values, strict=True)
+        ]
+
+        if s3_enabled():
+            self._backup_stored_files(instance, previous_values)
             return
 
         media_root = Path(conf_settings.MEDIA_ROOT)
@@ -333,6 +359,26 @@ class UploadToPathAndRename:
             replaced = instance.__dict__.setdefault(REPLACED_MEDIA_FILES_ATTR, [])
             replaced.append(current_fn)
 
+    @staticmethod
+    def _backup_stored_files(instance: Any, previous_names: Any) -> None:
+        """Copy the previous files of the instance below "<organization>/bkp/" in the storage.
+
+        The originals are queued on the instance and deleted by delete_replaced_media_files
+        once the save succeeds.
+        """
+        for previous_name in previous_names:
+            if not previous_name:
+                continue
+            relative_parent = Path(strip_organization_prefix(previous_name, instance)).parent
+            suffix = Path(previous_name).suffix.lower()
+            bkp_name = organization_path(
+                str(Path(BACKUP_DIR) / relative_parent / f"{instance.pk}_{timezone.now():%Y%m%d%H%M%S%f}{suffix}"),
+                instance,
+            )
+            if copy_stored_file(previous_name, bkp_name):
+                replaced = instance.__dict__.setdefault(REPLACED_MEDIA_FILES_ATTR, [])
+                replaced.append(previous_name)
+
 
 def get_media_bkp_root() -> Path:
     """Return the backup directory of replaced uploads, a sibling of MEDIA_ROOT by default."""
@@ -345,25 +391,29 @@ def get_media_bkp_root() -> Path:
 def delete_old_media_backups() -> int:
     """Delete backups of replaced uploads older than MEDIA_BKP_RETENTION_DAYS, then empty folders.
 
+    Backups in the remote storage and stale local copies of remote files are deleted too.
+
     Returns:
         Number of files deleted
 
     """
+    threshold_time = timezone.now() - timedelta(days=MEDIA_BKP_RETENTION_DAYS)
+    deleted = delete_old_cached_media(timezone.now() - timedelta(days=MEDIA_CACHE_RETENTION_DAYS))
+
     bkp_root = get_media_bkp_root()
-    if not bkp_root.is_dir():
-        return 0
+    if bkp_root.is_dir():
+        threshold = threshold_time.timestamp()
+        for file_path in bkp_root.rglob("*"):
+            if file_path.is_file() and file_path.stat().st_mtime < threshold:
+                file_path.unlink(missing_ok=True)
+                deleted += 1
+        delete_empty_dirs(bkp_root)
 
-    threshold = (timezone.now() - timedelta(days=MEDIA_BKP_RETENTION_DAYS)).timestamp()
-    deleted = 0
-    for file_path in bkp_root.rglob("*"):
-        if file_path.is_file() and file_path.stat().st_mtime < threshold:
-            file_path.unlink(missing_ok=True)
-            deleted += 1
-
-    # Deepest folders first, so parents emptied by their children are removed too
-    for dir_path in sorted((path for path in bkp_root.rglob("*") if path.is_dir()), reverse=True):
-        if not any(dir_path.iterdir()):
-            dir_path.rmdir()
+    # Remote backups last, so a storage error does not stop the local cleanup
+    try:
+        deleted += delete_old_stored_backups(threshold_time)
+    except (BotoCoreError, ClientError):
+        logger.exception("Failed to delete old media backups from the remote storage")
 
     return deleted
 
@@ -375,8 +425,12 @@ def delete_replaced_media_files(instance: Any) -> None:
         return
 
     def _delete() -> None:
-        for file_path in replaced:
-            file_path.unlink(missing_ok=True)
+        for replaced_file in replaced:
+            # Local files are queued as paths, remote files as storage names
+            if isinstance(replaced_file, Path):
+                replaced_file.unlink(missing_ok=True)
+            else:
+                default_storage.delete(replaced_file)
 
     transaction.on_commit(_delete)
 

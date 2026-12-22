@@ -7,11 +7,11 @@
 
 var unavail = JSON.parse(document.getElementById('unavail').textContent);
 
-// Questions whose prices the percentage discounts (e.g. age discounts) may not reduce
+// Only the answers to questions may be reduced by the percentage discounts (not surcharges or instalments), except these
 var no_percentage_discount_fields = JSON.parse(document.getElementById('no_percentage_discount_fields').textContent || '[]');
 
 function percentage_discountable(field_name) {
-    return no_percentage_discount_fields.indexOf(field_name) === -1;
+    return String(field_name).startsWith('que_') && no_percentage_discount_fields.indexOf(field_name) === -1;
 }
 
 var hide_unavailable = {{ hide_unavailable | yesno:"true,false" }};
@@ -165,7 +165,7 @@ $(document).ready(function(){
             }
         }
 
-        // Ticket price and the paid options that percentage discounts may reduce, kept apart as base of the age discount
+        // Ticket price and the paid options that percentage discounts may reduce, kept apart as base of the percentage discounts
         var ticket_part = price_map["id_ticket"];
         var options_part = 0;
         $('select').each(function() {
@@ -200,7 +200,7 @@ $(document).ready(function(){
            if (quantity <= 0) return;
            var amount = Math.round(quantity * (parseFloat($(this).data('unit-price')) || 0) * 100) / 100;
            sum += amount;
-           // Priced quantities are options too for the age discount, as on the server
+           // Priced quantities are options too for the percentage discounts, as on the server
            if (percentage_discountable($(this).attr('name'))) options_part += amount;
         });
 
@@ -215,10 +215,14 @@ $(document).ready(function(){
            amount_discounts += parseFloat($(this).html()) || 0;
         });
         sum -= amount_discounts;
+        // All together the percentages never deduct more than their base, as on the server
+        var percentage_deducted = 0;
         $('.discount_ac[data-kind="percentage"]').each(function(index, value) {
            var base = ticket_part + (String($(this).data('options')) === 'true' ? options_part : 0);
            base = Math.max(0, base - amount_discounts);
            var amount = Math.round(base * (parseFloat($(this).data('percent')) || 0)) / 100;
+           amount = Math.min(amount, Math.max(0, base - percentage_deducted));
+           percentage_deducted += amount;
            $(this).text(amount.toFixed(2));
            sum -= amount;
         });

@@ -71,7 +71,7 @@ Manages dietary preference collection and display for event participants. Retrie
 
 ### Discount Feature
 
-Flexible discount code system for event registrations. Supports multiple discount types: Standard, Play Again (for returning players), Friend (referral discounts), Influencer, and Gift. Each discount has a unique code, value amount, maximum redemption limit, visibility settings, and optional run restrictions. Organizers can create unlimited-use or limited-quantity discounts, control whether they apply only to new registrations or existing ones, and track usage through orga_discounts view.
+Flexible discount code system for event registrations. Supports multiple discount types: Standard, Play Again (for returning players), Friend (referral discounts), Influencer, Gift, and Age (applied automatically by the participant's age on the first day of the event). The value is an amount, or a percentage of the ticket price (and of the paid options, if so configured) computed after the amount discounts. Each discount has a unique code, value amount, maximum redemption limit, visibility settings, and optional run restrictions. Organizers can create unlimited-use or limited-quantity discounts, control whether they apply only to new registrations or existing ones, and track usage through orga_discounts view.
 
 ### Donation Feature
 

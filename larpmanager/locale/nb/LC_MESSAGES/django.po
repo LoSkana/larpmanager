@@ -255,6 +255,9 @@ msgstr "Trinn"
 msgid "Tags"
 msgstr "Tagger"
 
+msgid "Team"
+msgstr "Team"
+
 msgid "Text"
 msgstr "Tekst"
 
@@ -473,6 +476,9 @@ msgstr "Lagret"
 msgid "Scale"
 msgstr "Skala"
 
+msgid "Share"
+msgstr "Del"
+
 msgid "Sheet"
 msgstr "Ark"
 
@@ -583,6 +589,9 @@ msgstr "Svar"
 msgid "Awards"
 msgstr "Tildelinger"
 
+msgid "Backup"
+msgstr "Sikkerhetskopi"
+
 msgid "Badge:"
 msgstr "Badge:"
 
@@ -642,6 +651,9 @@ msgstr "Kvinne"
 
 msgid "Fields"
 msgstr "Felt"
+
+msgid "Filter"
+msgstr "Filtrer"
 
 msgid "Footer"
 msgstr "Bunntekst"
@@ -795,6 +807,9 @@ msgstr "Velg"
 
 msgid "Seller"
 msgstr "Selger"
+
+msgid "Server"
+msgstr "Server"
 
 msgid "Simple"
 msgstr "Enkel"
@@ -1009,6 +1024,9 @@ msgstr "Invers"
 
 msgid "Invited"
 msgstr "Invitert"
+
+msgid "Log out"
+msgstr "Logg ut"
 
 msgid "Lottery"
 msgstr "Lotteri"
@@ -1554,6 +1572,10 @@ msgstr "Tidssone"
 msgid "Transfer"
 msgstr "Overføring"
 
+msgctxt "button"
+msgid "Transfer"
+msgstr "Overfør"
+
 msgid "Treasury"
 msgstr "Kasse"
 
@@ -2082,6 +2104,9 @@ msgstr "Administrasjon"
 msgid "Matchmaker"
 msgstr "Matchmaker"
 
+msgid "Mattermost"
+msgstr "Mattermost"
+
 msgid "Media file"
 msgstr "Mediefil"
 
@@ -2388,6 +2413,9 @@ msgstr "Karakterer:"
 msgid "Checked in:"
 msgstr "Sjekket inn:"
 
+msgid "Close (Esc)"
+msgstr "Lukk (Esc)"
+
 msgid "Collections"
 msgstr "Innsamlinger"
 
@@ -2469,8 +2497,14 @@ msgstr "Lettvekt"
 msgid "Lock events"
 msgstr "Lås arrangementer"
 
+msgid "Maximum age"
+msgstr "Maksimal alder"
+
 msgid "Media files"
 msgstr "Mediefiler"
+
+msgid "Minimum age"
+msgstr "Minimumsalder"
 
 msgid "Nationality"
 msgstr "Nasjonalitet"
@@ -2556,6 +2590,9 @@ msgstr "Registrer deg for"
 msgid "Registrants"
 msgstr "Påmeldte"
 
+msgid "Reset cache"
+msgstr "Tilbakestill hurtigbuffer"
+
 msgid "Responsible"
 msgstr "Ansvarlig"
 
@@ -2631,6 +2668,9 @@ msgstr "Hvor det er"
 msgid "Your Events"
 msgstr "Dine arrangementer"
 
+msgid "Zoom in/out"
+msgstr "Zoom inn/ut"
+
 msgid "collections"
 msgstr "innsamlinger"
 
@@ -2649,6 +2689,9 @@ msgstr "Ferdighetstre"
 msgid "Ability type"
 msgstr "Ferdighetstype"
 
+msgid "Access token"
+msgstr "Tilgangstoken"
+
 msgid "Activity Log"
 msgstr "Aktivitetslogg"
 
@@ -2663,6 +2706,9 @@ msgstr "Tilgjengelighet"
 
 msgid "Average rank"
 msgstr "Gjennomsnittlig rangering"
+
+msgid "Back to list"
+msgstr "Tilbake til listen"
 
 msgid "Bank address"
 msgstr "Bankens adresse"
@@ -2702,6 +2748,9 @@ msgstr "Deling av data"
 
 msgid "Debrief Form"
 msgstr "Debriefskjema"
+
+msgid "Delete event"
+msgstr "Slett arrangement"
 
 msgid "Description:"
 msgstr "Beskrivelse:"
@@ -2964,6 +3013,9 @@ msgstr "Valg av alder"
 
 msgid "Apply Upgrade"
 msgstr "Bruk oppgradering"
+
+msgid "As percentage"
+msgstr "I prosent"
 
 msgid "Assign Badges"
 msgstr "Tildel Badges"
@@ -3511,6 +3563,9 @@ msgstr "Vis snarveier"
 
 msgid "Tax code check"
 msgstr "Kontroll av skattekode"
+
+msgid "Toggle sidebar"
+msgstr "Vis/skjul sidefelt"
 
 msgid "Token balance:"
 msgstr "Tokensaldo:"
@@ -4342,6 +4397,9 @@ msgstr "Fra deltakere"
 msgid "Generating Bundle"
 msgstr "Oppretter pakke"
 
+msgid "Get OTP Challenge"
+msgstr "Få OTP-utfordring"
+
 msgid "Give a new answer"
 msgstr "Gi et nytt svar"
 
@@ -4517,6 +4575,9 @@ msgstr "Spørsmålets navn"
 msgid "The ticket's name"
 msgstr "Billettens navn"
 
+msgid "Toggle fullscreen"
+msgstr "Fullskjerm av/på"
+
 msgid "Total collection:"
 msgstr "Total innsamling:"
 
@@ -4588,6 +4649,9 @@ msgstr "Opprett et nytt laug"
 
 msgid "Delegated accounts"
 msgstr "Delegerte kontoer"
+
+msgid "Delete association"
+msgstr "Slett forening"
 
 msgid "Disable assignment"
 msgstr "Deaktiver tildeling"
@@ -4664,6 +4728,9 @@ msgstr "Forespørsel om ny registrering"
 
 msgid "New refund request"
 msgstr "Ny forespørsel om refusjon"
+
+msgid "Next (arrow right)"
+msgstr "Neste (høyrepil)"
 
 msgid "Organizational fee"
 msgstr "Organisasjonsavgift"
@@ -4872,6 +4939,9 @@ msgstr "Historikk over preferanser"
 
 msgid "How it is organized"
 msgstr "Slik er det organisert"
+
+msgid "Mattermost channels"
+msgstr "Mattermost-kanaler"
 
 msgid "Maximum preferences"
 msgstr "Maksimale preferanser"
@@ -5116,6 +5186,9 @@ msgstr "Delbetalinger"
 msgid "Payments in approval"
 msgstr "Betalinger under godkjenning"
 
+msgid "Percentage discounts"
+msgstr "Prosentrabatter"
+
 msgid "Personal preferences"
 msgstr "Personlige preferanser"
 
@@ -5351,6 +5424,9 @@ msgstr "Velg en verdi"
 
 msgid "Pre-registration link"
 msgstr "Lenke til forhåndsregistrering"
+
+msgid "Previous (arrow left)"
+msgstr "Forrige (venstrepil)"
 
 msgid "Read the key concepts"
 msgstr "Les nøkkelbegrepene"
@@ -6880,6 +6956,9 @@ msgstr "Medlemsregistreringen er forfalt"
 msgid "Need any help with LarpManager?"
 msgstr "Trenger du hjelp med LarpManager?"
 
+msgid "Percentage discounts on options"
+msgstr "Prosentrabatter på tilvalg"
+
 msgid "Please correct the error below."
 msgstr "Vennligst rett opp feilen nedenfor."
 
@@ -7048,6 +7127,9 @@ msgstr "Summen av betalinger mottatt gjennom"
 
 msgid "Thank you for your contribution!"
 msgstr "Takk for bidraget ditt!"
+
+msgid "The percentage cannot exceed 100"
+msgstr "Prosentandelen kan ikke overstige 100"
 
 msgid "Total of recorded money outflows"
 msgstr "Summen av registrerte pengeutbetalinger"
@@ -7559,6 +7641,9 @@ msgstr "Velg arrangementet for denne nye økten"
 
 msgid "Thank you for joining our community!"
 msgstr "Takk for at du har blitt en del av fellesskapet vårt!"
+
+msgid "The address must start with https://"
+msgstr "Adressen må starte med https://"
 
 msgid "They need to complete it immediately"
 msgstr "De må fullføre det umiddelbart"
@@ -9522,6 +9607,9 @@ msgstr "Skann deltakernes QR-koder på stedet for å markere dem som til stede"
 msgid "Some features require 'Character', which is not active"
 msgstr "Noen funksjoner krever «Karakter», som ikke er aktiv."
 
+msgid "The maximum age must not be lower than the minimum age"
+msgstr "Maksimalalderen må ikke være lavere enn minimumsalderen"
+
 msgid "The question is shown, and can be filled by the player"
 msgstr "Spørsmålet vises og kan fylles ut av spilleren"
 
@@ -10986,6 +11074,10 @@ msgstr ""
 "Brukeren din har ikke de nødvendige tillatelsene for å få tilgang til denne "
 "siden."
 
+msgid "Address of the Mattermost server, for example https://chat.example.org"
+msgstr ""
+"Adressen til Mattermost-serveren, for eksempel https://chat.example.org"
+
 msgid "Assign the selected characters to participants? This cannot be undone."
 msgstr ""
 "Vil du tildele de valgte karakterene til deltakerne? Dette kan ikke angres."
@@ -12398,6 +12490,20 @@ msgstr ""
 "kommaseparert"
 
 msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Gjelder kun aldersrabatter: deltakerens maksimale alder på arrangementets "
+"første dag"
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Gjelder kun aldersrabatter: deltakerens minimumsalder på arrangementets "
+"første dag"
+
+msgid ""
 "Cannot be changed after creation; delete this flag and create a new one "
 "instead."
 msgstr ""
@@ -13459,6 +13565,13 @@ msgid ""
 msgstr ""
 "For deltakere som er villige til å erstatte avmeldinger i siste liten, med "
 "en egen kapasitetsgrense"
+
+msgid ""
+"For the best experience, we recommend trying the demo on a computer rather "
+"than a phone."
+msgstr ""
+"For den beste opplevelsen anbefaler vi at du prøver demoen på en datamaskin "
+"i stedet for en telefon."
 
 msgid ""
 "If you don't find a user, save the role and then invite them by clicking on "
@@ -16000,6 +16113,13 @@ msgstr ""
 "Administrer grupper av evner der en karakter bare kan få et maksimalt "
 "antall; staben kan alltid tildele hvilken som helst evne"
 
+msgid ""
+"Now you can configure the Mattermost server and access token, then the team "
+"in each event and the channels in each ticket"
+msgstr ""
+"Nå kan du konfigurere Mattermost-serveren og tilgangstokenet, deretter "
+"teamet i hvert arrangement og kanalene i hver billett"
+
 #, python-format
 msgid ""
 "Thank you for your donation of %(amount)d%(currency)s! We really appreciate "
@@ -16023,6 +16143,13 @@ msgstr ""
 "Gjør det mulig å angi et sett med brukere som skal motta e-poster med "
 "betalingsbekreftelser for alle arrangementer, i stedet for arrangørene av "
 "hvert enkelt arrangement"
+
+msgid ""
+"Names of the channels (as in their address) of the event team that "
+"participants with this ticket join, separated by commas"
+msgstr ""
+"Navn på kanalene (slik de står i adressen) i arrangementets team som "
+"deltakere med denne billetten blir med i, atskilt med komma"
 
 msgid ""
 "The management home, showing what needs your attention. Use the top bar to "
@@ -16428,6 +16555,20 @@ msgstr ""
 "varsles om å gjennomføre betalingen. Standard 30."
 
 msgid ""
+"If checked, the percentage discounts apply to the ticket and to the paid "
+"options of the registration form; otherwise to the ticket only"
+msgstr ""
+"Hvis avkrysset, gjelder prosentrabattene for billetten og de betalte "
+"tilvalgene i påmeldingsskjemaet; ellers bare for billetten"
+
+msgid ""
+"If checked, the value is a percentage (at most 100) of the ticket price, and"
+" of the paid options if so configured, instead of an amount"
+msgstr ""
+"Hvis avkrysset, er verdien en prosentandel (maks. 100) av billettprisen, og "
+"av de betalte tilvalgene hvis det er konfigurert slik, i stedet for et beløp"
+
+msgid ""
 "If enabled, receive a single daily summary email instead of immediate "
 "notifications for registrations, payments, and invoice approvals."
 msgstr ""
@@ -16523,6 +16664,13 @@ msgstr ""
 " eller flere økter. Deltakerne melder seg på en økt ved å velge en billett."
 
 msgid ""
+"Name of the Mattermost team (as in its address) that participants with a "
+"confirmed registration join. The channels are set in each ticket."
+msgstr ""
+"Navnet på Mattermost-teamet (slik det står i adressen) som deltakere med "
+"bekreftet påmelding blir med i. Kanalene angis i hver billett."
+
+msgid ""
 "We confirm that your votes are correctly registered in the system! Thank you"
 " for participating in the democratic life of the Organization!"
 msgstr ""
@@ -16582,6 +16730,13 @@ msgid ""
 msgstr ""
 "Vanligvis vises alle karakterfelter (offentlige eller private); med denne "
 "konfigurasjonen kan du velge hvilke som skal vises til enhver tid."
+
+msgid ""
+"Age discounts are applied automatically by the age of the participant on the"
+" first day of the event; participants without birth date get none"
+msgstr ""
+"Aldersrabatter brukes automatisk ut fra deltakerens alder på arrangementets "
+"første dag; deltakere uten fødselsdato får ingen"
 
 msgid ""
 "Enables a button in the topbar to redirect authenticated users to an "
@@ -16712,6 +16867,14 @@ msgstr ""
 "Aktiverer «reserve»-karakterer: enklere karakterark, tildelt deltakere som "
 "er klare til å steppe inn for hovedkarakterer som trekker seg i siste "
 "øyeblikk."
+
+msgid ""
+"If checked, percentage discounts that apply to the options also reduce the "
+"prices of this question; uncheck it for what costs the same for everyone"
+msgstr ""
+"Hvis avkrysset, reduserer prosentrabatter som gjelder for tilvalgene, også "
+"prisene i dette spørsmålet; fjern avkryssingen for det som koster det samme "
+"for alle"
 
 msgid ""
 "If enabled, show two separate tables on the characters page, one for "
@@ -17100,6 +17263,15 @@ msgstr ""
 "legger dem til senere."
 
 msgid ""
+"Personal access token of a Mattermost account allowed to add users to teams "
+"and channels and to invite by email. It is stored encrypted; leave empty to "
+"keep the current one."
+msgstr ""
+"Personlig tilgangstoken for en Mattermost-konto som har lov til å legge til "
+"brukere i team og kanaler og til å invitere via e-post. Det lagres kryptert;"
+" la feltet stå tomt for å beholde det nåværende."
+
+msgid ""
 "By accepting this invitation, your profile data (name, email, and other "
 "information you have provided) will be shared with this organization through"
 " the LarpManager platform."
@@ -17152,6 +17324,15 @@ msgstr ""
 "Velg en fil med filtypen csv. Den første kolonnen inneholder beløpene, den "
 "andre kvitteringene. Hent disse opplysningene fra banken eller en "
 "tilsvarende instans for å kontrollere de merkede oppføringene."
+
+msgid ""
+"Participants with a confirmed registration automatically join the Mattermost"
+" team of the event and the channels of their ticket, or are invited by email"
+" if they have no account yet"
+msgstr ""
+"Deltakere med bekreftet påmelding blir automatisk med i arrangementets "
+"Mattermost-team og kanalene for billetten sin, eller blir invitert via "
+"e-post hvis de ikke har en konto ennå"
 
 msgid ""
 "Fill in this field if you follow a personal diet for reasons of choice(e.g. "
@@ -17557,74 +17738,3 @@ msgstr ""
 "love at du ikke vil støte på dem i løpet av arrangementet, men vi vil sørge "
 "for at de ikke er en del av hoved-Questene dine). La feltet stå tomt hvis du"
 " ikke har noe å rapportere!"
-
-msgid "A percentage is available for age discounts only"
-msgstr "Prosentavslaget gjelder kun aldersrabatter"
-
-msgid "Age discount on options"
-msgstr "Aldersrabatt på opsjoner"
-
-msgid ""
-"Age discounts only: maximum age of the participant on the first day of the "
-"event"
-msgstr ""
-"Gjelder kun aldersrabatter: deltakerens maksimale alder på arrangementets "
-"første dag"
-
-msgid ""
-"Age discounts only: minimum age of the participant on the first day of the "
-"event"
-msgstr ""
-"Gjelder kun aldersrabatter: deltakerens minimumsalder på arrangementets "
-"første dag"
-
-msgid "As percentage"
-msgstr "I prosent"
-
-msgid ""
-"If checked, the age discounts apply to the ticket and to the paid options of"
-" the registration form; otherwise to the ticket only"
-msgstr ""
-"Hvis dette feltet er merket av, gjelder aldersrabattene både for billetten "
-"og for de betalte tilleggsvalgene i påmeldingsskjemaet; ellers gjelder de "
-"kun for billetten"
-
-msgid ""
-"If checked, the value is a percentage of the fee instead of an amount (age "
-"discounts only)"
-msgstr ""
-"Hvis dette feltet er merket av, angis verdien som en prosentandel av gebyret"
-" i stedet for et beløp (gjelder kun aldersrabatter)"
-
-msgid "Maximum age"
-msgstr "Maksimal alder"
-
-msgid "Minimum age"
-msgstr "Minimumsalder"
-
-msgid "The maximum age must not be lower than the minimum age"
-msgstr "Maksimalalderen må ikke være lavere enn minimumsalderen"
-
-msgid "The percentage cannot exceed 100"
-msgstr "Prosentandelen kan ikke overstige 100"
-
-msgid ""
-"Age discounts are applied automatically by the age of the participant on the "
-"first day of the event, after the discounts given as amount; participants "
-"without birth date get none"
-msgstr ""
-"Aldersrabatter brukes automatisk etter deltakerens alder på arrangementets "
-"første dag, etter rabattene oppgitt som beløp; deltakere uten fødselsdato får"
-" ingen"
-
-msgid "Percentage discounts"
-msgstr "Prosentrabatter"
-
-msgid ""
-"If checked, percentage discounts that apply to the options (such as age "
-"discounts) also reduce the prices of this question; uncheck it for what costs"
-" the same for everyone"
-msgstr ""
-"Hvis avkrysset, reduserer prosentrabatter som gjelder for alternativene (som "
-"aldersrabatter), også prisene for dette spørsmålet; fjern avkryssingen for "
-"det som koster det samme for alle"

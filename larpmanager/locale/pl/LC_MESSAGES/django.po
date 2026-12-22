@@ -255,6 +255,9 @@ msgstr "Krok"
 msgid "Tags"
 msgstr "Tagi"
 
+msgid "Team"
+msgstr "Zespół"
+
 msgid "Text"
 msgstr "Tekst"
 
@@ -473,6 +476,9 @@ msgstr "Zapisano"
 msgid "Scale"
 msgstr "Skala"
 
+msgid "Share"
+msgstr "Udostępnij"
+
 msgid "Sheet"
 msgstr "Arkusz"
 
@@ -583,6 +589,9 @@ msgstr "Odpowiedz"
 msgid "Awards"
 msgstr "Przyznania"
 
+msgid "Backup"
+msgstr "Kopia zapasowa"
+
 msgid "Badge:"
 msgstr "Badge:"
 
@@ -642,6 +651,9 @@ msgstr "Żeński"
 
 msgid "Fields"
 msgstr "Pola"
+
+msgid "Filter"
+msgstr "Filtruj"
 
 msgid "Footer"
 msgstr "Stopka"
@@ -795,6 +807,9 @@ msgstr "Wybierz"
 
 msgid "Seller"
 msgstr "Sprzedawca"
+
+msgid "Server"
+msgstr "Serwer"
 
 msgid "Simple"
 msgstr "Prosta"
@@ -1009,6 +1024,9 @@ msgstr "Odwrotny"
 
 msgid "Invited"
 msgstr "Zaproszony"
+
+msgid "Log out"
+msgstr "Wyloguj się"
 
 msgid "Lottery"
 msgstr "Loteria"
@@ -1554,6 +1572,10 @@ msgstr "Strefa czasowa"
 msgid "Transfer"
 msgstr "Transfer"
 
+msgctxt "button"
+msgid "Transfer"
+msgstr "Przenieś"
+
 msgid "Treasury"
 msgstr "Skarbnica"
 
@@ -2082,6 +2104,9 @@ msgstr "Zarządzanie"
 msgid "Matchmaker"
 msgstr "Matchmaker"
 
+msgid "Mattermost"
+msgstr "Mattermost"
+
 msgid "Media file"
 msgstr "Plik multimedialny"
 
@@ -2388,6 +2413,9 @@ msgstr "Postacie:"
 msgid "Checked in:"
 msgstr "Zameldowano:"
 
+msgid "Close (Esc)"
+msgstr "Zamknij (Esc)"
+
 msgid "Collections"
 msgstr "Zbiórki"
 
@@ -2469,8 +2497,14 @@ msgstr "Lekki"
 msgid "Lock events"
 msgstr "Zablokuj wydarzenia"
 
+msgid "Maximum age"
+msgstr "Maksymalny wiek"
+
 msgid "Media files"
 msgstr "Pliki multimedialne"
+
+msgid "Minimum age"
+msgstr "Minimalny wiek"
 
 msgid "Nationality"
 msgstr "Narodowość"
@@ -2556,6 +2590,9 @@ msgstr "Zarejestruj się na"
 msgid "Registrants"
 msgstr "Zarejestrowani użytkownicy"
 
+msgid "Reset cache"
+msgstr "Zresetuj pamięć podręczną"
+
 msgid "Responsible"
 msgstr "Osoba odpowiedzialna"
 
@@ -2631,6 +2668,9 @@ msgstr "Gdzie to jest"
 msgid "Your Events"
 msgstr "Twoje wydarzenia"
 
+msgid "Zoom in/out"
+msgstr "Powiększ/pomniejsz"
+
 msgid "collections"
 msgstr "zbiórki"
 
@@ -2649,6 +2689,9 @@ msgstr "Drzewo umiejętności"
 msgid "Ability type"
 msgstr "Typ umiejętności"
 
+msgid "Access token"
+msgstr "Token dostępu"
+
 msgid "Activity Log"
 msgstr "Dziennik aktywności"
 
@@ -2663,6 +2706,9 @@ msgstr "Dostępność"
 
 msgid "Average rank"
 msgstr "Średnia pozycja"
+
+msgid "Back to list"
+msgstr "Wróć do listy"
 
 msgid "Bank address"
 msgstr "Adres banku"
@@ -2702,6 +2748,9 @@ msgstr "Udostępnianie danych"
 
 msgid "Debrief Form"
 msgstr "Formularz podsumowania"
+
+msgid "Delete event"
+msgstr "Usuń wydarzenie"
 
 msgid "Description:"
 msgstr "Opis:"
@@ -2964,6 +3013,9 @@ msgstr "Wybór wieku"
 
 msgid "Apply Upgrade"
 msgstr "Zastosuj aktualizację"
+
+msgid "As percentage"
+msgstr "W procentach"
 
 msgid "Assign Badges"
 msgstr "Przyznaj Badges"
@@ -3511,6 +3563,9 @@ msgstr "Pokaż skróty"
 
 msgid "Tax code check"
 msgstr "Sprawdzenie kodu podatkowego"
+
+msgid "Toggle sidebar"
+msgstr "Przełącz pasek boczny"
 
 msgid "Token balance:"
 msgstr "Saldo tokenów:"
@@ -4342,6 +4397,9 @@ msgstr "Od uczestników"
 msgid "Generating Bundle"
 msgstr "Tworzenie pakietu"
 
+msgid "Get OTP Challenge"
+msgstr "Pobierz kod OTP"
+
 msgid "Give a new answer"
 msgstr "Podaj nową odpowiedź"
 
@@ -4517,6 +4575,9 @@ msgstr "Nazwa pytania"
 msgid "The ticket's name"
 msgstr "Nazwa biletu"
 
+msgid "Toggle fullscreen"
+msgstr "Przełącz pełny ekran"
+
 msgid "Total collection:"
 msgstr "Łączna kwota zbiórki:"
 
@@ -4588,6 +4649,9 @@ msgstr "Załóż nową gildię"
 
 msgid "Delegated accounts"
 msgstr "Konta delegowane"
+
+msgid "Delete association"
+msgstr "Usuń organizację"
 
 msgid "Disable assignment"
 msgstr "Wyłącz przypisanie"
@@ -4664,6 +4728,9 @@ msgstr "Prośba o nową rejestrację"
 
 msgid "New refund request"
 msgstr "Nowy wniosek o zwrot pieniędzy"
+
+msgid "Next (arrow right)"
+msgstr "Następne (strzałka w prawo)"
 
 msgid "Organizational fee"
 msgstr "Opłata organizacyjna"
@@ -4872,6 +4939,9 @@ msgstr "Historia preferencji"
 
 msgid "How it is organized"
 msgstr "Jak to jest zorganizowane"
+
+msgid "Mattermost channels"
+msgstr "Kanały Mattermost"
 
 msgid "Maximum preferences"
 msgstr "Maksymalne preferencje"
@@ -5116,6 +5186,9 @@ msgstr "Raty płatności"
 msgid "Payments in approval"
 msgstr "Płatności w zatwierdzeniu"
 
+msgid "Percentage discounts"
+msgstr "Zniżki procentowe"
+
 msgid "Personal preferences"
 msgstr "Osobiste preferencje"
 
@@ -5351,6 +5424,9 @@ msgstr "Wybierz wartość"
 
 msgid "Pre-registration link"
 msgstr "Link do rejestracji wstępnej"
+
+msgid "Previous (arrow left)"
+msgstr "Poprzednie (strzałka w lewo)"
 
 msgid "Read the key concepts"
 msgstr "Przeczytaj kluczowe pojęcia"
@@ -6880,6 +6956,9 @@ msgstr "Termin rejestracji członkostwa już minął"
 msgid "Need any help with LarpManager?"
 msgstr "Potrzebujesz pomocy z LarpManager?"
 
+msgid "Percentage discounts on options"
+msgstr "Zniżki procentowe na opcje"
+
 msgid "Please correct the error below."
 msgstr "Popraw poniższy błąd."
 
@@ -7048,6 +7127,9 @@ msgstr "Suma płatności otrzymanych za pośrednictwem"
 
 msgid "Thank you for your contribution!"
 msgstr "Dzięki za wkład!"
+
+msgid "The percentage cannot exceed 100"
+msgstr "Ta wartość procentowa nie może przekroczyć 100"
 
 msgid "Total of recorded money outflows"
 msgstr "Suma zarejestrowanych wypływów pieniężnych"
@@ -7559,6 +7641,9 @@ msgstr "Wybierz wydarzenie tej nowej sesji"
 
 msgid "Thank you for joining our community!"
 msgstr "Dzięki za dołączenie do naszej społeczności!"
+
+msgid "The address must start with https://"
+msgstr "Adres musi zaczynać się od https://"
 
 msgid "They need to complete it immediately"
 msgstr "Muszą go natychmiast ukończyć"
@@ -9533,6 +9618,9 @@ msgstr "Skanuj na miejscu kody QR uczestników, aby oznaczyć ich jako obecnych"
 msgid "Some features require 'Character', which is not active"
 msgstr "Niektóre funkcje wymagają modułu „Postać”, który nie jest aktywny"
 
+msgid "The maximum age must not be lower than the minimum age"
+msgstr "Maksymalny wiek nie może być niższy od minimalnego wieku"
+
 msgid "The question is shown, and can be filled by the player"
 msgstr "Pytanie jest widoczne i gracz może na nie odpowiedzieć"
 
@@ -11038,6 +11126,9 @@ msgstr "Osiągnięto maksymalną liczbę postaci, które można utworzyć"
 msgid "Your user does not have the required permissions to access this page."
 msgstr "Użytkownik nie ma wymaganych uprawnień dostępu do tej strony."
 
+msgid "Address of the Mattermost server, for example https://chat.example.org"
+msgstr "Adres serwera Mattermost, na przykład https://chat.example.org"
+
 msgid "Assign the selected characters to participants? This cannot be undone."
 msgstr "Przypisać wybrane postacie uczestnikom? Tego nie da się cofnąć."
 
@@ -12474,6 +12565,18 @@ msgstr ""
 "widoczna, oddzielone przecinkami"
 
 msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Tylko zniżki wiekowe: maksymalny wiek uczestnika w pierwszym dniu imprezy"
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Tylko zniżki wiekowe: minimalny wiek uczestnika w pierwszym dniu imprezy"
+
+msgid ""
 "Cannot be changed after creation; delete this flag and create a new one "
 "instead."
 msgstr ""
@@ -13533,6 +13636,13 @@ msgid ""
 msgstr ""
 "Dla uczestników gotowych zastąpić osoby rezygnujące w ostatniej chwili, z "
 "osobnym limitem miejsc"
+
+msgid ""
+"For the best experience, we recommend trying the demo on a computer rather "
+"than a phone."
+msgstr ""
+"Aby w pełni skorzystać z wersji demo, zalecamy wypróbowanie jej na "
+"komputerze, a nie na telefonie."
 
 msgid ""
 "If you don't find a user, save the role and then invite them by clicking on "
@@ -16080,6 +16190,13 @@ msgstr ""
 "Zarządzaj grupami umiejętności, z których postać może zdobyć tylko określoną"
 " maksymalną liczbę; zespół zawsze może przypisać dowolną umiejętność"
 
+msgid ""
+"Now you can configure the Mattermost server and access token, then the team "
+"in each event and the channels in each ticket"
+msgstr ""
+"Teraz możesz skonfigurować serwer Mattermost i token dostępu, a następnie "
+"zespół w każdym wydarzeniu i kanały w każdym bilecie"
+
 #, python-format
 msgid ""
 "Thank you for your donation of %(amount)d%(currency)s! We really appreciate "
@@ -16102,6 +16219,13 @@ msgstr ""
 "Pozwala określić zestaw użytkowników, którzy otrzymają wiadomości e-mail z "
 "potwierdzeniem płatności za wszystkie wydarzenia, zamiast organizatorów "
 "każdego wydarzenia"
+
+msgid ""
+"Names of the channels (as in their address) of the event team that "
+"participants with this ticket join, separated by commas"
+msgstr ""
+"Nazwy kanałów (takie jak w ich adresie) zespołu wydarzenia, do których "
+"dołączają uczestnicy z tym biletem, oddzielone przecinkami"
 
 msgid ""
 "The management home, showing what needs your attention. Use the top bar to "
@@ -16512,6 +16636,20 @@ msgstr ""
 "powiadamia uczestnika o dokonaniu płatności. Domyślnie 30."
 
 msgid ""
+"If checked, the percentage discounts apply to the ticket and to the paid "
+"options of the registration form; otherwise to the ticket only"
+msgstr ""
+"Jeśli zaznaczone, zniżki procentowe obejmują bilet i płatne opcje formularza"
+" rejestracyjnego; w przeciwnym razie tylko bilet"
+
+msgid ""
+"If checked, the value is a percentage (at most 100) of the ticket price, and"
+" of the paid options if so configured, instead of an amount"
+msgstr ""
+"Jeśli zaznaczone, wartość jest procentem (maksymalnie 100) ceny biletu, a "
+"także płatnych opcji, jeśli tak skonfigurowano, zamiast kwotą"
+
+msgid ""
 "If enabled, receive a single daily summary email instead of immediate "
 "notifications for registrations, payments, and invoice approvals."
 msgstr ""
@@ -16611,6 +16749,13 @@ msgstr ""
 "lub więcej sesji. Uczestnicy zapisują się na sesję, wybierając bilet."
 
 msgid ""
+"Name of the Mattermost team (as in its address) that participants with a "
+"confirmed registration join. The channels are set in each ticket."
+msgstr ""
+"Nazwa zespołu Mattermost (taka jak w jego adresie), do którego dołączają "
+"uczestnicy z potwierdzoną rejestracją. Kanały ustawia się w każdym bilecie."
+
+msgid ""
 "We confirm that your votes are correctly registered in the system! Thank you"
 " for participating in the democratic life of the Organization!"
 msgstr ""
@@ -16671,6 +16816,14 @@ msgstr ""
 "Zwykle wyświetlane są wszystkie pola postaci (publiczne lub prywatne); "
 "dzięki tej konfiguracji możesz wybrać, które z nich mają być wyświetlane w "
 "danym momencie."
+
+msgid ""
+"Age discounts are applied automatically by the age of the participant on the"
+" first day of the event; participants without birth date get none"
+msgstr ""
+"Zniżki wiekowe są naliczane automatycznie na podstawie wieku uczestnika w "
+"pierwszym dniu wydarzenia; uczestnicy bez podanej daty urodzenia ich nie "
+"otrzymują"
 
 msgid ""
 "Enables a button in the topbar to redirect authenticated users to an "
@@ -16806,6 +16959,14 @@ msgid ""
 msgstr ""
 "Włącza postacie „rezerwowe”: prostsze karty postaci, przypisane uczestnikom "
 "gotowym zastąpić osoby rezygnujące w ostatniej chwili z głównych postaci."
+
+msgid ""
+"If checked, percentage discounts that apply to the options also reduce the "
+"prices of this question; uncheck it for what costs the same for everyone"
+msgstr ""
+"Jeśli zaznaczone, zniżki procentowe obejmujące opcje obniżają także ceny w "
+"tym pytaniu; odznacz, jeśli dotyczy ono czegoś, co kosztuje tyle samo dla "
+"wszystkich"
 
 msgid ""
 "If enabled, show two separate tables on the characters page, one for "
@@ -17195,6 +17356,15 @@ msgstr ""
 "doliczane do pierwszej raty albo do kolejnej, jeśli dodasz je później."
 
 msgid ""
+"Personal access token of a Mattermost account allowed to add users to teams "
+"and channels and to invite by email. It is stored encrypted; leave empty to "
+"keep the current one."
+msgstr ""
+"Osobisty token dostępu konta Mattermost, które może dodawać użytkowników do "
+"zespołów i kanałów oraz zapraszać przez e-mail. Jest przechowywany w postaci"
+" zaszyfrowanej; pozostaw puste, aby zachować obecny."
+
+msgid ""
 "By accepting this invitation, your profile data (name, email, and other "
 "information you have provided) will be shared with this organization through"
 " the LarpManager platform."
@@ -17247,6 +17417,15 @@ msgstr ""
 "Wybierz plik z rozszerzeniem csv. Pierwsza kolumna zawiera kwoty, a druga – "
 "pokwitowania. Pobierz te dane z banku lub podobnej instytucji, żeby "
 "zweryfikować zaznaczone wpisy."
+
+msgid ""
+"Participants with a confirmed registration automatically join the Mattermost"
+" team of the event and the channels of their ticket, or are invited by email"
+" if they have no account yet"
+msgstr ""
+"Uczestnicy z potwierdzoną rejestracją automatycznie dołączają do zespołu "
+"Mattermost wydarzenia i kanałów przypisanych do ich biletu, a jeśli nie mają"
+" jeszcze konta, otrzymują zaproszenie e-mailem"
 
 msgid ""
 "Fill in this field if you follow a personal diet for reasons of choice(e.g. "
@@ -17648,72 +17827,3 @@ msgstr ""
 "wyzwalających ('linie i zasłony', nie możemy obiecać, że nie natkniesz się "
 "na nie podczas wydarzenia, ale upewnimy się, że nie są one częścią twoich "
 "głównych Questów). Pozostaw puste, jeśli nie masz nic do zgłoszenia!"
-
-msgid "A percentage is available for age discounts only"
-msgstr "Procentowa zniżka dotyczy wyłącznie zniżek wiekowych"
-
-msgid "Age discount on options"
-msgstr "Zniżka wiekowa na opcje"
-
-msgid ""
-"Age discounts only: maximum age of the participant on the first day of the "
-"event"
-msgstr ""
-"Tylko zniżki wiekowe: maksymalny wiek uczestnika w pierwszym dniu imprezy"
-
-msgid ""
-"Age discounts only: minimum age of the participant on the first day of the "
-"event"
-msgstr ""
-"Tylko zniżki wiekowe: minimalny wiek uczestnika w pierwszym dniu imprezy"
-
-msgid "As percentage"
-msgstr "W procentach"
-
-msgid ""
-"If checked, the age discounts apply to the ticket and to the paid options of"
-" the registration form; otherwise to the ticket only"
-msgstr ""
-"Jeśli to pole jest zaznaczone, zniżki wiekowe dotyczą zarówno biletu, jak i "
-"płatnych opcji w formularzu rejestracyjnym; w przeciwnym razie dotyczą tylko"
-" biletu"
-
-msgid ""
-"If checked, the value is a percentage of the fee instead of an amount (age "
-"discounts only)"
-msgstr ""
-"Jeśli to pole jest zaznaczone, wartość jest wyrażona jako procent opłaty, a "
-"nie jako konkretna kwota (dotyczy tylko zniżek wiekowych)"
-
-msgid "Maximum age"
-msgstr "Maksymalny wiek"
-
-msgid "Minimum age"
-msgstr "Minimalny wiek"
-
-msgid "The maximum age must not be lower than the minimum age"
-msgstr "Maksymalny wiek nie może być niższy od minimalnego wieku"
-
-msgid "The percentage cannot exceed 100"
-msgstr "Ta wartość procentowa nie może przekroczyć 100"
-
-msgid ""
-"Age discounts are applied automatically by the age of the participant on the "
-"first day of the event, after the discounts given as amount; participants "
-"without birth date get none"
-msgstr ""
-"Zniżki wiekowe są stosowane automatycznie według wieku uczestnika w pierwszym"
-" dniu wydarzenia, po zniżkach kwotowych; uczestnicy bez daty urodzenia nie "
-"otrzymują żadnej"
-
-msgid "Percentage discounts"
-msgstr "Zniżki procentowe"
-
-msgid ""
-"If checked, percentage discounts that apply to the options (such as age "
-"discounts) also reduce the prices of this question; uncheck it for what costs"
-" the same for everyone"
-msgstr ""
-"Jeśli zaznaczone, zniżki procentowe obejmujące opcje (takie jak zniżki "
-"wiekowe) obniżają także ceny tego pytania; odznacz dla tego, co kosztuje tyle"
-" samo dla wszystkich"

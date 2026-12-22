@@ -685,7 +685,7 @@ class RegistrationQuestion(UuidMixin, OrderMixin, BaseModel):
         default=True,
         verbose_name=_("Percentage discounts"),
         help_text=_(
-            "If checked, percentage discounts that apply to the options (such as age discounts) also reduce "
+            "If checked, percentage discounts that apply to the options also reduce "
             "the prices of this question; uncheck it for what costs the same for everyone"
         ),
     )

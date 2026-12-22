@@ -82,8 +82,8 @@
         <button type="submit"
                 class="btn btn-danger"
                 data-confirm="{% blocktrans with name=assoc.name %}Permanently delete {{ name }}?{% endblocktrans %}">
-            Delete association
+            {% trans "Delete association" %}
         </button>
-        <a href="{% url 'lm_list' %}" class="btn btn-secondary">Cancel</a>
+        <a href="{% url 'lm_list' %}" class="btn btn-secondary">{% trans "Cancel" %}</a>
     </form>
 {% endblock content %}

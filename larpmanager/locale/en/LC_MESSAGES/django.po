@@ -216,10 +216,34 @@ msgstr ""
 msgid "Configure event discounts, discount types, values, and promo codes."
 msgstr ""
 
+msgid "Minimum age"
+msgstr ""
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr ""
+
+msgid "Maximum age"
+msgstr ""
+
+msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr ""
+
 msgid "Sessions"
 msgstr ""
 
 msgid "The sessions for which the discount is available"
+msgstr ""
+
+msgid ""
+"Age discounts are applied automatically by the age of the participant on the "
+"first day of the event; participants without birth date get none"
+msgstr ""
+
+msgid "The maximum age must not be lower than the minimum age"
 msgstr ""
 
 msgid "Upload a PDF file or image (JPG, PNG, etc.)"
@@ -859,6 +883,21 @@ msgstr ""
 msgid "Signing algorithm for the JWT token (default: HS256)."
 msgstr ""
 
+msgid "Server"
+msgstr ""
+
+msgid "Address of the Mattermost server, for example https://chat.example.org"
+msgstr ""
+
+msgid "Access token"
+msgstr ""
+
+msgid ""
+"Personal access token of a Mattermost account allowed to add users to teams "
+"and channels and to invite by email. It is stored encrypted; leave empty to "
+"keep the current one."
+msgstr ""
+
 msgid "Receipts"
 msgstr ""
 
@@ -1313,6 +1352,14 @@ msgstr ""
 msgid ""
 "If enabled, does not send a notification to the participant when a character "
 "is assigned."
+msgstr ""
+
+msgid "Team"
+msgstr ""
+
+msgid ""
+"Name of the Mattermost team (as in its address) that participants with a "
+"confirmed registration join. The channels are set in each ticket."
 msgstr ""
 
 msgid "Ensemble"
@@ -2105,6 +2152,17 @@ msgstr ""
 msgid "Discount amount applied to a new user signing up with a referral code."
 msgstr ""
 
+msgid "Discounts"
+msgstr ""
+
+msgid "Percentage discounts on options"
+msgstr ""
+
+msgid ""
+"If checked, the percentage discounts apply to the ticket and to the paid "
+"options of the registration form; otherwise to the ticket only"
+msgstr ""
+
 msgid "Event Appearance"
 msgstr ""
 
@@ -2414,9 +2472,6 @@ msgid "Customisations"
 msgstr ""
 
 msgid "Surcharge"
-msgstr ""
-
-msgid "Discounts"
 msgstr ""
 
 msgid "Traits"
@@ -2924,6 +2979,14 @@ msgid "User already has a registration for this event!"
 msgstr ""
 
 msgid "Configure ticket types, pricing, and tiers for participants."
+msgstr ""
+
+msgid "Mattermost channels"
+msgstr ""
+
+msgid ""
+"Names of the channels (as in their address) of the event team that "
+"participants with this ticket join, separated by commas"
 msgstr ""
 
 msgid "Regular participant ticket"
@@ -4238,6 +4301,14 @@ msgstr ""
 msgid "The discount value; it will be deducted from the total registration fee"
 msgstr ""
 
+msgid "As percentage"
+msgstr ""
+
+msgid ""
+"If checked, the value is a percentage (at most 100) of the ticket price, and "
+"of the paid options if so configured, instead of an amount"
+msgstr ""
+
 msgid "The maximum number of uses (0 for unlimited uses)"
 msgstr ""
 
@@ -4260,6 +4331,9 @@ msgstr ""
 msgid ""
 "Whether the discount can be used only on new enrollment, or whether it can "
 "be used by already registered participants."
+msgstr ""
+
+msgid "The percentage cannot exceed 100"
 msgstr ""
 
 msgid ""
@@ -5014,6 +5088,14 @@ msgid ""
 "For quantity questions, price of each unit: the participant pays the "
 "quantity times this price (a negative value is a discount for each unit, "
 "allowed only with a maximum quantity)"
+msgstr ""
+
+msgid "Percentage discounts"
+msgstr ""
+
+msgid ""
+"If checked, percentage discounts that apply to the options also reduce the "
+"prices of this question; uncheck it for what costs the same for everyone"
 msgstr ""
 
 msgid ""
@@ -7103,6 +7185,9 @@ msgstr ""
 msgid "Reset"
 msgstr ""
 
+msgid "Contact us"
+msgstr ""
+
 msgid "Role:"
 msgstr ""
 
@@ -7139,6 +7224,9 @@ msgstr ""
 msgid "Profiling"
 msgstr ""
 
+msgid "Log out"
+msgstr ""
+
 msgid "Log In"
 msgstr ""
 
@@ -7158,6 +7246,12 @@ msgid "Privacy Policy"
 msgstr ""
 
 msgid "Legal Notice"
+msgstr ""
+
+msgid "Dashboard"
+msgstr ""
+
+msgid "Toggle sidebar"
 msgstr ""
 
 msgid "Access the event dashboard"
@@ -7312,6 +7406,30 @@ msgid "Change"
 msgstr ""
 
 msgid "View photos and media from the event"
+msgstr ""
+
+msgid "Previous"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "Close (Esc)"
+msgstr ""
+
+msgid "Share"
+msgstr ""
+
+msgid "Toggle fullscreen"
+msgstr ""
+
+msgid "Zoom in/out"
+msgstr ""
+
+msgid "Previous (arrow left)"
+msgstr ""
+
+msgid "Next (arrow right)"
 msgstr ""
 
 msgid "Go to the casting for:"
@@ -8765,9 +8883,6 @@ msgstr ""
 msgid "Tell me more"
 msgstr ""
 
-msgid "Contact us"
-msgstr ""
-
 msgid "Message sent, thanks for writing us!"
 msgstr ""
 
@@ -8977,9 +9092,6 @@ msgstr ""
 msgid "Platform"
 msgstr ""
 
-msgid "Dashboard"
-msgstr ""
-
 msgid ""
 "The management home, showing what needs your attention. Use the top bar to "
 "switch between the organization and each event."
@@ -9027,6 +9139,11 @@ msgid ""
 "you want. This takes a few seconds."
 msgstr ""
 
+msgid ""
+"For the best experience, we recommend trying the demo on a computer rather "
+"than a phone."
+msgstr ""
+
 msgid "Proceed"
 msgstr ""
 
@@ -9068,12 +9185,6 @@ msgid "Choose your organization to see its events and register."
 msgstr ""
 
 msgid "Coming events"
-msgstr ""
-
-msgid "Previous"
-msgstr ""
-
-msgid "Next"
 msgstr ""
 
 msgid "Organizations"
@@ -9295,7 +9406,19 @@ msgstr ""
 msgid "Permanently delete %(name)s?"
 msgstr ""
 
+msgid "Delete association"
+msgstr ""
+
+msgid "Delete event"
+msgstr ""
+
+msgid "Back to list"
+msgstr ""
+
 msgid "Show inactive"
+msgstr ""
+
+msgid "Filter"
 msgstr ""
 
 msgid "Confirm this payment?"
@@ -9307,6 +9430,9 @@ msgstr ""
 msgid "Create your first event"
 msgstr ""
 
+msgid "Reset cache"
+msgstr ""
+
 msgid "Feature activated"
 msgstr ""
 
@@ -9314,6 +9440,9 @@ msgid "You have activated the following features. Here are the relevant links:"
 msgstr ""
 
 msgid "All the pages of this section, with a summary of their content"
+msgstr ""
+
+msgid "Backup"
 msgstr ""
 
 msgid "Accept role invitation"
@@ -10590,6 +10719,10 @@ msgstr ""
 msgid "Currencies & Materials"
 msgstr ""
 
+msgid "Transfer"
+msgstr ""
+
+msgctxt "button"
 msgid "Transfer"
 msgstr ""
 
@@ -11940,6 +12073,9 @@ msgstr ""
 msgid "Forgotten your password or username?"
 msgstr ""
 
+msgid "Get OTP Challenge"
+msgstr ""
+
 msgid "You are about to log in as"
 msgstr ""
 
@@ -12700,6 +12836,20 @@ msgstr ""
 msgid ""
 "Now you can configure the integration button and the external application "
 "settings"
+msgstr ""
+
+msgid "Mattermost"
+msgstr ""
+
+msgid ""
+"Participants with a confirmed registration automatically join the Mattermost "
+"team of the event and the channels of their ticket, or are invited by email "
+"if they have no account yet"
+msgstr ""
+
+msgid ""
+"Now you can configure the Mattermost server and access token, then the team "
+"in each event and the channels in each ticket"
 msgstr ""
 
 msgid "Track event milestones"
@@ -14464,6 +14614,9 @@ msgstr ""
 msgid "Order the factions from your most (top) to least (bottom) preferred"
 msgstr ""
 
+msgid "The address must start with https://"
+msgstr ""
+
 msgid "No changes recorded"
 msgstr ""
 
@@ -15464,60 +15617,4 @@ msgid "You cannot redeem a membership, you are already a member!"
 msgstr ""
 
 msgid "Your gifted registration has been redeemed!"
-msgstr ""
-
-msgid "A percentage is available for age discounts only"
-msgstr ""
-
-msgid "Age discount on options"
-msgstr ""
-
-msgid ""
-"Age discounts only: maximum age of the participant on the first day of the "
-"event"
-msgstr ""
-
-msgid ""
-"Age discounts only: minimum age of the participant on the first day of the "
-"event"
-msgstr ""
-
-msgid "As percentage"
-msgstr ""
-
-msgid ""
-"If checked, the age discounts apply to the ticket and to the paid options of "
-"the registration form; otherwise to the ticket only"
-msgstr ""
-
-msgid ""
-"If checked, the value is a percentage of the fee instead of an amount (age "
-"discounts only)"
-msgstr ""
-
-msgid "Maximum age"
-msgstr ""
-
-msgid "Minimum age"
-msgstr ""
-
-msgid "The maximum age must not be lower than the minimum age"
-msgstr ""
-
-msgid "The percentage cannot exceed 100"
-msgstr ""
-
-msgid ""
-"Age discounts are applied automatically by the age of the participant on the "
-"first day of the event, after the discounts given as amount; participants "
-"without birth date get none"
-msgstr ""
-
-msgid "Percentage discounts"
-msgstr ""
-
-msgid ""
-"If checked, percentage discounts that apply to the options (such as age "
-"discounts) also reduce the prices of this question; uncheck it for what costs"
-" the same for everyone"
 msgstr ""
