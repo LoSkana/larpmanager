@@ -31,6 +31,7 @@ from larpmanager.cache.character import update_event_cache_all
 from larpmanager.cache.config import get_event_config
 from larpmanager.cache.dirty import get_has_dirty_key, mark_dirty, refresh_if_dirty, resolve_dirty_section
 from larpmanager.cache.feature import get_event_features
+from larpmanager.cache.sections import CacheSection, RelationshipCache
 from larpmanager.models.casting import Quest, QuestType, Trait
 from larpmanager.models.event import Event, Run
 from larpmanager.models.utils import strip_tags
@@ -145,16 +146,6 @@ def _make_char_rels_func(event_id: int) -> Callable:
     return lambda char: get_event_char_rels(char, features, event_id)
 
 
-def _get_section_rels_dirty_bg_func(section: str) -> Callable:
-    """Return the dirty-aware background task for a given section."""
-    return {
-        "factions": refresh_faction_rels_dirty_background,
-        "plots": refresh_plot_rels_dirty_background,
-        "speedlarps": refresh_speedlarp_rels_dirty_background,
-        "prologues": refresh_prologue_rels_dirty_background,
-    }[section]
-
-
 def get_character_faction_ids_cached(character: Character) -> set[int]:
     """Return the set of faction IDs the character belongs to.
 
@@ -216,50 +207,15 @@ def mark_plot_character_rel_dirty(plot_id: int, character_id: int | None = None)
         _mark_rels_dirty("characters", [character_id], event_id)
 
 
-def update_m2m_related_characters(
-    instance: Plot | Faction | SpeedLarp | Prologue,
-    character_ids: set[int],
-    action: str,
-    section: str,
-) -> None:
-    """Update character caches for M2M relationship changes.
+def _refresh_related_characters(event_id: int, character_ids: list[int]) -> None:
+    """Refresh the caches of characters added to or removed from an element of the event."""
+    _mark_rels_dirty("characters", character_ids, event_id)
+    refresh_character_rels_dirty_background(character_ids)
 
-    Args:
-        instance: The instance that changed (Plot, Faction, SpeedLarp, Prologue)
-        character_ids: Set of character primary keys affected
-        action: The M2M action type
-        section: Cache section name for the instance
-
-    """
-    if action in ("post_add", "post_remove", "post_clear"):
-        # Collect all affected character IDs
-        affected_character_ids = []
-        if character_ids:
-            affected_character_ids = list(character_ids)
-        elif action == "post_clear":
-            # For post_clear, get all characters that were related
-            if hasattr(instance, "characters"):
-                affected_character_ids = list(instance.characters.values_list("id", flat=True))
-            elif hasattr(instance, "get_plot_characters"):
-                affected_character_ids = [rel.character_id for rel in instance.get_plot_characters()]
-
-        # Get all run IDs to update (event and child events)
-        event_id = instance.event_id
-        run_ids = list(
-            Run.objects.filter(Q(event_id=event_id) | Q(event__parent_id=event_id)).values_list("id", flat=True)
-        )
-
-        # Mark instance and affected characters dirty, then schedule background tasks
-        _mark_rels_dirty(section, [instance.id], event_id)
-        _get_section_rels_dirty_bg_func(section)(instance.id)
-
-        if affected_character_ids:
-            _mark_rels_dirty("characters", affected_character_ids, event_id)
-            refresh_character_rels_dirty_background(affected_character_ids)
-
-            # Update event cache for all runs and characters in background (single task)
-            if run_ids:
-                update_event_cache_all_background(run_ids, affected_character_ids)
+    # Update event cache for the runs of the event and of its child events (single task)
+    run_ids = list(Run.objects.filter(Q(event_id=event_id) | Q(event__parent_id=event_id)).values_list("id", flat=True))
+    if run_ids:
+        update_event_cache_all_background(run_ids, character_ids)
 
 
 def get_event_rels_cache(event_id: int) -> dict[str, Any]:
@@ -294,18 +250,10 @@ def get_event_rels_cache(event_id: int) -> dict[str, Any]:
     # Resolve any items marked still dirty by M2M signal
     any_resolved = False
     if cache.get(_get_rels_has_dirty_key(event_id)):
-        char_rels_func = _make_char_rels_func(event_id)
-        for _section, _model, _rels_func in (
-            ("characters", Character, char_rels_func),
-            ("factions", Faction, get_event_faction_rels),
-            ("plots", Plot, get_event_plot_rels),
-            ("speedlarps", SpeedLarp, get_event_speedlarp_rels),
-            ("prologues", Prologue, get_event_prologue_rels),
-            ("quests", Quest, get_event_quest_rels),
-            ("questtypes", QuestType, get_event_questtype_rels),
-        ):
-            if _resolve_dirty_rels_section(event_id, cached_relationships, _section, _model, _rels_func):
-                any_resolved = True
+        characters_resolved = _resolve_dirty_rels_section(
+            event_id, cached_relationships, "characters", Character, _make_char_rels_func(event_id)
+        )
+        any_resolved = EVENT_RELATIONSHIPS.resolve_dirty(event_id, cached_relationships) or characters_resolved
     if any_resolved:
         cache.set(cache_key, cached_relationships, timeout=conf_settings.CACHE_TIMEOUT_1_DAY)
 
@@ -347,26 +295,17 @@ def init_event_rels_all(event_id: int) -> dict[str, dict[int, dict[str, Any]]]:
         # Get enabled features for this event to determine which relationships to build
         features = get_event_features(event_id)
 
-        # Configuration mapping for each relationship type with their corresponding
-        # feature name, cache key, model class, relationship function, and feature flag
+        # Feature name, cache key, model class and relationship function of each relationship type
         relationship_configs = [
-            ("character", "characters", Character, get_event_char_rels, True),
-            ("faction", "factions", Faction, get_event_faction_rels, False),
-            ("plot", "plots", Plot, get_event_plot_rels, False),
-            ("speedlarp", "speedlarps", SpeedLarp, get_event_speedlarp_rels, False),
-            ("prologue", "prologues", Prologue, get_event_prologue_rels, False),
-            ("quest", "quests", Quest, get_event_quest_rels, False),
-            ("questtype", "questtypes", QuestType, get_event_questtype_rels, False),
+            ("character", "characters", Character, _make_char_rels_func(event_id)),
+            *(
+                (section.feature, section.name, section.model, section.builder)
+                for section in EVENT_RELATIONSHIPS.sections.values()
+            ),
         ]
 
         # Process each relationship type if the corresponding feature is enabled
-        for (
-            feature_name,
-            cache_key_plural,
-            model_class,
-            get_relationships_function,
-            should_pass_features,
-        ) in relationship_configs:
+        for feature_name, cache_key_plural, model_class, get_relationships_function in relationship_configs:
             if feature_name not in features:
                 continue
 
@@ -376,16 +315,9 @@ def init_event_rels_all(event_id: int) -> dict[str, dict[int, dict[str, Any]]]:
             # Get all elements of this type associated with the event
             elements = get_event_elements(event_id, model_class)
 
-            # Build relationships for each element, passing features if required
+            # Build relationships for each element
             for element in elements:
-                if should_pass_features:
-                    relationship_cache[cache_key_plural][element.id] = get_relationships_function(
-                        element,
-                        features,
-                        event_id,
-                    )
-                else:
-                    relationship_cache[cache_key_plural][element.id] = get_relationships_function(element)
+                relationship_cache[cache_key_plural][element.id] = get_relationships_function(element)
 
             logger.debug("Initialized %s %s relationships for event %s", len(elements), feature_name, event_id)
 
@@ -1157,77 +1089,46 @@ def refresh_prologue_rels_dirty_background(prologue_ids: int | list[int]) -> Non
     _refresh_rels_if_dirty("prologues", prologues, refresh_event_prologue_relationships)
 
 
-# Signal handlers for M2M changes
-
-
-def on_faction_characters_m2m_changed(
-    sender: type,  # noqa: ARG001
-    instance: Faction,
-    action: str,
-    pk_set: set[int] | None,
-    **kwargs: object,
-) -> None:
-    """Handle faction-character relationship changes.
-
-    Django fires m2m_changed for both directions of the M2M:
-    - Forward (faction.characters.add(character)): instance=Faction, pk_set=character IDs
-    - Reverse (character.factions_list.add(faction)): instance=Character, pk_set=faction IDs
-
-    When the signal is reversed, we fetch the Faction objects from pk_set and call
-    update_m2m_related_characters with each faction and the character's ID, so the
-    faction's character_rels cache is correctly updated.
-    """
-    if kwargs.get("reverse"):
-        # Reverse direction: instance=Character, pk_set=faction IDs
-        # We need to update each affected faction with this character
-        if action not in ("post_add", "post_remove", "post_clear"):
-            return
-        character = instance
-        if pk_set:
-            faction_ids = list(pk_set)
-        else:
-            # post_clear: relation already removed, pk_set is None and factions_list is empty
-            return
-        for faction in Faction.objects.filter(id__in=faction_ids):
-            update_m2m_related_characters(faction, {character.id}, action, "factions")
-    else:
-        # Forward direction: instance=Faction, pk_set=character IDs
-        update_m2m_related_characters(instance, pk_set, action, "factions")
-
-
-def on_plot_characters_m2m_changed(
-    sender: type,  # noqa: ARG001
-    instance: Plot,
-    action: str,
-    pk_set: set[int] | None,
-    **kwargs: object,  # noqa: ARG001
-) -> None:
-    """Handle plot-character relationship changes."""
-    # Delegate to the generic M2M relationship handler for character updates
-    # This schedules background tasks for both plot and character cache updates
-    update_m2m_related_characters(instance, pk_set, action, "plots")
-
-
-def on_speedlarp_characters_m2m_changed(
-    sender: type,  # noqa: ARG001
-    instance: SpeedLarp,
-    action: str,
-    pk_set: set[int] | None,
-    **kwargs: object,  # noqa: ARG001
-) -> None:
-    """Handle speedlarp-character relationship changes."""
-    # Delegate to the generic M2M relationship handler with speedlarp-specific background refresh
-    update_m2m_related_characters(instance, pk_set, action, "speedlarps")
-
-
-def on_prologue_characters_m2m_changed(
-    sender: type,  # noqa: ARG001
-    instance: Prologue,
-    action: str,
-    pk_set: set[int] | None,
-    **kwargs: object,  # noqa: ARG001
-) -> None:
-    """Handle prologue-character relationship changes."""
-    # Delegate to utility function that schedules background tasks for cache updates
-    # This ensures consistent cache invalidation for both prologue and character caches
-    update_m2m_related_characters(instance, pk_set, action, "prologues")
+EVENT_RELATIONSHIPS = RelationshipCache(
+    _RELS_NS,
+    [
+        CacheSection(
+            name="factions",
+            model=Faction,
+            builder=get_event_faction_rels,
+            relations=("characters",),
+            refresh_task=refresh_faction_rels_dirty_background,
+            feature="faction",
+            on_related_changed=_refresh_related_characters,
+        ),
+        CacheSection(
+            name="plots",
+            model=Plot,
+            builder=get_event_plot_rels,
+            relations=("characters",),
+            refresh_task=refresh_plot_rels_dirty_background,
+            feature="plot",
+            on_related_changed=_refresh_related_characters,
+        ),
+        CacheSection(
+            name="speedlarps",
+            model=SpeedLarp,
+            builder=get_event_speedlarp_rels,
+            relations=("characters",),
+            refresh_task=refresh_speedlarp_rels_dirty_background,
+            feature="speedlarp",
+            on_related_changed=_refresh_related_characters,
+        ),
+        CacheSection(
+            name="prologues",
+            model=Prologue,
+            builder=get_event_prologue_rels,
+            relations=("characters",),
+            refresh_task=refresh_prologue_rels_dirty_background,
+            feature="prologue",
+            on_related_changed=_refresh_related_characters,
+        ),
+        CacheSection(name="quests", model=Quest, builder=get_event_quest_rels, feature="quest"),
+        CacheSection(name="questtypes", model=QuestType, builder=get_event_questtype_rels, feature="questtype"),
+    ],
+)

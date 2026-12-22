@@ -93,24 +93,13 @@ from larpmanager.cache.config import (
 )
 from larpmanager.cache.event_text import update_event_text_cache_on_save
 from larpmanager.cache.experience import (
+    EXP_RELATIONSHIPS,
     clear_event_exp_calls_cache,
     clear_event_exp_exclusives_cache,
     clear_event_exp_systems_cache,
-    on_ability_characters_m2m_changed,
-    on_ability_prerequisites_m2m_changed,
-    on_ability_requirements_m2m_changed,
     on_ability_saved,
     on_character_saved,
-    on_criterion_factions_m2m_changed,
-    on_criterion_prerequisites_m2m_changed,
-    on_criterion_requirements_m2m_changed,
-    on_delivery_characters_m2m_changed,
     on_exclusive_abilities_m2m_changed,
-    on_modifier_abilities_m2m_changed as on_modifier_abilities_m2m_changed_cache,
-    on_modifier_factions_m2m_changed,
-    on_modifier_prerequisites_m2m_changed,
-    on_modifier_requirements_m2m_changed,
-    on_rule_abilities_m2m_changed as on_rule_abilities_m2m_changed_cache,
     on_writing_option_saved,
     refresh_criterion_relationships,
     refresh_delivery_relationships,
@@ -145,14 +134,11 @@ from larpmanager.cache.registration import character_registration_updated, on_ch
 from larpmanager.cache.registration_counts import clear_registration_counts_cache
 from larpmanager.cache.registration_lookup import clear_registration_tickets_cache
 from larpmanager.cache.rels import (
+    EVENT_RELATIONSHIPS,
     clear_event_relationships_cache,
     collect_relationship_tag_characters,
     mark_plot_character_rel_dirty,
-    on_faction_characters_m2m_changed,
-    on_plot_characters_m2m_changed,
-    on_prologue_characters_m2m_changed,
     on_relationship_tags_m2m_changed,
-    on_speedlarp_characters_m2m_changed,
     refresh_character_related_caches,
     refresh_character_relationships,
     refresh_character_relationships_background,
@@ -1937,13 +1923,10 @@ m2m_changed.connect(on_ability_visible_characters_m2m_changed, sender=AbilityExp
 m2m_changed.connect(on_modifier_abilities_m2m_changed, sender=ModifierExp.abilities.through)
 m2m_changed.connect(on_rule_abilities_m2m_changed, sender=RuleExp.abilities.through)
 
-m2m_changed.connect(on_faction_characters_m2m_changed, sender=Faction.characters.through)
+EVENT_RELATIONSHIPS.connect()
 m2m_changed.connect(on_character_factions_m2m_changed, sender=Faction.characters.through)
 m2m_changed.connect(on_faction_characters_refs_changed, sender=Faction.characters.through)
-m2m_changed.connect(on_plot_characters_m2m_changed, sender=Plot.characters.through)
 m2m_changed.connect(on_plot_characters_refs_changed, sender=Plot.characters.through)
-m2m_changed.connect(on_speedlarp_characters_m2m_changed, sender=SpeedLarp.characters.through)
-m2m_changed.connect(on_prologue_characters_m2m_changed, sender=Prologue.characters.through)
 m2m_changed.connect(on_relationship_tags_m2m_changed, sender=Relationship.tags.through)
 
 m2m_changed.connect(on_association_roles_m2m_changed, sender=AssociationRole.members.through)
@@ -1964,18 +1947,7 @@ m2m_changed.connect(on_warehouse_item_tags_m2m_changed, sender=WarehouseItem.tag
 post_save.connect(on_warehouse_item_assignment_changed, sender=WarehouseItemAssignment)
 
 
-m2m_changed.connect(on_ability_characters_m2m_changed, sender=AbilityExp.characters.through)
-m2m_changed.connect(on_ability_prerequisites_m2m_changed, sender=AbilityExp.prerequisites.through)
-m2m_changed.connect(on_ability_requirements_m2m_changed, sender=AbilityExp.requirements.through)
-m2m_changed.connect(on_delivery_characters_m2m_changed, sender=DeliveryExp.characters.through)
-m2m_changed.connect(on_modifier_abilities_m2m_changed_cache, sender=ModifierExp.abilities.through)
-m2m_changed.connect(on_modifier_prerequisites_m2m_changed, sender=ModifierExp.prerequisites.through)
-m2m_changed.connect(on_modifier_requirements_m2m_changed, sender=ModifierExp.requirements.through)
-m2m_changed.connect(on_modifier_factions_m2m_changed, sender=ModifierExp.factions.through)
-m2m_changed.connect(on_rule_abilities_m2m_changed_cache, sender=RuleExp.abilities.through)
-m2m_changed.connect(on_criterion_prerequisites_m2m_changed, sender=CriterionExp.prerequisites.through)
-m2m_changed.connect(on_criterion_requirements_m2m_changed, sender=CriterionExp.requirements.through)
-m2m_changed.connect(on_criterion_factions_m2m_changed, sender=CriterionExp.factions.through)
+EXP_RELATIONSHIPS.connect()
 m2m_changed.connect(on_exclusive_abilities_m2m_changed, sender=ExclusiveExp.abilities.through)
 
 m2m_changed.connect(on_event_features_m2m_changed, sender=Event.features.through)
