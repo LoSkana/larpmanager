@@ -5130,7 +5130,7 @@ msgid "List of other users:"
 msgstr "Liste der anderen Benutzer:"
 
 msgid "Locked once answered"
-msgstr "Wird nach der Beantwortung gesperrt"
+msgstr "Nach Beantwortung gesperrt"
 
 msgid "Mail added to queue!"
 msgstr "Mail zur Warteschlange hinzugefügt!"
