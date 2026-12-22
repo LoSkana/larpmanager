@@ -23,8 +23,10 @@
 from __future__ import annotations
 
 import logging
+from datetime import timedelta
 from typing import TYPE_CHECKING, Any
 
+from django.core import signing
 from django.core.exceptions import ObjectDoesNotExist
 from django.urls import reverse
 from paypal.standard.forms import PayPalPaymentsForm
@@ -43,6 +45,31 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
+CHECKOUT_SALT = "paypal-checkout"
+
+# How long the currency asked at checkout is accepted, after the association changed it
+CHECKOUT_MAX_AGE = timedelta(days=1)
+
+
+def _sign_checkout(invoice: PaymentInvoice, amount: Decimal, currency: str) -> str:
+    """Return a signed value binding the invoice to the amount and currency asked at checkout."""
+    return signing.dumps([invoice.cod, f"{amount:.2f}", currency], salt=CHECKOUT_SALT)
+
+
+def _get_expected_currency(invoice: PaymentInvoice, custom: str) -> str:
+    """Return the currency asked at checkout, or the one of the association if the signed value is not valid.
+
+    The signed value must be recent, and refer to this invoice and to its current amount: the invoice is reused
+    by later checkouts, so an older one must not settle it in a currency no longer asked.
+    """
+    try:
+        signed_cod, signed_amount, signed_currency = signing.loads(custom, salt=CHECKOUT_SALT, max_age=CHECKOUT_MAX_AGE)
+    except (signing.BadSignature, ValueError):
+        signed_cod, signed_amount, signed_currency = None, None, None
+    if signed_cod == invoice.cod and invoice.mc_gross is not None and signed_amount == f"{invoice.mc_gross:.2f}":
+        return signed_currency
+    return invoice.association.get_payment_currency_display() or Currency.EUR.label
+
 
 def get_paypal_form(request: HttpRequest, context: dict, invoice: PaymentInvoice, amount: Decimal) -> None:
     """Create PayPal payment form.
@@ -57,12 +84,15 @@ def get_paypal_form(request: HttpRequest, context: dict, invoice: PaymentInvoice
         dict: PayPal form context data
 
     """
+    currency = context["payment_currency"] or Currency.EUR.label
     paypal_payment_data = {
         "business": context["paypal_id"],
         "amount": amount,
-        "currency_code": context["payment_currency"] or Currency.EUR.label,
+        "currency_code": currency,
         "item_name": invoice.causal,
         "invoice": invoice.cod,
+        # Returned unchanged in the notification, as the association currency can change in the meantime
+        "custom": _sign_checkout(invoice, amount, currency),
         "notify_url": request.build_absolute_uri(reverse("paypal-ipn")),
         "return": request.build_absolute_uri(reverse("accounting_payed", args=[invoice.uuid])),
         "cancel_return": request.build_absolute_uri(reverse("accounting_cancelled")) + f"?invoice={invoice.uuid}",
@@ -107,8 +137,8 @@ def handle_valid_paypal_ipn(ipn_obj: Any) -> bool | None:
             )
             return None
 
-        # Verify payment currency matches expected currency
-        expected_currency = invoice.association.get_payment_currency_display() or Currency.EUR.label
+        # Verify payment currency matches the one asked at checkout
+        expected_currency = _get_expected_currency(invoice, ipn_obj.custom)
         if ipn_obj.mc_currency != expected_currency:
             logger.error(
                 "PayPal IPN: Currency mismatch. Expected: %s, Got: %s, Invoice: %s",

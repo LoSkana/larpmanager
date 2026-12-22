@@ -35,6 +35,7 @@ if TYPE_CHECKING:
 
 import datetime as dt
 
+from larpmanager.accounting.recompute import recompute_registration
 from larpmanager.cache.bulk import get_bulk_options_cache
 from larpmanager.cache.character import clear_event_cache_all_runs
 from larpmanager.cache.config import get_association_config, get_event_config
@@ -1268,7 +1269,10 @@ def _exec_reg_question(operation: Operations, context: dict, target: str, uuids:
         changed_ids = update_choices(
             RegistrationChoice, "registration_id", registration_ids, question["id"], option["id"]
         )
-        _recompute_registrations(context, changed_ids)
+        for registration in Registration.objects.filter(run_id=context["run"].id, id__in=changed_ids):
+            recompute_registration(registration)
+    # Dropped again once committed, as it could have been rebuilt with the previous data
+    clear_registration_counts_cache(context["run"].id)
 
     return f"{question['name']}: {option['name']}"
 
@@ -1288,18 +1292,6 @@ def exec_del_reg_question(context: dict, target: str, uuids: list[str]) -> str:
     return _exec_reg_question(Operations.DEL_REG_QUESTION, context, target, uuids)
 
 
-def _recompute_registrations(context: dict, registration_ids: set[int], ticket_id: int | None = None) -> None:
-    """Re-save the changed registrations, optionally setting their ticket, to update totals, accounting and caches."""
-    if not registration_ids:
-        return
-    with transaction.atomic():
-        for registration in Registration.objects.filter(run_id=context["run"].id, id__in=registration_ids):
-            if ticket_id is not None:
-                registration.ticket_id = ticket_id
-            registration.save()
-    clear_registration_counts_cache(context["run"].id)
-
-
 def exec_set_reg_ticket(context: dict, target: str, uuids: list[str]) -> str:
     """Set the ticket of the specified registrations."""
     ticket = next(
@@ -1309,7 +1301,12 @@ def exec_set_reg_ticket(context: dict, target: str, uuids: list[str]) -> str:
         msg = "invalid ticket"
         raise ValueError(msg)
     to_change = _scoped_bulk_queryset(context, Registration, uuids).exclude(ticket_id=ticket["id"])
-    _recompute_registrations(context, set(to_change.values_list("id", flat=True)), ticket_id=ticket["id"])
+    with transaction.atomic():
+        for registration in to_change:
+            registration.ticket_id = ticket["id"]
+            registration.save()
+    # Dropped again once committed, as it could have been rebuilt with the previous data
+    clear_registration_counts_cache(context["run"].id)
 
     return ticket["name"]
 

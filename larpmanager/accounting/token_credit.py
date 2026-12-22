@@ -118,8 +118,7 @@ def _create_balance_payment(
 ) -> None:
     """Create the payment record for a balance already deducted from the membership.
 
-    The item is flagged so its post_save neither re-saves the registration (the caller is already
-    recomputing its accounting) nor recalculates the balance (already updated by the caller).
+    The item is flagged so its post_save does not recalculate the balance, already updated by the caller.
     """
     payment = AccountingItemPayment(
         pay=pay,
@@ -151,12 +150,6 @@ def registration_tokens_credits_use(
         Creates AccountingItemPayment records and updates membership balances.
         Updates registration.tot_payed in memory (caller must persist changes).
 
-    Note:
-        This function updates registration.tot_payed in memory but does NOT save the
-        registration to avoid infinite recursion. The caller (typically
-        handle_registration_accounting_updates) is responsible for persisting
-        changes via bulk update to prevent triggering post_save signals.
-
     """
     # Early return if no outstanding balance
     if remaining <= 0:
@@ -183,9 +176,6 @@ def registration_tokens_credits_use(
         if credits_enabled and remaining > 0:
             _remaining = _apply_credits(registration, remaining, membership, event_id, association_id)
 
-        # Note: registration.tot_payed is updated in memory but NOT saved here
-        # to prevent infinite recursion via post_save signal
-
 
 def registration_tokens_credits_overpay(
     registration: Registration, overpay: Decimal, association_id: int, features: dict
@@ -201,6 +191,9 @@ def registration_tokens_credits_overpay(
         overpay: Positive decimal amount representing the overpayment to reverse.
         association_id: Association ID used to filter relevant payment records.
         features: Dict of enabled features
+
+    Side Effects:
+        Updates registration.tot_payed in memory (caller must persist changes).
 
     Note:
         Payments are processed in reverse priority order (CREDIT first, then TOKEN),
@@ -269,7 +262,7 @@ def registration_tokens_credits_overpay(
                 payment_item.value = new_payment_value
                 payment_item.save(update_fields=["value"])
 
-            # Update tracking counter
+            registration.tot_payed -= amount_to_cut
             remaining_overpay -= amount_to_cut
 
 
@@ -320,7 +313,9 @@ def get_regs(association: Association | int | None) -> QuerySet[Registration]:
     return registrations_queryset
 
 
-def is_balance_payment(instance: AccountingItemPayment) -> bool:
+def is_balance_payment(
+    instance: AccountingItemOther | AccountingItemPayment | AccountingItemExpense,
+) -> bool:
     """Return True if the payment was created by applying the member's tokens or credits."""
     return getattr(instance, "_from_balance", False)
 
@@ -353,16 +348,15 @@ def store_previous_balance_owner(
 
 def refresh_balances_on_save(
     instance: AccountingItemOther | AccountingItemPayment | AccountingItemExpense,
-) -> None:
-    """Recalculate the token/credit balances affected by the saved (or soft deleted) item."""
-    if isinstance(instance, AccountingItemPayment) and is_balance_payment(instance):
-        return
-
-    owners = {_balance_owner(instance), getattr(instance, "_previous_balance_owner", None)}
-    for owner in owners:
+) -> set[int]:
+    """Recalculate the balances affected by the saved (or soft deleted) item, returning the ids of their members."""
+    member_ids = set()
+    for owner in {_balance_owner(instance), getattr(instance, "_previous_balance_owner", None)}:
         if owner:
             member_id, token = owner
-            update_token_credit(instance, member_id=member_id, token=token)
+            if update_token_credit(instance, member_id=member_id, token=token):
+                member_ids.add(member_id)
+    return member_ids
 
 
 def update_token_credit(
@@ -370,19 +364,18 @@ def update_token_credit(
     *,
     member_id: int,
     token: bool,
-) -> None:
-    """Update the member's token or credit balance."""
+) -> bool:
+    """Update the member's token or credit balance, returning False if its feature is disabled."""
     if token:
-        update_tokens(member_id, accounting_item.association_id)
-    else:
-        update_credits(member_id, accounting_item.association_id)
+        return update_tokens(member_id, accounting_item.association_id)
+    return update_credits(member_id, accounting_item.association_id)
 
 
-def update_tokens(member_id: int, association_id: int) -> None:
-    """Recalculate and update member's token balance from all token transactions."""
+def update_tokens(member_id: int, association_id: int) -> bool:
+    """Recalculate the member's token balance from all token transactions, returning False if tokens are disabled."""
     features = get_association_features(association_id)
     if "tokens" not in features:
-        return
+        return False
 
     # Get all tokens given to the member
     tokens_given = AccountingItemOther.objects.filter(
@@ -402,25 +395,14 @@ def update_tokens(member_id: int, association_id: int) -> None:
     membership, _created = Membership.objects.get_or_create(member_id=member_id, association_id=association_id)
     membership.tokens = get_sum(tokens_given) - get_sum(tokens_used)
     membership.save()
-
-    _save_all_regs(member_id, association_id)
-
-
-def _save_all_regs(member_id: int, association_id: int) -> None:
-    """Trigger accounting recalculation on member's incomplete registrations."""
-    for registration in (
-        get_regs_paying_incomplete(association_id)
-        .filter(member_id=member_id)
-        .select_related("run", "run__event", "ticket", "member")
-    ):
-        registration.save()
+    return True
 
 
-def update_credits(member_id: int, association_id: int) -> None:
-    """Recalculate and update member's credit balance from all credit transactions."""
+def update_credits(member_id: int, association_id: int) -> bool:
+    """Recalculate the member's credit balance from all credit transactions, returning False if credits are disabled."""
     features = get_association_features(association_id)
     if "credits" not in features:
-        return
+        return False
 
     # Get all approved expenses for the member
     credit_expenses = AccountingItemExpense.objects.filter(
@@ -456,8 +438,7 @@ def update_credits(member_id: int, association_id: int) -> None:
         get_sum(credit_expenses) + get_sum(credits_given) - (get_sum(credits_used) + get_sum(credits_refunded))
     )
     membership.save()
-
-    _save_all_regs(member_id, association_id)
+    return True
 
 
 def handle_tokes_credits(

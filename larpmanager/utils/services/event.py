@@ -66,14 +66,16 @@ from larpmanager.models.form import (
     WritingQuestion,
     WritingQuestionType,
 )
-from larpmanager.models.registration import RegistrationCharacterRel, RegistrationTicket, TicketTier
+from larpmanager.models.registration import Registration, RegistrationCharacterRel, RegistrationTicket, TicketTier
 from larpmanager.models.writing import Character, Faction, FactionType, get_event_class_parent, get_event_elements
 from larpmanager.utils.auth.permission import has_event_permission
 from larpmanager.utils.core.copy import copy_appearance_fields
+from larpmanager.utils.larpmanager.tasks import background_auto
 from larpmanager.utils.registrations.characters import (
     get_character_full_options,
     get_character_full_options_message,
 )
+from larpmanager.utils.registrations.signals import apply_registration_post_save_updates
 from larpmanager.utils.services.inventory import generate_base_inventories
 
 if TYPE_CHECKING:
@@ -689,6 +691,21 @@ def assign_previous_campaign_character(registration: Any) -> None:
             attribute_value = getattr(previous_character_relation, "custom_" + custom_attribute_name)
             setattr(new_character_relation, "custom_" + custom_attribute_name, attribute_value)
     new_character_relation.save()
+
+
+def reload_registration(registration: Registration) -> None:
+    """Realign a registration with the event configuration: assigned character, ticket options and accounting."""
+    if registration.pending:
+        return
+    assign_previous_campaign_character(registration)
+    apply_registration_post_save_updates(registration)
+
+
+@background_auto(queue="acc")
+def reload_registrations(registration_ids: list[int]) -> None:
+    """Realign multiple registrations with the event configuration."""
+    for registration in Registration.objects.filter(pk__in=registration_ids):
+        reload_registration(registration)
 
 
 def inherit_previous_campaign_data(event: Event) -> None:

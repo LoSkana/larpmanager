@@ -263,7 +263,7 @@ class TestUtilitySignals(BaseTestCase):
         member = self.get_member()
         self.assertIsNotNone(member.id)
 
-    @patch("larpmanager.accounting.registration.update_registration_accounting")
+    @patch("larpmanager.accounting.recompute.update_registration_accounting")
     def test_registration_pre_save_updates_totals(self, mock_update: Any) -> None:
         """Test that Registration pre_save signal updates registration totals"""
         registration = self.get_registration()
@@ -456,7 +456,7 @@ class TestUtilitySignals(BaseTestCase):
         collection.refresh_from_db()
         self.assertIsNotNone(collection.id)
 
-    @patch("larpmanager.accounting.registration.update_registration_accounting")
+    @patch("larpmanager.accounting.recompute.update_registration_accounting")
     def test_registration_pre_save_calculates_totals(self, mock_calculate: Any) -> None:
         """Test that Registration pre_save signal calculates totals"""
         registration = self.get_registration()

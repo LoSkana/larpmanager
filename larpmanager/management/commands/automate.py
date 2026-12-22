@@ -83,6 +83,7 @@ from larpmanager.utils.io.pdf import print_run_bkg
 from larpmanager.utils.larpmanager.csp import send_csp_digest
 from larpmanager.utils.larpmanager.tasks import my_send_mail, notify_admins
 from larpmanager.utils.publication.base import publish_event_all
+from larpmanager.utils.services.event import reload_registration
 from larpmanager.utils.services.mattermost import sync_missing_mattermost
 from larpmanager.utils.services.miscellanea import _newsletter_set_non_active
 from larpmanager.views.larpmanager import get_run_lm_payment
@@ -154,13 +155,8 @@ class Command(BaseCommand):
         # Delete backups of replaced uploads past their retention
         delete_old_media_backups()
 
-        # Update accounting for all registrations with incomplete payments
-        # Process each registration to recalculate totals and payment status
-        registrations_with_incomplete_payments = get_regs_paying_incomplete()
-        for registration in registrations_with_incomplete_payments.select_related(
-            "run", "run__event", "ticket", "member"
-        ):
-            registration.save()
+        # Update the registrations with incomplete payments
+        self.reload_incomplete_registrations()
 
         # Process feature-specific checks for each association
         # Only run checks if the association has the required features enabled
@@ -736,6 +732,12 @@ class Command(BaseCommand):
             "SES reputation warning",
             f"Sent: {sent} - bounces: {bounces} ({bounce_rate:.2%}) - complaints: {complaints} ({complaint_rate:.2%})",
         )
+
+    @staticmethod
+    def reload_incomplete_registrations() -> None:
+        """Recalculate the registrations with incomplete payments, retrying the campaign character assignment."""
+        for registration in get_regs_paying_incomplete().select_related("run", "run__event", "ticket", "member"):
+            reload_registration(registration)
 
     @staticmethod
     def clean_db() -> None:
