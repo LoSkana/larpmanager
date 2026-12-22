@@ -25,6 +25,7 @@ from decimal import Decimal
 
 from django.core.cache import cache
 
+from larpmanager.accounting.balance import get_accounting_discount_detail
 from larpmanager.cache.config import save_single_config
 from larpmanager.forms.accounting import OrgaDiscountForm
 from larpmanager.models.accounting import AccountingItemDiscount, Discount, DiscountType
@@ -113,6 +114,7 @@ class TestAgeDiscount(BaseTestCase):
         )
         apply_age_discount(self._born(date(2017, 1, 1)), self.association.id)
         assert self._age_discounts() == [("Age 7-12", Decimal("45.00"))]
+        assert get_accounting_discount_detail("Discount", self.run, "")["tot"] == Decimal("55.00")
 
     def test_options_when_configured(self) -> None:
         """The paid options count only if the event is so configured."""
