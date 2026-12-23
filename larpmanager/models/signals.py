@@ -44,11 +44,17 @@ from larpmanager.accounting.payment import (
     process_refund_request_status_change,
 )
 from larpmanager.accounting.recompute import (
+    check_automatic_discounts_member,
+    check_automatic_discounts_runs,
+    check_registration_events,
     log_registration_ticket_saved,
     process_accounting_discount_post_save,
+    process_discount_post_save,
+    process_registration_deleted_discounts,
     process_registration_option_post_save,
     process_registration_question_post_save,
     recompute_after_item_saved,
+    store_discount_previous_terms,
     store_registration_question_previous_charge,
 )
 from larpmanager.accounting.registration import process_registration_pre_save
@@ -215,6 +221,7 @@ from larpmanager.models.accounting import (
     AccountingItemOther,
     AccountingItemPayment,
     Collection,
+    Discount,
     PaymentInvoice,
     RefundRequest,
 )
@@ -494,6 +501,35 @@ def post_save_discount_accounting_cache(
     # Refresh member's accounting cache for the registration run
     if registration:
         refresh_member_accounting_cache(registration.run_id, registration.member_id)
+
+
+@receiver(pre_save, sender=Discount)
+def pre_save_discount(sender: type, instance: Discount, **kwargs: Any) -> None:
+    """Remember the terms of the discount before save."""
+    if is_clone_active():
+        return
+    store_discount_previous_terms(instance)
+
+
+@receiver(post_save, sender=Discount)
+def post_save_discount(sender: type, instance: Discount, created: bool, **kwargs: Any) -> None:
+    """Recompute the registrations affected by the changes of a discount."""
+    if is_clone_active():
+        return
+    process_discount_post_save(instance, created=created)
+
+
+@receiver(m2m_changed, sender=Discount.runs.through)
+def on_discount_runs_m2m_changed(
+    sender: type, instance: Discount | Run, action: str, pk_set: set[int] | None, *, reverse: bool, **kwargs: Any
+) -> None:
+    """Recompute the registrations of the sessions added to, or removed from, an automatic discount."""
+    if is_clone_active() or action not in ("post_add", "post_remove") or not pk_set:
+        return
+    if reverse:
+        check_automatic_discounts_runs([instance.id], discounts=pk_set)
+    else:
+        check_automatic_discounts_runs(pk_set, discounts=[instance.id])
 
 
 @receiver(pre_save, sender=AccountingItemDonation)
@@ -904,6 +940,14 @@ def create_pools_for_inventory(sender: type, instance: Inventory, created: bool,
             )
 
 
+def _is_field_changing(instance: Any, field_name: str, update_fields: Any) -> bool:
+    """Check if saving the instance changes the stored value of a field; never true for new instances."""
+    if not instance.pk or (update_fields is not None and field_name not in update_fields):
+        return False
+    stored = type(instance).objects.filter(pk=instance.pk).values_list(field_name, flat=True)
+    return any(value != getattr(instance, field_name) for value in stored)
+
+
 @receiver(pre_save, sender=Event)
 def pre_save_event(sender: type, instance: Event, **kwargs: Any) -> None:
     """Invalidate cache and prepare campaign data before saving an Event."""
@@ -1037,6 +1081,14 @@ def post_save_reset_event_config(sender: type, instance: Any, **kwargs: Any) -> 
     # The per-tag relationship stats are only built while the config is on, so they must be rebuilt
     if instance.name == "writing_relationship_tags":
         clear_event_relationships_cache(instance.event_id)
+
+    # The amounts deducted depend on what the percentage discounts apply to
+    if instance.name == "discount_percentage_options" and not is_clone_active():
+        for event_id in [
+            instance.event_id,
+            *Event.objects.filter(parent_id=instance.event_id).values_list("id", flat=True),
+        ]:
+            check_registration_events(event_id)
 
 
 @receiver(pre_save, sender=EventPermission)
@@ -1297,10 +1349,18 @@ def post_save_reset_lm_texts_cache(sender: type, instance: LarpManagerText, **kw
     clear_larpmanager_texts_cache()
 
 
+@receiver(pre_save, sender=Member)
+def pre_save_member(sender: type, instance: Member, **kwargs: Any) -> None:
+    """Remember if the birth date is changing, as the age discounts depend on it."""
+    instance._birth_date_changed = _is_field_changing(instance, "birth_date", kwargs.get("update_fields"))  # noqa: SLF001
+
+
 @receiver(post_save, sender=Member)
 def post_save_member_reset(sender: type, instance: Member, **kwargs: dict) -> None:
-    """Update cached event character data when member changes."""
+    """Update cached event character data, and the age discounts, when member changes."""
     update_member_event_character_cache(instance)
+    if getattr(instance, "_birth_date_changed", False) and not is_clone_active():
+        check_automatic_discounts_member(instance.id)
 
 
 @receiver(post_save, sender=MemberConfig)
@@ -1562,6 +1622,15 @@ def post_softdelete_registration_publication(sender: type, instance: Registratio
     queue_registration_invoice(instance)
 
 
+@receiver(post_softdelete, sender=Registration)
+def post_softdelete_registration_discounts(sender: type, instance: Registration, **kwargs: Any) -> None:
+    """Remove the automatic discounts of a registration after it is soft deleted."""
+    if is_clone_active():
+        return
+
+    process_registration_deleted_discounts(instance)
+
+
 @receiver(post_save, sender=RegistrationCharacterRel)
 def post_save_registration_character_rel_savereg(
     sender: type,
@@ -1704,10 +1773,11 @@ def post_save_criterion_exp(sender: type, instance: object, *args: Any, **kwargs
 
 @receiver(pre_save, sender=Run)
 def pre_save_run(sender: type, instance: Any, **kwargs: Any) -> None:
-    """Invalidate cache on run pre-save signal."""
+    """Invalidate cache on run pre-save signal, and remember if the start date is changing."""
     if is_clone_active():
         return
     on_run_pre_save_invalidate_cache(instance)
+    instance._start_changed = _is_field_changing(instance, "start", kwargs.get("update_fields"))  # noqa: SLF001
 
 
 @receiver(post_save, sender=Run)
@@ -1754,6 +1824,10 @@ def post_save_run_links(sender: type, instance: Run, **kwargs: Any) -> None:
 
     # Schedule publication for this run's event
     publish_event(instance.event_id)
+
+    # The age discounts depend on the age on the first day
+    if getattr(instance, "_start_changed", False):
+        check_automatic_discounts_runs([instance.id])
 
     # Store the final balance once the run is concluded
     if not kwargs.get("raw"):

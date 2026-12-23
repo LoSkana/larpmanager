@@ -164,6 +164,9 @@ window.addEventListener('DOMContentLoaded', function() {
         // Unit price only for quantity questions
         $('#id_price_tr').toggle(selectedValue === "n");
 
+        // Reduction by percentage discounts for the questions with prices: options or unit price
+        $('#id_percentage_discounts_tr').toggle(["s", "m", "n"].includes(selectedValue));
+
         // Printable and visibility fields
         if (["s", "m", "t", "p", "e", "n", "l", "r", "c", "title", "file"].includes(selectedValue)) {
             $('#id_printable_tr').fadeIn(speed);

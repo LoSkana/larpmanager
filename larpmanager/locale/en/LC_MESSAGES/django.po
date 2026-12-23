@@ -194,6 +194,22 @@ msgstr ""
 msgid "Configure event discounts, discount types, values, and promo codes."
 msgstr ""
 
+msgid "Minimum age"
+msgstr ""
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr ""
+
+msgid "Maximum age"
+msgstr ""
+
+msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr ""
+
 msgid "Sessions"
 msgstr ""
 
@@ -203,6 +219,14 @@ msgstr ""
 msgid ""
 "Association member and department member discounts are applied automatically "
 "to the members of the EasyVerein groups set in the organization configuration"
+msgstr ""
+
+msgid ""
+"Age discounts are applied automatically by the age of the participant on the "
+"first day of the event; participants without birth date get none"
+msgstr ""
+
+msgid "The maximum age must not be lower than the minimum age"
 msgstr ""
 
 msgid "Upload a PDF file or image (JPG, PNG, etc.)"
@@ -2246,6 +2270,17 @@ msgstr ""
 msgid "Discount amount applied to a new user signing up with a referral code."
 msgstr ""
 
+msgid "Discounts"
+msgstr ""
+
+msgid "Percentage discounts on options"
+msgstr ""
+
+msgid ""
+"If checked, the percentage discounts apply to the ticket and to the paid "
+"options of the registration form; otherwise to the ticket only"
+msgstr ""
+
 msgid "Event Appearance"
 msgstr ""
 
@@ -2555,9 +2590,6 @@ msgid "Customisations"
 msgstr ""
 
 msgid "Surcharge"
-msgstr ""
-
-msgid "Discounts"
 msgstr ""
 
 msgid "Traits"
@@ -4400,6 +4432,14 @@ msgstr ""
 msgid "The discount value; it will be deducted from the total registration fee"
 msgstr ""
 
+msgid "As percentage"
+msgstr ""
+
+msgid ""
+"If checked, the value is a percentage (at most 100) of the ticket price, and "
+"of the paid options if so configured, instead of an amount"
+msgstr ""
+
 msgid "The maximum number of uses (0 for unlimited uses)"
 msgstr ""
 
@@ -4422,6 +4462,9 @@ msgstr ""
 msgid ""
 "Whether the discount can be used only on new enrollment, or whether it can "
 "be used by already registered participants."
+msgstr ""
+
+msgid "The percentage cannot exceed 100"
 msgstr ""
 
 msgid ""
@@ -5173,6 +5216,14 @@ msgid ""
 "For quantity questions, price of each unit: the participant pays the "
 "quantity times this price (a negative value is a discount for each unit, "
 "allowed only with a maximum quantity)"
+msgstr ""
+
+msgid "Percentage discounts"
+msgstr ""
+
+msgid ""
+"If checked, percentage discounts that apply to the options also reduce the "
+"prices of this question; uncheck it for what costs the same for everyone"
 msgstr ""
 
 msgid ""
@@ -9477,6 +9528,11 @@ msgstr ""
 msgid ""
 "With these tutorials, you can learn how to use the tool in no time! You can "
 "read them in order, or scroll directly to the one that interests you most."
+msgstr ""
+
+msgid ""
+"No up-to-date translation is available for this tutorial. It is shown in "
+"English."
 msgstr ""
 
 msgid "Prev:"

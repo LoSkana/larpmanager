@@ -7,7 +7,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("larpmanager", "0214_easyverein"),
+        ("larpmanager", "0215_easyverein"),
     ]
 
     operations = [

@@ -223,11 +223,9 @@ def get_accounting_discount_detail(name: str, run: Run, description: str) -> dic
     """
     num = 0
     nominal_discounts = {}
-    for registration_id, value in AccountingItemDiscount.objects.filter(registration__run=run).values_list(
-        "registration_id", "disc__value"
-    ):
+    for item in AccountingItemDiscount.objects.filter(registration__run=run).select_related("disc"):
         num += 1
-        nominal_discounts[registration_id] = nominal_discounts.get(registration_id, 0) + value
+        nominal_discounts[item.registration_id] = nominal_discounts.get(item.registration_id, 0) + item.deducted
 
     total = 0
     if nominal_discounts:

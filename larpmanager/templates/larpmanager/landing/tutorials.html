@@ -1,10 +1,10 @@
 {% extends landing_base|default:"larpmanager/landing/base.html" %}
-{% load i18n static show_tags %}
+{% load i18n static %}
 {% block landing_title %}
     {% if intro %}
         Tutorials
     {% else %}
-        {{ opened.name | template_trans }}
+        {{ opened.name }}
     {% endif %}
 {% endblock landing_title %}
 {% block landing_content %}
@@ -13,7 +13,7 @@
             <div class="column">
                 {% for el in list %}
                     <a href="{% url 'tutorials' el.2 %}"
-                       {% if el.1 == seq %}class="select"{% endif %}>{{ el.0 | template_trans }}</a>
+                       {% if el.1 == seq %}class="select"{% endif %}>{{ el.0 }}</a>
                 {% endfor %}
             </div>
         {% endif %}
@@ -28,18 +28,22 @@
                 </p>
             {% endif %}
             <div id="tutorial-nav" class="anchor-nav"></div>
-            <div id="tutorial-descr">{{ opened.descr | safe }}</div>
+            {% if tutorial_translation_missing %}
+                <p role="status">{% trans "No up-to-date translation is available for this tutorial. It is shown in English." %}</p>
+            {% endif %}
+            <div id="tutorial-descr"
+                 {% if tutorial_translation_missing %}lang="en"{% endif %}>{{ opened.descr | safe }}</div>
             <table class="navig {% if iframe %}hide{% endif %}">
                 <tr>
                     <td>
                         {% if prev %}
-                            {% trans "Prev:" %} <a href="{% url 'tutorials' prev.2 %}{% if iframe %}?in_iframe=1{% endif %}">{{ prev.0 | template_trans }}</a>
+                            {% trans "Prev:" %} <a href="{% url 'tutorials' prev.2 %}{% if iframe %}?in_iframe=1{% endif %}">{{ prev.0 }}</a>
                         {% endif %}
                     </td>
                     <td></td>
                     <td>
                         {% if next %}
-                            {% trans "Next:" %} <a href="{% url 'tutorials' next.2 %}{% if iframe %}?in_iframe=1{% endif %}">{{ next.0 | template_trans }}</a>
+                            {% trans "Next:" %} <a href="{% url 'tutorials' next.2 %}{% if iframe %}?in_iframe=1{% endif %}">{{ next.0 }}</a>
                         {% endif %}
                     </td>
                 </tr>
@@ -48,22 +52,10 @@
     </div>
 {% endblock landing_content %}
 {% block js2 %}
+    {{ tutorial_heading_slugs|json_script:"tutorial-heading-slugs" }}
     <script nonce="{{ csp_nonce }}">
 window.addEventListener('DOMContentLoaded', function() {
-
-    function slugify(text) {
-        return text
-            .toString()
-            .normalize('NFD')
-            .replace(/[\u0300-\u036f]/g, '')
-            .toLowerCase()
-            .trim()
-            .replace(/\s+/g, '-')
-            .replace(/[^\w\-]+/g, '')
-            .replace(/\-\-+/g, '-')
-            .replace(/^-+/, '')
-            .replace(/-+$/, '');
-    }
+    const slugs = JSON.parse(document.getElementById('tutorial-heading-slugs').textContent) || {};
 
     // hide empty paragraphs coming from the editor
     document.querySelectorAll('#tutorial-descr p').forEach(function (paragraph) {
@@ -75,10 +67,9 @@ window.addEventListener('DOMContentLoaded', function() {
 
     // build the anchor nav from h2 headings
     var nav = document.getElementById('tutorial-nav');
-    document.querySelectorAll('#tutorial-descr h2').forEach(function (heading) {
+    document.querySelectorAll('#tutorial-descr h2').forEach(function (heading, index) {
         var text = heading.textContent;
-        if (text === 'Menu') return;
-        var slug = slugify(text);
+        var slug = (slugs.h2 || [])[index];
         if (!slug) return;
 
         heading.id = slug;
@@ -90,8 +81,8 @@ window.addEventListener('DOMContentLoaded', function() {
     });
 
     // sub-sections have an anchor too, without an entry in the nav
-    document.querySelectorAll('#tutorial-descr h3').forEach(function (heading) {
-        var slug = slugify(heading.textContent);
+    document.querySelectorAll('#tutorial-descr h3').forEach(function (heading, index) {
+        var slug = (slugs.h3 || [])[index];
         if (slug) heading.id = slug;
     });
 

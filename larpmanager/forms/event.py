@@ -1414,6 +1414,21 @@ class OrgaConfigForm(ConfigForm):
                 referred_discount_help_text,
             )
 
+        # Base of the percentage discounts
+        if "discount" in self.params["features"]:
+            self.set_section("discount", _("Discounts"))
+            percentage_options_label = _("Percentage discounts on options")
+            percentage_options_help_text = _(
+                "If checked, the percentage discounts apply to the ticket and to the paid options of the registration "
+                "form; otherwise to the ticket only"
+            )
+            self.add_configs(
+                "discount_percentage_options",
+                ConfigType.BOOL,
+                percentage_options_label,
+                percentage_options_help_text,
+            )
+
 
 class OrgaAppearanceForm(BaseModelCssForm):
     """Form for customizing event appearance and styling."""

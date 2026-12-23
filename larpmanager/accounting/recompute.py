@@ -32,9 +32,16 @@ from typing import TYPE_CHECKING
 
 from django.core.exceptions import ObjectDoesNotExist
 from django.db import transaction
+from django.db.models import Q
 from django.utils import timezone
 
 from larpmanager.accounting.base import is_registration_provisional
+from larpmanager.accounting.discount import (
+    AUTOMATIC_DISCOUNT_TYPES,
+    get_registrations_waiting_discount,
+    has_uses_left,
+    withdraw_age_discounts,
+)
 from larpmanager.accounting.registration import get_date_surcharge, update_registration_accounting
 from larpmanager.accounting.token_credit import (
     get_regs_paying_incomplete,
@@ -43,12 +50,19 @@ from larpmanager.accounting.token_credit import (
 )
 from larpmanager.cache.accounting import clear_registration_accounting_cache
 from larpmanager.cache.basic import get_run_event_id
+from larpmanager.cache.feature import get_event_features
 from larpmanager.cache.links import on_registration_post_save_reset_event_links
 from larpmanager.cache.registration_counts import clear_registration_counts_cache
 from larpmanager.cache.run import get_event_runs
 from larpmanager.cache.widget import reset_widgets
 from larpmanager.mail.registration import update_registration_status_bkg
-from larpmanager.models.accounting import AccountingItemPayment, AccountingItemTransaction
+from larpmanager.models.accounting import (
+    AccountingItemDiscount,
+    AccountingItemPayment,
+    AccountingItemTransaction,
+    Discount,
+)
+from larpmanager.models.event import DevelopStatus
 from larpmanager.models.form import BaseQuestionType, is_unit_price_allowed
 from larpmanager.models.registration import Registration, RegistrationQuestionApplicable
 from larpmanager.utils.core.clone_guard import is_clone_active
@@ -61,7 +75,6 @@ if TYPE_CHECKING:
     from collections.abc import Iterable
 
     from larpmanager.models.accounting import (
-        AccountingItemDiscount,
         AccountingItemExpense,
         AccountingItemOther,
     )
@@ -90,21 +103,23 @@ def recompute_registration(registration: Registration) -> None:
     if not registration.deleted and registration.member_id:
         token = _recomputing.set(_recomputing.get() | {registration.pk})
         try:
-            _recompute_accounting(registration.pk)
+            released_discount_ids = _recompute_accounting(registration.pk)
         finally:
             _recomputing.reset(token)
+        # Do this outside the transaction so the waiting registrations are not locked together.
+        reassign_released_discounts(released_discount_ids)
 
     _refresh_dependents(registration)
 
 
-def _recompute_accounting(registration_id: int) -> None:
-    """Recalculate and persist the accounting fields of a registration, using or returning the member balances."""
+def _recompute_accounting(registration_id: int) -> list[int]:
+    """Recalculate accounting and return automatic discounts released by this registration."""
     with transaction.atomic():
         # Lock the registration to prevent concurrent accounting updates
         try:
             registration = Registration.objects.select_for_update().get(pk=registration_id)
         except ObjectDoesNotExist:
-            return
+            return []
 
         # Transfer payments from cancelled registrations to this active one
         if not registration.cancellation_date:
@@ -136,6 +151,8 @@ def _recompute_accounting(registration_id: int) -> None:
         # Send confirmation email if registration status changed from provisional to confirmed
         if was_provisional and not is_registration_provisional(registration):
             update_registration_status_bkg(registration.id)
+
+    return getattr(registration, "released_discounts", [])
 
 
 def _refresh_dependents(registration: Registration) -> None:
@@ -215,6 +232,11 @@ def process_registration_option_post_save(option: RegistrationOption) -> None:
     check_registration_events(option.question.event_id)
 
 
+def _get_percentage_discounts_flag(question: RegistrationQuestion) -> bool:
+    """Return whether percentage discounts may reduce the prices of a registration question."""
+    return question.applicable == RegistrationQuestionApplicable.REGISTRATION and question.percentage_discounts
+
+
 def _get_question_charge(question: RegistrationQuestion) -> tuple[Decimal, int]:
     """Return the unit price and maximum quantity a question charges (zero if it charges nothing)."""
     if question.deleted:
@@ -227,24 +249,116 @@ def _get_question_charge(question: RegistrationQuestion) -> tuple[Decimal, int]:
 
 
 def store_registration_question_previous_charge(question: RegistrationQuestion) -> None:
-    """Remember the unit price and maximum quantity charged by the question before save."""
+    """Remember the question charge and whether percentage discounts reduce it, before save."""
     if not question.pk:
         return
     previous = type(question).all_objects.filter(pk=question.pk).first()
     if previous:
         question._previous_charge = _get_question_charge(previous)  # noqa: SLF001
+        question._previous_percentage_discounts = _get_percentage_discounts_flag(previous)  # noqa: SLF001
 
 
 def process_registration_question_post_save(question: RegistrationQuestion, *, created: bool) -> None:
-    """Recompute the registrations of the event if the unit price or maximum quantity charged changed.
+    """Recompute registrations if the question charge or its percentage discount setting changed.
 
     A new question has no answers yet, so nothing is recomputed.
     """
     if created:
         return
     previous_charge = getattr(question, "_previous_charge", (Decimal(0), 0))
-    if previous_charge != _get_question_charge(question):
+    percentage_discounts = _get_percentage_discounts_flag(question)
+    previous_percentage_discounts = getattr(question, "_previous_percentage_discounts", percentage_discounts)
+    if previous_charge != _get_question_charge(question) or previous_percentage_discounts != percentage_discounts:
         check_registration_events(question.event_id)
+
+
+def _get_discount_terms(discount: Discount) -> tuple:
+    """Return the values of a discount that determine who gets it and how much it deducts."""
+    return (
+        discount.value,
+        discount.percentage,
+        discount.typ,
+        discount.additionals,
+        discount.max_redeem,
+        discount.deleted,
+    )
+
+
+def store_discount_previous_terms(discount: Discount) -> None:
+    """Remember the terms of a discount before save."""
+    if not discount.pk:
+        return
+    previous = Discount.all_objects.filter(pk=discount.pk).first()
+    if previous:
+        discount._previous_terms = _get_discount_terms(previous)  # noqa: SLF001
+        discount._previous_typ = previous.typ  # noqa: SLF001
+
+
+def process_discount_post_save(discount: Discount, *, created: bool) -> None:
+    """Recompute registrations affected by a discount when its terms change."""
+    if created or getattr(discount, "_previous_terms", None) == _get_discount_terms(discount):
+        return
+
+    affected = Q(
+        id__in=AccountingItemDiscount.objects.filter(disc_id=discount.id).values_list("registration_id", flat=True)
+    )
+    if discount.typ in AUTOMATIC_DISCOUNT_TYPES:
+        affected |= Q(run_id__in=discount.runs.values_list("id", flat=True))
+    registration_ids = _get_open_registration_ids(affected)
+
+    previous_typ = getattr(discount, "_previous_typ", discount.typ)
+    if previous_typ in AUTOMATIC_DISCOUNT_TYPES and discount.typ not in AUTOMATIC_DISCOUNT_TYPES:
+        AccountingItemDiscount.objects.filter(disc_id=discount.id, registration_id__in=registration_ids).update(
+            deleted=timezone.now()
+        )
+
+    check_registration_background(registration_ids)
+
+
+def check_automatic_discounts_runs(run_ids: Iterable[int], *, discounts: Iterable[int] | None = None) -> None:
+    """Recompute registrations of the runs when automatic discounts are involved."""
+    automatic = Discount.objects.filter(typ__in=AUTOMATIC_DISCOUNT_TYPES)
+    automatic = automatic.filter(runs__in=run_ids) if discounts is None else automatic.filter(id__in=discounts)
+    if automatic.exists():
+        check_registration_background(_get_open_registration_ids(Q(run_id__in=run_ids)))
+
+
+def reassign_released_discounts(discount_ids: Iterable[int]) -> None:
+    """Give released uses of limited automatic discounts to registrations waiting for them."""
+    if not discount_ids:
+        return
+    discounts = Discount.objects.filter(
+        id__in=discount_ids, typ__in=AUTOMATIC_DISCOUNT_TYPES, max_redeem__gt=0, value__gt=0
+    )
+    for discount in discounts:
+        if "discount" not in get_event_features(discount.event_id):
+            continue
+        for run in discount.runs.exclude(development__in=[DevelopStatus.CANC, DevelopStatus.DONE]):
+            for registration_id in get_registrations_waiting_discount(discount, run):
+                if not has_uses_left(discount, run):
+                    break
+                trigger_registration_accounting(registration_id)
+
+
+def process_registration_deleted_discounts(registration: Registration) -> None:
+    """Withdraw automatic discounts of a deleted registration and reassign their uses."""
+    reassign_released_discounts(withdraw_age_discounts(registration))
+
+
+def check_automatic_discounts_member(member_id: int) -> None:
+    """Recompute registrations of a member on runs with automatic discounts."""
+    run_ids = Discount.objects.filter(typ__in=AUTOMATIC_DISCOUNT_TYPES).values("runs")
+    check_registration_background(_get_open_registration_ids(Q(member_id=member_id, run_id__in=run_ids)))
+
+
+def _get_open_registration_ids(condition: Q) -> list[int]:
+    """Return matching active registrations on runs that have not concluded."""
+    return list(
+        Registration.objects.filter(condition, cancellation_date__isnull=True)
+        .exclude(run__development__in=[DevelopStatus.CANC, DevelopStatus.DONE])
+        .order_by("id")
+        .values_list("id", flat=True)
+    )
 
 
 def check_registration_events(event_id: int) -> None:
