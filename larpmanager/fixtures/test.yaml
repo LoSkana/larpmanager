@@ -265,7 +265,6 @@
     document: ''
     card_number: null
     date: null
-    password_reset: null
     newsletter: a
 - model: larpmanager.membership
   pk: 2
@@ -284,7 +283,6 @@
     document: ''
     card_number: null
     date: null
-    password_reset: null
     newsletter: a
 - model: larpmanager.membership
   pk: 3
@@ -303,7 +301,6 @@
     document: ''
     card_number: null
     date: null
-    password_reset: null
     newsletter: a
 - model: larpmanager.event
   pk: 1

@@ -189,9 +189,8 @@ class MyPasswordResetConfirmView(AssocVersionMixin, PasswordResetConfirmView):
         """Handle valid password reset form submission.
 
         Processes a valid password reset confirmation form by calling the parent
-        implementation, clearing the axes lockout/failed-attempt record for the
-        user, and clearing any pending password reset tokens for all memberships
-        associated with the user.
+        implementation and clearing the axes lockout/failed-attempt record for the
+        user.
 
         Args:
             form: Valid password reset confirmation form containing the user
@@ -207,15 +206,5 @@ class MyPasswordResetConfirmView(AssocVersionMixin, PasswordResetConfirmView):
 
         # Clear axes lockout/failed-attempt records now that the password is known-good again
         axes_reset(username=form.user.get_username())
-
-        # Find all memberships for this user that have pending password reset tokens
-        for membership in (
-            Membership.objects.filter(member_id=form.user.member.id)
-            .exclude(password_reset__exact="")
-            .exclude(password_reset__isnull=True)
-        ):
-            # Clear the password reset token since password has been successfully reset
-            membership.password_reset = None
-            membership.save()
 
         return response

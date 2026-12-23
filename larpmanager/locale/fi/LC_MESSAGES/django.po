@@ -1861,6 +1861,9 @@ msgstr "Asuinpaikka"
 msgid "Return as"
 msgstr "Palauta muodossa"
 
+msgid "Sensitive"
+msgstr "Arkaluonteinen"
+
 msgid "Set quest"
 msgstr "Aseta Quest"
 
@@ -4517,9 +4520,6 @@ msgstr "Kertaluonteiset sisällöt"
 msgid "Organization name"
 msgstr "Organisaation nimi"
 
-msgid "Password Reminder"
-msgstr "Salasanan muistutus"
-
 msgid "Pay what you want"
 msgstr "Maksa mitä haluat"
 
@@ -5249,9 +5249,6 @@ msgstr "Operaatio suoritettu!"
 msgid "Organization inflows"
 msgstr "Organisaation tulovirrat"
 
-msgid "Password reset token"
-msgstr "Salasanan palautustunnus"
-
 msgid "Payment Installments"
 msgstr "Maksuerät"
 
@@ -5893,9 +5890,6 @@ msgstr "Osallistujien määrä:"
 
 msgid "One-Time Access Warning"
 msgstr "Kertaluonteisen pääsyn varoitus"
-
-msgid "Password Reset Requests"
-msgstr "Salasanan palautuspyynnöt"
 
 msgid "Player's character form"
 msgstr "Pelaajan hahmolomake"
@@ -6937,9 +6931,6 @@ msgstr "Mieltymysten vähimmäismäärä."
 msgid "Number of tickets to be drawn."
 msgstr "Arvottavien lippujen määrä."
 
-msgid "Password reset request url for"
-msgstr "Salasanan palautuspyynnön URL-osoite käyttäjälle"
-
 #, python-format
 msgid "Payment received for %(event)s"
 msgstr "Maksu on vastaanotettu tapahtumaa %(event)s varten"
@@ -7597,10 +7588,6 @@ msgstr "Osoitettavaa määrää ei ole saatavilla."
 
 msgid "Optional description of the content"
 msgstr "Valinnainen sisällön kuvaus"
-
-#, python-format
-msgid "Password reset request for %(user)s"
-msgstr "Salasanan nollauspyyntö käyttäjälle %(user)s"
 
 msgid "Payments pending delegated accounts"
 msgstr "Maksut, jotka ovat vireillä delegoiduilla tileillä"
@@ -9106,9 +9093,6 @@ msgstr "Tämän tapahtuman ilmoittautumispyynnöt eivät ole vielä avoinna"
 
 msgid "Something went wrong in the account activation:"
 msgstr "Jotain meni pieleen tilin aktivoinnissa:"
-
-msgid "Temporary token used for password reset process"
-msgstr "Tilapäinen token, jota käytetään salasanan palautusprosessissa"
 
 msgid "Text shown at the start of all character sheets"
 msgstr "Kaikkien hahmolomakkeiden alussa näkyvä teksti"
@@ -13542,14 +13526,6 @@ msgid ""
 msgstr ""
 "Nämä ovat valtuutettujen tilien ilmoittautumisia, joista sinun täytyy tehdä "
 "maksu."
-
-#, python-format
-msgid ""
-"User initiated a password reset but did not complete it. Give them this "
-"link: %(url)s"
-msgstr ""
-"Käyttäjä aloitti salasanan nollauksen, mutta ei saanut sitä päätökseen. Anna"
-" hänelle tämä linkki: %(url)s"
 
 msgid ""
 "Users appear here once they register to an event, have an accounting entry "

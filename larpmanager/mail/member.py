@@ -31,7 +31,7 @@ from larpmanager.cache.config import get_association_config
 from larpmanager.cache.feature import get_event_features
 from larpmanager.mail.accounting import _receipt_attachment_path
 from larpmanager.mail.base import notify_organization_exe
-from larpmanager.mail.templates import get_help_email, get_password_reminder_email
+from larpmanager.mail.templates import get_help_email
 from larpmanager.models.access import get_event_organizers
 from larpmanager.models.member import Badge, Member, NotificationType
 from larpmanager.utils.core.headers import get_url, hdr
@@ -288,17 +288,3 @@ def send_chat_message_notification_email(instance: Any) -> None:
         chat_url = get_url(f"chat/{instance.sender.uuid}/", instance)
         email_body = f"<br /><br />{escape(instance.message)} (<a href='{chat_url}'>" + _("reply here") + "</a>)"
         my_send_mail(subject, email_body, instance.receiver, instance)
-
-
-# ACTIVATION ACCOUNT
-
-
-def send_password_reset_remainder(membership: Any) -> None:
-    """Send password reset reminder to association executives and admins."""
-    association = membership.association
-    notify_organization_exe(association, membership, notification_type=NotificationType.PASSWORD_REMINDER)
-
-    with translation.override(conf_settings.LANGUAGE_CODE):
-        subject, body = get_password_reminder_email(membership)
-    for _admin_name, admin_email in conf_settings.ADMINS:
-        my_send_mail(subject, body, admin_email, association)

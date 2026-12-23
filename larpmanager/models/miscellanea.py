@@ -822,6 +822,9 @@ class EmailContent(UuidMixin, BaseModel):
     # Only bulk communications may carry the RFC 8058 one-click unsubscribe marker
     bulk = models.BooleanField(default=False, verbose_name=_("Bulk"))
 
+    # Holds sensitive data: never tied to an organization, body erased once sent
+    sensitive = models.BooleanField(default=False, verbose_name=_("Sensitive"))
+
     class Meta:
         indexes: ClassVar[list] = [
             models.Index(fields=["association"], condition=Q(deleted__isnull=True), name="emailcontent_assoc_act"),

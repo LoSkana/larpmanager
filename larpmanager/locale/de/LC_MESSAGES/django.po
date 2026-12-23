@@ -1861,6 +1861,9 @@ msgstr "Wohnort"
 msgid "Return as"
 msgstr "Erstatten als"
 
+msgid "Sensitive"
+msgstr "Vertraulich"
+
 msgid "Set quest"
 msgstr "Quest festlegen"
 
@@ -4517,9 +4520,6 @@ msgstr "Einmalige Inhalte"
 msgid "Organization name"
 msgstr "Name der Organisation"
 
-msgid "Password Reminder"
-msgstr "Passwort-Erinnerung"
-
 msgid "Pay what you want"
 msgstr "Zahl, was du willst"
 
@@ -5249,9 +5249,6 @@ msgstr "Operation abgeschlossen!"
 msgid "Organization inflows"
 msgstr "Einnahmen der Vereinigung"
 
-msgid "Password reset token"
-msgstr "Token zum Zurücksetzen des Passworts"
-
 msgid "Payment Installments"
 msgstr "Ratenzahlungen"
 
@@ -5893,9 +5890,6 @@ msgstr "Anzahl der Teilnehmenden:"
 
 msgid "One-Time Access Warning"
 msgstr "Einmalige Zugangswarnung"
-
-msgid "Password Reset Requests"
-msgstr "Anträge auf Passwortrücksetzung"
 
 msgid "Player's character form"
 msgstr "Charakterformular des Spielers"
@@ -6937,9 +6931,6 @@ msgstr "Mindestanzahl an Präferenzen."
 msgid "Number of tickets to be drawn."
 msgstr "Anzahl der zu ziehenden Tickets."
 
-msgid "Password reset request url for"
-msgstr "URL für Anfrage zum Zurücksetzen des Passworts für"
-
 #, python-format
 msgid "Payment received for %(event)s"
 msgstr "Zahlung für %(event)s eingegangen"
@@ -7597,10 +7588,6 @@ msgstr "Es ist keine Menge zum Zuweisen verfügbar."
 
 msgid "Optional description of the content"
 msgstr "Optionale Beschreibung des Inhalts"
-
-#, python-format
-msgid "Password reset request for %(user)s"
-msgstr "Anfrage zum Zurücksetzen des Passworts für %(user)s"
 
 msgid "Payments pending delegated accounts"
 msgstr "Ausstehende Zahlungen auf delegierten Konten"
@@ -9108,9 +9095,6 @@ msgstr "Die Anmeldeanfragen für dieses Event sind noch nicht geöffnet"
 
 msgid "Something went wrong in the account activation:"
 msgstr "Bei der Kontoaktivierung ist etwas schief gelaufen:"
-
-msgid "Temporary token used for password reset process"
-msgstr "Temporärer Token für das Zurücksetzen des Passworts"
 
 msgid "Text shown at the start of all character sheets"
 msgstr "Text, der am Anfang aller Charakterbögen angezeigt wird"
@@ -13945,14 +13929,6 @@ msgid ""
 msgstr ""
 "Dies sind Anmeldungen von delegierten Konten, für die du eine Zahlung "
 "leisten musst."
-
-#, python-format
-msgid ""
-"User initiated a password reset but did not complete it. Give them this "
-"link: %(url)s"
-msgstr ""
-"Der Nutzer hat eine Passwortzurücksetzung gestartet, diese aber nicht "
-"abgeschlossen. Gib ihm diesen Link: %(url)s"
 
 msgid ""
 "Users appear here once they register to an event, have an accounting entry "

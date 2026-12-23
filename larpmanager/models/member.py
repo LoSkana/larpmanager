@@ -644,14 +644,6 @@ class Membership(BaseModel):
         help_text=_("Date when the membership was officially approved by the organization"),
     )
 
-    password_reset = models.CharField(
-        max_length=100,
-        blank=True,
-        null=True,
-        verbose_name=_("Password reset token"),
-        help_text=_("Temporary token used for password reset process"),
-    )
-
     newsletter = models.CharField(
         max_length=1,
         choices=NewsletterChoices.choices,
@@ -952,7 +944,6 @@ class NotificationType(models.TextChoices):
 
     # Association-level notifications (sent to association executives)
     HELP_QUESTION = "help_question", _("Help Question")
-    PASSWORD_REMINDER = "password_reminder", _("Password Reminder")
     REFUND_REQUEST = "refund_request", _("Refund Request")
     INVOICE_APPROVAL_EXE = "invoice_approval_exe", _("Invoice Approval (Executive)")
 

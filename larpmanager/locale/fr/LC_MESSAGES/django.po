@@ -1861,6 +1861,9 @@ msgstr "Résidence"
 msgid "Return as"
 msgstr "Rembourser en"
 
+msgid "Sensitive"
+msgstr "Sensible"
+
 msgid "Set quest"
 msgstr "Définir la Quest"
 
@@ -4517,9 +4520,6 @@ msgstr "Contenus ponctuels"
 msgid "Organization name"
 msgstr "Nom de l'organisation"
 
-msgid "Password Reminder"
-msgstr "Rappel du mot de passe"
-
 msgid "Pay what you want"
 msgstr "Payer ce que l'on veut"
 
@@ -5249,9 +5249,6 @@ msgstr "Opération terminée!"
 msgid "Organization inflows"
 msgstr "Recettes de l'association"
 
-msgid "Password reset token"
-msgstr "Jeton de réinitialisation du mot de passe"
-
 msgid "Payment Installments"
 msgstr "Paiements échelonnés"
 
@@ -5893,9 +5890,6 @@ msgstr "Nombre de participants :"
 
 msgid "One-Time Access Warning"
 msgstr "Avertissement relatif à l'accès unique"
-
-msgid "Password Reset Requests"
-msgstr "Demandes de réinitialisation de mot de passe"
 
 msgid "Player's character form"
 msgstr "Formulaire du personnage du joueur"
@@ -6937,9 +6931,6 @@ msgstr "Nombre minimum de préférences."
 msgid "Number of tickets to be drawn."
 msgstr "Nombre de billets à tirer."
 
-msgid "Password reset request url for"
-msgstr "URL de demande de réinitialisation du mot de passe pour"
-
 #, python-format
 msgid "Payment received for %(event)s"
 msgstr "Paiement reçu pour %(event)s"
@@ -7597,10 +7588,6 @@ msgstr "Aucune quantité n’est disponible à attribuer."
 
 msgid "Optional description of the content"
 msgstr "Description facultative du contenu"
-
-#, python-format
-msgid "Password reset request for %(user)s"
-msgstr "Demande de réinitialisation du mot de passe pour %(user)s"
 
 msgid "Payments pending delegated accounts"
 msgstr "Paiements en attente de comptes délégués"
@@ -9122,9 +9109,6 @@ msgstr ""
 
 msgid "Something went wrong in the account activation:"
 msgstr "Un problème s'est produit lors de l'activation du compte:"
-
-msgid "Temporary token used for password reset process"
-msgstr "Jeton temporaire utilisé pour la réinitialisation du mot de passe"
 
 msgid "Text shown at the start of all character sheets"
 msgstr "Texte qui apparaît au début de toutes les fiches de personnage"
@@ -13915,14 +13899,6 @@ msgid ""
 msgstr ""
 "Voici les inscriptions provenant de comptes délégués pour lesquelles tu dois"
 " effectuer un paiement."
-
-#, python-format
-msgid ""
-"User initiated a password reset but did not complete it. Give them this "
-"link: %(url)s"
-msgstr ""
-"L'utilisateur a lancé une procédure de réinitialisation de mot de passe, "
-"mais ne l'a pas menée à bien. Envoie-lui ce lien : %(url)s"
 
 msgid ""
 "Users appear here once they register to an event, have an accounting entry "

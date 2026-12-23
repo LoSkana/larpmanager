@@ -1861,6 +1861,9 @@ msgstr "Woonplaats"
 msgid "Return as"
 msgstr "Terugbetalen als"
 
+msgid "Sensitive"
+msgstr "Gevoelig"
+
 msgid "Set quest"
 msgstr "Quest instellen"
 
@@ -4517,9 +4520,6 @@ msgstr "Eenmalige inhoud"
 msgid "Organization name"
 msgstr "Naam organisatie"
 
-msgid "Password Reminder"
-msgstr "Wachtwoordherinnering"
-
 msgid "Pay what you want"
 msgstr "Betaal wat je wilt"
 
@@ -5249,9 +5249,6 @@ msgstr "Handeling voltooid!"
 msgid "Organization inflows"
 msgstr "Verenigingsinkomsten"
 
-msgid "Password reset token"
-msgstr "Wachtwoord reset token"
-
 msgid "Payment Installments"
 msgstr "Betalingstermijnen"
 
@@ -5893,9 +5890,6 @@ msgstr "Aantal deelnemers:"
 
 msgid "One-Time Access Warning"
 msgstr "Waarschuwing voor eenmalige toegang"
-
-msgid "Password Reset Requests"
-msgstr "Aanvragen voor wachtwoord opnieuw instellen"
 
 msgid "Player's character form"
 msgstr "Karakterformulier van speler"
@@ -6937,9 +6931,6 @@ msgstr "Minimumaantal voorkeuren."
 msgid "Number of tickets to be drawn."
 msgstr "Aantal te trekken tickets."
 
-msgid "Password reset request url for"
-msgstr "Wachtwoord reset verzoek url voor"
-
 #, python-format
 msgid "Payment received for %(event)s"
 msgstr "Betaling ontvangen voor %(event)s"
@@ -7597,10 +7588,6 @@ msgstr "Er is geen hoeveelheid beschikbaar om toe te wijzen."
 
 msgid "Optional description of the content"
 msgstr "Optionele beschrijving van de inhoud"
-
-#, python-format
-msgid "Password reset request for %(user)s"
-msgstr "Verzoek om het wachtwoord van %(user)s te resetten"
 
 msgid "Payments pending delegated accounts"
 msgstr "Openstaande betalingen voor gedelegeerde accounts"
@@ -9114,9 +9101,6 @@ msgstr "Aanmeldverzoeken voor dit evenement zijn nog niet geopend"
 
 msgid "Something went wrong in the account activation:"
 msgstr "Er is iets misgegaan bij het activeren van de account:"
-
-msgid "Temporary token used for password reset process"
-msgstr "Tijdelijk token gebruikt voor het resetten van het wachtwoord"
 
 msgid "Text shown at the start of all character sheets"
 msgstr "Tekst die aan het begin van alle personagefiches staat"
@@ -13806,14 +13790,6 @@ msgid ""
 msgstr ""
 "Dit zijn inschrijvingen van gedelegeerde accounts waarvoor je een betaling "
 "moet doen."
-
-#, python-format
-msgid ""
-"User initiated a password reset but did not complete it. Give them this "
-"link: %(url)s"
-msgstr ""
-"De gebruiker is begonnen met het opnieuw instellen van het wachtwoord, maar "
-"heeft dit niet afgerond. Geef hem of haar deze link: %(url)s"
 
 msgid ""
 "Users appear here once they register to an event, have an accounting entry "

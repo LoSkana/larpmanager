@@ -32,7 +32,7 @@ from django.conf import settings as conf_settings
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import AuthenticationForm, PasswordResetForm, SetPasswordForm
 from django.contrib.auth.models import User
-from django.core.exceptions import ObjectDoesNotExist, ValidationError
+from django.core.exceptions import ValidationError
 from django.db.models import Max, Q
 from django.forms import Textarea
 from django.template import loader
@@ -63,7 +63,6 @@ from larpmanager.models.member import (
     VolunteerRegistry,
     get_legal_genders,
     get_legal_genders_map,
-    get_user_membership,
 )
 from larpmanager.utils.core.common import get_recaptcha_secrets
 from larpmanager.utils.core.validators import FileTypeValidator
@@ -295,29 +294,11 @@ class MyPasswordResetForm(PasswordResetForm):
         # Render email body from template
         body = loader.render_to_string(email_template_name, context)
 
-        # Extract association slug from domain and find association
-        association_slug = context["domain"].replace("larpmanager.com", "").strip(".").strip()
-        association = None
-
-        # If association slug exists, try to find association and update membership
-        if association_slug:
-            try:
-                association = Association.objects.get(slug=association_slug)
-                user = context["user"]
-
-                # Store password reset token in user membership
-                mb = get_user_membership(user.member, association.id)
-                mb.password_reset = f"{context['uid']}#{context['token']}"
-                mb.save()
-            except ObjectDoesNotExist:
-                # Invalid association slug - continue with None association
-                pass
-
         # Log password reset attempt for debugging
         logger.debug("Password reset context: domain=%s, uid=%s", context.get("domain"), context.get("uid"))
 
-        # Send the email using custom mail function
-        my_send_mail(subject, body, to_email, association)
+        # The link grants access to the account: only its owner may read it
+        my_send_mail(subject, body, to_email, sensitive=True)
 
 
 class AvatarForm(BaseForm):

@@ -52,7 +52,6 @@ from larpmanager.cache.sidebar import flush_sidebar_usage
 from larpmanager.mail.accounting import notify_invoice_check
 from larpmanager.mail.base import check_holiday
 from larpmanager.mail.digest import send_daily_organizer_summaries
-from larpmanager.mail.member import send_password_reset_remainder
 from larpmanager.mail.remind import (
     notify_deadlines,
     remember_character_creation,
@@ -73,7 +72,7 @@ from larpmanager.models.association import Association, AssociationConfig, Assoc
 from larpmanager.models.base import PaymentMethod
 from larpmanager.models.event import DevelopStatus, Event, Run, RunConfig
 from larpmanager.models.larpmanager import LarpManagerChatLog
-from larpmanager.models.member import Badge, Member, Membership, MembershipStatus, get_user_membership
+from larpmanager.models.member import Badge, Member, MembershipStatus, get_user_membership
 from larpmanager.models.miscellanea import Log
 from larpmanager.models.registration import Registration, TicketTier
 from larpmanager.models.utils import delete_old_media_backups
@@ -188,7 +187,6 @@ class Command(BaseCommand):
 
         # Perform standard system-wide maintenance checks
         # These checks run regardless of feature flags
-        self.check_password_reset()
         self.check_payment_not_approved()
         self.check_old_payments()
         self.check_gateway_payments()
@@ -685,16 +683,6 @@ class Command(BaseCommand):
                 payment_invoice.delete()
             except Exception as exception:  # noqa: BLE001 - Batch operation must continue and notify admins on any error
                 notify_admins("notify_invoice_check fail", payment_invoice.idx, exception)
-
-    @staticmethod
-    def check_password_reset() -> None:
-        """Send password reset reminders and clear processed requests."""
-        # check password reset
-        pending_reset_memberships = Membership.objects.exclude(password_reset__exact="")
-        for membership in pending_reset_memberships.exclude(password_reset__isnull=True):
-            send_password_reset_remainder(membership)
-            membership.password_reset = ""
-            membership.save()
 
     @staticmethod
     def check_email_reputation() -> None:

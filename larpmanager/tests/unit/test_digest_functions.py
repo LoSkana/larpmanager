@@ -289,38 +289,6 @@ class TestDigestFunctions(BaseTestCase):
         self.assertIn(str(self.member), email_content)
         self.assertIn("View", email_content)
 
-    def test_generate_association_summary_email_with_password_reminders(self) -> None:
-        """Test generating association summary email with password reminders"""
-        from larpmanager.models.member import Membership
-
-        # Get or create membership for the member
-        membership, created = Membership.objects.get_or_create(
-            member=self.member,
-            association=self.association,
-            defaults={
-                "credit": Decimal("100.00"),
-                "tokens": Decimal("50.00"),
-                "password_reset": "reset_token_123#hash",
-            },
-        )
-        # If membership already existed, set the password_reset field
-        if not created:
-            membership.password_reset = "reset_token_123#hash"
-            membership.save()
-
-        notification = NotificationQueue.objects.create(
-            association=self.association,
-            member=self.member,
-            notification_type=NotificationType.PASSWORD_REMINDER,
-            object_id=membership.id,
-            sent=False,
-        )
-
-        email_content = generate_association_summary_email(self.association, [notification])
-
-
-        self.assertIn("Password Reset Requests", email_content)
-
     def test_generate_association_summary_email_with_multiple_notification_types(self) -> None:
         """Test generating association summary email with multiple notification types"""
         from larpmanager.models.accounting import PaymentStatus, PaymentType

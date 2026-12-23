@@ -1861,6 +1861,9 @@ msgstr "Bostad"
 msgid "Return as"
 msgstr "Återbetala som"
 
+msgid "Sensitive"
+msgstr "Känslig"
+
 msgid "Set quest"
 msgstr "Ställ in Quest"
 
@@ -4517,9 +4520,6 @@ msgstr "Innehåll av engångskaraktär"
 msgid "Organization name"
 msgstr "Organisationens namn"
 
-msgid "Password Reminder"
-msgstr "Lösenordspåminnelse"
-
 msgid "Pay what you want"
 msgstr "Betala vad du vill"
 
@@ -5249,9 +5249,6 @@ msgstr "Operation slutförd!"
 msgid "Organization inflows"
 msgstr "Föreningens intäkter"
 
-msgid "Password reset token"
-msgstr "Token för återställning av lösenord"
-
 msgid "Payment Installments"
 msgstr "Delbetalningar"
 
@@ -5893,9 +5890,6 @@ msgstr "Antal deltagare:"
 
 msgid "One-Time Access Warning"
 msgstr "Varning för engångstillgång"
-
-msgid "Password Reset Requests"
-msgstr "Begäranden om återställning av lösenord"
 
 msgid "Player's character form"
 msgstr "Spelarens karaktärsformulär"
@@ -6937,9 +6931,6 @@ msgstr "Minsta antal preferenser."
 msgid "Number of tickets to be drawn."
 msgstr "Antal biljetter som ska lottas ut."
 
-msgid "Password reset request url for"
-msgstr "URL för begäran om återställning av lösenord för"
-
 #, python-format
 msgid "Payment received for %(event)s"
 msgstr "Betalning mottagen för %(event)s"
@@ -7597,10 +7588,6 @@ msgstr "Det finns ingen kvantitet att tilldela."
 
 msgid "Optional description of the content"
 msgstr "Valfri beskrivning av innehållet"
-
-#, python-format
-msgid "Password reset request for %(user)s"
-msgstr "Begäran om återställning av lösenord för %(user)s"
 
 msgid "Payments pending delegated accounts"
 msgstr "Betalningar i avvaktan på delegerade konton"
@@ -9105,9 +9092,6 @@ msgstr "Anmälningsförfrågningar för det här eventet är inte öppna än"
 
 msgid "Something went wrong in the account activation:"
 msgstr "Något gick fel vid aktiveringen av kontot:"
-
-msgid "Temporary token used for password reset process"
-msgstr "Temporär token som används för återställning av lösenord"
 
 msgid "Text shown at the start of all character sheets"
 msgstr "Text som visas i början av alla karaktärsblad"
@@ -13521,14 +13505,6 @@ msgid ""
 " payment."
 msgstr ""
 "Det här är anmälningar från delegerade konton som du behöver betala för."
-
-#, python-format
-msgid ""
-"User initiated a password reset but did not complete it. Give them this "
-"link: %(url)s"
-msgstr ""
-"Användaren påbörjade en återställning av lösenordet men fullföljde inte "
-"processen. Skicka följande länk till användaren: %(url)s"
 
 msgid ""
 "Users appear here once they register to an event, have an accounting entry "
