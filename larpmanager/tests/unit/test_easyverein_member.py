@@ -21,6 +21,7 @@
 """Tests for the synchronization of member data from EasyVerein."""
 
 from datetime import date, timedelta
+from io import BytesIO
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -30,6 +31,7 @@ from django.contrib.messages.storage.fallback import FallbackStorage
 from django.db import DatabaseError
 from django.test import RequestFactory, override_settings
 from django.utils import timezone
+from PIL import Image
 
 from larpmanager.cache.config import get_member_config, save_single_config
 from larpmanager.cache.feature import reset_association_features
@@ -64,6 +66,13 @@ def _api_member(groups: tuple[str, ...] = ("Hauptverein", "Abteilung A"), resign
         "memberGroups": [{"start": "2012-05-01", "end": None, "memberGroup": {"name": name}} for name in groups],
         "contactDetails": {},
     }
+
+
+def _png() -> bytes:
+    """Return the content of a small valid picture."""
+    buffer = BytesIO()
+    Image.new("RGBA", (4, 4), (200, 10, 10, 128)).save(buffer, format="PNG")
+    return buffer.getvalue()
 
 
 def _request(association_id: int) -> object:
@@ -156,7 +165,7 @@ class TestEasyvereinMember(BaseTestCase):
         self.api_get.side_effect = None
         self.api_get.return_value = _api_member()
         mock_get.return_value.headers = {"Content-Type": "image/png"}
-        mock_get.return_value.raw.read.return_value = b"\x89PNG"
+        mock_get.return_value.raw.read.return_value = _png()
         Member.objects.filter(pk=self.member.pk).update(profile="")
         self.member.refresh_from_db()
 
@@ -201,6 +210,27 @@ class TestEasyvereinMember(BaseTestCase):
         sync_member_from_login(self.member, {"userinfo": _claims()}, self.association.id)
         assert is_easyverein_linked(self.member.id)
         assert not get_member_config(self.member.id, "easyverein_picture")
+
+    @patch("requests.sessions.Session.get")
+    def test_picture_normalized(self, mock_get: MagicMock) -> None:
+        """Pictures are stored as JPEG; files that are not valid images are skipped."""
+        self.api_get.side_effect = None
+        self.api_get.return_value = _api_member()
+        Member.objects.filter(pk=self.member.pk).update(profile="")
+        self.member.refresh_from_db()
+        for content_type, content in (("image/svg+xml", b"<svg></svg>"), ("image/png", _png()[:40])):
+            mock_get.return_value.headers = {"Content-Type": content_type}
+            mock_get.return_value.raw.read.return_value = content
+            sync_member_from_login(self.member, {"userinfo": _claims()}, self.association.id)
+            self.member.refresh_from_db()
+            assert not self.member.profile
+            assert not get_member_config(self.member.id, "easyverein_picture")
+
+        mock_get.return_value.raw.read.return_value = _png()
+        sync_member_from_login(self.member, {"userinfo": _claims()}, self.association.id)
+        self.member.refresh_from_db()
+        with Image.open(self.member.profile) as image:
+            assert image.format == "JPEG"
 
     def test_managed_fields(self) -> None:
         """Only the fields provided by EasyVerein are managed; a source without a field leaves it as it was."""
@@ -416,7 +446,7 @@ class TestEasyvereinMember(BaseTestCase):
             patch("requests.sessions.Session.get") as mock_picture,
         ):
             mock_picture.return_value.headers = {"Content-Type": "image/png"}
-            mock_picture.return_value.raw.read.return_value = b"\x89PNG"
+            mock_picture.return_value.raw.read.return_value = _png()
             assert sync_easyverein_members() == 1
 
         assert mock_get_all.call_args.args[1]["id__in"] == "2002,77"
@@ -460,6 +490,21 @@ class TestEasyvereinMember(BaseTestCase):
             assert member.name == "N" * 100
             assert member.surname.startswith("New")
             assert str(member.phone_contact or "") != "+49307654321"
+
+    def test_periodic_sync_of_accounts_with_the_same_member(self) -> None:
+        """All the accounts linked to the same EasyVerein member are refreshed, also once it is gone."""
+        other = self.create_member(user=self.create_user(username="other", email="other@example.com"))
+        for member in (self.member, other):
+            save_single_config(member, "easyverein_member_id", "77")
+            save_single_config(member, "easyverein_org", ORG)
+        get_all = "larpmanager.utils.services.easyverein.member.EasyvereinClient.get_all"
+        with patch(get_all, return_value=[_api_member()]):
+            assert sync_easyverein_members() == 2
+        assert get_easyverein_groups(self.member.id) == get_easyverein_groups(other.id) != []
+        with patch(get_all, return_value=[]):
+            sync_easyverein_members()
+        assert get_member_config(self.member.id, "easyverein_resigned")
+        assert get_member_config(other.id, "easyverein_resigned")
 
     def test_periodic_sync_by_organization(self) -> None:
         """Members are read with a token of their organization; without organization or token they are left alone."""

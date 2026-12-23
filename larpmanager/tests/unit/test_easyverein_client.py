@@ -210,6 +210,21 @@ class TestEasyvereinClient(BaseTestCase):
         assert get_org_client("999") is None
         assert get_org_client("") is None
 
+    def test_failed_organizations_not_asked_again_by_pages(self) -> None:
+        """After a failure pages do not ask again at once, unless the token changes; background tasks do."""
+        cache.clear()
+        with patch(
+            "larpmanager.utils.services.easyverein.client.EasyvereinClient.get", side_effect=EasyvereinError("down")
+        ) as mock_get:
+            assert get_easyverein_orgs(self.association.id) == []
+            assert get_easyverein_orgs(self.association.id) == []
+            assert mock_get.call_count == 1
+            assert get_easyverein_orgs(self.association.id, interactive=False) == []
+            assert mock_get.call_count == 2
+            save_easyverein_token(self.association.id, "another")
+            assert get_easyverein_orgs(self.association.id) == []
+            assert mock_get.call_count == 3
+
     def test_missing_token(self) -> None:
         """A client cannot be built without a token."""
         self.association.configs.filter(name=EASYVEREIN_TOKEN_CONFIG).delete()

@@ -14507,6 +14507,14 @@ msgstr ""
 "Δημιούργησε έναν τύπο εισιτηρίου κάνοντας κλικ στο «Νέο»· όρισε το όνομα, "
 "την τιμή και τη διαθεσιμότητα, έπειτα αποθήκευσέ το"
 
+#, python-format
+msgid ""
+"Descriptions starting with '%(prefix)s' are reserved to the payments booked "
+"from EasyVerein"
+msgstr ""
+"Οι περιγραφές που ξεκινούν με '%(prefix)s' προορίζονται αποκλειστικά για τις"
+" πληρωμές που καταχωρίζονται από το EasyVerein"
+
 msgid ""
 "If enabled, participants will be able to view for each character the "
 "preference statistics."

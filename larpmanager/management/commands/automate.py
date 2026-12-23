@@ -22,7 +22,7 @@ from __future__ import annotations
 import logging
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import boto3
 from botocore.exceptions import BotoCoreError, ClientError
@@ -91,6 +91,9 @@ from larpmanager.utils.services.mattermost import sync_missing_mattermost
 from larpmanager.utils.services.miscellanea import _newsletter_set_non_active
 from larpmanager.views.larpmanager import get_run_lm_payment
 
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
 logger = logging.getLogger(__name__)
 
 # AWS reviews accounts above 5% bounces or 0.1% complaints
@@ -128,15 +131,8 @@ class Command(BaseCommand):
             notify_admins("Automate", "", e)
 
     @staticmethod
-    def run_easyverein_steps() -> None:
-        """Run the daily EasyVerein synchronizations, isolated so that a failing one does not stop the others."""
-        steps = (
-            sync_easyverein_members,
-            sync_easyverein_payments,
-            sync_missing_invoices,
-            send_all_waiting_mails,
-            sync_missing_calendar_events,
-        )
+    def run_easyverein_steps(*steps: Callable[[], int]) -> None:
+        """Run daily EasyVerein synchronizations, isolated so that a failing one does not stop the others."""
         for step in steps:
             try:
                 step()
@@ -178,6 +174,9 @@ class Command(BaseCommand):
         # Update the registrations with incomplete payments
         self.reload_incomplete_registrations()
 
+        # EasyVerein: refresh the linked members and book the reconciled payments, before reminding who has to pay
+        self.run_easyverein_steps(sync_easyverein_members, sync_easyverein_payments)
+
         # Process feature-specific checks for each association
         # Only run checks if the association has the required features enabled
         for association in Association.objects.all():
@@ -191,9 +190,8 @@ class Command(BaseCommand):
         self.check_old_payments()
         self.check_gateway_payments()
 
-        # EasyVerein: refresh the linked members, book the reconciled payments, issue the invoices and send the
-        # mails that failed before, publish the missing sessions; each step runs even if another one fails
-        self.run_easyverein_steps()
+        # EasyVerein: issue the invoices and send the mails that failed before, publish the missing sessions
+        self.run_easyverein_steps(sync_missing_invoices, send_all_waiting_mails, sync_missing_calendar_events)
 
         # Send daily organizer summaries for events with digest mode enabled
         self.send_organizer_summaries()

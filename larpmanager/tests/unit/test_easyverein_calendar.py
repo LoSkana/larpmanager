@@ -252,3 +252,17 @@ class TestEasyvereinCalendar(BaseTestCase):
 
         self._save_configuration(easyverein_calendar_public="")
         assert self.mocks["patch"].call_args.args[2]["isPublic"] is False
+
+    def test_cleared_calendar_removes_the_events(self) -> None:
+        """Without a calendar anymore the published events are removed; a failed removal is tried again daily."""
+        sync_run_calendar(self.run.id)
+        self.mocks["delete"].side_effect = EasyvereinError("down", status=500)
+        self._save_configuration(easyverein_calendar_id="")
+        self.mocks["delete"].assert_called_once()
+        assert EasyvereinLink.objects.filter(kind=LINK_RUN).exists()
+
+        self.mocks["delete"].side_effect = None
+        assert sync_missing_calendar_events() == 1
+        assert not EasyvereinLink.objects.filter(kind=LINK_RUN).exists()
+        assert sync_missing_calendar_events() == 0
+        assert self.mocks["post"].call_count == 1

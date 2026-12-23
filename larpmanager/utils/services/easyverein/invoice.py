@@ -177,6 +177,9 @@ def _normalize_state(raw: Any, registration: Registration) -> dict:
     state.setdefault("invoices", [])
     state.setdefault("member_id", registration.member_id)
     state.setdefault("booked", 0.0)
+    for document in state["invoices"]:
+        # Documents tracked without the member they were issued to belong to the last synchronized one
+        document.setdefault("member_id", state["member_id"])
     return state
 
 
@@ -238,6 +241,19 @@ def store_invoice_state(registration: Registration, state: dict) -> None:
 def _active_documents(state: dict) -> list[dict]:
     """Return the documents of a tracked state that are not cancelled: invoices and corrections."""
     return [document for document in state["invoices"] if not document.get("cancelled")]
+
+
+def _member_documents(registration: Registration, documents: list[dict]) -> list[dict]:
+    """Return the documents issued to the current member of a registration.
+
+    Those issued to a previous one (e.g. who bought a gift) carry their name and address.
+    """
+    return [document for document in documents if document.get("member_id") == registration.member_id]
+
+
+def has_member_documents(registration: Registration) -> bool:
+    """Return whether there are EasyVerein documents to show to the current member of a registration."""
+    return bool(_member_documents(registration, _active_documents(get_invoice_state(registration))))
 
 
 def _current_invoice(state: dict) -> dict | None:
@@ -513,6 +529,25 @@ def _payment_information(registration: Registration) -> str:
     return PAYMENT_TRANSFER
 
 
+def _is_debit(registration: Registration, active: list[dict]) -> bool:
+    """Return whether the last invoice among the active documents, or the one to issue, is paid by direct debit."""
+    invoices = [document for document in active if document.get("kind") != KIND_EXPENSE]
+    payment = invoices[-1].get("payment") if invoices else None
+    return (payment or _payment_information(registration)) == PAYMENT_DEBIT
+
+
+def is_collected_by_debit(registration: Registration) -> bool:
+    """Return whether the organization collects the fee of a registration, so that the participant pays nothing."""
+    association_id = get_run_basic_cache(registration.run_id)["association_id"]
+    if not is_easyverein_invoicing(association_id):
+        return False
+    active = _active_documents(get_invoice_state(registration))
+    if not active and is_first_invoice_excluded(registration):
+        # Not invoiced in EasyVerein: paid as usual
+        return False
+    return _is_debit(registration, active)
+
+
 def _refund_text(refund: Decimal, total: Decimal) -> str:
     """Return the text of an expense invoice telling how much of its total is paid back."""
     if refund >= total:
@@ -578,7 +613,11 @@ def get_easyverein_contact_id(client: EasyvereinClient, member: Member) -> int:
     org = client.require_org()
     stored = _contact_config(member, org, "id")
     if stored:
-        return int(stored)
+        if _contact_exists(client, stored):
+            return int(stored)
+        # Deleted or merged in EasyVerein: look it up again, or create it
+        for suffix in ("id", "owned", "hash"):
+            save_single_config(member, contact_config_name(org, suffix), "")
 
     contact_id = None
     # Member ids belong to one EasyVerein organization: those of others are not readable with this token
@@ -602,6 +641,17 @@ def get_easyverein_contact_id(client: EasyvereinClient, member: Member) -> int:
 
     save_single_config(member, contact_config_name(org, "id"), str(contact_id))
     return int(contact_id)
+
+
+def _contact_exists(client: EasyvereinClient, contact_id: str) -> bool:
+    """Return whether a contact still exists in EasyVerein."""
+    try:
+        client.get(f"contact-details/{contact_id}", {"query": "{id}"})
+    except EasyvereinError as err:
+        if err.is_not_found:
+            return False
+        raise
+    return True
 
 
 def _contact_config(member: Member, org: str, suffix: str) -> str:
@@ -1100,6 +1150,7 @@ def _issue_document(
     document = {
         "number": number,
         "kind": kind,
+        "member_id": registration.member_id,
         "payment": _payment_information(registration),
         "total": float(_items_total(items)),
         "items": [{**item, "billingAccount": account_id} if account_id else dict(item) for item in items],
@@ -1438,6 +1489,13 @@ def _book_payments(registration: Registration, state: dict, booked: Decimal) -> 
     return True
 
 
+def is_easyverein_booking(payment: AccountingItemPayment) -> bool:
+    """Return whether a payment was booked from EasyVerein: by its description, on a registration tracked there."""
+    return (payment.info or "").startswith(BOOKING_INFO_PREFIX) and EasyvereinRegistration.all_objects.filter(
+        registration_id=payment.registration_id
+    ).exists()
+
+
 def has_easyverein_payments(registration: Registration) -> bool:
     """Return whether payments booked from EasyVerein exist on a registration."""
     return AccountingItemPayment.objects.filter(
@@ -1708,13 +1766,11 @@ def get_invoice_display(registration: Registration) -> dict | None:
             ],
             "total": _decimal(document["total"]),
         }
-        for document in active
+        for document in _member_documents(registration, active)
     ]
     number = active[-1]["number"]
     # Collected by the organization: instructions for a transfer would have it paid twice
-    invoices = [document for document in active if document.get("kind") != KIND_EXPENSE]
-    payment = invoices[-1].get("payment") if invoices else None
-    debit = (payment or _payment_information(registration)) == PAYMENT_DEBIT
+    debit = _is_debit(registration, active)
     payment_info = "" if debit else get_association_config(association_id, "easyverein_payment_info") or ""
     return {
         "pending": False,
@@ -1826,13 +1882,14 @@ def safe_document_filename(number: str) -> str:
 def get_invoice_pdf(registration: Registration, document_id: int | None = None) -> tuple[str, bytes] | None:
     """Return file name and content of the PDF of an EasyVerein document of a registration (by default the last).
 
+    Only the documents issued to the current member of the registration are served.
     EasyVerein serves the PDF only with an API token, so it is downloaded here and
     passed on to the participant. None if there is no such document or no PDF yet.
     """
     display = get_invoice_display(registration)
     if not display or display["pending"]:
         return None
-    active = _active_documents(get_invoice_state(registration))
+    active = _member_documents(registration, _active_documents(get_invoice_state(registration)))
     if document_id is not None:
         active = [document for document in active if str(document["id"]) == str(document_id)]
     if not active:

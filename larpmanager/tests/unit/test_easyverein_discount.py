@@ -22,6 +22,7 @@
 
 import json
 from decimal import Decimal
+from unittest.mock import patch
 
 from django.core.cache import cache
 
@@ -34,6 +35,7 @@ from larpmanager.models.member import Membership, MembershipStatus
 from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.utils.io.upload.registration import _reg_load
 from larpmanager.utils.registrations.discount import _check_discount
+from larpmanager.utils.registrations.save import save_registration
 from larpmanager.utils.services.easyverein.discount import apply_easyverein_discounts, upcoming_easyverein_discounts
 
 ORG = "2143"
@@ -210,3 +212,18 @@ class TestEasyvereinDiscount(BaseTestCase):
         apply_easyverein_discounts(self.registration, self.association.id)
         item = AccountingItemDiscount.objects.get(registration=self.registration, disc=self.member_discount)
         assert item.deducted == Decimal("4.00")
+
+    def test_organization_asked_before_locking_the_run(self) -> None:
+        """Saving a registration asks EasyVerein its organization before opening the transaction locking the run."""
+        module = "larpmanager.utils.registrations.save"
+        context = {"association_id": self.association.id}
+        with (
+            patch(
+                "larpmanager.utils.services.easyverein.discount.get_easyverein_orgs", side_effect=InterruptedError
+            ) as ask,
+            patch(f"{module}.transaction") as mock_transaction,
+            self.assertRaises(InterruptedError),
+        ):
+            save_registration(context, None, self.registration.run, self.registration.run.event, self.registration)
+        ask.assert_called_once_with(self.association.id)
+        mock_transaction.atomic.assert_not_called()

@@ -61,6 +61,8 @@ from larpmanager.utils.services.easyverein.invoice import (
     _expected_items,
     _issued_amounts,
     _items_total,
+    _member_documents,
+    _normalize_state,
     get_invoice_state,
     is_easyverein_invoicing,
     is_first_invoice_excluded,
@@ -136,15 +138,17 @@ def _documents_settled(registration: Registration, state: dict, association_id: 
     return not changed or (not _active_documents(state) and _items_total(items) <= 0)
 
 
-def _unmailed_documents(state: dict) -> list[tuple[dict, str, str, str]]:
+def _unmailed_documents(registration: Registration, state: dict) -> list[tuple[dict, str, str, str]]:
     """Return the invoices not yet sent to the participant, as (document, id key, number, mailed flag).
+
+    Those issued to a previous member of the registration are never sent to the current one.
 
     Cancellation invoices are not sent (the organization sends them from EasyVerein if wanted),
     and neither are invoices cancelled before they were sent.
     """
     return [
         (document, "id", document["number"], "mailed")
-        for document in state["invoices"]
+        for document in _member_documents(registration, state["invoices"])
         if document.get("mailed") is False and not document.get("deleted") and not document.get("cancelled")
     ]
 
@@ -167,7 +171,11 @@ def _queue_invoice_mail(registration: Registration) -> None:
         return
     with transaction.atomic():
         record = lock_invoice_record(registration)
-        if record.deleted or record.mails or not _unmailed_documents(record.state):
+        if (
+            record.deleted
+            or record.mails
+            or not _unmailed_documents(registration, _normalize_state(record.state, registration))
+        ):
             return
         record.mails = [REGISTRATION_MAIL_INVOICE]
         record.save(update_fields=["mails", "updated"])
@@ -234,7 +242,7 @@ def _send_round(registration: Registration, attempt: int, *, give_up: bool = Fal
         # The sync of the change sends them when done
         return _send_without_documents(registration, kinds) if give_up else False
 
-    documents = _unmailed_documents(state)
+    documents = _unmailed_documents(registration, state)
     attachments = _download_documents(registration, association_id, documents) if documents else []
     if attachments is None:
         if attempt < PDF_RETRY_ATTEMPTS:

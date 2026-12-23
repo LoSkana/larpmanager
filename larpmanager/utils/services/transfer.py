@@ -51,7 +51,7 @@ from larpmanager.models.registration import (
 from larpmanager.models.writing import get_event_class_parent
 from larpmanager.utils.registrations.characters import get_character_full_options, get_character_full_options_warning
 from larpmanager.utils.registrations.questions import get_transferred_answer_text
-from larpmanager.utils.services.easyverein.discount import apply_easyverein_discounts
+from larpmanager.utils.services.easyverein.discount import apply_easyverein_discounts, prepare_easyverein_discounts
 
 if TYPE_CHECKING:
     from larpmanager.models.event import Run
@@ -104,6 +104,9 @@ def transfer_registration_between_runs(
 
     source_run = registration.run
     member_id = registration.member_id
+
+    # No request to EasyVerein is made inside the transaction
+    prepare_easyverein_discounts(target_run.id, get_run_association_id(target_run.id))
 
     with transaction.atomic():
         # Find matching ticket in the new run
