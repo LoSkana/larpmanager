@@ -2500,8 +2500,14 @@ msgstr "Lättviktig"
 msgid "Lock events"
 msgstr "Lås evenemang"
 
+msgid "Maximum age"
+msgstr "Högsta ålder"
+
 msgid "Media files"
 msgstr "Mediefiler"
+
+msgid "Minimum age"
+msgstr "Lägsta ålder"
 
 msgid "Nationality"
 msgstr "Nationalitet"
@@ -3016,6 +3022,9 @@ msgstr "Val av ålder"
 
 msgid "Apply Upgrade"
 msgstr "Genomför uppgradering"
+
+msgid "As percentage"
+msgstr "I procent"
 
 msgid "Assign Badges"
 msgstr "Tilldela Badges"
@@ -5195,6 +5204,9 @@ msgstr "Delbetalningar"
 msgid "Payments in approval"
 msgstr "Betalningar under godkännande"
 
+msgid "Percentage discounts"
+msgstr "Procentrabatter"
+
 msgid "Personal preferences"
 msgstr "Personliga preferenser"
 
@@ -6962,6 +6974,9 @@ msgstr "Medlemsregistreringen har förfallit"
 msgid "Need any help with LarpManager?"
 msgstr "Behöver du hjälp med LarpManager?"
 
+msgid "Percentage discounts on options"
+msgstr "Procentrabatter på tillval"
+
 msgid "Please correct the error below."
 msgstr "Vänligen rätta till felet nedan."
 
@@ -7130,6 +7145,9 @@ msgstr "Summan av betalningar som erhållits genom"
 
 msgid "Thank you for your contribution!"
 msgstr "Tack för ditt bidrag!"
+
+msgid "The percentage cannot exceed 100"
+msgstr "Procentandelen får inte överstiga 100"
 
 msgid "Total of recorded money outflows"
 msgstr "Totalt belopp av registrerade penningutflöden"
@@ -9609,6 +9627,9 @@ msgstr ""
 
 msgid "Some features require 'Character', which is not active"
 msgstr "Vissa funktioner kräver \"Karaktär\", som inte är aktiv"
+
+msgid "The maximum age must not be lower than the minimum age"
+msgstr "Högsta åldern får inte vara lägre än lägsta åldern"
 
 msgid "The question is shown, and can be filled by the player"
 msgstr "Frågan visas och kan fyllas i av spelaren"
@@ -12476,6 +12497,20 @@ msgstr ""
 "kommaseparerade"
 
 msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Endast åldersrabatter: deltagarens högsta ålder den första dagen av "
+"evenemanget"
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Endast åldersrabatter: deltagarens lägsta ålder den första dagen av "
+"evenemanget"
+
+msgid ""
 "Cannot be changed after creation; delete this flag and create a new one "
 "instead."
 msgstr ""
@@ -12661,6 +12696,13 @@ msgid ""
 msgstr ""
 "Inga kostnadsmodifierare har definierats ännu. Använd knappen ovan för att "
 "skapa den första modifieraren."
+
+msgid ""
+"No up-to-date translation is available for this tutorial. It is shown in "
+"English."
+msgstr ""
+"Det finns ingen aktuell översättning av den här guiden. Den visas på "
+"engelska."
 
 msgid ""
 "Open this menu to search, ask a question, read the tutorials, or replay this"
@@ -16538,6 +16580,20 @@ msgstr ""
 "underrättas om att betalningen ska genomföras. Standardvärde 30."
 
 msgid ""
+"If checked, the percentage discounts apply to the ticket and to the paid "
+"options of the registration form; otherwise to the ticket only"
+msgstr ""
+"Om markerat gäller procentrabatterna för biljetten och för de betalda "
+"tillvalen i anmälningsformuläret; annars endast för biljetten"
+
+msgid ""
+"If checked, the value is a percentage (at most 100) of the ticket price, and"
+" of the paid options if so configured, instead of an amount"
+msgstr ""
+"Om markerat är värdet en procentsats (högst 100) av biljettpriset, och av de"
+" betalda tillvalen om det är inställt så, i stället för ett belopp"
+
+msgid ""
 "If enabled, receive a single daily summary email instead of immediate "
 "notifications for registrations, payments, and invoice approvals."
 msgstr ""
@@ -16700,6 +16756,13 @@ msgstr ""
 "inställningen kan du välja vilka som ska visas vid varje tillfälle."
 
 msgid ""
+"Age discounts are applied automatically by the age of the participant on the"
+" first day of the event; participants without birth date get none"
+msgstr ""
+"Åldersrabatter tillämpas automatiskt utifrån deltagarens ålder på "
+"evenemangets första dag; deltagare utan födelsedatum får ingen rabatt"
+
+msgid ""
 "Enables a button in the topbar to redirect authenticated users to an "
 "external application, using a configurable URL and optional JWT-based SSO"
 msgstr ""
@@ -16827,6 +16890,13 @@ msgid ""
 msgstr ""
 "Aktiverar ”reservkaraktärer”: enklare karaktärsblad som tilldelas deltagare "
 "som är beredda att ersätta huvudkaraktärer som faller bort i sista minuten."
+
+msgid ""
+"If checked, percentage discounts that apply to the options also reduce the "
+"prices of this question; uncheck it for what costs the same for everyone"
+msgstr ""
+"Om markerat sänker procentrabatter som gäller för tillvalen även priserna "
+"för den här frågan; avmarkera det för sådant som kostar lika mycket för alla"
 
 msgid ""
 "If enabled, show two separate tables on the characters page, one for "

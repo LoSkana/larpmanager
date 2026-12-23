@@ -39,6 +39,9 @@ from larpmanager.accounting.base import (
     get_registration_options_total,
     round_to_nearest_cent,
 )
+from larpmanager.accounting.discount import (
+    update_registration_discounts,
+)
 from larpmanager.accounting.token_credit import handle_tokes_credits
 from larpmanager.cache.basic import get_run_association_id, get_run_basic_cache, get_run_event_id
 from larpmanager.cache.config import get_event_config
@@ -97,7 +100,7 @@ def get_registration_iscr(registration: Registration) -> int:
     if not registration.redeem_code:
         discount_items = AccountingItemDiscount.objects.filter(registration_id=registration.id)
         for discount_item in discount_items.select_related("disc"):
-            total_registration_fee -= discount_item.disc.value
+            total_registration_fee -= discount_item.deducted
 
     # Ensure fee is never negative
     return max(0, total_registration_fee)
@@ -670,9 +673,13 @@ def cancel_reg(registration: Registration) -> None:
 
     Side effects:
         Sets cancellation date, deletes characters, traits, discounts,
-        bonus items, and resets event links
+        bonus items, and resets event links. The automatic discounts it had
+        go to the oldest registrations waiting for them
 
     """
+    applied_discounts = AccountingItemDiscount.objects.filter(registration_id=registration.id)
+    applied_discount_ids = list(applied_discounts.values_list("disc_id", flat=True))
+
     registration.cancellation_date = timezone.now()
     registration.save()
 
@@ -684,6 +691,10 @@ def cancel_reg(registration: Registration) -> None:
 
     # delete discounts
     AccountingItemDiscount.objects.filter(registration_id=registration.id).delete()
+    # Imported here: the recompute imports this module
+    from larpmanager.accounting.recompute import reassign_released_discounts  # noqa: PLC0415
+
+    reassign_released_discounts(applied_discount_ids)
 
     # delete bonus credits / tokens
     AccountingItemOther.objects.filter(ref_addit=registration.id).delete()
@@ -787,6 +798,9 @@ def update_registration_accounting(registration: Registration) -> None:
     run_cache = get_run_basic_cache(registration.run_id)
     event_features = get_event_features(run_cache["event_id"])
     association_id = run_cache["association_id"]
+
+    # Bring discounts up to date before computing the fee they reduce
+    update_registration_discounts(registration, run_cache["event_id"], association_id, event_features)
 
     # Calculate total inscription fee and payments
     registration.tot_iscr = get_registration_iscr(registration)

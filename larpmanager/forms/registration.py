@@ -1482,9 +1482,11 @@ class OrgaRegistrationQuestionForm(MinLengthQuestionFormMixin, BaseModelForm):
 
         self.init_min_length()
 
-        # The unit price is only asked for quantity questions of the standard registration form
+        # The unit price is only asked for quantity questions of the standard registration form, and so
+        # the reduction of the prices by percentage discounts
         if self._get_applicable() != RegistrationQuestionApplicable.REGISTRATION:
             self.delete_field("price")
+            self.delete_field("percentage_discounts")
         elif "price" in self.fields:
             self.fields["price"].required = False
 
@@ -1541,6 +1543,9 @@ class OrgaRegistrationQuestionForm(MinLengthQuestionFormMixin, BaseModelForm):
 
         if "gift" not in features:
             self.delete_field("giftable")
+
+        if "discount" not in features:
+            self.delete_field("percentage_discounts")
 
         self._init_status_help()
 

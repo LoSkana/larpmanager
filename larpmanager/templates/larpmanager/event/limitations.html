@@ -17,7 +17,7 @@
             {% for el in disc %}
                 <tr>
                     <th>{{ el.name }}</th>
-                    <th>{{ el.value |stringformat:"d" }}</th>
+                    <th>{{ el.display_value }}</th>
                     <th>{{ el.max_redeem }}</th>
                     <th>{{ el.remaining }}</th>
                 </tr>

@@ -281,7 +281,7 @@ def _add_discount(registration: Registration, discount: Discount) -> None:
         registration=registration,
         association_id=get_run_basic_cache(registration.run_id)["association_id"],
         disc=discount,
-        value=discount.value,
+        value=discount.initial_deduction,
     )
 
 

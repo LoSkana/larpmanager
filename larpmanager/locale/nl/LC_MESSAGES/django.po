@@ -2500,8 +2500,14 @@ msgstr "Lichtgewicht"
 msgid "Lock events"
 msgstr "Evenementen vergrendelen"
 
+msgid "Maximum age"
+msgstr "Maximale leeftijd"
+
 msgid "Media files"
 msgstr "Mediabestanden"
+
+msgid "Minimum age"
+msgstr "Minimumleeftijd"
 
 msgid "Nationality"
 msgstr "Nationaliteit"
@@ -3016,6 +3022,9 @@ msgstr "Leeftijdselectie"
 
 msgid "Apply Upgrade"
 msgstr "Upgrade toepassen"
+
+msgid "As percentage"
+msgstr "Als percentage"
 
 msgid "Assign Badges"
 msgstr "Badges toewijzen"
@@ -5195,6 +5204,9 @@ msgstr "Betalingstermijnen"
 msgid "Payments in approval"
 msgstr "Betalingen onder goedkeuring"
 
+msgid "Percentage discounts"
+msgstr "Procentuele kortingen"
+
 msgid "Personal preferences"
 msgstr "Persoonlijke voorkeuren"
 
@@ -6962,6 +6974,9 @@ msgstr "Lidmaatschapsinschrijving is achterstallig"
 msgid "Need any help with LarpManager?"
 msgstr "Hulp nodig met LarpManager?"
 
+msgid "Percentage discounts on options"
+msgstr "Procentuele kortingen op opties"
+
 msgid "Please correct the error below."
 msgstr "Corrigeer de fout hieronder."
 
@@ -7130,6 +7145,9 @@ msgstr "Som van betalingen ontvangen via"
 
 msgid "Thank you for your contribution!"
 msgstr "Bedankt voor je bijdrage!"
+
+msgid "The percentage cannot exceed 100"
+msgstr "Het percentage mag niet hoger zijn dan 100"
 
 msgid "Total of recorded money outflows"
 msgstr "Totaal van geregistreerde uitgaande geldstromen"
@@ -9631,6 +9649,9 @@ msgstr ""
 
 msgid "Some features require 'Character', which is not active"
 msgstr "Sommige functies vereisen 'Personage', dat niet actief is."
+
+msgid "The maximum age must not be lower than the minimum age"
+msgstr "De maximumleeftijd mag niet lager zijn dan de minimumleeftijd"
 
 msgid "The question is shown, and can be filled by the player"
 msgstr "De vraag wordt getoond en kan door de speler worden ingevuld"
@@ -12741,6 +12762,20 @@ msgstr ""
 " is, gescheiden door komma's"
 
 msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Alleen leeftijdskortingen: maximale leeftijd van de deelnemer op de eerste "
+"dag van het evenement"
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Alleen leeftijdskortingen: minimumleeftijd van de deelnemer op de eerste dag"
+" van het evenement"
+
+msgid ""
 "Cannot be changed after creation; delete this flag and create a new one "
 "instead."
 msgstr ""
@@ -12930,6 +12965,13 @@ msgid ""
 msgstr ""
 "Er zijn nog geen kostenmodificatoren gedefinieerd. Gebruik de knop hierboven"
 " om de eerste modificator aan te maken."
+
+msgid ""
+"No up-to-date translation is available for this tutorial. It is shown in "
+"English."
+msgstr ""
+"Er is geen actuele vertaling beschikbaar voor deze tutorial. Hij wordt in "
+"het Engels weergegeven."
 
 msgid ""
 "Open this menu to search, ask a question, read the tutorials, or replay this"
@@ -16837,6 +16879,21 @@ msgstr ""
 "deelnemer op de hoogte stelt om door te gaan met de betaling. Standaard 30."
 
 msgid ""
+"If checked, the percentage discounts apply to the ticket and to the paid "
+"options of the registration form; otherwise to the ticket only"
+msgstr ""
+"Indien aangevinkt, gelden de procentuele kortingen voor het ticket en voor "
+"de betaalde opties van het inschrijfformulier; anders alleen voor het ticket"
+
+msgid ""
+"If checked, the value is a percentage (at most 100) of the ticket price, and"
+" of the paid options if so configured, instead of an amount"
+msgstr ""
+"Indien aangevinkt, is de waarde een percentage (maximaal 100) van de "
+"ticketprijs, en van de betaalde opties als dat zo is ingesteld, in plaats "
+"van een bedrag"
+
+msgid ""
 "If enabled, receive a single daily summary email instead of immediate "
 "notifications for registrations, payments, and invoice approvals."
 msgstr ""
@@ -17005,6 +17062,14 @@ msgstr ""
 "configuratie kun je kiezen welke je op een bepaald moment wilt weergeven."
 
 msgid ""
+"Age discounts are applied automatically by the age of the participant on the"
+" first day of the event; participants without birth date get none"
+msgstr ""
+"Leeftijdskortingen worden automatisch toegepast op basis van de leeftijd van"
+" de deelnemer op de eerste dag van het evenement; deelnemers zonder "
+"geboortedatum krijgen geen korting"
+
+msgid ""
 "Enables a button in the topbar to redirect authenticated users to an "
 "external application, using a configurable URL and optional JWT-based SSO"
 msgstr ""
@@ -17141,6 +17206,14 @@ msgstr ""
 "Schakelt 'Reserve'-personages in: eenvoudigere personagefiches, toegewezen "
 "aan deelnemers die klaarstaan om hoofdpersonages die op het laatste moment "
 "afhaken te vervangen."
+
+msgid ""
+"If checked, percentage discounts that apply to the options also reduce the "
+"prices of this question; uncheck it for what costs the same for everyone"
+msgstr ""
+"Indien aangevinkt, verlagen procentuele kortingen die voor de opties gelden "
+"ook de prijzen van deze vraag; vink het uit voor wat voor iedereen hetzelfde"
+" kost"
 
 msgid ""
 "If enabled, show two separate tables on the characters page, one for "

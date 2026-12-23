@@ -41,6 +41,26 @@ The system currently supports:
 
 ---
 
+## Tutorial translations
+
+Tutorials use the English fixture as their source. Installations can optionally
+configure `TUTORIAL_TRANSLATION_DIRECTORIES` in Django settings, mapping language
+codes to directories, for example `{"de": BASE_DIR / "tutorials" / "de"}`.
+Regional variants fall back to their base language; unconfigured languages use
+English without a warning.
+
+Each directory contains one UTF-8 YAML file per tutorial slug, with `name`,
+`descr` (HTML), and `source_sha256`. Compute the fingerprint with
+`tutorial_source_hash(source_name, source_descr)` from
+`larpmanager.utils.larpmanager.tutorial_translation`. A missing or outdated
+translation falls back to English with a notice. Navigation titles are translated
+without loading all English tutorial bodies, so their freshness is checked when
+the tutorial is opened. Section anchors continue to use English headings.
+Translation files are cached in each process; restart it after changing them.
+Keep translated heading order and links consistent with the English source.
+
+---
+
 ## Writing Translatable Code
 
 ### Golden Rules

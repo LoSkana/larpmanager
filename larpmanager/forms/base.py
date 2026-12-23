@@ -737,6 +737,13 @@ class BaseRegistrationForm(BaseModelFormRun):
         """Initialize questions for the given event."""
         self.questions = get_cached_registration_questions(event_id)
 
+    @property
+    def no_percentage_discount_fields(self) -> list[str]:
+        """Return the field keys of the questions whose prices the percentage discounts may not reduce."""
+        return [
+            get_question_key(question) for question in self.questions if not question.get("percentage_discounts", True)
+        ]
+
     def get_options_query(self, event: Event) -> QuerySet:
         """Return ordered options for questions in the given event."""
         return self.option_class.objects.filter(question__event=event).order_by("order")

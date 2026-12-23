@@ -36,6 +36,11 @@ from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
 
 from larpmanager.accounting.base import has_installment_extras, is_registration_provisional
+from larpmanager.accounting.discount import (
+    AUTOMATIC_DISCOUNT_TYPES,
+    NO_AGE_DISCOUNT_TIERS,
+    matching_age_discount,
+)
 from larpmanager.accounting.member import info_accounting
 from larpmanager.accounting.registration import cancel_reg
 from larpmanager.cache.association_text import get_association_text
@@ -57,6 +62,7 @@ from larpmanager.models.access import get_event_organizers
 from larpmanager.models.accounting import (
     AccountingItemDiscount,
     Discount,
+    DiscountType,
 )
 from larpmanager.models.association import AssociationTextType
 from larpmanager.models.event import (
@@ -874,7 +880,13 @@ def discount(request: HttpRequest, event_slug: str) -> JsonResponse:
     # Extract and validate discount code from request
     cod = request.POST.get("cod")
     try:
-        disc = Discount.objects.filter(runs__in=[context["run"]], cod=cod).distinct().get()
+        # Age discounts are applied automatically, never by code
+        disc = (
+            Discount.objects.filter(runs__in=[context["run"]], cod=cod)
+            .exclude(typ__in=AUTOMATIC_DISCOUNT_TYPES)
+            .distinct()
+            .get()
+        )
     except ObjectDoesNotExist:
         # Strip CR/LF from the user-supplied code before logging
         safe_cod = str(cod).replace("\r", "").replace("\n", "") if cod else cod
@@ -930,22 +942,47 @@ def discount_list(request: HttpRequest, event_slug: str) -> JsonResponse:
     member = context["member"]
     run = context["run"]
 
-    # Discounts confirmed on the member active registrations for this run
-    lst = [
-        {"name": item.disc.name, "value": item.value, "expires": ""}
-        for item in AccountingItemDiscount.objects.filter(
-            registration__run=run,
-            registration__member=member,
-            registration__cancellation_date__isnull=True,
-            registration__deleted__isnull=True,
-        ).select_related("disc")
+    percentage_options = bool(get_event_config(context["event"].id, "discount_percentage_options", context=context))
+
+    no_age_discount_tickets = [
+        str(ticket["uuid"])
+        for ticket in get_registration_tickets(context["event"].id)
+        if ticket["tier"] in NO_AGE_DISCOUNT_TIERS
     ]
+
+    def entry(disc: Discount, expires: str = "") -> dict:
+        """Return the discount entry; the summary computes percentages on the chosen ticket (and options)."""
+        excluded_tickets = no_age_discount_tickets if disc.typ == DiscountType.AGE else []
+        common = {"name": disc.name, "expires": expires, "excluded_tickets": excluded_tickets}
+        if not disc.percentage:
+            return {**common, "value": disc.value}
+        return {
+            **common,
+            "value": 0,
+            "kind": "percentage",
+            "percent": disc.value,
+            "options": percentage_options,
+        }
+
+    # Discounts confirmed on the member active registrations for this run
+    confirmed = AccountingItemDiscount.objects.filter(
+        registration__run=run,
+        registration__member=member,
+        registration__cancellation_date__isnull=True,
+        registration__deleted__isnull=True,
+    ).select_related("disc")
+    lst = [{**entry(item.disc), "value": item.deducted} for item in confirmed]
+
+    # Age discount, applied when the registration is saved
+    age_discount = matching_age_discount(member, run)
+    if age_discount and not any(item.disc.typ == DiscountType.AGE for item in confirmed):
+        lst.append(entry(age_discount))
 
     # Discounts reserved by the member, pending registration save
     reservations = get_member_reservations(run.id, list(run.discounts.values_list("id", flat=True)), member.id)
     for disc in Discount.objects.filter(id__in=reservations):
         expires = timezone.localtime(datetime.fromtimestamp(reservations[disc.id], tz=UTC))
-        lst.append({"name": disc.name, "value": disc.value, "expires": expires.strftime("%H:%M")})
+        lst.append(entry(disc, expires.strftime("%H:%M")))
 
     return JsonResponse({"lst": lst})
 

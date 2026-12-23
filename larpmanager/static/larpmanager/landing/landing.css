@@ -1750,6 +1750,7 @@ body.landing #get-started-real h2 {
 }
 
 body.landing .get-started-demo p {
+  margin: 0;
   text-align: center;
 }
 
@@ -1863,7 +1864,6 @@ body.landing .demo-confirm-step.hide {
 }
 
 body.landing .demo-confirm-step i {
-  font-size: 3rem;
   color: var(--teal-bright);
 }
 

@@ -2500,8 +2500,14 @@ msgstr "Leve"
 msgid "Lock events"
 msgstr "Bloquear eventos"
 
+msgid "Maximum age"
+msgstr "Idade máxima"
+
 msgid "Media files"
 msgstr "Ficheiros multimédia"
+
+msgid "Minimum age"
+msgstr "Idade mínima"
 
 msgid "Nationality"
 msgstr "Nacionalidade"
@@ -3016,6 +3022,9 @@ msgstr "Seleção por idade"
 
 msgid "Apply Upgrade"
 msgstr "Aplicar atualização"
+
+msgid "As percentage"
+msgstr "Em percentagem"
 
 msgid "Assign Badges"
 msgstr "Atribuir Badges"
@@ -5195,6 +5204,9 @@ msgstr "Prestações de pagamento"
 msgid "Payments in approval"
 msgstr "Pagamentos em aprovação"
 
+msgid "Percentage discounts"
+msgstr "Descontos percentuais"
+
 msgid "Personal preferences"
 msgstr "Preferências pessoais"
 
@@ -6962,6 +6974,9 @@ msgstr "Registo de membro em atraso"
 msgid "Need any help with LarpManager?"
 msgstr "Precisa de ajuda com o LarpManager?"
 
+msgid "Percentage discounts on options"
+msgstr "Descontos percentuais nas opções"
+
 msgid "Please correct the error below."
 msgstr "Corrige o erro abaixo."
 
@@ -7130,6 +7145,9 @@ msgstr "Soma dos pagamentos recebidos através de"
 
 msgid "Thank you for your contribution!"
 msgstr "Obrigado pela tua contribuição!"
+
+msgid "The percentage cannot exceed 100"
+msgstr "A percentagem não pode ultrapassar os 100"
 
 msgid "Total of recorded money outflows"
 msgstr "Total de saídas de dinheiro registadas"
@@ -9615,6 +9633,9 @@ msgstr ""
 
 msgid "Some features require 'Character', which is not active"
 msgstr "Algumas funcionalidades requerem «Personagem», que não está ativa"
+
+msgid "The maximum age must not be lower than the minimum age"
+msgstr "A idade máxima não pode ser inferior à idade mínima"
 
 msgid "The question is shown, and can be filled by the player"
 msgstr "A pergunta é mostrada e pode ser preenchida pelo jogador"
@@ -12604,6 +12625,20 @@ msgstr ""
 "separados por vírgulas"
 
 msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Apenas descontos por idade: idade máxima do participante no primeiro dia do "
+"evento"
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Apenas descontos por idade: idade mínima do participante no primeiro dia do "
+"evento"
+
+msgid ""
 "Cannot be changed after creation; delete this flag and create a new one "
 "instead."
 msgstr ""
@@ -12792,6 +12827,13 @@ msgid ""
 msgstr ""
 "Ainda não foram definidos modificadores de custo. Usa o botão acima para "
 "criar o primeiro modificador."
+
+msgid ""
+"No up-to-date translation is available for this tutorial. It is shown in "
+"English."
+msgstr ""
+"Não há nenhuma tradução atualizada disponível para este tutorial. É "
+"apresentado em inglês."
 
 msgid ""
 "Open this menu to search, ask a question, read the tutorials, or replay this"
@@ -16670,6 +16712,20 @@ msgstr ""
 "participante é notificado para efetuar o pagamento. Predefinição: 30."
 
 msgid ""
+"If checked, the percentage discounts apply to the ticket and to the paid "
+"options of the registration form; otherwise to the ticket only"
+msgstr ""
+"Se marcado, os descontos percentuais aplicam-se ao bilhete e às opções pagas"
+" do formulário de inscrição; caso contrário, apenas ao bilhete"
+
+msgid ""
+"If checked, the value is a percentage (at most 100) of the ticket price, and"
+" of the paid options if so configured, instead of an amount"
+msgstr ""
+"Se marcado, o valor é uma percentagem (no máximo 100) do preço do bilhete, e"
+" das opções pagas se assim estiver configurado, em vez de um montante"
+
+msgid ""
 "If enabled, receive a single daily summary email instead of immediate "
 "notifications for registrations, payments, and invoice approvals."
 msgstr ""
@@ -16837,6 +16893,14 @@ msgstr ""
 "momento."
 
 msgid ""
+"Age discounts are applied automatically by the age of the participant on the"
+" first day of the event; participants without birth date get none"
+msgstr ""
+"Os descontos por idade são aplicados automaticamente com base na idade do "
+"participante no primeiro dia do evento; participantes sem data de nascimento"
+" não recebem nenhum"
+
+msgid ""
 "Enables a button in the topbar to redirect authenticated users to an "
 "external application, using a configurable URL and optional JWT-based SSO"
 msgstr ""
@@ -16967,6 +17031,13 @@ msgstr ""
 "Ativa personagens 'Reserve': fichas de personagem mais simples, atribuídas a"
 " participantes prontos para substituir personagens principais cujos "
 "jogadores desistam à última hora."
+
+msgid ""
+"If checked, percentage discounts that apply to the options also reduce the "
+"prices of this question; uncheck it for what costs the same for everyone"
+msgstr ""
+"Se marcado, os descontos percentuais que se aplicam às opções também reduzem"
+" os preços desta pergunta; desmarca para o que custa o mesmo para todos"
 
 msgid ""
 "If enabled, show two separate tables on the characters page, one for "

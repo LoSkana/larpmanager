@@ -2500,8 +2500,14 @@ msgstr "Kevyt"
 msgid "Lock events"
 msgstr "Lukitse tapahtumat"
 
+msgid "Maximum age"
+msgstr "Enimmäisikä"
+
 msgid "Media files"
 msgstr "Mediatiedostot"
+
+msgid "Minimum age"
+msgstr "Alaikäraja"
 
 msgid "Nationality"
 msgstr "Kansalaisuus"
@@ -3016,6 +3022,9 @@ msgstr "Iän valinta"
 
 msgid "Apply Upgrade"
 msgstr "Käytä päivitystä"
+
+msgid "As percentage"
+msgstr "Prosentteina"
 
 msgid "Assign Badges"
 msgstr "Myönnä Badges"
@@ -5195,6 +5204,9 @@ msgstr "Maksuerät"
 msgid "Payments in approval"
 msgstr "Hyväksyttävät maksut"
 
+msgid "Percentage discounts"
+msgstr "Prosenttialennukset"
+
 msgid "Personal preferences"
 msgstr "Henkilökohtaiset mieltymykset"
 
@@ -6962,6 +6974,9 @@ msgstr "Jäsenrekisteröinti on myöhässä"
 msgid "Need any help with LarpManager?"
 msgstr "Tarvitsetko apua LarpManagerin kanssa?"
 
+msgid "Percentage discounts on options"
+msgstr "Prosenttialennukset lisävalinnoista"
+
 msgid "Please correct the error below."
 msgstr "Korjaa alla oleva virhe."
 
@@ -7130,6 +7145,9 @@ msgstr "Seuraavien kautta saatujen maksujen summa"
 
 msgid "Thank you for your contribution!"
 msgstr "Kiitos panoksestasi!"
+
+msgid "The percentage cannot exceed 100"
+msgstr "Prosenttiosuus ei saa ylittää 100:aa"
 
 msgid "Total of recorded money outflows"
 msgstr "Kirjattujen rahamenojen kokonaismäärä"
@@ -9617,6 +9635,9 @@ msgstr ""
 
 msgid "Some features require 'Character', which is not active"
 msgstr "Jotkin ominaisuudet vaativat 'Hahmoa', joka ei ole aktiivinen"
+
+msgid "The maximum age must not be lower than the minimum age"
+msgstr "Enimmäisikä ei saa olla alle vähimmäisikää"
 
 msgid "The question is shown, and can be filled by the player"
 msgstr "Kysymys näytetään, ja pelaaja voi täyttää sen"
@@ -12506,6 +12527,19 @@ msgstr ""
 "näkyvissä, pilkulla erotettuina"
 
 msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Vain ikäalennukset: osallistujan enimmäisikä tapahtuman ensimmäisenä päivänä"
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr ""
+"Vain ikäalennukset: osallistujan vähimmäisikä tapahtuman ensimmäisenä "
+"päivänä"
+
+msgid ""
 "Cannot be changed after creation; delete this flag and create a new one "
 "instead."
 msgstr ""
@@ -12691,6 +12725,13 @@ msgid ""
 msgstr ""
 "Kustannusmuokkaimia ei ole vielä määritelty. Luo ensimmäinen muokkaaja yllä "
 "olevan painikkeen avulla."
+
+msgid ""
+"No up-to-date translation is available for this tutorial. It is shown in "
+"English."
+msgstr ""
+"Tästä oppaasta ei ole saatavilla ajantasaista käännöstä. Se näytetään "
+"englanniksi."
 
 msgid ""
 "Open this menu to search, ask a question, read the tutorials, or replay this"
@@ -16545,6 +16586,20 @@ msgstr ""
 "ilmoittaa osallistujalle, että maksu on suoritettava. Oletusarvo 30."
 
 msgid ""
+"If checked, the percentage discounts apply to the ticket and to the paid "
+"options of the registration form; otherwise to the ticket only"
+msgstr ""
+"Jos valittuna, prosenttialennukset koskevat lippua ja "
+"ilmoittautumislomakkeen maksullisia lisävalintoja; muuten vain lippua"
+
+msgid ""
+"If checked, the value is a percentage (at most 100) of the ticket price, and"
+" of the paid options if so configured, instead of an amount"
+msgstr ""
+"Jos valittuna, arvo on summan sijaan prosenttiosuus (enintään 100) lipun "
+"hinnasta sekä maksullisista lisävalinnoista, jos niin on määritetty"
+
+msgid ""
 "If enabled, receive a single daily summary email instead of immediate "
 "notifications for registrations, payments, and invoice approvals."
 msgstr ""
@@ -16713,6 +16768,14 @@ msgstr ""
 "asetuksella voit valita, mitkä niistä näytetään kulloinkin."
 
 msgid ""
+"Age discounts are applied automatically by the age of the participant on the"
+" first day of the event; participants without birth date get none"
+msgstr ""
+"Ikäalennukset lisätään automaattisesti sen mukaan, minkä ikäinen osallistuja"
+" on tapahtuman ensimmäisenä päivänä; osallistujat, joilla ei ole "
+"syntymäaikaa, eivät saa alennusta"
+
+msgid ""
 "Enables a button in the topbar to redirect authenticated users to an "
 "external application, using a configurable URL and optional JWT-based SSO"
 msgstr ""
@@ -16843,6 +16906,13 @@ msgstr ""
 "Mahdollistaa \"varahahmojen\" käytön: yksinkertaisemmat hahmolomakkeet, "
 "jotka on osoitettu osallistujille, jotka ovat valmiita korvaamaan viime "
 "hetkellä pois jäävät päähahmot."
+
+msgid ""
+"If checked, percentage discounts that apply to the options also reduce the "
+"prices of this question; uncheck it for what costs the same for everyone"
+msgstr ""
+"Jos valittuna, lisävalintoja koskevat prosenttialennukset alentavat myös "
+"tämän kysymyksen hintoja; poista valinta, jos hinta on kaikille sama"
 
 msgid ""
 "If enabled, show two separate tables on the characters page, one for "

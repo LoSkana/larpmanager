@@ -683,6 +683,15 @@ class RegistrationQuestion(UuidMixin, OrderMixin, BaseModel):
         ),
     )
 
+    percentage_discounts = models.BooleanField(
+        default=True,
+        verbose_name=_("Percentage discounts"),
+        help_text=_(
+            "If checked, percentage discounts that apply to the options also reduce "
+            "the prices of this question; uncheck it for what costs the same for everyone"
+        ),
+    )
+
     factions = models.ManyToManyField(
         Faction,
         related_name="registration_questions",
