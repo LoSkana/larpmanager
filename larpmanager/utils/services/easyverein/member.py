@@ -40,14 +40,14 @@ from django.utils import timezone
 
 from larpmanager.cache.config import get_association_config, get_member_config, save_single_config
 from larpmanager.models.member import Member, MemberConfig
-from larpmanager.utils.services.easyverein import (
+from larpmanager.utils.services.easyverein.client import (
     EasyvereinClient,
     EasyvereinError,
     get_easyverein_orgs,
     get_org_client,
     is_easyverein_active,
 )
-from larpmanager.utils.services.easyverein_login import get_claim_org
+from larpmanager.utils.services.easyverein.login import get_claim_org
 
 logger = logging.getLogger(__name__)
 
@@ -604,7 +604,7 @@ def sync_member_from_login(member: Member, extra_data: dict, association_id: int
     download_easyverein_picture(member, profile.get("picture", ""), client)
 
     # Invoices that could not be issued before (e.g. EasyVerein unreachable) are retried at login
-    from larpmanager.utils.services.easyverein_invoice import sync_member_missing_invoices  # noqa: PLC0415  # circular
+    from larpmanager.utils.services.easyverein.invoice import sync_member_missing_invoices  # noqa: PLC0415  # circular
 
     sync_member_missing_invoices(member.id)
 

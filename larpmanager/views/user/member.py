@@ -126,7 +126,7 @@ from larpmanager.utils.io.media import organization_path
 from larpmanager.utils.io.pdf import get_membership_request
 from larpmanager.utils.io.upload import normalize_profile_image, rotate_stored_image
 from larpmanager.utils.larpmanager.versions import LATEST_AVAILABLE_VERSION, VERSIONS
-from larpmanager.utils.services.easyverein_invoice import queue_profile_invoices
+from larpmanager.utils.services.easyverein.invoice import queue_profile_invoices
 from larpmanager.utils.users.fiscal_code import calculate_fiscal_code
 from larpmanager.utils.users.member import get_leaderboard, get_member_uuid
 from larpmanager.views.user.event import build_registration_list, get_member_registrations

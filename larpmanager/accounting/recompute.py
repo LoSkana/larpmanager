@@ -172,7 +172,7 @@ def _refresh_dependents(registration: Registration) -> None:
 
     # Issue, update or cancel the EasyVerein invoice
     # Imported here: the EasyVerein services import the template tags, which import these modules
-    from larpmanager.utils.services.easyverein_invoice import queue_registration_invoice  # noqa: PLC0415
+    from larpmanager.utils.services.easyverein.invoice import queue_registration_invoice  # noqa: PLC0415
 
     queue_registration_invoice(registration)
 

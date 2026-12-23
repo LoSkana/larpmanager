@@ -114,7 +114,7 @@ from larpmanager.utils.core.common import (
 from larpmanager.utils.core.exceptions import RedirectError, check_association_feature
 from larpmanager.utils.larpmanager.tasks import notify_admins
 from larpmanager.utils.registrations.status import _status_payment, registration_status
-from larpmanager.utils.services.easyverein_invoice import (
+from larpmanager.utils.services.easyverein.invoice import (
     get_current_invoice,
     get_invoice_display,
     get_invoice_pdf,

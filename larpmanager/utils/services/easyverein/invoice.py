@@ -70,8 +70,8 @@ from larpmanager.models.miscellanea import EasyvereinRegistration
 from larpmanager.models.registration import Registration
 from larpmanager.templatetags.show_tags import _sanitize_html
 from larpmanager.utils.larpmanager.tasks import background_auto
-from larpmanager.utils.services.easyverein import EasyvereinClient, EasyvereinError, is_easyverein_active
-from larpmanager.utils.services.easyverein_member import (
+from larpmanager.utils.services.easyverein.client import EasyvereinClient, EasyvereinError, is_easyverein_active
+from larpmanager.utils.services.easyverein.member import (
     contact_config_name,
     country_name,
     is_easyverein_association_member,
@@ -690,7 +690,7 @@ def sync_registration_invoice(registration_id: int) -> None:
     """Bring the EasyVerein documents of a registration in line with its fee, then send the mails waiting for them."""
     _sync_registration_invoice(registration_id)
     # Imported here: the mails of the registrations import these services
-    from larpmanager.utils.services.easyverein_mail import send_waiting_registration_mails  # noqa: PLC0415
+    from larpmanager.utils.services.easyverein.mail import send_waiting_registration_mails  # noqa: PLC0415
 
     send_waiting_registration_mails(registration_id)
 

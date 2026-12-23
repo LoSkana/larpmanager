@@ -30,8 +30,8 @@ from larpmanager.cache.feature import reset_association_features
 from larpmanager.models.base import Feature
 from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.utils.auth.adapter import MySocialAccountAdapter
-from larpmanager.utils.services.easyverein import encrypt_easyverein_token
-from larpmanager.utils.services.easyverein_login import EASYVEREIN_OIDC_SESSION_KEY
+from larpmanager.utils.services.easyverein.client import encrypt_easyverein_token
+from larpmanager.utils.services.easyverein.login import EASYVEREIN_OIDC_SESSION_KEY
 
 
 class TestEasyvereinLoginButton(BaseTestCase):

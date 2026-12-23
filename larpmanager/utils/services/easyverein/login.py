@@ -37,7 +37,7 @@ from django.conf import settings as conf_settings
 from larpmanager.cache.config import get_association_config
 from larpmanager.cache.feature import get_association_features
 from larpmanager.models.association import Association
-from larpmanager.utils.services.easyverein import (
+from larpmanager.utils.services.easyverein.client import (
     EASYVEREIN_OIDC_CLIENT_CONFIG,
     EASYVEREIN_OIDC_SECRET_CONFIG,
     decrypt_association_secret,

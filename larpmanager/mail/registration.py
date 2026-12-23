@@ -89,7 +89,7 @@ REGISTRATION_MAIL_CANCEL = "cancel"
 def _defer_to_invoice(instance: Registration, kind: str) -> bool:
     """Return whether the mail to the participant waits for the EasyVerein invoice, to be sent with it."""
     # Imported here: the EasyVerein services import the mail utilities
-    from larpmanager.utils.services.easyverein_mail import defer_registration_mail  # noqa: PLC0415
+    from larpmanager.utils.services.easyverein.mail import defer_registration_mail  # noqa: PLC0415
 
     return defer_registration_mail(instance, kind)
 

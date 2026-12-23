@@ -52,7 +52,7 @@ from larpmanager.utils.io.media import skin_css_storage
 from larpmanager.utils.io.pdf import get_trait_character
 from larpmanager.utils.larpmanager.versions import VERSIONS
 from larpmanager.utils.services.association import get_hint_for_slug
-from larpmanager.utils.services.easyverein_login import EASYVEREIN_PROVIDER, is_easyverein_login_enabled
+from larpmanager.utils.services.easyverein.login import EASYVEREIN_PROVIDER, is_easyverein_login_enabled
 from larpmanager.utils.services.experience import add_calls_tooltips
 
 _VERSION_BODY_CLASS_START = min(v["number"] for v in VERSIONS)

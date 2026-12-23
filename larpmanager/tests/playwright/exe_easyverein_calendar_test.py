@@ -33,7 +33,7 @@ import pytest
 
 from larpmanager.models.event import DevelopStatus, Run
 from larpmanager.tests.utils import go_to, login_orga, submit_confirm
-from larpmanager.utils.services.easyverein import EasyvereinClient
+from larpmanager.utils.services.easyverein.client import EasyvereinClient
 
 pytestmark = pytest.mark.e2e
 

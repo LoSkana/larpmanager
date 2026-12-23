@@ -60,7 +60,7 @@ from larpmanager.models.base import PaymentMethod
 from larpmanager.models.event import Run
 from larpmanager.models.utils import save_payment_details
 from larpmanager.utils.core.validators import FileTypeValidator
-from larpmanager.utils.services.easyverein_discount import EASYVEREIN_DISCOUNT_TYPES
+from larpmanager.utils.services.easyverein.discount import EASYVEREIN_DISCOUNT_TYPES
 
 
 class ExpenseReapprovalMixin:

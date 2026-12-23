@@ -45,8 +45,8 @@ from larpmanager.cache.basic import get_run_basic_cache
 from larpmanager.models.miscellanea import EasyvereinRegistration
 from larpmanager.models.registration import Registration
 from larpmanager.utils.larpmanager.tasks import background_auto
-from larpmanager.utils.services.easyverein import EasyvereinClient, EasyvereinError
-from larpmanager.utils.services.easyverein_invoice import (
+from larpmanager.utils.services.easyverein.client import EasyvereinClient, EasyvereinError
+from larpmanager.utils.services.easyverein.invoice import (
     _active_documents,
     _amounts_by_key,
     _differences,

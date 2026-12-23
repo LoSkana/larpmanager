@@ -27,7 +27,7 @@ from larpmanager.accounting.discount import AUTOMATIC_DISCOUNT_TYPES
 from larpmanager.cache.discount import get_discount_reservations, get_member_reservations
 from larpmanager.models.accounting import AccountingItemDiscount, Discount, DiscountType
 from larpmanager.models.registration import Registration
-from larpmanager.utils.services.easyverein_discount import EASYVEREIN_DISCOUNT_TYPES
+from larpmanager.utils.services.easyverein.discount import EASYVEREIN_DISCOUNT_TYPES
 
 if TYPE_CHECKING:
     from larpmanager.models.event import Event, Run

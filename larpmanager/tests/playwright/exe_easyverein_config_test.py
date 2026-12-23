@@ -32,7 +32,7 @@ from playwright.sync_api import expect
 from larpmanager.cache.config import get_association_config
 from larpmanager.models.association import Association
 from larpmanager.tests.utils import go_to, login_orga, submit_confirm
-from larpmanager.utils.services.easyverein import EASYVEREIN_TOKEN_CONFIG, get_association_token
+from larpmanager.utils.services.easyverein.client import EASYVEREIN_TOKEN_CONFIG, get_association_token
 
 pytestmark = pytest.mark.e2e
 

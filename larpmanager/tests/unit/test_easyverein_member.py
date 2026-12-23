@@ -35,8 +35,8 @@ from larpmanager.models.base import Feature
 from larpmanager.models.member import Member
 from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.utils.auth.adapter import MySocialAccountAdapter
-from larpmanager.utils.services.easyverein import EasyvereinError, save_easyverein_token
-from larpmanager.utils.services.easyverein_member import (
+from larpmanager.utils.services.easyverein.client import EasyvereinError, save_easyverein_token
+from larpmanager.utils.services.easyverein.member import (
     build_residence_address,
     get_easyverein_claims,
     get_easyverein_groups,
@@ -47,7 +47,6 @@ from larpmanager.utils.services.easyverein_member import (
     sync_easyverein_members,
     sync_member_from_login,
 )
-
 
 ORG = "2143"
 
@@ -116,7 +115,7 @@ class TestEasyvereinMember(BaseTestCase):
         self.member = self.get_member()
         # The login loads the member from the API: unreachable unless a test says otherwise
         patcher = patch(
-            "larpmanager.utils.services.easyverein_member.EasyvereinClient.get",
+            "larpmanager.utils.services.easyverein.member.EasyvereinClient.get",
             side_effect=EasyvereinError("offline"),
         )
         self.api_get = patcher.start()
@@ -356,7 +355,7 @@ class TestEasyvereinMember(BaseTestCase):
         Member.objects.filter(pk=self.member.pk).update(profile="")
         with (
             patch(
-                "larpmanager.utils.services.easyverein_member.EasyvereinClient.get_all", return_value=[api_member]
+                "larpmanager.utils.services.easyverein.member.EasyvereinClient.get_all", return_value=[api_member]
             ) as mock_get_all,
             patch("requests.sessions.Session.get") as mock_picture,
         ):
@@ -384,7 +383,7 @@ class TestEasyvereinMember(BaseTestCase):
         save_single_config(foreign, "easyverein_org", "999")
 
         with patch(
-            "larpmanager.utils.services.easyverein_member.EasyvereinClient.get_all", return_value=[]
+            "larpmanager.utils.services.easyverein.member.EasyvereinClient.get_all", return_value=[]
         ) as mock_get_all:
             assert sync_easyverein_members() == 0
 

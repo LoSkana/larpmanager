@@ -26,7 +26,7 @@ from typing import TYPE_CHECKING
 
 from larpmanager.cache.feature import get_association_features
 from larpmanager.models.accounting import AccountingItemDiscount, Discount, DiscountType
-from larpmanager.utils.services.easyverein_member import (
+from larpmanager.utils.services.easyverein.member import (
     is_easyverein_association_member,
     is_easyverein_department_member,
 )
@@ -102,7 +102,7 @@ def apply_easyverein_discounts(registration: Registration, association_id: int) 
                 AccountingItemDiscount.objects.create(
                     registration=registration,
                     disc=discount,
-                    value=discount.value,
+                    value=discount.initial_deduction,
                     association_id=association_id,
                 )
         elif discount.id in applied:

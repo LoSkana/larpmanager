@@ -29,7 +29,7 @@ from larpmanager.cache.config import get_association_config, reset_association_c
 from larpmanager.cache.feature import reset_association_features
 from larpmanager.models.base import Feature
 from larpmanager.tests.unit.base import BaseTestCase
-from larpmanager.utils.services.easyverein import (
+from larpmanager.utils.services.easyverein.client import (
     EASYVEREIN_TOKEN_CONFIG,
     EasyvereinClient,
     EasyvereinError,
@@ -100,7 +100,7 @@ class TestEasyvereinClient(BaseTestCase):
         responses = [_response(429, body={}, headers={"Retry-After": "2"}), _response(body={"id": 1})]
         with (
             patch.object(client.session, "request", side_effect=responses),
-            patch("larpmanager.utils.services.easyverein.time.sleep") as mock_sleep,
+            patch("larpmanager.utils.services.easyverein.client.time.sleep") as mock_sleep,
         ):
             self.assertEqual(client.get("member/1"), {"id": 1})
         mock_sleep.assert_called_once_with(2)
@@ -147,7 +147,7 @@ class TestEasyvereinClient(BaseTestCase):
             patch.object(
                 client.session, "request", return_value=_response(429, body={}, headers={"Retry-After": "60"})
             ) as mock_request,
-            patch("larpmanager.utils.services.easyverein.time.sleep") as mock_sleep,
+            patch("larpmanager.utils.services.easyverein.client.time.sleep") as mock_sleep,
             self.assertRaises(EasyvereinError),
         ):
             client.get("member/1")
@@ -157,7 +157,7 @@ class TestEasyvereinClient(BaseTestCase):
     def test_organizations_asked_once(self) -> None:
         """The EasyVerein organizations of the token are asked once and stored; a client of the org is found."""
         with patch(
-            "larpmanager.utils.services.easyverein.EasyvereinClient.get",
+            "larpmanager.utils.services.easyverein.client.EasyvereinClient.get",
             return_value={"results": [{"id": 2143}, {"id": 2200}]},
         ) as mock_get:
             assert get_easyverein_orgs(self.association.id) == ["2143", "2200"]

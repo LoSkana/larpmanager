@@ -35,7 +35,7 @@ from django.utils.translation import gettext as _
 
 from larpmanager.cache.skin import get_host_base_domain
 from larpmanager.utils.auth.sso import pop_login_slug, pop_pending_next_url
-from larpmanager.utils.services.easyverein_login import (
+from larpmanager.utils.services.easyverein.login import (
     EASYVEREIN_PROVIDER,
     easyverein_login_apps,
     get_claim_org,
@@ -43,7 +43,7 @@ from larpmanager.utils.services.easyverein_login import (
     is_login_org_valid,
     is_trusted_org,
 )
-from larpmanager.utils.services.easyverein_member import get_easyverein_claims, sync_member_from_login
+from larpmanager.utils.services.easyverein.member import get_easyverein_claims, sync_member_from_login
 
 if TYPE_CHECKING:
     from allauth.socialaccount.models import SocialLogin

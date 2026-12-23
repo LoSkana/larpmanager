@@ -31,8 +31,8 @@ from larpmanager.models.base import Feature
 from larpmanager.models.event import DevelopStatus, Event, Run
 from larpmanager.models.miscellanea import EasyvereinLink
 from larpmanager.tests.unit.base import BaseTestCase
-from larpmanager.utils.services.easyverein import EasyvereinClient, save_easyverein_token
-from larpmanager.utils.services.easyverein_calendar import LINK_RUN, sync_missing_calendar_events, sync_run_calendar
+from larpmanager.utils.services.easyverein.calendar import LINK_RUN, sync_missing_calendar_events, sync_run_calendar
+from larpmanager.utils.services.easyverein.client import EasyvereinClient, save_easyverein_token
 
 
 class TestEasyvereinCalendar(BaseTestCase):

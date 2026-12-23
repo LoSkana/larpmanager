@@ -56,7 +56,7 @@ from larpmanager.models.association import (
 from larpmanager.models.member import Member
 from larpmanager.utils.larpmanager.versions import VERSIONS
 from larpmanager.utils.publication.radar import is_radar_available
-from larpmanager.utils.services.easyverein import (
+from larpmanager.utils.services.easyverein.client import (
     EASYVEREIN_OIDC_CLIENT_CONFIG,
     EASYVEREIN_OIDC_SECRET_CONFIG,
     EASYVEREIN_ORGS_CONFIG,

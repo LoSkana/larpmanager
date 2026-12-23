@@ -68,7 +68,7 @@ from larpmanager.models.member import (
 from larpmanager.utils.core.common import get_recaptcha_secrets
 from larpmanager.utils.core.validators import FileTypeValidator
 from larpmanager.utils.larpmanager.tasks import my_send_mail
-from larpmanager.utils.services.easyverein_member import EASYVEREIN_LOCKED_FIELDS, is_easyverein_linked
+from larpmanager.utils.services.easyverein.member import EASYVEREIN_LOCKED_FIELDS, is_easyverein_linked
 from larpmanager.utils.users.member import NOTHING_TO_REPORT_FIELDS, is_uninformative_answer
 
 if TYPE_CHECKING:

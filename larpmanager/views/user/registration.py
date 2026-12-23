@@ -114,7 +114,7 @@ from larpmanager.utils.registrations.shared_requests import (
 )
 from larpmanager.utils.registrations.signals import get_reduced_available_count
 from larpmanager.utils.registrations.status import _set_membership_context
-from larpmanager.utils.services.easyverein_discount import EASYVEREIN_DISCOUNT_TYPES, upcoming_easyverein_discounts
+from larpmanager.utils.services.easyverein.discount import EASYVEREIN_DISCOUNT_TYPES, upcoming_easyverein_discounts
 
 logger = logging.getLogger(__name__)
 

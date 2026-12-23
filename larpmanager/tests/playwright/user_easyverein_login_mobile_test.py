@@ -32,7 +32,7 @@ from larpmanager.cache.config import save_single_config
 from larpmanager.cache.feature import reset_association_features
 from larpmanager.models.association import Association
 from larpmanager.models.base import Feature
-from larpmanager.utils.services.easyverein import encrypt_easyverein_token
+from larpmanager.utils.services.easyverein.client import encrypt_easyverein_token
 
 pytestmark = pytest.mark.e2e
 

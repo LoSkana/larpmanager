@@ -36,15 +36,14 @@ from larpmanager.mail.registration import update_registration_cancellation, upda
 from larpmanager.models.accounting import AccountingItemDiscount, AccountingItemPayment, Discount, DiscountType
 from larpmanager.models.association import AssociationConfig
 from larpmanager.models.base import Feature
-from larpmanager.models.form import RegistrationChoice, RegistrationOption, RegistrationQuestion
-from larpmanager.models.member import Member, Membership, get_user_membership
 from larpmanager.models.event import Run
-from larpmanager.models.form import RegistrationAnswer
+from larpmanager.models.form import RegistrationAnswer, RegistrationChoice, RegistrationOption, RegistrationQuestion
+from larpmanager.models.member import Member, Membership, get_user_membership
 from larpmanager.models.miscellanea import EasyvereinRegistration, EmailContent
 from larpmanager.models.registration import Registration, RegistrationTicket
 from larpmanager.tests.unit.base import BaseTestCase
-from larpmanager.utils.services.easyverein import EasyvereinClient, EasyvereinError, save_easyverein_token
-from larpmanager.utils.services.easyverein_invoice import (
+from larpmanager.utils.services.easyverein.client import EasyvereinClient, EasyvereinError, save_easyverein_token
+from larpmanager.utils.services.easyverein.invoice import (
     _cancel_invoice,
     _issue_document,
     build_invoice_items,
@@ -58,15 +57,15 @@ from larpmanager.utils.services.easyverein_invoice import (
     may_issue_first_invoice,
     queue_profile_invoices,
     refresh_registration_payments,
+    safe_document_filename,
     sync_easyverein_payments,
     sync_member_missing_invoices,
     sync_missing_invoices,
     sync_registration_invoice,
-    safe_document_filename,
     update_guest_contact,
     waits_for_profile,
 )
-from larpmanager.utils.services.easyverein_mail import send_waiting_registration_mails
+from larpmanager.utils.services.easyverein.mail import send_waiting_registration_mails
 
 ORG = "2143"
 
@@ -643,7 +642,7 @@ class TestEasyvereinInvoice(BaseTestCase):
         sync_registration_invoice(self.registration.id)
         assert self.fake.posts[-1][1]["paymentInformation"] == "account"
 
-        with patch("larpmanager.utils.services.easyverein_invoice.is_easyverein_association_member", return_value=True):
+        with patch("larpmanager.utils.services.easyverein.invoice.is_easyverein_association_member", return_value=True):
             Registration.objects.filter(pk=self.registration.pk).update(pay_what=20)
             sync_registration_invoice(self.registration.id)
         issued = [payload for path, payload in self.fake.posts if path == "invoice/create-invoice"]
@@ -963,7 +962,7 @@ class TestEasyvereinInvoice(BaseTestCase):
         """The payment page asks EasyVerein at most every few minutes, with the interactive client."""
         sync_registration_invoice(self.registration.id)
         with patch(
-            "larpmanager.utils.services.easyverein_invoice.EasyvereinClient", wraps=EasyvereinClient
+            "larpmanager.utils.services.easyverein.invoice.EasyvereinClient", wraps=EasyvereinClient
         ) as client_class:
             assert not refresh_registration_payments(self._refresh())
             assert client_class.call_args.kwargs == {"interactive": True}

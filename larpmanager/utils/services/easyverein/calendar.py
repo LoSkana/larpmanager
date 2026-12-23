@@ -43,7 +43,7 @@ from larpmanager.models.miscellanea import EasyvereinLink
 from larpmanager.templatetags.show_tags import _sanitize_html
 from larpmanager.utils.core.headers import get_association_url
 from larpmanager.utils.larpmanager.tasks import background_auto
-from larpmanager.utils.services.easyverein import EasyvereinClient, EasyvereinError, is_easyverein_active
+from larpmanager.utils.services.easyverein.client import EasyvereinClient, EasyvereinError, is_easyverein_active
 
 logger = logging.getLogger(__name__)
 

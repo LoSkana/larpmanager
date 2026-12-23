@@ -31,7 +31,7 @@ from larpmanager.models.accounting import AccountingItemDiscount, Discount, Disc
 from larpmanager.models.base import Feature
 from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.utils.registrations.discount import _check_discount
-from larpmanager.utils.services.easyverein_discount import apply_easyverein_discounts
+from larpmanager.utils.services.easyverein.discount import apply_easyverein_discounts
 
 
 class TestEasyvereinDiscount(BaseTestCase):
@@ -141,3 +141,16 @@ class TestEasyvereinDiscount(BaseTestCase):
         standard.only_reg = False
         standard.save()
         assert _check_discount(standard, self.member, self.run, self.run.event) is None
+
+    def test_percentage(self) -> None:
+        """Percentage discounts deduct a share of the ticket price, not their raw value."""
+        ticket = self.ticket(event=self.run.event, price=Decimal("80.00"))
+        self.registration.ticket = ticket
+        self.registration.save()
+        self.member_discount.percentage = True
+        self.member_discount.save()
+
+        self._link(self.member, ["Hauptverein"])
+        apply_easyverein_discounts(self.registration, self.association.id)
+        item = AccountingItemDiscount.objects.get(registration=self.registration, disc=self.member_discount)
+        assert item.deducted == Decimal("4.00")

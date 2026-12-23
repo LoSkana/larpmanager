@@ -369,9 +369,6 @@ msgstr "Evenement"
 msgid "Field"
 msgstr "Veld"
 
-msgid "Flags"
-msgstr "Vlaggen"
-
 msgctxt "event"
 msgid "Genre"
 msgstr "Genre"
@@ -2701,9 +2698,6 @@ msgstr "inzamelingen"
 msgid "text length"
 msgstr "tekstlengte"
 
-msgid "unsubscribe"
-msgstr "afmelden"
-
 msgid "A4 landscape"
 msgstr "A4 liggend"
 
@@ -2808,9 +2802,6 @@ msgstr "Formulier sectie"
 
 msgid "Full payment"
 msgstr "Volledige betaling"
-
-msgid "Guild invite"
-msgstr "Uitnodiging voor de gilde"
 
 #, python-format
 msgid "Hi %(name)s,"
@@ -4656,9 +4647,6 @@ msgstr "Volledig scherm in-/uitschakelen"
 msgid "Total collection:"
 msgstr "Totaal ingecasseerd:"
 
-msgid "Unknown character"
-msgstr "Onbekend teken"
-
 msgid "Your character is"
 msgstr "Je personage is"
 
@@ -4857,9 +4845,6 @@ msgstr "Registratie-e-mail"
 
 msgid "Registrations open"
 msgstr "Registraties geopend"
-
-msgid "Removed from guild"
-msgstr "Uit het gilde gezet"
 
 msgid "Request submitted:"
 msgstr "Ingediend verzoek:"
