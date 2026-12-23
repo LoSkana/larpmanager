@@ -12590,6 +12590,13 @@ msgstr ""
 "ovenfor til at oprette den første modifikator."
 
 msgid ""
+"No up-to-date translation is available for this tutorial. It is shown in "
+"English."
+msgstr ""
+"Der findes ingen opdateret oversættelse af denne vejledning. Den vises på "
+"engelsk."
+
+msgid ""
 "Open this menu to search, ask a question, read the tutorials, or replay this"
 " tour"
 msgstr ""

@@ -12732,6 +12732,13 @@ msgstr ""
 "powyżej, żeby utworzyć pierwszy modyfikator."
 
 msgid ""
+"No up-to-date translation is available for this tutorial. It is shown in "
+"English."
+msgstr ""
+"Dla tego samouczka nie ma aktualnego tłumaczenia. Jest wyświetlany po "
+"angielsku."
+
+msgid ""
 "Open this menu to search, ask a question, read the tutorials, or replay this"
 " tour"
 msgstr ""
