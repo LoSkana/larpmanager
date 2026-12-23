@@ -32,7 +32,8 @@ from django.test import RequestFactory
 from larpmanager.accounting.balance import get_accounting_discount_detail
 from larpmanager.accounting.base import get_registration_extras
 from larpmanager.accounting.discount import age_on, get_registrations_waiting_discount
-from larpmanager.accounting.registration import cancel_reg, handle_registration_accounting_updates
+from larpmanager.accounting.recompute import recompute_registration
+from larpmanager.accounting.registration import cancel_reg
 from larpmanager.cache.config import save_single_config
 from larpmanager.forms.accounting import OrgaDiscountForm
 from larpmanager.models.accounting import AccountingItemDiscount, Discount, DiscountType
@@ -58,9 +59,10 @@ class TestAgeDiscount(BaseTestCase):
         """Create a run on 1 May 2027, a ticket of 100 and age discounts 0-6 100%, 7-12 50%, 13-16 25%."""
         super().setUp()
         cache.clear()
-        features = patch("larpmanager.accounting.registration.get_event_features", return_value={"discount": 1})
-        features.start()
-        self.addCleanup(features.stop)
+        for module in ("registration", "recompute"):
+            features = patch(f"larpmanager.accounting.{module}.get_event_features", return_value={"discount": 1})
+            features.start()
+            self.addCleanup(features.stop)
         self.association = self.get_association()
         self.run = self.get_run()
         Run.objects.filter(pk=self.run.pk).update(start=date(2027, 5, 1), end=date(2027, 5, 3))
@@ -97,16 +99,16 @@ class TestAgeDiscount(BaseTestCase):
 
     def test_percentage_by_age(self) -> None:
         """The discount of the age range applies; outside the ranges or without birth date none."""
-        handle_registration_accounting_updates(self._born(date(2017, 1, 1)))
+        recompute_registration(self._born(date(2017, 1, 1)))
         assert self._age_discounts() == [("Age 7-12", Decimal("50.00"))]
 
-        handle_registration_accounting_updates(self._born(date(2022, 1, 1)))
+        recompute_registration(self._born(date(2022, 1, 1)))
         assert self._age_discounts() == [("Age 0-6", Decimal("100.00"))]
 
-        handle_registration_accounting_updates(self._born(date(1990, 1, 1)))
+        recompute_registration(self._born(date(1990, 1, 1)))
         assert self._age_discounts() == []
 
-        handle_registration_accounting_updates(self._born(None))
+        recompute_registration(self._born(None))
         assert self._age_discounts() == []
 
     def test_after_amount_discounts(self) -> None:
@@ -123,7 +125,7 @@ class TestAgeDiscount(BaseTestCase):
         AccountingItemDiscount.objects.create(
             registration=self.registration, disc=code_discount, value=Decimal(10), association=self.association
         )
-        handle_registration_accounting_updates(self._born(date(2017, 1, 1)))
+        recompute_registration(self._born(date(2017, 1, 1)))
         assert self._age_discounts() == [("Age 7-12", Decimal("45.00"))]
         assert get_accounting_discount_detail("Discount", self.run, "")["tot"] == Decimal("55.00")
 
@@ -133,11 +135,11 @@ class TestAgeDiscount(BaseTestCase):
         option = RegistrationOption.objects.create(event=self.event, question=question, name="Table", price=20, order=1)
         RegistrationChoice.objects.create(registration=self.registration, question=question, option=option)
 
-        handle_registration_accounting_updates(self._born(date(2012, 1, 1)))
+        recompute_registration(self._born(date(2012, 1, 1)))
         assert self._age_discounts() == [("Age 13-16", Decimal("25.00"))]
 
         save_single_config(self.event, "discount_percentage_options", "True")
-        handle_registration_accounting_updates(self._born(date(2012, 1, 1)))
+        recompute_registration(self._born(date(2012, 1, 1)))
         assert self._age_discounts() == [("Age 13-16", Decimal("30.00"))]
 
     def test_options_of_questions_without_percentage_discounts(self) -> None:
@@ -152,7 +154,7 @@ class TestAgeDiscount(BaseTestCase):
         bed = RegistrationOption.objects.create(event=self.event, question=beds, name="Bed", price=40, order=1)
         RegistrationChoice.objects.create(registration=self.registration, question=beds, option=bed)
 
-        handle_registration_accounting_updates(self._born(date(2012, 1, 1)))
+        recompute_registration(self._born(date(2012, 1, 1)))
         assert self._age_discounts() == [("Age 13-16", Decimal("30.00"))]
 
     def test_quantity_questions_and_percentage_discounts(self) -> None:
@@ -165,13 +167,13 @@ class TestAgeDiscount(BaseTestCase):
         )
         RegistrationAnswer.objects.create(registration=self.registration, question=nights, text="2")
 
-        handle_registration_accounting_updates(self._born(date(2012, 1, 1)))
+        recompute_registration(self._born(date(2012, 1, 1)))
         assert self._age_discounts() == [("Age 13-16", Decimal("30.00"))]
 
     def test_gifted_registration(self) -> None:
         """Gifted registrations get no age discount."""
         Registration.objects.filter(pk=self.registration.pk).update(redeem_code="gift")
-        handle_registration_accounting_updates(self._born(date(2017, 1, 1)))
+        recompute_registration(self._born(date(2017, 1, 1)))
         assert self._age_discounts() == []
 
     def test_excluded_ticket_tiers(self) -> None:
@@ -202,6 +204,7 @@ class TestAgeDiscount(BaseTestCase):
         self.event.features.add(feature)
         with (
             patch("larpmanager.accounting.registration.get_event_features", return_value={}),
+            patch("larpmanager.accounting.recompute.get_event_features", return_value={}),
             self.captureOnCommitCallbacks(execute=True),
         ):
             self.event.features.remove(feature)
@@ -250,7 +253,7 @@ class TestAgeDiscount(BaseTestCase):
     def test_amount_age_discount(self) -> None:
         """An age discount can also be an amount."""
         Discount.objects.filter(typ=DiscountType.AGE, name="Age 7-12").update(percentage=False, value=Decimal(30))
-        handle_registration_accounting_updates(self._born(date(2017, 1, 1)))
+        recompute_registration(self._born(date(2017, 1, 1)))
         assert self._age_discounts() == [("Age 7-12", Decimal("30.00"))]
         assert self._fee() == Decimal(70)
 

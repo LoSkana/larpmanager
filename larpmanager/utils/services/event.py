@@ -26,7 +26,7 @@ from django.db import transaction
 from django.db.models import F, Prefetch, Q
 from django.utils.translation import gettext_lazy as _, override
 
-from larpmanager.accounting.registration import check_automatic_discounts_runs
+from larpmanager.accounting.recompute import check_automatic_discounts_runs
 from larpmanager.cache.accounting import clear_registration_accounting_cache
 from larpmanager.cache.basic import _get_event_parent_id, get_run_basic_cache, reset_event_basic_cache
 from larpmanager.cache.bulk import reset_bulk_options_cache
