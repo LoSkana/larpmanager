@@ -26,6 +26,7 @@ from django.db import transaction
 from django.db.models import F, Prefetch, Q
 from django.utils.translation import gettext_lazy as _, override
 
+from larpmanager.accounting.recompute import check_automatic_discounts_runs
 from larpmanager.cache.accounting import clear_registration_accounting_cache
 from larpmanager.cache.basic import _get_event_parent_id, get_run_basic_cache, reset_event_basic_cache
 from larpmanager.cache.bulk import reset_bulk_options_cache
@@ -45,7 +46,7 @@ from larpmanager.cache.registration_counts import clear_registration_counts_cach
 from larpmanager.cache.registration_lookup import clear_registration_tickets_cache, get_registration_tickets
 from larpmanager.cache.rels import clear_event_relationships_cache
 from larpmanager.cache.role import remove_event_role_cache
-from larpmanager.cache.run import reset_cache_config_run, reset_cache_run
+from larpmanager.cache.run import get_event_and_children_run_ids, reset_cache_config_run, reset_cache_run
 from larpmanager.cache.text_fields import reset_text_fields_cache
 from larpmanager.cache.widget import clear_widget_cache
 from larpmanager.cache.wwyltd import reset_orga_configs_cache
@@ -69,6 +70,7 @@ from larpmanager.models.form import (
 from larpmanager.models.registration import Registration, RegistrationCharacterRel, RegistrationTicket, TicketTier
 from larpmanager.models.writing import Character, Faction, FactionType, get_event_class_parent, get_event_elements
 from larpmanager.utils.auth.permission import has_event_permission
+from larpmanager.utils.core.clone_guard import is_clone_active
 from larpmanager.utils.core.copy import copy_appearance_fields
 from larpmanager.utils.larpmanager.tasks import background_auto
 from larpmanager.utils.registrations.characters import (
@@ -856,16 +858,24 @@ def on_event_features_m2m_changed(
     **kwargs: Any,  # noqa: ARG001
 ) -> None:
     """Handle event-feature m2m relationship changes."""
-    # Only process post_add actions for newly activated features
-    if action != "post_add" or not pk_set:
+    if action not in ("post_add", "post_remove") or not pk_set:
         return
 
     # Single bulk query to get all slugs at once
     feature_slugs = list(Feature.objects.filter(pk__in=pk_set).values_list("slug", flat=True))
 
+    if "discount" in feature_slugs and not is_clone_active():
+        transaction.on_commit(lambda: refresh_event_automatic_discounts(instance.id))
+
     # Initialize the newly added features
-    if feature_slugs:
+    if feature_slugs and action == "post_add":
         init_features(instance.id, feature_slugs)
+
+
+def refresh_event_automatic_discounts(event_id: int) -> None:
+    """Apply or withdraw the automatic discounts of an event and its children, after the feature is toggled."""
+    clear_event_features_cache(event_id)
+    check_automatic_discounts_runs(get_event_and_children_run_ids(event_id))
 
 
 def init_features(event_id: int, features_dict: list[str]) -> None:

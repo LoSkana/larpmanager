@@ -2497,8 +2497,14 @@ msgstr "Lehké"
 msgid "Lock events"
 msgstr "Uzamknout události"
 
+msgid "Maximum age"
+msgstr "Maximální věk"
+
 msgid "Media files"
 msgstr "Mediální soubory"
+
+msgid "Minimum age"
+msgstr "Minimální věk"
 
 msgid "Nationality"
 msgstr "Státní příslušnost"
@@ -3007,6 +3013,9 @@ msgstr "Výběr věku"
 
 msgid "Apply Upgrade"
 msgstr "Použít upgrade"
+
+msgid "As percentage"
+msgstr "V procentech"
 
 msgid "Assign Badges"
 msgstr "Přiřadit Badges"
@@ -5177,6 +5186,9 @@ msgstr "Splátky"
 msgid "Payments in approval"
 msgstr "Platby v rámci schvalování"
 
+msgid "Percentage discounts"
+msgstr "Procentuální slevy"
+
 msgid "Personal preferences"
 msgstr "Osobní preference"
 
@@ -6944,6 +6956,9 @@ msgstr "Přihlášení k členství je po termínu"
 msgid "Need any help with LarpManager?"
 msgstr "Potřebuješ pomoc s LarpManagerem?"
 
+msgid "Percentage discounts on options"
+msgstr "Procentuální slevy na možnosti"
+
 msgid "Please correct the error below."
 msgstr "Oprav prosím níže uvedenou chybu."
 
@@ -7112,6 +7127,9 @@ msgstr "Součet plateb přijatých prostřednictvím"
 
 msgid "Thank you for your contribution!"
 msgstr "Děkujeme za tvůj příspěvek!"
+
+msgid "The percentage cannot exceed 100"
+msgstr "Tento procentní podíl nesmí překročit 100"
 
 msgid "Total of recorded money outflows"
 msgstr "Součet zaznamenaných odlivů peněz"
@@ -9588,6 +9606,9 @@ msgstr "Naskenuj na místě QR kódy účastníků a označ je jako přítomné"
 
 msgid "Some features require 'Character', which is not active"
 msgstr "Některé funkce vyžadují \"Postava\", která není aktivní"
+
+msgid "The maximum age must not be lower than the minimum age"
+msgstr "Maximální věk nesmí být nižší než minimální věk"
 
 msgid "The question is shown, and can be filled by the player"
 msgstr "Otázka se zobrazí a hráč ji může vyplnit"
@@ -12301,6 +12322,16 @@ msgid ""
 msgstr ""
 "(Volitelné) Postavy, které schopnost vidí, i když není viditelná, oddělené "
 "čárkami"
+
+msgid ""
+"Age discounts only: maximum age of the participant on the first day of the "
+"event"
+msgstr "Pouze věkové slevy: maximální věk účastníka v první den akce"
+
+msgid ""
+"Age discounts only: minimum age of the participant on the first day of the "
+"event"
+msgstr "Pouze věkové slevy: minimální věk účastníka v první den akce"
 
 msgid ""
 "Cannot be changed after creation; delete this flag and create a new one "
@@ -16295,6 +16326,20 @@ msgstr ""
 "aby platbu provedl. Výchozí hodnota 30."
 
 msgid ""
+"If checked, the percentage discounts apply to the ticket and to the paid "
+"options of the registration form; otherwise to the ticket only"
+msgstr ""
+"Pokud je zaškrtnuto, procentuální slevy se vztahují na vstupenku i na "
+"placené možnosti registračního formuláře; jinak pouze na vstupenku"
+
+msgid ""
+"If checked, the value is a percentage (at most 100) of the ticket price, and"
+" of the paid options if so configured, instead of an amount"
+msgstr ""
+"Pokud je zaškrtnuto, hodnota je procento (nejvýše 100) z ceny vstupenky, a "
+"pokud je to tak nastaveno, i z ceny placených možností, místo pevné částky"
+
+msgid ""
 "If enabled, receive a single daily summary email instead of immediate "
 "notifications for registrations, payments, and invoice approvals."
 msgstr ""
@@ -16456,6 +16501,13 @@ msgstr ""
 "konfigurací můžeš vybrat, která se mají kdy zobrazit."
 
 msgid ""
+"Age discounts are applied automatically by the age of the participant on the"
+" first day of the event; participants without birth date get none"
+msgstr ""
+"Věkové slevy se uplatňují automaticky podle věku účastníka v první den akce;"
+" účastníci bez data narození žádnou nedostanou"
+
+msgid ""
 "Enables a button in the topbar to redirect authenticated users to an "
 "external application, using a configurable URL and optional JWT-based SSO"
 msgstr ""
@@ -16583,6 +16635,14 @@ msgstr ""
 "Povoluje postavy typu „náhradník“: jednodušší charakterové listy, určené pro"
 " účastníky, kteří jsou připraveni zastoupit hlavní postavy v případě, že "
 "jejich hráči na poslední chvíli odpadnou."
+
+msgid ""
+"If checked, percentage discounts that apply to the options also reduce the "
+"prices of this question; uncheck it for what costs the same for everyone"
+msgstr ""
+"Pokud je zaškrtnuto, procentuální slevy, které se vztahují na možnosti, "
+"snižují i ceny u této otázky; zruš zaškrtnutí u toho, co stojí všechny "
+"stejně"
 
 msgid ""
 "If enabled, show two separate tables on the characters page, one for "

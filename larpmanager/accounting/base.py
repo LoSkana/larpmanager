@@ -36,6 +36,7 @@ from larpmanager.cache.config import get_association_config, get_event_config
 from larpmanager.cache.feature import get_event_features
 from larpmanager.models.accounting import (
     AccountingItemCollection,
+    AccountingItemDiscount,
     AccountingItemPayment,
     AccountingItemTransaction,
     Collection,
@@ -103,26 +104,38 @@ def get_registration_gross_fee(registration: Registration, options_total: Decima
     return gross_fee
 
 
-def get_registration_options_total(registration: Registration) -> Decimal:
-    """Return the total price of the options chosen in the registration form, plus the priced quantities."""
-    return get_registrations_options_totals([registration.id])[registration.id]
+def get_registration_options_total(registration: Registration, *, percentage_discounts: bool = False) -> Decimal:
+    """Return the total price of the options chosen in the registration form, plus the priced quantities.
+
+    With ``percentage_discounts``, only the questions whose prices the percentage discounts may reduce count.
+    """
+    totals = get_registrations_options_totals([registration.id], percentage_discounts=percentage_discounts)
+    return totals[registration.id]
 
 
-def get_registrations_options_totals(registration_ids: list[int]) -> dict[int, Decimal]:
-    """Return the total price of chosen options and priced quantities of each registration, by registration id."""
+def get_registrations_options_totals(
+    registration_ids: list[int], *, percentage_discounts: bool = False
+) -> dict[int, Decimal]:
+    """Return the total price of chosen options and priced quantities of each registration, by registration id.
+
+    With ``percentage_discounts``, only the questions whose prices the percentage discounts may reduce count.
+    """
     totals = dict.fromkeys(registration_ids, Decimal(0))
     choices = RegistrationChoice.objects.filter(
         registration_id__in=registration_ids,
         question__typ__in=[BaseQuestionType.SINGLE, BaseQuestionType.MULTIPLE],
     )
+    if percentage_discounts:
+        choices = choices.filter(question__percentage_discounts=True)
     for registration_id, total in (
         choices.order_by().values_list("registration_id").annotate(total=models.Sum("option__price"))
     ):
         totals[registration_id] += total or Decimal(0)
 
     for registration_id, quantities in _get_registrations_quantities(registration_ids).items():
-        for _question, unit_price, quantity in quantities:
-            totals[registration_id] += unit_price * quantity
+        for question, unit_price, quantity in quantities:
+            if question.percentage_discounts or not percentage_discounts:
+                totals[registration_id] += unit_price * quantity
     return totals
 
 
@@ -152,11 +165,33 @@ def _get_registrations_quantities(
     return quantities
 
 
+def get_options_percentage_deduction(registration: Registration) -> Decimal:
+    """Return the part of the percentage discounts that reduces the options, in proportion to their price."""
+    if registration.redeem_code:
+        return Decimal(0)
+
+    items = AccountingItemDiscount.objects.filter(registration_id=registration.id, disc__percentage=True)
+    deducted = items.aggregate(total=models.Sum("value"))["total"]
+    if not deducted:
+        return Decimal(0)
+    event_id = get_run_event_id(registration.run_id)
+    if not get_event_config(event_id, "discount_percentage_options", bypass_cache=True):
+        return Decimal(0)
+
+    options = get_registration_options_total(registration, percentage_discounts=True)
+    if options <= 0:
+        return Decimal(0)
+    ticket_price = Decimal(registration.ticket.price or 0) if registration.ticket else Decimal(0)
+    share = deducted * options / (ticket_price + options)
+    return min(share, options).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
 def get_registration_extras(registration: Registration) -> Decimal:
-    """Return the voluntary donation plus the price of the options chosen in the registration form."""
+    """Return the voluntary donation plus the chosen options, net of the percentage discounts on them."""
     if not hasattr(registration, "options_total"):
         registration.options_total = get_registration_options_total(registration)
-    return max(Decimal(registration.pay_what or 0) + registration.options_total, Decimal(0))
+    options_total = registration.options_total - get_options_percentage_deduction(registration)
+    return max(Decimal(registration.pay_what or 0) + options_total, Decimal(0))
 
 
 def has_installment_extras(event_id: int, features: dict, context: dict | None = None) -> bool:

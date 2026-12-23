@@ -23,10 +23,12 @@
                     <tr>
                         <td></td>
                         <td>{{ el.disc }}</td>
-                        <td>{{ el.value }}</td>
+                        <td>{{ el.deducted }}</td>
                         <td>
-                            <a href="{% url 'orga_registration_discount_del' run.get_slug registration.uuid el.disc.uuid %}"
-                               class="frame-confirm"><i class="fa-solid fa-xmark"></i> {% trans "Delete" %}</a>
+                            {% if el.disc.typ not in automatic_discount_types %}
+                                <a href="{% url 'orga_registration_discount_del' run.get_slug registration.uuid el.disc.uuid %}"
+                                   class="frame-confirm"><i class="fa-solid fa-xmark"></i> {% trans "Delete" %}</a>
+                            {% endif %}
                         </td>
                     </tr>
                 {% endfor %}
@@ -49,7 +51,7 @@
                     <tr>
                         <td></td>
                         <td>{{ el }}</td>
-                        <td>{{ el.value }}</td>
+                        <td>{{ el.display_value }}</td>
                         <td>
                             <a href="{% url 'orga_registration_discount_add' run.get_slug registration.uuid el.uuid %}"
                                class="frame-confirm"><i class="fa-solid fa-check"></i> {% trans "Add" %}</a>
