@@ -72,7 +72,9 @@ INTERNAL_KWARGS = {"schedule", "repeat", "repeat_until", "remove_existing_tasks"
 TIMEZONE_KWARG = "active_timezone"
 
 
-def background_auto(schedule: Any = 0, *, skip_duplicates: bool = False, **background_kwargs: Any) -> Any:
+def background_auto(
+    schedule: Any = 0, *, skip_duplicates: bool = False, requeue_running: bool = False, **background_kwargs: Any
+) -> Any:
     """Conditionally run functions as background tasks.
 
     Creates a decorator that can run functions either synchronously
@@ -81,6 +83,8 @@ def background_auto(schedule: Any = 0, *, skip_duplicates: bool = False, **backg
     Args:
         schedule (int): Seconds to delay before execution
         skip_duplicates (bool): Skip scheduling if an identical pending task exists
+        requeue_running (bool): With skip_duplicates, schedule again if the identical task is already running,
+            as it may have read the data before the last change
         **background_kwargs: Additional arguments for background task
 
     Returns:
@@ -122,7 +126,10 @@ def background_auto(schedule: Any = 0, *, skip_duplicates: bool = False, **backg
             # Skip scheduling if an identical pending task already exists
             if skip_duplicates:
                 filtered_kwargs = {k: v for k, v in kwargs.items() if k not in INTERNAL_KWARGS}
-                if Task.objects.get_task(background_task.name, args=list(args), kwargs=filtered_kwargs).exists():
+                identical = Task.objects.get_task(background_task.name, args=list(args), kwargs=filtered_kwargs)
+                if requeue_running:
+                    identical = identical.filter(locked_by__isnull=True)
+                if identical.exists():
                     return None
             # Schedule function as background task
             return background_task(*args, **kwargs)

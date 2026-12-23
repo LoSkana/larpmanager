@@ -68,6 +68,7 @@ CONFIG_DEFAULTS: dict[str, Any] = {
     "easyverein_calendar_id": "",
     "easyverein_calendar_public": False,
     "easyverein_department_groups": "",
+    "easyverein_fields": "[]",
     "easyverein_groups": "",
     "easyverein_invoice_prefix": "LM-",
     "easyverein_join_date": "",

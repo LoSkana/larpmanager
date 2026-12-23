@@ -3833,6 +3833,9 @@ msgstr ""
 msgid "Check-in QR code.png"
 msgstr ""
 
+msgid "The invoice you received is no longer valid: please do not pay it."
+msgstr ""
+
 #, python-format
 msgid "Registration for %(event)s"
 msgstr ""
@@ -3853,6 +3856,20 @@ msgid "cancel your registration"
 msgstr ""
 
 msgid "If you no longer wish to attend, you can"
+msgstr ""
+
+#, python-format
+msgid "Invoice for %(event)s"
+msgstr ""
+
+#, python-format
+msgid ""
+"Hello! You will find attached the invoice of your registration for "
+"<b>%(event)s</b>."
+msgstr ""
+
+#, python-format
+msgid "You can find the payment details <a href='%(url)s'>on this page</a>."
 msgstr ""
 
 #, python-format
@@ -10098,6 +10115,10 @@ msgstr ""
 msgid "Amount to pay"
 msgstr ""
 
+msgid ""
+"The amount is collected by direct debit: you do not need to make a transfer."
+msgstr ""
+
 msgid "Payments are reconciled by the association and shown here within a day."
 msgstr ""
 
@@ -10491,6 +10512,9 @@ msgid ""
 "participants"
 msgstr ""
 
+msgid "Paid in EasyVerein, and paid back there (not included above)"
+msgstr ""
+
 msgid ""
 "All registrations will be cancelled: character assignments, traits, "
 "discounts and bonuses will be removed, and every participant will be "
@@ -10545,6 +10569,9 @@ msgid "Issue this refund to the participant?"
 msgstr ""
 
 msgid "Review all cancelled registrations and track their refund status"
+msgstr ""
+
+msgid "Paid in EasyVerein, and paid back there"
 msgstr ""
 
 msgid "Cancellation date"
@@ -14799,6 +14826,18 @@ msgstr ""
 msgid "Remove from '%(name)s'"
 msgstr ""
 
+msgid "We will transfer the amount back to you."
+msgstr ""
+
+#, python-format
+msgid ""
+"We will transfer %(amount)s EUR back to you; the rest was not paid yet and "
+"is no longer due."
+msgstr ""
+
+msgid "The amount is deducted from what is still to pay: nothing is refunded."
+msgstr ""
+
 #, python-format
 msgid "Registration to %(event)s"
 msgstr ""
@@ -14807,14 +14846,21 @@ msgstr ""
 msgid "Change of the registration to %(event)s, correcting %(invoices)s"
 msgstr ""
 
-msgid "We will transfer the amount back to you."
-msgstr ""
-
 #, python-format
 msgid "Registration to %(event)s changed or cancelled"
 msgstr ""
 
 msgid "0 EUR booking to settle an automatically cancelled invoice"
+msgstr ""
+
+msgid "EasyVerein invoice not issued"
+msgstr ""
+
+#, python-format
+msgid ""
+"The EasyVerein invoice of the registration of %(member)s to %(event)s could "
+"not be issued or updated. Please check the EasyVerein configuration; other "
+"registrations may be affected."
 msgstr ""
 
 msgid "Your registration ticket"
@@ -15277,6 +15323,11 @@ msgstr ""
 msgid "Registrations cancelled"
 msgstr ""
 
+msgid ""
+"The money paid in EasyVerein is paid back there: refund at most the rest of "
+"the payments"
+msgstr ""
+
 msgid "Please select both a registration and an event"
 msgstr ""
 
@@ -15316,6 +15367,9 @@ msgstr ""
 msgid "To receive the invoice, please fill in your personal profile."
 msgstr ""
 
+msgid "To be able to pay, your membership application must be approved."
+msgstr ""
+
 msgid "Your tax code has a problem that we ask you to correct:"
 msgstr ""
 
@@ -15323,9 +15377,6 @@ msgid "Payment for this event is complete and up to date!"
 msgstr ""
 
 msgid "You have already sent a payment pending verification"
-msgstr ""
-
-msgid "To be able to pay, your membership application must be approved."
 msgstr ""
 
 msgid ""

@@ -33,12 +33,13 @@ from functools import partial
 
 from django.core.cache import cache
 from django.db import transaction
+from django.db.models import Q
 from django.urls import reverse
 from django.utils.html import format_html
 
 from larpmanager.cache.basic import get_event_basic_cache
-from larpmanager.cache.config import get_association_config
-from larpmanager.models.event import DevelopStatus, Event, Run
+from larpmanager.cache.config import get_association_config, save_single_config_by_id
+from larpmanager.models.event import DevelopStatus, Event, Run, RunConfig
 from larpmanager.models.miscellanea import EasyvereinLink
 from larpmanager.templatetags.show_tags import _sanitize_html
 from larpmanager.utils.core.headers import get_association_url
@@ -49,6 +50,13 @@ logger = logging.getLogger(__name__)
 
 LINK_RUN = "run"
 CALENDAR_CACHE_SECONDS = 24 * 60 * 60
+# Syncs of the same session do not overlap: a later one is tried again after this delay
+SYNC_LOCK_SECONDS = 10 * 60
+SYNC_RETRY_SECONDS = 30
+# Config set on the sessions whose last sync failed
+FAILED_CONFIG = "easyverein_calendar_failed"
+# Configs of an organization that change the events already published
+CALENDAR_CONFIGS = ("easyverein_calendar_id", "easyverein_calendar_public")
 PUBLISHED_STATUSES = (DevelopStatus.SHOW, DevelopStatus.DONE, DevelopStatus.CANC)
 
 
@@ -102,9 +110,77 @@ def _calendar_payload(run: Run, association_id: int, calendar_id: int) -> dict:
     }
 
 
-@background_auto(queue="easyverein", skip_duplicates=True)
+@background_auto(queue="easyverein", skip_duplicates=True, requeue_running=True)
 def sync_run_calendar(run_id: int) -> None:
     """Create, update or remove the EasyVerein calendar event of a session."""
+    lock = f"easyverein_calendar_lock_{run_id}"
+    if not cache.add(lock, 1, SYNC_LOCK_SECONDS):
+        sync_run_calendar(run_id, schedule=SYNC_RETRY_SECONDS)
+        return
+    try:
+        _sync_run_calendar(run_id)
+    finally:
+        cache.delete(lock)
+
+
+def _delete_calendar_event(client: EasyvereinClient, link: EasyvereinLink) -> None:
+    """Delete a calendar event and its link; an event already deleted in EasyVerein counts as done."""
+    try:
+        client.delete(f"event/{link.easyverein_id}")
+    except EasyvereinError as err:
+        if not err.is_not_found:
+            raise
+    link.delete()
+
+
+def _get_calendar_event(client: EasyvereinClient, link: EasyvereinLink) -> dict | None:
+    """Return a calendar event, None if it was deleted in EasyVerein."""
+    try:
+        return client.get(f"event/{link.easyverein_id}", {"query": "{id,canceled}"}) or {}
+    except EasyvereinError as err:
+        if err.is_not_found:
+            return None
+        raise
+
+
+def _publish_calendar_event(client: EasyvereinClient, link: EasyvereinLink | None, run: Run, payload: dict) -> None:
+    """Create the calendar event of a session, or update the linked one."""
+    remote = _get_calendar_event(client, link) if link else None
+    if link and remote is None:
+        # Deleted in EasyVerein: publish the session again
+        link.delete()
+        link = None
+    if not link:
+        created = client.post("event", payload)
+        EasyvereinLink.objects.create(
+            association_id=client.association_id, kind=LINK_RUN, object_id=run.id, easyverein_id=str(created["id"])
+        )
+    elif not remote.get("canceled"):
+        # EasyVerein refuses "canceled": false on an existing event, even one never cancelled
+        if not payload["canceled"]:
+            del payload["canceled"]
+        client.patch(f"event/{link.easyverein_id}", payload)
+    elif not payload["canceled"]:
+        # A cancelled EasyVerein event cannot be changed anymore: a session active again gets a new one
+        link.easyverein_id = str(client.post("event", payload)["id"])
+        link.save()
+
+
+def _is_published(run: Run) -> bool:
+    """Return whether a session belongs in the calendar."""
+    return bool(not run.deleted and not run.event.deleted and run.start and run.development in PUBLISHED_STATUSES)
+
+
+def _track_failure(run_id: int, *, failed: bool) -> None:
+    """Remember whether the last sync of a session failed, so that the daily job runs it again."""
+    if failed:
+        save_single_config_by_id(Run, run_id, FAILED_CONFIG, "True")
+    else:
+        RunConfig.objects.filter(run_id=run_id, name=FAILED_CONFIG).delete()
+
+
+def _sync_run_calendar(run_id: int) -> None:
+    """Bring the EasyVerein calendar event of a session in line with it."""
     run = Run.all_objects.select_related("event").filter(pk=run_id).first()
     if not run:
         return
@@ -113,36 +189,20 @@ def sync_run_calendar(run_id: int) -> None:
         return
 
     link = EasyvereinLink.objects.filter(association_id=association_id, kind=LINK_RUN, object_id=run.id).first()
-    published = not run.deleted and not run.event.deleted and run.start and run.development in PUBLISHED_STATUSES
 
     try:
         client = EasyvereinClient(association_id)
-        if not published:
-            if link:
-                client.delete(f"event/{link.easyverein_id}")
-                link.delete()
-            return
-        calendar_id = get_calendar_id(client, get_association_config(association_id, "easyverein_calendar_id"))
-        payload = _calendar_payload(run, association_id, calendar_id)
-        if link:
-            # A cancelled EasyVerein event cannot be changed anymore
-            remote = client.get(f"event/{link.easyverein_id}", {"query": "{id,canceled}"}) or {}
-            if not remote.get("canceled"):
-                # EasyVerein refuses "canceled": false on an existing event, even one never cancelled
-                if not payload["canceled"]:
-                    del payload["canceled"]
-                client.patch(f"event/{link.easyverein_id}", payload)
-            elif not payload["canceled"]:
-                # The session is active again: publish it as a new event
-                link.easyverein_id = str(client.post("event", payload)["id"])
-                link.save()
-        else:
-            created = client.post("event", payload)
-            EasyvereinLink.objects.create(
-                association_id=association_id, kind=LINK_RUN, object_id=run.id, easyverein_id=str(created["id"])
-            )
+        if _is_published(run):
+            calendar_id = get_calendar_id(client, get_association_config(association_id, "easyverein_calendar_id"))
+            payload = _calendar_payload(run, association_id, calendar_id)
+            _publish_calendar_event(client, link, run, payload)
+        elif link:
+            _delete_calendar_event(client, link)
     except EasyvereinError:
         logger.exception("EasyVerein calendar sync failed for session %s", run_id)
+        _track_failure(run_id, failed=True)
+    else:
+        _track_failure(run_id, failed=False)
 
 
 def queue_run_calendar(run: Run) -> None:
@@ -163,21 +223,37 @@ def queue_event_calendar(event: Event) -> None:
         transaction.on_commit(partial(sync_run_calendar, run_id))
 
 
+def queue_association_calendar(association_id: int) -> None:
+    """Schedule the calendar sync of all the published sessions of an organization, e.g. once its options change."""
+    if not is_easyverein_calendar(association_id):
+        return
+    runs = Run.objects.filter(event__association_id=association_id, development__in=PUBLISHED_STATUSES)
+    for run_id in list(runs.filter(start__isnull=False).values_list("id", flat=True)):
+        transaction.on_commit(partial(sync_run_calendar, run_id))
+
+
 def sync_missing_calendar_events() -> int:
-    """Publish the visible sessions with dates that have no EasyVerein calendar event yet (e.g. after a failure).
+    """Run again the calendar syncs that did not get through.
+
+    These are the sessions whose last sync failed, the visible ones without event and the hidden or deleted ones
+    that still have one.
 
     Returns:
         Number of sessions scheduled.
 
     """
+    failed_ids = set(RunConfig.objects.filter(name=FAILED_CONFIG).values_list("run_id", flat=True))
+    links = set(EasyvereinLink.objects.filter(kind=LINK_RUN).values_list("association_id", "object_id"))
+    linked_ids = {run_id for _association_id, run_id in links}
+    candidates = Q(development__in=PUBLISHED_STATUSES, start__isnull=False, deleted__isnull=True)
+    candidates |= Q(pk__in=failed_ids | linked_ids)
     scheduled = 0
-    runs = Run.objects.filter(development__in=PUBLISHED_STATUSES, start__isnull=False).select_related("event")
-    for run in runs:
+    for run in Run.all_objects.filter(candidates).select_related("event"):
         association_id = run.event.association_id
         if not is_easyverein_calendar(association_id):
             continue
-        if EasyvereinLink.objects.filter(association_id=association_id, kind=LINK_RUN, object_id=run.id).exists():
-            continue
-        sync_run_calendar(run.id)
-        scheduled += 1
+        linked = (association_id, run.id) in links
+        if run.id in failed_ids or linked != _is_published(run):
+            sync_run_calendar(run.id)
+            scheduled += 1
     return scheduled

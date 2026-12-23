@@ -289,7 +289,9 @@ class ConfigForm(BaseModelForm):
             field_value = ",".join([str(member.id) for member in field_value])
         else:
             field_value = str(field_value)
-            field_value = field_value.replace(r"//", r"/")
+            # Rich text may contain links
+            if field_definition["type"] != ConfigType.HTML:
+                field_value = field_value.replace(r"//", r"/")
 
         result_dict[field_key] = field_value
 

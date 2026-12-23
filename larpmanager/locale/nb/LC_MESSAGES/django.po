@@ -5466,6 +5466,10 @@ msgstr "Handout og maler"
 msgid "Invalid choice format"
 msgstr "Ugyldig valgformat"
 
+#, python-format
+msgid "Invoice for %(event)s"
+msgstr "Faktura for %(event)s"
+
 msgid "Invoice number prefix"
 msgstr "Fakturanummerprefiks"
 
@@ -6749,6 +6753,9 @@ msgstr "Innhold på spesialsiden."
 
 msgid "Date of issue of the document"
 msgstr "Dato for utstedelse av dokumentet"
+
+msgid "EasyVerein invoice not issued"
+msgstr "EasyVerein-faktura ikke utstedt"
 
 msgid "Edit your character's details"
 msgstr "Rediger karakterens detaljer"
@@ -8076,6 +8083,9 @@ msgstr "Det er foreløpig ikke definert noen relasjoner."
 #, python-format
 msgid "Organization upgraded to version %(v)s."
 msgstr "Organisasjonen er oppgradert til versjon %(v)s."
+
+msgid "Paid in EasyVerein, and paid back there"
+msgstr "Betalt i EasyVerein, og tilbakebetalt der"
 
 #, python-format
 msgid "Payment overdue: %(amount)s%(currency)s"
@@ -10288,6 +10298,9 @@ msgstr ""
 "Det er foreløpig ikke satt opp noen matchmaker-spørsmål for dette "
 "arrangementet."
 
+msgid "Paid in EasyVerein, and paid back there (not included above)"
+msgstr "Betalt i EasyVerein, og tilbakebetalt der (ikke inkludert ovenfor)"
+
 #, python-format
 msgid "Payments received to date: <b>%(amount).2f %(currency)s</b>."
 msgstr "Mottatte betalinger til nå: <b>%(amount).2f %(currency)s</b>."
@@ -10911,6 +10924,9 @@ msgstr ""
 msgid "Symbols for place of birth do not match (check exact municipality)"
 msgstr "Symbolene for fødested stemmer ikke overens (sjekk nøyaktig kommune)"
 
+msgid "The invoice you received is no longer valid: please do not pay it."
+msgstr "Fakturaen du har mottatt, er ikke lenger gyldig: ikke betal den."
+
 msgid "There are no signups for this event, so no payment can be created."
 msgstr ""
 "Det finnes ingen påmeldinger til dette arrangementet, så ingen betaling kan "
@@ -11144,6 +11160,11 @@ msgstr ""
 msgid "View your achievements on your <a href='%(url)s'>public profile</a>."
 msgstr "Se prestasjonene dine på din <a href='%(url)s'>offentlige profil</a>."
 
+#, python-format
+msgid "You can find the payment details <a href='%(url)s'>on this page</a>."
+msgstr ""
+"Du finner betalingsinformasjonen <a href='%(url)s'>på denne siden</a>."
+
 msgid "You must create at least one quest type before you can create quests"
 msgstr "Du må opprette minst én Quest-type før du kan opprette Quests"
 
@@ -11287,6 +11308,9 @@ msgid "Personal theme preference, overrides the event and organization theme."
 msgstr ""
 "Personlig temapreferanse som overstyrer arrangementets og organisasjonens "
 "tema."
+
+msgid "The amount is deducted from what is still to pay: nothing is refunded."
+msgstr "Beløpet trekkes fra det som gjenstår å betale: ingenting refunderes."
 
 msgid "The original English text as it appears in the code (msgid in gettext)"
 msgstr "Den engelske originalteksten slik den vises i koden (msgid i gettext)"
@@ -12138,6 +12162,12 @@ msgid ""
 "Some installments have both date and days set (mutually exclusive): %(list)s"
 msgstr ""
 "Noen avdrag har både dato og dager angitt (gjensidig utelukkende): %(list)s"
+
+msgid ""
+"The amount is collected by direct debit: you do not need to make a transfer."
+msgstr ""
+"Beløpet trekkes via direkte debitering: du trenger ikke å gjøre en "
+"overføring."
 
 msgid ""
 "The full name of your organization as it will appear throughout the platform"
@@ -13227,6 +13257,13 @@ msgstr ""
 "Rabatt som tildeles en eksisterende deltaker når en venn melder seg på med "
 "koden deres."
 
+#, python-format
+msgid ""
+"Hello! You will find attached the invoice of your registration for "
+"<b>%(event)s</b>."
+msgstr ""
+"Hei! Vedlagt finner du fakturaen for påmeldingen din til <b>%(event)s</b>."
+
 msgid ""
 "If enabled, displays the original full-sized image instead of the thumbnail "
 "version."
@@ -13798,6 +13835,13 @@ msgstr ""
 "dataene."
 
 msgid ""
+"The money paid in EasyVerein is paid back there: refund at most the rest of "
+"the payments"
+msgstr ""
+"Pengene som er betalt i EasyVerein, tilbakebetales der: refunder maksimalt "
+"resten av betalingene"
+
+msgid ""
 "Total amount of money expected if all registered participants fully pay "
 "their due amount"
 msgstr ""
@@ -14234,6 +14278,14 @@ msgid ""
 msgstr ""
 "Beklager, men forespørselen din om påmelding til <b>%(event)s</b> ble ikke "
 "godkjent."
+
+#, python-format
+msgid ""
+"We will transfer %(amount)s EUR back to you; the rest was not paid yet and "
+"is no longer due."
+msgstr ""
+"Vi overfører %(amount)s EUR tilbake til deg; resten er ikke betalt ennå og "
+"skal ikke lenger betales."
 
 msgid ""
 "You can indicate a template event from which functionality and "
@@ -17573,6 +17625,16 @@ msgstr ""
 "Deltakere med bekreftet påmelding blir automatisk med i arrangementets "
 "Mattermost-team og kanalene for billetten sin, eller blir invitert via "
 "e-post hvis de ikke har en konto ennå"
+
+#, python-format
+msgid ""
+"The EasyVerein invoice of the registration of %(member)s to %(event)s could "
+"not be issued or updated. Please check the EasyVerein configuration; other "
+"registrations may be affected."
+msgstr ""
+"EasyVerein-fakturaen for påmeldingen til %(member)s til %(event)s kunne ikke"
+" utstedes eller oppdateres. Sjekk EasyVerein-konfigurasjonen; andre "
+"påmeldinger kan være berørt."
 
 msgid ""
 "Fill in this field if you follow a personal diet for reasons of choice(e.g. "

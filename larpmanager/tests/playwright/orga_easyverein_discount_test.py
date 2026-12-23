@@ -72,11 +72,13 @@ def test_orga_easyverein_discount(pw_page: Any) -> None:
 
     go_to(page, live_server, "/manage/features/easyverein/on")
     save_single_config(Association.objects.get(), "easyverein_member_groups", "Hauptverein")
+    save_single_config(Association.objects.get(), "easyverein_orgs", "2143")
     create_discount(page, live_server)
 
     # Link the organizer to an EasyVerein association member
     member = Member.objects.get(user__email="orga@test.it")
     save_single_config(member, "easyverein_member_id", "1001")
+    save_single_config(member, "easyverein_org", "2143")
     save_single_config(member, "easyverein_groups", json.dumps(["Hauptverein"]))
 
     # The code of an automatic discount cannot be redeemed
@@ -98,3 +100,9 @@ def test_orga_easyverein_discount(pw_page: Any) -> None:
     assert [item.disc.name for item in discount_items] == ["Members"]
     registration.refresh_from_db()
     assert registration.tot_iscr == 80
+
+    # The organizer can neither add nor remove it by hand
+    go_to(page, live_server, f"/test/manage/registrations/{registration.uuid}/discounts/")
+    expect(page.locator("#discounts_active")).to_contain_text("Members")
+    expect(page.locator("#discounts_active a.frame-confirm")).to_have_count(0)
+    expect(page.locator("#discounts_availble")).to_have_count(0)

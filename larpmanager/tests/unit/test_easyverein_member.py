@@ -24,8 +24,10 @@ from datetime import date, timedelta
 from unittest.mock import MagicMock, patch
 
 import pytest
+import urllib3
 from allauth.core.exceptions import ImmediateHttpResponse
 from django.contrib.messages.storage.fallback import FallbackStorage
+from django.db import DatabaseError
 from django.test import RequestFactory, override_settings
 from django.utils import timezone
 
@@ -35,11 +37,13 @@ from larpmanager.models.base import Feature
 from larpmanager.models.member import Member
 from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.utils.auth.adapter import MySocialAccountAdapter
-from larpmanager.utils.services.easyverein.client import EasyvereinError, save_easyverein_token
+from larpmanager.utils.services.easyverein.client import EasyvereinClient, EasyvereinError, save_easyverein_token
 from larpmanager.utils.services.easyverein.member import (
+    apply_easyverein_profile,
     build_residence_address,
     get_easyverein_claims,
     get_easyverein_groups,
+    get_easyverein_managed_fields,
     is_easyverein_association_member,
     is_easyverein_department_member,
     is_easyverein_linked,
@@ -185,6 +189,45 @@ class TestEasyvereinMember(BaseTestCase):
         sync_member_from_login(self.member, {"userinfo": _claims()}, self.association.id)
         mock_get.assert_not_called()
 
+    @patch("requests.sessions.Session.get")
+    def test_interrupted_picture_download(self, mock_get: MagicMock) -> None:
+        """A picture whose download breaks while reading is skipped, without failing the sync."""
+        self.api_get.side_effect = None
+        self.api_get.return_value = _api_member()
+        mock_get.return_value.headers = {"Content-Type": "image/png"}
+        mock_get.return_value.raw.read.side_effect = urllib3.exceptions.ProtocolError("broken")
+        Member.objects.filter(pk=self.member.pk).update(profile="")
+        self.member.refresh_from_db()
+        sync_member_from_login(self.member, {"userinfo": _claims()}, self.association.id)
+        assert is_easyverein_linked(self.member.id)
+        assert not get_member_config(self.member.id, "easyverein_picture")
+
+    def test_managed_fields(self) -> None:
+        """Only the fields provided by EasyVerein are managed; a source without a field leaves it as it was."""
+        claims = _claims(profile_picture="", street="")
+        claims["custom"] = {"nickname": "Eri"}
+        sync_member_from_login(self.member, {"userinfo": claims}, self.association.id)
+        fields = get_easyverein_managed_fields(self.member.id)
+        assert {"name", "surname", "nickname"} <= set(fields)
+        assert not {"residence_address", "nationality"} & set(fields)
+
+        apply_easyverein_profile(self.member, {"name": "Erika", "surname": ""})
+        fields = get_easyverein_managed_fields(self.member.id)
+        assert "nickname" in fields
+        assert "surname" not in fields
+
+    def test_member_of_another_organization(self) -> None:
+        """A member linked through another EasyVerein organization is no member of this association."""
+        self.api_get.side_effect = None
+        self.api_get.return_value = _api_member()
+        save_single_config(self.association, "easyverein_department_groups", "Abteilung A")
+        sync_member_from_login(self.member, {"userinfo": _claims(profile_picture="")}, self.association.id)
+        assert is_easyverein_association_member(self.member.id, self.association.id)
+        assert is_easyverein_department_member(self.member.id, self.association.id)
+        save_single_config(self.member, "easyverein_org", "999")
+        assert not is_easyverein_association_member(self.member.id, self.association.id)
+        assert not is_easyverein_department_member(self.member.id, self.association.id)
+
     def test_phone_and_nickname(self) -> None:
         """Mobile phone first, then landline; invalid or already used numbers are skipped; legacy nickname claim."""
         assert profile_from_claims(_claims())["phone_contact"] == "+41791234567"
@@ -311,6 +354,19 @@ class TestEasyvereinMember(BaseTestCase):
         self.api_get.assert_not_called()
         assert get_easyverein_groups(self.member.id) == []
 
+    def test_login_does_not_wait_for_the_api(self) -> None:
+        """The login uses a client that does not wait; the groups it could not read are read in the background."""
+        module = "larpmanager.utils.services.easyverein.member"
+        data = {"userinfo": _claims(profile_picture="")}
+        with (
+            patch(f"{module}.EasyvereinClient", wraps=EasyvereinClient) as login_client,
+            patch.object(EasyvereinClient, "get_all", autospec=True, return_value=[_api_member()]) as mock_all,
+        ):
+            sync_member_from_login(self.member, data, self.association.id)
+        login_client.assert_called_once_with(self.association.id, interactive=True)
+        assert not mock_all.call_args.args[0].interactive
+        assert is_easyverein_association_member(self.member.id, self.association.id)
+
     def test_adapter_only_for_easyverein(self) -> None:
         """The adapter synchronizes only EasyVerein logins."""
         sociallogin = MagicMock()
@@ -372,6 +428,38 @@ class TestEasyvereinMember(BaseTestCase):
         assert get_easyverein_groups(self.member.id) == ["Hauptverein"]
         assert get_member_config(other.id, "easyverein_resigned")
         assert not get_member_config(self.member.id, "easyverein_resigned")
+
+    def test_periodic_sync_continues_after_a_failing_member(self) -> None:
+        """Data that cannot be saved as it is, or a failing member, do not stop the sync of the others."""
+        deleted = self.create_member(user=self.create_user(username="old", email="old@example.com"))
+        Member.objects.filter(pk=deleted.pk).update(phone_contact="+49307654321", deleted=timezone.now())
+        members = [self.member]
+        for name in ("broken", "last"):
+            members.append(self.create_member(user=self.create_user(username=name, email=f"{name}@example.com")))
+        api_members = []
+        for number, member in enumerate(members, start=1):
+            save_single_config(member, "easyverein_member_id", str(number))
+            save_single_config(member, "easyverein_org", ORG)
+            contact = {"firstName": "N" * 150, "familyName": f"New{number}", "privatePhone": "+49 30 7654321"}
+            api_members.append({"id": number, "contactDetails": contact})
+
+        def save_profile(member: Member, profile: dict) -> None:
+            if member.pk == members[1].pk:
+                msg = "broken"
+                raise DatabaseError(msg)
+            apply_easyverein_profile(member, profile)
+
+        module = "larpmanager.utils.services.easyverein.member"
+        with (
+            patch(f"{module}.EasyvereinClient.get_all", return_value=api_members),
+            patch(f"{module}.apply_easyverein_profile", side_effect=save_profile),
+        ):
+            assert sync_easyverein_members() == 2
+        for member in (members[0], members[2]):
+            member.refresh_from_db()
+            assert member.name == "N" * 100
+            assert member.surname.startswith("New")
+            assert str(member.phone_contact or "") != "+49307654321"
 
     def test_periodic_sync_by_organization(self) -> None:
         """Members are read with a token of their organization; without organization or token they are left alone."""

@@ -336,7 +336,9 @@ class OrgaConfigForm(ConfigForm):
         from larpmanager.utils.services.easyverein.invoice import find_booking_project_id  # noqa: PLC0415
 
         try:
-            project_id = find_booking_project_id(EasyvereinClient(self.instance.association_id), short)
+            project_id = find_booking_project_id(
+                EasyvereinClient(self.instance.association_id, interactive=True), short
+            )
         except EasyvereinError:
             return
         if not project_id:

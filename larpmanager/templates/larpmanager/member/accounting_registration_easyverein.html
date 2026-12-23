@@ -67,6 +67,11 @@
         <p>
             {% trans "Amount to pay" %}: <b>{{ easyverein_invoice.open|format_decimal }}{{ currency_symbol }}</b>
         </p>
+        {% if easyverein_invoice.debit and easyverein_invoice.open %}
+            <p id="easyverein_debit">
+                <i>{% trans "The amount is collected by direct debit: you do not need to make a transfer." %}</i>
+            </p>
+        {% endif %}
         {% if easyverein_invoice.payment_info %}
             <hr />
             <div id="easyverein_payment_info">{{ easyverein_invoice.payment_info }}</div>

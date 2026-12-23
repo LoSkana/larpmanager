@@ -5466,6 +5466,10 @@ msgstr "Handoutit ja mallit"
 msgid "Invalid choice format"
 msgstr "Virheellinen valintaformaatti"
 
+#, python-format
+msgid "Invoice for %(event)s"
+msgstr "Lasku: %(event)s"
+
 msgid "Invoice number prefix"
 msgstr "Laskun numeron etuliite"
 
@@ -6749,6 +6753,9 @@ msgstr "Erikoissivun sisältö."
 
 msgid "Date of issue of the document"
 msgstr "Asiakirjan antamispäivä"
+
+msgid "EasyVerein invoice not issued"
+msgstr "EasyVerein-laskua ei luotu"
 
 msgid "Edit your character's details"
 msgstr "Muokkaa hahmosi tietoja"
@@ -8075,6 +8082,9 @@ msgstr "Suhteita ei ole vielä määritelty."
 #, python-format
 msgid "Organization upgraded to version %(v)s."
 msgstr "Organisaatio päivitetty versioon %(v)s."
+
+msgid "Paid in EasyVerein, and paid back there"
+msgstr "Maksettu EasyVereinissa ja palautettu siellä"
 
 #, python-format
 msgid "Payment overdue: %(amount)s%(currency)s"
@@ -10305,6 +10315,10 @@ msgid "No matchmaker questions have been set up for this event yet."
 msgstr ""
 "Tälle tapahtumalle ei ole vielä määritetty yhtään matchmaker-kysymystä."
 
+msgid "Paid in EasyVerein, and paid back there (not included above)"
+msgstr ""
+"Maksettu EasyVereinissa ja palautettu siellä (ei sisälly yllä olevaan)"
+
 #, python-format
 msgid "Payments received to date: <b>%(amount).2f %(currency)s</b>."
 msgstr "Tähän mennessä saadut maksut: <b>%(amount).2f %(currency)s</b>."
@@ -10938,6 +10952,9 @@ msgstr ""
 msgid "Symbols for place of birth do not match (check exact municipality)"
 msgstr "Syntymäpaikan merkinnät eivät täsmää (tarkista tarkka kunta)"
 
+msgid "The invoice you received is no longer valid: please do not pay it."
+msgstr "Saamasi lasku ei ole enää voimassa: älä maksa sitä."
+
 msgid "There are no signups for this event, so no payment can be created."
 msgstr ""
 "Tähän tapahtumaan ei ole ilmoittautumisia, joten maksua ei voida luoda."
@@ -11165,6 +11182,10 @@ msgstr ""
 "Voit tarkastella saavutuksiasi <a href='%(url)s'>julkisessa "
 "profiilissasi</a>."
 
+#, python-format
+msgid "You can find the payment details <a href='%(url)s'>on this page</a>."
+msgstr "Löydät maksutiedot <a href='%(url)s'>tältä sivulta</a>."
+
 msgid "You must create at least one quest type before you can create quests"
 msgstr ""
 "Sinun on luotava vähintään yksi Quest-tyyppi ennen kuin voit luoda Questeja"
@@ -11313,6 +11334,9 @@ msgid "Personal theme preference, overrides the event and organization theme."
 msgstr ""
 "Henkilökohtainen teemavalinta, joka ohittaa tapahtuman ja organisaation "
 "teeman."
+
+msgid "The amount is deducted from what is still to pay: nothing is refunded."
+msgstr "Summa vähennetään vielä maksettavasta osuudesta: mitään ei palauteta."
 
 msgid "The original English text as it appears in the code (msgid in gettext)"
 msgstr ""
@@ -12171,6 +12195,11 @@ msgid ""
 msgstr ""
 "Joillekin erille on asetettu sekä päivämäärä että päivät (toisensa "
 "poissulkevat): %(list)s"
+
+msgid ""
+"The amount is collected by direct debit: you do not need to make a transfer."
+msgstr ""
+"Summa peritään suoraveloituksella: sinun ei tarvitse tehdä tilisiirtoa."
 
 msgid ""
 "The full name of your organization as it will appear throughout the platform"
@@ -13234,6 +13263,13 @@ msgstr ""
 "Alennus, joka myönnetään nykyiselle osallistujalle, kun ystävä ilmoittautuu "
 "hänen koodillaan."
 
+#, python-format
+msgid ""
+"Hello! You will find attached the invoice of your registration for "
+"<b>%(event)s</b>."
+msgstr ""
+"Hei! Liitteenä on laskusi ilmoittautumisestasi tapahtumaan <b>%(event)s</b>."
+
 msgid ""
 "If enabled, displays the original full-sized image instead of the thumbnail "
 "version."
@@ -13798,6 +13834,13 @@ msgstr ""
 "tiedoilla."
 
 msgid ""
+"The money paid in EasyVerein is paid back there: refund at most the rest of "
+"the payments"
+msgstr ""
+"EasyVereinissa maksetut rahat palautetaan siellä: palauta enintään muiden "
+"maksujen osuus"
+
+msgid ""
 "Total amount of money expected if all registered participants fully pay "
 "their due amount"
 msgstr ""
@@ -14227,6 +14270,14 @@ msgid ""
 msgstr ""
 "Valitettavasti joudumme ilmoittamaan, että pyyntösi rekisteröityä "
 "<b>%(event)s</b> ei tullut hyväksytyksi."
+
+#, python-format
+msgid ""
+"We will transfer %(amount)s EUR back to you; the rest was not paid yet and "
+"is no longer due."
+msgstr ""
+"Palautamme sinulle %(amount)s EUR tilisiirtona; loppuosaa ei ollut vielä "
+"maksettu, eikä sitä tarvitse enää maksaa."
 
 msgid ""
 "You can indicate a template event from which functionality and "
@@ -17569,6 +17620,16 @@ msgstr ""
 "Osallistujat, joiden ilmoittautuminen on vahvistettu, liittyvät "
 "automaattisesti tapahtuman Mattermost-tiimiin ja lippunsa kanaville, tai "
 "heidät kutsutaan sähköpostitse, jos heillä ei ole vielä tiliä"
+
+#, python-format
+msgid ""
+"The EasyVerein invoice of the registration of %(member)s to %(event)s could "
+"not be issued or updated. Please check the EasyVerein configuration; other "
+"registrations may be affected."
+msgstr ""
+"Käyttäjän %(member)s ilmoittautumisen EasyVerein-laskua tapahtumaan "
+"%(event)s ei voitu luoda tai päivittää. Tarkista EasyVereinin asetukset; "
+"ongelma voi koskea muitakin ilmoittautumisia."
 
 msgid ""
 "Fill in this field if you follow a personal diet for reasons of choice(e.g. "

@@ -5466,6 +5466,10 @@ msgstr "Handout και πρότυπα"
 msgid "Invalid choice format"
 msgstr "Μη έγκυρη μορφή επιλογής"
 
+#, python-format
+msgid "Invoice for %(event)s"
+msgstr "Τιμολόγιο για %(event)s"
+
 msgid "Invoice number prefix"
 msgstr "Πρόθεμα αριθμού τιμολογίου"
 
@@ -6749,6 +6753,9 @@ msgstr "Περιεχόμενα της ειδικής σελίδας."
 
 msgid "Date of issue of the document"
 msgstr "Ημερομηνία έκδοσης εγγράφου"
+
+msgid "EasyVerein invoice not issued"
+msgstr "Το τιμολόγιο EasyVerein δεν εκδόθηκε"
 
 msgid "Edit your character's details"
 msgstr "Επεξεργάσου τα στοιχεία του χαρακτήρα σου"
@@ -8076,6 +8083,9 @@ msgstr "Δεν έχουν οριστεί ακόμη σχέσεις."
 #, python-format
 msgid "Organization upgraded to version %(v)s."
 msgstr "Ο οργανισμός αναβαθμίστηκε στην έκδοση %(v)s."
+
+msgid "Paid in EasyVerein, and paid back there"
+msgstr "Πληρώθηκαν στο EasyVerein και επιστρέφονται εκεί"
 
 #, python-format
 msgid "Payment overdue: %(amount)s%(currency)s"
@@ -10410,6 +10420,11 @@ msgstr ""
 msgid "No matchmaker questions have been set up for this event yet."
 msgstr "Δεν έχουν οριστεί ακόμη ερωτήσεις Matchmaker για αυτή την εκδήλωση."
 
+msgid "Paid in EasyVerein, and paid back there (not included above)"
+msgstr ""
+"Πληρώθηκαν στο EasyVerein και επιστρέφονται εκεί (δεν περιλαμβάνονται "
+"παραπάνω)"
+
 #, python-format
 msgid "Payments received to date: <b>%(amount).2f %(currency)s</b>."
 msgstr ""
@@ -11130,6 +11145,9 @@ msgid "Symbols for place of birth do not match (check exact municipality)"
 msgstr ""
 "Τα σύμβολα για τον τόπο γέννησης δεν ταιριάζουν (έλεγξε τον ακριβή δήμο)"
 
+msgid "The invoice you received is no longer valid: please do not pay it."
+msgstr "Το τιμολόγιο που έλαβες δεν ισχύει πλέον: μην το πληρώσεις."
+
 msgid "There are no signups for this event, so no payment can be created."
 msgstr ""
 "Δεν υπάρχουν εγγραφές για αυτό το event, επομένως δεν μπορεί να δημιουργηθεί"
@@ -11387,6 +11405,12 @@ msgstr ""
 msgid "View your achievements on your <a href='%(url)s'>public profile</a>."
 msgstr "Δες τα επιτεύγματά σου στο <a href='%(url)s'>δημόσιο προφίλ</a> σου."
 
+#, python-format
+msgid "You can find the payment details <a href='%(url)s'>on this page</a>."
+msgstr ""
+"Μπορείς να βρεις τα στοιχεία πληρωμής <a href='%(url)s'>σε αυτή τη "
+"σελίδα</a>."
+
 msgid "You must create at least one quest type before you can create quests"
 msgstr ""
 "Πρέπει να δημιουργήσεις τουλάχιστον έναν τύπο Quest για να δημιουργήσεις "
@@ -11555,6 +11579,11 @@ msgid "Personal theme preference, overrides the event and organization theme."
 msgstr ""
 "Προτίμηση προσωπικού θέματος, υπερισχύει του θέματος της εκδήλωσης και του "
 "οργανισμού."
+
+msgid "The amount is deducted from what is still to pay: nothing is refunded."
+msgstr ""
+"Το ποσό αφαιρείται από όσα απομένουν να πληρωθούν: δεν επιστρέφονται "
+"χρήματα."
 
 msgid "The original English text as it appears in the code (msgid in gettext)"
 msgstr ""
@@ -12489,6 +12518,11 @@ msgid ""
 msgstr ""
 "Ορισμένες δόσεις έχουν οριστεί και ημερομηνία και ημέρες (αμοιβαία "
 "αποκλειόμενα): %(list)s"
+
+msgid ""
+"The amount is collected by direct debit: you do not need to make a transfer."
+msgstr ""
+"Το ποσό εισπράττεται με άμεση χρέωση: δεν χρειάζεται να κάνεις έμβασμα."
 
 msgid ""
 "The full name of your organization as it will appear throughout the platform"
@@ -13618,6 +13652,14 @@ msgstr ""
 "Έκπτωση που δίνεται σε υπάρχοντα συμμετέχοντα όταν ένας φίλος εγγράφεται με "
 "τον κωδικό του."
 
+#, python-format
+msgid ""
+"Hello! You will find attached the invoice of your registration for "
+"<b>%(event)s</b>."
+msgstr ""
+"Γεια σου! Θα βρεις συνημμένο το τιμολόγιο της εγγραφής σου για "
+"<b>%(event)s</b>."
+
 msgid ""
 "If enabled, displays the original full-sized image instead of the thumbnail "
 "version."
@@ -14193,6 +14235,13 @@ msgstr ""
 " δεδομένα που ανεβάζεις."
 
 msgid ""
+"The money paid in EasyVerein is paid back there: refund at most the rest of "
+"the payments"
+msgstr ""
+"Τα χρήματα που πληρώθηκαν στο EasyVerein επιστρέφονται εκεί: επίστρεψε το "
+"πολύ το υπόλοιπο των πληρωμών"
+
+msgid ""
 "Total amount of money expected if all registered participants fully pay "
 "their due amount"
 msgstr ""
@@ -14631,6 +14680,14 @@ msgid ""
 msgstr ""
 "Με λύπη σε ενημερώνουμε ότι το αίτημά σου να εγγραφείς στο <b>%(event)s</b> "
 "δεν έγινε δεκτό."
+
+#, python-format
+msgid ""
+"We will transfer %(amount)s EUR back to you; the rest was not paid yet and "
+"is no longer due."
+msgstr ""
+"Θα σου επιστρέψουμε %(amount)s EUR με έμβασμα· το υπόλοιπο δεν είχε πληρωθεί"
+" ακόμη και δεν οφείλεται πλέον."
 
 msgid ""
 "You can indicate a template event from which functionality and "
@@ -18039,6 +18096,16 @@ msgstr ""
 "Οι συμμετέχοντες με επιβεβαιωμένη εγγραφή εντάσσονται αυτόματα στην ομάδα "
 "Mattermost της εκδήλωσης και στα κανάλια του εισιτηρίου τους ή προσκαλούνται"
 " μέσω email αν δεν έχουν ακόμη λογαριασμό"
+
+#, python-format
+msgid ""
+"The EasyVerein invoice of the registration of %(member)s to %(event)s could "
+"not be issued or updated. Please check the EasyVerein configuration; other "
+"registrations may be affected."
+msgstr ""
+"Δεν ήταν δυνατή η έκδοση ή η ενημέρωση του τιμολογίου EasyVerein για την "
+"εγγραφή του μέλους %(member)s στην εκδήλωση %(event)s. Έλεγξε τις ρυθμίσεις "
+"του EasyVerein· ενδέχεται να επηρεάζονται και άλλες εγγραφές."
 
 msgid ""
 "Fill in this field if you follow a personal diet for reasons of choice(e.g. "

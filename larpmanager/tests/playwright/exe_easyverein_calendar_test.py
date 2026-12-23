@@ -55,15 +55,19 @@ def test_exe_easyverein_calendar(pw_page: Any) -> None:
         page.locator("#id_easyverein_calendar_id").fill("42")
         submit_confirm(page)
 
+        # The sessions already visible are published as soon as the calendar is set
+        path, payload = mock_post.call_args.args[1:]
+        assert path == "event"
+        assert payload["calendar"] == 42
+
         run = Run.objects.get(event__slug="test", number=1)
         run.start = date(2027, 5, 1)
         run.end = date(2027, 5, 3)
         run.development = DevelopStatus.SHOW
         run.save()
 
-        path, payload = mock_post.call_args.args[1:]
-        assert path == "event"
-        assert payload["calendar"] == 42
+        path, payload = mock_patch.call_args.args[1:]
+        assert path == "event/700"
         assert payload["start"] == "2027-05-01T00:00:00"
 
         run.development = DevelopStatus.CANC
