@@ -23,16 +23,20 @@
 from datetime import date
 from unittest.mock import patch
 
+from background_task.models import Task
 from django.core.cache import cache
+from django.test import override_settings
+from django.utils import timezone
 
-from larpmanager.cache.config import save_single_config
+from larpmanager.cache.config import get_association_config, save_single_config
 from larpmanager.cache.feature import reset_association_features
+from larpmanager.forms.association import ExeConfigForm
 from larpmanager.models.base import Feature
 from larpmanager.models.event import DevelopStatus, Event, Run
 from larpmanager.models.miscellanea import EasyvereinLink
 from larpmanager.tests.unit.base import BaseTestCase
-from larpmanager.utils.services.easyverein import EasyvereinClient, save_easyverein_token
-from larpmanager.utils.services.easyverein_calendar import LINK_RUN, sync_missing_calendar_events, sync_run_calendar
+from larpmanager.utils.services.easyverein.calendar import LINK_RUN, sync_missing_calendar_events, sync_run_calendar
+from larpmanager.utils.services.easyverein.client import EasyvereinClient, EasyvereinError, save_easyverein_token
 
 
 class TestEasyvereinCalendar(BaseTestCase):
@@ -121,6 +125,42 @@ class TestEasyvereinCalendar(BaseTestCase):
         assert self.mocks["delete"].call_args.args[1] == "event/700"
         assert not EasyvereinLink.objects.filter(kind=LINK_RUN).exists()
 
+    def test_event_deleted_in_easyverein(self) -> None:
+        """An event deleted by hand in EasyVerein is published again, or its deletion taken as done."""
+        sync_run_calendar(self.run.id)
+        missing = EasyvereinError("gone", status=404)
+        self.mocks["get"].side_effect = missing
+        self.mocks["post"].return_value = {"id": 701}
+        sync_run_calendar(self.run.id)
+        assert EasyvereinLink.objects.get(kind=LINK_RUN, object_id=self.run.id).easyverein_id == "701"
+
+        # Other errors keep the link
+        self.mocks["get"].side_effect = EasyvereinError("down", status=500)
+        sync_run_calendar(self.run.id)
+        assert EasyvereinLink.objects.get(kind=LINK_RUN, object_id=self.run.id).easyverein_id == "701"
+        assert self.mocks["post"].call_count == 2
+
+        self.mocks["delete"].side_effect = missing
+        self._set(development=DevelopStatus.START)
+        sync_run_calendar(self.run.id)
+        assert not EasyvereinLink.objects.filter(kind=LINK_RUN).exists()
+
+    @override_settings(AUTO_BACKGROUND_TASKS=False)
+    def test_change_during_sync_is_queued(self) -> None:
+        """A sync is queued again while the same one runs, not while it waits; overlapping syncs are postponed."""
+        sync_run_calendar(self.run.id)
+        sync_run_calendar(self.run.id)
+        assert Task.objects.count() == 1
+        Task.objects.update(locked_by="1", locked_at=timezone.now())
+        sync_run_calendar(self.run.id)
+        assert Task.objects.count() == 2
+
+        Task.objects.all().delete()
+        cache.add(f"easyverein_calendar_lock_{self.run.id}", 1)
+        sync_run_calendar.task_function(self.run.id)
+        self.mocks["post"].assert_not_called()
+        assert Task.objects.get().run_at > timezone.now()
+
     def test_without_calendar(self) -> None:
         """Nothing is sent without a configured calendar."""
         save_single_config(self.association, "easyverein_calendar_id", "")
@@ -165,3 +205,50 @@ class TestEasyvereinCalendar(BaseTestCase):
         assert "<script>" not in description
         assert description.endswith(f"/{self.run.get_slug()}/</p>")
         assert "href" not in description
+
+    def test_failed_removal_is_retried(self) -> None:
+        """A session hidden while EasyVerein is down is removed by the daily job."""
+        sync_run_calendar(self.run.id)
+        self._set(development=DevelopStatus.START)
+        self.mocks["delete"].side_effect = EasyvereinError("down", status=503)
+        sync_run_calendar(self.run.id)
+        assert EasyvereinLink.objects.filter(kind=LINK_RUN).exists()
+
+        self.mocks["delete"].side_effect = None
+        assert sync_missing_calendar_events() == 1
+        assert not EasyvereinLink.objects.filter(kind=LINK_RUN).exists()
+        assert sync_missing_calendar_events() == 0
+
+    def test_failed_update_is_retried(self) -> None:
+        """A change lost while EasyVerein is down is sent by the daily job, once."""
+        sync_run_calendar(self.run.id)
+        self._set(development=DevelopStatus.CANC)
+        self.mocks["patch"].side_effect = EasyvereinError("down", status=503)
+        sync_run_calendar(self.run.id)
+        self.mocks["patch"].side_effect = None
+        assert sync_missing_calendar_events() == 1
+        assert self.mocks["patch"].call_args.args[2]["canceled"]
+        assert sync_missing_calendar_events() == 0
+
+    def _save_configuration(self, **values: str) -> None:
+        """Save the configuration page of the organization, with some values changed."""
+        params = {"association_id": self.association.id, "features": {"easyverein": 1}, "request": None}
+        form = ExeConfigForm(instance=self.association, context=params)
+        data = {name: form.initial.get(name) or "" for name in form.fields}
+        form = ExeConfigForm({**data, **values}, instance=self.association, context=params)
+        assert form.is_valid(), form.errors
+        with self.captureOnCommitCallbacks(execute=True):
+            form.save()
+
+    def test_changed_options_update_published_sessions(self) -> None:
+        """Making the events private again updates the published ones; an unrelated change does not."""
+        save_single_config(self.association, "easyverein_calendar_public", "True")
+        sync_run_calendar(self.run.id)
+        assert self.mocks["post"].call_args.args[2]["isPublic"]
+        instructions = '<p><a href="https://bank.example/help">Help</a></p>'
+        self._save_configuration(easyverein_payment_info=instructions, easyverein_calendar_public="on")
+        self.mocks["patch"].assert_not_called()
+        assert get_association_config(self.association.id, "easyverein_payment_info") == instructions
+
+        self._save_configuration(easyverein_calendar_public="")
+        assert self.mocks["patch"].call_args.args[2]["isPublic"] is False

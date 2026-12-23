@@ -35,19 +35,23 @@ from urllib.parse import urlparse
 import phonenumbers
 import pycountry
 import requests
+import urllib3
+from django.core.exceptions import ValidationError
 from django.core.files.base import ContentFile
+from django.db import DatabaseError, transaction
 from django.utils import timezone
 
 from larpmanager.cache.config import get_association_config, get_member_config, save_single_config
 from larpmanager.models.member import Member, MemberConfig
-from larpmanager.utils.services.easyverein import (
+from larpmanager.utils.larpmanager.tasks import background_auto
+from larpmanager.utils.services.easyverein.client import (
     EasyvereinClient,
     EasyvereinError,
     get_easyverein_orgs,
     get_org_client,
     is_easyverein_active,
 )
-from larpmanager.utils.services.easyverein_login import get_claim_org
+from larpmanager.utils.services.easyverein.login import get_claim_org
 
 logger = logging.getLogger(__name__)
 
@@ -430,18 +434,30 @@ def _is_resigned(resignation_date: Any) -> bool:
     return parsed is not None and parsed <= timezone.localdate()
 
 
+def _fit_field(field: str, value: Any) -> Any:
+    """Return the value of a member field, a text cut to the length of the field."""
+    return value[: Member._meta.get_field(field).max_length] if isinstance(value, str) else value  # noqa: SLF001
+
+
 def apply_easyverein_profile(member: Member, profile: dict) -> None:
     """Update the member fields and the EasyVerein status from normalized profile data."""
     changed = False
+    managed = set(get_easyverein_managed_fields(member.id))
     for field in EASYVEREIN_LOCKED_FIELDS:
-        value = profile.get(field)
-        if field == "phone_contact" and value and _phone_taken(member, value):
+        if field not in profile:
+            # Not provided by this source: e.g. the API sync does not read the custom fields
             continue
-        if value and str(getattr(member, field) or "") != str(value):
+        value = _fit_field(field, profile[field])
+        if not value or (field == "phone_contact" and _phone_taken(member, value)):
+            managed.discard(field)
+            continue
+        managed.add(field)
+        if str(getattr(member, field) or "") != str(value):
             setattr(member, field, value)
             changed = True
     if changed:
         member.save()
+    save_single_config(member, "easyverein_fields", json.dumps(sorted(managed)))
 
     if profile.get("member_id"):
         save_single_config(member, "easyverein_member_id", profile["member_id"])
@@ -469,13 +485,30 @@ def contact_config_name(org: str, suffix: str = "id") -> str:
 
 
 def _phone_taken(member: Member, phone: str) -> bool:
-    """Return whether another member already has the phone number (it must be unique)."""
-    return Member.objects.filter(phone_contact=phone).exclude(pk=member.pk).exists()
+    """Return whether another member already has the phone number: it must be unique, deleted members included."""
+    return Member.all_objects.filter(phone_contact=phone).exclude(pk=member.pk).exists()
 
 
 def is_easyverein_linked(member_id: int) -> bool:
     """Return whether the member is linked to an EasyVerein member."""
     return bool(get_member_config(member_id, "easyverein_member_id"))
+
+
+def is_linked_to_association(member_id: int, association_id: int) -> bool:
+    """Return whether the member is linked to a member of the EasyVerein organizations of the association token."""
+    if not is_easyverein_linked(member_id):
+        return False
+    org = get_member_config(member_id, "easyverein_org")
+    return bool(org) and org in get_easyverein_orgs(association_id)
+
+
+def get_easyverein_managed_fields(member_id: int) -> list[str]:
+    """Return the profile fields of the member whose value was provided by EasyVerein."""
+    try:
+        fields = json.loads(get_member_config(member_id, "easyverein_fields") or "[]")
+    except (TypeError, ValueError):
+        return []
+    return [field for field in EASYVEREIN_LOCKED_FIELDS if field in fields] if isinstance(fields, list) else []
 
 
 def get_easyverein_groups(member_id: int) -> list[str]:
@@ -517,9 +550,9 @@ def _configured_groups(association_id: int, config_name: str) -> set[str]:
 def is_easyverein_association_member(member_id: int, association_id: int) -> bool:
     """Return whether the member is an active member of the association in EasyVerein.
 
-    Without configured member groups, every active member counts.
+    Without configured member groups, every active member of its EasyVerein organizations counts.
     """
-    if not is_easyverein_active_member(member_id):
+    if not is_linked_to_association(member_id, association_id) or not is_easyverein_active_member(member_id):
         return False
     required = _configured_groups(association_id, "easyverein_member_groups")
     if not required:
@@ -529,7 +562,7 @@ def is_easyverein_association_member(member_id: int, association_id: int) -> boo
 
 def is_easyverein_department_member(member_id: int, association_id: int) -> bool:
     """Return whether the member belongs to one of the department groups of the organization."""
-    if not is_easyverein_active_member(member_id):
+    if not is_linked_to_association(member_id, association_id) or not is_easyverein_active_member(member_id):
         return False
     required = _configured_groups(association_id, "easyverein_department_groups")
     return bool(required & {name.lower() for name in get_easyverein_groups(member_id)})
@@ -561,7 +594,8 @@ def download_easyverein_picture(member: Member, url: str, client: EasyvereinClie
         if not response.headers.get("Content-Type", "").startswith("image/"):
             return
         content = response.raw.read(EASYVEREIN_PICTURE_MAX_SIZE + 1, decode_content=True)
-    except requests.RequestException as err:
+    except (requests.RequestException, urllib3.exceptions.HTTPError) as err:
+        # Reading the raw body raises the errors of urllib3
         logger.warning("Cannot download EasyVerein picture of member %s: %s", member.id, err)
         return
     if len(content) > EASYVEREIN_PICTURE_MAX_SIZE:
@@ -576,7 +610,7 @@ def _login_client(association_id: int | None, org: str) -> EasyvereinClient | No
     """Return the client to read a member who logged in: of the login organization if its token reaches them."""
     if association_id and is_easyverein_active(association_id) and org in get_easyverein_orgs(association_id):
         try:
-            return EasyvereinClient(association_id)
+            return EasyvereinClient(association_id, interactive=True)
         except EasyvereinError as err:
             logger.warning("EasyVerein client of association %s not usable: %s", association_id, err)
     return get_org_client(org)
@@ -602,9 +636,12 @@ def sync_member_from_login(member: Member, extra_data: dict, association_id: int
             profile[field] = api_profile[field]
     apply_easyverein_profile(member, profile)
     download_easyverein_picture(member, profile.get("picture", ""), client)
+    if client and not api_data:
+        # The login does not wait for a slow EasyVerein: groups and membership are read again in the background
+        sync_easyverein_member(member.id)
 
     # Invoices that could not be issued before (e.g. EasyVerein unreachable) are retried at login
-    from larpmanager.utils.services.easyverein_invoice import sync_member_missing_invoices  # noqa: PLC0415  # circular
+    from larpmanager.utils.services.easyverein.invoice import sync_member_missing_invoices  # noqa: PLC0415  # circular
 
     sync_member_missing_invoices(member.id)
 
@@ -619,6 +656,16 @@ def fetch_easyverein_member(client: EasyvereinClient | None, easyverein_id: str)
         logger.warning("Cannot load EasyVerein member %s: %s", easyverein_id, err)
         return None
     return data if isinstance(data, dict) else None
+
+
+@background_auto(queue="easyverein", skip_duplicates=True)
+def sync_easyverein_member(member_id: int) -> None:
+    """Refresh data and status of a linked member from the EasyVerein API."""
+    easyverein_id = get_member_config(member_id, "easyverein_member_id")
+    org = get_member_config(member_id, "easyverein_org") or ""
+    client = get_org_client(org, interactive=False) if easyverein_id else None
+    if client:
+        _sync_org_members(client, org, [easyverein_id], {easyverein_id: member_id})
 
 
 def sync_easyverein_members() -> int:
@@ -648,7 +695,7 @@ def sync_easyverein_members() -> int:
 
     updated = 0
     for org, easyverein_ids in by_org.items():
-        client = get_org_client(org)
+        client = get_org_client(org, interactive=False)
         if not client:
             logger.warning("No EasyVerein token reaches organization %r: %s members skipped", org, len(easyverein_ids))
             continue
@@ -675,11 +722,24 @@ def _sync_org_members(client: EasyvereinClient, org: str, easyverein_ids: list[s
                 continue
             found.add(profile["member_id"])
             profile["org"] = org
-            member = Member.objects.get(pk=member_id)
-            apply_easyverein_profile(member, profile)
-            download_easyverein_picture(member, profile.get("picture", ""), client)
-            updated += 1
+            updated += _sync_org_member(client, member_id, profile)
 
-        for missing in set(chunk) - found:
-            save_single_config(Member.objects.get(pk=links[missing]), "easyverein_resigned", "True")
+        missing_ids = [links[missing] for missing in set(chunk) - found]
+        for member in Member.objects.filter(pk__in=missing_ids):
+            save_single_config(member, "easyverein_resigned", "True")
     return updated
+
+
+def _sync_org_member(client: EasyvereinClient, member_id: int, profile: dict) -> bool:
+    """Refresh a linked member; return whether it was updated: one that cannot be saved is logged and skipped."""
+    member = Member.objects.filter(pk=member_id).first()
+    if not member:
+        return False
+    try:
+        with transaction.atomic():
+            apply_easyverein_profile(member, profile)
+        download_easyverein_picture(member, profile.get("picture", ""), client)
+    except (DatabaseError, ValidationError, ValueError, OSError):
+        logger.exception("EasyVerein sync of member %s failed", member_id)
+        return False
+    return True

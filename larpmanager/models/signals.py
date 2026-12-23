@@ -360,8 +360,8 @@ from larpmanager.utils.services.character import (
     reset_campaign_character_status,
     update_character_referenced_chars_background,
 )
-from larpmanager.utils.services.easyverein_calendar import queue_event_calendar, queue_run_calendar
-from larpmanager.utils.services.easyverein_invoice import queue_registration_invoice
+from larpmanager.utils.services.easyverein.calendar import queue_event_calendar, queue_run_calendar
+from larpmanager.utils.services.easyverein.invoice import queue_registration_invoice
 from larpmanager.utils.services.event import (
     assign_previous_campaign_character,
     create_default_event_setup,

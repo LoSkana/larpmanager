@@ -68,7 +68,7 @@ from larpmanager.models.member import (
 from larpmanager.utils.core.common import get_recaptcha_secrets
 from larpmanager.utils.core.validators import FileTypeValidator
 from larpmanager.utils.larpmanager.tasks import my_send_mail
-from larpmanager.utils.services.easyverein_member import EASYVEREIN_LOCKED_FIELDS, is_easyverein_linked
+from larpmanager.utils.services.easyverein.member import get_easyverein_managed_fields, is_easyverein_linked
 from larpmanager.utils.users.member import NOTHING_TO_REPORT_FIELDS, is_uninformative_answer
 
 if TYPE_CHECKING:
@@ -548,13 +548,13 @@ class BaseProfileForm(BaseModelForm):
         }
 
     def _lock_easyverein_fields(self) -> None:
-        """Make read-only the filled fields synchronized from EasyVerein, for linked members."""
+        """Make read-only the fields whose value comes from EasyVerein, for linked members."""
         if "easyverein" not in self.params.get("features", {}) or not self.instance.pk:
             return
         if not is_easyverein_linked(self.instance.pk):
             return
 
-        for field_name in EASYVEREIN_LOCKED_FIELDS:
+        for field_name in get_easyverein_managed_fields(self.instance.pk):
             value = getattr(self.instance, field_name, None)
             if field_name not in self.fields or not value:
                 continue

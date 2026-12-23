@@ -25,16 +25,21 @@ from __future__ import annotations
 import logging
 import re
 import time
+from contextlib import contextmanager
 from http import HTTPStatus
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from urllib.parse import urlparse
 
 import requests
 from cryptography.fernet import Fernet, InvalidToken
+from django.db import connection
 
 from larpmanager.cache.config import get_association_config, save_single_config_by_id
 from larpmanager.cache.feature import get_association_features
 from larpmanager.models.association import Association
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
 
 logger = logging.getLogger(__name__)
 
@@ -55,7 +60,43 @@ EASYVEREIN_SECRET_CONFIGS = (EASYVEREIN_TOKEN_CONFIG, EASYVEREIN_OIDC_SECRET_CON
 
 
 class EasyvereinError(Exception):
-    """Raised when the EasyVerein API cannot be reached or returns an error."""
+    """Raised when the EasyVerein API cannot be reached or returns an error, with its HTTP status if any."""
+
+    def __init__(self, message: str = "", *, status: int | None = None) -> None:
+        """Store the HTTP status of the response, None if there was no response."""
+        super().__init__(message)
+        self.status = status
+
+    @property
+    def is_not_found(self) -> bool:
+        """Return whether the requested object does not exist in EasyVerein."""
+        return self.status == HTTPStatus.NOT_FOUND
+
+
+@contextmanager
+def exclusive_lock(name: str, object_id: int) -> Iterator[bool]:
+    """Yield whether this process is the only one working on an object; never waits for another one.
+
+    A database advisory lock: it holds no row and needs no open transaction, so it can be kept during
+    slow requests, and it is released by the database if the process dies.
+    """
+    key = f"easyverein:{name}:{object_id}"
+    # In a transaction the lock lasts until its end: a failed transaction could not release it
+    in_transaction = connection.in_atomic_block
+    function = "pg_try_advisory_xact_lock" if in_transaction else "pg_try_advisory_lock"
+    with connection.cursor() as cursor:
+        cursor.execute(f"SELECT {function}(hashtextextended(%s, 0))", [key])
+        acquired = cursor.fetchone()[0]
+    try:
+        yield acquired
+    finally:
+        if acquired and not in_transaction:
+            with connection.cursor() as cursor:
+                cursor.execute("SELECT pg_advisory_unlock(hashtextextended(%s, 0))", [key])
+
+
+class EasyvereinBusyError(EasyvereinError):
+    """Raised when another process is already synchronizing the same object."""
 
 
 def is_easyverein_active(association_id: int) -> bool:
@@ -86,9 +127,9 @@ def save_easyverein_token(association_id: int, token: str) -> None:
     )
 
 
-def decrypt_association_secret(association_id: int, config_name: str) -> str:
+def decrypt_association_secret(association_id: int, config_name: str, *, bypass_cache: bool = False) -> str:
     """Return a secret config of an organization decrypted with its key, or an empty string."""
-    encrypted = get_association_config(association_id, config_name)
+    encrypted = get_association_config(association_id, config_name, bypass_cache=bypass_cache)
     if not encrypted:
         return ""
     try:
@@ -98,15 +139,16 @@ def decrypt_association_secret(association_id: int, config_name: str) -> str:
         return ""
 
 
-def get_association_token(association_id: int) -> str:
+def get_association_token(association_id: int, *, bypass_cache: bool = False) -> str:
     """Return the decrypted API token set by an organization, or an empty string."""
-    return decrypt_association_secret(association_id, EASYVEREIN_TOKEN_CONFIG)
+    return decrypt_association_secret(association_id, EASYVEREIN_TOKEN_CONFIG, bypass_cache=bypass_cache)
 
 
-def get_easyverein_orgs(association_id: int) -> list[str]:
+def get_easyverein_orgs(association_id: int, *, interactive: bool = True) -> list[str]:
     """Return the ids of the EasyVerein organizations reached by the token of an organization (its own first).
 
-    Asked to the API once and stored; saving a new token clears them.
+    Asked to the API once and stored; saving a new token clears them. Empty if they cannot be told now:
+    background tasks, not interactive, wait for slow replies and rate limits before giving up.
     """
     stored = str(get_association_config(association_id, EASYVEREIN_ORGS_CONFIG) or "")
     if stored:
@@ -114,7 +156,7 @@ def get_easyverein_orgs(association_id: int) -> list[str]:
     if not is_easyverein_active(association_id):
         return []
     try:
-        data = EasyvereinClient(association_id).get("organization", {"query": "{id}"})
+        data = EasyvereinClient(association_id, interactive=interactive).get("organization", {"query": "{id}"})
     except EasyvereinError as err:
         logger.warning("Cannot load the EasyVerein organization of association %s: %s", association_id, err)
         return []
@@ -126,15 +168,17 @@ def get_easyverein_orgs(association_id: int) -> list[str]:
     return orgs
 
 
-def get_org_client(org: str) -> EasyvereinClient | None:
+def get_org_client(org: str, *, interactive: bool = True) -> EasyvereinClient | None:
     """Return the client of an organization whose token reaches the given EasyVerein organization."""
     if not org:
         return None
     for association_id in Association.objects.order_by("id").values_list("id", flat=True):
-        if not is_easyverein_active(association_id) or org not in get_easyverein_orgs(association_id):
+        if not is_easyverein_active(association_id):
+            continue
+        if org not in get_easyverein_orgs(association_id, interactive=interactive):
             continue
         try:
-            return EasyvereinClient(association_id)
+            return EasyvereinClient(association_id, interactive=interactive)
         except EasyvereinError as err:
             logger.warning("EasyVerein client of association %s not usable: %s", association_id, err)
     return None
@@ -154,6 +198,7 @@ class EasyvereinClient:
         wait for rate limits, failing instead.
         """
         self.association_id = association_id
+        self.interactive = interactive
         self.timeout = EASYVEREIN_INTERACTIVE_TIMEOUT if interactive else EASYVEREIN_TIMEOUT
         self.max_retries = 0 if interactive else EASYVEREIN_MAX_RETRIES
         version = str(get_association_config(association_id, "easyverein_api_version") or "").strip().strip("/")
@@ -170,8 +215,21 @@ class EasyvereinClient:
     @property
     def org(self) -> str:
         """Return the id of the EasyVerein organization of the token, empty if unknown."""
-        orgs = get_easyverein_orgs(self.association_id)
+        orgs = get_easyverein_orgs(self.association_id, interactive=self.interactive)
         return orgs[0] if orgs else ""
+
+    def require_org(self) -> str:
+        """Return the id of the EasyVerein organization of the token.
+
+        Raises:
+            EasyvereinError: It cannot be told now, so neither can who is a member of it.
+
+        """
+        org = self.org
+        if not org:
+            msg = f"EasyVerein organization of association {self.association_id} unknown"
+            raise EasyvereinError(msg)
+        return org
 
     def _url(self, path: str) -> str:
         """Build the absolute URL of an endpoint; absolute URLs must point to the configured host."""
@@ -212,12 +270,19 @@ class EasyvereinClient:
                 continue
             break
 
+        if response.status_code == HTTPStatus.UNAUTHORIZED and self._reload_token():
+            return self.request(method, path, params=params, payload=payload, refresh=refresh)
+
         if refresh and response.headers.get("tokenRefreshNeeded", "").lower() in ("true", "1"):
-            self.refresh_token()
+            try:
+                self.refresh_token()
+            except EasyvereinError:
+                # The request itself was performed: its result must reach the caller
+                logger.exception("EasyVerein token refresh failed for association %s", self.association_id)
 
         if response.status_code >= HTTPStatus.BAD_REQUEST:
             msg = f"EasyVerein {method} {path} returned {response.status_code}: {response.text[:500]}"
-            raise EasyvereinError(msg)
+            raise EasyvereinError(msg, status=response.status_code)
 
         if not response.content:
             return None
@@ -236,8 +301,22 @@ class EasyvereinClient:
             wait = EASYVEREIN_MAX_RETRY_WAIT
         return max(1, min(wait, EASYVEREIN_MAX_RETRY_WAIT))
 
+    def _reload_token(self) -> bool:
+        """Take the stored token again if another process replaced it meanwhile; return whether it changed."""
+        token = get_association_token(self.association_id, bypass_cache=True)
+        if not token or token == self.token:
+            return False
+        self.token = token
+        return True
+
     def refresh_token(self) -> None:
-        """Replace the stored token with the one returned by the refresh endpoint."""
+        """Replace the stored token with a new one, unless another process does it or already did."""
+        with exclusive_lock("token", self.association_id) as acquired:
+            if acquired and not self._reload_token():
+                self._request_new_token()
+
+    def _request_new_token(self) -> None:
+        """Store the token returned by the refresh endpoint."""
         data = self.request("GET", "refresh-token", refresh=False) or {}
         new_token = next((data[key] for key in ("Bearer", "token", "key") if data.get(key)), None)
         if not new_token:

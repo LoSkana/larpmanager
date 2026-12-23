@@ -20,16 +20,19 @@
 
 """Tests for the EasyVerein API client."""
 
+from collections.abc import Iterator
+from contextlib import contextmanager
 from typing import Any
 from unittest.mock import MagicMock, patch
 
+import requests
 from django.core.cache import cache
 
 from larpmanager.cache.config import get_association_config, reset_association_configs, save_single_config
 from larpmanager.cache.feature import reset_association_features
 from larpmanager.models.base import Feature
 from larpmanager.tests.unit.base import BaseTestCase
-from larpmanager.utils.services.easyverein import (
+from larpmanager.utils.services.easyverein.client import (
     EASYVEREIN_TOKEN_CONFIG,
     EasyvereinClient,
     EasyvereinError,
@@ -94,13 +97,52 @@ class TestEasyvereinClient(BaseTestCase):
         self.assertEqual(client.token, "new-token")
         self.assertEqual(get_association_token(self.association.id), "new-token")
 
+    def test_failed_token_refresh_keeps_the_result(self) -> None:
+        """The result of a performed request is returned also if the token refresh after it fails."""
+        client = EasyvereinClient(self.association.id)
+        responses = [_response(body={"id": 5}, headers={"tokenRefreshNeeded": "true"}), requests.ConnectionError("x")]
+        with patch.object(client.session, "request", side_effect=responses):
+            self.assertEqual(client.post("event", {}), {"id": 5})
+        self.assertEqual(client.token, "old-token")
+
+    def test_token_replaced_by_another_process(self) -> None:
+        """A client whose token was replaced meanwhile takes the stored one, and does not replace it again."""
+        refused, told = EasyvereinClient(self.association.id), EasyvereinClient(self.association.id)
+        save_easyverein_token(self.association.id, "newer")
+        replies = [_response(401, {"detail": "invalid"}), _response(200, {"id": 1})]
+        with patch.object(refused.session, "request", side_effect=replies) as mock_request:
+            assert refused.get("member/1") == {"id": 1}
+        assert mock_request.call_args.kwargs["headers"]["Authorization"] == "Bearer newer"
+
+        reply = _response(200, {"id": 1}, {"tokenRefreshNeeded": "True"})
+        with patch.object(told.session, "request", return_value=reply) as mock_request:
+            told.get("member/1")
+        mock_request.assert_called_once()
+        assert told.token == "newer"
+
+    def test_token_refreshed_by_one_process(self) -> None:
+        """While another process refreshes the token, it is not refreshed twice."""
+        client = EasyvereinClient(self.association.id)
+
+        @contextmanager
+        def busy(_name: str, _object_id: int) -> Iterator[bool]:
+            yield False
+
+        reply = _response(200, {"id": 1}, {"tokenRefreshNeeded": "True"})
+        with (
+            patch("larpmanager.utils.services.easyverein.client.exclusive_lock", new=busy),
+            patch.object(client.session, "request", return_value=reply) as mock_request,
+        ):
+            client.get("member/1")
+        mock_request.assert_called_once()
+
     def test_rate_limit_retry(self) -> None:
         """A 429 response is retried after the Retry-After delay."""
         client = EasyvereinClient(self.association.id)
         responses = [_response(429, body={}, headers={"Retry-After": "2"}), _response(body={"id": 1})]
         with (
             patch.object(client.session, "request", side_effect=responses),
-            patch("larpmanager.utils.services.easyverein.time.sleep") as mock_sleep,
+            patch("larpmanager.utils.services.easyverein.client.time.sleep") as mock_sleep,
         ):
             self.assertEqual(client.get("member/1"), {"id": 1})
         mock_sleep.assert_called_once_with(2)
@@ -110,9 +152,10 @@ class TestEasyvereinClient(BaseTestCase):
         client = EasyvereinClient(self.association.id)
         with (
             patch.object(client.session, "request", return_value=_response(404, body={"detail": "x"})),
-            self.assertRaises(EasyvereinError),
+            self.assertRaises(EasyvereinError) as raised,
         ):
             client.get("member/99")
+        self.assertTrue(raised.exception.is_not_found)
 
     def test_get_all_follows_pagination(self) -> None:
         """All the pages of a list endpoint are collected."""
@@ -147,7 +190,7 @@ class TestEasyvereinClient(BaseTestCase):
             patch.object(
                 client.session, "request", return_value=_response(429, body={}, headers={"Retry-After": "60"})
             ) as mock_request,
-            patch("larpmanager.utils.services.easyverein.time.sleep") as mock_sleep,
+            patch("larpmanager.utils.services.easyverein.client.time.sleep") as mock_sleep,
             self.assertRaises(EasyvereinError),
         ):
             client.get("member/1")
@@ -157,7 +200,7 @@ class TestEasyvereinClient(BaseTestCase):
     def test_organizations_asked_once(self) -> None:
         """The EasyVerein organizations of the token are asked once and stored; a client of the org is found."""
         with patch(
-            "larpmanager.utils.services.easyverein.EasyvereinClient.get",
+            "larpmanager.utils.services.easyverein.client.EasyvereinClient.get",
             return_value={"results": [{"id": 2143}, {"id": 2200}]},
         ) as mock_get:
             assert get_easyverein_orgs(self.association.id) == ["2143", "2200"]

@@ -34,8 +34,8 @@ from playwright.sync_api import expect
 from larpmanager.models.registration import Registration, RegistrationTicket
 from larpmanager.tests.unit.test_easyverein_invoice import FakeEasyverein
 from larpmanager.tests.utils import expect_normalized, go_to, login_orga, submit, submit_confirm, submit_register
-from larpmanager.utils.services.easyverein import EasyvereinClient
-from larpmanager.utils.services.easyverein_invoice import sync_easyverein_payments, sync_registration_invoice
+from larpmanager.utils.services.easyverein.client import EasyvereinClient
+from larpmanager.utils.services.easyverein.invoice import sync_easyverein_payments, sync_registration_invoice
 
 pytestmark = pytest.mark.e2e
 

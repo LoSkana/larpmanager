@@ -84,20 +84,40 @@ def _get_checkin_qr_attachment(instance: Registration, event_id: int) -> tuple[s
 REGISTRATION_MAIL_NEW = "new"
 REGISTRATION_MAIL_UPDATE = "update"
 REGISTRATION_MAIL_CANCEL = "cancel"
+# Only brings the EasyVerein invoice: of a registration still to confirm, or issued after its own mail
+REGISTRATION_MAIL_INVOICE = "invoice"
 
 
 def _defer_to_invoice(instance: Registration, kind: str) -> bool:
     """Return whether the mail to the participant waits for the EasyVerein invoice, to be sent with it."""
     # Imported here: the EasyVerein services import the mail utilities
-    from larpmanager.utils.services.easyverein_mail import defer_registration_mail  # noqa: PLC0415
+    from larpmanager.utils.services.easyverein.mail import defer_registration_mail  # noqa: PLC0415
 
     return defer_registration_mail(instance, kind)
+
+
+def _has_issued_invoice(instance: Registration) -> bool:
+    """Return whether the participant got an EasyVerein invoice, that must not be paid once cancelled."""
+    # Imported here: the EasyVerein services import the mail utilities
+    from larpmanager.utils.services.easyverein.invoice import has_issued_invoice  # noqa: PLC0415
+
+    return has_issued_invoice(instance)
+
+
+def _get_void_invoice_text(instance: Registration) -> str:
+    """Return the text telling not to pay the invoice of a cancelled registration, empty if none is left unpaid."""
+    if instance.tot_payed > 0 or not _has_issued_invoice(instance):
+        return ""
+    return "<br /><br />" + _("The invoice you received is no longer valid: please do not pay it.")
 
 
 def send_registration_status_mail(instance: Registration, kind: str, extra_attachments: list | None = None) -> None:
     """Send the participant the mail of a new, updated or cancelled registration, with further attachments."""
     if kind == REGISTRATION_MAIL_CANCEL:
         _send_registration_cancellation_mail(instance, extra_attachments)
+        return
+    if kind == REGISTRATION_MAIL_INVOICE:
+        _send_registration_invoice_mail(instance, extra_attachments)
         return
 
     email_context = {"event": instance.run, "user": instance.member}
@@ -148,12 +168,26 @@ def send_registration_status_mail(instance: Registration, kind: str, extra_attac
         )
 
 
+def _send_registration_invoice_mail(instance: Registration, extra_attachments: list | None = None) -> None:
+    """Send the participant the invoice of the registration."""
+    payment_url = get_association_url("accounting/pay", get_run_association_id(instance.run_id))
+    email_context = {"event": instance.run, "url": f"{payment_url}/{instance.run.get_slug()}"}
+    with override(instance.member.language):
+        email_subject = hdr_run(instance.run_id) + _("Invoice for %(event)s") % email_context
+        email_body = (
+            _("Hello! You will find attached the invoice of your registration for <b>%(event)s</b>.") % email_context
+        )
+        email_body += " " + _("You can find the payment details <a href='%(url)s'>on this page</a>.") % email_context
+        my_send_mail(email_subject, email_body, instance.member, instance.run, extra_attachments=extra_attachments)
+
+
 def _send_registration_cancellation_mail(instance: Registration, extra_attachments: list | None = None) -> None:
     """Send the participant the confirmation of the cancellation of the registration."""
     email_context = {"event": instance.run, "user": instance.member}
     with override(instance.member.language):
         email_subject = hdr_run(instance.run_id) + _("Registration cancelled for %(event)s") % email_context
         email_body = _("Your registration for this event has been successfully cancelled. We are sorry to see you go!")
+        email_body += _get_void_invoice_text(instance)
         my_send_mail(email_subject, email_body, instance.member, instance.run, extra_attachments=extra_attachments)
 
 
@@ -173,7 +207,7 @@ def update_registration_status(instance: Any) -> None:
 
     Note:
         - Skips notifications for non-gifted registrations (modified == 0)
-        - Skips notifications for provisional registrations
+        - Provisional registrations only get their EasyVerein invoice, if any
         - Sends different messages based on modification type (1=new, other=update)
         - Organizer notifications depend on association configuration settings
         - With EasyVerein invoices, the mail to the participant waits for the invoice, attached to it
@@ -183,8 +217,9 @@ def update_registration_status(instance: Any) -> None:
     if instance.modified == 0:
         return
 
-    # Skip provisional registrations - wait for confirmation
+    # Skip provisional registrations - wait for confirmation, sending only the EasyVerein invoice to pay
     if is_registration_provisional(instance):
+        _defer_to_invoice(instance, REGISTRATION_MAIL_INVOICE)
         return
 
     context: dict = {}
@@ -407,12 +442,14 @@ def update_registration_cancellation(instance: Registration) -> None:
         None
 
     Note:
-        Does nothing if the registration is provisional. Organizer notifications
-        are only sent if 'mail_signup_del' config is enabled for the association.
+        If the registration is provisional, only a user who got its EasyVerein invoice is notified.
+        Organizer notifications are only sent if 'mail_signup_del' config is enabled for the association.
 
     """
-    # Skip processing for provisional registrations
+    # Skip processing for provisional registrations, unless there is an invoice the user may still pay
     if is_registration_provisional(instance):
+        if _has_issued_invoice(instance) and not _defer_to_invoice(instance, REGISTRATION_MAIL_CANCEL):
+            _send_registration_cancellation_mail(instance)
         return
 
     # Send confirmation email to the user who cancelled, unless it waits for the EasyVerein cancellation invoice
@@ -466,8 +503,8 @@ def send_registration_deletion_email(instance: Registration) -> None:
     """Handle registration deletion notifications.
 
     Sends email notifications to both the user and event organizers when a
-    registration is cancelled. Skips notifications for provisional registrations
-    or registrations that already have a cancellation date.
+    registration is cancelled. Skips registrations that already have a cancellation date;
+    for provisional ones, only a user who got the EasyVerein invoice is notified.
 
     Args:
         instance: Registration instance being deleted. Must have member, run,
@@ -481,8 +518,9 @@ def send_registration_deletion_email(instance: Registration) -> None:
     if instance.cancellation_date:
         return
 
-    # Skip notifications for provisional registrations
-    if is_registration_provisional(instance):
+    # Skip notifications for provisional registrations, unless there is an invoice the user may still pay
+    provisional = is_registration_provisional(instance)
+    if provisional and not _has_issued_invoice(instance):
         return
 
     # Prepare context for email templates
@@ -492,10 +530,11 @@ def send_registration_deletion_email(instance: Registration) -> None:
     with override(instance.member.language):
         email_subject = hdr_run(instance.run_id) + _("Registration cancelled for %(event)s") % context
         email_body = _("Your registration for this event has been successfully cancelled.")
+        email_body += _get_void_invoice_text(instance)
         my_send_mail(email_subject, email_body, instance.member, instance.run)
 
     # Check if organization wants to receive deletion notifications
-    if get_association_config(get_run_association_id(instance.run_id), "mail_signup_del"):
+    if not provisional and get_association_config(get_run_association_id(instance.run_id), "mail_signup_del"):
         # Store member and ticket info in details since registration is being deleted
         for organizer in get_event_organizers(instance.run_id):
             my_send_digest_email(

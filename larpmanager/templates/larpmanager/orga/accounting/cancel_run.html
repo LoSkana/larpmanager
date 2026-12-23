@@ -16,6 +16,12 @@
             <th>{% trans "Payment" %}</th>
             <td>{{ summary.money | floatformat:"2" }}</td>
         </tr>
+        {% if summary.easyverein %}
+            <tr>
+                <th>{% trans "Paid in EasyVerein, and paid back there (not included above)" %}</th>
+                <td>{{ summary.easyverein | floatformat:"2" }}</td>
+            </tr>
+        {% endif %}
         {% if features.tokens %}
             <tr>
                 <th>{{ tokens_name }}</th>

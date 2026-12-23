@@ -24,6 +24,7 @@ from typing import TYPE_CHECKING
 from django.core.exceptions import ValidationError
 from django.db import transaction
 
+from larpmanager.accounting.recompute import recompute_registration
 from larpmanager.cache.accounting import refresh_member_accounting_cache
 from larpmanager.cache.basic import get_run_association_id, get_run_event_id
 from larpmanager.cache.question import get_cached_registration_questions
@@ -50,6 +51,7 @@ from larpmanager.models.registration import (
 from larpmanager.models.writing import get_event_class_parent
 from larpmanager.utils.registrations.characters import get_character_full_options, get_character_full_options_warning
 from larpmanager.utils.registrations.questions import get_transferred_answer_text
+from larpmanager.utils.services.easyverein.discount import apply_easyverein_discounts
 
 if TYPE_CHECKING:
     from larpmanager.models.event import Run
@@ -139,6 +141,12 @@ def transfer_registration_between_runs(
         # Transfer accounting items if requested
         if preserve_accounting:
             _transfer_accounting_items(registration, new_registration)
+
+        # Apply the EasyVerein member discounts of the target run: gifts get none
+        if not registration.redeem_code and apply_easyverein_discounts(
+            new_registration, get_run_association_id(target_run.id)
+        ):
+            recompute_registration(new_registration)
 
         # Delete original registration and related data if moving
         if move_registration:

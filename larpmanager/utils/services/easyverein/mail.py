@@ -24,7 +24,9 @@ The mail of a new, updated or cancelled registration waits until the EasyVerein 
 are issued and the PDFs of its invoices (also corrections) available, which can take a while, or until a
 guest has filled in the profile the first invoice waits for. It is then sent with the invoices the
 participant did not get yet; cancellation invoices are not attached. A change that issues no invoice
-sends the mail without attachment. Without EasyVerein invoices nothing of this applies.
+sends the mail without attachment, and so does a registration whose participant is still to approve: the
+first invoice follows in its own mail once issued. If the invoice cannot be issued, the organization is told
+and the mails go without it; it follows once issued. Without EasyVerein invoices nothing of this applies.
 """
 
 from __future__ import annotations
@@ -37,16 +39,21 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 from uuid import uuid4
 
-import requests
 from django.core.cache import cache
 from django.db import transaction
+from django.utils.html import escape
+from django.utils.translation import get_language, gettext as _, override
 
 from larpmanager.cache.basic import get_run_basic_cache
+from larpmanager.models.access import get_association_executives
+from larpmanager.models.association import Association
 from larpmanager.models.miscellanea import EasyvereinRegistration
 from larpmanager.models.registration import Registration
-from larpmanager.utils.larpmanager.tasks import background_auto
-from larpmanager.utils.services.easyverein import EasyvereinClient, EasyvereinError
-from larpmanager.utils.services.easyverein_invoice import (
+from larpmanager.utils.larpmanager.tasks import background_auto, my_send_mail
+from larpmanager.utils.services.easyverein.client import EasyvereinClient, EasyvereinError
+from larpmanager.utils.services.easyverein.invoice import (
+    BUSY_RETRY_SECONDS,
+    INVOICE_MAIL_KEY,
     _active_documents,
     _amounts_by_key,
     _differences,
@@ -56,9 +63,12 @@ from larpmanager.utils.services.easyverein_invoice import (
     _items_total,
     get_invoice_state,
     is_easyverein_invoicing,
+    is_first_invoice_excluded,
+    lock_invoice_record,
     locked_invoice_state,
     safe_document_filename,
     sync_registration_invoice,
+    waits_for_approval,
     waits_for_profile,
 )
 
@@ -77,6 +87,9 @@ ATTACHMENT_RETENTION_DAYS = 7
 
 LOCK_SECONDS = 5 * 60
 
+# An organization is told about invoices that cannot be issued at most once in this time
+FAILURE_NOTICE_SECONDS = 24 * 60 * 60
+
 
 def _waiting_mails(registration: Registration) -> list[str]:
     """Return the kinds of the mails of the registration waiting for its documents, oldest first."""
@@ -87,11 +100,10 @@ def _waiting_mails(registration: Registration) -> list[str]:
 def _change_waiting_mails(registration: Registration, change: Callable[[list[str]], list[str]]) -> list[str]:
     """Change the waiting mails of a registration under lock; return the new list."""
     with transaction.atomic():
-        EasyvereinRegistration.objects.get_or_create(registration_id=registration.id)
-        record = EasyvereinRegistration.objects.select_for_update().get(registration_id=registration.id)
+        record = lock_invoice_record(registration)
         kinds = change([str(kind) for kind in record.mails] if isinstance(record.mails, list) else [])
         record.mails = kinds
-        record.save(update_fields=["mails", "updated"])
+        record.save(keep_deleted=True, update_fields=["mails", "updated"])
     return kinds
 
 
@@ -112,8 +124,11 @@ def defer_registration_mail(registration: Registration, kind: str) -> bool:
 def _documents_settled(registration: Registration, state: dict, association_id: int) -> bool:
     """Return whether the documents of the registration match its fee, so that no new one is coming.
 
-    A guest whose first invoice waits for the profile is not settled; a fee without any amount is.
+    A guest whose first invoice waits for the profile is not settled; a fee without any amount is, and so is
+    a registration without documents that gets none.
     """
+    if not _active_documents(state) and is_first_invoice_excluded(registration):
+        return True
     items = _expected_items(registration, association_id)
     changed = _differences(_amounts_by_key(items), _issued_amounts(state)) or (
         state["invoices"] and state["member_id"] != registration.member_id
@@ -134,24 +149,76 @@ def _unmailed_documents(state: dict) -> list[tuple[dict, str, str, str]]:
     ]
 
 
-def send_waiting_registration_mails(registration_id: int, attempt: int = 0) -> None:
-    """Send the mails of the registration waiting for its EasyVerein documents, once they are available."""
+def _waits_for_approved_invoice(registration: Registration, state: dict, association_id: int) -> bool:
+    """Return whether the first invoice of the registration is only issued once its participant is approved."""
+    return (
+        not _active_documents(state)
+        and waits_for_approval(registration)
+        and _items_total(_expected_items(registration, association_id)) > 0
+    )
+
+
+def _queue_invoice_mail(registration: Registration) -> None:
+    """Make a mail wait for the invoice issued after the mail it belonged to was sent."""
+    # Imported here: the mails of the registrations import these services
+    from larpmanager.mail.registration import REGISTRATION_MAIL_INVOICE  # noqa: PLC0415
+
+    if not get_invoice_state(registration).get(INVOICE_MAIL_KEY):
+        return
+    with transaction.atomic():
+        record = lock_invoice_record(registration)
+        if record.deleted or record.mails or not _unmailed_documents(record.state):
+            return
+        record.mails = [REGISTRATION_MAIL_INVOICE]
+        record.save(update_fields=["mails", "updated"])
+
+
+def notify_invoice_failure(registration_id: int, error: EasyvereinError) -> None:
+    """Tell the organization that the invoice of a registration cannot be issued, at most once a day."""
     registration = Registration.all_objects.select_related("run", "member").filter(pk=registration_id).first()
-    if not registration or not _waiting_mails(registration):
+    if not registration:
+        return
+    association = Association.objects.get(pk=get_run_basic_cache(registration.run_id)["association_id"])
+    if not cache.add(f"easyverein_invoice_failure_{association.id}", 1, FAILURE_NOTICE_SECONDS):
+        return
+    recipients = [association.main_mail] if association.main_mail else get_association_executives(association)
+    for recipient in recipients:
+        with override(getattr(recipient, "language", None) or get_language()):
+            subject = f"[{association.name}] " + _("EasyVerein invoice not issued")
+            body = _(
+                "The EasyVerein invoice of the registration of %(member)s to %(event)s could not be issued or "
+                "updated. Please check the EasyVerein configuration; other registrations may be affected."
+            ) % {"member": escape(registration.member), "event": escape(registration.run)}
+            body += "<br /><br />" + _("Error") + f": {escape(error)}"
+        my_send_mail(subject, body, recipient, association)
+
+
+def send_waiting_registration_mails(registration_id: int, attempt: int = 0, *, give_up: bool = False) -> None:
+    """Send the mails of the registration waiting for its EasyVerein documents, once they are available.
+
+    Giving up on documents that cannot be issued, the mails go without; the invoice follows if issued later.
+    """
+    registration = Registration.all_objects.select_related("run", "member").filter(pk=registration_id).first()
+    if not registration:
+        return
+    _queue_invoice_mail(registration)
+    if not _waiting_mails(registration):
         return
     lock = f"easyverein_mails_lock_{registration_id}"
     if not cache.add(lock, 1, LOCK_SECONDS):
-        # Another worker sends them: it reads the waiting mails again when done
+        # The worker holding the lock may have read the documents before their last change: check again later
+        if attempt < PDF_RETRY_ATTEMPTS:
+            _retry_waiting_mails(registration_id, attempt + 1, schedule=BUSY_RETRY_SECONDS)
         return
     try:
         # Mails added while sending are sent in the next round
-        while _send_round(registration, attempt):
+        while _send_round(registration, attempt, give_up=give_up):
             pass
     finally:
         cache.delete(lock)
 
 
-def _send_round(registration: Registration, attempt: int) -> bool:
+def _send_round(registration: Registration, attempt: int, *, give_up: bool = False) -> bool:
     """Send the waiting mails if their documents are available; return whether others were added meanwhile."""
     kinds = _waiting_mails(registration)
     if not kinds:
@@ -165,23 +232,38 @@ def _send_round(registration: Registration, attempt: int) -> bool:
     state = get_invoice_state(registration)
     if not _documents_settled(registration, state, association_id):
         # The sync of the change sends them when done
-        return False
+        return _send_without_documents(registration, kinds) if give_up else False
 
     documents = _unmailed_documents(state)
     attachments = _download_documents(registration, association_id, documents) if documents else []
     if attachments is None:
         if attempt < PDF_RETRY_ATTEMPTS:
             _retry_waiting_mails(registration.id, attempt + 1)
-        return False
+            return False
+        return _send_without_documents(registration, kinds)
 
     _deliver(registration, kinds, attachments)
     sent_ids = {document["id"] for document, _id_key, _number, _flag in documents}
-    if sent_ids:
+    invoice_due = _waits_for_approved_invoice(registration, state, association_id)
+    if sent_ids or invoice_due:
         # Flagged on the current state, so that changes made meanwhile by other syncs are kept
         with locked_invoice_state(registration) as current:
             for document in current["invoices"]:
                 if document.get("id") in sent_ids:
                     document["mailed"] = True
+            if invoice_due:
+                current[INVOICE_MAIL_KEY] = True
+            else:
+                current.pop(INVOICE_MAIL_KEY, None)
+    return _done(registration, kinds)
+
+
+def _send_without_documents(registration: Registration, kinds: list[str]) -> bool:
+    """Send the waiting mails without documents, that follow later; return whether others were added meanwhile."""
+    _deliver(registration, kinds, [])
+    if not registration.cancellation_date:
+        with locked_invoice_state(registration) as current:
+            current[INVOICE_MAIL_KEY] = True
     return _done(registration, kinds)
 
 
@@ -192,12 +274,20 @@ def _done(registration: Registration, sent: list[str]) -> bool:
 
 
 def _deliver(registration: Registration, kinds: list[str], attachments: list[list[str]]) -> None:
-    """Send the waiting mails, the documents attached to the last one, which tells the current state."""
+    """Send the waiting mails, the documents attached to the last one, which tells the current state.
+
+    The mail that only brings the invoice is left out if it has none to bring.
+    """
     # Imported here: the mails of the registrations import these services
-    from larpmanager.mail.registration import send_registration_status_mail  # noqa: PLC0415
+    from larpmanager.mail.registration import (  # noqa: PLC0415
+        REGISTRATION_MAIL_INVOICE,
+        send_registration_status_mail,
+    )
 
     for index, kind in enumerate(kinds):
         last = index == len(kinds) - 1
+        if kind == REGISTRATION_MAIL_INVOICE and not (last and attachments):
+            continue
         send_registration_status_mail(registration, kind, attachments if last else None)
 
 
@@ -215,7 +305,7 @@ def _download_documents(
     for document, id_key, number, _flag in documents:
         try:
             content = _download_pdf(client, document[id_key])
-        except (EasyvereinError, requests.RequestException):
+        except EasyvereinError:
             logger.warning("EasyVerein PDF of %s not available yet (registration %s)", number, registration.id)
             content = None
         if not content:
@@ -230,7 +320,7 @@ def _download_documents(
 
 @background_auto(queue="easyverein", schedule=PDF_RETRY_SECONDS, skip_duplicates=True)
 def _retry_waiting_mails(registration_id: int, attempt: int) -> None:
-    """Try again to send the mails of a registration whose documents had no PDF yet."""
+    """Try again to send the mails of a registration that could not be sent yet."""
     send_waiting_registration_mails(registration_id, attempt)
 
 
@@ -246,8 +336,10 @@ def send_all_waiting_mails() -> int:
     _delete_old_attachments()
     waiting_ids = [
         registration_id
-        for registration_id, mails in EasyvereinRegistration.objects.values_list("registration_id", "mails")
-        if mails
+        for registration_id, mails, invoice_due in EasyvereinRegistration.objects.values_list(
+            "registration_id", "mails", f"state__{INVOICE_MAIL_KEY}"
+        )
+        if mails or invoice_due
     ]
     waiting = 0
     for registration in Registration.all_objects.filter(pk__in=waiting_ids).select_related("run"):

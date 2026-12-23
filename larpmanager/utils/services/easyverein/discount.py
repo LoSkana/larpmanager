@@ -24,9 +24,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from larpmanager.cache.feature import get_association_features
+from larpmanager.cache.basic import get_run_event_id
+from larpmanager.cache.feature import get_association_features, get_event_features
 from larpmanager.models.accounting import AccountingItemDiscount, Discount, DiscountType
-from larpmanager.utils.services.easyverein_member import (
+from larpmanager.models.event import DevelopStatus
+from larpmanager.utils.services.easyverein.client import get_easyverein_orgs
+from larpmanager.utils.services.easyverein.member import (
     is_easyverein_association_member,
     is_easyverein_department_member,
 )
@@ -35,6 +38,13 @@ if TYPE_CHECKING:
     from larpmanager.models.registration import Registration
 
 EASYVEREIN_DISCOUNT_TYPES = (DiscountType.EASYVEREIN_MEMBER, DiscountType.EASYVEREIN_DEPARTMENT)
+
+
+def _are_discounts_enabled(run_id: int, association_id: int) -> bool:
+    """Return whether the organization uses EasyVerein and the event of the run the discounts."""
+    return "easyverein" in get_association_features(association_id) and "discount" in get_event_features(
+        get_run_event_id(run_id)
+    )
 
 
 def _eligible_types(member_id: int, association_id: int) -> set[str]:
@@ -69,7 +79,7 @@ def upcoming_easyverein_discounts(member_id: int, run_id: int, association_id: i
     They are applied when the registration is saved: listed before, the registration
     summary shows the fee the member will actually pay.
     """
-    if "easyverein" not in get_association_features(association_id):
+    if not _are_discounts_enabled(run_id, association_id):
         return []
     eligible = _eligible_types(member_id, association_id)
     if not eligible:
@@ -78,17 +88,25 @@ def upcoming_easyverein_discounts(member_id: int, run_id: int, association_id: i
     return [discount for discount in discounts if _has_free_slot(discount, run_id)]
 
 
-def apply_easyverein_discounts(registration: Registration, association_id: int) -> None:
+def apply_easyverein_discounts(registration: Registration, association_id: int) -> bool:
     """Add or remove the EasyVerein member discounts of the registration run, by the member status.
 
-    Gifted registrations get no discount.
+    Gifted registrations get no discount. The registrations of concluded or cancelled runs keep theirs, as their
+    fee does not change anymore. While the EasyVerein organization of the association is not
+    known, the member status cannot be told and the discounts stay as they are.
+
+    Returns:
+        Whether a discount was added or removed.
+
     """
-    if "easyverein" not in get_association_features(association_id) or registration.redeem_code:
-        return
+    if registration.run.development in (DevelopStatus.DONE, DevelopStatus.CANC):
+        return False
+    if registration.redeem_code or not _are_discounts_enabled(registration.run_id, association_id):
+        return False
 
     discounts = Discount.objects.filter(runs__id=registration.run_id, typ__in=EASYVEREIN_DISCOUNT_TYPES)
-    if not discounts:
-        return
+    if not discounts or not get_easyverein_orgs(association_id):
+        return False
 
     eligible = _eligible_types(registration.member_id, association_id)
     applied = set(
@@ -96,14 +114,18 @@ def apply_easyverein_discounts(registration: Registration, association_id: int) 
             "disc_id", flat=True
         )
     )
+    changed = False
     for discount in discounts:
         if discount.typ in eligible:
             if discount.id not in applied and _has_free_slot(discount, registration.run_id, registration.id):
                 AccountingItemDiscount.objects.create(
                     registration=registration,
                     disc=discount,
-                    value=discount.value,
+                    value=discount.initial_deduction,
                     association_id=association_id,
                 )
+                changed = True
         elif discount.id in applied:
             AccountingItemDiscount.objects.filter(registration=registration, disc=discount).delete()
+            changed = True
+    return changed

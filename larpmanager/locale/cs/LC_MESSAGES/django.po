@@ -5472,6 +5472,10 @@ msgstr "Handouty a šablony"
 msgid "Invalid choice format"
 msgstr "Nesprávný formát výběru"
 
+#, python-format
+msgid "Invoice for %(event)s"
+msgstr "Faktura za %(event)s"
+
 msgid "Invoice number prefix"
 msgstr "Předpona čísla faktury"
 
@@ -6755,6 +6759,9 @@ msgstr "Obsah speciální stránky."
 
 msgid "Date of issue of the document"
 msgstr "Datum vydání dokumentu"
+
+msgid "EasyVerein invoice not issued"
+msgstr "Faktura EasyVerein nebyla vystavena"
 
 msgid "Edit your character's details"
 msgstr "Uprav údaje o své postavě"
@@ -8081,6 +8088,9 @@ msgstr "Zatím nebyly definovány žádné vztahy."
 #, python-format
 msgid "Organization upgraded to version %(v)s."
 msgstr "Organizace aktualizována na verzi %(v)s."
+
+msgid "Paid in EasyVerein, and paid back there"
+msgstr "Zaplaceno v EasyVerein a vráceno tamtéž"
 
 #, python-format
 msgid "Payment overdue: %(amount)s%(currency)s"
@@ -10286,6 +10296,9 @@ msgstr ""
 msgid "No matchmaker questions have been set up for this event yet."
 msgstr "Pro tuto akci zatím nebyly nastaveny žádné otázky pro matchmaker."
 
+msgid "Paid in EasyVerein, and paid back there (not included above)"
+msgstr "Zaplaceno v EasyVerein a vráceno tamtéž (není zahrnuto výše)"
+
 #, python-format
 msgid "Payments received to date: <b>%(amount).2f %(currency)s</b>."
 msgstr "Dosud přijaté platby: <b>%(amount).2f %(currency)s</b>."
@@ -10868,6 +10881,9 @@ msgstr ""
 msgid "Symbols for place of birth do not match (check exact municipality)"
 msgstr "Symboly místa narození se neshodují (zkontroluj přesný název obce)"
 
+msgid "The invoice you received is no longer valid: please do not pay it."
+msgstr "Faktura, kterou jsi dostal(a), už není platná: prosím, neplať ji."
+
 msgid "There are no signups for this event, so no payment can be created."
 msgstr "Pro tuto akci nejsou žádné registrace, takže nelze vytvořit platbu."
 
@@ -11071,6 +11087,10 @@ msgid "View your achievements on your <a href='%(url)s'>public profile</a>."
 msgstr ""
 "Prohlédni si své úspěchy na svém <a href='%(url)s'>veřejném profilu</a>."
 
+#, python-format
+msgid "You can find the payment details <a href='%(url)s'>on this page</a>."
+msgstr "Platební údaje najdeš <a href='%(url)s'>na této stránce</a>."
+
 msgid "You must create at least one quest type before you can create quests"
 msgstr "Před vytvořením Questů musíš vytvořit alespoň jeden typ Questu"
 
@@ -11206,6 +11226,9 @@ msgstr ""
 
 msgid "Personal theme preference, overrides the event and organization theme."
 msgstr "Osobní preference motivu, přepíše motiv akce a organizace."
+
+msgid "The amount is deducted from what is still to pay: nothing is refunded."
+msgstr "Částka se odečte od toho, co ještě zbývá zaplatit: nic se nevrací."
 
 msgid "The original English text as it appears in the code (msgid in gettext)"
 msgstr "Původní anglický text, jak je uveden v kódu (msgid v gettext)"
@@ -12009,6 +12032,10 @@ msgid ""
 msgstr ""
 "U některých splátek je nastaveno datum i dny (vzájemně se vylučují): "
 "%(list)s"
+
+msgid ""
+"The amount is collected by direct debit: you do not need to make a transfer."
+msgstr "Částka se strhává inkasem: nemusíš posílat žádný převod."
 
 msgid ""
 "The full name of your organization as it will appear throughout the platform"
@@ -13055,6 +13082,13 @@ msgstr ""
 "Sleva udělená stávajícímu účastníkovi, když se kamarád zaregistruje pomocí "
 "jeho kódu."
 
+#, python-format
+msgid ""
+"Hello! You will find attached the invoice of your registration for "
+"<b>%(event)s</b>."
+msgstr ""
+"Ahoj! V příloze najdeš fakturu za svou registraci na <b>%(event)s</b>."
+
 msgid ""
 "If enabled, displays the original full-sized image instead of the thumbnail "
 "version."
@@ -13619,6 +13653,12 @@ msgstr ""
 "uložíte, již je nelze změnit."
 
 msgid ""
+"The money paid in EasyVerein is paid back there: refund at most the rest of "
+"the payments"
+msgstr ""
+"Peníze zaplacené v EasyVerein se vracejí tam: vrať nejvýše zbytek plateb"
+
+msgid ""
 "Total amount of money expected if all registered participants fully pay "
 "their due amount"
 msgstr ""
@@ -14051,6 +14091,14 @@ msgid ""
 msgstr ""
 "S lítostí ti oznamujeme, že tvoje žádost o registraci na <b>%(event)s</b> "
 "nebyla přijata."
+
+#, python-format
+msgid ""
+"We will transfer %(amount)s EUR back to you; the rest was not paid yet and "
+"is no longer due."
+msgstr ""
+"Převedeme ti zpět %(amount)s EUR; zbytek ještě nebyl zaplacen a už ho platit"
+" nemusíš."
 
 msgid ""
 "You can indicate a template event from which functionality and "
@@ -17356,6 +17404,16 @@ msgstr ""
 "Účastníci s potvrzenou registrací se automaticky připojí k týmu události na "
 "Mattermostu a ke kanálům své vstupenky, nebo dostanou pozvánku e-mailem, "
 "pokud ještě nemají účet"
+
+#, python-format
+msgid ""
+"The EasyVerein invoice of the registration of %(member)s to %(event)s could "
+"not be issued or updated. Please check the EasyVerein configuration; other "
+"registrations may be affected."
+msgstr ""
+"Fakturu EasyVerein k registraci uživatele %(member)s na %(event)s se "
+"nepodařilo vystavit nebo aktualizovat. Zkontroluj prosím nastavení "
+"EasyVerein; problém se může týkat i dalších registrací."
 
 msgid ""
 "Fill in this field if you follow a personal diet for reasons of choice(e.g. "

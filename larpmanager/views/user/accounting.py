@@ -114,12 +114,13 @@ from larpmanager.utils.core.common import (
 from larpmanager.utils.core.exceptions import RedirectError, check_association_feature
 from larpmanager.utils.larpmanager.tasks import notify_admins
 from larpmanager.utils.registrations.status import _status_payment, registration_status
-from larpmanager.utils.services.easyverein_invoice import (
+from larpmanager.utils.services.easyverein.invoice import (
     get_current_invoice,
     get_invoice_display,
     get_invoice_pdf,
     refresh_registration_payments,
     sync_registration_invoice,
+    waits_for_approval,
     waits_for_profile,
 )
 from larpmanager.utils.users.fiscal_code import calculate_fiscal_code
@@ -452,6 +453,8 @@ def _easyverein_payment_page(request: HttpRequest, context: dict, registration: 
     context["easyverein_invoice"] = get_invoice_display(registration)
     if not context["easyverein_invoice"]:
         return None
+    if context["easyverein_invoice"]["open"] and waits_for_approval(registration):
+        return _redirect_membership_not_approved(request, registration)
     if context["easyverein_invoice"]["pending"] and waits_for_profile(
         registration.member_id, context["association_id"]
     ):
@@ -577,6 +580,12 @@ def _get_payment_schedule(registration: Registration, context: dict) -> list[dic
     return []
 
 
+def _redirect_membership_not_approved(request: HttpRequest, registration: Registration) -> HttpResponse:
+    """Tell the participant that the payment waits for the approval of the membership."""
+    messages.warning(request, _("To be able to pay, your membership application must be approved."))
+    return redirect("event_payments", event_slug=registration.run.get_slug())
+
+
 def _check_registration_payment_preconditions(
     request: HttpRequest, context: dict, registration: Registration
 ) -> HttpResponse | None:
@@ -612,9 +621,7 @@ def _check_registration_payment_preconditions(
 
     # Verify membership approval if membership feature is enabled
     if "membership" in context["features"] and not registration.membership.date:
-        mes = _("To be able to pay, your membership application must be approved.")
-        messages.warning(request, mes)
-        return redirect("event_payments", event_slug=registration.run.get_slug())
+        return _redirect_membership_not_approved(request, registration)
 
     return None
 

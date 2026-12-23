@@ -23,6 +23,7 @@ Test: Profile of a member linked to EasyVerein.
 Verifies that the fields synchronized from EasyVerein are read-only, and that the profile can still be saved.
 """
 
+import json
 from typing import Any
 
 import pytest
@@ -52,12 +53,14 @@ def test_user_easyverein_profile(pw_page: Any) -> None:
         name="Erika", surname="Muster", residence_address="CH|CH-BE|Bern|3000|Musterweg|12a"
     )
     save_single_config(member, "easyverein_member_id", "1001")
+    save_single_config(member, "easyverein_fields", json.dumps(["name", "residence_address"]))
 
     go_to(page, live_server, "/profile")
     expect(page.locator("#id_name")).to_be_disabled()
-    expect(page.locator("#id_surname")).to_be_disabled()
     expect(page.locator("#id_residence_address_0")).to_be_disabled()
     expect(page.get_by_text("Managed in EasyVerein").first).to_be_visible()
+    # Not provided by EasyVerein: the member can correct it
+    expect(page.locator("#id_surname")).to_be_enabled()
 
     # Other fields stay editable, and the profile is saved with the locked values
     page.locator("#id_diet").fill("vegetarian")

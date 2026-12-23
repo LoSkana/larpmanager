@@ -41,7 +41,7 @@ from larpmanager.models.utils import my_uuid
 from larpmanager.utils.core.common import get_object_uuid
 from larpmanager.utils.registrations.capacity import enforce_capacity_under_lock, get_saved_held_spots
 from larpmanager.utils.registrations.characters import check_assign_character
-from larpmanager.utils.services.easyverein_discount import apply_easyverein_discounts
+from larpmanager.utils.services.easyverein.discount import apply_easyverein_discounts
 
 logger = logging.getLogger(__name__)
 

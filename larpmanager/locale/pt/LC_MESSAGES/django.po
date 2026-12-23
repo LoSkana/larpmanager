@@ -5472,6 +5472,10 @@ msgstr "Handout e modelos"
 msgid "Invalid choice format"
 msgstr "Formato de escolha inválido"
 
+#, python-format
+msgid "Invoice for %(event)s"
+msgstr "Fatura de %(event)s"
+
 msgid "Invoice number prefix"
 msgstr "Prefixo do número da fatura"
 
@@ -6755,6 +6759,9 @@ msgstr "Conteúdo da página especial."
 
 msgid "Date of issue of the document"
 msgstr "Data de emissão do documento"
+
+msgid "EasyVerein invoice not issued"
+msgstr "Fatura do EasyVerein não emitida"
 
 msgid "Edit your character's details"
 msgstr "Edita os detalhes da tua personagem"
@@ -8081,6 +8088,9 @@ msgstr "Ainda não foram definidos relacionamentos."
 #, python-format
 msgid "Organization upgraded to version %(v)s."
 msgstr "Organização atualizada para a versão %(v)s."
+
+msgid "Paid in EasyVerein, and paid back there"
+msgstr "Pago no EasyVerein, e reembolsado lá"
 
 #, python-format
 msgid "Payment overdue: %(amount)s%(currency)s"
@@ -10314,6 +10324,9 @@ msgid "No matchmaker questions have been set up for this event yet."
 msgstr ""
 "Ainda não foram configuradas perguntas do Matchmaker para este evento."
 
+msgid "Paid in EasyVerein, and paid back there (not included above)"
+msgstr "Pago no EasyVerein, e reembolsado lá (não incluído acima)"
+
 #, python-format
 msgid "Payments received to date: <b>%(amount).2f %(currency)s</b>."
 msgstr "Pagamentos recebidos até à data: <b>%(amount).2f %(currency)s</b>."
@@ -10955,6 +10968,9 @@ msgstr ""
 "Os símbolos do local de nascimento não correspondem (verifica o município "
 "exato)"
 
+msgid "The invoice you received is no longer valid: please do not pay it."
+msgstr "A fatura que recebeste já não é válida: por favor, não a pagues."
+
 msgid "There are no signups for this event, so no payment can be created."
 msgstr ""
 "Não há inscrições para este evento, por isso não é possível criar nenhum "
@@ -11189,6 +11205,11 @@ msgstr ""
 msgid "View your achievements on your <a href='%(url)s'>public profile</a>."
 msgstr "Vê os teus achievements no teu <a href='%(url)s'>perfil público</a>."
 
+#, python-format
+msgid "You can find the payment details <a href='%(url)s'>on this page</a>."
+msgstr ""
+"Podes encontrar os detalhes do pagamento <a href='%(url)s'>nesta página</a>."
+
 msgid "You must create at least one quest type before you can create quests"
 msgstr ""
 "Tens de criar pelo menos um tipo de Quest antes de poderes criar Quest"
@@ -11347,6 +11368,9 @@ msgstr "Ups! Deste uma ou mais respostas incorretas. Confere-as abaixo."
 msgid "Personal theme preference, overrides the event and organization theme."
 msgstr ""
 "Preferência de tema pessoal, substitui o tema do evento e da organização."
+
+msgid "The amount is deducted from what is still to pay: nothing is refunded."
+msgstr "O montante é deduzido do que ainda falta pagar: nada é reembolsado."
 
 msgid "The original English text as it appears in the code (msgid in gettext)"
 msgstr ""
@@ -12247,6 +12271,12 @@ msgid ""
 msgstr ""
 "Algumas prestações têm data e dias definidos (mutuamente exclusivos): "
 "%(list)s"
+
+msgid ""
+"The amount is collected by direct debit: you do not need to make a transfer."
+msgstr ""
+"O montante é cobrado por débito direto: não precisas de fazer uma "
+"transferência."
 
 msgid ""
 "The full name of your organization as it will appear throughout the platform"
@@ -13367,6 +13397,12 @@ msgstr ""
 "Desconto atribuído a um participante existente quando um amigo se inscreve "
 "usando o seu código."
 
+#, python-format
+msgid ""
+"Hello! You will find attached the invoice of your registration for "
+"<b>%(event)s</b>."
+msgstr "Olá! Segue em anexo a fatura da tua inscrição em <b>%(event)s</b>."
+
 msgid ""
 "If enabled, displays the original full-sized image instead of the thumbnail "
 "version."
@@ -13943,6 +13979,13 @@ msgstr ""
 "podem ser alteradas."
 
 msgid ""
+"The money paid in EasyVerein is paid back there: refund at most the rest of "
+"the payments"
+msgstr ""
+"O dinheiro pago no EasyVerein é reembolsado lá: reembolsa, no máximo, o "
+"restante dos pagamentos"
+
+msgid ""
 "Total amount of money expected if all registered participants fully pay "
 "their due amount"
 msgstr ""
@@ -14382,6 +14425,14 @@ msgid ""
 msgstr ""
 "Lamentamos informar que o teu pedido de inscrição em <b>%(event)s</b> não "
 "foi aceite."
+
+#, python-format
+msgid ""
+"We will transfer %(amount)s EUR back to you; the rest was not paid yet and "
+"is no longer due."
+msgstr ""
+"Vamos transferir-te %(amount)s EUR de volta; o restante ainda não tinha sido"
+" pago e já não é devido."
 
 msgid ""
 "You can indicate a template event from which functionality and "
@@ -17728,6 +17779,16 @@ msgstr ""
 "Os participantes com inscrição confirmada juntam-se automaticamente à equipa"
 " Mattermost do evento e aos canais do seu bilhete, ou são convidados por "
 "email se ainda não tiverem conta"
+
+#, python-format
+msgid ""
+"The EasyVerein invoice of the registration of %(member)s to %(event)s could "
+"not be issued or updated. Please check the EasyVerein configuration; other "
+"registrations may be affected."
+msgstr ""
+"Não foi possível emitir ou atualizar a fatura do EasyVerein da inscrição de "
+"%(member)s em %(event)s. Verifica a configuração do EasyVerein; outras "
+"inscrições podem ser afetadas."
 
 msgid ""
 "Fill in this field if you follow a personal diet for reasons of choice(e.g. "

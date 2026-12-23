@@ -332,11 +332,13 @@ class OrgaConfigForm(ConfigForm):
         if not short or short == str(self.initial.get("easyverein_project") or "").strip():
             return
         # Imported here: the EasyVerein services import the PDF utilities, which import the forms
-        from larpmanager.utils.services.easyverein import EasyvereinClient, EasyvereinError  # noqa: PLC0415
-        from larpmanager.utils.services.easyverein_invoice import find_booking_project_id  # noqa: PLC0415
+        from larpmanager.utils.services.easyverein.client import EasyvereinClient, EasyvereinError  # noqa: PLC0415
+        from larpmanager.utils.services.easyverein.invoice import find_booking_project_id  # noqa: PLC0415
 
         try:
-            project_id = find_booking_project_id(EasyvereinClient(self.instance.association_id), short)
+            project_id = find_booking_project_id(
+                EasyvereinClient(self.instance.association_id, interactive=True), short
+            )
         except EasyvereinError:
             return
         if not project_id:

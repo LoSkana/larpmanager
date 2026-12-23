@@ -83,10 +83,10 @@ from larpmanager.utils.io.pdf import print_run_bkg
 from larpmanager.utils.larpmanager.csp import send_csp_digest
 from larpmanager.utils.larpmanager.tasks import my_send_mail, notify_admins
 from larpmanager.utils.publication.base import publish_event_all
-from larpmanager.utils.services.easyverein_calendar import sync_missing_calendar_events
-from larpmanager.utils.services.easyverein_invoice import sync_easyverein_payments, sync_missing_invoices
-from larpmanager.utils.services.easyverein_mail import send_all_waiting_mails
-from larpmanager.utils.services.easyverein_member import sync_easyverein_members
+from larpmanager.utils.services.easyverein.calendar import sync_missing_calendar_events
+from larpmanager.utils.services.easyverein.invoice import sync_easyverein_payments, sync_missing_invoices
+from larpmanager.utils.services.easyverein.mail import send_all_waiting_mails
+from larpmanager.utils.services.easyverein.member import sync_easyverein_members
 from larpmanager.utils.services.event import reload_registration
 from larpmanager.utils.services.mattermost import sync_missing_mattermost
 from larpmanager.utils.services.miscellanea import _newsletter_set_non_active

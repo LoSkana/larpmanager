@@ -25,11 +25,12 @@ from typing import Any, ClassVar
 from django import forms
 from django.core.exceptions import ValidationError
 from django.core.validators import RegexValidator
+from django.db import transaction
 from django.db.models import QuerySet
 from django.forms import Textarea
 from django.utils.translation import gettext_lazy as _, pgettext
 
-from larpmanager.cache.config import reset_association_configs, save_all_element_configs
+from larpmanager.cache.config import get_association_config, reset_association_configs, save_all_element_configs
 from larpmanager.cache.feature import get_association_features, reset_association_features
 from larpmanager.cache.links import reset_event_links
 from larpmanager.forms.base import THEME_HELP_TEXT, AppearanceTheme, BaseModelCssForm, BaseModelForm
@@ -56,7 +57,7 @@ from larpmanager.models.association import (
 from larpmanager.models.member import Member
 from larpmanager.utils.larpmanager.versions import VERSIONS
 from larpmanager.utils.publication.radar import is_radar_available
-from larpmanager.utils.services.easyverein import (
+from larpmanager.utils.services.easyverein.client import (
     EASYVEREIN_OIDC_CLIENT_CONFIG,
     EASYVEREIN_OIDC_SECRET_CONFIG,
     EASYVEREIN_ORGS_CONFIG,
@@ -456,6 +457,21 @@ class ExeConfigForm(ConfigForm):
                 self.fields[key].widget = forms.PasswordInput(render_value=False)
                 self.fields[key].initial = ""
                 self.initial.pop(key, None)
+
+    def save(self, commit: bool = True) -> Association:  # noqa: FBT001, FBT002
+        """Save the configuration, updating the published sessions if the options of the EasyVerein calendar change."""
+        # Imported here: the EasyVerein services import the PDF utilities, which import the forms
+        from larpmanager.utils.services.easyverein.calendar import (  # noqa: PLC0415
+            CALENDAR_CONFIGS,
+            queue_association_calendar,
+        )
+
+        association_id = self.instance.id
+        previous = [get_association_config(association_id, name) for name in CALENDAR_CONFIGS]
+        instance = super().save(commit=commit)
+        if previous != [get_association_config(association_id, name) for name in CALENDAR_CONFIGS]:
+            transaction.on_commit(lambda: queue_association_calendar(association_id))
+        return instance
 
     def _get_custom_field(self, field_definition: dict, result_dict: dict) -> None:
         """Store integration tokens encrypted, keeping the existing value if left empty."""
