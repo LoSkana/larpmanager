@@ -4713,6 +4713,9 @@ msgstr "Portrét postavy"
 msgid "Check availability"
 msgstr "Zkontrolovat dostupnost"
 
+msgid "Confirm this order"
+msgstr "Potvrdit toto pořadí"
+
 msgid "Create a new guild"
 msgstr "Vytvořit nový cech"
 
@@ -5197,6 +5200,9 @@ msgstr "Datum posledního členství"
 
 msgid "List of other users:"
 msgstr "Seznam dalších uživatelů:"
+
+msgid "Locked once answered"
+msgstr "Po zodpovězení se zamkne"
 
 msgid "Mail added to queue!"
 msgstr "Mail přidán do fronty!"
@@ -8833,6 +8839,9 @@ msgstr "Zadej, jak jsou výdaje rozděleny v rozpočtu"
 msgid "Extra price applied when this quota is active"
 msgstr "Cena navíc se použije, když je tato kvóta aktivní"
 
+msgid "Final choice, it cannot be changed once saved"
+msgstr "Konečný výběr, po uložení jej již nelze změnit"
+
 msgid "How can I exercise my data protection rights?"
 msgstr "Jak mohu uplatnit svá práva v oblasti ochrany osobních údajů?"
 
@@ -9316,6 +9325,10 @@ msgstr "Postavu %(character)s nebylo možné přiřadit"
 
 msgid "The maximum number of uses (0 for unlimited uses)"
 msgstr "Maximální počet použití (0 pro neomezený počet použití)"
+
+#, python-format
+msgid "The question '%(question)s' requires: %(missing)s"
+msgstr "Otázka '%(question)s' vyžaduje: %(missing)s"
 
 msgid "The registration code is not active at the moment"
 msgstr "Registrační kód není v současné době aktivní"
@@ -13012,6 +13025,12 @@ msgstr ""
 "informoval/a o své platbě."
 
 msgid ""
+"The question can be filled while it has no answer, then the player cannot "
+"change it"
+msgstr ""
+"Otázku lze vyplnit, dokud na ni není odpověď; poté ji hráč již nemůže změnit"
+
+msgid ""
 "The ticket cost will be divided equally among the indicated number of "
 "installments."
 msgstr "Cena vstupenky bude rozdělena rovnoměrně mezi uvedený počet splátek."
@@ -13627,6 +13646,13 @@ msgstr ""
 "Pozor, existující volání se stejným názvem budou přepsána nahranými daty."
 
 msgid ""
+"Some choices of this registration are final: once saved, they cannot be "
+"changed anymore."
+msgstr ""
+"Některá nastavení v tomto registračním formuláři jsou konečná: jakmile je "
+"uložíte, již je nelze změnit."
+
+msgid ""
 "The money paid in EasyVerein is paid back there: refund at most the rest of "
 "the payments"
 msgstr ""
@@ -13893,6 +13919,14 @@ msgid ""
 msgstr ""
 "Vytvoř typ vstupenky kliknutím na „Nový“; zadej název, cenu a dostupnost a "
 "poté jej ulož."
+
+#, python-format
+msgid ""
+"Descriptions starting with '%(prefix)s' are reserved to the payments booked "
+"from EasyVerein"
+msgstr ""
+"Popisy začínající na '%(prefix)s' jsou vyhrazeny pro platby zaúčtované z "
+"EasyVerein"
 
 msgid ""
 "If enabled, participants will be able to view for each character the "

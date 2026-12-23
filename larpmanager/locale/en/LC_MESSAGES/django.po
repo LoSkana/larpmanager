@@ -154,6 +154,12 @@ msgstr ""
 msgid "Track and review event payments, and confirm pending ones"
 msgstr ""
 
+#, python-format
+msgid ""
+"Descriptions starting with '%(prefix)s' are reserved to the payments booked "
+"from EasyVerein"
+msgstr ""
+
 msgid "Manage outgoing payments linked to events"
 msgstr ""
 
@@ -1165,6 +1171,9 @@ msgstr ""
 msgid "Invalid ticket selection"
 msgstr ""
 
+msgid "Final choice, it cannot be changed once saved"
+msgstr ""
+
 msgid "Read only"
 msgstr ""
 
@@ -1201,6 +1210,10 @@ msgid "Show available factions"
 msgstr ""
 
 msgid "Select only one primary faction"
+msgstr ""
+
+#, python-format
+msgid "The question '%(question)s' requires: %(missing)s"
 msgstr ""
 
 #, python-format
@@ -1242,6 +1255,11 @@ msgid "The question needs to be filled by the player"
 msgstr ""
 
 msgid "The question is shown read only, the player cannot change it"
+msgstr ""
+
+msgid ""
+"The question can be filled while it has no answer, then the player cannot "
+"change it"
 msgstr ""
 
 msgid "The question is not shown to the player"
@@ -5135,6 +5153,9 @@ msgstr ""
 msgid "Mandatory"
 msgstr ""
 
+msgid "Locked once answered"
+msgstr ""
+
 msgid "Searchable"
 msgstr ""
 
@@ -7550,6 +7571,9 @@ msgstr ""
 msgid "Move down"
 msgstr ""
 
+msgid "Confirm this order"
+msgstr ""
+
 msgid "Change"
 msgstr ""
 
@@ -8033,6 +8057,11 @@ msgid "Event website"
 msgstr ""
 
 msgid "If you have a discount code, enter it here and press enter."
+msgstr ""
+
+msgid ""
+"Some choices of this registration are final: once saved, they cannot be "
+"changed anymore."
 msgstr ""
 
 #, python-format

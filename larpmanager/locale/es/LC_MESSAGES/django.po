@@ -4713,6 +4713,9 @@ msgstr "Retrato del personaje"
 msgid "Check availability"
 msgstr "Consultar disponibilidad"
 
+msgid "Confirm this order"
+msgstr "Confirmar este orden"
+
 msgid "Create a new guild"
 msgstr "Crear un nuevo gremio"
 
@@ -5197,6 +5200,9 @@ msgstr "Última fecha de afiliación"
 
 msgid "List of other users:"
 msgstr "Lista de otros usuarios:"
+
+msgid "Locked once answered"
+msgstr "Se bloquea una vez que se responde"
 
 msgid "Mail added to queue!"
 msgstr "Correo añadido a la cola!"
@@ -8835,6 +8841,9 @@ msgstr "Introduce cómo se asigna el gasto en el presupuesto"
 msgid "Extra price applied when this quota is active"
 msgstr "Precio extra aplicado cuando esta cuota está activa"
 
+msgid "Final choice, it cannot be changed once saved"
+msgstr "Es la elección definitiva; una vez guardada, ya no se puede cambiar."
+
 msgid "How can I exercise my data protection rights?"
 msgstr "¿Cómo puedo ejercer mis derechos en materia de protección de datos?"
 
@@ -9327,6 +9336,10 @@ msgstr "No se ha podido asignar el personaje %(character)s"
 
 msgid "The maximum number of uses (0 for unlimited uses)"
 msgstr "El número máximo de usos (0 para usos ilimitados)"
+
+#, python-format
+msgid "The question '%(question)s' requires: %(missing)s"
+msgstr "La pregunta '%(question)s' requiere: %(missing)s"
 
 msgid "The registration code is not active at the moment"
 msgstr "El código de registro no está activo en este momento"
@@ -13445,6 +13458,13 @@ msgstr ""
 "notificarnos tu pago."
 
 msgid ""
+"The question can be filled while it has no answer, then the player cannot "
+"change it"
+msgstr ""
+"La pregunta se puede rellenar mientras no tenga respuesta; después, el "
+"jugador ya no puede cambiarla"
+
+msgid ""
 "The ticket cost will be divided equally among the indicated number of "
 "installments."
 msgstr ""
@@ -14083,6 +14103,13 @@ msgstr ""
 "sobrescribirán con los datos subidos."
 
 msgid ""
+"Some choices of this registration are final: once saved, they cannot be "
+"changed anymore."
+msgstr ""
+"Algunas opciones de este registro son definitivas: una vez guardadas, ya no "
+"se pueden modificar."
+
+msgid ""
 "The money paid in EasyVerein is paid back there: refund at most the rest of "
 "the payments"
 msgstr ""
@@ -14352,6 +14379,14 @@ msgid ""
 msgstr ""
 "Crea un tipo de entrada haciendo clic en «Nuevo»; introduce el nombre, el "
 "precio y la disponibilidad, y luego guárdalo"
+
+#, python-format
+msgid ""
+"Descriptions starting with '%(prefix)s' are reserved to the payments booked "
+"from EasyVerein"
+msgstr ""
+"Las descripciones que empiezan por '%(prefix)s' están reservadas para los "
+"pagos registrados desde EasyVerein"
 
 msgid ""
 "If enabled, participants will be able to view for each character the "

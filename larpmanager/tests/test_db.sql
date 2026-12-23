@@ -4866,6 +4866,15 @@ INSERT INTO public.auth_user VALUES (2, 'banana', '2025-01-01 00:00:00.000000+01
 INSERT INTO public.auth_user VALUES (3, 'banana', NULL, false, 'user@test.it', '', '', 'user@test.it', false, true, '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.auth_user VALUES (4, 'banana', NULL, false, 'player@test.it', '', '', 'player@test.it', false, true, '2025-01-01 00:00:00.000000+01');
 
+INSERT INTO public.background_task VALUES (1, 'larpmanager.utils.larpmanager.tasks.my_send_mail_bkg', '[[1], {"active_timezone": "UTC"}]', '9cd540e16df43a6f30cf2f70867c63843f39cfb8', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'mail', 0, NULL, '', NULL, NULL, NULL, NULL);
+INSERT INTO public.background_task VALUES (2, 'larpmanager.utils.publication.base.publish_event', '[[1], {"active_timezone": "UTC"}]', '5b557bba5c005da79b5e14165bd7f29b86643397', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'pub', 0, NULL, '', NULL, NULL, NULL, NULL);
+INSERT INTO public.background_task VALUES (3, 'larpmanager.accounting.registration.check_registration_background', '[[""], {"active_timezone": "UTC"}]', 'd515623a2f07a9974857b92edbf961ad409bdeb4', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'acc', 0, NULL, '', NULL, NULL, NULL, NULL);
+INSERT INTO public.background_task VALUES (4, 'larpmanager.utils.publication.base.publish_event_role', '[[1], {"active_timezone": "UTC"}]', '29df7ce9ebb8397820823eceb11b4882a7c20cca', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'pub', 0, NULL, '', NULL, NULL, NULL, NULL);
+INSERT INTO public.background_task VALUES (5, 'larpmanager.utils.larpmanager.tasks.my_send_mail_bkg', '[[2], {"active_timezone": "UTC"}]', '7d18a51d0a72825ea5dd44453e4506859f6f41d2', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'mail', 0, NULL, '', NULL, NULL, NULL, NULL);
+INSERT INTO public.background_task VALUES (6, 'larpmanager.accounting.registration.check_registration_background', '[[""], {"active_timezone": "UTC"}]', 'd515623a2f07a9974857b92edbf961ad409bdeb4', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'acc', 0, NULL, '', NULL, NULL, NULL, NULL);
+INSERT INTO public.background_task VALUES (7, 'larpmanager.cache.rels.refresh_character_relationships_background', '[[1], {"active_timezone": "UTC"}]', 'f5b20c558089cd47e5b87b0e6402e6b57adb3631', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'cache-rels', 0, NULL, '', NULL, NULL, NULL, NULL);
+INSERT INTO public.background_task VALUES (8, 'larpmanager.utils.services.character.update_character_referenced_chars_background', '[[1], {"active_timezone": "UTC"}]', 'b087c725f1429ec0db3cd4088ec2987c01430984', NULL, 0, '2025-01-01 00:00:00.000000+01', 0, NULL, 'cache-rels', 0, NULL, '', NULL, NULL, NULL, NULL);
+
 INSERT INTO public.django_migrations VALUES (1, 'contenttypes', '0001_initial', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (2, 'auth', '0001_initial', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (3, 'account', '0001_initial', '2025-01-01 00:00:00.000000+01');
@@ -4961,6 +4970,7 @@ INSERT INTO public.django_migrations VALUES (92, 'larpmanager', '0044_alter_fact
 INSERT INTO public.django_migrations VALUES (93, 'larpmanager', '0045_association_demo', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (94, 'larpmanager', '0046_alter_faction_typ', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (95, 'larpmanager', '0047_alter_registrationquestion_status_and_more', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (271, 'otp_static', '0002_throttling', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (96, 'larpmanager', '0048_remove_quest_open_show_remove_trait_keywords_and_more', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (97, 'larpmanager', '0049_alter_association_sec_rgb', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (98, 'larpmanager', '0050_character_access_token', '2025-01-01 00:00:00.000000+01');
@@ -5132,21 +5142,21 @@ INSERT INTO public.django_migrations VALUES (263, 'larpmanager', '0211_quantity_
 INSERT INTO public.django_migrations VALUES (264, 'larpmanager', '0212_remove_unused_models', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (265, 'larpmanager', '0213_publisher_api_key_hash', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (266, 'larpmanager', '0214_age_discounts', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (267, 'otp_static', '0001_initial', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (268, 'otp_static', '0002_throttling', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (269, 'otp_static', '0003_add_timestamps', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (270, 'otp_totp', '0001_initial', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (271, 'otp_totp', '0002_auto_20190420_0723', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (272, 'otp_totp', '0003_add_timestamps', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (273, 'sessions', '0001_initial', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (274, 'socialaccount', '0001_initial', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (275, 'socialaccount', '0002_token_max_lengths', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (276, 'socialaccount', '0003_extra_data_default_dict', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (277, 'socialaccount', '0004_app_provider_id_settings', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (278, 'socialaccount', '0005_socialtoken_nullable_app', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (279, 'socialaccount', '0006_alter_socialaccount_extra_data', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (280, 'larpmanager', '0215_easyverein', '2025-01-01 00:00:00.000000+01');
-INSERT INTO public.django_migrations VALUES (281, 'larpmanager', '0216_easyverein_registration', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (267, 'larpmanager', '0215_easyverein', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (268, 'larpmanager', '0216_easyverein_registration', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (269, 'larpmanager', '0217_question_status_locked', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (270, 'otp_static', '0001_initial', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (272, 'otp_static', '0003_add_timestamps', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (273, 'otp_totp', '0001_initial', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (274, 'otp_totp', '0002_auto_20190420_0723', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (275, 'otp_totp', '0003_add_timestamps', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (276, 'sessions', '0001_initial', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (277, 'socialaccount', '0001_initial', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (278, 'socialaccount', '0002_token_max_lengths', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (279, 'socialaccount', '0003_extra_data_default_dict', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (280, 'socialaccount', '0004_app_provider_id_settings', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (281, 'socialaccount', '0005_socialtoken_nullable_app', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (282, 'socialaccount', '0006_alter_socialaccount_extra_data', '2025-01-01 00:00:00.000000+01');
 
 INSERT INTO public.larpmanager_association VALUES (1, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Test Orga', 'def', '2025-01-01 00:00:00.000000+01', 'association/d3f86006e94d41849dfd79d1172b9074.jpg', '', '', 'test@test.it', 'e', '', '', '', '', NULL, NULL, NULL, 'f', '', false, false, '\x5049644e665a4348497a436f4934724659396a76514c744f7254724c31564232717746464351364c566e343d', '', 1, false, 'u1', NULL, 'Europe/Rome');
 
@@ -5219,8 +5229,8 @@ INSERT INTO public.larpmanager_characterconfig VALUES (1, NULL, false, '2025-01-
 INSERT INTO public.larpmanager_emailcontent VALUES (1, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', '[Test Orga] Role approval Admin', 'Access the management panel <a href=''https://def.larpmanager.com/manage/''>from here</a>!', NULL, '[Test Orga] Role approval Admin', 1, NULL, 'u1', NULL, NULL, false, '[]');
 INSERT INTO public.larpmanager_emailcontent VALUES (2, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', '[Test Orga] Role approval Organizer per Test Larp', 'Access the management panel <a href=''https://def.larpmanager.com/test/manage/''>from here</a>!', NULL, '[Test Orga] Role approval Organizer per Test Larp', 1, 1, 'u2', NULL, NULL, false, '[]');
 
-INSERT INTO public.larpmanager_emailrecipient VALUES (1, NULL, false, 'u1', '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'admin@test.it', NULL, 'en', 1, 'forbidden');
-INSERT INTO public.larpmanager_emailrecipient VALUES (2, NULL, false, 'u2', '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'admin@test.it', NULL, 'en', 2, 'forbidden');
+INSERT INTO public.larpmanager_emailrecipient VALUES (1, NULL, false, 'u1', '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'admin@test.it', NULL, 'en', 1, NULL);
+INSERT INTO public.larpmanager_emailrecipient VALUES (2, NULL, false, 'u2', '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'admin@test.it', NULL, 'en', 2, NULL);
 
 INSERT INTO public.larpmanager_event VALUES (1, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'test', 'Test Larp', NULL, NULL, NULL, '<p>testone</p>', '', true, '', '', '', '', 10, 0, 0, '', '', '', NULL, NULL, NULL, false, 1, NULL, 'u1');
 
@@ -6538,11 +6548,12 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (12, NULL, false, '202
 <li><strong>Type:</strong> can be <em>Single choice</em>, <em>Multiple choice</em>, <em>Single-line text</em><em>, Multi-line text</em>, <em>Advanced text editor</em> (rendered as a WYSIWYG editor), <em>Quantity</em> (a whole number), <em>Likert scale, Ranking</em>;</li>
 <li><strong>Name:</strong> the label that is shown for the question;</li>
 <li><strong>Description:</strong> the text that is shown as help text under the question;</li>
-<li><strong>Status:</strong> can be <em>Optional</em> (active but not required), <em>Mandatory</em> (active and required), <em>Disabled</em> (shown but not editable), <em>Hidden</em> (not shown)<em>.</em></li>
+<li><strong>Status:</strong> can be <em>Optional</em> (active but not required), <em>Mandatory</em> (active and required), <em>Disabled</em> (shown but not editable), <em>Hidden</em> (not shown), or <em>Locked once answered</em> (editable until the participant saves an answer, read only afterwards).</li>
 <li><strong>Maximum length:</strong> the maximum length of the text, the maximum amount of choices, or the maximum quantity.</li>
 <li><strong>Minimum length:</strong> the minimum length of the text, the minimum amount of choices, or the minimum quantity; it is checked only when the question is answered.</li>
 <li><strong>Unit price:</strong> only for <em>Quantity</em> questions, see below.</li>
 </ul>
+<p><em>Locked once answered</em> is meant for choices that cannot change once made, for example after paying. It does not make an optional question mandatory. As long as the question has no saved answer, the participant can still answer it, also when the question is added after the registration was saved; the question and the registration summary say that the choice is final once saved. A ticket question remains required and cannot be hidden. Organizers can always change the answers.</p>
 <hr>
 <h2>Quantity questions</h2>
 <p>A <em>Quantity</em> question asks for a number, for example the number of meals or of days of attendance.</p>
@@ -6720,7 +6731,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (13, NULL, false, '202
 </ul>
 <p>After registering, each participant receives by email a personal code to share. A friend enters it in the <strong>Code ''Bring a friend''</strong> field of the registration form, and both get their discount.</p>
 <hr>
-<p><em>Related tutorials: <a href="/tutorials/payments/" target="_blank" rel="noopener"><em><strong>Payments</strong></em></a>, <a href="/tutorials/accounting/" target="_blank" rel="noopener"><em><strong>Accounting</strong></em></a>, <a href="/tutorials/manage-ticket/" target="_blank" rel="noopener"><em><strong>Registration Ticket</strong></em></a></em></p>', 130);
+<p><em>Related tutorials: <a href="/tutorials/payments/" target="_blank" rel="noopener"><em><strong>Payments</strong></em></a>, <a href="/tutorials/accounting/" target="_blank" rel="noopener"><em><strong>Accounting</strong></em></a>, <a href="/tutorials/manage-ticket/" target="_blank" rel="noopener"><em><strong>Registration Ticket</strong></em></a>, <a href="/tutorials/easyverein/" target="_blank" rel="noopener"><em><strong>EasyVerein</strong></em></a></em></p>', 130);
 INSERT INTO public.larpmanager_larpmanagertutorial VALUES (14, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Payments', 'payments', '<p>The Payments feature enables online payment collection directly through the platform. When active, registrations with a non-zero fee start in a provisional state and are confirmed only after the first payment. This tutorial covers gateway configuration, payment status management, and refunds.</p>
 <h2>Payments</h2>
 <p>To receive payments from your participants, activate the <a href="/redirect/manage/features/payment/on/" target="_blank" rel="noopener"><strong>Payments</strong></a> feature.</p>
@@ -6999,10 +7010,11 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (18, NULL, false, '202
 <p>If the <a href="/redirect/event/manage/features/user_character/on/" target="_blank" rel="noopener"><strong>Character creation</strong></a> feature is active (see the <a href="/tutorials/character-creation/" target="_blank" rel="noopener"><em><strong>Character Creation</strong></em></a> tutorial), an additional field will appear, specifying how the field should be handled when the participant edits or creates their character:</p>
 <p><img src="/static/tutorials/190_character-form_02.webp" alt="Field status for character creation" width="1260" height="160"></p>
 <ul>
-<li><strong>Status:</strong> can be Optional (active but not required), Mandatory (active and required), Disabled (shown but not editable), Hidden (not shown in the form).</li>
+<li><strong>Status:</strong> can be Optional (active but not required), Mandatory (active and required), Disabled (shown but not editable), Hidden (not shown in the form), or Locked once answered (editable until the participant saves a value, read only afterwards).</li>
 <li><strong>Name</strong>: Text shown for this option.</li>
 <li><strong>Description</strong>: Optional help text displayed under the question.</li>
 </ul>
+<p><em>Locked once answered</em> lets the participant fill the field as long as it has no saved value, also when the field is added after the character was created, then shows it read only. The field says that the choice is final once saved. It does not make the field mandatory, and organizers can always change it.</p>
 <hr>
 <p><em>If you want to reorder either questions or options, click and drag on the leftmost icon.</em></p>
 <hr>
@@ -8181,8 +8193,47 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (38, NULL, false, '202
 <p>The log of the whole organization is in <a href="/redirect/manage/logs/" target="_blank" rel="noopener"><strong>Organization &gt; Activity Log</strong></a>, and the log of each event in <a href="/redirect/event/manage/logs/" target="_blank" rel="noopener"><strong>Event &gt; Activity Log</strong></a>:</p>
 <p><img src="/static/tutorials/420_organization-tools_06.webp" alt="Activity log" width="992" height="452"></p>
 <hr>
-<p><em>Related tutorials: <a href="/tutorials/event-tools/" target="_blank" rel="noopener"><em><strong>Event Tools</strong></em></a>, <a href="/tutorials/users/" target="_blank" rel="noopener"><em><strong>Users</strong></em></a></em></p>', 420);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (39, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Italian Associations', 'italian-associations', '<p>This tutorial covers the features for associations based in Italy: fiscal receipts, the register of volunteers, the fiscal code check and the annual fiscal report.</p>
+<p><em>Related tutorials: <a href="/tutorials/event-tools/" target="_blank" rel="noopener"><em><strong>Event Tools</strong></em></a>, <a href="/tutorials/users/" target="_blank" rel="noopener"><em><strong>Users</strong></em></a>, <a href="/tutorials/easyverein/" target="_blank" rel="noopener"><em><strong>EasyVerein</strong></em></a></em></p>', 420);
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (39, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'EasyVerein', 'easyverein', '<p>Connect an EasyVerein account to synchronize member profiles, apply member discounts, invoice registrations and publish sessions to a calendar.</p>
+<h2>Connecting the service</h2>
+<p>To connect the service, activate the <a href="/redirect/manage/features/easyverein/on/" target="_blank" rel="noopener"><strong>EasyVerein</strong></a> feature. Then open <a href="/redirect/manage/config/easyverein/" target="_blank" rel="noopener"><strong>Organization &gt; Configuration &gt; EasyVerein</strong></a> and configure the connection:</p>
+<ul>
+<li><strong>API version</strong>: The version of the EasyVerein API, v2.0 by default. Change it only when EasyVerein asks to move to a new version.</li>
+<li><strong>API token</strong>: A token generated in EasyVerein''s API settings. The token decides which EasyVerein organization is used, so each organization sets its own. LarpManager stores it encrypted; leave the field empty to keep the current token.</li>
+<li><strong>Login client id</strong> and <strong>Login client secret</strong>: The OAuth2 application created in EasyVerein for the login with EasyVerein. Its redirect URL is the main domain of the installation followed by /accounts/oidc/easyverein/login/callback/. Leave them empty to offer no login with EasyVerein.</li>
+<li><strong>Association member groups</strong>: Comma-separated EasyVerein group names for association members. Leave empty to count every linked, active, non-resigned member as an association member.</li>
+<li><strong>Department groups</strong>: Comma-separated EasyVerein group names for department members.</li>
+</ul>
+<hr>
+<h2>Synchronize member profiles</h2>
+<p>If the login client is set, participants can choose EasyVerein on the login screen. Only members of the EasyVerein organization reached by the API token can log in. When their account is linked, LarpManager synchronizes their name, surname, nickname, birth date, address, phone number and nationality at sign-in and during the daily sync. These fields are read-only in the LarpManager profile. A member no longer found in EasyVerein is marked as resigned.</p>
+<p>Membership discounts use the active group assignments read from EasyVerein: their start date must have arrived, and their end date or resignation date must not have passed. A participant without a linked EasyVerein member account is not eligible.</p>
+<hr>
+<h2>Apply member discounts</h2>
+<p>In <a href="/redirect/event/manage/discounts/" target="_blank" rel="noopener"><strong>Event &gt; Discounts</strong></a>, create an entry for each relevant session and choose <em>Association member</em> or <em>Department member</em> as its <strong>Type</strong>. Set its <strong>Value</strong> and <strong>Sessions</strong>.</p>
+<p>LarpManager applies these discounts automatically from the participant''s active EasyVerein groups; participants do not enter a discount code. The association-member discount uses the groups in <strong>Association member groups</strong> (or every active linked member if the list is empty). The department-member discount uses <strong>Department groups</strong>. A participant who qualifies for both can receive both discounts. Gift registrations get neither discount. Their registration summary shows the discounts before they register.</p>
+<hr>
+<h2>Invoice registrations</h2>
+<p>In <a href="/redirect/manage/config/easyverein/" target="_blank" rel="noopener"><strong>Organization &gt; Configuration &gt; EasyVerein</strong></a>, enable <strong>Invoices</strong> to create an EasyVerein invoice for each registration. Do not activate payment methods in LarpManager: payments reconciled in EasyVerein, including refunds, are synchronized to the registration.</p>
+<p>Only registrations created after the invoices were enabled, of sessions that have not ended, get a first invoice: older registrations are left as they are.</p>
+<p>Set the invoice details in the same configuration:</p>
+<ul>
+<li><strong>Invoice number prefix</strong>: A prefix unique to this organization.</li>
+<li><strong>Billing account</strong>: The EasyVerein billing account number used for invoice items.</li>
+<li><strong>Sphere</strong>: The SKR42 tax sphere for invoice items.</li>
+<li><strong>Bank account</strong>: The EasyVerein bank account shown on invoices; enter its IBAN, name or ID.</li>
+<li><strong>Payment instructions</strong>: Instructions shown to participants. You can use {number}, {amount}, {iban}, {bic}, {account_holder} and {epc_qr}; LarpManager replaces them with the invoice details and payment QR code.</li>
+</ul>
+<p>In <a href="/redirect/event/manage/config/easyverein/" target="_blank" rel="noopener"><strong>Event &gt; Configuration &gt; EasyVerein</strong></a>, set <strong>Booking project</strong> to the short name of an EasyVerein project. Registration bookings are assigned to it unless they already have a project.</p>
+<p>Invoice items use the organization''s VAT rates when VAT is active. Association and department members get direct-debit payment information on their invoices; guests get bank-transfer information.</p>
+<p>Participants see their invoice documents, downloadable PDFs, amount due and payment instructions on the registration payment page, which checks EasyVerein for new payments at most every two minutes. If a registration changes before any payment, EasyVerein cancels the invoice and issues a new one. After a payment, it issues a correction document for the difference. Registration emails wait for invoice documents to be available; cancellation invoices are not attached automatically.</p>
+<hr>
+<h2>Publish sessions to a calendar</h2>
+<p>In <a href="/redirect/manage/config/easyverein/" target="_blank" rel="noopener"><strong>Organization &gt; Configuration &gt; EasyVerein</strong></a>, set <strong>Calendar</strong> to the name, short name or ID of the department calendar. LarpManager publishes sessions that are visible and have a start date, updates their entries, marks cancelled sessions as cancelled and removes sessions that are hidden or deleted.</p>
+<p>Enable <strong>Public calendar events</strong> if people outside the organization should see these entries.</p>
+<hr>
+<p><em>Related tutorials: <a href="/tutorials/membership/" target="_blank" rel="noopener"><em><strong>Membership</strong></em></a>, <a href="/tutorials/registration-accounting/" target="_blank" rel="noopener"><em><strong>Registration Accounting</strong></em></a>, <a href="/tutorials/payments/" target="_blank" rel="noopener"><em><strong>Payments</strong></em></a>, <a href="/tutorials/organization-tools/" target="_blank" rel="noopener"><em><strong>Organization Tools</strong></em></a></em></p>', 425);
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (40, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Italian Associations', 'italian-associations', '<p>This tutorial covers the features for associations based in Italy: fiscal receipts, the register of volunteers, the fiscal code check and the annual fiscal report.</p>
 <hr>
 <h2>Annual fiscal report</h2>
 <p><em>An annual summary of your fiscal activity, for the RUNTS.</em> To use it, activate the <a href="/redirect/manage/features/ita_balance/on/" target="_blank" rel="noopener"><strong>Annual fiscal report</strong></a> feature, then open <a href="/redirect/manage/balance/" target="_blank" rel="noopener"><strong>Organization &gt; Balance</strong></a>.</p>
@@ -8219,7 +8270,7 @@ INSERT INTO public.larpmanager_larpmanagertutorial VALUES (39, NULL, false, '202
 </ul>
 <hr>
 <p><em>Related tutorials: <a href="/tutorials/accounting/" target="_blank" rel="noopener"><em><strong>Accounting</strong></em></a>, <a href="/tutorials/membership/" target="_blank" rel="noopener"><em><strong>Membership</strong></em></a>, <a href="/tutorials/payments/" target="_blank" rel="noopener"><em><strong>Payments</strong></em></a></em></p>', 995);
-INSERT INTO public.larpmanager_larpmanagertutorial VALUES (40, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Mail Settings', 'manage-mails', '<p>The platform sends automated emails to participants at key moments: registration confirmation, payment received, character assigned, and more. This tutorial explains how to customize those templates, configure a custom mail server, and manage mail-related settings.</p>
+INSERT INTO public.larpmanager_larpmanagertutorial VALUES (41, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Mail Settings', 'manage-mails', '<p>The platform sends automated emails to participants at key moments: registration confirmation, payment received, character assigned, and more. This tutorial explains how to customize those templates, configure a custom mail server, and manage mail-related settings.</p>
 <h2>Mail notifications</h2>
 <p>You can configure the emails that LarpManager sends when participants act. Go to <a href="/redirect/manage/config/email/" target="_blank" rel="noopener"><strong>Organization &gt; Configuration &gt; Email notifications</strong></a>:</p>
 <p><img src="/static/tutorials/999_manage-mails_01.webp" alt="Email notifications" width="983" height="890"></p>
@@ -8368,13 +8419,13 @@ SELECT pg_catalog.setval('public.axes_accesslog_id_seq', 1, false);
 
 SELECT pg_catalog.setval('public.background_task_completedtask_id_seq', 1, false);
 
-SELECT pg_catalog.setval('public.background_task_id_seq', 1, false);
+SELECT pg_catalog.setval('public.background_task_id_seq', 8, true);
 
 SELECT pg_catalog.setval('public.django_admin_log_id_seq', 1, false);
 
 SELECT pg_catalog.setval('public.django_content_type_id_seq', 1, false);
 
-SELECT pg_catalog.setval('public.django_migrations_id_seq', 281, true);
+SELECT pg_catalog.setval('public.django_migrations_id_seq', 282, true);
 
 SELECT pg_catalog.setval('public.larpmanager_abilityexp_visible_characters_id_seq', 1, false);
 
@@ -8606,7 +8657,7 @@ SELECT pg_catalog.setval('public.larpmanager_larpmanagertext_id_seq', 1, false);
 
 SELECT pg_catalog.setval('public.larpmanager_larpmanagerticket_id_seq', 1, false);
 
-SELECT pg_catalog.setval('public.larpmanager_larpmanagertutorial_id_seq', 40, true);
+SELECT pg_catalog.setval('public.larpmanager_larpmanagertutorial_id_seq', 41, true);
 
 SELECT pg_catalog.setval('public.larpmanager_log_id_seq', 1, false);
 
@@ -13029,4 +13080,4 @@ ALTER TABLE ONLY public.socialaccount_socialaccount
     ADD CONSTRAINT socialaccount_socialaccount_user_id_8146e70c_fk_auth_user_id FOREIGN KEY (user_id) REFERENCES public.auth_user(id) DEFERRABLE INITIALLY DEFERRED;
 
 
--- LARPMANAGER_SCHEMA_VERSION: 0216_easyverein_registration
+-- LARPMANAGER_SCHEMA_VERSION: 0217_question_status_locked

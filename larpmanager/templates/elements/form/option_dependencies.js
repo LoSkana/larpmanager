@@ -9,6 +9,21 @@ var question_dependencies = all_dependencies.questions || {};
 // safety bound on the passes done to settle chained requirements
 var dependencies_max_passes = 20;
 
+// Options of the read only choice questions, shown as text: they have no input on the page.
+// The sold out ones are left out when the form hides them, as they are for the other questions
+function get_read_only_groups() {
+    let ignored = [];
+    if (typeof hide_unavailable !== 'undefined' && hide_unavailable) ignored = Object.values(unavail).flat();
+
+    return $('.read-only-options').toArray().map(function (el) {
+        const split = name => (el.getAttribute(name) || '').split(',').filter(Boolean);
+        return {
+            options: split('data-options').filter(value => !ignored.includes(value)),
+            selected: split('data-selected'),
+        };
+    });
+}
+
 function check_dependencies(dependencies) {
     let selects = [];
     let checkboxes = [];
@@ -62,6 +77,14 @@ function check_dependencies(dependencies) {
             }
         }
     });
+
+    // The options of a read only question are alternatives too: any chosen one satisfies them all
+    for (const group of get_read_only_groups()) {
+        const required = remainingDependencies.filter(v => group.options.includes(v));
+        if (!required.length) continue;
+        if (!required.some(v => group.selected.includes(v))) return false;
+        remainingDependencies = remainingDependencies.filter(v => !group.options.includes(v));
+    }
 
     // Check the remaining values in dependencies
     for (let val of remainingDependencies) {

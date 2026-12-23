@@ -30,6 +30,12 @@ STATIC_ROOT = os.path.join(BASE_DIR, '../static')
 
 COMPRESS_ENABLED = False
 
+# The live server finds the static files in their source folders, where the hashed names do not exist
+STORAGES = {
+    **STORAGES,
+    'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
+}
+
 AUTO_BACKGROUND_TASKS = True
 
 DEBUG = False

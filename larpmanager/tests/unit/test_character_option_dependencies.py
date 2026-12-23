@@ -377,6 +377,57 @@ class TestCharacterQuestionDependencies(BaseTestCase):
 
         assert not WritingChoice.objects.filter(element_id=character.id, question=self.gear).exists()
 
+    def test_read_only_answer_kept_with_its_dependents(self) -> None:
+        # the player cannot change a read only answer: it is kept, and satisfies what requires it
+        self.gear.status = QuestionStatus.DISABLED
+        self.gear.save()
+        ammo = self._question("Ammo", order=4)
+        ammo.requirements.set([self.rifle])
+        bullets = WritingOption.objects.create(event=self.event, question=ammo, name="Bullets", order=1)
+        bullets.requirements.set([self.rifle])
+        character = self._character()
+        WritingChoice.objects.create(question=self.gear, option=self.rifle, element_id=character.id)
+
+        data = {**self._data(self.wasteland, None), get_question_key(ammo): str(bullets.uuid)}
+        # the second save starts from what the first one stored
+        for _attempt in range(2):
+            form = CharacterForm(data, instance=character, context=self._context())
+            assert form.is_valid(), form.errors
+            form.save()
+
+            assert WritingChoice.objects.filter(element_id=character.id, option=self.rifle).exists()
+            assert WritingChoice.objects.filter(element_id=character.id, option=bullets).exists()
+
+    def test_question_requirements_on_same_question_are_alternatives(self) -> None:
+        self.gear.requirements.set([self.bunker, self.wasteland])
+
+        for origin in (self.bunker, self.wasteland):
+            with self.subTest(origin=origin.name):
+                form = CharacterForm(
+                    self._data(origin, self.rifle), instance=self._character(), context=self._context()
+                )
+                assert form.is_valid(), form.errors
+                character = form.save()
+                assert WritingChoice.objects.filter(element_id=character.id, option=self.rifle).exists()
+
+        form = CharacterForm(self._data(None, self.rifle), instance=self._character(), context=self._context())
+        assert form.is_valid(), form.errors
+        assert form.gated_questions
+
+    def test_question_requirements_on_other_questions_are_all_needed(self) -> None:
+        skill = self._question("Skill", order=4)
+        medic = WritingOption.objects.create(event=self.event, question=skill, name="Medic", order=1)
+        self.gear.requirements.set([self.bunker, self.wasteland, medic])
+
+        for chosen, gated in ((None, True), (medic, False)):
+            with self.subTest(skill=bool(chosen)):
+                data = self._data(self.bunker, self.rifle)
+                if chosen:
+                    data[get_question_key(skill)] = str(chosen.uuid)
+                form = CharacterForm(data, instance=self._character(), context=self._context())
+                assert form.is_valid(), form.errors
+                assert bool(form.gated_questions) is gated
+
     def test_organizer_form_bound_by_question_requirements(self) -> None:
         form = OrgaCharacterForm(
             self._data(self.wasteland, self.rifle), instance=self._character(), context=self._context()

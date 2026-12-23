@@ -75,7 +75,7 @@ def prepare_form(page: Any, live_server: Any) -> None:
     expect_normalized(page,
         page.locator("#one"),
         """
-            Ticket Your registration ticket2 Ticket Additional Reserve additional tickets beyond your
+            Ticket Your registration ticket2 Ticket Mandatory Additional Reserve additional tickets beyond your
             own Additional Optional Pay what you want Freely indicate the amount of your donation Pay
             what you want Optional payment installments select how many payments to split the fee into
              """
@@ -98,7 +98,7 @@ def prepare_form(page: Any, live_server: Any) -> None:
         page.locator("#one"),
         """
             Additional Reserve additional tickets beyond your own Additional Optional Ticket Your
-            registration ticket2 Ticket payment installments select how many payments to split the fee into
+            registration ticket2 Ticket Mandatory payment installments select how many payments to split the fee into
         """
     )
     expect_normalized(page,

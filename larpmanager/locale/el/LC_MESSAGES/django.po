@@ -4713,6 +4713,9 @@ msgstr "Πορτρέτο χαρακτήρα"
 msgid "Check availability"
 msgstr "Έλεγχος διαθεσιμότητας"
 
+msgid "Confirm this order"
+msgstr "Επιβεβαίωση αυτής της σειράς"
+
 msgid "Create a new guild"
 msgstr "Δημιούργησε νέα συντεχνία"
 
@@ -5197,6 +5200,9 @@ msgstr "Ημερομηνία τελευταίας εγγραφής μέλους"
 
 msgid "List of other users:"
 msgstr "Λίστα άλλων χρηστών:"
+
+msgid "Locked once answered"
+msgstr "Κλειδώνεται μόλις απαντηθεί"
 
 msgid "Mail added to queue!"
 msgstr "Το email προστέθηκε στην ουρά!"
@@ -8838,6 +8844,9 @@ msgstr "Εισήγαγε πώς κατανέμονται οι δαπάνες σ�
 msgid "Extra price applied when this quota is active"
 msgstr "Επιπλέον τιμή που εφαρμόζεται όταν αυτή η ποσόστωση είναι ενεργή"
 
+msgid "Final choice, it cannot be changed once saved"
+msgstr "Τελική επιλογή, δεν μπορεί να τροποποιηθεί μετά την αποθήκευση"
+
 msgid "How can I exercise my data protection rights?"
 msgstr ""
 "Πώς μπορώ να ασκήσω τα δικαιώματά μου όσον αφορά την προστασία των "
@@ -9332,6 +9341,10 @@ msgstr "Δεν ήταν δυνατή η ανάθεση του χαρακτήρα
 
 msgid "The maximum number of uses (0 for unlimited uses)"
 msgstr "Ο μέγιστος αριθμός χρήσεων (0 για απεριόριστες χρήσεις)"
+
+#, python-format
+msgid "The question '%(question)s' requires: %(missing)s"
+msgstr "Η ερώτηση '%(question)s' απαιτεί: %(missing)s"
 
 msgid "The registration code is not active at the moment"
 msgstr "Ο κωδικός εγγραφής δεν είναι ενεργός αυτή τη στιγμή"
@@ -13596,6 +13609,13 @@ msgstr ""
 "ειδοποιήσεις για την πληρωμή σου."
 
 msgid ""
+"The question can be filled while it has no answer, then the player cannot "
+"change it"
+msgstr ""
+"Η ερώτηση μπορεί να συμπληρωθεί όσο δεν έχει απάντηση· στη συνέχεια ο "
+"παίκτης δεν μπορεί πλέον να την αλλάξει"
+
+msgid ""
 "The ticket cost will be divided equally among the indicated number of "
 "installments."
 msgstr ""
@@ -14235,6 +14255,13 @@ msgstr ""
 " δεδομένα που ανεβάζεις."
 
 msgid ""
+"Some choices of this registration are final: once saved, they cannot be "
+"changed anymore."
+msgstr ""
+"Ορισμένες επιλογές αυτής της εγγραφής είναι οριστικές: μόλις αποθηκευτούν, "
+"δεν μπορούν πλέον να τροποποιηθούν."
+
+msgid ""
 "The money paid in EasyVerein is paid back there: refund at most the rest of "
 "the payments"
 msgstr ""
@@ -14504,6 +14531,14 @@ msgid ""
 msgstr ""
 "Δημιούργησε έναν τύπο εισιτηρίου κάνοντας κλικ στο «Νέο»· όρισε το όνομα, "
 "την τιμή και τη διαθεσιμότητα, έπειτα αποθήκευσέ το"
+
+#, python-format
+msgid ""
+"Descriptions starting with '%(prefix)s' are reserved to the payments booked "
+"from EasyVerein"
+msgstr ""
+"Οι περιγραφές που ξεκινούν με '%(prefix)s' προορίζονται αποκλειστικά για τις"
+" πληρωμές που καταχωρίζονται από το EasyVerein"
 
 msgid ""
 "If enabled, participants will be able to view for each character the "

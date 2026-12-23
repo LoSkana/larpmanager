@@ -150,7 +150,7 @@ Models are organized in `larpmanager/models/` by domain:
 - **Django settings**: Environment-specific files in `main/settings/`
 - **Database**: PostgreSQL with connection pooling
 - **Cache**: Redis configuration
-- **Static files**: Compression and asset management
+- **Static files**: Compression and asset management. In production `HashedStaticFilesStorage` adds the content hash to the names returned by `{% static %}` and form `Media`: never write `/static/...` by hand in templates or code, or browsers may use an outdated copy. It needs `collectstatic` on each deploy
 - **Translation**: Babel configuration for i18n
 
 ### Deployment Architecture
@@ -178,7 +178,7 @@ Models are organized in `larpmanager/models/` by domain:
 The public tutorials (`/tutorials/`) are defined in `larpmanager/fixtures/tutorial.yaml` (loaded by `import_features` on deploy, matched by `slug`; tutorials missing from the file are deleted). Their screenshots are WebP files in `larpmanager/static/tutorials/` (Git LFS), referenced as `/static/tutorials/<file>.webp`.
 - **If a branch changes a feature** (a page, a label, a button, a form field, a URL, a config, a flow or a default), in the same branch: search `tutorial.yaml` and `guide.yaml` for its feature slug, URL path and labels, update the text and links of every tutorial and guide touched, and state in the PR which tutorial screenshots need retaking (with the `write-larpmanager-tutorial` skill) and which guide videos need re-recording (see below).
 - Edit tutorials in the yaml, never only in the admin (overwritten on deploy); `manage.py export_tutorials` writes the DB back to the yaml.
-- A retaken screenshot gets a new file name (static files have no content hash, browsers would show the cached copy); delete the old file.
+- A retaken screenshot gets a new file name (the yaml refers to the plain name, without content hash: browsers would show the cached copy); delete the old file.
 - Run `.venv/bin/python .claude/skills/write-larpmanager-tutorial/check_tutorials.py [--slug <slug>]` after editing: it reports broken links, labels that no longer match the UI and missing images.
 
 ### Guide Videos
@@ -222,7 +222,7 @@ Short vertical videos for social feeds are recorded by `larpmanager/tests/playwr
 
 ### Home Reel
 The silent loop in "What it looks like" on the home page (`larpmanager/static/home/reel-vN.mp4`, Git LFS, with `reel-poster-vN.webp`) is recorded by `home_reel_storyboard.py` (`REEL = True`: no cards, no audio, 1280px wide). It shows registering with priced form options, the summary total, the list of payment methods, the registrations list with assigned characters and question columns, the event accounting totals and five key features highlighted on the event Features page.
-- **If a branch changes one of those behaviours**, update the storyboard so it still runs, re-record with `./scripts/guide_video.sh home_reel`, and copy `guide.mp4` and `poster.webp` of `.guide_videos/output/home_reel/` as the two static files with the next `vN` (static files have no content hash, browsers would show the cached copy): delete the old files and update `home.html`.
+- **If a branch changes one of those behaviours**, update the storyboard so it still runs, re-record with `./scripts/guide_video.sh home_reel`, and copy `guide.mp4` and `poster.webp` of `.guide_videos/output/home_reel/` as the two static files with the next `vN`: delete the old files and update `home.html`.
 
 ### Permission System
 - **Feature-based**: Features control availability of functionality (see [Features Guide](docs/01-features-and-permissions.md))

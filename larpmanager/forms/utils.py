@@ -203,12 +203,20 @@ class ReadOnlyChoiceWidget(forms.Select):
         self.prices = prices or {}
 
     def get_context(self, name: str, value: Any, attrs: dict | None) -> dict:
-        """Add the labels of the currently selected choices, and their total price, to the widget context."""
+        """Add the labels of the selected choices, their total price, and the values of all choices to the context.
+
+        The values let the scripts of the page check the requirements pointing to these choices.
+        """
         context = super().get_context(name, value, attrs)
         values = value if isinstance(value, (list, tuple)) else [value]
         values = {str(single) for single in values if single not in (None, "")}
         context["widget"]["selected_labels"] = [
             option_label for option_value, option_label in self.choices if str(option_value) in values
+        ]
+        option_values = [str(option_value) for option_value, _label in self.choices if option_value]
+        context["widget"]["option_values"] = option_values
+        context["widget"]["selected_values"] = [
+            option_value for option_value in option_values if option_value in values
         ]
         price = sum((Decimal(str(self.prices.get(single) or 0)) for single in values), Decimal(0))
         context["widget"]["price"] = str(price) if price else ""

@@ -4713,6 +4713,9 @@ msgstr "Karakterportret"
 msgid "Check availability"
 msgstr "Beschikbaarheid controleren"
 
+msgid "Confirm this order"
+msgstr "Deze volgorde bevestigen"
+
 msgid "Create a new guild"
 msgstr "Maak een nieuwe gilde aan"
 
@@ -5197,6 +5200,9 @@ msgstr "Laatste lidmaatschapsdatum"
 
 msgid "List of other users:"
 msgstr "Lijst van andere gebruikers:"
+
+msgid "Locked once answered"
+msgstr "Vergrendeld zodra er is gereageerd"
 
 msgid "Mail added to queue!"
 msgstr "Mail toegevoegd aan wachtrij!"
@@ -8837,6 +8843,11 @@ msgstr "Voer in hoe de uitgaven in de begroting worden toegewezen"
 msgid "Extra price applied when this quota is active"
 msgstr "Extra prijs toegepast wanneer dit quotum actief is"
 
+msgid "Final choice, it cannot be changed once saved"
+msgstr ""
+"Definitieve keuze, deze kan niet meer worden gewijzigd zodra je het hebt "
+"opgeslagen"
+
 msgid "How can I exercise my data protection rights?"
 msgstr ""
 "Hoe kan ik mijn rechten op het gebied van gegevensbescherming uitoefenen?"
@@ -9327,6 +9338,10 @@ msgid "The maximum number of uses (0 for unlimited uses)"
 msgstr ""
 "Het maximale aantal keer dat de code gebruikt kan worden (0 voor onbeperkt "
 "gebruik)"
+
+#, python-format
+msgid "The question '%(question)s' requires: %(missing)s"
+msgstr "De vraag '%(question)s' vereist: %(missing)s"
 
 msgid "The registration code is not active at the moment"
 msgstr "De registratiecode is momenteel niet actief"
@@ -13462,6 +13477,13 @@ msgstr ""
 "verzenden om ons op de hoogte te stellen van je betaling."
 
 msgid ""
+"The question can be filled while it has no answer, then the player cannot "
+"change it"
+msgstr ""
+"De vraag kan worden ingevuld zolang er nog geen antwoord op is; daarna kan "
+"de speler het niet meer wijzigen"
+
+msgid ""
 "The ticket cost will be divided equally among the indicated number of "
 "installments."
 msgstr ""
@@ -14103,6 +14125,13 @@ msgstr ""
 "geüploade gegevens."
 
 msgid ""
+"Some choices of this registration are final: once saved, they cannot be "
+"changed anymore."
+msgstr ""
+"Sommige keuzes bij deze registratie staan vast: zodra je ze hebt opgeslagen,"
+" kun je ze niet meer wijzigen."
+
+msgid ""
 "The money paid in EasyVerein is paid back there: refund at most the rest of "
 "the payments"
 msgstr ""
@@ -14372,6 +14401,14 @@ msgid ""
 msgstr ""
 "Maak een ticketsoort aan door op 'Nieuw' te klikken; stel de naam, prijs en "
 "beschikbaarheid in en sla het vervolgens op"
+
+#, python-format
+msgid ""
+"Descriptions starting with '%(prefix)s' are reserved to the payments booked "
+"from EasyVerein"
+msgstr ""
+"Beschrijvingen die beginnen met '%(prefix)s' zijn gereserveerd voor de "
+"betalingen die vanuit EasyVerein zijn geboekt"
 
 msgid ""
 "If enabled, participants will be able to view for each character the "

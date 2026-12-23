@@ -115,9 +115,9 @@ from larpmanager.utils.core.exceptions import RedirectError, check_association_f
 from larpmanager.utils.larpmanager.tasks import notify_admins
 from larpmanager.utils.registrations.status import _status_payment, registration_status
 from larpmanager.utils.services.easyverein.invoice import (
-    get_current_invoice,
     get_invoice_display,
     get_invoice_pdf,
+    has_member_documents,
     refresh_registration_payments,
     sync_registration_invoice,
     waits_for_approval,
@@ -1566,7 +1566,7 @@ def event_payments(request: HttpRequest, event_slug: str) -> HttpResponse:
     context["remaining"] = remaining
     context["payment_run_status"] = run_status
     context["payments_text"] = _get_payments_text(context)
-    if get_current_invoice(registration):
+    if has_member_documents(registration):
         context["easyverein_documents_url"] = reverse(
             "event_payments_registration",
             kwargs={"event_slug": registration.run.get_slug(), "registration_uuid": str(registration.uuid)},

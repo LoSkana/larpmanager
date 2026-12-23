@@ -4713,6 +4713,9 @@ msgstr "Hahmon muotokuva"
 msgid "Check availability"
 msgstr "Tarkista saatavuus"
 
+msgid "Confirm this order"
+msgstr "Vahvista tämä järjestys"
+
 msgid "Create a new guild"
 msgstr "Luo uusi kilta"
 
@@ -5197,6 +5200,9 @@ msgstr "Viimeinen jäsenyyspäivä"
 
 msgid "List of other users:"
 msgstr "Luettelo muista käyttäjistä:"
+
+msgid "Locked once answered"
+msgstr "Lukitaan, kun siihen on vastattu kerran"
 
 msgid "Mail added to queue!"
 msgstr "Posti lisätty jonoon!"
@@ -8833,6 +8839,9 @@ msgstr "Syötä, miten menot kohdennetaan budjetissa"
 msgid "Extra price applied when this quota is active"
 msgstr "Lisähintaa sovelletaan, kun tämä kiintiö on aktiivinen"
 
+msgid "Final choice, it cannot be changed once saved"
+msgstr "Lopullinen valinta; sitä ei voi muuttaa tallennuksen jälkeen"
+
 msgid "How can I exercise my data protection rights?"
 msgstr "Miten voin käyttää tietosuojaoikeuksiani?"
 
@@ -9319,6 +9328,10 @@ msgstr "Hahmoa %(character)s ei voitu määrittää"
 
 msgid "The maximum number of uses (0 for unlimited uses)"
 msgstr "Käyttökertojen enimmäismäärä (0 tarkoittaa rajatonta käyttöä)"
+
+#, python-format
+msgid "The question '%(question)s' requires: %(missing)s"
+msgstr "Kysymys '%(question)s' vaatii: %(missing)s"
 
 msgid "The registration code is not active at the moment"
 msgstr "Ilmoittautumiskoodi ei ole aktiivinen tällä hetkellä"
@@ -13210,6 +13223,13 @@ msgstr ""
 "meille maksustasi."
 
 msgid ""
+"The question can be filled while it has no answer, then the player cannot "
+"change it"
+msgstr ""
+"Kysymykseen voi vastata niin kauan kuin sillä ei ole vastausta; sen jälkeen "
+"pelaaja ei voi enää muuttaa sitä"
+
+msgid ""
 "The ticket cost will be divided equally among the indicated number of "
 "installments."
 msgstr "Lipun hinta jaetaan tasan ilmoitettuun määrään eriä."
@@ -13834,6 +13854,13 @@ msgstr ""
 "tiedoilla."
 
 msgid ""
+"Some choices of this registration are final: once saved, they cannot be "
+"changed anymore."
+msgstr ""
+"Jotkin tämän rekisteröinnin valinnat ovat lopullisia: kun ne on tallennettu,"
+" niitä ei voi enää muuttaa."
+
+msgid ""
 "The money paid in EasyVerein is paid back there: refund at most the rest of "
 "the payments"
 msgstr ""
@@ -14095,6 +14122,14 @@ msgid ""
 msgstr ""
 "Luo lipputyyppi napsauttamalla ”Uusi”; määritä nimi, hinta ja saatavuus ja "
 "tallenna sitten tiedot"
+
+#, python-format
+msgid ""
+"Descriptions starting with '%(prefix)s' are reserved to the payments booked "
+"from EasyVerein"
+msgstr ""
+"Kuvaukset, joiden alussa on '%(prefix)s', on varattu EasyVereinista "
+"kirjatuille maksuille"
 
 msgid ""
 "If enabled, participants will be able to view for each character the "

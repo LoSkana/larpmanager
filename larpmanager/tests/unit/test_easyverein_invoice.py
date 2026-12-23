@@ -36,20 +36,24 @@ from django.urls import reverse
 from django.utils import timezone, translation
 
 from larpmanager.accounting.recompute import recompute_registration
-from larpmanager.accounting.registration import cancel_run, get_cancel_run_summary, get_registration_iscr
+from larpmanager.accounting.registration import cancel_reg, cancel_run, get_cancel_run_summary, get_registration_iscr
 from larpmanager.cache.config import get_member_config, reset_element_configs, save_single_config
 from larpmanager.cache.feature import clear_event_features_cache, reset_association_features
+from larpmanager.forms.accounting import OrgaPaymentForm
 from larpmanager.mail.registration import (
     send_registration_deletion_email,
     update_registration_cancellation,
     update_registration_status,
 )
+from larpmanager.mail.remind import remember_pay
+from larpmanager.management.commands.automate import Command
 from larpmanager.models.accounting import (
     AccountingItemDiscount,
     AccountingItemOther,
     AccountingItemPayment,
     Discount,
     DiscountType,
+    PaymentChoices,
 )
 from larpmanager.models.association import AssociationConfig
 from larpmanager.models.base import Feature
@@ -77,6 +81,7 @@ from larpmanager.utils.services.easyverein.invoice import (
     get_invoice_display,
     get_invoice_pdf,
     get_invoice_state,
+    has_member_documents,
     locked_invoice_state,
     may_issue_first_invoice,
     queue_profile_invoices,
@@ -110,6 +115,7 @@ class FakeEasyverein:
         self.posts: list[tuple[str, dict]] = []
         self.patches: list[tuple[str, dict]] = []
         self.contacts: list[dict] = []
+        self.gone: set[str] = set()
         self.fail_invoices = False
         self.fail_links = False
         self.pdf_url = ""
@@ -175,6 +181,9 @@ class FakeEasyverein:
             return {"path": self.pdf_url}
         if path == "organization":
             return {"results": [{"id": int(ORG)}]}
+        if path in self.gone:
+            msg = "gone"
+            raise EasyvereinError(msg, status=404)
         return {"results": self.contacts}
 
     def get_all(self, _client: Any, path: str, params: dict | None = None) -> list[dict]:
@@ -1647,3 +1656,135 @@ class TestEasyvereinInvoice(BaseTestCase):
         Registration.objects.filter(pk=self.registration.pk).update(cancellation_date=None)
         send_registration_deletion_email(self._refresh())
         assert ["no longer valid" in mail.body for mail in self._participant_mails()] == [True, True]
+
+    def _redeem_as_other(self) -> Member:
+        """Assign the registration to another member, as when a gift is redeemed."""
+        other = self.create_member(self.create_user(username="other", email="other@example.com"))
+        membership = get_user_membership(other, self.association.id)
+        membership.compiled = True
+        membership.save()
+        Registration.objects.filter(pk=self.registration.pk).update(member=other)
+        return other
+
+    def test_documents_only_for_who_they_were_issued_to(self) -> None:
+        """The invoice of who paid a gift is neither shown, served nor mailed to who redeems it."""
+        sync_registration_invoice(self.registration.id)
+        self.fake.pay(502, 210)
+        self._refresh_payments()
+        other = self._redeem_as_other()
+        with self._pdf_available():
+            sync_registration_invoice(self.registration.id)
+            registration = self._refresh()
+            display = get_invoice_display(registration)
+            assert not display["pending"]
+            assert display["documents"] == []
+            assert not has_member_documents(registration)
+            assert get_invoice_pdf(registration) is None
+            assert get_invoice_pdf(registration, 502) is None
+
+            Registration.objects.filter(pk=self.registration.pk).update(modified=2)
+            with self.captureOnCommitCallbacks(execute=True):
+                update_registration_status(self._refresh())
+            mails = EmailContent.objects.filter(recipients__recipient=other.email)
+            assert [mail.extra_attachments for mail in mails] == [[]]
+
+            # A later correction is issued to the new member, who gets only that one
+            Registration.objects.filter(pk=self.registration.pk).update(pay_what=30)
+            sync_registration_invoice(self.registration.id)
+            documents = get_invoice_display(self._refresh())["documents"]
+            assert [document["number"] for document in documents] == [self.number(2)]
+            assert get_invoice_pdf(self._refresh())[0] == f"{self.number(2)}.pdf"
+
+    def test_documents_tracked_without_member(self) -> None:
+        """Documents tracked before without their member belong to the last synchronized one."""
+        sync_registration_invoice(self.registration.id)
+        self.fake.pay(502, 210)
+        self._refresh_payments()
+        record = EasyvereinRegistration.objects.get(registration=self.registration)
+        del record.state["invoices"][0]["member_id"]
+        record.save()
+        assert has_member_documents(self._refresh())
+        self._redeem_as_other()
+        sync_registration_invoice(self.registration.id)
+        assert not has_member_documents(self._refresh())
+
+    def test_cancellation_mail_waits_for_the_saved_cancellation(self) -> None:
+        """The mail of a single cancellation is checked once the registration is saved as cancelled."""
+        sync_registration_invoice(self.registration.id)
+        seen = []
+
+        def check(registration_id: int, **_kwargs: Any) -> None:
+            seen.append(Registration.objects.get(pk=registration_id).cancellation_date is not None)
+
+        with (
+            patch("larpmanager.utils.services.easyverein.mail.send_waiting_registration_mails", side_effect=check),
+            patch("larpmanager.accounting.registration.reset_event_links") as last_step,
+            self.captureOnCommitCallbacks(execute=True),
+        ):
+            last_step.side_effect = lambda *_args: seen.append(len(connection.savepoint_ids) > 1)
+            cancel_reg(self._refresh())
+        # Still in its transaction at the last step, then checked as cancelled
+        assert len(seen) > 1
+        assert all(seen)
+
+    def test_contact_deleted_in_easyverein(self) -> None:
+        """A contact deleted in EasyVerein is created again, so that the invoice can be issued."""
+        member = self.registration.member
+        for suffix, value in (("id", "123"), ("owned", "True"), ("hash", "old")):
+            save_single_config(member, f"easyverein_contact_{suffix}_{ORG}", value)
+        self.fake.gone.add("contact-details/123")
+        sync_registration_invoice(self.registration.id)
+        assert self.fake.paths() == ["contact-details", "invoice/create-invoice"]
+        assert self.fake.posts[1][1]["relatedAddress"] == 501
+        assert get_member_config(member.id, f"easyverein_contact_id_{ORG}") == "501"
+
+    def test_no_payment_reminder_for_direct_debit(self) -> None:
+        """Who pays by direct debit is not asked to pay; who makes a transfer is."""
+        with patch(f"{INVOICE_MODULE}.is_easyverein_association_member", return_value=True):
+            sync_registration_invoice(self.registration.id)
+        with patch("larpmanager.mail.remind.my_send_mail") as mock_send:
+            remember_pay(self._refresh())
+            mock_send.assert_not_called()
+            with locked_invoice_state(self.registration) as state:
+                state["invoices"][0]["payment"] = "account"
+            remember_pay(self._refresh())
+            mock_send.assert_called_once()
+
+    def test_description_of_booked_payments_is_fixed(self) -> None:
+        """The description of a payment booked from EasyVerein cannot be edited, nor given to another payment."""
+        sync_registration_invoice(self.registration.id)
+        self.fake.pay(502, 100)
+        self._refresh_payments()
+        booked = AccountingItemPayment.objects.get(registration=self.registration)
+        params = {"association_id": self.association.id, "features": {}, "run": self.run, "request": None}
+        data = {"registration": self.registration.id, "value": "100", "pay": PaymentChoices.MONEY}
+
+        form = OrgaPaymentForm({**data, "info": "Bank transfer"}, instance=booked, context=params)
+        assert form.is_valid(), form.errors
+        assert form.cleaned_data["info"] == f"EasyVerein {self.number(1)}"
+
+        form = OrgaPaymentForm({**data, "info": "EasyVerein cash"}, context=params)
+        assert "info" in form.errors
+        form = OrgaPaymentForm({**data, "info": "Cash"}, context=params)
+        assert "info" not in form.errors
+
+    def test_payments_booked_before_the_reminders(self) -> None:
+        """The daily job books the EasyVerein payments before checking who has to be reminded."""
+        module = "larpmanager.management.commands.automate"
+        order = []
+
+        def stop(*_args: Any) -> None:
+            order.append("association")
+            raise InterruptedError
+
+        skipped = ("clean_db", "clean_associations", "regenerate_missing_thumbnails", "reload_incomplete_registrations")
+        with (
+            patch.multiple(Command, **dict.fromkeys(skipped, MagicMock())),
+            patch(f"{module}.delete_old_media_backups"),
+            patch(f"{module}.sync_easyverein_members", side_effect=lambda: order.append("members")),
+            patch(f"{module}.sync_easyverein_payments", side_effect=lambda: order.append("payments")),
+            patch.object(Command, "check_association", side_effect=stop),
+            self.assertRaises(InterruptedError),
+        ):
+            Command().go()
+        assert order == ["members", "payments", "association"]

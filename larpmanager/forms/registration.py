@@ -183,6 +183,10 @@ class RegistrationForm(BaseRegistrationForm):
         if "reg_que_tickets" not in self.params.get("features"):
             return
 
+        # Browsers do not submit a read only ticket: use the one kept by the form
+        if self.fields["ticket"].disabled:
+            ticket = str(self.initial.get("ticket") or "")
+
         for question in self.questions:
             key = get_question_key(question)
             if key not in self.fields:
@@ -239,6 +243,8 @@ class RegistrationForm(BaseRegistrationForm):
         On the waiting list, only questions mapped to a waiting ticket are shown.
         """
         self.tickets_map = {}
+        if self.waiting_check:
+            self._mark_waiting_ticket_final(event.id)
         if self.waiting_check and "reg_que_tickets" not in self.params["features"]:
             return
         self._init_registration_question(self.instance, event.id)
@@ -254,6 +260,29 @@ class RegistrationForm(BaseRegistrationForm):
         for question in self.questions:
             self.init_question(question, registration_counts)
         self.tickets_map = json.dumps(self.tickets_map)
+
+    def _mark_waiting_ticket_final(self, event_id: int) -> None:
+        """Warn a waiting participant that the ticket taken when leaving the waiting list cannot be changed.
+
+        The ticket question is not shown on the waiting list, while the ticket can still be chosen.
+        """
+        if any(
+            question["typ"] == RegistrationQuestionType.TICKET
+            and question["status"] in (QuestionStatus.DISABLED, QuestionStatus.LOCKED)
+            for question in get_cached_registration_questions(event_id)
+        ):
+            self._mark_final_choice("ticket")
+
+    def _mark_final_choice(self, field_key: str) -> None:
+        """Skip the warning when only waiting tickets are offered, as they can be changed later."""
+        if field_key == "ticket":
+            event_id = self.params["run"].event_id
+            waiting_uuids = {
+                str(ticket["uuid"]) for ticket in get_registration_tickets_by_tier(event_id, TicketTier.WAITING)
+            }
+            if all(value in waiting_uuids for value, _label in self.fields["ticket"].choices):
+                return
+        super()._mark_final_choice(field_key)
 
     def init_question(self, question: Any, registration_counts: Any) -> None:
         """Initialize a single registration question field.
@@ -432,8 +461,8 @@ class RegistrationForm(BaseRegistrationForm):
         elif self.params.get("ticket"):
             self.initial["ticket"] = self.params["ticket"]
 
-        # If only one ticket available, auto-select it
-        if len(ticket_choices) == 1:
+        # If only one ticket available, auto-select it, without replacing the one of the registration
+        if len(ticket_choices) == 1 and not self.instance.ticket_id:
             self.initial["ticket"] = ticket_choices[0][0]
 
         return ticket_help_html
@@ -490,9 +519,11 @@ class RegistrationForm(BaseRegistrationForm):
         available_tickets = []
         queried_tickets = get_registration_tickets(event.id)
 
-        # Filter to giftable tickets only if this is a gift registration
+        # Filter to giftable tickets only if this is a gift registration, always keeping its own ticket
         if self.gift:
-            queried_tickets = [t for t in queried_tickets if t.get("giftable", False)]
+            queried_tickets = [
+                t for t in queried_tickets if t.get("giftable", False) or t["id"] == self.instance.ticket_id
+            ]
 
         # Evaluate each ticket for availability based on various constraints
         for ticket in queried_tickets:
@@ -1495,7 +1526,13 @@ class OrgaRegistrationQuestionForm(MinLengthQuestionFormMixin, BaseModelForm):
         if self.instance.pk and self.instance.typ and len(self.instance.typ) > 1:
             self.delete_field("tickets")
             self.delete_field("factions")
-            self.delete_field("status")
+            if self.instance.typ == RegistrationQuestionType.TICKET:
+                # The ticket can be read only (chosen at registration, then not changeable), but never hidden
+                self.fields["status"].choices = [
+                    choice for choice in self.fields["status"].choices if choice[0] != QuestionStatus.HIDDEN
+                ]
+            else:
+                self.delete_field("status")
 
         self._init_feature_fields()
 
@@ -1553,6 +1590,9 @@ class OrgaRegistrationQuestionForm(MinLengthQuestionFormMixin, BaseModelForm):
             QuestionStatus.OPTIONAL: _("The question is shown, and can be filled by the player"),
             QuestionStatus.MANDATORY: _("The question needs to be filled by the player"),
             QuestionStatus.DISABLED: _("The question is shown read only, the player cannot change it"),
+            QuestionStatus.LOCKED: _(
+                "The question can be filled while it has no answer, then the player cannot change it"
+            ),
             QuestionStatus.HIDDEN: _("The question is not shown to the player"),
         }
         self.fields["status"].help_text = ", ".join(

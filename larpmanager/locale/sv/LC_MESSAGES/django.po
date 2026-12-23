@@ -4713,6 +4713,9 @@ msgstr "Porträtt av karaktären"
 msgid "Check availability"
 msgstr "Kontrollera tillgänglighet"
 
+msgid "Confirm this order"
+msgstr "Bekräfta den här ordningen"
+
 msgid "Create a new guild"
 msgstr "Skapa en ny guild"
 
@@ -5197,6 +5200,9 @@ msgstr "Senaste datum för medlemskap"
 
 msgid "List of other users:"
 msgstr "Lista över andra användare:"
+
+msgid "Locked once answered"
+msgstr "Låses när svaret har lämnats"
 
 msgid "Mail added to queue!"
 msgstr "E-post tillagd i kön!"
@@ -8833,6 +8839,9 @@ msgstr "Ange hur utgifterna fördelas i budgeten"
 msgid "Extra price applied when this quota is active"
 msgstr "Extra pris tillämpas när denna kvot är aktiv"
 
+msgid "Final choice, it cannot be changed once saved"
+msgstr "Slutgiltigt val – kan inte ändras efter att det har sparats"
+
 msgid "How can I exercise my data protection rights?"
 msgstr "Hur kan jag utöva mina rättigheter när det gäller dataskydd?"
 
@@ -9319,6 +9328,10 @@ msgstr "Karaktären %(character)s kunde inte tilldelas"
 
 msgid "The maximum number of uses (0 for unlimited uses)"
 msgstr "Maximalt antal användningar (0 för obegränsat antal)"
+
+#, python-format
+msgid "The question '%(question)s' requires: %(missing)s"
+msgstr "Frågan '%(question)s' kräver: %(missing)s"
 
 msgid "The registration code is not active at the moment"
 msgstr "Registreringskoden är inte aktiv för närvarande"
@@ -13185,6 +13198,13 @@ msgstr ""
 "oss om din betalning."
 
 msgid ""
+"The question can be filled while it has no answer, then the player cannot "
+"change it"
+msgstr ""
+"Frågan kan fyllas i så länge den inte har något svar; därefter kan spelaren "
+"inte längre ändra den"
+
+msgid ""
 "The ticket cost will be divided equally among the indicated number of "
 "installments."
 msgstr ""
@@ -13820,6 +13840,13 @@ msgstr ""
 "den uppladdade datan."
 
 msgid ""
+"Some choices of this registration are final: once saved, they cannot be "
+"changed anymore."
+msgstr ""
+"Vissa val i denna registrering är definitiva: när de väl har sparats går det"
+" inte längre att ändra dem."
+
+msgid ""
 "The money paid in EasyVerein is paid back there: refund at most the rest of "
 "the payments"
 msgstr ""
@@ -14088,6 +14115,14 @@ msgid ""
 msgstr ""
 "Skapa en biljettkategori genom att klicka på ”Ny”; ange namn, pris och "
 "tillgänglighet och spara sedan"
+
+#, python-format
+msgid ""
+"Descriptions starting with '%(prefix)s' are reserved to the payments booked "
+"from EasyVerein"
+msgstr ""
+"Beskrivningar som börjar med '%(prefix)s' är reserverade för betalningar som"
+" bokförts från EasyVerein"
 
 msgid ""
 "If enabled, participants will be able to view for each character the "

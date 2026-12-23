@@ -354,7 +354,9 @@ class CharacterForm(WritingForm, BaseWritingForm):
         if not self.instance.pk:
             return
 
-        self.initial["factions_list"] = [f.pk for f in self.instance.factions_list.all()]
+        # Factions assigned by the staff that the player cannot select are not a value of the field
+        own_factions = self.instance.factions_list.values("pk")
+        self.initial["factions_list"] = list(queryset.filter(pk__in=own_factions).values_list("pk", flat=True))
 
     def _save_multi(self, field: str, instance: Any) -> None:
         """Save multi-select field data for the given instance.
@@ -421,9 +423,13 @@ class CharacterForm(WritingForm, BaseWritingForm):
         """
         cleaned_data = super().clean()
 
-        self._gate_questions()
+        read_only_errors = self._gate_questions()
 
         self._validate_dependencies()
+
+        # Added last: an error removes the value of its field, needed by the checks above
+        for field_key, message in read_only_errors:
+            self.add_error(field_key, message)
 
         self._apply_default_options()
 
@@ -541,15 +547,18 @@ class CharacterForm(WritingForm, BaseWritingForm):
 
         return selected
 
-    def _gate_questions(self) -> None:
+    def _gate_questions(self) -> list[tuple[str | None, str]]:
         """Drop the answers of the questions whose required options are not chosen.
 
         Mirrors the client side, which hides them: the answer is discarded and the question
-        cannot block the save, even when mandatory.
+        cannot block the save, even when mandatory. A read only answer is kept, as the user cannot change it.
+        Requirements on the same question are alternatives, requirements on different questions are all needed.
+
+        Returns the errors, with their field, of the changes breaking the requirements of a read only answer.
         """
         # Auto-save is gated too, as it stores answers
         if not self.question_dependencies:
-            return
+            return []
 
         # Sold out options stay on the page unless configured otherwise: there they still gate the
         # questions requiring them, as the client cannot see them chosen
@@ -557,25 +566,17 @@ class CharacterForm(WritingForm, BaseWritingForm):
             self.params["event"].id, "character_form_hide_unavailable", context=self.params
         )
         choice_fields = self._choice_fields(include_unavailable=keep_unavailable)
-        # Requirements pointing to options not present in the form are treated as satisfied
-        available = {uuid for options in choice_fields.values() for uuid in options}
-
-        gated = {}
-        for question in self.questions:
-            requirements = [
-                requirement
-                for requirement in self.question_dependencies.get(str(question["uuid"]), [])
-                if requirement in available
-            ]
-            field_key = get_question_key(question)
-            if requirements and field_key in self.fields:
-                gated[field_key] = (question, set(requirements))
+        gated, kept = self._question_requirements(choice_fields)
 
         # Hiding a question deselects its options, which can gate others: repeat until stable
         hidden: set[str] = set()
         for _pass in range(len(gated)):
             selected = self._selected_options(choice_fields, skip=hidden)
-            newly = {key for key, (_question, required) in gated.items() if key not in hidden and required - selected}
+            newly = {
+                key
+                for key, (_question, groups) in gated.items()
+                if key not in hidden and any(not group & selected for group in groups)
+            }
             if not newly:
                 break
             hidden |= newly
@@ -586,11 +587,100 @@ class CharacterForm(WritingForm, BaseWritingForm):
             question = gated[field_key][0]
             self.cleaned_data[field_key] = [] if question["typ"] == BaseQuestionType.MULTIPLE else ""
 
+        return self._read_only_question_errors(kept, choice_fields, hidden)
+
+    def _question_requirements(
+        self, choice_fields: dict[str, dict[str, str]]
+    ) -> tuple[dict[str, tuple[dict, list[set[str]]]], list[tuple[dict, dict[str, set[str]]]]]:
+        """Return the requirements of the questions hidden when they are not met, and of those kept as read only.
+
+        Requirements are grouped by field; those on options not present in the form are treated as satisfied.
+        """
+        owner = {uuid: key for key, options in choice_fields.items() for uuid in options}
+
+        gated = {}
+        kept = []
+        for question in self.questions:
+            requirements: dict[str, set[str]] = {}
+            for requirement in self.question_dependencies.get(str(question["uuid"]), []):
+                if requirement in owner:
+                    requirements.setdefault(owner[requirement], set()).add(requirement)
+            field_key = get_question_key(question)
+            if not requirements or field_key not in self.fields:
+                continue
+            if self.fields[field_key].disabled and self._has_saved_value(question):
+                kept.append((question, requirements))
+            else:
+                gated[field_key] = (question, list(requirements.values()))
+
+        return gated, kept
+
+    def _valid_initial_options(self, choice_fields: dict[str, dict[str, str]]) -> set[str]:
+        """Return the initial options the user can still submit, or that are read only.
+
+        Leaves out those of hidden questions, and those with unmet requirements in a field that can be changed:
+        dropping one can invalidate others, so the check is repeated until stable.
+        """
+        available = {uuid: label for options in choice_fields.values() for uuid, label in options.items()}
+        owner = {uuid: key for key, options in choice_fields.items() for uuid in options}
+        gated, _kept = self._question_requirements(choice_fields)
+
+        valid = self._initial_options(choice_fields)
+        while True:
+            hidden = {key for key, (_question, groups) in gated.items() if any(not group & valid for group in groups)}
+            dropped = {
+                uuid
+                for uuid in valid
+                if uuid in owner
+                and (
+                    owner[uuid] in hidden
+                    or (
+                        not self.fields[owner[uuid]].disabled
+                        and self._missing_requirements(uuid, available, owner, valid)
+                    )
+                )
+            }
+            if not dropped:
+                return valid
+            valid -= dropped
+
+    def _read_only_question_errors(
+        self,
+        kept: list[tuple[dict, dict[str, set[str]]]],
+        choice_fields: dict[str, dict[str, str]],
+        hidden: set[str],
+    ) -> list[tuple[str | None, str]]:
+        """Return the errors of the changes breaking the requirements of the read only answers.
+
+        Requirements already not met before are ignored, as the user may not be able to satisfy them.
+        The error is set on the changed field, or on the whole form when that question is hidden.
+        """
+        selected = self._selected_options(choice_fields, skip=hidden)
+        initial = self._valid_initial_options(choice_fields)
+
+        errors = []
+        for question, requirements in kept:
+            if any(not group & initial for group in requirements.values()):
+                continue
+            for field_key, group in requirements.items():
+                # A field already refused has no value to check
+                if group & selected or field_key in self._errors:
+                    continue
+                names = [label for uuid, label in choice_fields[field_key].items() if uuid in group]
+                message = _("The question '%(question)s' requires: %(missing)s") % {
+                    "question": question["name"],
+                    "missing": " / ".join(names),
+                }
+                errors.append((None if field_key in hidden else field_key, message))
+
+        return errors
+
     def _validate_dependencies(self) -> None:
         """Check that every chosen option has its required options chosen too.
 
         Mirrors the client side check: requirements on the same question are alternatives,
-        requirements on different questions are all needed.
+        requirements on different questions are all needed. An option of a read only field is refused
+        only when its requirements were met before, as the user can still restore them.
         """
         # Auto-save is checked too, as it stores choices
         if not self.dependencies:
@@ -605,8 +695,12 @@ class CharacterForm(WritingForm, BaseWritingForm):
         owner = {uuid: field_key for field_key, options in choice_fields.items() for uuid in options}
 
         selected = self._selected_options(choice_fields)
+        initial = self._valid_initial_options(choice_fields)
 
         for field_key, options in choice_fields.items():
+            if self.fields[field_key].disabled:
+                self._validate_read_only_options(options, available, owner, selected, initial)
+                continue
             for option_uuid in selected & set(options):
                 missing = self._missing_requirements(option_uuid, available, owner, selected)
                 if missing:
@@ -615,6 +709,33 @@ class CharacterForm(WritingForm, BaseWritingForm):
                         _("The option '%(option)s' requires: %(missing)s")
                         % {"option": options[option_uuid], "missing": ", ".join(missing)},
                     )
+
+    def _validate_read_only_options(
+        self,
+        options: dict[str, str],
+        available: dict[str, str],
+        owner: dict[str, str],
+        selected: set,
+        initial: set,
+    ) -> None:
+        """Refuse the changes breaking the requirements of the chosen options of a read only field.
+
+        The error is set on the changed field, or on the whole form when that question is hidden.
+        """
+        hidden = {get_question_key(question) for question in self.gated_questions}
+        for option_uuid in selected & set(options):
+            missing = self._missing_requirements(option_uuid, available, owner, selected)
+            if not missing or self._missing_requirements(option_uuid, available, owner, initial):
+                continue
+
+            satisfied = {owner[uuid] for uuid in self.dependencies[option_uuid] if uuid in owner and uuid in selected}
+            changed = {owner[uuid] for uuid in self.dependencies[option_uuid] if uuid in owner} - satisfied
+            message = _("The option '%(option)s' requires: %(missing)s") % {
+                "option": options[option_uuid],
+                "missing": ", ".join(missing),
+            }
+            for field_key in {None if key in hidden else key for key in changed}:
+                self.add_error(field_key, message)
 
     def _apply_default_options(self) -> None:
         """Assign the default options of the single choice questions the player cannot answer.
@@ -672,10 +793,14 @@ class CharacterForm(WritingForm, BaseWritingForm):
         if question["id"] in self.singles:
             return False
 
-        # A field the player can still answer is left to them, even when left empty
+        # A field the player can answer is left to them even when empty. The same goes for a locked question
+        # open in any status: organizers can always move the character there, and a default would lock it
         field_key = get_question_key(question)
         field = self.fields.get(field_key)
-        if field is not None and not field.disabled:
+        opens_later = (
+            field is None and question["status"] == QuestionStatus.LOCKED and any(question.get("editable") or [])
+        )
+        if opens_later or (field is not None and not field.disabled):
             return False
 
         return not self.cleaned_data.get(field_key)
@@ -1429,6 +1554,9 @@ class OrgaWritingQuestionForm(MinLengthQuestionFormMixin, BaseModelForm):
                 QuestionStatus.OPTIONAL: _("The question is shown, and can be filled by the player"),
                 QuestionStatus.MANDATORY: _("The question needs to be filled by the player"),
                 QuestionStatus.DISABLED: _("The question is shown read only, the player cannot change it"),
+                QuestionStatus.LOCKED: _(
+                    "The question can be filled while it has no answer, then the player cannot change it"
+                ),
                 QuestionStatus.HIDDEN: _("The question is not shown to the player"),
             }
 

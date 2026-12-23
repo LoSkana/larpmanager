@@ -53,7 +53,7 @@
                        class="button easyverein_invoice_pdf">{% trans "Download PDF" %}</a>
                 </p>
             {% endfor %}
-            {% if easyverein_invoice.documents|length > 1 %}
+            {% if easyverein_invoice.documents|length != 1 %}
                 <p id="easyverein_invoice_total">
                     {% trans "Registration fee" %}: <b>{{ easyverein_invoice.total|format_decimal }}{{ currency_symbol }}</b>
                 </p>

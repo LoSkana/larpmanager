@@ -680,8 +680,11 @@ def cancel_run(run: Run) -> int:
     return len(registrations)
 
 
+@transaction.atomic
 def cancel_reg(registration: Registration) -> None:
     """Cancel a specific registration and clean up related data.
+
+    All in one transaction: what waits for its commit (e.g. the EasyVerein mails) sees the registration cancelled.
 
     Args:
         registration: Registration instance to cancel
