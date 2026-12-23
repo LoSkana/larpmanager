@@ -595,7 +595,15 @@ def registration_payments_status(registration: Registration) -> None:
 
 
 def get_cancel_run_summary(run: Run) -> dict[str, Decimal | int]:
-    """Return the active registrations count and the payment totals by type that cancelling the run would affect."""
+    """Return the active registrations count and the payment totals by type that cancelling the run would affect.
+
+    The money paid in EasyVerein is told apart, as it is paid back there.
+    """
+    # Imported here: the EasyVerein services import the template tags, which import these modules
+    from larpmanager.utils.services.easyverein.invoice import get_easyverein_booked  # noqa: PLC0415
+
+    registrations = Registration.objects.filter(run=run, cancellation_date__isnull=True)
+    easyverein = sum(get_easyverein_booked(registrations, get_run_association_id(run.id)).values(), Decimal(0))
     totals = dict(
         AccountingItemPayment.objects.filter(registration__run=run, registration__cancellation_date__isnull=True)
         .values("pay")
@@ -603,8 +611,9 @@ def get_cancel_run_summary(run: Run) -> dict[str, Decimal | int]:
         .values_list("pay", "total")
     )
     return {
-        "registrations": Registration.objects.filter(run=run, cancellation_date__isnull=True).count(),
-        "money": totals.get(PaymentChoices.MONEY, Decimal(0)),
+        "registrations": registrations.count(),
+        "money": max(Decimal(0), totals.get(PaymentChoices.MONEY, Decimal(0)) - easyverein),
+        "easyverein": easyverein,
         "tokens": totals.get(PaymentChoices.TOKEN, Decimal(0)),
         "credits": totals.get(PaymentChoices.CREDIT, Decimal(0)),
     }
@@ -615,7 +624,8 @@ def cancel_run(run: Run) -> int:
 
     Tokens and credits spent are returned to the members' balances. Money paid is
     refunded as credits if the credits feature is enabled, otherwise the registration
-    is left not refunded for the organizer to handle.
+    is left not refunded for the organizer to handle. Money paid in EasyVerein is paid
+    back there, with the expense invoice of the cancellation.
 
     Args:
         run: Run to cancel registrations for, must be in cancelled status
@@ -624,6 +634,9 @@ def cancel_run(run: Run) -> int:
         Number of registrations cancelled
 
     """
+    # Imported here: the EasyVerein services import the template tags, which import these modules
+    from larpmanager.utils.services.easyverein.invoice import get_easyverein_booked  # noqa: PLC0415
+
     if run.development != DevelopStatus.CANC:
         return 0
 
@@ -633,6 +646,7 @@ def cancel_run(run: Run) -> int:
 
     with transaction.atomic():
         registrations = list(Registration.objects.select_for_update().filter(run=run, cancellation_date__isnull=True))
+        easyverein_booked = get_easyverein_booked(registrations, association_id)
         for registration in registrations:
             cancel_reg(registration)
 
@@ -646,6 +660,7 @@ def cancel_run(run: Run) -> int:
                 continue
 
             money_paid = payments.filter(pay=PaymentChoices.MONEY).aggregate(total=models.Sum("value"))["total"] or 0
+            money_paid -= easyverein_booked.get(registration.id, 0)
             if money_paid > 0:
                 if not credits_enabled:
                     continue
@@ -748,6 +763,27 @@ def _should_skip_accounting(registration: Registration) -> bool:
     return registration.run.development in [DevelopStatus.CANC, DevelopStatus.DONE]
 
 
+def _get_registration_paid(registration: Registration) -> Decimal:
+    """Return the amount paid for a registration, without the transaction fees and rounded to the nearest cent."""
+    paid = get_registration_payments(registration) - get_registration_transactions(registration)
+    return Decimal(round_to_nearest_cent(paid))
+
+
+def _update_easyverein_paid(registration: Registration) -> None:
+    """Update the amount paid of a registration whose fee is final with the payments booked from EasyVerein."""
+    # Imported here: the EasyVerein services import the template tags, which import these modules
+    from larpmanager.utils.services.easyverein.invoice import has_easyverein_payments  # noqa: PLC0415
+
+    if not has_easyverein_payments(registration):
+        return
+    registration.tot_payed = _get_registration_paid(registration)
+    remaining_balance = registration.tot_iscr - registration.tot_payed
+    if _is_payment_complete(registration, remaining_balance, conf_settings.MAX_ROUNDING_TOLERANCE):
+        registration.quota = 0
+        registration.deadline = 0
+        registration.alert = False
+
+
 def _is_payment_complete(registration: Registration, remaining_balance: Decimal, tolerance: float = 0.05) -> bool:
     """Check if payment is complete within rounding tolerance."""
     if -tolerance < remaining_balance <= tolerance:
@@ -789,8 +825,9 @@ def update_registration_accounting(registration: Registration) -> None:
         - registration.payment_date: Date when payment was completed (if applicable)
 
     """
-    # Skip processing for cancelled or completed runs
+    # Skip processing for cancelled or completed runs: the fee is final, but EasyVerein may still book payments
     if _should_skip_accounting(registration):
+        _update_easyverein_paid(registration)
         return
 
     # Extract basic event information
@@ -804,12 +841,7 @@ def update_registration_accounting(registration: Registration) -> None:
 
     # Calculate total inscription fee and payments
     registration.tot_iscr = get_registration_iscr(registration)
-    total_transactions = get_registration_transactions(registration)
-    registration.tot_payed = get_registration_payments(registration)
-
-    # Adjust for transactions and round to nearest cent
-    registration.tot_payed -= total_transactions
-    registration.tot_payed = Decimal(round_to_nearest_cent(registration.tot_payed))
+    registration.tot_payed = _get_registration_paid(registration)
 
     # Initialize payment tracking fields
     registration.quota = 0

@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('larpmanager', '0214_age_discounts'),
+        ('larpmanager', '0216_easyverein_registration'),
     ]
 
     operations = [

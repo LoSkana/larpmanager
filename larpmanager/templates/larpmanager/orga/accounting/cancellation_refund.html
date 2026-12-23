@@ -26,6 +26,12 @@
             {% if features.credits %}<td id="pay_credit">{{ registration.payments.b|default:0|floatformat:"0" }}</td>{% endif %}
         </tr>
     </table>
+    {% if registration.easyverein_booked %}
+        <p>
+            {% trans "Paid in EasyVerein, and paid back there (not included above)" %}:
+            <span id="easyverein_booked">{{ registration.easyverein_booked|floatformat:"0" }}</span>
+        </p>
+    {% endif %}
     <div class="refund-row">
         <h3>{% trans "Return as" %}</h3>
         {% if not features.tokens and not features.credits %}
@@ -91,7 +97,9 @@ function totPaid() {
 // Refund is the amount paid minus the non-refunded share of the registration fee
 function applyRefundPerc(perc) {
     var tot_pay = totPaid();
-    var tot_iscr = parseInt($('#tot_iscr').html()) || tot_pay;
+    // The part of the fee paid in EasyVerein is paid back there
+    var easyverein = parseInt($('#easyverein_booked').html()) || 0;
+    var tot_iscr = Math.max(0, (parseInt($('#tot_iscr').html()) || 0) - easyverein) || tot_pay;
     var kept = Math.round(tot_iscr / 100.0 * (100 - perc));
     $('#ref_amount').val(Math.max(0, tot_pay - kept));
     compute();

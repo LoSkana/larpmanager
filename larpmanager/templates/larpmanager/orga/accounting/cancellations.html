@@ -18,6 +18,9 @@
                 <th></th>
                 <th>{% trans "Registration fee" %}</th>
                 <th>{% trans "Payment" %}</th>
+                {% if easyverein_booked %}
+                    <th>{% trans "Paid in EasyVerein, and paid back there" %}</th>
+                {% endif %}
                 {% if features.tokens %}<th>{{ tokens_name }}</th>{% endif %}
                 {% if features.credits %}<th>{{ credits_name }}</th>{% endif %}
                 <th>{% trans "Player" %}</th>
@@ -39,6 +42,9 @@
                     <td></td>
                     <td>{% if el.tot_iscr %}{{ el.tot_iscr | floatformat:"0" }}{% endif %}</td>
                     <td>{% if el.payments.a %}{{ el.payments.a | floatformat:"0" }}{% endif %}</td>
+                    {% if easyverein_booked %}
+                        <td>{% if el.easyverein_booked %}{{ el.easyverein_booked | floatformat:"0" }}{% endif %}</td>
+                    {% endif %}
                     {% if features.tokens %}
                         <td>{% if el.payments.c %}{{ el.payments.c | floatformat:"0" }}{% endif %}</td>
                     {% endif %}
