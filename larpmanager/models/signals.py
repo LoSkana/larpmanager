@@ -360,6 +360,8 @@ from larpmanager.utils.services.character import (
     reset_campaign_character_status,
     update_character_referenced_chars_background,
 )
+from larpmanager.utils.services.easyverein.calendar import queue_event_calendar, queue_run_calendar
+from larpmanager.utils.services.easyverein.invoice import queue_registration_invoice
 from larpmanager.utils.services.event import (
     assign_previous_campaign_character,
     create_default_event_setup,
@@ -989,6 +991,9 @@ def post_save_event_update(sender: type, instance: Event, **kwargs: Any) -> None
         clear_registration_counts_cache(run_id)
         reset_run_basic_cache(run_id)
 
+    # Name and visibility of the sessions in the EasyVerein calendar follow the event
+    queue_event_calendar(instance)
+
     # Reset configuration cache and create default setup
     on_event_post_save_reset_config_cache(instance)
 
@@ -1613,6 +1618,9 @@ def post_softdelete_registration_publication(sender: type, instance: Registratio
 
     publish_registration(instance.id, instance.run_id)
 
+    # Cancel the EasyVerein invoice
+    queue_registration_invoice(instance)
+
 
 @receiver(post_softdelete, sender=Registration)
 def post_softdelete_registration_discounts(sender: type, instance: Registration, **kwargs: Any) -> None:
@@ -1824,6 +1832,9 @@ def post_save_run_links(sender: type, instance: Run, **kwargs: Any) -> None:
     # Store the final balance once the run is concluded
     if not kwargs.get("raw"):
         refresh_concluded_run_balance(instance)
+
+    # Publish the session in the EasyVerein calendar (soft deletion included)
+    queue_run_calendar(instance)
 
 
 @receiver(post_save, sender=RunConfig)

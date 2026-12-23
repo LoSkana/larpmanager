@@ -68,6 +68,7 @@ from larpmanager.models.member import (
 from larpmanager.utils.core.common import get_recaptcha_secrets
 from larpmanager.utils.core.validators import FileTypeValidator
 from larpmanager.utils.larpmanager.tasks import my_send_mail
+from larpmanager.utils.services.easyverein.member import get_easyverein_managed_fields, is_easyverein_linked
 from larpmanager.utils.users.member import NOTHING_TO_REPORT_FIELDS, is_uninformative_answer
 
 if TYPE_CHECKING:
@@ -515,6 +516,7 @@ class BaseProfileForm(BaseModelForm):
             # Only assign if needed (avoid unnecessary memory allocation)
             self.country_subdivisions_map = country_subdivisions_map
 
+        self._lock_easyverein_fields()
         if "gender" in self.fields:
             self._init_legal_gender(association)
 
@@ -544,6 +546,24 @@ class BaseProfileForm(BaseModelForm):
             "fallback": fallback_country.lower(),
             "saved": saved or "",
         }
+
+    def _lock_easyverein_fields(self) -> None:
+        """Make read-only the fields whose value comes from EasyVerein, for linked members."""
+        if "easyverein" not in self.params.get("features", {}) or not self.instance.pk:
+            return
+        if not is_easyverein_linked(self.instance.pk):
+            return
+
+        for field_name in get_easyverein_managed_fields(self.instance.pk):
+            value = getattr(self.instance, field_name, None)
+            if field_name not in self.fields or not value:
+                continue
+            field = self.fields[field_name]
+            field.disabled = True
+            field.help_text = _("Managed in EasyVerein")
+            # Disabled fields are cleaned from their initial value, the address field expects its parts
+            if field_name == "residence_address":
+                self.initial[field_name] = value.split("|")
 
 
 class ProfileForm(BaseProfileForm):

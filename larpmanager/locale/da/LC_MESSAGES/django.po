@@ -817,6 +817,9 @@ msgstr "Enkel"
 msgid "Source"
 msgstr "Kilde"
 
+msgid "Sphere"
+msgstr "Kugle"
+
 msgid "Status"
 msgstr "Status"
 
@@ -1024,6 +1027,9 @@ msgstr "Omvendt"
 
 msgid "Invited"
 msgstr "Inviteret"
+
+msgid "Invoice"
+msgstr "Faktura"
 
 msgid "Log out"
 msgstr "Log ud"
@@ -1380,6 +1386,9 @@ msgstr "Inaktiv"
 msgid "Included"
 msgstr "Inkluderet"
 
+msgid "Invoices"
+msgstr "Fakturaer"
+
 msgid "Language"
 msgstr "Sprog"
 
@@ -1623,6 +1632,9 @@ msgstr "--- Tom"
 
 msgid "4 - GREEN"
 msgstr "4 – GRØNT"
+
+msgid "API token"
+msgstr "API-token"
 
 msgid "Abilities"
 msgstr "Evner"
@@ -2038,6 +2050,9 @@ msgstr "Leveringer"
 msgid "Easter egg"
 msgstr "Easter egg"
 
+msgid "EasyVerein"
+msgstr "EasyVerein"
+
 msgid "Edit dates"
 msgstr "Rediger datoer"
 
@@ -2350,6 +2365,9 @@ msgstr "svar her"
 msgid "2 - WORKING"
 msgstr "2 - I GANG"
 
+msgid "API version"
+msgstr "API-version"
+
 msgid "Access Link"
 msgstr "Adgangslink"
 
@@ -2427,6 +2445,9 @@ msgstr "Forbindelser"
 
 msgid "Cover image"
 msgstr "Forsidebillede"
+
+msgid "Credit note"
+msgstr "Kreditnota"
 
 msgid "Custom IBAN"
 msgstr "Tilpasset IBAN"
@@ -2710,6 +2731,9 @@ msgstr "Gennemsnitlig placering"
 msgid "Back to list"
 msgstr "Tilbage til listen"
 
+msgid "Bank account"
+msgstr "Bankkonto"
+
 msgid "Bank address"
 msgstr "Bankadresse"
 
@@ -2757,6 +2781,9 @@ msgstr "Beskrivelse:"
 
 msgid "Deselect all"
 msgstr "Fravælg alle"
+
+msgid "Download PDF"
+msgstr "Download PDF"
 
 msgid "Event hidden"
 msgstr "Event skjult"
@@ -3011,6 +3038,9 @@ msgstr "Avanceret tilstand"
 msgid "Age selection"
 msgstr "Aldersvalg"
 
+msgid "Amount to pay"
+msgstr "Beløb, der skal betales"
+
 msgid "Apply Upgrade"
 msgstr "Anvend opgradering"
 
@@ -3131,6 +3161,9 @@ msgstr "Ugyldigt token"
 msgid "Invalid token"
 msgstr "Ugyldigt token"
 
+msgid "Invoice total"
+msgstr "Fakturaens samlede beløb"
+
 msgid "Language Code"
 msgstr "Sprogkode"
 
@@ -3247,6 +3280,9 @@ msgstr "Vis hjælpetip"
 
 msgid "Show inactive"
 msgstr "Vis inaktive"
+
+msgid "Show invoices"
+msgstr "Vis fakturaer"
 
 msgid "Signup update"
 msgstr "Opdatering af tilmelding"
@@ -3646,6 +3682,12 @@ msgstr "Sti til vedhæftet fil"
 msgid "Backup ZIP file"
 msgstr "ZIP-backupfil"
 
+msgid "Billing account"
+msgstr "Faktureringskonto"
+
+msgid "Booking project"
+msgstr "Bogføringsprojekt"
+
 msgid "Bring a friend!"
 msgstr "Tag en ven med!"
 
@@ -3669,6 +3711,9 @@ msgstr "Klik for at tildele"
 
 msgid "Collected votes"
 msgstr "Indsamlede stemmer"
+
+msgid "Collective item"
+msgstr "Samlet post"
 
 msgid "Configure form:"
 msgstr "Konfigurer formular:"
@@ -3748,6 +3793,9 @@ msgstr "Invitation afslået"
 msgid "Load characters"
 msgstr "Indlæs karakterer"
 
+msgid "Login client id"
+msgstr "Login-klient-id"
+
 msgid "Manage it here!"
 msgstr "Administrer den her!"
 
@@ -3789,6 +3837,9 @@ msgstr "Flere valg"
 
 msgid "No gender entry"
 msgstr "Ingen kønsangivelse"
+
+msgid "Non-profit area"
+msgstr "Non-profit-området"
 
 msgid "Non-residential"
 msgstr "Uden overnatning"
@@ -3973,6 +4024,9 @@ msgstr "Beløbsfordeling"
 
 msgid "Approval process"
 msgstr "Godkendelsesproces"
+
+msgid "Asset management"
+msgstr "Formueforvaltning"
 
 msgid "Back to manifest"
 msgstr "Tilbage til manifest"
@@ -4340,6 +4394,9 @@ msgstr "Opret en ny demo"
 msgid "Credit assignment"
 msgstr "Tildeling af credits"
 
+msgid "Credit note total"
+msgstr "Kreditnotaens samlede beløb"
+
 msgid "Current template:"
 msgstr "Nuværende skabelon:"
 
@@ -4348,6 +4405,12 @@ msgstr "Brugerdefineret titel-skrifttype"
 
 msgid "Default view mode"
 msgstr "Standardvisningstilstand"
+
+msgid "Department groups"
+msgstr "Afdelingsgrupper"
+
+msgid "Department member"
+msgstr "Medarbejder i afdelingen"
 
 msgid "Disable Auto save"
 msgstr "Deaktivér automatisk lagring"
@@ -4499,6 +4562,9 @@ msgstr "Profil fuldført"
 msgid "Promotional image"
 msgstr "Promoveringsbillede"
 
+msgid "Purpose operation"
+msgstr "Formål og drift"
+
 msgid "Quests and Traits"
 msgstr "Quests og Traits"
 
@@ -4628,6 +4694,9 @@ msgstr "Svar: %(count)s"
 
 msgid "Approved character"
 msgstr "Godkendt karakter"
+
+msgid "Association member"
+msgstr "Foreningsmedlem"
 
 msgid "Available versions"
 msgstr "Tilgængelige versioner"
@@ -4928,6 +4997,9 @@ msgstr "Eventkonfiguration"
 msgid "Event configuration"
 msgstr "Eventkonfiguration"
 
+msgid "Further attachments"
+msgstr "Yderligere vedhæftninger"
+
 msgid "General information"
 msgstr "Generelle oplysninger"
 
@@ -4939,6 +5011,9 @@ msgstr "Præferencehistorik"
 
 msgid "How it is organized"
 msgstr "Sådan er det organiseret"
+
+msgid "Login client secret"
+msgstr "Login-klientnøgle"
 
 msgid "Mattermost channels"
 msgstr "Mattermost-kanaler"
@@ -5183,6 +5258,9 @@ msgstr "Betalingsbekræftelse"
 msgid "Payment installments"
 msgstr "Betalingsrater"
 
+msgid "Payment instructions"
+msgstr "Betalingsvejledning"
+
 msgid "Payments in approval"
 msgstr "Betalinger til godkendelse"
 
@@ -5388,6 +5466,13 @@ msgstr "Handout og skabeloner"
 msgid "Invalid choice format"
 msgstr "Ugyldigt valgsformat"
 
+#, python-format
+msgid "Invoice for %(event)s"
+msgstr "Faktura for %(event)s"
+
+msgid "Invoice number prefix"
+msgstr "Præfiks til fakturanummer"
+
 msgid "Item area assignments"
 msgstr "Tildeling af artikler til områder"
 
@@ -5396,6 +5481,9 @@ msgstr "Indsend ansøgningen nu!"
 
 msgid "Manage warehouse tags"
 msgstr "Administrer lager-tags"
+
+msgid "Managed in EasyVerein"
+msgstr "Administreres i EasyVerein"
 
 msgid "No organization found"
 msgstr "Ingen organisation fundet"
@@ -5631,6 +5719,9 @@ msgstr "E-mailpåmindelse om betaling"
 msgid "Personal data updated!"
 msgstr "Personlige oplysninger opdateret!"
 
+msgid "Public calendar events"
+msgstr "Begivenheder i den offentlige kalender"
+
 msgid "Register of volunteers"
 msgstr "Frivilligregister"
 
@@ -5835,6 +5926,9 @@ msgstr "Vælg dine præferencer"
 
 msgid "Show available factions"
 msgstr "Vis tilgængelige faktioner"
+
+msgid "Sign in with easyVerein"
+msgstr "Log ind med easyVerein"
 
 msgid "Sign up to a LARP event"
 msgstr "Tilmeld dig et LARP-arrangement"
@@ -6047,6 +6141,9 @@ msgstr "%(used)s / %(total)s brugt"
 msgid "After saving, add another"
 msgstr "Tilføj en mere efter gemning"
 
+msgid "Association member groups"
+msgstr "Foreningens medlemsgrupper"
+
 msgid "Buy the selected ability?"
 msgstr "Køb den valgte evne?"
 
@@ -6143,6 +6240,10 @@ msgstr "Læs skriveelementerne"
 
 msgid "Registration form options"
 msgstr "Muligheder i registreringsformularen"
+
+#, python-format
+msgid "Registration to %(event)s"
+msgstr "Tilmelding til %(event)s"
 
 msgid "Request sent for approval"
 msgstr "Anmodning sendt til godkendelse"
@@ -6635,6 +6736,9 @@ msgstr "envejsrelationer"
 msgid "Approval %(user)s as %(role)s"
 msgstr "Godkendelse af %(user)s som %(role)s"
 
+msgid "Commercial business operation"
+msgstr "Erhvervsmæssig drift"
+
 msgid "Commit all remaining quantity"
 msgstr "Bekræft alt resterende antal"
 
@@ -6649,6 +6753,9 @@ msgstr "Indholdet af specialsiden."
 
 msgid "Date of issue of the document"
 msgstr "Dokumentets udstedelsesdato"
+
+msgid "EasyVerein invoice not issued"
+msgstr "EasyVerein-faktura ikke udstedt"
 
 msgid "Edit your character's details"
 msgstr "Rediger din karakters oplysninger"
@@ -7648,6 +7755,9 @@ msgstr "Adressen skal starte med https://"
 msgid "They need to complete it immediately"
 msgstr "De skal udfylde det med det samme"
 
+msgid "Version of the EasyVerein API to use"
+msgstr "Hvilken version af EasyVerein-API’en skal der bruges?"
+
 msgid "View photos and media from the event"
 msgstr "Se billeder og medier fra eventet"
 
@@ -7759,6 +7869,9 @@ msgstr "Ét symbol mere eller mindre end forventet"
 
 msgid "Reserved word, please choose another!"
 msgstr "Reserveret ord, vælg et andet!"
+
+msgid "SKR42 tax sphere of the invoice items"
+msgstr "SKR42-skatteområde for fakturaposterne"
 
 msgid "Searching the guides and tutorials..."
 msgstr "Søger i guides og tutorials..."
@@ -7970,6 +8083,9 @@ msgstr "Der er endnu ikke defineret nogen relationer."
 msgid "Organization upgraded to version %(v)s."
 msgstr "Organisation opgraderet til version %(v)s."
 
+msgid "Paid in EasyVerein, and paid back there"
+msgstr "Betalt i EasyVerein og tilbagebetalt der"
+
 #, python-format
 msgid "Payment overdue: %(amount)s%(currency)s"
 msgstr "Betaling forfalden: %(amount)s%(currency)s"
@@ -8117,6 +8233,9 @@ msgstr "Klik her for at behandle annulleringen:"
 msgid "Value must be greater than or equal to 0"
 msgstr "Værdien skal være større end eller lig med 0"
 
+msgid "We will transfer the amount back to you."
+msgstr "Vi vil overføre beløbet tilbage til dig."
+
 msgid "Well done, you've completed all modules!"
 msgstr "Godt gået, du har gennemført alle moduler!"
 
@@ -8212,6 +8331,9 @@ msgstr "Manglende svar på følgende spørgsmål:"
 
 msgid "Name of the ticket into which to convert."
 msgstr "Navn på den billet, der skal konverteres til."
+
+msgid "No EasyVerein project has this short name"
+msgstr "Intet EasyVerein-projekt har denne forkortelse"
 
 msgid "No item has conflicting area assignments."
 msgstr "Ingen genstande har modstridende områdefordelinger."
@@ -8848,6 +8970,10 @@ msgid "Registration request for %(event)s by %(user)s"
 msgstr "Anmodning om tilmelding til %(event)s af %(user)s"
 
 #, python-format
+msgid "Registration to %(event)s changed or cancelled"
+msgstr "Tilmeldingen til %(event)s er ændret eller annulleret"
+
+#, python-format
 msgid "Registration updated for %(event)s by %(user)s"
 msgstr "Tilmelding opdateret for %(event)s af %(user)s"
 
@@ -9279,6 +9405,9 @@ msgstr "Administrer din adgangskode og tofaktorgodkendelse"
 
 msgid "Minimum age of members (leave empty for no limit)."
 msgstr "Minimumsalder for medlemmer (lad feltet være tomt for ingen grænse)."
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr "Nu kan du konfigurere forbindelsen til EasyVerein"
 
 #, python-format
 msgid "Pay %(amount)s%(currency)s within %(counter)s days"
@@ -9767,6 +9896,9 @@ msgstr "Gennemse deltagernes kostrestriktioner og allergier."
 msgid "The initial display mode when opening the ensemble page."
 msgstr "Den oprindelige visningstilstand, når Ensemble-siden åbnes."
 
+msgid "The invoice is not available yet, please try again later"
+msgstr "Fakturaen er endnu ikke tilgængelig. Prøv venligst igen senere."
+
 msgid "The link will be valid for the following number of days:"
 msgstr "Linket er gyldigt i følgende antal dage:"
 
@@ -9889,6 +10021,9 @@ msgstr "Unik kode, der bruges til at generere det hemmelige tilmeldingslink"
 
 msgid "You cannot redeem a membership, you are already a member!"
 msgstr "Du kan ikke indløse et medlemskab, da du allerede er medlem!"
+
+msgid "0 EUR booking to settle an automatically cancelled invoice"
+msgstr "0 EUR-reservation til afregning af en automatisk annulleret faktura"
 
 msgid "Allows you to copy any element directly from another event"
 msgstr ""
@@ -10028,6 +10163,9 @@ msgstr "Skalaens maksimumværdi, startende fra 1 (0 = standard 5)"
 msgid "Name: %(name)s, slug: %(slug)s, creator: %(user)s %(email)s"
 msgstr "Navn: %(name)s, slug: %(slug)s, opretter: %(user)s %(email)s"
 
+msgid "Prefix of the invoice numbers, unique for each organization"
+msgstr "Præfiks for fakturanumrene, unikt for hver organisation"
+
 msgid "Probability of showing the special page (out of thousands)."
 msgstr "Sandsynlighed for at vise specialsiden (ud af tusinde)."
 
@@ -10145,6 +10283,9 @@ msgstr "Der blev ikke fundet genstande med tildelte antal til dette event."
 msgid "No matchmaker questions have been set up for this event yet."
 msgstr "Der er endnu ikke oprettet Matchmaker-spørgsmål til dette event."
 
+msgid "Paid in EasyVerein, and paid back there (not included above)"
+msgstr "Betalt i EasyVerein og tilbagebetalt der (ikke medregnet ovenfor)"
+
 #, python-format
 msgid "Payments received to date: <b>%(amount).2f %(currency)s</b>."
 msgstr "Modtagne betalinger til dato: <b>%(amount).2f %(currency)s</b>."
@@ -10236,6 +10377,12 @@ msgstr "Ingen afventende spørgsmål er blevet besvaret de seneste 3 måneder."
 
 msgid "Payment status on the event's tickets and additional services"
 msgstr "Betalingsstatus for billetter til arrangementet og tilvalgstjenester"
+
+msgid "This EasyVerein account does not belong to this organization."
+msgstr "Denne EasyVerein-konto tilhører ikke denne organisation."
+
+msgid "To receive the invoice, please fill in your personal profile."
+msgstr "For at modtage fakturaen bedes du udfylde din personlige profil."
 
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr ""
@@ -10456,6 +10603,10 @@ msgstr "Du skal oprette mindst én quest, før du kan oprette traits"
 #, python-format
 msgid "Are you sure you want to unsubscribe <strong>%(email)s</strong>?"
 msgstr "Er du sikker på, at du vil afmelde <strong>%(email)s</strong>?"
+
+#, python-format
+msgid "Change of the registration to %(event)s, correcting %(invoices)s"
+msgstr "Ændring af tilmeldingen til %(event)s, korrektion af %(invoices)s"
 
 msgid "Close the collection? No further contributions will be possible."
 msgstr "Luk indsamlingen? Der kan ikke gives flere bidrag."
@@ -10726,6 +10877,11 @@ msgstr ""
 msgid "Symbols for place of birth do not match (check exact municipality)"
 msgstr "Symboler for fødested matcher ikke (kontrollér den præcise kommune)"
 
+msgid "The invoice you received is no longer valid: please do not pay it."
+msgstr ""
+"Den faktura, du har modtaget, er ikke længere gyldig: du skal ikke betale "
+"den."
+
 msgid "There are no signups for this event, so no payment can be created."
 msgstr ""
 "Der er ingen tilmeldinger til dette event, så der kan ikke oprettes nogen "
@@ -10947,6 +11103,11 @@ msgstr ""
 msgid "View your achievements on your <a href='%(url)s'>public profile</a>."
 msgstr "Se dine Badges på din <a href='%(url)s'>offentlige profil</a>."
 
+#, python-format
+msgid "You can find the payment details <a href='%(url)s'>on this page</a>."
+msgstr ""
+"Du kan finde betalingsoplysningerne <a href='%(url)s'>på denne side</a>."
+
 msgid "You must create at least one quest type before you can create quests"
 msgstr "Du skal oprette mindst én questtype, før du kan oprette quests"
 
@@ -10964,6 +11125,11 @@ msgstr ""
 msgid "Enter any useful information for the organizers to verify the payment"
 msgstr ""
 "Indtast oplysninger, der kan hjælpe arrangørerne med at bekræfte betalingen"
+
+msgid "IBAN, name or id of the EasyVerein bank account shown on the invoices"
+msgstr ""
+"IBAN, navn eller ID-nummer på den EasyVerein-bankkonto, der er angivet på "
+"fakturaerne"
 
 msgid "If you need to attach a file, indicate it here, otherwise leave blank"
 msgstr ""
@@ -11083,6 +11249,11 @@ msgid "Personal theme preference, overrides the event and organization theme."
 msgstr ""
 "Personlig temapræference, tilsidesætter eventets og organisationens tema."
 
+msgid "The amount is deducted from what is still to pay: nothing is refunded."
+msgstr ""
+"Beløbet trækkes fra det, der stadig mangler at blive betalt: der refunderes "
+"ikke noget."
+
 msgid "The original English text as it appears in the code (msgid in gettext)"
 msgstr "Den originale engelske tekst, som den vises i koden (msgid i gettext)"
 
@@ -11189,6 +11360,10 @@ msgstr ""
 msgid ""
 "Only lowercase characters and numbers are allowed, no spaces or symbols"
 msgstr "Kun små bogstaver og tal er tilladt, ingen mellemrum eller symboler"
+
+msgid ""
+"Payments are reconciled by the association and shown here within a day."
+msgstr "Betalingerne afstemmes af foreningen og vises her inden for et døgn."
 
 msgid ""
 "Refunds are unavailable because neither tokens nor credits are enabled."
@@ -11445,6 +11620,11 @@ msgstr ""
 "Hvis valgt, viser sidebjælken et link til at se alle en brugers karakterer."
 
 msgid ""
+"Integration with EasyVerein for members, discounts, invoices and calendar"
+msgstr ""
+"Integration med EasyVerein til medlemmer, rabatter, fakturaer og kalender"
+
+msgid ""
 "Manage custom navigation buttons displayed to participants for this event"
 msgstr ""
 "Administrer brugerdefinerede navigationsknapper, der vises for deltagerne i "
@@ -11590,6 +11770,12 @@ msgid ""
 msgstr ""
 "Endnu ikke på LARP Radar, tjek beskrivelse og koordinater: <b>%(list)s</b>."
 
+msgid ""
+"Number of the EasyVerein billing account of the invoice items (e.g. 43010)"
+msgstr ""
+"Nummeret på EasyVerein-faktureringskontoen for fakturaposterne (f.eks. "
+"43010)"
+
 #, python-format
 msgid ""
 "Staff member %(user)s submitted a new reimbursement request for %(event)s."
@@ -11666,6 +11852,12 @@ msgid ""
 msgstr ""
 "Hvis aktiveret, aktiveres regler for beregnede karakterfelter baseret på "
 "evner."
+
+msgid ""
+"Issuing the invoice takes longer than usual: please reload this page later."
+msgstr ""
+"Det tager længere tid end normalt at udstede fakturaen: Prøv at opdatere "
+"siden senere."
 
 msgid ""
 "No abilities defined yet. Use the button above to create the first ability."
@@ -11757,6 +11949,12 @@ msgid ""
 "You will continue to receive communications related to those registrations."
 msgstr ""
 "Du vil fortsat modtage kommunikation relateret til disse tilmeldinger."
+
+msgid ""
+"Your invoice is being issued, this page updates by itself in a few seconds."
+msgstr ""
+"Din faktura er ved at blive udstedt. Denne side opdateres automatisk om et "
+"par sekunder."
 
 #, python-format
 msgid ""
@@ -11909,6 +12107,12 @@ msgstr ""
 "%(list)s"
 
 msgid ""
+"The amount is collected by direct debit: you do not need to make a transfer."
+msgstr ""
+"Beløbet opkræves via direkte debitering: du behøver ikke at lave en "
+"overførsel."
+
+msgid ""
 "The full name of your organization as it will appear throughout the platform"
 msgstr ""
 "Det fulde navn på din organisation, som det vil fremgå overalt på platformen"
@@ -11977,6 +12181,13 @@ msgstr ""
 " oplysninger."
 
 msgid ""
+"If checked, the calendar events are visible to people outside the "
+"association"
+msgstr ""
+"Hvis denne boks er markeret, kan personer uden for foreningen se "
+"kalenderbegivenhederne"
+
+msgid ""
 "If enabled, auto-relationships from character references will not be "
 "created."
 msgstr ""
@@ -12027,6 +12238,12 @@ msgid ""
 "Maximum number of people allowed on the waiting list (set to 0 for "
 "unlimited)"
 msgstr "Maksimalt antal personer på ventelisten (sæt til 0 for ubegrænset)"
+
+msgid ""
+"Names of the EasyVerein member groups of this department, separated by "
+"commas"
+msgstr ""
+"Navnene på EasyVerein-medlemsgrupperne i denne afdeling, adskilt med kommaer"
 
 msgid ""
 "No texts have been created yet. Use the button above to add a new event "
@@ -12975,6 +13192,13 @@ msgstr ""
 "Rabat, der tildeles en eksisterende deltager, når en ven tilmelder sig med "
 "vedkommendes kode."
 
+#, python-format
+msgid ""
+"Hello! You will find attached the invoice of your registration for "
+"<b>%(event)s</b>."
+msgstr ""
+"Hej! Vedhæftet finder du fakturaen for din tilmelding til <b>%(event)s</b>."
+
 msgid ""
 "If enabled, displays the original full-sized image instead of the thumbnail "
 "version."
@@ -13545,6 +13769,13 @@ msgstr ""
 "uploadede data."
 
 msgid ""
+"The money paid in EasyVerein is paid back there: refund at most the rest of "
+"the payments"
+msgstr ""
+"De penge, der er betalt i EasyVerein, tilbagebetales der: refunder højst "
+"resten af betalingerne"
+
+msgid ""
 "Total amount of money expected if all registered participants fully pay "
 "their due amount"
 msgstr ""
@@ -13983,6 +14214,14 @@ msgid ""
 msgstr ""
 "Vi beklager at måtte meddele, at din anmodning om at tilmelde dig "
 "<b>%(event)s</b> ikke blev accepteret."
+
+#, python-format
+msgid ""
+"We will transfer %(amount)s EUR back to you; the rest was not paid yet and "
+"is no longer due."
+msgstr ""
+"Vi overfører %(amount)s EUR tilbage til dig; resten var endnu ikke betalt og"
+" skal ikke længere betales."
 
 msgid ""
 "You can indicate a template event from which functionality and "
@@ -15363,6 +15602,13 @@ msgstr ""
 "foreløbigt bekræftet."
 
 msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one"
+msgstr ""
+"Token genereret i EasyVerein API-indstillingerne. Det gemmes i krypteret "
+"form; lad feltet stå tomt for at beholde det nuværende token"
+
+msgid ""
 "Upload a custom font file for page titles to match your organization's "
 "branding (TTF, OTF, or WOFF formats)"
 msgstr ""
@@ -16545,6 +16791,14 @@ msgstr ""
 " at levere deres tjeneste:"
 
 msgid ""
+"Client secret of the OAuth2 application created in EasyVerein for the login."
+" It is stored encrypted, leave empty to keep the current one"
+msgstr ""
+"Klientnøgle for den OAuth2-applikation, der er oprettet i EasyVerein til "
+"login. Den gemmes i krypteret form; lad feltet være tomt for at beholde den "
+"nuværende nøgle"
+
+msgid ""
 "Recovery of deleted data will <b>not</b> be available. <i>If you're not sure"
 " of what you're doing, please contact the system admins</i>."
 msgstr ""
@@ -16960,6 +17214,15 @@ msgstr ""
 "og bonusser fjernes, og alle deltagere får besked via e-mail"
 
 msgid ""
+"Association member and department member discounts are applied automatically"
+" to the members of the EasyVerein groups set in the organization "
+"configuration"
+msgstr ""
+"Rabatter for foreningsmedlemmer og afdelingsmedlemmer anvendes automatisk på"
+" medlemmerne af de EasyVerein-grupper, der er angivet i organisationens "
+"konfiguration"
+
+msgid ""
 "If selected, visible upcoming events with description and coordinates are "
 "published on LARP Radar, sharing the event data and the organization main "
 "email."
@@ -17044,6 +17307,15 @@ msgstr ""
 "plads til andre deltagere."
 
 msgid ""
+"Names of the EasyVerein member groups of association members, separated by "
+"commas. If empty, every linked member who has not resigned is an association"
+" member"
+msgstr ""
+"Navnene på foreningens EasyVerein-medlemsgrupper, adskilt med kommaer. Hvis "
+"feltet er tomt, er alle tilknyttede medlemmer, der ikke har meldt sig ud, "
+"medlemmer af foreningen"
+
+msgid ""
 "Indicate the minimum number of options a form field must have to hide the "
 "unselected ones behind the 'Show other options' link; if empty, the default "
 "of 5 is used."
@@ -17094,6 +17366,15 @@ msgstr ""
 "Aktiverer sikker streaming af video-/lydindhold via engangsadgangstokens. "
 "Hvert token kan kun bruges én gang og registrerer, hvem der tilgik "
 "indholdet, hvornår og hvorfra"
+
+msgid ""
+"Name, short name or identifier of the EasyVerein calendar of the department."
+" If set, the visible sessions are published there, and updated or removed "
+"when they change"
+msgstr ""
+"Navn, kortnavn eller identifikator for afdelingens EasyVerein-kalender. Hvis"
+" dette er angivet, offentliggøres de synlige møder der, og de opdateres "
+"eller fjernes, når der sker ændringer"
 
 msgid ""
 "Optional - For text questions, minimum number of characters; For multiple "
@@ -17186,6 +17467,15 @@ msgstr ""
 " dem senere."
 
 msgid ""
+"If checked, each registration gets an invoice in EasyVerein, and the "
+"payments reconciled there are booked on the registration. Do not activate "
+"payment methods in LarpManager"
+msgstr ""
+"Hvis denne boks er markeret, modtager hver tilmelding en faktura i "
+"EasyVerein, og de betalinger, der afstemmes der, bogføres på tilmeldingen. "
+"Aktiver ikke betalingsmetoder i LarpManager"
+
+msgid ""
 "Personal access token of a Mattermost account allowed to add users to teams "
 "and channels and to invite by email. It is stored encrypted; leave empty to "
 "keep the current one."
@@ -17258,6 +17548,16 @@ msgstr ""
 "Mattermost-team og kanalerne for deres billet, eller inviteres via e-mail, "
 "hvis de endnu ikke har en konto"
 
+#, python-format
+msgid ""
+"The EasyVerein invoice of the registration of %(member)s to %(event)s could "
+"not be issued or updated. Please check the EasyVerein configuration; other "
+"registrations may be affected."
+msgstr ""
+"EasyVerein-fakturaen for tilmeldingen af %(member)s til %(event)s kunne ikke"
+" udstedes eller opdateres. Tjek EasyVerein-konfigurationen; andre "
+"tilmeldinger kan være berørt."
+
 msgid ""
 "Fill in this field if you follow a personal diet for reasons of choice(e.g. "
 "vegetarian, vegan) or health (celiac disease, allergies). Leave empty if you"
@@ -17293,6 +17593,15 @@ msgstr ""
 "Hvis denne funktion er aktiveret, gælder de faste afdrag kun billetprisen; "
 "det frivillige bidrag og prisen på de valgmuligheder, der er angivet i "
 "tilmeldingsformularen, lægges oven i det første afdrag."
+
+msgid ""
+"Short name of the EasyVerein project: the payments of the registrations, "
+"also the bookings without amount of cancellations, are assigned to it in "
+"EasyVerein, unless they already have one"
+msgstr ""
+"Forkortelse for EasyVerein-projektet: betalingerne for tilmeldingerne, også "
+"posteringerne uden beløb ved annulleringer, tildeles det i EasyVerein, "
+"medmindre de allerede har et"
 
 msgid ""
 "The following items will have their quantities reduced based on the "
@@ -17386,6 +17695,15 @@ msgstr ""
 "Karakteren til venstre har karakteren til højre i sine relationer, men det "
 "modsatte er ikke tilfældet. Kontrollér, om relationen skal fjernes fra "
 "karakteren til venstre, eller om den skal tilføjes til karakteren til højre."
+
+msgid ""
+"Client id of the OAuth2 application created in EasyVerein for the login with"
+" EasyVerein. Its redirect URL is the main domain of the installation "
+"followed by /accounts/oidc/easyverein/login/callback/"
+msgstr ""
+"Klient-id for den OAuth2-applikation, der er oprettet i EasyVerein til login"
+" via EasyVerein. Dens omdirigerings-URL er installationens hoveddomæne "
+"efterfulgt af /accounts/oidc/easyverein/login/callback/"
 
 msgid ""
 "Cookies are text files placed on your computer. We use cookies for the sole "
@@ -17517,6 +17835,18 @@ msgstr ""
 "Du har indsendt din ansøgning om medlemskab af organisationen. Anmodningen "
 "bliver behandlet på bestyrelsens næste møde. Når den er godkendt, kan du "
 "betale for de events, du har tilmeldt dig!"
+
+#, python-brace-format
+msgid ""
+"Instructions shown to participants to pay their invoice: {number} is "
+"replaced by the invoice number, {amount} by the amount to pay, {iban}, {bic}"
+" and {account_holder} by the bank account and {epc_qr} by the QR code "
+"(GiroCode) for banking apps"
+msgstr ""
+"Vejledning til deltagerne om betaling af deres faktura: {number} erstattes "
+"med fakturanummeret, {amount} med det beløb, der skal betales, {iban}, {bic}"
+" og {account_holder} med bankkontooplysningerne og {epc_qr} med QR-koden "
+"(GiroCode) til bankapps"
 
 msgid ""
 "In rich text editors, you can reference other characters directly using "

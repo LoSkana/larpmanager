@@ -1,6 +1,7 @@
 import os
 from pathlib import Path
 
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 DEBUG = False
@@ -76,8 +77,13 @@ SOCIALACCOUNT_PROVIDERS = {
         ], 'AUTH_PARAMS': {
             'access_type': 'online',
         },
-    }
+    },
 }
+
+# EasyVerein: each organization sets the client id and secret of its own EasyVerein OAuth2 application in its
+# configuration. EasyVerein does not verify email addresses, so a login links to an existing account with the
+# same email only for the EasyVerein organizations listed here (ids, as in the "myself.org" claim).
+EASYVEREIN_TRUSTED_ORGS = [org for org in os.environ.get('EASYVEREIN_TRUSTED_ORGS', '').split(',') if org]
 
 # CACHE - select2
 

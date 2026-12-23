@@ -559,6 +559,51 @@ class WarehouseItemAssignment(UuidMixin, BaseModel):
         ]
 
 
+class EasyvereinLink(BaseModel):
+    """Links an object of an organization to its counterpart in EasyVerein."""
+
+    association = models.ForeignKey(Association, on_delete=models.CASCADE, related_name="easyverein_links")
+
+    kind = models.CharField(max_length=20)
+
+    object_id = models.IntegerField()
+
+    easyverein_id = models.CharField(max_length=100)
+
+    class Meta:
+        indexes: ClassVar[list] = [models.Index(fields=["association", "kind", "easyverein_id"])]
+        constraints: ClassVar[list] = [
+            UniqueConstraint(
+                fields=["association", "kind", "object_id"],
+                condition=Q(deleted=None),
+                name="unique_easyverein_link_object",
+            ),
+        ]
+
+    def __str__(self) -> str:
+        """Return kind and both identifiers."""
+        return f"{self.kind} {self.object_id} - {self.easyverein_id}"
+
+
+class EasyvereinRegistration(BaseModel):
+    """EasyVerein documents, reconciled payments and waiting mails of a registration.
+
+    Kept on the registration, so that they follow it when its member or run changes.
+    """
+
+    registration = models.OneToOneField(Registration, on_delete=models.CASCADE, related_name="easyverein")
+
+    state = models.JSONField(default=dict)
+
+    mails = models.JSONField(default=list)
+
+    closed = models.BooleanField(default=False)
+
+    def __str__(self) -> str:
+        """Return the registration."""
+        return f"EasyVerein {self.registration_id}"
+
+
 class ShuttleStatus(models.TextChoices):
     """Represents ShuttleStatus model."""
 
@@ -768,6 +813,9 @@ class EmailContent(UuidMixin, BaseModel):
     attachment_path = models.CharField(max_length=500, blank=True, null=True, verbose_name=_("Attachment Path"))
 
     attachment_name = models.CharField(max_length=500, blank=True, null=True, verbose_name=_("Attachment Name"))
+
+    # Further attachments, as [absolute path, file name] pairs (e.g. the EasyVerein invoices)
+    extra_attachments = models.JSONField(default=list, blank=True, verbose_name=_("Further attachments"))
 
     search = models.CharField(max_length=500, blank=True, verbose_name=_("Search"))
 

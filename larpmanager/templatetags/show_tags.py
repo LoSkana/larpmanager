@@ -30,6 +30,7 @@ from typing import TYPE_CHECKING, Any
 from allauth.utils import get_request_param
 from bleach.css_sanitizer import CSSSanitizer
 from django import template
+from django.conf import settings as conf_settings
 from django.contrib.auth import REDIRECT_FIELD_NAME
 from django.core.files.storage import default_storage
 from django.db.models import Max
@@ -51,6 +52,7 @@ from larpmanager.utils.io.media import skin_css_storage
 from larpmanager.utils.io.pdf import get_trait_character
 from larpmanager.utils.larpmanager.versions import VERSIONS
 from larpmanager.utils.services.association import get_hint_for_slug
+from larpmanager.utils.services.easyverein.login import EASYVEREIN_PROVIDER, is_easyverein_login_enabled
 from larpmanager.utils.services.experience import add_calls_tooltips
 
 _VERSION_BODY_CLASS_START = min(v["number"] for v in VERSIONS)
@@ -827,14 +829,16 @@ def _is_safe_url(value: str) -> bool:
 class _HtmlSanitizer(HTMLParser):
     """HTML sanitizer that strips dangerous tags and attributes to prevent XSS."""
 
-    def __init__(self) -> None:
+    def __init__(self, extra_attrs: dict[str, set[str]] | None = None) -> None:
         super().__init__(convert_charrefs=False)
         self._parts: list[str] = []
+        self._extra_attrs = extra_attrs or {}
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag not in _ALLOWED_HTML_TAGS:
             return
         allowed = _ALLOWED_HTML_ATTRS.get("*", set()) | _ALLOWED_HTML_ATTRS.get(tag, set())
+        allowed |= self._extra_attrs.get("*", set()) | self._extra_attrs.get(tag, set())
         safe_attrs = []
         has_target = False
         for attr, raw_val in attrs:
@@ -882,11 +886,15 @@ def _escape_plain_symbols(text: str) -> str:
     return head + closing + tail.replace("<", "&lt;")
 
 
-def _sanitize_html(text: str) -> str:
-    """Sanitize HTML to prevent XSS while preserving safe formatting tags."""
+def _sanitize_html(text: str, extra_attrs: dict[str, set[str]] | None = None) -> str:
+    """Sanitize HTML to prevent XSS while preserving safe formatting tags.
+
+    extra_attrs allows further attributes by tag ("*" for all tags), e.g. the style
+    attribute, whose CSS is still checked against dangerous patterns.
+    """
     if not text:
         return text
-    sanitizer = _HtmlSanitizer()
+    sanitizer = _HtmlSanitizer(extra_attrs)
     sanitizer.feed(_escape_plain_symbols(text))
     sanitizer.close()
     return sanitizer.get_html()
@@ -1071,8 +1079,29 @@ def get_login_url(context: dict, provider: str, **params: Any) -> str:
         del query[REDIRECT_FIELD_NAME]
 
     # Construct the final URL with provider endpoint and encoded parameters
-    url = reverse(provider + "_login")
+    url = _provider_login_path(provider)
     return url + "?" + urlencode(query)
+
+
+def _oidc_provider_ids() -> set[str]:
+    """Return the ids of the configured OpenID Connect apps."""
+    apps = getattr(conf_settings, "SOCIALACCOUNT_PROVIDERS", {}).get("openid_connect", {}).get("APPS", [])
+    return {app.get("provider_id") for app in apps if app.get("client_id")}
+
+
+def _provider_login_path(provider: str) -> str:
+    """Return the login path of a social provider (OpenID Connect apps live under their provider id)."""
+    if provider == EASYVEREIN_PROVIDER or provider in _oidc_provider_ids():
+        return reverse("openid_connect_login", kwargs={"provider_id": provider})
+    return reverse(provider + "_login")
+
+
+@register.simple_tag(takes_context=True)
+def oidc_provider_enabled(context: dict, provider_id: str) -> bool:
+    """Return whether an OpenID Connect login provider is configured (EasyVerein: by the current organization)."""
+    if provider_id == EASYVEREIN_PROVIDER:
+        return is_easyverein_login_enabled((context.get("association") or {}).get("id"))
+    return provider_id in _oidc_provider_ids()
 
 
 @register.simple_tag(takes_context=True)
@@ -1095,7 +1124,7 @@ def get_social_login_url(context: dict, provider: str) -> str:
     destination = get_auth_next_url(context.get("request"))
     if destination:
         next_url += "?" + urlencode({REDIRECT_FIELD_NAME: destination})
-    url = reverse(provider + "_login")
+    url = _provider_login_path(provider)
     return f"https://{main_domain}{url}?{urlencode({REDIRECT_FIELD_NAME: next_url})}"
 
 

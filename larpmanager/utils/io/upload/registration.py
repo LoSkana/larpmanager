@@ -35,6 +35,7 @@ from larpmanager.utils.io.upload.parsing import _is_missing, _to_decimal, _to_in
 from larpmanager.utils.io.upload.writing import _assign_choice_answer, _get_questions
 from larpmanager.utils.registrations.characters import get_character_full_options, get_character_full_options_warning
 from larpmanager.utils.registrations.questions import get_accessible_cached_questions
+from larpmanager.utils.services.easyverein.discount import apply_easyverein_discounts
 
 if TYPE_CHECKING:
     from django.forms import Form
@@ -119,6 +120,9 @@ def _reg_load(context: dict, csv_row: dict, registration_questions: dict) -> str
     # Process each field in the CSV row
     for field_name, field_value in csv_row.items():
         _registration_field_load(context, registration, field_name, field_value, registration_questions, error_logs)
+
+    # Apply the EasyVerein member discounts by the current membership status
+    apply_easyverein_discounts(registration, context["event"].association_id)
 
     # Save registration and log the action
     registration.save()

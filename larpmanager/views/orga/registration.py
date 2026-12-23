@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import time
 from random import shuffle
 from typing import TYPE_CHECKING, Any
@@ -40,6 +41,7 @@ from slugify import slugify
 
 from larpmanager.accounting.base import is_registration_provisional
 from larpmanager.accounting.discount import AUTOMATIC_DISCOUNT_TYPES
+from larpmanager.accounting.recompute import recompute_registration
 from larpmanager.accounting.registration import (
     cancel_reg,
     cancel_run,
@@ -66,6 +68,7 @@ from larpmanager.models.accounting import (
     AccountingItemOther,
     AccountingItemPayment,
     OtherChoices,
+    PaymentChoices,
 )
 from larpmanager.models.event import DevelopStatus
 from larpmanager.models.form import (
@@ -110,16 +113,22 @@ from larpmanager.utils.services.answers import (
     strip_paragraph_tags,
 )
 from larpmanager.utils.services.bulk import handle_bulk_registrations
+from larpmanager.utils.services.easyverein.discount import EASYVEREIN_DISCOUNT_TYPES, apply_easyverein_discounts
+from larpmanager.utils.services.easyverein.invoice import get_easyverein_booked
 from larpmanager.utils.services.event import reload_registrations
 from larpmanager.utils.users.member_flags import get_member_flags_html, member_flags_active
 from larpmanager.views.orga.member import member_field_correct
 
 if TYPE_CHECKING:
     from datetime import date
+    from decimal import Decimal
 
     from larpmanager.models.event import Run
 
 logger = logging.getLogger(__name__)
+
+# Discounts applied by the system, that organizers neither add nor remove by hand
+NOT_MANUAL_DISCOUNT_TYPES = (*AUTOMATIC_DISCOUNT_TYPES, *EASYVEREIN_DISCOUNT_TYPES)
 
 
 def check_time(times: Any, step: Any, start: Any = None) -> Any:
@@ -866,6 +875,10 @@ def _save_registration_edit(
     if "questbuilder" in context["features"]:
         _save_questbuilder(context, form, registration)
 
+    # Apply the EasyVerein member discounts by the current membership status
+    if not registration.cancellation_date and apply_easyverein_discounts(registration, context["association_id"]):
+        recompute_registration(registration)
+
     if is_frame:
         return render(request, "elements/dashboard/form_success.html", context)
 
@@ -1037,10 +1050,10 @@ def orga_registration_discounts(request: HttpRequest, event_slug: str, registrat
     # Get discounts of this run not already applied to the registration, nor applied automatically
     context["available"] = (
         context["run"]
-        .discounts.exclude(typ__in=AUTOMATIC_DISCOUNT_TYPES)
+        .discounts.exclude(typ__in=NOT_MANUAL_DISCOUNT_TYPES)
         .exclude(id__in=context["active"].values_list("disc_id", flat=True))
     )
-    context["automatic_discount_types"] = AUTOMATIC_DISCOUNT_TYPES
+    context["automatic_discount_types"] = NOT_MANUAL_DISCOUNT_TYPES
 
     return render(request, "larpmanager/orga/registration/discounts.html", context)
 
@@ -1066,7 +1079,7 @@ def orga_registration_discount_add(
     get_registration(context, registration_uuid)
     get_discount(context, discount_uuid)
 
-    if context["discount"].typ in AUTOMATIC_DISCOUNT_TYPES:
+    if context["discount"].typ in NOT_MANUAL_DISCOUNT_TYPES:
         msg = "Discount applied automatically"
         raise Http404(msg)
 
@@ -1234,6 +1247,14 @@ def orga_registration_request_reject(request: HttpRequest, event_slug: str, regi
     return redirect("orga_registration_requests", event_slug=context["run"].get_slug())
 
 
+def _leave_out_easyverein_money(registration: Registration, booked: Decimal) -> None:
+    """Take the money paid in EasyVerein, that is paid back there, off the payments of a registration."""
+    registration.easyverein_booked = booked
+    if booked:
+        money_paid = registration.payments.get(PaymentChoices.MONEY, 0) - booked
+        registration.payments[PaymentChoices.MONEY] = max(0, money_paid)
+
+
 @login_required
 def orga_cancellations(request: HttpRequest, event_slug: str) -> Any:
     """Display cancelled registrations for event organizers.
@@ -1273,12 +1294,16 @@ def orga_cancellations(request: HttpRequest, event_slug: str) -> Any:
             refunds[registration_id] = []
         refunds[registration_id].append(el)
 
+    # What was paid in EasyVerein is paid back there: only the rest is to reimburse
+    context["easyverein_booked"] = get_easyverein_booked(context["list"], context["association_id"])
+
     # Check if payed, check if already approved reimburse
     for r in context["list"]:
         accounting_payments = None
         if r.id in payments:
             accounting_payments = payments[r.id]
         get_registration_payments(r, accounting_payments)
+        _leave_out_easyverein_money(r, context["easyverein_booked"].get(r.id, 0))
 
         r.accounting_refunds = None
         if r.id in refunds:
@@ -1319,6 +1344,7 @@ def orga_cancellation_refund(request: HttpRequest, event_slug: str, registration
 
     Processes refund requests for cancelled registrations, creating accounting
     entries for token and credit refunds and marking registration as refunded.
+    The money paid in EasyVerein is paid back there, and cannot be refunded here.
 
     Args:
         request: The HTTP request object containing user data and POST parameters
@@ -1340,6 +1366,12 @@ def orga_cancellation_refund(request: HttpRequest, event_slug: str, registration
     # Retrieve and validate the registration
     get_registration(context, registration_uuid)
 
+    # Get payment history, without the money paid back in EasyVerein
+    registration = context["registration"]
+    get_registration_payments(registration)
+    easyverein_booked = get_easyverein_booked([registration], context["association_id"]).get(registration.id, 0)
+    _leave_out_easyverein_money(registration, easyverein_booked)
+
     # Process refund form submission
     if request.method == "POST":
         # Extract refund amounts from form data
@@ -1349,6 +1381,12 @@ def orga_cancellation_refund(request: HttpRequest, event_slug: str, registration
         except (ValueError, TypeError):
             ref_token = 0
             ref_credit = 0
+
+        if easyverein_booked and ref_token + ref_credit > math.ceil(sum(registration.payments.values())):
+            messages.error(
+                request, _("The money paid in EasyVerein is paid back there: refund at most the rest of the payments")
+            )
+            return redirect(request.path)
 
         # Wrap refund operations in atomic transaction to prevent partial refunds
         with transaction.atomic():
@@ -1386,9 +1424,6 @@ def orga_cancellation_refund(request: HttpRequest, event_slug: str, registration
 
         # Redirect back to cancellations overview
         return redirect("orga_cancellations", event_slug=context["run"].get_slug())
-
-    # Get payment history for display in template
-    get_registration_payments(context["registration"])
 
     # Preselected percentage of the registration fee refunded, if configured
     refund_perc = get_association_config(context["association_id"], "cancellation_refund_perc", context=context)
