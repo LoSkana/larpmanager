@@ -12945,6 +12945,13 @@ msgstr ""
 "sopra per creare il primo modificatore."
 
 msgid ""
+"No up-to-date translation is available for this tutorial. It is shown in "
+"English."
+msgstr ""
+"Non è disponibile una traduzione aggiornata di questo tutorial. Viene "
+"mostrato in inglese."
+
+msgid ""
 "Open this menu to search, ask a question, read the tutorials, or replay this"
 " tour"
 msgstr ""

@@ -13070,6 +13070,13 @@ msgstr ""
 "κουμπί για να δημιουργήσεις τον πρώτο τροποποιητή."
 
 msgid ""
+"No up-to-date translation is available for this tutorial. It is shown in "
+"English."
+msgstr ""
+"Δεν υπάρχει διαθέσιμη ενημερωμένη μετάφραση για αυτό το σεμινάριο. "
+"Εμφανίζεται στα αγγλικά."
+
+msgid ""
 "Open this menu to search, ask a question, read the tutorials, or replay this"
 " tour"
 msgstr ""

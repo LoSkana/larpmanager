@@ -12944,6 +12944,13 @@ msgstr ""
 " om de eerste modificator aan te maken."
 
 msgid ""
+"No up-to-date translation is available for this tutorial. It is shown in "
+"English."
+msgstr ""
+"Er is geen actuele vertaling beschikbaar voor deze tutorial. Hij wordt in "
+"het Engels weergegeven."
+
+msgid ""
 "Open this menu to search, ask a question, read the tutorials, or replay this"
 " tour"
 msgstr ""

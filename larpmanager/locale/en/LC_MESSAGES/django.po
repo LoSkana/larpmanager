@@ -9378,6 +9378,11 @@ msgid ""
 "read them in order, or scroll directly to the one that interests you most."
 msgstr ""
 
+msgid ""
+"No up-to-date translation is available for this tutorial. It is shown in "
+"English."
+msgstr ""
+
 msgid "Prev:"
 msgstr ""
 
