@@ -458,6 +458,7 @@ def my_send_mail_bkg(email_recipient_pk: int | list[int]) -> None:
         if skip_reason:
             logger.info("Email %s to %s skipped: %s", pk, email_recipient.recipient, skip_reason)
             _mark_skipped(email_recipient, skip_reason)
+            _erase_sensitive_body(email_content)
             continue
 
         body = email_content.body
@@ -496,11 +497,13 @@ def my_send_mail_bkg(email_recipient_pk: int | list[int]) -> None:
             attachment_path=email_content.attachment_path,
             attachment_name=email_content.attachment_name,
             extra_attachments=email_content.extra_attachments,
+            sensitive=email_content.sensitive,
         )
 
         # Only mark as sent if successful
         email_recipient.sent = timezone.now()
         email_recipient.save()
+        _erase_sensitive_body(email_content)
 
 
 def _get_skip_reason(email_recipient: EmailRecipient, email_content: EmailContent) -> str | None:
@@ -529,6 +532,13 @@ def _mark_skipped(email_recipient: EmailRecipient, reason: str) -> None:
     email_recipient.skipped = reason
     # updated drives the archive ordering, so it must be refreshed along with the flag
     email_recipient.save(update_fields=["skipped", "updated"])
+
+
+def _erase_sensitive_body(email_content: EmailContent) -> None:
+    """Drop the body of a sensitive mail that does not have to be sent anymore."""
+    if email_content.sensitive:
+        email_content.body = ""
+        email_content.save(update_fields=["body", "updated"])
 
 
 def clean_sender(sender_name: Any) -> Any:
@@ -565,6 +575,7 @@ def my_send_simple_mail(  # noqa: PLR0913
     attachment_path: str | None = None,
     attachment_name: str | None = None,
     extra_attachments: list | None = None,
+    sensitive: bool = False,
 ) -> None:
     """Send email with association/event-specific configuration.
 
@@ -584,6 +595,7 @@ def my_send_simple_mail(  # noqa: PLR0913
         attachment_path: Optional absolute filesystem path to a file to attach as PDF
         attachment_name: Optional filename to use in the email attachment (overrides the on-disk name)
         extra_attachments: Further files to attach, as [absolute path, file name] pairs
+        sensitive: Whether the body must be kept out of logs and error reports
 
     Raises:
         Exception: Re-raises email sending exceptions after logging error details
@@ -592,6 +604,7 @@ def my_send_simple_mail(  # noqa: PLR0913
         Sends email using configured backend (Custom SMTP, SES, or default).
         Logs email details in debug mode for troubleshooting.
     """
+    loggable_body = "[sensitive content]" if sensitive else body
     try:
         # Gather metadata (sender, BCC, headers)
         metadata = _prepare_email_metadata(association_id, run_id, headers)
@@ -623,11 +636,11 @@ def my_send_simple_mail(  # noqa: PLR0913
         if conf_settings.DEBUG:
             logger.info("Sending email to: %s", m_email)
             logger.info("Subject: %s", subj)
-            logger.debug("Body: %s", body)
+            logger.debug("Body: %s", loggable_body)
 
     except Exception as email_sending_exception:
         # Log the error and re-raise for caller handling
-        mail_error(subj, body, email_sending_exception)
+        mail_error(subj, loggable_body, email_sending_exception)
         raise
 
 
@@ -880,6 +893,7 @@ def my_send_mail(  # noqa: PLR0913
     attachment_name: str | None = None,
     *,
     extra_attachments: list | None = None,
+    sensitive: bool = False,
 ) -> None:
     """Queue email for sending with context-aware formatting.
 
@@ -897,6 +911,9 @@ def my_send_mail(  # noqa: PLR0913
         attachment_path: Optional absolute filesystem path to a file to attach
         attachment_name: Optional filename to use in the email attachment (overrides the on-disk name)
         extra_attachments: Further files to attach, as [absolute path, file name] pairs
+        sensitive: Whether the body grants access to the recipient's account. The context object is
+             ignored, as an organization reads its mail archive and may set a BCC or its own mail
+             server, and the body is erased once sent
 
     Returns:
         None
@@ -916,7 +933,7 @@ def my_send_mail(  # noqa: PLR0913
         language_code = recipient.language
 
     # Initialize context variables
-    association_id, run_id = get_context_elements(context_object)
+    association_id, run_id = (None, None) if sensitive else get_context_elements(context_object)
 
     # Convert Member instance to email string if needed; delegated accounts have no
     # mailbox of their own, so their mails go to their main account
@@ -936,6 +953,7 @@ def my_send_mail(  # noqa: PLR0913
         attachment_path=attachment_path,
         attachment_name=attachment_name,
         extra_attachments=[[str(path), str(name)] for path, name in extra_attachments or []],
+        sensitive=sensitive,
     )
 
     # Create email recipient record

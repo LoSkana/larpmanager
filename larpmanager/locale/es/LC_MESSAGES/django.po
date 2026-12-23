@@ -1861,6 +1861,9 @@ msgstr "Residencia"
 msgid "Return as"
 msgstr "Devolver como"
 
+msgid "Sensitive"
+msgstr "Sensible"
+
 msgid "Set quest"
 msgstr "Establecer Quest"
 
@@ -4517,9 +4520,6 @@ msgstr "Contenidos de un solo uso"
 msgid "Organization name"
 msgstr "Nombre de la organización"
 
-msgid "Password Reminder"
-msgstr "Recordatorio de contraseña"
-
 msgid "Pay what you want"
 msgstr "Paga lo que quieras"
 
@@ -5249,9 +5249,6 @@ msgstr "Operación completada!"
 msgid "Organization inflows"
 msgstr "Ingresos de la asociación"
 
-msgid "Password reset token"
-msgstr "Token de restablecimiento de contraseña"
-
 msgid "Payment Installments"
 msgstr "Pagos fraccionados"
 
@@ -5893,9 +5890,6 @@ msgstr "Número de participantes:"
 
 msgid "One-Time Access Warning"
 msgstr "Aviso de acceso de un solo uso"
-
-msgid "Password Reset Requests"
-msgstr "Solicitudes de restablecimiento de contraseña"
 
 msgid "Player's character form"
 msgstr "Formulario de personaje del jugador"
@@ -6937,9 +6931,6 @@ msgstr "Número mínimo de preferencias."
 msgid "Number of tickets to be drawn."
 msgstr "Número de entradas que se sortearán."
 
-msgid "Password reset request url for"
-msgstr "URL de solicitud de restablecimiento de contraseña para"
-
 #, python-format
 msgid "Payment received for %(event)s"
 msgstr "Se ha recibido el pago correspondiente a %(event)s"
@@ -7597,10 +7588,6 @@ msgstr "No hay ninguna cantidad disponible para asignar."
 
 msgid "Optional description of the content"
 msgstr "Descripción opcional del contenido"
-
-#, python-format
-msgid "Password reset request for %(user)s"
-msgstr "Solicitud de restablecimiento de contraseña para %(user)s"
 
 msgid "Payments pending delegated accounts"
 msgstr "Pagos pendientes de cuentas delegadas"
@@ -9111,10 +9098,6 @@ msgstr "Las solicitudes de inscripción para este evento aún no están abiertas
 
 msgid "Something went wrong in the account activation:"
 msgstr "Algo ha ido mal en la activación de la cuenta:"
-
-msgid "Temporary token used for password reset process"
-msgstr ""
-"Token temporal utilizado para el proceso de restablecimiento de contraseña"
 
 msgid "Text shown at the start of all character sheets"
 msgstr "Texto que aparece al principio de todas las fichas de personaje"
@@ -13785,14 +13768,6 @@ msgid ""
 msgstr ""
 "Estas son inscripciones de cuentas delegadas para las que necesitas realizar"
 " un pago."
-
-#, python-format
-msgid ""
-"User initiated a password reset but did not complete it. Give them this "
-"link: %(url)s"
-msgstr ""
-"El usuario ha iniciado el proceso de restablecimiento de la contraseña, pero"
-" no lo ha completado. Envíale este enlace: %(url)s"
 
 msgid ""
 "Users appear here once they register to an event, have an accounting entry "

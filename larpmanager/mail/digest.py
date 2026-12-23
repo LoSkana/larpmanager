@@ -35,8 +35,6 @@ from larpmanager.mail.templates import (
     get_help_email,
     get_invoice_email,
     get_notify_refund_email,
-    get_password_reminder_email,
-    get_password_reset_url,
     get_pay_credit_email,
     get_pay_money_email,
     get_pay_token_email,
@@ -48,7 +46,7 @@ from larpmanager.mail.templates import (
 )
 from larpmanager.models.accounting import AccountingItemPayment, PaymentInvoice, RefundRequest
 from larpmanager.models.association import Association
-from larpmanager.models.member import Member, Membership, NotificationQueue, NotificationType
+from larpmanager.models.member import Member, NotificationQueue, NotificationType
 from larpmanager.models.miscellanea import HelpQuestion
 from larpmanager.models.registration import Registration
 from larpmanager.models.writing import Character
@@ -163,7 +161,6 @@ def _get_association_notification_generator(notification_type: str) -> callable:
     """Get notification generator for association-level notifications."""
     generators = {
         NotificationType.HELP_QUESTION: get_help_email,
-        NotificationType.PASSWORD_REMINDER: get_password_reminder_email,
         NotificationType.REFUND_REQUEST: get_notify_refund_email,
         NotificationType.INVOICE_APPROVAL_EXE: get_invoice_email,
     }
@@ -594,7 +591,6 @@ def generate_association_summary_email(association: Association, notifications: 
         NotificationType.HELP_QUESTION: digest_help_questions,
         NotificationType.INVOICE_APPROVAL_EXE: digest_invoice_approvals,
         NotificationType.REFUND_REQUEST: digest_refund_request,
-        NotificationType.PASSWORD_REMINDER: digest_password_reminders,
     }
 
     # Group notifications by type
@@ -617,24 +613,6 @@ def generate_association_summary_email(association: Association, notifications: 
     email_body += "<p>" + _("Go to organization dashboard") + f': <a href="{assoc_url}">{association.name}</a></p>'
 
     return email_body
-
-
-def digest_password_reminders(association: Association, password_reminders: list[NotificationQueue]) -> str:
-    """Handles password reminders digest summary emails."""
-    content = "<h4>" + _("Password Reset Requests") + f": ({len(password_reminders)})" + "</h4>"
-    content += "<ul>"
-    membership_ids = [notification.object_id for notification in password_reminders]
-    for membership in Membership.objects.filter(pk__in=membership_ids, association=association):
-        content += (
-            "<li>"
-            + _("Password reset request url for")
-            + f"""
-             {membership.member}: <a href='{get_password_reset_url(membership)}'>link</a>
-            </li>
-            """
-        )
-    content += "</ul>"
-    return content
 
 
 def digest_refund_request(association: Association, refund_requests: list[NotificationQueue]) -> str:

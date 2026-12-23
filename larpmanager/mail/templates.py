@@ -34,7 +34,7 @@ from larpmanager.cache.config import get_association_config
 from larpmanager.cache.feature import get_event_features
 from larpmanager.cache.question import get_cached_registration_questions, skip_registration_question
 from larpmanager.models.association import Association
-from larpmanager.models.member import Membership, get_user_membership
+from larpmanager.models.member import get_user_membership
 from larpmanager.utils.core.headers import get_association_url, get_url, hdr, hdr_run
 from larpmanager.utils.registrations.characters import format_full_options, get_character_full_options
 from larpmanager.utils.services.answers import AnswerKind, get_answer_kind, load_registration_answers
@@ -495,23 +495,6 @@ def get_email_context(activation_key: Any, request: Any) -> Any:
         "expiration_days": conf_settings.ACCOUNT_ACTIVATION_DAYS,
         "site": get_current_site(request),
     }
-
-
-def get_password_reminder_email(membership: Membership) -> tuple[str, str]:
-    """Generate subject and body for password reset reminder."""
-    member = membership.member
-    reset_url = get_password_reset_url(membership)
-    subject = _("Password reset request for %(user)s") % {"user": member}
-    body = _("User initiated a password reset but did not complete it. Give them this link: %(url)s") % {
-        "url": reset_url,
-    }
-    return subject, body
-
-
-def get_password_reset_url(membership: Membership) -> str:
-    """Get password reset url."""
-    reset_token_parts = membership.password_reset.split("#")
-    return get_url(f"reset/{reset_token_parts[0]}/{reset_token_parts[1]}/", membership.association)
 
 
 def get_registration_options(instance: object) -> list[tuple[str, str]]:

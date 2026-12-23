@@ -3717,12 +3717,6 @@ msgstr ""
 msgid "Go to organization dashboard"
 msgstr ""
 
-msgid "Password Reset Requests"
-msgstr ""
-
-msgid "Password reset request url for"
-msgstr ""
-
 msgid "Refund Requests"
 msgstr ""
 
@@ -4286,16 +4280,6 @@ msgstr ""
 
 #, python-format
 msgid "A support request was submitted by %(user)s:"
-msgstr ""
-
-#, python-format
-msgid "Password reset request for %(user)s"
-msgstr ""
-
-#, python-format
-msgid ""
-"User initiated a password reset but did not complete it. Give them this "
-"link: %(url)s"
 msgstr ""
 
 msgid "To access this feature, you must first register!"
@@ -5676,12 +5660,6 @@ msgstr ""
 msgid "Date when the membership was officially approved by the organization"
 msgstr ""
 
-msgid "Password reset token"
-msgstr ""
-
-msgid "Temporary token used for password reset process"
-msgstr ""
-
 msgid "Newsletter preferences"
 msgstr ""
 
@@ -5776,9 +5754,6 @@ msgid "Character Option Full"
 msgstr ""
 
 msgid "Help Question"
-msgstr ""
-
-msgid "Password Reminder"
 msgstr ""
 
 msgid "Refund Request"
@@ -5920,6 +5895,9 @@ msgid "Further attachments"
 msgstr ""
 
 msgid "Bulk"
+msgstr ""
+
+msgid "Sensitive"
 msgstr ""
 
 msgid "Email Content"

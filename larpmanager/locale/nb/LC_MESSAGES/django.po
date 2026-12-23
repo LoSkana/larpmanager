@@ -1861,6 +1861,9 @@ msgstr "Bolig"
 msgid "Return as"
 msgstr "Tilbakebetal som"
 
+msgid "Sensitive"
+msgstr "Sensitiv"
+
 msgid "Set quest"
 msgstr "Sett Quest"
 
@@ -4517,9 +4520,6 @@ msgstr "Engangsinnhold"
 msgid "Organization name"
 msgstr "Organisasjonens navn"
 
-msgid "Password Reminder"
-msgstr "Påminnelse om passord"
-
 msgid "Pay what you want"
 msgstr "Betal det du vil"
 
@@ -5249,9 +5249,6 @@ msgstr "Operasjon fullført!"
 msgid "Organization inflows"
 msgstr "Foreningens inntekter"
 
-msgid "Password reset token"
-msgstr "Token for tilbakestilling av passord"
-
 msgid "Payment Installments"
 msgstr "Avdrag"
 
@@ -5893,9 +5890,6 @@ msgstr "Antall deltakere:"
 
 msgid "One-Time Access Warning"
 msgstr "Advarsel om engangsadgang"
-
-msgid "Password Reset Requests"
-msgstr "Forespørsler om tilbakestilling av passord"
 
 msgid "Player's character form"
 msgstr "Spillerens karakterskjema"
@@ -6937,9 +6931,6 @@ msgstr "Minimum antall preferanser."
 msgid "Number of tickets to be drawn."
 msgstr "Antall billetter som skal trekkes."
 
-msgid "Password reset request url for"
-msgstr "URL for forespørsel om tilbakestilling av passord for"
-
 #, python-format
 msgid "Payment received for %(event)s"
 msgstr "Mottatt betaling for %(event)s"
@@ -7597,10 +7588,6 @@ msgstr "Ingen mengde er tilgjengelig for tildeling."
 
 msgid "Optional description of the content"
 msgstr "Valgfri beskrivelse av innholdet"
-
-#, python-format
-msgid "Password reset request for %(user)s"
-msgstr "Forespørsel om tilbakestilling av passord for %(user)s"
 
 msgid "Payments pending delegated accounts"
 msgstr "Betalinger i påvente av delegerte konti"
@@ -9106,9 +9093,6 @@ msgstr "Påmeldingsforespørsler for dette arrangementet er ikke åpne ennå"
 
 msgid "Something went wrong in the account activation:"
 msgstr "Noe gikk galt i kontoaktiveringen:"
-
-msgid "Temporary token used for password reset process"
-msgstr "Midlertidig token som brukes til tilbakestilling av passord"
 
 msgid "Text shown at the start of all character sheets"
 msgstr "Tekst som vises i begynnelsen av alle karakterarkene"
@@ -13539,14 +13523,6 @@ msgid ""
 "These are registrations from delegated accounts for which you need to make a"
 " payment."
 msgstr "Dette er påmeldinger fra delegerte kontoer som du må betale for."
-
-#, python-format
-msgid ""
-"User initiated a password reset but did not complete it. Give them this "
-"link: %(url)s"
-msgstr ""
-"Brukeren startet en tilbakestilling av passordet, men fullførte ikke "
-"prosessen. Gi vedkommende denne lenken: %(url)s"
 
 msgid ""
 "Users appear here once they register to an event, have an accounting entry "

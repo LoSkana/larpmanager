@@ -1861,6 +1861,9 @@ msgstr "Residenza"
 msgid "Return as"
 msgstr "Restituisci in"
 
+msgid "Sensitive"
+msgstr "Sensibile"
+
 msgid "Set quest"
 msgstr "Imposta Quest"
 
@@ -4517,9 +4520,6 @@ msgstr "Contenuti una tantum"
 msgid "Organization name"
 msgstr "Nome dell'organizzazione"
 
-msgid "Password Reminder"
-msgstr "Promemoria password"
-
 msgid "Pay what you want"
 msgstr "Offerta libera"
 
@@ -5249,9 +5249,6 @@ msgstr "Operazione completata!"
 msgid "Organization inflows"
 msgstr "Entrate associazione"
 
-msgid "Password reset token"
-msgstr "Token per la reimpostazione della password"
-
 msgid "Payment Installments"
 msgstr "Rate di pagamento"
 
@@ -5893,9 +5890,6 @@ msgstr "Numero di partecipanti:"
 
 msgid "One-Time Access Warning"
 msgstr "Avviso di accesso monouso"
-
-msgid "Password Reset Requests"
-msgstr "Richieste di reimpostazione della password"
 
 msgid "Player's character form"
 msgstr "Modulo del personaggio del giocatore"
@@ -6937,9 +6931,6 @@ msgstr "Numero minimo di preferenze."
 msgid "Number of tickets to be drawn."
 msgstr "Numero di biglietti da estrarre."
 
-msgid "Password reset request url for"
-msgstr "URL di richiesta di reimpostazione della password per"
-
 #, python-format
 msgid "Payment received for %(event)s"
 msgstr "Pagamento ricevuto per %(event)s"
@@ -7597,10 +7588,6 @@ msgstr "Non è disponibile alcuna quantità da assegnare."
 
 msgid "Optional description of the content"
 msgstr "Descrizione facoltativa del contenuto"
-
-#, python-format
-msgid "Password reset request for %(user)s"
-msgstr "Richiesta di reimpostazione della password per %(user)s"
 
 msgid "Payments pending delegated accounts"
 msgstr "Pagamenti in attesa di account delegati"
@@ -9111,10 +9098,6 @@ msgstr "Le richieste di iscrizione per questo evento non sono ancora aperte"
 
 msgid "Something went wrong in the account activation:"
 msgstr "Qualcosa è andato storto nell'attivazione dell'account:"
-
-msgid "Temporary token used for password reset process"
-msgstr ""
-"Token temporaneo utilizzato per il processo di reimpostazione della password"
 
 msgid "Text shown at the start of all character sheets"
 msgstr "Testo che appare all'inizio di tutte le schede dei personaggi"
@@ -13807,14 +13790,6 @@ msgid ""
 msgstr ""
 "Queste sono iscrizioni di account delegati per cui devi effettuare un "
 "pagamento."
-
-#, python-format
-msgid ""
-"User initiated a password reset but did not complete it. Give them this "
-"link: %(url)s"
-msgstr ""
-"L'utente ha avviato la procedura di reimpostazione della password ma non "
-"l'ha completata. Inviagli questo link: %(url)s"
 
 msgid ""
 "Users appear here once they register to an event, have an accounting entry "
