@@ -27,6 +27,7 @@ from larpmanager.accounting.discount import AUTOMATIC_DISCOUNT_TYPES
 from larpmanager.cache.discount import get_discount_reservations, get_member_reservations
 from larpmanager.models.accounting import AccountingItemDiscount, Discount, DiscountType
 from larpmanager.models.registration import Registration
+from larpmanager.utils.services.easyverein_discount import EASYVEREIN_DISCOUNT_TYPES
 
 if TYPE_CHECKING:
     from larpmanager.models.event import Event, Run
@@ -77,11 +78,11 @@ def _check_discount(discount: Any, member: Any, run: Any, event: Any) -> Any:
     if _is_discount_invalid_for_registration(discount, member, run):
         return _("Discounts only applicable with new registrations")
 
-    # Automatic discounts do not limit the codes
+    # Automatic discounts do not limit the codes.
     member_discounts = [
         member_discount
         for member_discount in get_member_discounts(member, run)
-        if member_discount.typ not in AUTOMATIC_DISCOUNT_TYPES
+        if member_discount.typ not in (*EASYVEREIN_DISCOUNT_TYPES, *AUTOMATIC_DISCOUNT_TYPES)
     ]
 
     if any(member_discount.id == discount.id for member_discount in member_discounts):

@@ -1,0 +1,143 @@
+# LarpManager - https://larpmanager.com
+# Copyright (C) 2025 Scanagatta Mauro
+#
+# This file is part of LarpManager and is dual-licensed:
+#
+# 1. Under the terms of the GNU Affero General Public License (AGPL) version 3,
+#    as published by the Free Software Foundation. You may use, modify, and
+#    distribute this file under those terms.
+#
+# 2. Under a commercial license, allowing use in closed-source or proprietary
+#    environments without the obligations of the AGPL.
+#
+# If you have obtained this file under the AGPL, and you make it available over
+# a network, you must also make the complete source code available under the same license.
+#
+# For more information or to purchase a commercial license, contact:
+# commercial@larpmanager.com
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
+
+"""Tests for the automatic EasyVerein member discounts."""
+
+import json
+from decimal import Decimal
+
+from django.core.cache import cache
+
+from larpmanager.cache.config import save_single_config
+from larpmanager.cache.feature import reset_association_features
+from larpmanager.models.accounting import AccountingItemDiscount, Discount, DiscountType
+from larpmanager.models.base import Feature
+from larpmanager.tests.unit.base import BaseTestCase
+from larpmanager.utils.registrations.discount import _check_discount
+from larpmanager.utils.services.easyverein_discount import apply_easyverein_discounts
+
+
+class TestEasyvereinDiscount(BaseTestCase):
+    """Test application and removal of the member discounts by EasyVerein status."""
+
+    def setUp(self) -> None:
+        """Create a run with both EasyVerein discounts, and a linked member."""
+        super().setUp()
+        cache.clear()
+        self.association = self.get_association()
+        feature, _created = Feature.objects.get_or_create(slug="easyverein", defaults={"overall": True})
+        self.association.features.add(feature)
+        reset_association_features(self.association.id)
+        save_single_config(self.association, "easyverein_member_groups", "Hauptverein")
+        save_single_config(self.association, "easyverein_department_groups", "Abteilung A")
+
+        self.run = self.get_run()
+        self.member = self.get_member()
+        self.member_discount = self._discount(DiscountType.EASYVEREIN_MEMBER, "5.00", 101)
+        self.department_discount = self._discount(DiscountType.EASYVEREIN_DEPARTMENT, "10.00", 102)
+        self.registration = self.create_registration(member=self.member, run=self.run)
+
+    def _discount(self, typ: str, value: str, number: int, max_redeem: int = 0) -> Discount:
+        """Create a discount on the test run."""
+        discount = Discount.objects.create(
+            name=f"Discount {number}",
+            value=Decimal(value),
+            max_redeem=max_redeem,
+            typ=typ,
+            event=self.run.event,
+            number=number,
+        )
+        discount.runs.add(self.run)
+        return discount
+
+    def _link(self, member: object, groups: list[str], *, resigned: bool = False) -> None:
+        """Link a member to EasyVerein with the given groups."""
+        save_single_config(member, "easyverein_member_id", str(1000 + member.id))
+        save_single_config(member, "easyverein_groups", json.dumps(groups))
+        save_single_config(member, "easyverein_resigned", str(resigned))
+
+    def _applied(self) -> set[int]:
+        """Return the discounts applied to the test registration."""
+        return set(
+            AccountingItemDiscount.objects.filter(registration=self.registration).values_list("disc_id", flat=True)
+        )
+
+    def test_not_linked(self) -> None:
+        """Members not linked to EasyVerein get no discount."""
+        apply_easyverein_discounts(self.registration, self.association.id)
+        assert self._applied() == set()
+
+    def test_member_and_department(self) -> None:
+        """Each discount follows its group, and both can apply."""
+        self._link(self.member, ["Hauptverein"])
+        apply_easyverein_discounts(self.registration, self.association.id)
+        assert self._applied() == {self.member_discount.id}
+
+        self._link(self.member, ["Hauptverein", "Abteilung A"])
+        apply_easyverein_discounts(self.registration, self.association.id)
+        assert self._applied() == {self.member_discount.id, self.department_discount.id}
+
+        # Applying again does not duplicate the items
+        apply_easyverein_discounts(self.registration, self.association.id)
+        assert AccountingItemDiscount.objects.filter(registration=self.registration).count() == 2
+
+    def test_removed_when_status_lost(self) -> None:
+        """Discounts are removed once the member is no longer entitled."""
+        self._link(self.member, ["Hauptverein", "Abteilung A"])
+        apply_easyverein_discounts(self.registration, self.association.id)
+
+        self._link(self.member, ["Hauptverein", "Abteilung A"], resigned=True)
+        apply_easyverein_discounts(self.registration, self.association.id)
+        assert self._applied() == set()
+
+    def test_gifted_and_feature_off(self) -> None:
+        """Gifted registrations and organizations without the feature get no discount."""
+        self._link(self.member, ["Hauptverein"])
+        self.registration.redeem_code = "gift"
+        apply_easyverein_discounts(self.registration, self.association.id)
+        assert self._applied() == set()
+
+        self.registration.redeem_code = None
+        self.association.features.remove(Feature.objects.get(slug="easyverein"))
+        reset_association_features(self.association.id)
+        apply_easyverein_discounts(self.registration, self.association.id)
+        assert self._applied() == set()
+
+    def test_max_redeem(self) -> None:
+        """The redemption limit of the discount is respected."""
+        self.member_discount.max_redeem = 1
+        self.member_discount.save()
+        other = self.create_member(user=self.create_user(username="other", email="other@example.com"))
+        other_registration = self.create_registration(member=other, run=self.run)
+        self._link(other, ["Hauptverein"])
+        apply_easyverein_discounts(other_registration, self.association.id)
+
+        self._link(self.member, ["Hauptverein"])
+        apply_easyverein_discounts(self.registration, self.association.id)
+        assert self._applied() == set()
+
+    def test_codes_not_limited(self) -> None:
+        """An automatic discount does not block a standard or play again code."""
+        self._link(self.member, ["Hauptverein"])
+        apply_easyverein_discounts(self.registration, self.association.id)
+        standard = self._discount(DiscountType.STANDARD, "3.00", 103)
+        standard.only_reg = False
+        standard.save()
+        assert _check_discount(standard, self.member, self.run, self.run.event) is None

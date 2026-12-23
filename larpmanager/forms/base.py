@@ -19,6 +19,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 from __future__ import annotations
 
+import html
 import logging
 import re
 from decimal import Decimal
@@ -78,7 +79,7 @@ from larpmanager.utils.registrations.capacity import get_remaining_option_spots
 from larpmanager.utils.registrations.questions import sanitize_ranking
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
+    from collections.abc import Callable, Iterable
 
     from django.db.models import QuerySet
 
@@ -87,6 +88,35 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 DEFAULT_LIKERT_MAX = 5
+
+# Storage folder of the files uploaded as answers
+ANSWER_FILE_FOLDER = "writing_answer"
+
+# Stored path of an uploaded answer file, with or without the organization prefix
+_ANSWER_FILE_PATH = re.compile(rf"(?:^|/){ANSWER_FILE_FOLDER}/[a-z0-9]{{16}}_[^/]+$")
+
+# Short uuid of a model instance
+_SHORT_UUID = re.compile(r"^[a-z0-9]{1,12}$")
+
+# Tags showing nothing by themselves, unlike the media ones
+_TEXT_TAG = re.compile(r"<(?!(?:img|iframe|video|audio|embed|object|svg)\b)[^>]*>", re.IGNORECASE)
+
+
+def is_answer_file(text: str | None) -> bool:
+    """Return whether an answer text is the stored path of an uploaded file."""
+    return bool(text and _ANSWER_FILE_PATH.search(text))
+
+
+def is_option_ranking(text: str | None, question: dict) -> bool:
+    """Return whether an answer text is a ranking of the options of the question, some maybe removed since."""
+    item_uuids = (text or "").split(",")
+    option_uuids = {str(option["uuid"]) for option in question.get("options") or []}
+    return not option_uuids.isdisjoint(item_uuids) and all(_SHORT_UUID.match(item_uuid) for item_uuid in item_uuids)
+
+
+def has_rich_text(value: str | None) -> bool:
+    """Return whether an HTML text shows some content: a visible text or a media."""
+    return bool(html.unescape(_TEXT_TAG.sub("", value or "")).strip())
 
 
 class FormMixin:
@@ -1097,18 +1127,17 @@ class BaseRegistrationForm(BaseModelFormRun):
         if not field_key:
             return field_key
 
-        # A locked question is read only once it has a saved value, until then the choice is final once saved
-        if not is_organizer and question["status"] == QuestionStatus.LOCKED:
-            is_field_active = self._lock_saved_choice(field_key)
-
         # Apply user-specific field state (disabled/enabled)
         if not is_organizer:
             self._apply_field_state(field_key, is_field_active=is_field_active)
+            # An active read only question is a ticket still to be chosen, final as the locked ones
+            if is_field_active and question["status"] in (QuestionStatus.DISABLED, QuestionStatus.LOCKED):
+                self._mark_final_choice(field_key)
 
-        # Configure max length validation for applicable question types
+        # Configure max length validation for applicable question types, if the field can be changed
         max_length = question.get("max_length") or 0
         min_length = (question.get("min_length") or 0) if question["typ"] in get_min_length_types() else 0
-        if (max_length or min_length) and question["typ"] in get_writing_max_length():
+        if is_field_active and (max_length or min_length) and question["typ"] in get_writing_max_length():
             self.max_lengths[f"id_{field_key}"] = (max_length, question["typ"], min_length)
 
         # Mark mandatory fields with visual indicator and track for validation
@@ -1134,34 +1163,73 @@ class BaseRegistrationForm(BaseModelFormRun):
 
         # Show disabled questions read only, but skip them on creation as there is nothing to show
         if question["status"] == QuestionStatus.DISABLED:
-            if not self._is_edit:
-                return None
-            return False, False
+            # The ticket is always needed: it can be chosen while the registration has none
+            if question["typ"] == RegistrationQuestionType.TICKET and not self._has_saved_value(question):
+                return True, True
+            return (False, False) if self._is_edit else None
 
         # Locked questions can be filled while they have no value (the ticket always being required)
         if question["status"] == QuestionStatus.LOCKED:
-            return True, question["typ"] == RegistrationQuestionType.TICKET
+            is_field_active = not self._has_saved_value(question)
+            return is_field_active, is_field_active and question["typ"] == RegistrationQuestionType.TICKET
 
         return True, question["status"] == QuestionStatus.MANDATORY
 
-    def _lock_saved_choice(self, field_key: str) -> bool:
-        """Return whether a locked field can still be filled, marking it final or read only.
-
-        Only a value saved on the instance locks the field: a new instance, or a question added after
-        the instance was saved, can still be filled. Values prefilled on a new form do not count.
-        """
-        value = self.initial.get(field_key) if self._is_edit else None
-        if value not in (None, "", [], (), {}):
-            self.fields[field_key].required = False
+    def _has_saved_value(self, question: dict) -> bool:
+        """Return whether the question has a value saved on the instance, ignoring the prefilled ones."""
+        if not self._is_edit:
             return False
 
+        # Look only where the current type stores its value: others may be left from a previous type
+        if question["typ"] == BaseQuestionType.SINGLE:
+            return question["id"] in self.singles
+        if question["typ"] == BaseQuestionType.MULTIPLE:
+            return question["id"] in self.multiples
+        if question["id"] in self.answers:
+            return self._has_answer_text(question)
+
+        # The initial ticket may come from the link, or be the only one available
+        if question["typ"] == RegistrationQuestionType.TICKET:
+            return bool(self.instance.ticket_id)
+
+        # Special questions are stored on the instance itself
+        value = self.initial.get(self._get_special_field_key(question["typ"]))
+        if question["typ"] in (WritingQuestionType.TEASER, WritingQuestionType.SHEET):
+            value = has_rich_text(value)
+        return bool(value)
+
+    def _has_answer_text(self, question: dict) -> bool:
+        """Return whether the question has an answer text that is a value of its current type."""
+        answer = self.answers.get(question["id"])
+        if not answer or not answer.text:
+            return False
+        if question["typ"] in (RegistrationQuestionType.RANKING, RegistrationQuestionType.FACTION_PREFERENCE):
+            rankable_uuids = {item_uuid for item_uuid, _name in self._get_ranking_items(question)}
+            return bool(rankable_uuids & set(answer.text.split(",")))
+        if question["typ"] in (BaseQuestionType.QUANTITY, RegistrationQuestionType.LIKERT):
+            return answer.text.strip().isdigit()
+        if question["typ"] == WritingQuestionType.FILE:
+            return is_answer_file(answer.text)
+        if self._is_leftover_answer(question):
+            return False
+        return question["typ"] != BaseQuestionType.EDITOR or has_rich_text(answer.text)
+
+    def _is_leftover_answer(self, question: dict) -> bool:
+        """Return whether a text question holds a file or a ranking, saved when it was of another type."""
+        answer = self.answers.get(question["id"])
+        text_types = (BaseQuestionType.TEXT, BaseQuestionType.PARAGRAPH, BaseQuestionType.EDITOR)
+        if not answer or question["typ"] not in text_types:
+            return False
+        return is_answer_file(answer.text) or is_option_ranking(answer.text, question)
+
+    def _mark_final_choice(self, field_key: str) -> None:
+        """Warn that the value of the field cannot be changed once saved."""
         self.has_final_choices = True
         hint = _("Final choice, it cannot be changed once saved")
         help_text = self.fields[field_key].help_text
         self.fields[field_key].help_text = f'<span class="choice-hint">{hint}</span>' + (
             f" - {help_text}" if help_text else ""
         )
-        return True
 
     def _apply_field_state(self, field_key: str, *, is_field_active: bool) -> None:
         """Mark the field as disabled and add a read only hint to its help text when not editable.
@@ -1172,6 +1240,9 @@ class BaseRegistrationForm(BaseModelFormRun):
         if is_field_active:
             return
 
+        if isinstance(self.fields[field_key], forms.FileField):
+            self._replace_read_only_file(field_key)
+
         self.fields[field_key].validators = []
 
         hint = _("Read only")
@@ -1179,6 +1250,26 @@ class BaseRegistrationForm(BaseModelFormRun):
         self.fields[field_key].help_text = f'<span class="choice-hint">{hint}</span>' + (
             f" - {help_text}" if help_text else ""
         )
+
+    def _replace_read_only_file(self, field_key: str) -> None:
+        """Replace a file field of the model with a text field holding the stored path.
+
+        A disabled file field would read the stored file from the storage on every save.
+        """
+        field = self.fields[field_key]
+        help_text = field.help_text
+        stored_file = self.initial.get(field_key)
+        if stored_file:
+            link = format_html(
+                '<a href="{}" target="_blank">{}</a>', stored_file.url, display_filename(stored_file.name)
+            )
+            help_text = f"{help_text} {link}" if help_text else str(link)
+
+        self.fields[field_key] = forms.CharField(
+            required=False, widget=ReadOnlyWidget(), label=field.label, help_text=help_text
+        )
+        self.fields[field_key].disabled = True
+        self.fields[field_key].key = field_key
 
     def init_type(
         self,
@@ -1236,7 +1327,7 @@ class BaseRegistrationForm(BaseModelFormRun):
 
         # Handle ranking drag-reorder fields (options, or factions for faction preference)
         elif question["typ"] in (RegistrationQuestionType.RANKING, RegistrationQuestionType.FACTION_PREFERENCE):
-            self.init_ranking(field_key, question, is_required=is_required)
+            self.init_ranking(field_key, question, is_required=is_required, is_field_active=is_field_active)
 
         # Handle the field types built from the question alone (text, editor, file, quantity, Likert scale)
         elif simple_init := self._get_simple_field_init(question["typ"]):
@@ -1264,6 +1355,17 @@ class BaseRegistrationForm(BaseModelFormRun):
             RegistrationQuestionType.LIKERT: self.init_likert,
         }.get(question_type)
 
+    @staticmethod
+    def _get_special_field_key(question_type: str) -> str:
+        """Return the form field of a special question type: the mapped one if any, else the type itself."""
+        return {
+            "faction": "factions_list",
+            "additional_tickets": "additionals",
+            "pay_what_you_want": "pay_what",
+            "reg_quotas": "quotas",
+            "reg_surcharges": "surcharge",
+        }.get(question_type, question_type)
+
     def init_special(self, question: dict, *, is_required: bool) -> str | None:
         """Initialize special form field configurations.
 
@@ -1281,19 +1383,7 @@ class BaseRegistrationForm(BaseModelFormRun):
             doesn't exist in the form
 
         """
-        # Get the field key, either directly from question type or mapped
-        field_key = question["typ"]
-        question_type_to_field_mapping = {
-            "faction": "factions_list",
-            "additional_tickets": "additionals",
-            "pay_what_you_want": "pay_what",
-            "reg_quotas": "quotas",
-            "reg_surcharges": "surcharge",
-        }
-
-        # Use mapped key if available, otherwise use original type
-        if field_key in question_type_to_field_mapping:
-            field_key = question_type_to_field_mapping[field_key]
+        field_key = self._get_special_field_key(question["typ"])
 
         # Early return if field doesn't exist in form
         if field_key not in self.fields:
@@ -1337,7 +1427,7 @@ class BaseRegistrationForm(BaseModelFormRun):
         )
 
         # Set initial value if answer exists
-        if question["id"] in self.answers:
+        if question["id"] in self.answers and not self._is_leftover_answer(question):
             self.initial[field_key] = self.answers[question["id"]].text
 
         # Add field to show_link list for frontend handling only if active
@@ -1358,8 +1448,10 @@ class BaseRegistrationForm(BaseModelFormRun):
 
         """
         help_text = question["description"]
-        if question["id"] in self.answers and self.answers[question["id"]].text:
-            path = self.answers[question["id"]].text
+        # Ignore a text left from a previous type of the question
+        path = self.answers[question["id"]].text if question["id"] in self.answers else None
+        has_file = is_answer_file(path)
+        if has_file:
             help_text = format_html(
                 '{} <a href="{}" target="_blank">{}</a>',
                 help_text,
@@ -1367,19 +1459,23 @@ class BaseRegistrationForm(BaseModelFormRun):
                 display_filename(path),
             )
 
-        widget = forms.ClearableFileInput() if is_field_active else ReadOnlyWidget()
-
-        self.fields[field_key] = forms.FileField(
-            required=is_required,
-            widget=widget,
-            label=question["name"],
-            help_text=help_text,
-            validators=[upload_file_validator()],
-        )
+        if is_field_active:
+            self.fields[field_key] = forms.FileField(
+                required=is_required,
+                widget=forms.ClearableFileInput(),
+                label=question["name"],
+                help_text=help_text,
+                validators=[upload_file_validator()],
+            )
+        else:
+            # A disabled file field would reject the stored path as value
+            self.fields[field_key] = forms.CharField(
+                required=False, widget=ReadOnlyWidget(), label=question["name"], help_text=help_text
+            )
 
         # Fall back to the stored path when no new file is submitted
-        if question["id"] in self.answers:
-            self.initial[field_key] = self.answers[question["id"]].text
+        if has_file:
+            self.initial[field_key] = path
 
     def init_paragraph(
         self, field_key: str, question_config: dict, *, is_required: bool, is_field_active: bool = True
@@ -1409,7 +1505,7 @@ class BaseRegistrationForm(BaseModelFormRun):
         )
 
         # Set initial value if answer exists
-        if question_config["id"] in self.answers:
+        if question_config["id"] in self.answers and not self._is_leftover_answer(question_config):
             self.initial[field_key] = self.answers[question_config["id"]].text
 
     def init_text(
@@ -1439,7 +1535,7 @@ class BaseRegistrationForm(BaseModelFormRun):
         )
 
         # Set initial value if answer exists
-        if form_question["id"] in self.answers:
+        if form_question["id"] in self.answers and not self._is_leftover_answer(form_question):
             self.initial[field_key] = self.answers[form_question["id"]].text
 
     def _get_ranking_items(self, question: dict) -> list[tuple[str, str]]:
@@ -1459,14 +1555,19 @@ class BaseRegistrationForm(BaseModelFormRun):
             return 0
         return question.get("max_length") or 0
 
-    def init_ranking(self, field_key: str, form_question: dict, *, is_required: bool) -> None:
+    def init_ranking(
+        self, field_key: str, form_question: dict, *, is_required: bool, is_field_active: bool = True
+    ) -> None:
         """Initialize a drag-reorder ranking field.
 
         The submitted value is a comma-separated ordered list of the ranked uuids, stored
-        in ``RegistrationAnswer.text`` like a plain text answer.
+        in ``RegistrationAnswer.text`` like a plain text answer. The default order of a locked question
+        is not submitted until confirmed, as saving it would make it final. A read only ranking shows
+        only the saved order.
         """
         names_by_uuid = dict(self._get_ranking_items(form_question))
-        max_rank = self._get_max_rank(form_question)
+        # A read only order is shown whole, even if the number of items to rank has been reduced
+        max_rank = self._get_max_rank(form_question) if is_field_active else 0
 
         # Start from the previously saved order, dropping items no longer available
         ordered_uuids: list[str] = []
@@ -1475,20 +1576,28 @@ class BaseRegistrationForm(BaseModelFormRun):
             ordered_uuids = [item_uuid for item_uuid in saved_order if item_uuid in names_by_uuid]
 
         # Append any item not yet ranked (new items, or first-time fill-in)
-        ordered_uuids.extend(item_uuid for item_uuid in names_by_uuid if item_uuid not in ordered_uuids)
+        if is_field_active:
+            ordered_uuids.extend(item_uuid for item_uuid in names_by_uuid if item_uuid not in ordered_uuids)
+
+        needs_confirm = is_field_active and self._is_unanswered_locked(form_question)
 
         self.fields[field_key] = forms.CharField(
             required=is_required,
             widget=RankingWidget(
                 items=[(item_uuid, names_by_uuid[item_uuid]) for item_uuid in ordered_uuids],
                 max_rank=max_rank,
+                needs_confirm=needs_confirm,
             ),
             label=form_question["name"],
             help_text=form_question["description"],
         )
 
         ranked_uuids = ordered_uuids[:max_rank] if max_rank else ordered_uuids
-        self.initial[field_key] = ",".join(ranked_uuids)
+        self.initial[field_key] = "" if needs_confirm else ",".join(ranked_uuids)
+
+    def _is_unanswered_locked(self, question: dict) -> bool:
+        """Return whether the question gets locked once answered, and has no answer text yet."""
+        return question["status"] == QuestionStatus.LOCKED and not self._has_answer_text(question)
 
     def init_quantity(self, field_key: str, question: dict, *, is_required: bool, is_field_active: bool = True) -> None:
         """Initialize a quantity field: a whole number from 0 to max_length (0 = no limit), stored as text answer.
@@ -1531,9 +1640,10 @@ class BaseRegistrationForm(BaseModelFormRun):
             validators=[min_quantity_validator(min_quantity)] if min_quantity else [],
         )
 
+        # An invalid text is shown as 0 only if read only: in a field to fill it would store an answer never given
         if question["id"] in self.answers:
             answer_text = self.answers[question["id"]].text
-            if answer_text and answer_text.strip():
+            if answer_text and answer_text.strip() and (not is_field_active or self._has_answer_text(question)):
                 self.initial[field_key] = parse_quantity(answer_text)
 
     def init_likert(self, field_key: str, question: dict, *, is_required: bool, is_field_active: bool = True) -> None:
@@ -1559,7 +1669,27 @@ class BaseRegistrationForm(BaseModelFormRun):
         )
 
         if question["id"] in self.answers:
-            self.initial[field_key] = self.answers[question["id"]].text
+            stored_value = self.answers[question["id"]].text
+            self.initial[field_key] = stored_value
+            # A read only value is kept even when the scale has been reduced below it
+            if not is_field_active and stored_value and (stored_value, stored_value) not in choices:
+                self.fields[field_key].choices = [*choices, (stored_value, stored_value)]
+
+    def _add_saved_choices(self, choices: list[tuple], question: dict, saved_choices: Iterable) -> list[tuple]:
+        """Return the choices with the saved options no longer offered added, to show them in a read only field."""
+        offered = {str(value) for value, _label in choices}
+        options = {str(option["uuid"]): option for option in question.get("options") or []}
+        missing = []
+        for saved_choice in saved_choices:
+            if not saved_choice.option:
+                continue
+            option_uuid = str(saved_choice.option.uuid)
+            if option_uuid in offered:
+                continue
+            option = options.get(option_uuid)
+            label = self.get_option_form_text(option) if option else saved_choice.option.name
+            missing.append((option_uuid, label))
+        return [*choices, *missing]
 
     def init_single(
         self,
@@ -1605,6 +1735,12 @@ class BaseRegistrationForm(BaseModelFormRun):
                 previously_chosen_options,
                 registration_counts,
             )
+
+            if not is_field_active:
+                available_choices = self._add_saved_choices(available_choices, question, previously_chosen_options)
+            elif question["status"] == QuestionStatus.LOCKED and not self._use_inline_widgets_v20:
+                # Without an empty entry the browser preselects the first option, and saving makes it final
+                available_choices.insert(0, ("", "--- " + _("Not selected")))
 
         # Create the choice field with determined options and configuration
         field_kwargs: dict = {
@@ -1680,6 +1816,8 @@ class BaseRegistrationForm(BaseModelFormRun):
                 previously_selected_choices,
                 registration_counts,
             )
+            if not is_field_active:
+                available_choices = self._add_saved_choices(available_choices, question, previously_selected_choices)
 
         # Add validator for maximum selection limit if specified
         field_validators = [max_selections_validator(question["max_length"])] if question.get("max_length") else []
@@ -1727,7 +1865,7 @@ class BaseRegistrationForm(BaseModelFormRun):
         self.fields[field_name] = field
 
     def save_registration_questions(self, instance: Any, *, is_organizer: Any = True) -> None:
-        """Save registration question answers to database.
+        """Save registration question answers to database, leaving untouched the read only ones.
 
         Args:
             instance: Registration instance to save answers for
@@ -1741,7 +1879,9 @@ class BaseRegistrationForm(BaseModelFormRun):
                 continue
 
             key = get_question_key(question)
-            if key not in self.cleaned_data:
+            field = self.fields.get(key)
+            # A read only field may not hold the whole stored answer (e.g. options no longer offered)
+            if key not in self.cleaned_data or (field and field.disabled):
                 continue
             oid = self.cleaned_data[key]
 
@@ -1768,9 +1908,12 @@ class BaseRegistrationForm(BaseModelFormRun):
         """Sanitize and save the submitted ranking.
 
         Strips out any uuid that isn't a currently rankable item, so a tampered hidden-field
-        value can't smuggle in arbitrary data.
+        value can't smuggle in arbitrary data. A ranking of a locked question without any
+        rankable item has not been confirmed, so it is not saved.
         """
         valid_uuids = [item[0] for item in self._get_ranking_items(question)]
+        if self._is_unanswered_locked(question) and not set(valid_uuids) & set((value or "").split(",")):
+            return
         ranking = sanitize_ranking(value, valid_uuids, max_rank=self._get_max_rank(question))
         self.save_registration_text(instance, ranking, question)
 
@@ -1796,6 +1939,9 @@ class BaseRegistrationForm(BaseModelFormRun):
         # Check if an answer already exists for this question
         if question_id in self.answers:
             if not value:
+                # The field does not show an answer of a previous type: leaving it empty does not delete it
+                if self._is_leftover_answer(question):
+                    return
                 # For disabled questions in organizer forms, don't delete existing answers
                 # unless the organizer explicitly submitted an empty value for an editable field
                 orga = getattr(self, "orga", False)
@@ -1839,7 +1985,7 @@ class BaseRegistrationForm(BaseModelFormRun):
 
         # New upload: store the file and keep its path in the answer text
         path = default_storage.save(
-            organization_path(upload_storage_name("writing_answer", value.name), instance), value
+            organization_path(upload_storage_name(ANSWER_FILE_FOLDER, value.name), instance), value
         )
 
         if question_id in self.answers:

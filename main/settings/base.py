@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     'allauth.account',
     'allauth.socialaccount',
     'allauth.socialaccount.providers.google',
+    'allauth.socialaccount.providers.openid_connect',
     'import_export',
     'compressor',
     'debug_toolbar',
@@ -219,7 +220,7 @@ LM_S3_URL_EXPIRE = int(os.environ.get('LM_S3_URL_EXPIRE', '3600'))
 
 STORAGES = {
     'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
-    'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
+    'staticfiles': {'BACKEND': 'larpmanager.utils.io.static_storage.HashedStaticFilesStorage'},
 }
 
 

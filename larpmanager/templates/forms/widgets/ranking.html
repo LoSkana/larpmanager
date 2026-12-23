@@ -11,7 +11,8 @@
 {% else %}
     <div class="ranking"
          data-field-id="{{ widget.attrs.id }}"
-         data-max-rank="{{ widget.max_rank }}">
+         data-max-rank="{{ widget.max_rank }}"
+         {% if widget.needs_confirm %}data-needs-confirm="1"{% endif %}>
         <ul class="ranking-list">
             {% for uuid, name in widget.items %}
                 <li class="ranking-item" draggable="true" data-uuid="{{ uuid }}">
@@ -29,6 +30,9 @@
                 </li>
             {% endfor %}
         </ul>
+        {% if widget.needs_confirm %}
+            <a href="#" class="ranking-confirm"><i class="fa-solid fa-check"></i> {% trans "Confirm this order" %}</a>
+        {% endif %}
         <input type="hidden"
                name="{{ widget.name }}"
                id="{{ widget.attrs.id }}"

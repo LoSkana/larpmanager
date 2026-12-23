@@ -23,14 +23,27 @@ import logging
 from typing import TYPE_CHECKING
 
 from allauth.account.adapter import DefaultAccountAdapter
+from allauth.core.exceptions import ImmediateHttpResponse
 from allauth.socialaccount.adapter import DefaultSocialAccountAdapter
 from django.conf import settings
+from django.contrib import messages
 from django.contrib.auth.models import User
+from django.shortcuts import redirect
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.translation import gettext as _
 
 from larpmanager.cache.skin import get_host_base_domain
 from larpmanager.utils.auth.sso import pop_login_slug, pop_pending_next_url
+from larpmanager.utils.services.easyverein_login import (
+    EASYVEREIN_PROVIDER,
+    easyverein_login_apps,
+    get_claim_org,
+    get_login_association_id,
+    is_login_org_valid,
+    is_trusted_org,
+)
+from larpmanager.utils.services.easyverein_member import get_easyverein_claims, sync_member_from_login
 
 if TYPE_CHECKING:
     from allauth.socialaccount.models import SocialLogin
@@ -127,6 +140,37 @@ class MySocialAccountAdapter(DefaultSocialAccountAdapter):
 
         # if user exists, connect the account to the existing account and login
 
+    def list_apps(self, request: HttpRequest | None, provider: str | None = None, client_id: str | None = None) -> list:
+        """Return the known apps, the EasyVerein one being the app of the organization whose login is running."""
+        apps = [
+            app
+            for app in super().list_apps(request, provider=provider, client_id=client_id)
+            if app.provider_id != EASYVEREIN_PROVIDER
+        ]
+        if provider in (None, EASYVEREIN_PROVIDER, "openid_connect"):
+            apps.extend(app for app in easyverein_login_apps(request) if not client_id or app.client_id == client_id)
+        return apps
+
+    @staticmethod
+    def sync_easyverein(request: HttpRequest, user: User, sociallogin: SocialLogin) -> None:
+        """Synchronize the member with EasyVerein data on every EasyVerein login; never blocks the login."""
+        if sociallogin.account.provider != EASYVEREIN_PROVIDER:
+            return
+        try:
+            sync_member_from_login(user.member, sociallogin.account.extra_data, get_login_association_id(request))
+        except Exception:
+            logger.exception("EasyVerein sync failed for user %s", user.id)
+
+    @staticmethod
+    def check_easyverein_login(request: HttpRequest, sociallogin: SocialLogin) -> dict:
+        """Refuse an EasyVerein login coming from another EasyVerein organization; return its claims."""
+        claims = get_easyverein_claims(sociallogin.account.extra_data)
+        if not is_login_org_valid(request, claims):
+            logger.warning("EasyVerein login refused: organization %s not allowed", get_claim_org(claims))
+            messages.error(request, _("This EasyVerein account does not belong to this organization."))
+            raise ImmediateHttpResponse(redirect("login"))
+        return claims
+
     def pre_social_login(self, request: HttpRequest, sociallogin: SocialLogin) -> None:
         """Handle social login before user creation.
 
@@ -148,17 +192,24 @@ class MySocialAccountAdapter(DefaultSocialAccountAdapter):
 
         """
         user = sociallogin.user
+        easyverein = sociallogin.account.provider == EASYVEREIN_PROVIDER
+        claims = self.check_easyverein_login(request, sociallogin) if easyverein else {}
 
         # Skip processing if user already has an ID (already exists)
         if user.id:
+            self.sync_easyverein(request, user, sociallogin)
             return
 
         # Skip processing if no email provided by social provider
         if not user.email:
             return
 
-        # Never link to an existing account on an email the provider states as unverified
-        if sociallogin.account.extra_data.get("email_verified") is False:
+        if easyverein:
+            # EasyVerein does not verify email addresses: link by email only for trusted organizations
+            if not is_trusted_org(get_claim_org(claims)):
+                return
+        elif sociallogin.account.extra_data.get("email_verified") is False:
+            # Never link to an existing account on an email the provider states as unverified
             return
 
         # Look for existing user with matching email address (case-insensitive),
@@ -179,6 +230,7 @@ class MySocialAccountAdapter(DefaultSocialAccountAdapter):
 
         # Update member profile with social login information
         self.update_member(existing_user, sociallogin)
+        self.sync_easyverein(request, existing_user, sociallogin)
 
     def save_user(self, request: HttpRequest, sociallogin: SocialLogin, form: Form | None = None) -> User:
         """Save new user from social login."""
@@ -187,6 +239,7 @@ class MySocialAccountAdapter(DefaultSocialAccountAdapter):
 
         # Update member profile with additional data from social login
         self.update_member(user, sociallogin)
+        self.sync_easyverein(request, user, sociallogin)
 
         return user
 

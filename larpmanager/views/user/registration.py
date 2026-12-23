@@ -114,6 +114,7 @@ from larpmanager.utils.registrations.shared_requests import (
 )
 from larpmanager.utils.registrations.signals import get_reduced_available_count
 from larpmanager.utils.registrations.status import _set_membership_context
+from larpmanager.utils.services.easyverein_discount import EASYVEREIN_DISCOUNT_TYPES, upcoming_easyverein_discounts
 
 logger = logging.getLogger(__name__)
 
@@ -880,10 +881,10 @@ def discount(request: HttpRequest, event_slug: str) -> JsonResponse:
     # Extract and validate discount code from request
     cod = request.POST.get("cod")
     try:
-        # Age discounts are applied automatically, never by code
+        # Automatic discounts are applied automatically, never by code.
         disc = (
             Discount.objects.filter(runs__in=[context["run"]], cod=cod)
-            .exclude(typ__in=AUTOMATIC_DISCOUNT_TYPES)
+            .exclude(typ__in=(*EASYVEREIN_DISCOUNT_TYPES, *AUTOMATIC_DISCOUNT_TYPES))
             .distinct()
             .get()
         )
@@ -977,6 +978,12 @@ def discount_list(request: HttpRequest, event_slug: str) -> JsonResponse:
     age_discount = matching_age_discount(member, run)
     if age_discount and not any(item.disc.typ == DiscountType.AGE for item in confirmed):
         lst.append(entry(age_discount))
+
+    # EasyVerein discounts apply to new registrations for eligible members.
+    if not Registration.objects.filter(
+        run=run, member=member, cancellation_date__isnull=True, deleted__isnull=True
+    ).exists():
+        lst.extend(entry(disc) for disc in upcoming_easyverein_discounts(member.id, run.id, context["association_id"]))
 
     # Discounts reserved by the member, pending registration save
     reservations = get_member_reservations(run.id, list(run.discounts.values_list("id", flat=True)), member.id)

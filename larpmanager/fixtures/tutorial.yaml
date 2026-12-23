@@ -595,7 +595,7 @@
       <li><strong>Minimum length:</strong> the minimum length of the text, the minimum amount of choices, or the minimum quantity; it is checked only when the question is answered.</li>
       <li><strong>Unit price:</strong> only for <em>Quantity</em> questions, see below.</li>
       </ul>
-      <p><em>Locked once answered</em> is meant for choices that cannot change once made, for example after paying. It does not make an optional question mandatory. As long as the question has no saved answer, the participant can still answer it, also when the question is added after the registration was saved; the question and the registration summary say that the choice is final once saved. A ticket question remains required and cannot be hidden. Organizers can always change the answers.</p>
+      <p><em>Locked once answered</em> is meant for choices that cannot change once made, for example after paying. It does not make an optional question mandatory. As long as the question has no saved answer, the participant can still answer it, also when the question is added after the registration was saved; the question and the registration summary say that the choice is final once saved. The initial order of a <em>Ranking</em> question is saved only after the participant changes or confirms it. A ticket question remains required and cannot be hidden. Organizers can always change the answers.</p>
       <hr>
       <h2>Quantity questions</h2>
       <p>A <em>Quantity</em> question asks for a number, for example the number of meals or of days of attendance.</p>
@@ -779,7 +779,7 @@
       </ul>
       <p>After registering, each participant receives by email a personal code to share. A friend enters it in the <strong>Code 'Bring a friend'</strong> field of the registration form, and both get their discount.</p>
       <hr>
-      <p><em>Related tutorials: <a href="/tutorials/payments/" target="_blank" rel="noopener"><em><strong>Payments</strong></em></a>, <a href="/tutorials/accounting/" target="_blank" rel="noopener"><em><strong>Accounting</strong></em></a>, <a href="/tutorials/manage-ticket/" target="_blank" rel="noopener"><em><strong>Registration Ticket</strong></em></a></em></p>
+      <p><em>Related tutorials: <a href="/tutorials/payments/" target="_blank" rel="noopener"><em><strong>Payments</strong></em></a>, <a href="/tutorials/accounting/" target="_blank" rel="noopener"><em><strong>Accounting</strong></em></a>, <a href="/tutorials/manage-ticket/" target="_blank" rel="noopener"><em><strong>Registration Ticket</strong></em></a>, <a href="/tutorials/easyverein/" target="_blank" rel="noopener"><em><strong>EasyVerein</strong></em></a></em></p>
 - model: larpmanager.larpmanagertutorial
   fields:
     slug: payments
@@ -1092,7 +1092,7 @@
       <li><strong>Name</strong>: Text shown for this option.</li>
       <li><strong>Description</strong>: Optional help text displayed under the question.</li>
       </ul>
-      <p><em>Locked once answered</em> lets the participant fill the field as long as it has no saved value, also when the field is added after the character was created, then shows it read only. The field says that the choice is final once saved. It does not make the field mandatory, and organizers can always change it.</p>
+      <p><em>Locked once answered</em> lets the participant fill the field as long as it has no saved value, also when the field is added after the character was created, then shows it read only. The field says that the choice is final once saved. It does not make the field mandatory, and organizers can always change it. A <em>Factions</em> field is also locked by a selectable faction that the staff or the automatic faction assignment gave to the character. The options required by a read only answer cannot be deselected by the participant.</p>
       <hr>
       <p><em>If you want to reorder either questions or options, click and drag on the leftmost icon.</em></p>
       <hr>
@@ -2391,7 +2391,52 @@
       <p>The log of the whole organization is in <a href="/redirect/manage/logs/" target="_blank" rel="noopener"><strong>Organization &gt; Activity Log</strong></a>, and the log of each event in <a href="/redirect/event/manage/logs/" target="_blank" rel="noopener"><strong>Event &gt; Activity Log</strong></a>:</p>
       <p><img src="/static/tutorials/420_organization-tools_06.webp" alt="Activity log" width="992" height="452"></p>
       <hr>
-      <p><em>Related tutorials: <a href="/tutorials/event-tools/" target="_blank" rel="noopener"><em><strong>Event Tools</strong></em></a>, <a href="/tutorials/users/" target="_blank" rel="noopener"><em><strong>Users</strong></em></a></em></p>
+      <p><em>Related tutorials: <a href="/tutorials/event-tools/" target="_blank" rel="noopener"><em><strong>Event Tools</strong></em></a>, <a href="/tutorials/users/" target="_blank" rel="noopener"><em><strong>Users</strong></em></a>, <a href="/tutorials/easyverein/" target="_blank" rel="noopener"><em><strong>EasyVerein</strong></em></a></em></p>
+- model: larpmanager.larpmanagertutorial
+  fields:
+    slug: easyverein
+    order: 425
+    name: EasyVerein
+    descr: |-
+      <p>Connect an EasyVerein account to synchronize member profiles, apply member discounts, invoice registrations and publish sessions to a calendar.</p>
+      <h2>Connecting the service</h2>
+      <p>To connect the service, activate the <a href="/redirect/manage/features/easyverein/on/" target="_blank" rel="noopener"><strong>EasyVerein</strong></a> feature. Then open <a href="/redirect/manage/config/easyverein/" target="_blank" rel="noopener"><strong>Organization &gt; Configuration &gt; EasyVerein</strong></a> and configure the connection:</p>
+      <ul>
+      <li><strong>API version</strong>: The version of the EasyVerein API, v2.0 by default. Change it only when EasyVerein asks to move to a new version.</li>
+      <li><strong>API token</strong>: A token generated in EasyVerein's API settings. The token decides which EasyVerein organization is used, so each organization sets its own. LarpManager stores it encrypted; leave the field empty to keep the current token.</li>
+      <li><strong>Login client id</strong> and <strong>Login client secret</strong>: The OAuth2 application created in EasyVerein for the login with EasyVerein. Its redirect URL is the main domain of the installation followed by /accounts/oidc/easyverein/login/callback/. Leave them empty to offer no login with EasyVerein.</li>
+      <li><strong>Association member groups</strong>: Comma-separated EasyVerein group names for association members. Leave empty to count every linked, active, non-resigned member as an association member.</li>
+      <li><strong>Department groups</strong>: Comma-separated EasyVerein group names for department members.</li>
+      </ul>
+      <hr>
+      <h2>Synchronize member profiles</h2>
+      <p>If the login client is set, participants can choose EasyVerein on the login screen. Only members of the EasyVerein organization reached by the API token can log in. When their account is linked, LarpManager synchronizes their name, surname, nickname, birth date, address, phone number and nationality at sign-in and during the daily sync. These fields are read-only in the LarpManager profile. A member no longer found in EasyVerein is marked as resigned.</p>
+      <p>Membership discounts use the active group assignments read from EasyVerein: their start date must have arrived, and their end date or resignation date must not have passed. A participant without a linked EasyVerein member account is not eligible.</p>
+      <hr>
+      <h2>Apply member discounts</h2>
+      <p>In <a href="/redirect/event/manage/discounts/" target="_blank" rel="noopener"><strong>Event &gt; Discounts</strong></a>, create an entry for each relevant session and choose <em>Association member</em> or <em>Department member</em> as its <strong>Type</strong>. Set its <strong>Value</strong> and <strong>Sessions</strong>.</p>
+      <p>LarpManager applies these discounts automatically from the participant's active EasyVerein groups; participants do not enter a discount code. The association-member discount uses the groups in <strong>Association member groups</strong> (or every active linked member if the list is empty). The department-member discount uses <strong>Department groups</strong>. A participant who qualifies for both can receive both discounts. Gift registrations get neither discount. Their registration summary shows the discounts before they register.</p>
+      <hr>
+      <h2>Invoice registrations</h2>
+      <p>In <a href="/redirect/manage/config/easyverein/" target="_blank" rel="noopener"><strong>Organization &gt; Configuration &gt; EasyVerein</strong></a>, enable <strong>Invoices</strong> to create an EasyVerein invoice for each registration. Do not activate payment methods in LarpManager: payments reconciled in EasyVerein, including refunds, are synchronized to the registration.</p>
+      <p>Only registrations created after the invoices were enabled, of sessions that have not ended, get a first invoice: older registrations are left as they are.</p>
+      <p>Set the invoice details in the same configuration:</p>
+      <ul>
+      <li><strong>Invoice number prefix</strong>: A prefix unique to this organization.</li>
+      <li><strong>Billing account</strong>: The EasyVerein billing account number used for invoice items.</li>
+      <li><strong>Sphere</strong>: The SKR42 tax sphere for invoice items.</li>
+      <li><strong>Bank account</strong>: The EasyVerein bank account shown on invoices; enter its IBAN, name or ID.</li>
+      <li><strong>Payment instructions</strong>: Instructions shown to participants. You can use {number}, {amount}, {iban}, {bic}, {account_holder} and {epc_qr}; LarpManager replaces them with the invoice details and payment QR code.</li>
+      </ul>
+      <p>In <a href="/redirect/event/manage/config/easyverein/" target="_blank" rel="noopener"><strong>Event &gt; Configuration &gt; EasyVerein</strong></a>, set <strong>Booking project</strong> to the short name of an EasyVerein project. Registration bookings are assigned to it unless they already have a project.</p>
+      <p>Invoice items use the organization's VAT rates when VAT is active. Association and department members get direct-debit payment information on their invoices; guests get bank-transfer information.</p>
+      <p>Participants see their invoice documents, downloadable PDFs, amount due and payment instructions on the registration payment page, which checks EasyVerein for new payments at most every two minutes. If a registration changes before any payment, EasyVerein cancels the invoice and issues a new one. After a payment, it issues a correction document for the difference. Registration emails wait for invoice documents to be available; cancellation invoices are not attached automatically.</p>
+      <hr>
+      <h2>Publish sessions to a calendar</h2>
+      <p>In <a href="/redirect/manage/config/easyverein/" target="_blank" rel="noopener"><strong>Organization &gt; Configuration &gt; EasyVerein</strong></a>, set <strong>Calendar</strong> to the name, short name or ID of the department calendar. LarpManager publishes sessions that are visible and have a start date, updates their entries, marks cancelled sessions as cancelled and removes sessions that are hidden or deleted.</p>
+      <p>Enable <strong>Public calendar events</strong> if people outside the organization should see these entries.</p>
+      <hr>
+      <p><em>Related tutorials: <a href="/tutorials/membership/" target="_blank" rel="noopener"><em><strong>Membership</strong></em></a>, <a href="/tutorials/registration-accounting/" target="_blank" rel="noopener"><em><strong>Registration Accounting</strong></em></a>, <a href="/tutorials/payments/" target="_blank" rel="noopener"><em><strong>Payments</strong></em></a>, <a href="/tutorials/organization-tools/" target="_blank" rel="noopener"><em><strong>Organization Tools</strong></em></a></em></p>
 - model: larpmanager.larpmanagertutorial
   fields:
     slug: italian-associations

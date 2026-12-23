@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import hashlib
 import logging
+import mimetypes
 import re
 import traceback
 from dataclasses import dataclass
@@ -487,6 +488,7 @@ def my_send_mail_bkg(email_recipient_pk: int | list[int]) -> None:
             ),
             attachment_path=email_content.attachment_path,
             attachment_name=email_content.attachment_name,
+            extra_attachments=email_content.extra_attachments,
         )
 
         # Only mark as sent if successful
@@ -545,7 +547,7 @@ class MailHeaders:
     one_click: bool = False
 
 
-def my_send_simple_mail(
+def my_send_simple_mail(  # noqa: PLR0913
     subj: str,
     body: str,
     m_email: str,
@@ -555,6 +557,7 @@ def my_send_simple_mail(
     headers: MailHeaders | None = None,
     attachment_path: str | None = None,
     attachment_name: str | None = None,
+    extra_attachments: list | None = None,
 ) -> None:
     """Send email with association/event-specific configuration.
 
@@ -573,6 +576,7 @@ def my_send_simple_mail(
         headers: Optional Reply-To and unsubscribe headers
         attachment_path: Optional absolute filesystem path to a file to attach as PDF
         attachment_name: Optional filename to use in the email attachment (overrides the on-disk name)
+        extra_attachments: Further files to attach, as [absolute path, file name] pairs
 
     Raises:
         Exception: Re-raises email sending exceptions after logging error details
@@ -596,6 +600,13 @@ def my_send_simple_mail(
                     email_message.attach_file(attachment_path, "application/pdf")
             else:
                 logger.warning("Receipt attachment not found, sending without it: %s", attachment_path)
+
+        for extra_path, extra_name in extra_attachments or []:
+            if Path(extra_path).exists():
+                content_type = mimetypes.guess_type(extra_name)[0] or "application/octet-stream"
+                email_message.attach(extra_name, Path(extra_path).read_bytes(), content_type)
+            else:
+                logger.warning("Attachment not found, sending without it: %s", extra_path)
 
         # Get backend and send
         backend = EmailConnectionFactory.get_backend(association_id, run_id)
@@ -851,7 +862,7 @@ def _recipient_address(recipient: str | Member) -> str:
     return parent_email or recipient
 
 
-def my_send_mail(
+def my_send_mail(  # noqa: PLR0913
     subject: str,
     body: str,
     recipient: str | Member,
@@ -860,6 +871,8 @@ def my_send_mail(
     schedule: int = 0,
     attachment_path: str | None = None,
     attachment_name: str | None = None,
+    *,
+    extra_attachments: list | None = None,
 ) -> None:
     """Queue email for sending with context-aware formatting.
 
@@ -876,6 +889,7 @@ def my_send_mail(
         schedule: Delay in seconds before sending email
         attachment_path: Optional absolute filesystem path to a file to attach
         attachment_name: Optional filename to use in the email attachment (overrides the on-disk name)
+        extra_attachments: Further files to attach, as [absolute path, file name] pairs
 
     Returns:
         None
@@ -914,6 +928,7 @@ def my_send_mail(
         reply_to=reply_to,
         attachment_path=attachment_path,
         attachment_name=attachment_name,
+        extra_attachments=[[str(path), str(name)] for path, name in extra_attachments or []],
     )
 
     # Create email recipient record

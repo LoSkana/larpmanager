@@ -369,9 +369,6 @@ msgstr "Evenement"
 msgid "Field"
 msgstr "Veld"
 
-msgid "Flags"
-msgstr "Vlaggen"
-
 msgctxt "event"
 msgid "Genre"
 msgstr "Genre"
@@ -820,6 +817,9 @@ msgstr "Eenvoudig"
 msgid "Source"
 msgstr "Bron"
 
+msgid "Sphere"
+msgstr "Bol"
+
 msgid "Status"
 msgstr "Status"
 
@@ -1027,6 +1027,9 @@ msgstr "Omgekeerd"
 
 msgid "Invited"
 msgstr "Uitgenodigd"
+
+msgid "Invoice"
+msgstr "Factuur"
 
 msgid "Log out"
 msgstr "Uitloggen"
@@ -1383,6 +1386,9 @@ msgstr "Inactief"
 msgid "Included"
 msgstr "Inbegrepen"
 
+msgid "Invoices"
+msgstr "Facturen"
+
 msgid "Language"
 msgstr "Taal"
 
@@ -1626,6 +1632,9 @@ msgstr "--- Leeg"
 
 msgid "4 - GREEN"
 msgstr "4 - GROEN"
+
+msgid "API token"
+msgstr "API-token"
 
 msgid "Abilities"
 msgstr "Capaciteiten"
@@ -2041,6 +2050,9 @@ msgstr "Leveringen"
 msgid "Easter egg"
 msgstr "Paasei"
 
+msgid "EasyVerein"
+msgstr "EasyVerein"
+
 msgid "Edit dates"
 msgstr "Datums bewerken"
 
@@ -2353,6 +2365,9 @@ msgstr "antwoord hier"
 msgid "2 - WORKING"
 msgstr "2 - IN BEHANDELING"
 
+msgid "API version"
+msgstr "API-versie"
+
 msgid "Access Link"
 msgstr "Toegangslink"
 
@@ -2430,6 +2445,9 @@ msgstr "Verbindingen"
 
 msgid "Cover image"
 msgstr "Afbeelding omslag"
+
+msgid "Credit note"
+msgstr "Creditnota"
 
 msgid "Custom IBAN"
 msgstr "Aangepaste IBAN"
@@ -2680,9 +2698,6 @@ msgstr "inzamelingen"
 msgid "text length"
 msgstr "tekstlengte"
 
-msgid "unsubscribe"
-msgstr "afmelden"
-
 msgid "A4 landscape"
 msgstr "A4 liggend"
 
@@ -2715,6 +2730,9 @@ msgstr "Gemiddelde positie"
 
 msgid "Back to list"
 msgstr "Terug naar lijst"
+
+msgid "Bank account"
+msgstr "Bankrekening"
 
 msgid "Bank address"
 msgstr "Adres bank"
@@ -2764,6 +2782,9 @@ msgstr "Beschrijving:"
 msgid "Deselect all"
 msgstr "Alles deselecteren"
 
+msgid "Download PDF"
+msgstr "PDF downloaden"
+
 msgid "Event hidden"
 msgstr "Evenement verborgen"
 
@@ -2781,9 +2802,6 @@ msgstr "Formulier sectie"
 
 msgid "Full payment"
 msgstr "Volledige betaling"
-
-msgid "Guild invite"
-msgstr "Uitnodiging voor de gilde"
 
 #, python-format
 msgid "Hi %(name)s,"
@@ -3020,6 +3038,9 @@ msgstr "Geavanceerde modus"
 msgid "Age selection"
 msgstr "Leeftijdselectie"
 
+msgid "Amount to pay"
+msgstr "Te betalen bedrag"
+
 msgid "Apply Upgrade"
 msgstr "Upgrade toepassen"
 
@@ -3140,6 +3161,9 @@ msgstr "Ongeldig token"
 msgid "Invalid token"
 msgstr "Ongeldig token"
 
+msgid "Invoice total"
+msgstr "Totaalbedrag van de factuur"
+
 msgid "Language Code"
 msgstr "Taalcode"
 
@@ -3256,6 +3280,9 @@ msgstr "Help-tip weergeven"
 
 msgid "Show inactive"
 msgstr "Niet actief tonen"
+
+msgid "Show invoices"
+msgstr "Facturen weergeven"
 
 msgid "Signup update"
 msgstr "Registratie bijwerken"
@@ -3655,6 +3682,12 @@ msgstr "Pad bijlage"
 msgid "Backup ZIP file"
 msgstr "Back-up ZIP-bestand"
 
+msgid "Billing account"
+msgstr "Factureringsaccount"
+
+msgid "Booking project"
+msgstr "Boekingsproject"
+
 msgid "Bring a friend!"
 msgstr "Breng een vriend mee!"
 
@@ -3678,6 +3711,9 @@ msgstr "Klik om toe te wijzen"
 
 msgid "Collected votes"
 msgstr "Ontvangen stemmen"
+
+msgid "Collective item"
+msgstr "Groepsitem"
 
 msgid "Configure form:"
 msgstr "Formulier configureren:"
@@ -3757,6 +3793,9 @@ msgstr "Uitnodiging geweigerd"
 msgid "Load characters"
 msgstr "Characters laden"
 
+msgid "Login client id"
+msgstr "Inlog-ID van de klant"
+
 msgid "Manage it here!"
 msgstr "Beheer het hier!"
 
@@ -3798,6 +3837,9 @@ msgstr "Meerkeuze"
 
 msgid "No gender entry"
 msgstr "Geen geslachtsvermelding"
+
+msgid "Non-profit area"
+msgstr "Non-profitsector"
 
 msgid "Non-residential"
 msgstr "Niet-residentieel"
@@ -3982,6 +4024,9 @@ msgstr "Uitsplitsing van de bedragen"
 
 msgid "Approval process"
 msgstr "Goedkeuringsproces"
+
+msgid "Asset management"
+msgstr "Vermogensbeheer"
 
 msgid "Back to manifest"
 msgstr "Terug naar manifest"
@@ -4349,6 +4394,9 @@ msgstr "Een nieuwe demo aanmaken"
 msgid "Credit assignment"
 msgstr "Tegoedtoewijzing"
 
+msgid "Credit note total"
+msgstr "Totaal creditnota"
+
 msgid "Current template:"
 msgstr "Huidig sjabloon:"
 
@@ -4357,6 +4405,12 @@ msgstr "Aangepast titellettertype"
 
 msgid "Default view mode"
 msgstr "Standaard weergavemodus"
+
+msgid "Department groups"
+msgstr "Afdelingsgroepen"
+
+msgid "Department member"
+msgstr "Medewerker van de afdeling"
 
 msgid "Disable Auto save"
 msgstr "Automatisch opslaan uitschakelen"
@@ -4508,6 +4562,9 @@ msgstr "Profiel voltooid"
 msgid "Promotional image"
 msgstr "Promotionele afbeelding"
 
+msgid "Purpose operation"
+msgstr "Doel van de operatie"
+
 msgid "Quests and Traits"
 msgstr "Quests en Traits"
 
@@ -4590,9 +4647,6 @@ msgstr "Volledig scherm in-/uitschakelen"
 msgid "Total collection:"
 msgstr "Totaal ingecasseerd:"
 
-msgid "Unknown character"
-msgstr "Onbekend teken"
-
 msgid "Your character is"
 msgstr "Je personage is"
 
@@ -4641,6 +4695,9 @@ msgstr "Antwoorden: %(count)s"
 msgid "Approved character"
 msgstr "Goedgekeurd karakter"
 
+msgid "Association member"
+msgstr "Lid van de vereniging"
+
 msgid "Available versions"
 msgstr "Beschikbare versies"
 
@@ -4655,6 +4712,9 @@ msgstr "Karakterportret"
 
 msgid "Check availability"
 msgstr "Beschikbaarheid controleren"
+
+msgid "Confirm this order"
+msgstr "Deze volgorde bevestigen"
 
 msgid "Create a new guild"
 msgstr "Maak een nieuwe gilde aan"
@@ -4788,9 +4848,6 @@ msgstr "Registratie-e-mail"
 
 msgid "Registrations open"
 msgstr "Registraties geopend"
-
-msgid "Removed from guild"
-msgstr "Uit het gilde gezet"
 
 msgid "Request submitted:"
 msgstr "Ingediend verzoek:"
@@ -4943,6 +5000,9 @@ msgstr "Evenementconfiguratie"
 msgid "Event configuration"
 msgstr "Evenementconfiguratie"
 
+msgid "Further attachments"
+msgstr "Overige bijlagen"
+
 msgid "General information"
 msgstr "Algemene informatie"
 
@@ -4954,6 +5014,9 @@ msgstr "Voorkeurengeschiedenis"
 
 msgid "How it is organized"
 msgstr "Hoe het is georganiseerd"
+
+msgid "Login client secret"
+msgstr "Inloggeheim van de client"
 
 msgid "Mattermost channels"
 msgstr "Mattermost-kanalen"
@@ -5201,6 +5264,9 @@ msgstr "Betalingsbevestiging"
 msgid "Payment installments"
 msgstr "Betalingstermijnen"
 
+msgid "Payment instructions"
+msgstr "Betalingsinstructies"
+
 msgid "Payments in approval"
 msgstr "Betalingen onder goedkeuring"
 
@@ -5406,6 +5472,9 @@ msgstr "Handout en sjablonen"
 msgid "Invalid choice format"
 msgstr "Ongeldig keuzeformaat"
 
+msgid "Invoice number prefix"
+msgstr "Voorvoegsel voor factuurnummers"
+
 msgid "Item area assignments"
 msgstr "Toewijzingen van items aan gebieden"
 
@@ -5414,6 +5483,9 @@ msgstr "Maak nu het verzoek!"
 
 msgid "Manage warehouse tags"
 msgstr "Beheer magazijnlabels"
+
+msgid "Managed in EasyVerein"
+msgstr "Beheerd in EasyVerein"
 
 msgid "No organization found"
 msgstr "Geen organisatie gevonden"
@@ -5649,6 +5721,9 @@ msgstr "E-mail met betalingsherinnering"
 msgid "Personal data updated!"
 msgstr "Persoonlijke gegevens bijgewerkt!"
 
+msgid "Public calendar events"
+msgstr "Evenementen op de openbare agenda"
+
 msgid "Register of volunteers"
 msgstr "Register van vrijwilligers"
 
@@ -5853,6 +5928,9 @@ msgstr "Kies je voorkeuren"
 
 msgid "Show available factions"
 msgstr "Beschikbare facties tonen"
+
+msgid "Sign in with easyVerein"
+msgstr "Log in met easyVerein"
 
 msgid "Sign up to a LARP event"
 msgstr "Schrijf je in voor een LARP-evenement"
@@ -6065,6 +6143,9 @@ msgstr "%(used)s / %(total)s gebruikt"
 msgid "After saving, add another"
 msgstr "Na opslaan nog een toevoegen"
 
+msgid "Association member groups"
+msgstr "Aangesloten groepen bij de vereniging"
+
 msgid "Buy the selected ability?"
 msgstr "De geselecteerde vaardigheid kopen?"
 
@@ -6161,6 +6242,10 @@ msgstr "Lees de schrijfelementen"
 
 msgid "Registration form options"
 msgstr "Opties registratieformulier"
+
+#, python-format
+msgid "Registration to %(event)s"
+msgstr "Aanmelding voor %(event)s"
 
 msgid "Request sent for approval"
 msgstr "Aanvraag ter goedkeuring verzonden"
@@ -6652,6 +6737,9 @@ msgstr "eenzijdige relaties"
 #, python-format
 msgid "Approval %(user)s as %(role)s"
 msgstr "Goedkeuring %(user)s als %(role)s"
+
+msgid "Commercial business operation"
+msgstr "Commerciële bedrijfsvoering"
 
 msgid "Commit all remaining quantity"
 msgstr "Leg de volledige resterende hoeveelheid vast"
@@ -7666,6 +7754,9 @@ msgstr "Het adres moet beginnen met https://"
 msgid "They need to complete it immediately"
 msgstr "Ze moeten het onmiddellijk voltooien"
 
+msgid "Version of the EasyVerein API to use"
+msgstr "Welke versie van de EasyVerein-API moet je gebruiken?"
+
 msgid "View photos and media from the event"
 msgstr "Bekijk foto’s en media van het evenement"
 
@@ -7777,6 +7868,9 @@ msgstr "Eén teken meer of minder dan verwacht"
 
 msgid "Reserved word, please choose another!"
 msgstr "Gereserveerd woord, kies een ander!"
+
+msgid "SKR42 tax sphere of the invoice items"
+msgstr "SKR42: belastinggebied van de factuurregels"
 
 msgid "Searching the guides and tutorials..."
 msgstr "De handleidingen en tutorials doorzoeken..."
@@ -8135,6 +8229,9 @@ msgstr "Klik hier om de annulering te verwerken:"
 msgid "Value must be greater than or equal to 0"
 msgstr "Waarde moet groter dan of gelijk aan 0 zijn"
 
+msgid "We will transfer the amount back to you."
+msgstr "We maken het bedrag weer naar je over."
+
 msgid "Well done, you've completed all modules!"
 msgstr "Goed gedaan, je hebt alle modules voltooid!"
 
@@ -8230,6 +8327,9 @@ msgstr "Ontbrekend antwoord bij de volgende vragen:"
 
 msgid "Name of the ticket into which to convert."
 msgstr "Naam van het ticket waarnaar moet worden omgezet."
+
+msgid "No EasyVerein project has this short name"
+msgstr "Geen EasyVerein-project heeft deze afkorting"
 
 msgid "No item has conflicting area assignments."
 msgstr "Geen enkel item heeft tegenstrijdige gebiedstoewijzingen."
@@ -8876,6 +8976,10 @@ msgid "Registration request for %(event)s by %(user)s"
 msgstr "Aanmeldingsverzoek voor %(event)s door %(user)s"
 
 #, python-format
+msgid "Registration to %(event)s changed or cancelled"
+msgstr "De inschrijving voor %(event)s is gewijzigd of geannuleerd"
+
+#, python-format
 msgid "Registration updated for %(event)s by %(user)s"
 msgstr "De inschrijving voor %(event)s is bijgewerkt door %(user)s"
 
@@ -9225,6 +9329,10 @@ msgstr ""
 "Het maximale aantal keer dat de code gebruikt kan worden (0 voor onbeperkt "
 "gebruik)"
 
+#, python-format
+msgid "The question '%(question)s' requires: %(missing)s"
+msgstr "De vraag '%(question)s' vereist: %(missing)s"
+
 msgid "The registration code is not active at the moment"
 msgstr "De registratiecode is momenteel niet actief"
 
@@ -9312,6 +9420,9 @@ msgstr "Beheer je wachtwoord en tweefactorauthenticatie"
 
 msgid "Minimum age of members (leave empty for no limit)."
 msgstr "Minimumleeftijd van leden (laat leeg voor geen limiet)."
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr "Nu kun je de verbinding met EasyVerein instellen"
 
 #, python-format
 msgid "Pay %(amount)s%(currency)s within %(counter)s days"
@@ -9821,6 +9932,9 @@ msgstr "Bekijk dieetbeperkingen en allergieën van deelnemers."
 msgid "The initial display mode when opening the ensemble page."
 msgstr "De initiële weergavemodus bij het openen van de Ensemble-pagina."
 
+msgid "The invoice is not available yet, please try again later"
+msgstr "De factuur is nog niet beschikbaar. Probeer het later nog eens."
+
 msgid "The link will be valid for the following number of days:"
 msgstr "De link blijft het volgende aantal dagen geldig:"
 
@@ -9954,6 +10068,10 @@ msgstr ""
 
 msgid "You cannot redeem a membership, you are already a member!"
 msgstr "Je kunt geen lidmaatschap inwisselen, je bent al lid!"
+
+msgid "0 EUR booking to settle an automatically cancelled invoice"
+msgstr ""
+"Boeking van 0 EUR om een automatisch geannuleerde factuur te vereffenen"
 
 msgid "Allows you to copy any element directly from another event"
 msgstr ""
@@ -10105,6 +10223,9 @@ msgstr "Maximale waarde van de schaal, vanaf 1 (0 = standaard 5)"
 #, python-format
 msgid "Name: %(name)s, slug: %(slug)s, creator: %(user)s %(email)s"
 msgstr "Naam: %(name)s, slug: %(slug)s, maker: %(user)s %(email)s"
+
+msgid "Prefix of the invoice numbers, unique for each organization"
+msgstr "Voorvoegsel van de factuurnummers, uniek voor elke organisatie"
 
 msgid "Probability of showing the special page (out of thousands)."
 msgstr "Kans om de speciale pagina te tonen (op duizend)."
@@ -10345,6 +10466,12 @@ msgstr "Er zijn de afgelopen 3 maanden geen openstaande vragen beantwoord."
 
 msgid "Payment status on the event's tickets and additional services"
 msgstr "Betalingsstatus van de tickets en extra diensten voor het evenement"
+
+msgid "This EasyVerein account does not belong to this organization."
+msgstr "Dit EasyVerein-account hoort niet bij deze organisatie."
+
+msgid "To receive the invoice, please fill in your personal profile."
+msgstr "Vul je persoonlijke profiel in om de factuur te ontvangen."
 
 msgid "Toggle between administrative backend and public-facing pages"
 msgstr "Schakel tussen de administratieve backend en openbare pagina's"
@@ -10600,6 +10727,11 @@ msgstr "Je moet minstens één Quest maken voordat je Traits kunt maken"
 #, python-format
 msgid "Are you sure you want to unsubscribe <strong>%(email)s</strong>?"
 msgstr "Weet je zeker dat je <strong>%(email)s</strong> wilt uitschrijven?"
+
+#, python-format
+msgid "Change of the registration to %(event)s, correcting %(invoices)s"
+msgstr ""
+"Wijziging van de inschrijving voor %(event)s, ter correctie van %(invoices)s"
 
 msgid "Close the collection? No further contributions will be possible."
 msgstr "De collection sluiten? Daarna kan niemand meer bijdragen."
@@ -11193,6 +11325,11 @@ msgstr ""
 "Voer alle informatie in die nuttig is voor de organisatoren om de betaling "
 "te verifiëren"
 
+msgid "IBAN, name or id of the EasyVerein bank account shown on the invoices"
+msgstr ""
+"IBAN, naam of nummer van de EasyVerein-bankrekening die op de facturen staat"
+" vermeld"
+
 msgid "If you need to attach a file, indicate it here, otherwise leave blank"
 msgstr ""
 "Als je een bestand moet bijvoegen, geef dat dan hier aan, laat het anders "
@@ -11448,6 +11585,12 @@ msgid ""
 "Only lowercase characters and numbers are allowed, no spaces or symbols"
 msgstr ""
 "Alleen kleine letters en cijfers zijn toegestaan, geen spaties of symbolen"
+
+msgid ""
+"Payments are reconciled by the association and shown here within a day."
+msgstr ""
+"De betalingen worden door de vereniging verwerkt en verschijnen hier binnen "
+"een dag."
 
 msgid ""
 "Refunds are unavailable because neither tokens nor credits are enabled."
@@ -11734,6 +11877,10 @@ msgstr ""
 "gebruiker te bekijken."
 
 msgid ""
+"Integration with EasyVerein for members, discounts, invoices and calendar"
+msgstr "Integratie met EasyVerein voor leden, kortingen, facturen en agenda"
+
+msgid ""
 "Manage custom navigation buttons displayed to participants for this event"
 msgstr ""
 "Beheer de aangepaste navigatieknoppen die aan deelnemers voor dit evenement "
@@ -11891,6 +12038,12 @@ msgstr ""
 "Nog niet op LARP Radar, controleer de beschrijving en coördinaten: "
 "<b>%(list)s</b>."
 
+msgid ""
+"Number of the EasyVerein billing account of the invoice items (e.g. 43010)"
+msgstr ""
+"Het nummer van de EasyVerein-factureringsrekening van de factuurregels "
+"(bijv. 43010)"
+
 #, python-format
 msgid ""
 "Staff member %(user)s submitted a new reimbursement request for %(event)s."
@@ -11973,6 +12126,12 @@ msgid ""
 msgstr ""
 "Indien ingeschakeld, worden regels geactiveerd voor berekende "
 "personagevelden op basis van vaardigheden."
+
+msgid ""
+"Issuing the invoice takes longer than usual: please reload this page later."
+msgstr ""
+"Het opstellen van de factuur duurt langer dan normaal: ververs deze pagina "
+"even later."
 
 msgid ""
 "No abilities defined yet. Use the button above to create the first ability."
@@ -12068,6 +12227,12 @@ msgid ""
 "You will continue to receive communications related to those registrations."
 msgstr ""
 "Je zult communicatie blijven ontvangen met betrekking tot deze registraties."
+
+msgid ""
+"Your invoice is being issued, this page updates by itself in a few seconds."
+msgstr ""
+"Je factuur wordt nu aangemaakt; deze pagina wordt over een paar seconden "
+"automatisch vernieuwd."
 
 #, python-format
 msgid ""
@@ -12292,6 +12457,13 @@ msgstr ""
 "gegevens."
 
 msgid ""
+"If checked, the calendar events are visible to people outside the "
+"association"
+msgstr ""
+"Als dit vakje is aangevinkt, zijn de agenda-afspraken zichtbaar voor mensen "
+"buiten de vereniging"
+
+msgid ""
 "If enabled, auto-relationships from character references will not be "
 "created."
 msgstr ""
@@ -12345,6 +12517,13 @@ msgid ""
 msgstr ""
 "Maximum aantal mensen dat op de wachtlijst mag staan (ingesteld op 0 voor "
 "onbeperkt)"
+
+msgid ""
+"Names of the EasyVerein member groups of this department, separated by "
+"commas"
+msgstr ""
+"De namen van de EasyVerein-ledengroepen van deze afdeling, gescheiden door "
+"komma’s"
 
 msgid ""
 "No texts have been created yet. Use the button above to add a new event "
@@ -15737,6 +15916,13 @@ msgstr ""
 "voor evenementen zijn voorlopig bevestigd."
 
 msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one"
+msgstr ""
+"Token dat is gegenereerd in de instellingen van de EasyVerein API. Het wordt"
+" versleuteld opgeslagen; laat dit veld leeg om het huidige token te behouden"
+
+msgid ""
 "Upload a custom font file for page titles to match your organization's "
 "branding (TTF, OTF, or WOFF formats)"
 msgstr ""
@@ -16948,6 +17134,14 @@ msgstr ""
 "dat nodig is voor hun dienstverlening:"
 
 msgid ""
+"Client secret of the OAuth2 application created in EasyVerein for the login."
+" It is stored encrypted, leave empty to keep the current one"
+msgstr ""
+"Het clientgeheim van de OAuth2-app die in EasyVerein is aangemaakt voor het "
+"inloggen. Dit wordt versleuteld opgeslagen; laat het veld leeg om het "
+"huidige geheim te behouden"
+
+msgid ""
 "Recovery of deleted data will <b>not</b> be available. <i>If you're not sure"
 " of what you're doing, please contact the system admins</i>."
 msgstr ""
@@ -17385,6 +17579,15 @@ msgstr ""
 "melding per e-mail"
 
 msgid ""
+"Association member and department member discounts are applied automatically"
+" to the members of the EasyVerein groups set in the organization "
+"configuration"
+msgstr ""
+"Kortingen voor verenigingsleden en afdelingsleden worden automatisch "
+"toegepast op de leden van de EasyVerein-groepen die in de "
+"organisatieconfiguratie zijn ingesteld"
+
+msgid ""
 "If selected, visible upcoming events with description and coordinates are "
 "published on LARP Radar, sharing the event data and the organization main "
 "email."
@@ -17470,6 +17673,15 @@ msgstr ""
 "plaats te maken voor andere deelnemers."
 
 msgid ""
+"Names of the EasyVerein member groups of association members, separated by "
+"commas. If empty, every linked member who has not resigned is an association"
+" member"
+msgstr ""
+"De namen van de EasyVerein-ledengroepen van de verenigingsleden, gescheiden "
+"door komma’s. Als dit veld leeg is, geldt elk gekoppeld lid dat niet is "
+"afgetreden als verenigingslid"
+
+msgid ""
 "Indicate the minimum number of options a form field must have to hide the "
 "unselected ones behind the 'Show other options' link; if empty, the default "
 "of 5 is used."
@@ -17522,6 +17734,15 @@ msgstr ""
 "Maakt beveiligde streaming van video/audio-inhoud mogelijk via eenmalige "
 "toegangstokens. Elk token kan maar één keer worden gebruikt en houdt bij "
 "wie, wanneer en waar toegang heeft gehad tot de inhoud"
+
+msgid ""
+"Name, short name or identifier of the EasyVerein calendar of the department."
+" If set, the visible sessions are published there, and updated or removed "
+"when they change"
+msgstr ""
+"Naam, korte naam of identificatiecode van de EasyVerein-kalender van de "
+"afdeling. Als dit is ingesteld, worden de zichtbare sessies daar "
+"gepubliceerd en bijgewerkt of verwijderd zodra ze veranderen"
 
 msgid ""
 "Optional - For text questions, minimum number of characters; For multiple "
@@ -17613,6 +17834,15 @@ msgstr ""
 "De termijnen gelden alleen voor de ticketprijs: de donatie en de prijs van "
 "de gekozen opties worden bij de eerste termijn opgeteld, of bij de volgende "
 "termijn als je ze later toevoegt."
+
+msgid ""
+"If checked, each registration gets an invoice in EasyVerein, and the "
+"payments reconciled there are booked on the registration. Do not activate "
+"payment methods in LarpManager"
+msgstr ""
+"Als dit aangevinkt is, krijgt elke inschrijving een factuur in EasyVerein en"
+" worden de betalingen die daar zijn verwerkt, bij de inschrijving geboekt. "
+"Activeer geen betaalmethoden in LarpManager"
 
 msgid ""
 "Personal access token of a Mattermost account allowed to add users to teams "
@@ -17724,6 +17954,15 @@ msgstr ""
 "registratieformulier hebt gekozen, worden bij de eerste termijn opgeteld."
 
 msgid ""
+"Short name of the EasyVerein project: the payments of the registrations, "
+"also the bookings without amount of cancellations, are assigned to it in "
+"EasyVerein, unless they already have one"
+msgstr ""
+"Afkorting van het EasyVerein-project: de betalingen van de inschrijvingen, "
+"ook de boekingen zonder bedrag van annuleringen, worden er in EasyVerein aan"
+" toegewezen, tenzij ze er al een hebben"
+
+msgid ""
 "The following items will have their quantities reduced based on the "
 "assignments for this event. Items marked in red will be deleted because "
 "their final quantity will be zero or negative."
@@ -17815,6 +18054,15 @@ msgstr ""
 "Het personage links heeft het personage rechts in de relaties, maar het "
 "omgekeerde is niet waar. Controleer of de relatie met de linker moet worden "
 "verwijderd, of moet worden toegevoegd aan de rechter."
+
+msgid ""
+"Client id of the OAuth2 application created in EasyVerein for the login with"
+" EasyVerein. Its redirect URL is the main domain of the installation "
+"followed by /accounts/oidc/easyverein/login/callback/"
+msgstr ""
+"Het client-ID van de OAuth2-app die in EasyVerein is aangemaakt voor het "
+"inloggen via EasyVerein. De omleidings-URL is het hoofddomein van de "
+"installatie, gevolgd door /accounts/oidc/easyverein/login/callback/"
 
 msgid ""
 "Cookies are text files placed on your computer. We use cookies for the sole "
@@ -17951,6 +18199,18 @@ msgstr ""
 "worden beoordeeld tijdens de volgende bestuursvergadering. Wanneer deze is "
 "goedgekeurd, kun je betalen voor de evenementen waarvoor je je hebt "
 "ingeschreven!"
+
+#, python-brace-format
+msgid ""
+"Instructions shown to participants to pay their invoice: {number} is "
+"replaced by the invoice number, {amount} by the amount to pay, {iban}, {bic}"
+" and {account_holder} by the bank account and {epc_qr} by the QR code "
+"(GiroCode) for banking apps"
+msgstr ""
+"Instructies voor deelnemers om hun factuur te betalen: {number} wordt "
+"vervangen door het factuurnummer, {amount} door het te betalen bedrag, "
+"{iban}, {bic} en {account_holder} door de bankgegevens en {epc_qr} door de "
+"QR-code (GiroCode) voor bankapps"
 
 msgid ""
 "In rich text editors, you can reference other characters directly using "

@@ -159,7 +159,8 @@ class RankingWidget(forms.Widget):
     ``value`` is the comma-separated ordered UUID string (matches what's stored in
     ``RegistrationAnswer.text``); ``items`` is the ordered list of ``(uuid, name)``
     tuples to render as draggable rows. When ``max_rank`` is set, only the first
-    ``max_rank`` rows are ranked, the others are shown as unranked. Self-contained:
+    ``max_rank`` rows are ranked, the others are shown as unranked. When ``needs_confirm``
+    is set, the order is submitted only once changed or confirmed. Self-contained:
     dropped into a form field's widget, it renders its full UI wherever ``{{ field }}``
     is called.
     """
@@ -170,16 +171,23 @@ class RankingWidget(forms.Widget):
         js: ClassVar[list] = ["larpmanager/assets/js/ranking.js"]
 
     def __init__(
-        self, *args: Any, items: list[tuple[str, str]] | None = None, max_rank: int = 0, **kwargs: Any
+        self,
+        *args: Any,
+        items: list[tuple[str, str]] | None = None,
+        max_rank: int = 0,
+        needs_confirm: bool = False,
+        **kwargs: Any,
     ) -> None:
-        """Store the ordered (uuid, name) item list to render, and how many of them are ranked."""
+        """Store the ordered (uuid, name) items to render, how many are ranked, and if the order needs a confirm."""
         super().__init__(*args, **kwargs)
         self.items = items or []
         self.max_rank = max_rank
+        self.needs_confirm = needs_confirm
 
     def get_context(self, name: str, value: Any, attrs: dict | None) -> dict:
         """Build template context for the drag-reorder widget."""
         ctx = super().get_context(name, value, attrs)
         ctx["widget"]["items"] = self.items
         ctx["widget"]["max_rank"] = self.max_rank
+        ctx["widget"]["needs_confirm"] = self.needs_confirm
         return ctx

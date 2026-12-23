@@ -48,6 +48,13 @@
                 </div>
             </div>
         </div>
+        {% if easyverein_documents_url %}
+            <p>
+                <a href="{{ easyverein_documents_url }}"
+                   class="button"
+                   id="easyverein_documents">{% trans "Show invoices" %}</a>
+            </p>
+        {% endif %}
         {% if membership_fee == "bundled" %}
             <p class="payment-membership-info">
                 <i class="fa-solid fa-circle-info"></i>

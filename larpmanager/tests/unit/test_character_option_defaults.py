@@ -26,6 +26,7 @@ from django.core.cache import cache
 from larpmanager.cache.registration_counts import character_option_count_key
 from larpmanager.forms.base import get_question_key
 from larpmanager.forms.character import CharacterForm, OrgaCharacterForm
+from larpmanager.models.event import EventConfig
 from larpmanager.models.form import (
     BaseQuestionType,
     QuestionApplicable,
@@ -250,6 +251,16 @@ class TestCharacterOptionDefaults(BaseTestCase):
         assert form.gated_questions
         assert not WritingChoice.objects.filter(element_id=character.id, question=self.role).exists()
 
+    def test_gated_read_only_question_gets_no_default(self) -> None:
+        # an empty read only question is still dropped by its unmet prerequisites
+        self.role.status = QuestionStatus.DISABLED
+        self.role.save()
+        self.role.requirements.set([self.wasteland])
+
+        character = self._save(self._data(self.bunker))
+
+        assert not WritingChoice.objects.filter(element_id=character.id, question=self.role).exists()
+
     def test_organizer_form_assigns_no_default(self) -> None:
         # organizers can answer every question, so nothing is assigned for them
         form = OrgaCharacterForm(self._data(self.bunker), instance=self._character(), context=self._context())
@@ -258,3 +269,61 @@ class TestCharacterOptionDefaults(BaseTestCase):
         character = form.save()
 
         assert not WritingChoice.objects.filter(element_id=character.id, question=self.role).exists()
+
+    def test_no_default_on_locked_question_editable_later(self) -> None:
+        # a default would lock the question before the player can answer it
+        EventConfig.objects.update_or_create(
+            event=self.event, name="user_character_approval", defaults={"value": "True"}
+        )
+        self.role.status = QuestionStatus.LOCKED
+        self.role.editable = CharacterStatus.APPROVED
+        self.role.save()
+        cache.clear()
+
+        character = self._save(self._data())
+        assert not WritingChoice.objects.filter(element_id=character.id, question=self.role).exists()
+
+        character.status = CharacterStatus.APPROVED
+        character.save()
+        form = CharacterForm(instance=character, context=self._context())
+        assert not form.fields[get_question_key(self.role)].disabled
+
+    def test_default_on_locked_question_never_editable(self) -> None:
+        EventConfig.objects.update_or_create(
+            event=self.event, name="user_character_approval", defaults={"value": "True"}
+        )
+        self.role.status = QuestionStatus.LOCKED
+        self.role.editable = ""
+        self.role.save()
+        cache.clear()
+
+        character = self._save(self._data())
+        assert WritingChoice.objects.filter(element_id=character.id, option=self.scout).exists()
+
+    def test_no_default_on_locked_question_of_another_status(self) -> None:
+        """No default locks a question open in another status, as organizers can move the character there."""
+        EventConfig.objects.update_or_create(
+            event=self.event, name="user_character_approval", defaults={"value": "True"}
+        )
+        self.role.status = QuestionStatus.LOCKED
+        for editable, status in (
+            (CharacterStatus.CREATION, CharacterStatus.PROPOSED),
+            (CharacterStatus.CREATION, CharacterStatus.APPROVED),
+            (CharacterStatus.PROPOSED, CharacterStatus.REVIEW),
+            (CharacterStatus.REVIEW, CharacterStatus.APPROVED),
+        ):
+            with self.subTest(editable=editable, status=status):
+                self.role.editable = editable
+                self.role.save()
+                cache.clear()
+                character = self._character()
+                character.status = status
+                character.save()
+
+                self._save(self._data(), character=character)
+                assert not WritingChoice.objects.filter(element_id=character.id, question=self.role).exists()
+
+                character.status = editable
+                character.save()
+                form = CharacterForm(instance=character, context=self._context())
+                assert not form.fields[get_question_key(self.role)].disabled

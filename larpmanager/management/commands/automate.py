@@ -83,6 +83,10 @@ from larpmanager.utils.io.pdf import print_run_bkg
 from larpmanager.utils.larpmanager.csp import send_csp_digest
 from larpmanager.utils.larpmanager.tasks import my_send_mail, notify_admins
 from larpmanager.utils.publication.base import publish_event_all
+from larpmanager.utils.services.easyverein_calendar import sync_missing_calendar_events
+from larpmanager.utils.services.easyverein_invoice import sync_easyverein_payments, sync_missing_invoices
+from larpmanager.utils.services.easyverein_mail import send_all_waiting_mails
+from larpmanager.utils.services.easyverein_member import sync_easyverein_members
 from larpmanager.utils.services.event import reload_registration
 from larpmanager.utils.services.mattermost import sync_missing_mattermost
 from larpmanager.utils.services.miscellanea import _newsletter_set_non_active
@@ -123,6 +127,23 @@ class Command(BaseCommand):
             self.go()
         except Exception as e:  # noqa: BLE001 - Top-level handler must catch all errors to notify admins
             notify_admins("Automate", "", e)
+
+    @staticmethod
+    def run_easyverein_steps() -> None:
+        """Run the daily EasyVerein synchronizations, isolated so that a failing one does not stop the others."""
+        steps = (
+            sync_easyverein_members,
+            sync_easyverein_payments,
+            sync_missing_invoices,
+            send_all_waiting_mails,
+            sync_missing_calendar_events,
+        )
+        for step in steps:
+            try:
+                step()
+            except Exception as err:
+                logger.exception("EasyVerein step %s failed", step.__name__)
+                notify_admins("Automate EasyVerein", step.__name__, err)
 
     def go(self) -> None:
         """Execute all automated processes.
@@ -171,6 +192,10 @@ class Command(BaseCommand):
         self.check_payment_not_approved()
         self.check_old_payments()
         self.check_gateway_payments()
+
+        # EasyVerein: refresh the linked members, book the reconciled payments, issue the invoices and send the
+        # mails that failed before, publish the missing sessions; each step runs even if another one fails
+        self.run_easyverein_steps()
 
         # Send daily organizer summaries for events with digest mode enabled
         self.send_organizer_summaries()

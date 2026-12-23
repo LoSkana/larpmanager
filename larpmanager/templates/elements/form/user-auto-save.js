@@ -73,8 +73,9 @@ function lmAutoSaveSubmit() {
 function lmAutoSaveRestoreDraft(draftData) {
     var $form = lmAutoSaveForm();
 
-    // clear checkbox/radio state first: the draft only carries pairs for checked ones
-    $form.find('input:checkbox, input:radio').prop('checked', false);
+    // clear checkbox/radio state first: the draft only carries pairs for checked ones.
+    // Read only inputs are never part of the draft, so they keep their state
+    $form.find('input:checkbox, input:radio').not(':disabled').prop('checked', false);
 
     $.each(draftData.split('&'), function(index, pair) {
         if (!pair) return;
@@ -85,7 +86,7 @@ function lmAutoSaveRestoreDraft(draftData) {
         if (!$field.length) return;
 
         if ($field.is(':checkbox, :radio')) {
-            $field.filter('[value="' + value + '"]').prop('checked', true);
+            $field.not(':disabled').filter('[value="' + value + '"]').prop('checked', true);
         } else {
             $field.val(value);
         }

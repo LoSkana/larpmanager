@@ -97,9 +97,6 @@ msgstr ""
 msgid "Free donation"
 msgstr ""
 
-msgid "Available"
-msgstr ""
-
 msgid "Player"
 msgstr ""
 
@@ -214,6 +211,11 @@ msgid "Sessions"
 msgstr ""
 
 msgid "The sessions for which the discount is available"
+msgstr ""
+
+msgid ""
+"Association member and department member discounts are applied automatically "
+"to the members of the EasyVerein groups set in the organization configuration"
 msgstr ""
 
 msgid ""
@@ -876,6 +878,132 @@ msgid ""
 "keep the current one."
 msgstr ""
 
+msgid "EasyVerein"
+msgstr ""
+
+msgid "API version"
+msgstr ""
+
+msgid "Version of the EasyVerein API to use"
+msgstr ""
+
+msgid "API token"
+msgstr ""
+
+msgid ""
+"Token generated in the EasyVerein API settings. It is stored encrypted, "
+"leave empty to keep the current one"
+msgstr ""
+
+msgid "Login client id"
+msgstr ""
+
+msgid ""
+"Client id of the OAuth2 application created in EasyVerein for the login with "
+"EasyVerein. Its redirect URL is the main domain of the installation followed "
+"by /accounts/oidc/easyverein/login/callback/"
+msgstr ""
+
+msgid "Login client secret"
+msgstr ""
+
+msgid ""
+"Client secret of the OAuth2 application created in EasyVerein for the login. "
+"It is stored encrypted, leave empty to keep the current one"
+msgstr ""
+
+msgid "Association member groups"
+msgstr ""
+
+msgid ""
+"Names of the EasyVerein member groups of association members, separated by "
+"commas. If empty, every linked member who has not resigned is an association "
+"member"
+msgstr ""
+
+msgid "Department groups"
+msgstr ""
+
+msgid ""
+"Names of the EasyVerein member groups of this department, separated by commas"
+msgstr ""
+
+msgid "Invoices"
+msgstr ""
+
+msgid ""
+"If checked, each registration gets an invoice in EasyVerein, and the "
+"payments reconciled there are booked on the registration. Do not activate "
+"payment methods in LarpManager"
+msgstr ""
+
+msgid "Invoice number prefix"
+msgstr ""
+
+msgid "Prefix of the invoice numbers, unique for each organization"
+msgstr ""
+
+msgid "Billing account"
+msgstr ""
+
+msgid ""
+"Number of the EasyVerein billing account of the invoice items (e.g. 43010)"
+msgstr ""
+
+msgid "Collective item"
+msgstr ""
+
+msgid "Non-profit area"
+msgstr ""
+
+msgid "Asset management"
+msgstr ""
+
+msgid "Purpose operation"
+msgstr ""
+
+msgid "Commercial business operation"
+msgstr ""
+
+msgid "Sphere"
+msgstr ""
+
+msgid "SKR42 tax sphere of the invoice items"
+msgstr ""
+
+msgid "Bank account"
+msgstr ""
+
+msgid "IBAN, name or id of the EasyVerein bank account shown on the invoices"
+msgstr ""
+
+msgid "Payment instructions"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"Instructions shown to participants to pay their invoice: {number} is "
+"replaced by the invoice number, {amount} by the amount to pay, {iban}, {bic} "
+"and {account_holder} by the bank account and {epc_qr} by the QR code "
+"(GiroCode) for banking apps"
+msgstr ""
+
+msgid "Calendar"
+msgstr ""
+
+msgid ""
+"Name, short name or identifier of the EasyVerein calendar of the department. "
+"If set, the visible sessions are published there, and updated or removed "
+"when they change"
+msgstr ""
+
+msgid "Public calendar events"
+msgstr ""
+
+msgid ""
+"If checked, the calendar events are visible to people outside the association"
+msgstr ""
+
 msgid "Receipts"
 msgstr ""
 
@@ -1028,6 +1156,9 @@ msgstr ""
 msgid "You have exceeded the maximum text length"
 msgstr ""
 
+msgid "Available"
+msgstr ""
+
 msgid "Option no longer available"
 msgstr ""
 
@@ -1073,6 +1204,10 @@ msgid "Show available factions"
 msgstr ""
 
 msgid "Select only one primary faction"
+msgstr ""
+
+#, python-format
+msgid "The question '%(question)s' requires: %(missing)s"
 msgstr ""
 
 #, python-format
@@ -1284,6 +1419,9 @@ msgid ""
 "event"
 msgstr ""
 
+msgid "No EasyVerein project has this short name"
+msgstr ""
+
 msgid "Display"
 msgstr ""
 
@@ -1399,9 +1537,9 @@ msgid "Patron / Reduced"
 msgstr ""
 
 msgid ""
-"The ratio between reduced and patron tickets, multiplied by 10. Example: 10 "
-"-> 1 reduced ticket for 1 patron ticket. 20 -> 2 reduced tickets for 1 "
-"patron ticket. 5 -> 1 reduced ticket for 2 patron tickets"
+"The ratio between reduced and patron tickets, multiplied by 10. Example: 10 -"
+"> 1 reduced ticket for 1 patron ticket. 20 -> 2 reduced tickets for 1 patron "
+"ticket. 5 -> 1 reduced ticket for 2 patron tickets"
 msgstr ""
 
 msgid "Count unpaid tickets"
@@ -2062,6 +2200,15 @@ msgid ""
 "earlier (0=default disabled, 1=normal, 10=strong)."
 msgstr ""
 
+msgid "Booking project"
+msgstr ""
+
+msgid ""
+"Short name of the EasyVerein project: the payments of the registrations, "
+"also the bookings without amount of cancellations, are assigned to it in "
+"EasyVerein, unless they already have one"
+msgstr ""
+
 msgid "Payment reminder"
 msgstr ""
 
@@ -2711,6 +2858,9 @@ msgid "Value not allowed:"
 msgstr ""
 
 msgid "Residence address"
+msgstr ""
+
+msgid "Managed in EasyVerein"
 msgstr ""
 
 msgid ""
@@ -3718,6 +3868,15 @@ msgid "If you no longer wish to attend, you can"
 msgstr ""
 
 #, python-format
+msgid "Registration cancelled for %(event)s"
+msgstr ""
+
+msgid ""
+"Your registration for this event has been successfully cancelled. We are "
+"sorry to see you go!"
+msgstr ""
+
+#, python-format
 msgid "Character not assigned for %(event)s"
 msgstr ""
 
@@ -3737,15 +3896,6 @@ msgstr ""
 
 #, python-format
 msgid "Access your character profile <a href='%(url)s'>here</a>."
-msgstr ""
-
-#, python-format
-msgid "Registration cancelled for %(event)s"
-msgstr ""
-
-msgid ""
-"Your registration for this event has been successfully cancelled. We are "
-"sorry to see you go!"
 msgstr ""
 
 msgid "Your registration for this event has been successfully cancelled."
@@ -4279,6 +4429,12 @@ msgstr ""
 msgid "Influencer"
 msgstr ""
 
+msgid "Association member"
+msgstr ""
+
+msgid "Department member"
+msgstr ""
+
 msgid "Name of the discount - internal use"
 msgstr ""
 
@@ -4458,9 +4614,6 @@ msgid "Support staff"
 msgstr ""
 
 msgid "Staff members who will receive and manage support tickets"
-msgstr ""
-
-msgid "Calendar"
 msgstr ""
 
 msgid "Registration email"
@@ -5738,6 +5891,9 @@ msgid "Attachment Path"
 msgstr ""
 
 msgid "Attachment Name"
+msgstr ""
+
+msgid "Further attachments"
 msgstr ""
 
 msgid "Bulk"
@@ -7390,6 +7546,9 @@ msgid "Move up"
 msgstr ""
 
 msgid "Move down"
+msgstr ""
+
+msgid "Confirm this order"
 msgstr ""
 
 msgid "Change"
@@ -9937,6 +10096,38 @@ msgstr ""
 msgid "Would you like to pay a different amount?"
 msgstr ""
 
+msgid ""
+"Your invoice is being issued, this page updates by itself in a few seconds."
+msgstr ""
+
+msgid "Credit note"
+msgstr ""
+
+msgid "Invoice"
+msgstr ""
+
+msgid "Credit note total"
+msgstr ""
+
+msgid "Invoice total"
+msgstr ""
+
+msgid "Download PDF"
+msgstr ""
+
+msgid "Registration fee"
+msgstr ""
+
+msgid "Amount to pay"
+msgstr ""
+
+msgid "Payments are reconciled by the association and shown here within a day."
+msgstr ""
+
+msgid ""
+"Issuing the invoice takes longer than usual: please reload this page later."
+msgstr ""
+
 msgid "Go to the tokens history:"
 msgstr ""
 
@@ -9986,6 +10177,9 @@ msgid "Total due"
 msgstr ""
 
 msgid "Total paid"
+msgstr ""
+
+msgid "Show invoices"
 msgstr ""
 
 #, python-format
@@ -10348,9 +10542,6 @@ msgstr ""
 msgid ""
 "Issue a refund in tokens or credits for a participant whose registration was "
 "cancelled"
-msgstr ""
-
-msgid "Registration fee"
 msgstr ""
 
 msgid "Refunds are unavailable because neither tokens nor credits are enabled."
@@ -12079,6 +12270,9 @@ msgstr ""
 msgid "Get OTP Challenge"
 msgstr ""
 
+msgid "Sign in with easyVerein"
+msgstr ""
+
 msgid "You are about to log in as"
 msgstr ""
 
@@ -12877,6 +13071,13 @@ msgstr ""
 msgid "Players can now create guilds for the event"
 msgstr ""
 
+msgid ""
+"Integration with EasyVerein for members, discounts, invoices and calendar"
+msgstr ""
+
+msgid "Now you can configure the connection to EasyVerein"
+msgstr ""
+
 msgid "Manage the main settings of the organization"
 msgstr ""
 
@@ -13382,10 +13583,10 @@ msgstr ""
 msgid "No elements are currently available"
 msgstr ""
 
-msgid "Unknown character"
+msgid "Hidden character"
 msgstr ""
 
-msgid "Hidden character"
+msgid "This EasyVerein account does not belong to this organization."
 msgstr ""
 
 msgid "Show available characters"
@@ -14072,9 +14273,6 @@ msgstr ""
 msgid "Plot Roles"
 msgstr ""
 
-msgid "unsubscribe"
-msgstr ""
-
 #, python-format
 msgid ""
 "If you are not interested in further communications from us, please %(link)s."
@@ -14624,6 +14822,24 @@ msgstr ""
 msgid "Remove from '%(name)s'"
 msgstr ""
 
+#, python-format
+msgid "Registration to %(event)s"
+msgstr ""
+
+#, python-format
+msgid "Change of the registration to %(event)s, correcting %(invoices)s"
+msgstr ""
+
+msgid "We will transfer the amount back to you."
+msgstr ""
+
+#, python-format
+msgid "Registration to %(event)s changed or cancelled"
+msgstr ""
+
+msgid "0 EUR booking to settle an automatically cancelled invoice"
+msgstr ""
+
 msgid "Your registration ticket"
 msgstr ""
 
@@ -14722,9 +14938,6 @@ msgid "Symbols for date of birth do not match (check exact date)"
 msgstr ""
 
 msgid "Place of birth not included in the ISTAT list"
-msgstr ""
-
-msgid "Flags"
 msgstr ""
 
 msgid "Registration completed successfully!"
@@ -15120,6 +15333,12 @@ msgid ""
 "correct user?"
 msgstr ""
 
+msgid "The invoice is not available yet, please try again later"
+msgstr ""
+
+msgid "To receive the invoice, please fill in your personal profile."
+msgstr ""
+
 msgid "Your tax code has a problem that we ask you to correct:"
 msgstr ""
 
@@ -15372,9 +15591,6 @@ msgstr ""
 msgid "This character is already a member or has a pending invite"
 msgstr ""
 
-msgid "Guild invite"
-msgstr ""
-
 #, python-format
 msgid ""
 "You have been invited to join the guild %(guild)s with your character "
@@ -15415,9 +15631,6 @@ msgid "Invite declined"
 msgstr ""
 
 msgid "Cannot kick the last admin of the guild"
-msgstr ""
-
-msgid "Removed from guild"
 msgstr ""
 
 #, python-format

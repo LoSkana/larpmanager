@@ -43,7 +43,7 @@ Enables participant customization of assigned character attributes including nam
 
 ### Character Feature
 
-Manages player characters with comprehensive workflow support. Organizers create/edit characters with name, title, presentation (teaser), and private text. Supports player assignment, status tracking (creation→proposed→review→approved), mirror characters for secret identities, cover images, and faction/plot assignments. Includes customizable writing questions/forms for character creation, external access via secret URLs, and character approval workflows. Characters integrate with plots, factions, relationships, and registration systems. Provides list/edit/view interfaces with version history tracking.
+Manages player characters with comprehensive workflow support. Organizers create/edit characters with name, title, presentation (teaser), and private text. Supports player assignment, status tracking (creation->proposed->review->approved), mirror characters for secret identities, cover images, and faction/plot assignments. Includes customizable writing questions/forms for character creation, external access via secret URLs, and character approval workflows. Characters integrate with plots, factions, relationships, and registration systems. Provides list/edit/view interfaces with version history tracking.
 
 ### Chat Feature
 
@@ -80,6 +80,10 @@ Organization-wide donation tracking system for monetary contributions outside ev
 ### Dynamic Rates Feature
 
 Implements a dynamic installment system where the total registration fee is automatically split into multiple payments. The number of quotas and surcharges are calculated based on days remaining until the event, with availability thresholds determining when each rate tier becomes active.
+
+### EasyVerein Feature
+
+Organization-wide integration with the EasyVerein association management system, configured in the organization configuration (the organization's own API token, stored encrypted, and the API version; the host is always easyverein.com). Each organization also sets the client id and secret of its own EasyVerein OAuth2 application for the login with EasyVerein (logins of members of other EasyVerein organizations are refused; a login links to an existing account with the same email only for the EasyVerein organizations listed in the `EASYVEREIN_TRUSTED_ORGS` installation setting, as EasyVerein does not verify email addresses). Members logging in through it get name, nickname, birth date, address, phone, nationality and portrait synchronized at every login, and a daily job in `automate` refreshes their member groups and resignation status from the API of their EasyVerein organization (stored as member configs; groups and membership dates are never taken from the login claims alone); those profile fields are read-only for linked members. Organizations set which member groups define association and department members, used by the "Association member" and "Department member" discount types, applied automatically on registration and never redeemable by code. The invoices option issues an EasyVerein invoice for each registration made since invoicing was turned on, of runs not ended yet (numbered `<prefix><year>-<n>`, VAT rates of the VAT feature): while nothing is paid a change cancels and reissues it, once paid the difference is issued as a revenue or expense invoice linked to the payments; the amounts booked in EasyVerein become registration payments (daily, and at most every two minutes when the payment page is opened; documents and payments of a registration are tracked in `EasyvereinRegistration` and changed under a row lock, and registrations settled 30 days after their run are no longer synchronized), and those bookings, also the ones without amount of cancellations, are assigned to the EasyVerein project set by its short name in the event configuration, unless they already have a project; association and department members get invoices to be paid by direct debit, the mails of new, updated and cancelled registrations wait for the PDFs of their invoices and carry them as attachments (cancellation invoices are not sent), and the payment page shows the documents with their PDF and formatted payment instructions with an EPC QR code. The calendar option publishes the visible sessions in the department calendar. All the API calls live in `larpmanager/utils/services/easyverein*.py`, and the `EasyvereinLink` model maps sessions to their EasyVerein counterparts.
 
 ### Event Feature
 
@@ -239,7 +243,7 @@ Financial snapshot system creating periodic accounting records via RecordAccount
 
 ### Refund Feature
 
-Refund request management for participants seeking reimbursement. Members submit RefundRequest with payment details (IBAN, PayPal, etc.), requested amount, and status (Request/Delivered). Organization executives review via exe_refunds and mark as delivered when processed. Displays remaining credits alongside refund amount. Does not automatically process payments—requires manual external transaction. Tracks refund history and integrates with member balance calculations for complete financial oversight.
+Refund request management for participants seeking reimbursement. Members submit RefundRequest with payment details (IBAN, PayPal, etc.), requested amount, and status (Request/Delivered). Organization executives review via exe_refunds and mark as delivered when processed. Displays remaining credits alongside refund amount. Does not automatically process payments - requires manual external transaction. Tracks refund history and integrates with member balance calculations for complete financial oversight.
 
 ### Relationships Feature
 
