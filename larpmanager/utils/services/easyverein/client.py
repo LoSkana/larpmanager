@@ -22,6 +22,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import logging
 import re
 import time
@@ -32,6 +33,7 @@ from urllib.parse import urlparse
 
 import requests
 from cryptography.fernet import Fernet, InvalidToken
+from django.core.cache import cache
 from django.db import connection
 
 from larpmanager.cache.config import get_association_config, save_single_config_by_id
@@ -53,6 +55,8 @@ EASYVEREIN_MAX_RETRIES = 3
 EASYVEREIN_MAX_RETRY_WAIT = 60
 EASYVEREIN_TOKEN_CONFIG = "easyverein_api_token"  # noqa: S105  # config name, not a secret
 EASYVEREIN_ORGS_CONFIG = "easyverein_orgs"
+# After a failure, pages do not ask the organizations of the same token again for this time
+EASYVEREIN_ORGS_RETRY_SECONDS = 60
 EASYVEREIN_OIDC_CLIENT_CONFIG = "easyverein_oidc_client_id"
 EASYVEREIN_OIDC_SECRET_CONFIG = "easyverein_oidc_secret"  # noqa: S105  # config name, not a secret
 # Configs stored encrypted with the organization key, never shown back
@@ -148,23 +152,32 @@ def get_easyverein_orgs(association_id: int, *, interactive: bool = True) -> lis
     """Return the ids of the EasyVerein organizations reached by the token of an organization (its own first).
 
     Asked to the API once and stored; saving a new token clears them. Empty if they cannot be told now:
-    background tasks, not interactive, wait for slow replies and rate limits before giving up.
+    background tasks, not interactive, wait for slow replies and rate limits before giving up, while
+    pages do not ask again right after a failure.
     """
     stored = str(get_association_config(association_id, EASYVEREIN_ORGS_CONFIG) or "")
     if stored:
         return stored.split(",")
     if not is_easyverein_active(association_id):
         return []
+    # By token: the failure of an old one does not count for the one replacing it
+    token = str(get_association_config(association_id, EASYVEREIN_TOKEN_CONFIG))
+    failed_key = f"easyverein_orgs_failed_{association_id}_{hashlib.sha256(token.encode()).hexdigest()[:16]}"
+    if interactive and cache.get(failed_key):
+        return []
     try:
         data = EasyvereinClient(association_id, interactive=interactive).get("organization", {"query": "{id}"})
     except EasyvereinError as err:
         logger.warning("Cannot load the EasyVerein organization of association %s: %s", association_id, err)
+        cache.set(failed_key, 1, EASYVEREIN_ORGS_RETRY_SECONDS)
         return []
     if isinstance(data, dict):
         data = data.get("results", [data] if data.get("id") else [])
     orgs = [str(org["id"]) for org in data or [] if isinstance(org, dict) and org.get("id")]
     if orgs:
         save_single_config_by_id(Association, association_id, EASYVEREIN_ORGS_CONFIG, ",".join(orgs))
+    else:
+        cache.set(failed_key, 1, EASYVEREIN_ORGS_RETRY_SECONDS)
     return orgs
 
 

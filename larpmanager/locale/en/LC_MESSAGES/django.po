@@ -154,6 +154,12 @@ msgstr ""
 msgid "Track and review event payments, and confirm pending ones"
 msgstr ""
 
+#, python-format
+msgid ""
+"Descriptions starting with '%(prefix)s' are reserved to the payments booked "
+"from EasyVerein"
+msgstr ""
+
 msgid "Manage outgoing payments linked to events"
 msgstr ""
 

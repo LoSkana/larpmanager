@@ -23,7 +23,7 @@
 Visible and concluded sessions with dates are created or updated in the
 configured calendar; cancelled sessions are marked as cancelled (then final in
 EasyVerein: a session active again gets a new event); hidden or
-deleted sessions are removed.
+deleted sessions are removed, and all of them once no calendar is set.
 """
 
 from __future__ import annotations
@@ -185,14 +185,14 @@ def _sync_run_calendar(run_id: int) -> None:
     if not run:
         return
     association_id = run.event.association_id
-    if not is_easyverein_calendar(association_id):
+    if not is_easyverein_active(association_id):
         return
 
     link = EasyvereinLink.objects.filter(association_id=association_id, kind=LINK_RUN, object_id=run.id).first()
 
     try:
         client = EasyvereinClient(association_id)
-        if _is_published(run):
+        if _is_published(run) and is_easyverein_calendar(association_id):
             calendar_id = get_calendar_id(client, get_association_config(association_id, "easyverein_calendar_id"))
             payload = _calendar_payload(run, association_id, calendar_id)
             _publish_calendar_event(client, link, run, payload)
@@ -224,19 +224,27 @@ def queue_event_calendar(event: Event) -> None:
 
 
 def queue_association_calendar(association_id: int) -> None:
-    """Schedule the calendar sync of all the published sessions of an organization, e.g. once its options change."""
-    if not is_easyverein_calendar(association_id):
+    """Schedule the calendar sync of the sessions of an organization, e.g. once its options change.
+
+    These are the published ones or, without a calendar anymore, those whose event is to remove.
+    """
+    if not is_easyverein_active(association_id):
         return
-    runs = Run.objects.filter(event__association_id=association_id, development__in=PUBLISHED_STATUSES)
-    for run_id in list(runs.filter(start__isnull=False).values_list("id", flat=True)):
+    if is_easyverein_calendar(association_id):
+        runs = Run.objects.filter(event__association_id=association_id, development__in=PUBLISHED_STATUSES)
+        run_ids = runs.filter(start__isnull=False).values_list("id", flat=True)
+    else:
+        links = EasyvereinLink.objects.filter(association_id=association_id, kind=LINK_RUN)
+        run_ids = links.values_list("object_id", flat=True)
+    for run_id in list(run_ids):
         transaction.on_commit(partial(sync_run_calendar, run_id))
 
 
 def sync_missing_calendar_events() -> int:
     """Run again the calendar syncs that did not get through.
 
-    These are the sessions whose last sync failed, the visible ones without event and the hidden or deleted ones
-    that still have one.
+    These are the sessions whose last sync failed, the visible ones without event and those that still have one
+    while hidden, deleted or without a calendar set.
 
     Returns:
         Number of sessions scheduled.
@@ -250,10 +258,11 @@ def sync_missing_calendar_events() -> int:
     scheduled = 0
     for run in Run.all_objects.filter(candidates).select_related("event"):
         association_id = run.event.association_id
-        if not is_easyverein_calendar(association_id):
+        if not is_easyverein_active(association_id):
             continue
         linked = (association_id, run.id) in links
-        if run.id in failed_ids or linked != _is_published(run):
+        published = _is_published(run) and is_easyverein_calendar(association_id)
+        if run.id in failed_ids or linked != published:
             sync_run_calendar(run.id)
             scheduled += 1
     return scheduled

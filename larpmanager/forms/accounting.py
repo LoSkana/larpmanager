@@ -61,6 +61,11 @@ from larpmanager.models.event import Run
 from larpmanager.models.utils import save_payment_details
 from larpmanager.utils.core.validators import FileTypeValidator
 from larpmanager.utils.services.easyverein.discount import EASYVEREIN_DISCOUNT_TYPES
+from larpmanager.utils.services.easyverein.invoice import (
+    BOOKING_INFO_PREFIX,
+    is_easyverein_booking,
+    is_easyverein_invoicing,
+)
 
 
 class ExpenseReapprovalMixin:
@@ -239,6 +244,26 @@ class ExePaymentForm(BaseModelForm):
         if len(available) == 1:
             self.fields["pay"].widget = forms.HiddenInput()
             self.initial["pay"] = PaymentChoices.MONEY
+
+        # The payments booked from EasyVerein are recognized by their description
+        self.is_easyverein_booking = bool(self.instance.pk) and is_easyverein_booking(self.instance)
+        if self.is_easyverein_booking:
+            self.fields["info"].disabled = True
+
+    def clean_info(self) -> str | None:
+        """Refuse on other payments the description that marks those booked from EasyVerein."""
+        info = self.cleaned_data.get("info")
+        if (
+            info
+            and not self.is_easyverein_booking
+            and info.startswith(BOOKING_INFO_PREFIX)
+            and is_easyverein_invoicing(self.params.get("association_id"))
+        ):
+            raise forms.ValidationError(
+                _("Descriptions starting with '%(prefix)s' are reserved to the payments booked from EasyVerein"),
+                params={"prefix": BOOKING_INFO_PREFIX.strip()},
+            )
+        return info
 
     def _configure_registration(self) -> None:
         """Configure registration field for association context."""

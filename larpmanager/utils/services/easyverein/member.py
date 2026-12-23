@@ -40,6 +40,7 @@ from django.core.exceptions import ValidationError
 from django.core.files.base import ContentFile
 from django.db import DatabaseError, transaction
 from django.utils import timezone
+from PIL import Image
 
 from larpmanager.cache.config import get_association_config, get_member_config, save_single_config
 from larpmanager.models.member import Member, MemberConfig
@@ -568,6 +569,21 @@ def is_easyverein_department_member(member_id: int, association_id: int) -> bool
     return bool(required & {name.lower() for name in get_easyverein_groups(member_id)})
 
 
+def _portrait_content(member: Member, content: bytes) -> bytes | None:
+    """Return a downloaded picture as the JPEG of a portrait, None if too big or not a valid image."""
+    if len(content) > EASYVEREIN_PICTURE_MAX_SIZE:
+        return None
+    # Imported here: the upload utilities import the EasyVerein services
+    from larpmanager.utils.io.upload.images import normalize_profile_image  # noqa: PLC0415
+
+    try:
+        return normalize_profile_image(content)
+    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as err:
+        # The image library raises SyntaxError on some broken files
+        logger.warning("Ignoring EasyVerein picture of member %s, not a valid image: %s", member.id, err)
+        return None
+
+
 def download_easyverein_picture(member: Member, url: str, client: EasyvereinClient | None) -> None:
     """Store the EasyVerein profile picture as portrait, unless the member uploaded one of their own.
 
@@ -598,11 +614,12 @@ def download_easyverein_picture(member: Member, url: str, client: EasyvereinClie
         # Reading the raw body raises the errors of urllib3
         logger.warning("Cannot download EasyVerein picture of member %s: %s", member.id, err)
         return
-    if len(content) > EASYVEREIN_PICTURE_MAX_SIZE:
+    portrait = _portrait_content(member, content)
+    if not portrait:
         return
 
-    filename = PurePosixPath(parsed.path).name or "easyverein.png"
-    member.profile.save(filename, ContentFile(content), save=True)
+    filename = f"{PurePosixPath(parsed.path).stem or 'easyverein'}.jpg"
+    member.profile.save(filename, ContentFile(portrait), save=True)
     save_single_config(member, "easyverein_picture", url)
 
 
@@ -665,7 +682,7 @@ def sync_easyverein_member(member_id: int) -> None:
     org = get_member_config(member_id, "easyverein_org") or ""
     client = get_org_client(org, interactive=False) if easyverein_id else None
     if client:
-        _sync_org_members(client, org, [easyverein_id], {easyverein_id: member_id})
+        _sync_org_members(client, org, [easyverein_id], {easyverein_id: [member_id]})
 
 
 def sync_easyverein_members() -> int:
@@ -679,32 +696,35 @@ def sync_easyverein_members() -> int:
         Number of members updated.
 
     """
-    links = dict(
+    links = list(
         MemberConfig.objects.filter(name="easyverein_member_id").exclude(value="").values_list("value", "member_id")
     )
     if not links:
         return 0
     orgs = dict(
-        MemberConfig.objects.filter(name="easyverein_org", member_id__in=links.values()).values_list(
-            "member_id", "value"
-        )
+        MemberConfig.objects.filter(
+            name="easyverein_org", member_id__in=[member_id for _easyverein_id, member_id in links]
+        ).values_list("member_id", "value")
     )
-    by_org: dict[str, list[str]] = {}
-    for easyverein_id, member_id in links.items():
-        by_org.setdefault(orgs.get(member_id, ""), []).append(easyverein_id)
+    # Several accounts may be linked to the same EasyVerein member
+    by_org: dict[str, dict[str, list[int]]] = {}
+    for easyverein_id, member_id in links:
+        by_org.setdefault(orgs.get(member_id, ""), {}).setdefault(easyverein_id, []).append(member_id)
 
     updated = 0
-    for org, easyverein_ids in by_org.items():
+    for org, org_links in by_org.items():
         client = get_org_client(org, interactive=False)
         if not client:
-            logger.warning("No EasyVerein token reaches organization %r: %s members skipped", org, len(easyverein_ids))
+            logger.warning("No EasyVerein token reaches organization %r: %s members skipped", org, len(org_links))
             continue
-        updated += _sync_org_members(client, org, sorted(easyverein_ids), links)
+        updated += _sync_org_members(client, org, sorted(org_links), org_links)
     return updated
 
 
-def _sync_org_members(client: EasyvereinClient, org: str, easyverein_ids: list[str], links: dict[str, int]) -> int:
-    """Refresh the linked members of one EasyVerein organization; return how many were updated."""
+def _sync_org_members(
+    client: EasyvereinClient, org: str, easyverein_ids: list[str], links: dict[str, list[int]]
+) -> int:
+    """Refresh the members linked to those of one EasyVerein organization; return how many were updated."""
     updated = 0
     for start in range(0, len(easyverein_ids), EASYVEREIN_SYNC_CHUNK):
         chunk = easyverein_ids[start : start + EASYVEREIN_SYNC_CHUNK]
@@ -717,14 +737,15 @@ def _sync_org_members(client: EasyvereinClient, org: str, easyverein_ids: list[s
         found = set()
         for data in results:
             profile = profile_from_api(data)
-            member_id = links.get(profile["member_id"])
-            if not member_id:
+            member_ids = links.get(profile["member_id"])
+            if not member_ids:
                 continue
             found.add(profile["member_id"])
             profile["org"] = org
-            updated += _sync_org_member(client, member_id, profile)
+            for member_id in member_ids:
+                updated += _sync_org_member(client, member_id, profile)
 
-        missing_ids = [links[missing] for missing in set(chunk) - found]
+        missing_ids = [member_id for missing in set(chunk) - found for member_id in links[missing]]
         for member in Member.objects.filter(pk__in=missing_ids):
             save_single_config(member, "easyverein_resigned", "True")
     return updated

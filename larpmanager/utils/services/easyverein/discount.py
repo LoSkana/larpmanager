@@ -88,6 +88,12 @@ def upcoming_easyverein_discounts(member_id: int, run_id: int, association_id: i
     return [discount for discount in discounts if _has_free_slot(discount, run_id)]
 
 
+def prepare_easyverein_discounts(run_id: int, association_id: int) -> None:
+    """Load what applying the discounts of a run asks to EasyVerein, to call before opening a transaction."""
+    if _are_discounts_enabled(run_id, association_id):
+        get_easyverein_orgs(association_id)
+
+
 def apply_easyverein_discounts(registration: Registration, association_id: int) -> bool:
     """Add or remove the EasyVerein member discounts of the registration run, by the member status.
 

@@ -14248,6 +14248,14 @@ msgstr ""
 "Cria um tipo de bilhete clicando em 'Novo'; define o nome, o preço e a "
 "disponibilidade, depois guarda-o"
 
+#, python-format
+msgid ""
+"Descriptions starting with '%(prefix)s' are reserved to the payments booked "
+"from EasyVerein"
+msgstr ""
+"As descrições que começam com '%(prefix)s' estão reservadas aos pagamentos "
+"registados a partir do EasyVerein"
+
 msgid ""
 "If enabled, participants will be able to view for each character the "
 "preference statistics."

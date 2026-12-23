@@ -102,7 +102,7 @@ def get_remember_membership_body(registration: Any) -> str:
 
 
 def remember_pay(registration: Any) -> None:
-    """Send payment reminder email to registered user.
+    """Send payment reminder email to registered user, unless the organization collects the fee by direct debit.
 
     Args:
         registration: Registration instance with pending payment
@@ -111,6 +111,12 @@ def remember_pay(registration: Any) -> None:
         Sends email reminder about payment requirement
 
     """
+    # Imported here: the EasyVerein services import modules that import the mails
+    from larpmanager.utils.services.easyverein.invoice import is_collected_by_debit  # noqa: PLC0415
+
+    if is_collected_by_debit(registration):
+        return
+
     with override(registration.member.language):
         is_provisional = is_registration_provisional(registration)
         email_context = {"event": registration.run}
