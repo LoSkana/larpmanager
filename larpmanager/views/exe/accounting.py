@@ -38,7 +38,7 @@ from larpmanager.accounting.balance import (
     get_run_accounting,
 )
 from larpmanager.accounting.gateway.registry import PAYMENT_GATEWAYS
-from larpmanager.accounting.invoice import invoice_verify
+from larpmanager.accounting.invoice import confirm_invoice, get_invoice_page, invoice_verify
 from larpmanager.cache.basic import get_run_association_id
 from larpmanager.forms.accounting import ExePaymentForm
 from larpmanager.forms.writing import UploadElementsForm
@@ -82,14 +82,6 @@ from larpmanager.utils.users.member_flags import (
 )
 from larpmanager.views.orga.accounting import payment_edit
 
-# Slug of permission / page for each invoice type
-INVOICE_PAGES = {
-    PaymentType.DONATE: "exe_donations",
-    PaymentType.COLLECTION: "exe_collections",
-    PaymentType.MEMBERSHIP: "exe_membership",
-}
-INVOICE_DEFAULT_PAGE = "exe_payments"
-
 
 def invoice_page(request: HttpRequest, invoice_uuid: str) -> str:
     """Return the accounting page owning the invoice, by its payment type."""
@@ -98,7 +90,7 @@ def invoice_page(request: HttpRequest, invoice_uuid: str) -> str:
         .values_list("typ", flat=True)
         .first()
     )
-    return INVOICE_PAGES.get(invoice_type, INVOICE_DEFAULT_PAGE)
+    return get_invoice_page(invoice_type)
 
 
 @login_required
@@ -731,6 +723,10 @@ def exe_invoices_delete(request: HttpRequest, invoice_uuid: str) -> HttpResponse
     if request.GET.get("frame") == "1" or request.POST.get("frame") == "1":
         context["frame"] = True
         return backend_delete_frame(request, context, PaymentInvoice, invoice_uuid)
+    if request.method != "POST":
+        backend_get(context, PaymentInvoice, invoice_uuid)
+        context["el_name"] = str(context["el"])
+        return render(request, "elements/confirm_action.html", context)
     backend_delete(request, context, PaymentInvoice, invoice_uuid)
     return redirect(page)
 
@@ -740,6 +736,7 @@ def exe_invoices_confirm(request: HttpRequest, invoice_uuid: str) -> HttpRespons
     """Confirm a payment invoice by updating its status.
 
     Changes invoice status from CREATED or SUBMITTED to CONFIRMED.
+    A GET request only shows a confirmation page, the change requires a POST.
     Only invoices in CREATED or SUBMITTED status can be confirmed.
 
     Args:
@@ -747,7 +744,7 @@ def exe_invoices_confirm(request: HttpRequest, invoice_uuid: str) -> HttpRespons
         invoice_uuid: The invoice uuid
 
     Returns:
-        HttpResponse: Redirect to the accounting page listing invoices of that type
+        HttpResponse: Confirmation page, or redirect to the accounting page listing invoices of that type
 
     Raises:
         Http404: If invoice is already confirmed or in invalid status
@@ -762,24 +759,15 @@ def exe_invoices_confirm(request: HttpRequest, invoice_uuid: str) -> HttpRespons
 
     is_frame = request.GET.get("frame") == "1" or request.POST.get("frame") == "1"
 
-    # In iframe mode, show a confirmation page before applying the change
-    if is_frame and request.method != "POST":
-        context["frame"] = True
+    # Show a confirmation page before applying the change
+    if request.method != "POST":
+        context["frame"] = is_frame
         context["el_name"] = str(context["el"])
-        return render(request, "elements/dashboard/approve_confirm.html", context)
+        template = "elements/dashboard/approve_confirm.html" if is_frame else "elements/confirm_action.html"
+        return render(request, template, context)
 
-    # Validate current status allows confirmation
-    if context["el"].status == PaymentStatus.CREATED or context["el"].status == PaymentStatus.SUBMITTED:
-        # Update status to confirmed
-        context["el"].status = PaymentStatus.CONFIRMED
-    else:
-        # Reject if invoice already processed
-        msg = "already done"
-        raise Http404(msg)
-
-    # Persist changes to database
     try:
-        context["el"].save()
+        confirmed_invoice = confirm_invoice(context["el"], (PaymentStatus.CREATED, PaymentStatus.SUBMITTED))
     except ValidationError as exc:
         error_message = "; ".join(exc.messages)
         if is_frame:
@@ -787,6 +775,13 @@ def exe_invoices_confirm(request: HttpRequest, invoice_uuid: str) -> HttpRespons
             return render(request, "elements/dashboard/approve_confirm.html", context)
         messages.error(request, error_message)
         return redirect(page)
+
+    # Reject if invoice already processed
+    if not confirmed_invoice:
+        msg = "already done"
+        raise Http404(msg)
+
+    context["el"] = confirmed_invoice
     save_log(context, PaymentInvoice, context["el"], context["el"].uuid, operation_type=LogOperationType.UPDATE)
 
     # Show success message and redirect to the page listing invoices of that type
