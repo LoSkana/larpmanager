@@ -96,7 +96,7 @@ class TestAssociationPermissionCache(BaseTestCase):
         valid.save()
         cache.clear()
 
-        with patch("larpmanager.utils.larpmanager.tasks.notify_admins") as notify:
+        with patch("larpmanager.cache.permission.notify_admins") as notify:
             slugs = [permission["slug"] for permission in get_cache_index_permission("association")]
 
         assert "exe_no_such_view" not in slugs

@@ -28,10 +28,14 @@ from io import StringIO
 from pathlib import Path
 from unittest import mock
 
+from botocore.exceptions import BotoCoreError, ClientError
+from django.core.files.base import ContentFile
 from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.http import Http404
 from django.test import RequestFactory, override_settings
+from django.utils import timezone
+from PIL import Image
 
 from larpmanager.forms.utils import css_delimeter
 from larpmanager.models.event import Event
@@ -42,6 +46,7 @@ from larpmanager.models.utils import (
     delete_old_media_backups,
     delete_replaced_media_files,
 )
+from larpmanager.templatetags.show_tags import skin_css_url
 from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.utils.io.media import (
     SHARED_PREFIX,
@@ -54,6 +59,7 @@ from larpmanager.utils.io.media import (
     organization_path,
     resolve_association_slug,
     s3_enabled,
+    skin_css_storage,
 )
 from larpmanager.utils.io.s3_storage import MediaS3Storage
 from larpmanager.utils.io.upload.images import rotate_stored_image
@@ -173,8 +179,6 @@ class TestUploadPath(BaseTestCase):
     @override_settings(LM_S3_BUCKET="bucket")
     def test_s3_copy_of_missing_file(self) -> None:
         """A missing source file gives None."""
-        from botocore.exceptions import ClientError  # noqa: PLC0415
-
         storage = mock.Mock()
         storage.get_object_parameters.return_value = {}
         storage.bucket.Object.return_value.copy_from.side_effect = ClientError(
@@ -186,8 +190,6 @@ class TestUploadPath(BaseTestCase):
     @override_settings(LM_S3_BUCKET="bucket")
     def test_old_stored_backups_deleted_in_batch(self) -> None:
         """Only old backups below the top-level folders are deleted, in one request."""
-        from django.utils import timezone  # noqa: PLC0415
-
         now = timezone.now()
         old = mock.Mock(key="org/bkp/member/1_old.jpg", last_modified=now - timedelta(days=2))
         recent = mock.Mock(key="org/bkp/member/1_new.jpg", last_modified=now)
@@ -205,8 +207,6 @@ class TestUploadPath(BaseTestCase):
 
     def test_remote_error_keeps_local_cleanup(self) -> None:
         """An error of the remote storage does not stop the cleanup of local backups."""
-        from botocore.exceptions import BotoCoreError  # noqa: PLC0415
-
         with (
             tempfile.TemporaryDirectory() as root,
             override_settings(MEDIA_ROOT=str(Path(root) / "media"), MEDIA_BKP_ROOT=str(Path(root) / "bkp")),
@@ -359,8 +359,6 @@ class TestLocalCopies(BaseTestCase):
 
     def test_old_cached_copies_deleted(self) -> None:
         """Copies older than the threshold are deleted, recent ones kept."""
-        from django.utils import timezone  # noqa: PLC0415
-
         with tempfile.TemporaryDirectory() as root, override_settings(MEDIA_ROOT=root):
             cache_dir = Path(root) / ".s3cache" / "org"
             cache_dir.mkdir(parents=True)
@@ -371,8 +369,6 @@ class TestLocalCopies(BaseTestCase):
 
     def test_rotate_local_file_without_folder(self) -> None:
         """A local image is rotated into a new file next to it, also when it has no folder."""
-        from PIL import Image  # noqa: PLC0415
-
         with tempfile.TemporaryDirectory() as root, override_settings(MEDIA_ROOT=root):
             image = Image.new("RGB", (2, 2))
             image.putpixel((1, 0), (255, 0, 0))
@@ -447,11 +443,6 @@ class TestSkinCssStaysLocal:
 
     def test_css_url_and_save_are_local(self) -> None:
         """The stylesheet is written to MEDIA_ROOT/css and linked below MEDIA_URL without organization prefix."""
-        from django.core.files.base import ContentFile  # noqa: PLC0415
-
-        from larpmanager.templatetags.show_tags import skin_css_url  # noqa: PLC0415
-        from larpmanager.utils.io.media import skin_css_storage  # noqa: PLC0415
-
         with tempfile.TemporaryDirectory() as root, override_settings(MEDIA_ROOT=root, MEDIA_URL="/media/"):
             css = f"a{{}}{css_delimeter}b{{}}"
             name = skin_css_storage.save("css/org_abc.css", ContentFile(css.encode()))

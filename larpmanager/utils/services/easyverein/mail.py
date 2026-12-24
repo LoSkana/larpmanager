@@ -45,6 +45,7 @@ from django.utils.html import escape
 from django.utils.translation import get_language, gettext as _, override
 
 from larpmanager.cache.basic import get_run_basic_cache
+from larpmanager.mail.registration import REGISTRATION_MAIL_INVOICE, send_registration_status_mail
 from larpmanager.models.access import get_association_executives
 from larpmanager.models.association import Association
 from larpmanager.models.miscellanea import EasyvereinRegistration
@@ -164,9 +165,6 @@ def _waits_for_approved_invoice(registration: Registration, state: dict, associa
 
 def _queue_invoice_mail(registration: Registration) -> None:
     """Make a mail wait for the invoice issued after the mail it belonged to was sent."""
-    # Imported here: the mails of the registrations import these services
-    from larpmanager.mail.registration import REGISTRATION_MAIL_INVOICE  # noqa: PLC0415
-
     if not get_invoice_state(registration).get(INVOICE_MAIL_KEY):
         return
     with transaction.atomic():
@@ -286,12 +284,6 @@ def _deliver(registration: Registration, kinds: list[str], attachments: list[lis
 
     The mail that only brings the invoice is left out if it has none to bring.
     """
-    # Imported here: the mails of the registrations import these services
-    from larpmanager.mail.registration import (  # noqa: PLC0415
-        REGISTRATION_MAIL_INVOICE,
-        send_registration_status_mail,
-    )
-
     for index, kind in enumerate(kinds):
         last = index == len(kinds) - 1
         if kind == REGISTRATION_MAIL_INVOICE and not (last and attachments):

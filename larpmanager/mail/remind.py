@@ -31,6 +31,7 @@ from larpmanager.models.association import AssociationTextType
 from larpmanager.models.registration import Registration
 from larpmanager.utils.core.headers import get_association_url, hdr_run
 from larpmanager.utils.larpmanager.tasks import my_send_mail
+from larpmanager.utils.services.easyverein.invoice import is_collected_by_debit
 from larpmanager.utils.users.deadlines import check_run_deadlines
 
 
@@ -111,9 +112,6 @@ def remember_pay(registration: Any) -> None:
         Sends email reminder about payment requirement
 
     """
-    # Imported here: the EasyVerein services import modules that import the mails
-    from larpmanager.utils.services.easyverein.invoice import is_collected_by_debit  # noqa: PLC0415
-
     if is_collected_by_debit(registration):
         return
 

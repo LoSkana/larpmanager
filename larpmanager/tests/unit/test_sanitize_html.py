@@ -19,8 +19,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 """Unit tests for the HTML sanitizer used on organizer-written custom texts."""
 
-from larpmanager.templatetags.show_tags import _sanitize_html
 from larpmanager.tests.unit.base import BaseTestCase
+from larpmanager.utils.core.sanitize import _sanitize_html
 
 
 class TestSanitizeHtml(BaseTestCase):

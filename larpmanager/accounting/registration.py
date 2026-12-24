@@ -66,6 +66,7 @@ from larpmanager.models.registration import (
     TicketTier,
 )
 from larpmanager.utils.core.common import get_time_diff, get_time_diff_today
+from larpmanager.utils.services.easyverein.invoice import get_easyverein_booked, has_easyverein_payments
 
 if TYPE_CHECKING:
     from datetime import date
@@ -599,9 +600,6 @@ def get_cancel_run_summary(run: Run) -> dict[str, Decimal | int]:
 
     The money paid in EasyVerein is told apart, as it is paid back there.
     """
-    # Imported here: the EasyVerein services import the template tags, which import these modules
-    from larpmanager.utils.services.easyverein.invoice import get_easyverein_booked  # noqa: PLC0415
-
     registrations = Registration.objects.filter(run=run, cancellation_date__isnull=True)
     easyverein = sum(get_easyverein_booked(registrations, get_run_association_id(run.id)).values(), Decimal(0))
     totals = dict(
@@ -634,9 +632,6 @@ def cancel_run(run: Run) -> int:
         Number of registrations cancelled
 
     """
-    # Imported here: the EasyVerein services import the template tags, which import these modules
-    from larpmanager.utils.services.easyverein.invoice import get_easyverein_booked  # noqa: PLC0415
-
     if run.development != DevelopStatus.CANC:
         return 0
 
@@ -709,7 +704,7 @@ def cancel_reg(registration: Registration) -> None:
 
     # delete discounts
     AccountingItemDiscount.objects.filter(registration_id=registration.id).delete()
-    # Imported here: the recompute imports this module
+    # Circular: accounting.recompute imports this module
     from larpmanager.accounting.recompute import reassign_released_discounts  # noqa: PLC0415
 
     reassign_released_discounts(applied_discount_ids)
@@ -774,9 +769,6 @@ def _get_registration_paid(registration: Registration) -> Decimal:
 
 def _update_easyverein_paid(registration: Registration) -> None:
     """Update the amount paid of a registration whose fee is final with the payments booked from EasyVerein."""
-    # Imported here: the EasyVerein services import the template tags, which import these modules
-    from larpmanager.utils.services.easyverein.invoice import has_easyverein_payments  # noqa: PLC0415
-
     if not has_easyverein_payments(registration):
         return
     registration.tot_payed = _get_registration_paid(registration)

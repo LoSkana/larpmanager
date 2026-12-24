@@ -57,6 +57,7 @@ from larpmanager.models.association import (
 from larpmanager.models.member import Member
 from larpmanager.utils.larpmanager.versions import VERSIONS
 from larpmanager.utils.publication.radar import is_radar_available
+from larpmanager.utils.services.easyverein.calendar import CALENDAR_CONFIGS, queue_association_calendar
 from larpmanager.utils.services.easyverein.client import (
     EASYVEREIN_OIDC_CLIENT_CONFIG,
     EASYVEREIN_OIDC_SECRET_CONFIG,
@@ -460,12 +461,6 @@ class ExeConfigForm(ConfigForm):
 
     def save(self, commit: bool = True) -> Association:  # noqa: FBT001, FBT002
         """Save the configuration, updating the published sessions if the options of the EasyVerein calendar change."""
-        # Imported here: the EasyVerein services import the PDF utilities, which import the forms
-        from larpmanager.utils.services.easyverein.calendar import (  # noqa: PLC0415
-            CALENDAR_CONFIGS,
-            queue_association_calendar,
-        )
-
         association_id = self.instance.id
         previous = [get_association_config(association_id, name) for name in CALENDAR_CONFIGS]
         instance = super().save(commit=commit)

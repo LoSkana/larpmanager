@@ -104,6 +104,8 @@ from larpmanager.utils.registrations.shared_requests import (
     get_owner_candidates,
     get_requests_owner_error,
 )
+from larpmanager.utils.services.easyverein.client import EasyvereinClient, EasyvereinError
+from larpmanager.utils.services.easyverein.invoice import find_booking_project_id
 
 
 class EventCharactersPdfForm(PdfStyleConfigMixin, ConfigForm):
@@ -331,10 +333,6 @@ class OrgaConfigForm(ConfigForm):
         short = str(cleaned_data.get("easyverein_project") or "").strip()
         if not short or short == str(self.initial.get("easyverein_project") or "").strip():
             return
-        # Imported here: the EasyVerein services import the PDF utilities, which import the forms
-        from larpmanager.utils.services.easyverein.client import EasyvereinClient, EasyvereinError  # noqa: PLC0415
-        from larpmanager.utils.services.easyverein.invoice import find_booking_project_id  # noqa: PLC0415
-
         try:
             project_id = find_booking_project_id(
                 EasyvereinClient(self.instance.association_id, interactive=True), short
