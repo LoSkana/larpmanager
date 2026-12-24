@@ -35,7 +35,7 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.core.cache import cache
-from django.core.exceptions import ObjectDoesNotExist, PermissionDenied
+from django.core.exceptions import ObjectDoesNotExist
 from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
 from django.db import transaction
 from django.db.models import Avg, Count, Min, Sum
@@ -59,7 +59,6 @@ from django.utils.translation import get_language, gettext_lazy as _, override
 from django.views.decorators.cache import cache_page
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
-from django_otp import user_has_device
 from django_ratelimit.core import is_ratelimited
 from django_ratelimit.decorators import ratelimit
 
@@ -105,6 +104,7 @@ from larpmanager.models.registration import Registration, TicketTier
 from larpmanager.models.utils import my_uuid_short, safe_image_url
 from larpmanager.utils.auth.admin import check_lm_admin
 from larpmanager.utils.auth.permission import has_association_permission, has_event_permission
+from larpmanager.utils.auth.second_factor import mark_second_factor_passed
 from larpmanager.utils.auth.sso import safe_local_url
 from larpmanager.utils.core.base import get_context, get_event_context
 from larpmanager.utils.core.client_ip import get_client_ip
@@ -1876,14 +1876,11 @@ def debug_user(request: HttpRequest, member_id: int) -> HttpResponse:
     """Login as a specific user for debugging purposes, recording it in the audit log.
 
     Available only in the development and test environments.
-    Admins with an OTP device must have verified it in the current session.
     """
     if request.enviro not in ["dev", "test"]:
         raise Http404
 
     check_lm_admin(request)
-    if user_has_device(request.user) and not request.user.is_verified():
-        raise PermissionDenied
 
     member = get_object_or_404(Member, pk=member_id)
     Log.objects.create(
@@ -1901,6 +1898,8 @@ def debug_user(request: HttpRequest, member_id: int) -> HttpResponse:
         ),
     )
     login(request, member.user, backend=get_user_backend())
+    # The admin does not hold the OTP device of the member
+    mark_second_factor_passed(request, member.user)
     return redirect("/")
 
 

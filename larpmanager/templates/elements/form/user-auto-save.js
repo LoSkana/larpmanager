@@ -13,7 +13,10 @@ var lm_auto_save = {
     // field that must be filled before a not-yet-created element is auto-saved for the first time;
     // empty when the form always edits an already existing element (no such gating needed)
     required_field: '{{ auto_save_required_field|default_if_none:"id_name" }}',
+    login_text: '{% filter escapejs %}{% trans "You need to log in again: do it in another tab, then come back here to save" %}{% endfilter %}',
     running: false,
+    // warning of the last failed save, closed by the next good one
+    toast: null,
     last_data: null
 };
 
@@ -29,7 +32,7 @@ function lmAutoSaveData() {
 }
 
 function lmAutoSaveWarn(text) {
-    $.toast({
+    lm_auto_save.toast = $.toast({
         text: text,
         showHideTransition: 'slide',
         icon: 'error',
@@ -47,7 +50,7 @@ function lmAutoSaveSubmit() {
     var data = lmAutoSaveData();
 
     // nothing changed since the last save
-    if (data === lm_auto_save.last_data) return;
+    if (withoutCsrf(data) === lm_auto_save.last_data) return;
 
     // a not-yet-created element is auto-saved only once its required field is filled
     if (!$('#base_updated').val() && lm_auto_save.required_field
@@ -61,10 +64,17 @@ function lmAutoSaveSubmit() {
         url: lm_auto_save.url,
         data: data + "&ajax=1",
         timeout: lm_auto_save.timeout
-    }).done(function() {
-        lm_auto_save.last_data = data;
-    }).fail(function() {
-        lmAutoSaveWarn('{% trans "Network or server error" %}');
+    }).done(function(response) {
+        if (isLoginPage(response)) {
+            lmAutoSaveWarn(lm_auto_save.login_text);
+            return;
+        }
+        lm_auto_save.last_data = withoutCsrf(data);
+        if (lm_auto_save.toast) lm_auto_save.toast.reset();
+        lm_auto_save.toast = null;
+    }).fail(function(xhr) {
+        lmAutoSaveWarn(xhr.status === 401 ? lm_auto_save.login_text :
+            xhr.status === 409 ? '{% filter escapejs %}{% trans "This page was opened with another account: copy the text you want to keep, then reload it" %}{% endfilter %}' : '{% trans "Network or server error" %}');
     }).always(function() {
         lm_auto_save.running = false;
     });
@@ -125,7 +135,7 @@ window.addEventListener('DOMContentLoaded', function() {
             lmAutoSaveRestoreDraft(draftData);
         }
 
-        lm_auto_save.last_data = lmAutoSaveData();
+        lm_auto_save.last_data = withoutCsrf(lmAutoSaveData());
 
         setInterval(lmAutoSaveSubmit, lm_auto_save.interval);
 

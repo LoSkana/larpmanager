@@ -23,6 +23,8 @@ from typing import Any
 
 from django.http import Http404, HttpRequest
 
+from larpmanager.utils.auth.second_factor import is_second_factor_missing
+
 
 def is_lm_admin(request: HttpRequest) -> bool:
     """Check if user is a LarpManager administrator."""
@@ -30,10 +32,10 @@ def is_lm_admin(request: HttpRequest) -> bool:
     if not hasattr(request.user, "member"):
         return False
 
-    # Superusers always have admin privileges
+    # Superusers have admin privileges, once passed the second factor if they have an OTP device
     # TODO: Implement admin group membership check
     # This should verify if user belongs to LarpManager admin group
-    return request.user.is_superuser
+    return request.user.is_superuser and not is_second_factor_missing(request)
 
 
 def check_lm_admin(request: HttpRequest) -> dict[str, Any]:

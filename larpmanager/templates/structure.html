@@ -198,6 +198,30 @@ window['dt_language'] = {
             }
             return null;
         }
+        // Member this page was opened with. Always sent along with the current CSRF token, so the
+        // server can refuse the data if another tab logged in with another account meanwhile
+        const lmPageMember = '{{ request.user.member.uuid|default:"" }}';
+        function refreshCsrfInputs() {
+            const csrftoken = getCookie('csrftoken');
+            if (!csrftoken) return;
+            document.querySelectorAll('input[name="csrfmiddlewaretoken"]').forEach(function(input) {
+                input.value = csrftoken;
+                if (!lmPageMember || !input.form || input.form.querySelector('input[name="page_member"]')) return;
+                const pageMember = document.createElement('input');
+                pageMember.type = 'hidden';
+                pageMember.name = 'page_member';
+                pageMember.value = lmPageMember;
+                input.after(pageMember);
+            });
+        }
+        // Check if a background request was answered with the login (or OTP) page
+        function isLoginPage(data) {
+            return typeof data === 'string' && /<div class="login[ "]/.test(data);
+        }
+        // Serialized form without the fields changed by refreshCsrfInputs, to tell if its content changed
+        function withoutCsrf(data) {
+            return data.replace(/(^|&)(csrfmiddlewaretoken|page_member)=[^&]*/g, '');
+        }
         function eraseCookie(name) {
             document.cookie = name +'=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
         }
@@ -219,14 +243,28 @@ window['dt_language'] = {
 
         $(document).ready(function() {
 
-            const csrftoken = getCookie('csrftoken');
+            // The cookie is read at each request, as a login in another tab replaces the token
             $.ajaxSetup({
                 beforeSend: function(xhr, settings) {
                     if (!(/^GET|HEAD|OPTIONS|TRACE$/.test(settings.type)) && !this.crossDomain) {
+                        const csrftoken = getCookie('csrftoken');
+                        if (!csrftoken) return;
                         xhr.setRequestHeader("X-CSRFToken", csrftoken);
+                        xhr.setRequestHeader("X-Page-Member", lmPageMember);
+                        // The token in the data, if any, prevails over the header
+                        if (typeof settings.data === 'string') {
+                            settings.data = settings.data.replace(/(^|&)csrfmiddlewaretoken=[^&]*/g, '$1csrfmiddlewaretoken=' + csrftoken);
+                        } else if (settings.data instanceof FormData && settings.data.has('csrfmiddlewaretoken')) {
+                            settings.data.set('csrfmiddlewaretoken', csrftoken);
+                        }
                     }
                 }
             });
+
+            // Same for the forms, when sent or when coming back to this tab
+            document.addEventListener('submit', refreshCsrfInputs, true);
+            document.addEventListener('visibilitychange', refreshCsrfInputs);
+            window.addEventListener('focus', refreshCsrfInputs);
 
             $('#sidebar-open, #sidebar-close').click(function() {
                 sidebar();

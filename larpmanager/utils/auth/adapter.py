@@ -34,6 +34,7 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
 
 from larpmanager.cache.skin import get_host_base_domain
+from larpmanager.utils.auth.second_factor import refuse_social_connect
 from larpmanager.utils.auth.sso import pop_login_slug, pop_pending_next_url
 from larpmanager.utils.services.easyverein.login import (
     EASYVEREIN_PROVIDER,
@@ -191,6 +192,9 @@ class MySocialAccountAdapter(DefaultSocialAccountAdapter):
             - No action taken if user already exists or has no email
 
         """
+        # Before the match by email, that connects the account on its own
+        refuse_social_connect(request, sociallogin)
+
         user = sociallogin.user
         easyverein = sociallogin.account.provider == EASYVEREIN_PROVIDER
         claims = self.check_easyverein_login(request, sociallogin) if easyverein else {}

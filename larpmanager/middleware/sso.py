@@ -21,6 +21,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from larpmanager.middleware.base import is_background_request
 from larpmanager.utils.auth.sso import extract_after_login_slug, stash_login_slug, stash_pending_next_url
 
 if TYPE_CHECKING:
@@ -60,7 +61,8 @@ class SocialLoginTargetMiddleware:
         path = request.path
         is_social_entry = path.startswith(SOCIAL_LOGIN_PREFIX) and path.endswith(LOGIN_SIGNUP_ENTRY_SUFFIXES)
         is_credential_entry = path in LOGIN_SIGNUP_ENTRY_PATHS
-        if is_social_entry or is_credential_entry:
+        # A background request sent to the login page is no login attempt: its url is not a page to go back to
+        if (is_social_entry or is_credential_entry) and not is_background_request(request):
             next_url = request.GET.get("next") or request.POST.get("next")
             if next_url:
                 stash_pending_next_url(request, next_url)

@@ -1443,6 +1443,9 @@ msgstr "Kumppanit"
 msgid "Passport"
 msgstr "Passi"
 
+msgid "Password"
+msgstr "Salasana"
+
 msgid "Payments"
 msgstr "Maksut"
 
@@ -3642,6 +3645,9 @@ msgstr "Varastoalue"
 msgid "Warehouse tags"
 msgstr "Varaston tunnisteet"
 
+msgid "Wrong password"
+msgstr "Väärä salasana"
+
 msgid "Your character"
 msgstr "Hahmosi"
 
@@ -3660,6 +3666,9 @@ msgstr "%(name)s:n myöntämät"
 
 msgid "Ability missing"
 msgstr "Taito puuttuu"
+
+msgid "Account changed"
+msgstr "Tili vaihtunut"
 
 msgid "Add to xp award"
 msgstr "Lisää XP-myöntämiseen"
@@ -8640,6 +8649,9 @@ msgstr "Sinut on kutsuttu rooliin: %(role)s"
 msgid "Your gifted registration has been redeemed!"
 msgstr "Sinulle lahjoitettu ilmoittautuminen on lunastettu!"
 
+msgid "Your login has expired, please log in again"
+msgstr "Kirjautumisesi on vanhentunut, kirjaudu uudelleen sisään"
+
 msgid "(Optional) Maximum number of spots available"
 msgstr "(Valinnainen) Käytettävissä olevien paikkojen enimmäismäärä"
 
@@ -9449,6 +9461,9 @@ msgstr "Osallistumismaksujen kokonaismäärä alennettu alennusten avulla"
 msgid "View all deadlines that must be met for this event"
 msgstr "Näytä kaikki tämän tapahtuman määräajat, jotka on noudatettava"
 
+msgid "Wrong password or code, the device was not removed"
+msgstr "Väärä salasana tai koodi, laitetta ei poistettu"
+
 msgid "You can now scan QR codes to check-in participants"
 msgstr "Voit nyt skannata QR-koodeja kirjauttaaksesi osallistujia sisään"
 
@@ -10099,6 +10114,9 @@ msgstr "Valmis järjestämään omia pelejäsi? Organisaatiosi on ilmainen."
 msgid "Reduce the sidebar to gain more space, or enlarge it again"
 msgstr "Pienennä sivupalkkia saadaksesi lisää tilaa tai suurenna se uudelleen"
 
+msgid "Remove your authenticator device before setting a password"
+msgstr "Poista todennuslaitteesi ennen salasanan asettamista"
+
 msgid "Sign up for the event, or update your registration options"
 msgstr "Ilmoittaudu tapahtumaan tai päivitä ilmoittautumisasetuksesi"
 
@@ -10544,6 +10562,9 @@ msgstr ""
 msgid "The answer to this question is only visible to the participant"
 msgstr "Vastaus tähän kysymykseen näkyy vain osallistujalle"
 
+msgid "The password of your main account changed, please log in again"
+msgstr "Päätilisi salasana on vaihtunut, kirjaudu uudelleen sisään"
+
 msgid "These are the workshops you must complete before you can play."
 msgstr "Nämä työpajat sinun on suoritettava ennen kuin voit pelata."
 
@@ -10920,6 +10941,11 @@ msgstr ""
 "Luettelo uutiskirjeen tilaajista, jotka eivät ole vielä pelanneet tätä "
 "tapahtumaa:"
 
+msgid "Log in again in another tab, then come back here to send the scans"
+msgstr ""
+"Kirjaudu uudelleen sisään toisessa välilehdessä ja palaa sitten tänne "
+"lähettämään skannaukset"
+
 msgid "Manage all warehouse items, their containers, tags, and quantities"
 msgstr ""
 "Hallinnoi kaikkia varastotuotteita, niiden säiliöitä, tunnisteita ja määriä"
@@ -10934,6 +10960,9 @@ msgid "Next payment: %(quota)s%(currency)s, expected within %(days)s days"
 msgstr ""
 "Seuraava maksu: %(quota)s%(currency)s, odotettavissa %(days)s päivän "
 "kuluessa"
+
+msgid "Remove your authenticator device before connecting another account"
+msgstr "Poista todennuslaitteesi ennen toisen tilin yhdistämistä"
 
 msgid "Select the types of writing elements that this question applies to"
 msgstr ""
@@ -11229,6 +11258,9 @@ msgstr "Maksujen eräpäivät jaetaan tasan ilmoittautumispäivästä alkaen."
 msgid "Present (in the relationships of this character is present the other)"
 msgstr "Läsnä (tämän hahmon suhteissa toinen hahmo on läsnä)"
 
+msgid "Remove your authenticator device before changing your email addresses"
+msgstr "Poista todennuslaitteesi ennen sähköpostiosoitteidesi muuttamista"
+
 msgid "Select the files to upload (must be in CSV format, encoded in UTF-8):"
 msgstr ""
 "Valitse ladattavat tiedostot (niiden on oltava CSV-muodossa ja "
@@ -11344,6 +11376,11 @@ msgid "These will be automatically applied when you register for a new event."
 msgstr ""
 "Nämä asetukset otetaan käyttöön automaattisesti, kun ilmoittaudut uuteen "
 "tapahtumaan."
+
+msgid "This page was opened with another account: reload it to send the scans"
+msgstr ""
+"Tämä sivu avattiin toisella tilillä: lataa se uudelleen lähettääksesi "
+"skannaukset"
 
 msgid "Upload this archive? Its photos and videos will be added to the album."
 msgstr "Ladataanko tämä arkisto? Sen kuvat ja videot lisätään albumiin."
@@ -11638,6 +11675,11 @@ msgstr ""
 "organisaatioosi"
 
 msgid ""
+"The page you sent was opened with another account, so nothing was saved."
+msgstr ""
+"Lähettämäsi sivu oli avattu toisella tilillä, joten mitään ei tallennettu."
+
+msgid ""
 "The reservation of these discounts has expired, so they were not applied"
 msgstr "Näiden alennusten varaus on vanhentunut, joten niitä ei käytetty"
 
@@ -11779,6 +11821,12 @@ msgstr ""
 msgid ""
 "The collection is ready to be delivered, give this link to the recipient:"
 msgstr "Keräys on valmis toimitettavaksi, anna tämä linkki vastaanottajalle:"
+
+msgid ""
+"The data you just sent was not saved: enter the code, then send it again."
+msgstr ""
+"Juuri lähettämiäsi tietoja ei tallennettu: syötä koodi ja lähetä ne sitten "
+"uudelleen."
 
 msgid ""
 "This payment has already been completed, you have not been charged again."
@@ -12035,6 +12083,12 @@ msgid ""
 msgstr ""
 "Voit peruuttaa suostumuksesi tietojen jakamiseen napsauttamalla siihen "
 "liittyvää linkkiä."
+
+msgid ""
+"You need to log in again: do it in another tab, then come back here to save"
+msgstr ""
+"Sinun täytyy kirjautua uudelleen sisään: tee se toisessa välilehdessä ja "
+"palaa sitten tänne tallentamaan"
 
 msgid ""
 "You will continue to receive communications related to those registrations."
@@ -13962,6 +14016,13 @@ msgid ""
 msgstr ""
 "Nayta jokaisen sivun ylareunassa organisaation, hahmon ja tapahtuman nimi."
 
+msgid ""
+"This page was opened with another account: copy the text you want to keep, "
+"then reload it"
+msgstr ""
+"Tämä sivu avattiin toisella tilillä: kopioi teksti, jonka haluat säilyttää, "
+"ja lataa sivu sitten uudelleen"
+
 #, python-format
 msgid ""
 "To participate in this event, you will have to pay the %(year)s annual "
@@ -14026,6 +14087,13 @@ msgid ""
 msgstr ""
 "Osoita tämä varastotuote yhdelle tai useammalle tapahtuma-alueelle ja "
 "määritä määrä kullekin."
+
+msgid ""
+"Go back to copy the text you want to keep, then open the page again with the"
+" right account"
+msgstr ""
+"Palaa takaisin kopioimaan teksti, jonka haluat säilyttää, ja avaa sivu "
+"sitten uudelleen oikealla tilillä"
 
 #, python-format
 msgid ""

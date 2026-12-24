@@ -1443,6 +1443,9 @@ msgstr "Partners"
 msgid "Passport"
 msgstr "Paspoort"
 
+msgid "Password"
+msgstr "Wachtwoord"
+
 msgid "Payments"
 msgstr "Betalingen"
 
@@ -3642,6 +3645,9 @@ msgstr "Magazijngebied"
 msgid "Warehouse tags"
 msgstr "Magazijn tags"
 
+msgid "Wrong password"
+msgstr "Verkeerd wachtwoord"
+
 msgid "Your character"
 msgstr "Je personage"
 
@@ -3660,6 +3666,9 @@ msgstr "Toewijzingen van %(name)s"
 
 msgid "Ability missing"
 msgstr "Vermogen ontbreekt"
+
+msgid "Account changed"
+msgstr "Account gewijzigd"
 
 msgid "Add to xp award"
 msgstr "Toevoegen aan XP-toekenning"
@@ -8640,6 +8649,9 @@ msgstr "Je bent uitgenodigd voor de rol: %(role)s"
 msgid "Your gifted registration has been redeemed!"
 msgstr "Je geschonken registratie is verzilverd!"
 
+msgid "Your login has expired, please log in again"
+msgstr "Je sessie is verlopen, log opnieuw in"
+
 msgid "(Optional) Maximum number of spots available"
 msgstr "(Optioneel) Maximumaantal beschikbare plaatsen"
 
@@ -9460,6 +9472,10 @@ msgstr "Totale deelnamekosten verlaagd door kortingen"
 msgid "View all deadlines that must be met for this event"
 msgstr "Bekijk alle deadlines die je voor dit evenement moet halen"
 
+msgid "Wrong password or code, the device was not removed"
+msgstr ""
+"Verkeerd wachtwoord of verkeerde code, het apparaat is niet verwijderd"
+
 msgid "You can now scan QR codes to check-in participants"
 msgstr "Je kunt nu QR-codes scannen om deelnemers in te checken"
 
@@ -10133,6 +10149,9 @@ msgid "Reduce the sidebar to gain more space, or enlarge it again"
 msgstr ""
 "Verklein de zijbalk om meer ruimte te krijgen, of maak hem weer groter"
 
+msgid "Remove your authenticator device before setting a password"
+msgstr "Verwijder je authenticatieapparaat voordat je een wachtwoord instelt"
+
 msgid "Sign up for the event, or update your registration options"
 msgstr "Schrijf je in voor het evenement, of pas je inschrijvingsopties aan"
 
@@ -10606,6 +10625,9 @@ msgstr ""
 msgid "The answer to this question is only visible to the participant"
 msgstr "Het antwoord op deze vraag is alleen zichtbaar voor de deelnemer"
 
+msgid "The password of your main account changed, please log in again"
+msgstr "Het wachtwoord van je hoofdaccount is gewijzigd, log opnieuw in"
+
 msgid "These are the workshops you must complete before you can play."
 msgstr "Dit zijn de workshops die je moet voltooien voordat je kunt spelen."
 
@@ -11017,6 +11039,11 @@ msgid "List of newsletter subscribers who have not yet played this event:"
 msgstr ""
 "Lijst van nieuwsbriefabonnees die dit evenement nog niet hebben gespeeld:"
 
+msgid "Log in again in another tab, then come back here to send the scans"
+msgstr ""
+"Log opnieuw in via een ander tabblad en kom dan hier terug om de scans te "
+"verzenden"
+
 msgid "Manage all warehouse items, their containers, tags, and quantities"
 msgstr "Beheer alle magazijnartikelen, hun containers, labels en hoeveelheden"
 
@@ -11030,6 +11057,10 @@ msgid "Next payment: %(quota)s%(currency)s, expected within %(days)s days"
 msgstr ""
 "Volgende betaling: %(quota)s%(currency)s, naar verwachting binnen %(days)s "
 "dagen"
+
+msgid "Remove your authenticator device before connecting another account"
+msgstr ""
+"Verwijder je authenticatieapparaat voordat je een ander account koppelt"
 
 msgid "Select the types of writing elements that this question applies to"
 msgstr ""
@@ -11362,6 +11393,10 @@ msgstr ""
 msgid "Present (in the relationships of this character is present the other)"
 msgstr "Aanwezig (in de relaties van dit personage is de ander aanwezig)"
 
+msgid "Remove your authenticator device before changing your email addresses"
+msgstr ""
+"Verwijder je authenticatieapparaat voordat je je e-mailadressen wijzigt"
+
 msgid "Select the files to upload (must be in CSV format, encoded in UTF-8):"
 msgstr ""
 "Selecteer de bestanden die je wilt uploaden (moeten in CSV-indeling zijn, "
@@ -11486,6 +11521,11 @@ msgid "These will be automatically applied when you register for a new event."
 msgstr ""
 "Deze worden automatisch toegepast als je je aanmeldt voor een nieuw "
 "evenement."
+
+msgid "This page was opened with another account: reload it to send the scans"
+msgstr ""
+"Deze pagina is met een ander account geopend: laad de pagina opnieuw om de "
+"scans te verzenden"
 
 msgid "Upload this archive? Its photos and videos will be added to the album."
 msgstr ""
@@ -11807,6 +11847,12 @@ msgstr ""
 "te nemen met je organisatie"
 
 msgid ""
+"The page you sent was opened with another account, so nothing was saved."
+msgstr ""
+"De pagina die je hebt verzonden was met een ander account geopend, dus er is"
+" niets opgeslagen."
+
+msgid ""
 "The reservation of these discounts has expired, so they were not applied"
 msgstr ""
 "De reservering van deze kortingen is verlopen, dus ze zijn niet toegepast"
@@ -11955,6 +12001,12 @@ msgid ""
 msgstr ""
 "De inzameling is klaar om te worden overhandigd, geef deze link aan de "
 "ontvanger:"
+
+msgid ""
+"The data you just sent was not saved: enter the code, then send it again."
+msgstr ""
+"De gegevens die je net hebt verzonden zijn niet opgeslagen: voer de code in "
+"en verzend ze daarna opnieuw."
 
 msgid ""
 "This payment has already been completed, you have not been charged again."
@@ -12233,6 +12285,12 @@ msgid ""
 msgstr ""
 "Je kunt je toestemming voor het delen van gegevens intrekken door op de "
 "betreffende link te klikken."
+
+msgid ""
+"You need to log in again: do it in another tab, then come back here to save"
+msgstr ""
+"Je moet opnieuw inloggen: doe dat in een ander tabblad en kom dan hier terug"
+" om op te slaan"
 
 msgid ""
 "You will continue to receive communications related to those registrations."
@@ -14240,6 +14298,13 @@ msgstr ""
 "Toon bovenaan elke pagina de naam van de organisatie, van het personage en "
 "van het evenement."
 
+msgid ""
+"This page was opened with another account: copy the text you want to keep, "
+"then reload it"
+msgstr ""
+"Deze pagina is met een ander account geopend: kopieer de tekst die je wilt "
+"bewaren en laad de pagina daarna opnieuw"
+
 #, python-format
 msgid ""
 "To participate in this event, you will have to pay the %(year)s annual "
@@ -14304,6 +14369,13 @@ msgid ""
 msgstr ""
 "Wijs dit magazijnitem toe aan een of meer zones van het evenement en stel "
 "voor elke zone een hoeveelheid in."
+
+msgid ""
+"Go back to copy the text you want to keep, then open the page again with the"
+" right account"
+msgstr ""
+"Ga terug om de tekst te kopiëren die je wilt bewaren en open de pagina "
+"daarna opnieuw met het juiste account"
 
 #, python-format
 msgid ""

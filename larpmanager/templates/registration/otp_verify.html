@@ -5,6 +5,11 @@
 {% endblock title %}
 {% block content %}
     <div class="login">
+        {% if data_lost %}
+            <p>
+                <b>{% trans "The data you just sent was not saved: enter the code, then send it again." %}</b>
+            </p>
+        {% endif %}
         <p>{% trans "Enter the 6-digit code from your authenticator app." %}</p>
         <form method="post">
             {% csrf_token %}

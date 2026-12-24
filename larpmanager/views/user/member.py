@@ -35,6 +35,7 @@ from django.contrib import messages
 from django.contrib.auth import login, user_logged_in
 from django.contrib.auth.backends import ModelBackend
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.hashers import check_password
 from django.contrib.auth.models import User, update_last_login
 from django.contrib.auth.signals import user_login_failed
 from django.contrib.auth.views import redirect_to_login
@@ -102,6 +103,16 @@ from larpmanager.models.miscellanea import (
 from larpmanager.models.registration import Registration, RegistrationCharacterRel
 from larpmanager.models.utils import generate_id
 from larpmanager.models.writing import CharacterConfig
+from larpmanager.utils.auth.second_factor import (
+    OTP_DATA_LOST_SESSION_KEY,
+    OTP_NEXT_URL_SESSION_KEY,
+    OTP_PENDING_USER_SESSION_KEY,
+    OTP_RESUMED_URL_SESSION_KEY,
+    end_otp_challenge,
+    get_otp_pending_user,
+    login_switched_account,
+    restore_login_state,
+)
 from larpmanager.utils.auth.sso import (
     PENDING_LOGIN_TOKEN_SESSION_KEY,
     consume_session_token,
@@ -1234,7 +1245,9 @@ def _switch_account(request: HttpRequest, target_user: User, success_message: st
     try:
         # Log in as the target user with a configured model backend, since delegated users
         # have no EmailAddress records and a backend missing from the settings ends the session
-        login(request, target_user, backend=_switch_backend())
+        if not login_switched_account(request, target_user, _switch_backend()):
+            messages.error(request, _("The password of your main account changed, please log in again"))
+            return redirect("login")
         # Explicitly save the session to ensure login persists
         request.session.save()
     finally:
@@ -1352,17 +1365,59 @@ def _configs_character_rels(character_rels: list[RegistrationCharacterRel]) -> N
         rel.character.configs_dict = configs_mapping.get(rel.character_id, {})
 
 
+def _knows_password(user: User) -> bool:
+    """Check if the user has a password they know: social logins have none, delegated accounts a random one."""
+    return user.has_usable_password() and not user.member.parent_id
+
+
+def _is_password_right(user: User, password: str) -> bool:
+    """Check the password without renewing its hash, as User.check_password does: it would end the session."""
+    return check_password(password, user.password)
+
+
+def _confirm_identity(user: User, password: str, token: str) -> bool:
+    """Check an OTP code of the user, along with their password if they know it."""
+    if _knows_password(user) and not _is_password_right(user, password):
+        return False
+    return match_token(user, token) is not None
+
+
+def _enroll_device(request: HttpRequest, form: OTPConfirmForm, pending: TOTPDevice) -> bool:
+    """Confirm the pending device if the password, when asked, and the code are right."""
+    if not form.is_valid():
+        return False
+    if "password" in form.fields and not _is_password_right(request.user, form.cleaned_data["password"]):
+        user_login_failed.send(sender=__name__, credentials={"username": request.user.username}, request=request)
+        form.add_error("password", _("Wrong password"))
+        return False
+    if not pending.verify_token(form.cleaned_data["token"]):
+        messages.error(request, _("Invalid code, please try again"))
+        return False
+    pending.confirmed = True
+    pending.save()
+    otp_login(request, pending)
+    return True
+
+
 @login_required
 def security(request: HttpRequest) -> HttpResponse:
     """Manage TOTP device setup and deletion for the current user."""
     context = get_context(request)
 
     confirmed_devices = list(TOTPDevice.objects.filter(user=request.user, confirmed=True))
+    ask_password = _knows_password(request.user)
 
     if request.method == "POST":
         action = request.POST.get("action")
+        credentials = {"username": request.user.username}
+        if not AxesProxyHandler.is_allowed(request, credentials):
+            return get_lockout_response(request, credentials=credentials)
 
         if action == "delete":
+            if not _confirm_identity(request.user, request.POST.get("password", ""), request.POST.get("token", "")):
+                user_login_failed.send(sender=__name__, credentials=credentials, request=request)
+                messages.error(request, _("Wrong password or code, the device was not removed"))
+                return redirect("security")
             device_id = request.POST.get("device_id")
             TOTPDevice.objects.filter(pk=device_id, user=request.user).delete()
             messages.success(request, _("Authenticator device removed"))
@@ -1372,22 +1427,16 @@ def security(request: HttpRequest) -> HttpResponse:
             pending = TOTPDevice.objects.filter(user=request.user, confirmed=False).first()
             if pending is None:
                 return redirect("security")
-            form = OTPConfirmForm(request.POST)
-            if form.is_valid():
-                token = form.cleaned_data["token"]
-                if pending.verify_token(token):
-                    pending.confirmed = True
-                    pending.save()
-                    otp_login(request, pending)
-                    messages.success(request, _("Authenticator app configured successfully"))
-                    return redirect("security")
-                messages.error(request, _("Invalid code, please try again"))
+            form = OTPConfirmForm(request.POST, ask_password=ask_password)
+            if _enroll_device(request, form, pending):
+                messages.success(request, _("Authenticator app configured successfully"))
+                return redirect("security")
             context["confirm_form"] = form
         else:
-            context["confirm_form"] = OTPConfirmForm()
+            context["confirm_form"] = OTPConfirmForm(ask_password=ask_password)
     else:
         TOTPDevice.objects.filter(user=request.user, confirmed=False).delete()
-        context["confirm_form"] = OTPConfirmForm()
+        context["confirm_form"] = OTPConfirmForm(ask_password=ask_password)
 
     if not confirmed_devices:
         pending = TOTPDevice.objects.get_or_create(user=request.user, name="default", confirmed=False)[0]
@@ -1399,25 +1448,24 @@ def security(request: HttpRequest) -> HttpResponse:
         context["qr_code_data"] = qr_data
 
     context["devices"] = confirmed_devices
+    context["ask_password"] = ask_password
     return render(request, "larpmanager/member/security.html", context)
 
 
 def otp_verify(request: HttpRequest) -> HttpResponse:
     """Second-step OTP verification after credential login."""
-    user_id = request.session.get("otp_pending_user_id")
-    if not user_id:
+    if not request.session.get(OTP_PENDING_USER_SESSION_KEY):
         return redirect("login")
 
-    try:
-        user = User.objects.get(pk=user_id)
-    except User.DoesNotExist:
-        del request.session["otp_pending_user_id"]
-        return redirect("login")
+    user = get_otp_pending_user(request)
+    if user is None:
+        next_url = safe_local_url(end_otp_challenge(request)[0])
+        messages.error(request, _("Your login has expired, please log in again"))
+        return redirect_to_login(next_url, reverse("login")) if next_url else redirect("login")
 
     credentials = {"username": user.username}
     if not AxesProxyHandler.is_allowed(request, credentials):
-        request.session.pop("otp_pending_user_id", None)
-        request.session.pop("otp_next_url", None)
+        end_otp_challenge(request)
         return get_lockout_response(request, credentials=credentials)
 
     if request.method == "POST":
@@ -1429,8 +1477,9 @@ def otp_verify(request: HttpRequest) -> HttpResponse:
                 user.backend = get_user_backend()
                 login(request, user)
                 otp_login(request, device)
-                request.session.pop("otp_pending_user_id", None)
-                next_url = request.session.pop("otp_next_url", None)
+                next_url, data_lost = end_otp_challenge(request)
+                if data_lost:
+                    request.session[OTP_RESUMED_URL_SESSION_KEY] = next_url
                 welcome_user(request, user)
                 return redirect(next_url or conf_settings.LOGIN_REDIRECT_URL)
             user_login_failed.send(sender=__name__, credentials=credentials, request=request)
@@ -1440,8 +1489,9 @@ def otp_verify(request: HttpRequest) -> HttpResponse:
 
     context = get_optional_context(request)
     context["form"] = form
-    next_url = safe_local_url(request.session.get("otp_next_url"))
+    next_url = safe_local_url(request.session.get(OTP_NEXT_URL_SESSION_KEY))
     context["next_url"] = next_url if next_url != "/" else None
+    context["data_lost"] = request.session.get(OTP_DATA_LOST_SESSION_KEY)
     return render(request, "registration/otp_verify.html", context)
 
 
@@ -1477,6 +1527,7 @@ def login_token_confirm(request: HttpRequest) -> HttpResponse:
             return redirect(next_url)
         welcome_user(request, user)
         login(request, user, backend=get_user_backend())
+        restore_login_state(request, user, second_factor=stored[2], main_account=stored[3])
         return redirect(next_url)
 
     context = get_optional_context(request)

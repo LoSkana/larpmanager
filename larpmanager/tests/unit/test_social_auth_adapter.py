@@ -538,6 +538,7 @@ class TestAfterLogin:
         request = RequestFactory().get(path, params or {}, HTTP_HOST="larpmanager.com")
         request.user = Mock(is_authenticated=True, id=1)
         request.enviro = "prod"
+        request.session = {}
         return request
 
     def test_redirects_to_next_with_token(self) -> None:

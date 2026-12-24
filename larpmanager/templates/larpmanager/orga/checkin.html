@@ -91,6 +91,8 @@
     unknownQr: "{% filter escapejs %}{% trans "Unknown QR code for this event." %}{% endfilter %}",
     checkedIn: "{% filter escapejs %}{% trans "Checked in:" %}{% endfilter %}",
     scanRejected: "{% filter escapejs %}{% trans "Scan rejected:" %}{% endfilter %}",
+    otherAccount: "{% filter escapejs %}{% trans "This page was opened with another account: reload it to send the scans" %}{% endfilter %}",
+    loginNeeded: "{% filter escapejs %}{% trans "Log in again in another tab, then come back here to send the scans" %}{% endfilter %}",
     confirmCheckin: "{% filter escapejs %}{% trans "Confirm check-in for" %}{% endfilter %}"
   };
 
@@ -99,6 +101,8 @@
 
   var searchText = "";
   var lastScanUuid = null;
+  var flushing = false;
+  var syncWarning = "";
 
   function escapeHtml(text) {
     var div = document.createElement("div");
@@ -151,7 +155,7 @@
   function saveQueue(queue) {
     window.localStorage.setItem(QUEUE_KEY, JSON.stringify(queue));
     document.getElementById("checkin_queue_count").textContent =
-      queue.length ? (TXT.pendingSync + " " + queue.length) : "";
+      queue.length ? (TXT.pendingSync + " " + queue.length + (syncWarning ? " - " + syncWarning : "")) : "";
   }
 
   function renderSummary() {
@@ -194,7 +198,9 @@
     fetch(SCAN_URL, {
       method: "POST",
       headers: {
-        "X-CSRFToken": CSRF_TOKEN,
+        // A login in another tab replaces the token this page was opened with
+        "X-CSRFToken": getCookie("csrftoken") || CSRF_TOKEN,
+        "X-Page-Member": lmPageMember,
         "Content-Type": "application/x-www-form-urlencoded"
       },
       body: body.toString()
@@ -212,27 +218,48 @@
   // A 400 response means the server rejected the scan itself (e.g. unknown
   // uuid) - retrying it will never succeed, so drop it instead of requeuing.
   // status 0 means the request never reached the server (offline/network
-  // error) - keep it queued for the next sync attempt.
+  // error) - keep it queued for the next sync attempt. Same for 401, 403
+  // and 409: a new login, or reloading the page, fixes them.
   function isPermanentFailure(status) {
-    return status >= 400 && status < 500;
+    return status >= 400 && status < 500 && [401, 403, 409].indexOf(status) < 0;
+  }
+
+  // What the user has to do for the scans to be accepted, empty if nothing.
+  function getSyncWarning(status, data) {
+    if (status === 409) return TXT.otherAccount;
+    // Without a session the answer is the login page
+    if (status === 401 || status === 403 || (status === 200 && !data)) return TXT.loginNeeded;
+    return "";
   }
 
   function flushQueue() {
     var queue = loadQueue();
-    if (!queue.length) return;
-    var remaining = [];
+    if (flushing || !queue.length) return;
+    flushing = true;
+    var handled = [];
     var pending = queue.length;
     queue.forEach(function (entry) {
       postScan(entry.uuid, entry.scanned_at, function (ok, status, data) {
+        syncWarning = getSyncWarning(status, data);
         if (ok && data && data.row) {
           updateLocalRow(data.row.uuid, data.row.checked_in_at);
-        } else if (!ok && !isPermanentFailure(status)) {
-          remaining.push(entry);
+        }
+        if (ok || isPermanentFailure(status)) {
+          handled.push(entry.uuid + entry.scanned_at);
         }
         pending -= 1;
-        if (pending === 0) saveQueue(remaining);
+        if (pending > 0) return;
+        flushing = false;
+        // Read again, as other scans may have been queued in the meantime
+        saveQueue(loadQueue().filter(function (el) {
+          return handled.indexOf(el.uuid + el.scanned_at) < 0;
+        }));
       });
     });
+  }
+
+  function flushIfOnline() {
+    if (navigator.onLine && !document.hidden) flushQueue();
   }
 
   function setOnlineState() {
@@ -270,12 +297,15 @@
     renderDetail(detailEl, row);
 
     postScan(uuid, scannedAt, function (ok, status, data) {
+      syncWarning = getSyncWarning(status, data);
       if (ok && data && data.row) {
         updateLocalRow(data.row.uuid, data.row.checked_in_at);
+        flushQueue();
       } else if (!isPermanentFailure(status)) {
         var queue = loadQueue();
         queue.push({ uuid: uuid, scanned_at: scannedAt });
         saveQueue(queue);
+        if (syncWarning) detailEl.textContent = syncWarning;
       } else {
         resultEl.textContent = TXT.scanRejected + " " + row.member;
         detailEl.innerHTML = "";
@@ -362,6 +392,9 @@
   });
   window.addEventListener("online", setOnlineState);
   window.addEventListener("offline", setOnlineState);
+  // Coming back from another tab, where the user may have logged in again
+  window.addEventListener("focus", flushIfOnline);
+  document.addEventListener("visibilitychange", flushIfOnline);
 
   renderTable();
   renderSummary();

@@ -33,6 +33,7 @@ import re
 import secrets
 import time
 from typing import TYPE_CHECKING
+from urllib.parse import urlsplit, urlunsplit
 
 from django.core.cache import cache
 from django.utils.http import url_has_allowed_host_and_scheme
@@ -76,6 +77,7 @@ PENDING_AUTH_NEXT_URL_MAX_AGE = SSO_SLUG_MAX_AGE
 AUTH_FLOW_PATHS = ("/register/",)
 AUTH_FLOW_PATH_PREFIXES = (
     "/login/",
+    "/logout/",
     "/signup/",
     "/password_reset/",
     "/reset/",
@@ -92,26 +94,32 @@ _AFTER_LOGIN_RE = re.compile(r"/after_login/(?P<slug>[-\w]+)/")
 
 
 def session_token_key(token: str) -> str:
-    """Return the cache key holding the user id and browser binding of a cross-subdomain token."""
+    """Return the cache key holding the data of a cross-subdomain token."""
     return f"session_token:{token}"
 
 
-def issue_session_token(user_id: int) -> tuple[str, str]:
-    """Create a single use cross-subdomain token for the user, returning it with its browser binding."""
+def issue_session_token(
+    user_id: int, *, second_factor: bool = False, main_account: list | None = None
+) -> tuple[str, str]:
+    """Create a single use cross-subdomain token for the user, returning it with its browser binding.
+
+    second_factor tells if the session issuing the token passed the second factor, main_account
+    is the main account it was switched from, if any (see MAIN_ACCOUNT_SESSION_KEY).
+    """
     token = secrets.token_urlsafe(32)
     binding = secrets.token_urlsafe(32)
-    cache.set(session_token_key(token), [user_id, binding], timeout=SESSION_TOKEN_TTL)
+    cache.set(session_token_key(token), [user_id, binding, second_factor, main_account], timeout=SESSION_TOKEN_TTL)
     return token, binding
 
 
-def read_session_token(token: str) -> tuple[int, str] | None:
-    """Return (user id, browser binding) of a valid cross-subdomain token, None if expired or unknown."""
+def read_session_token(token: str) -> tuple[int, str, bool, list | None] | None:
+    """Return (user id, browser binding, second factor passed, main account) of a valid token, else None."""
     stored = cache.get(session_token_key(token))
     try:
-        user_id, binding = stored
+        user_id, binding, second_factor, main_account = stored
     except (TypeError, ValueError):
         return None
-    return user_id, binding
+    return user_id, binding, second_factor, main_account
 
 
 def consume_session_token(token: str) -> bool:
@@ -209,6 +217,13 @@ def safe_local_url(url: str | None) -> str | None:
     if not url_has_allowed_host_and_scheme(url, allowed_hosts=None):
         return None
     return url
+
+
+def same_host_url(request: HttpRequest, url: str | None) -> str | None:
+    """Return the path and query of a url of this same host, absolute or not, else None."""
+    if not url or not url_has_allowed_host_and_scheme(url, allowed_hosts={request.get_host()}):
+        return None
+    return safe_local_url(urlunsplit(("", "", *urlsplit(url)[2:])))
 
 
 def get_auth_next_url(request: HttpRequest | None) -> str | None:

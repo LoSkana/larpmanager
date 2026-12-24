@@ -48,6 +48,7 @@ from larpmanager.cache.skin import get_host_base_domain
 from larpmanager.forms.member import MyAuthForm
 from larpmanager.models.access import AssociationPermission, EventPermission, PermissionModule
 from larpmanager.models.association import AssociationTextType
+from larpmanager.utils.auth.second_factor import MAIN_ACCOUNT_SESSION_KEY, has_passed_second_factor, start_otp_challenge
 from larpmanager.utils.auth.sso import (
     LOGIN_BINDING_COOKIE,
     SESSION_TOKEN_TTL,
@@ -124,9 +125,7 @@ class MyLoginView(AssocVersionMixin, LoginView):
         """Handle valid login form submission."""
         user = authentication_form.get_user()
         if user_has_device(user):
-            self.request.session["otp_pending_user_id"] = user.pk
-            self.request.session["otp_next_url"] = self.get_success_url()
-            return redirect("otp_verify")
+            return start_otp_challenge(self.request, user, self.get_success_url())
         welcome_user(self.request, user)
         return super().form_valid(authentication_form)
 
@@ -183,7 +182,11 @@ def after_login(request: HttpRequest, subdomain: str, path: str = "") -> HttpRes
         return redirect(target)
 
     # Single use token, bound to this browser by a cookie shared with the subdomains
-    token, binding = issue_session_token(user.id)
+    token, binding = issue_session_token(
+        user.id,
+        second_factor=has_passed_second_factor(request),
+        main_account=request.session.get(MAIN_ACCOUNT_SESSION_KEY),
+    )
 
     # Build redirect URL with subdomain and token, keeping any query of the target
     base_domain = get_base_domain(request)

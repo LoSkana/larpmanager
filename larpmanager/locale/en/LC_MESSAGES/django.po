@@ -2973,6 +2973,9 @@ msgid ""
 "setting each field as mandatory, optional, or absent"
 msgstr ""
 
+msgid "Password"
+msgstr ""
+
 msgid "6-digit code from your authenticator app"
 msgstr ""
 
@@ -6428,6 +6431,15 @@ msgstr ""
 msgid "Requires an ability that is not available."
 msgstr ""
 
+msgid ""
+"You need to log in again: do it in another tab, then come back here to save"
+msgstr ""
+
+msgid ""
+"This page was opened with another account: copy the text you want to keep, "
+"then reload it"
+msgstr ""
+
 msgid "Click or drag photo here (maximum 10 MB)"
 msgstr ""
 
@@ -7516,6 +7528,18 @@ msgid "The requested object does not exist; it may have been deleted recently."
 msgstr ""
 
 msgid "If you think this is an error, get in touch with us to resolve it"
+msgstr ""
+
+msgid "Account changed"
+msgstr ""
+
+msgid ""
+"The page you sent was opened with another account, so nothing was saved."
+msgstr ""
+
+msgid ""
+"Go back to copy the text you want to keep, then open the page again with the "
+"right account"
 msgstr ""
 
 msgid "Access denied"
@@ -10904,6 +10928,12 @@ msgstr ""
 msgid "Scan rejected:"
 msgstr ""
 
+msgid "This page was opened with another account: reload it to send the scans"
+msgstr ""
+
+msgid "Log in again in another tab, then come back here to send the scans"
+msgstr ""
+
 msgid "Confirm check-in for"
 msgstr ""
 
@@ -12298,6 +12328,10 @@ msgstr ""
 msgid "Two-Factor Authentication"
 msgstr ""
 
+msgid ""
+"The data you just sent was not saved: enter the code, then send it again."
+msgstr ""
+
 msgid "Enter the 6-digit code from your authenticator app."
 msgstr ""
 
@@ -13598,6 +13632,9 @@ msgid "Hidden character"
 msgstr ""
 
 msgid "This EasyVerein account does not belong to this organization."
+msgstr ""
+
+msgid "Remove your authenticator device before connecting another account"
 msgstr ""
 
 msgid "Show available characters"
@@ -14973,6 +15010,12 @@ msgstr ""
 msgid "Registration completed successfully!"
 msgstr ""
 
+msgid "Remove your authenticator device before setting a password"
+msgstr ""
+
+msgid "Remove your authenticator device before changing your email addresses"
+msgstr ""
+
 msgid "You have reached the maximum number of pinned pages"
 msgstr ""
 
@@ -15739,13 +15782,25 @@ msgstr ""
 msgid "New delegate user added!"
 msgstr ""
 
+msgid "The password of your main account changed, please log in again"
+msgstr ""
+
+msgid "Wrong password"
+msgstr ""
+
+msgid "Invalid code, please try again"
+msgstr ""
+
+msgid "Wrong password or code, the device was not removed"
+msgstr ""
+
 msgid "Authenticator device removed"
 msgstr ""
 
 msgid "Authenticator app configured successfully"
 msgstr ""
 
-msgid "Invalid code, please try again"
+msgid "Your login has expired, please log in again"
 msgstr ""
 
 msgid "Question saved!"

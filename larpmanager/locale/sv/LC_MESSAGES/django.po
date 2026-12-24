@@ -1443,6 +1443,9 @@ msgstr "Partner"
 msgid "Passport"
 msgstr "Pass"
 
+msgid "Password"
+msgstr "Lösenord"
+
 msgid "Payments"
 msgstr "Betalningar"
 
@@ -3642,6 +3645,9 @@ msgstr "Lagerområde"
 msgid "Warehouse tags"
 msgstr "Lagertaggar"
 
+msgid "Wrong password"
+msgstr "Fel lösenord"
+
 msgid "Your character"
 msgstr "Din karaktär"
 
@@ -3660,6 +3666,9 @@ msgstr "Tilldelningar från %(name)s"
 
 msgid "Ability missing"
 msgstr "Förmåga saknas"
+
+msgid "Account changed"
+msgstr "Kontot har ändrats"
 
 msgid "Add to xp award"
 msgstr "Lägg till i XP-tilldelning"
@@ -8640,6 +8649,9 @@ msgstr "Du har blivit inbjuden till rollen: %(role)s"
 msgid "Your gifted registration has been redeemed!"
 msgstr "Din kostnadsfria registrering har lösts in!"
 
+msgid "Your login has expired, please log in again"
+msgstr "Din inloggning har gått ut, logga in igen"
+
 msgid "(Optional) Maximum number of spots available"
 msgstr "(Valfritt) Maximalt antal tillgängliga platser"
 
@@ -9448,6 +9460,9 @@ msgstr "Totala deltagaravgifter reducerade genom rabatter"
 msgid "View all deadlines that must be met for this event"
 msgstr "Visa alla tidsfrister som måste iakttas för detta evenemang"
 
+msgid "Wrong password or code, the device was not removed"
+msgstr "Fel lösenord eller kod, enheten togs inte bort"
+
 msgid "You can now scan QR codes to check-in participants"
 msgstr "Du kan nu skanna QR-koder för att checka in deltagare"
 
@@ -10084,6 +10099,9 @@ msgstr "Redo att sätta upp dina egna spel? Din organisation är gratis."
 msgid "Reduce the sidebar to gain more space, or enlarge it again"
 msgstr "Minska sidofältet för att få mer utrymme, eller förstora det igen"
 
+msgid "Remove your authenticator device before setting a password"
+msgstr "Ta bort din autentiseringsenhet innan du anger ett lösenord"
+
 msgid "Sign up for the event, or update your registration options"
 msgstr "Anmäl dig till evenemanget eller uppdatera dina anmälningsalternativ"
 
@@ -10511,6 +10529,9 @@ msgstr "Anger hur ofta påminnelsemejl skickas, i dagar (standard: 5)."
 msgid "The answer to this question is only visible to the participant"
 msgstr "Svaret på den här frågan är bara synligt för deltagaren"
 
+msgid "The password of your main account changed, please log in again"
+msgstr "Lösenordet till ditt huvudkonto har ändrats, logga in igen"
+
 msgid "These are the workshops you must complete before you can play."
 msgstr "Detta är de workshops som du måste genomföra innan du kan spela."
 
@@ -10882,6 +10903,11 @@ msgstr ""
 "Lista över nyhetsbrevsprenumeranter som ännu inte har spelat detta "
 "evenemang:"
 
+msgid "Log in again in another tab, then come back here to send the scans"
+msgstr ""
+"Logga in igen i en annan flik och kom sedan tillbaka hit för att skicka "
+"skanningarna"
+
 msgid "Manage all warehouse items, their containers, tags, and quantities"
 msgstr "Hantera alla lagerartiklar, deras behållare, etiketter och antal"
 
@@ -10892,6 +10918,9 @@ msgstr ""
 #, python-format
 msgid "Next payment: %(quota)s%(currency)s, expected within %(days)s days"
 msgstr "Nästa betalning: %(quota)s%(currency)s, förväntas inom %(days)s dagar"
+
+msgid "Remove your authenticator device before connecting another account"
+msgstr "Ta bort din autentiseringsenhet innan du ansluter ett annat konto"
 
 msgid "Select the types of writing elements that this question applies to"
 msgstr "Välj de typer av skrivmoment som den här frågan gäller"
@@ -11187,6 +11216,9 @@ msgid "Present (in the relationships of this character is present the other)"
 msgstr ""
 "Närvarande (i den här rollpersonens relationer är den andra närvarande)"
 
+msgid "Remove your authenticator device before changing your email addresses"
+msgstr "Ta bort din autentiseringsenhet innan du ändrar dina e-postadresser"
+
 msgid "Select the files to upload (must be in CSV format, encoded in UTF-8):"
 msgstr ""
 "Välj de filer som ska laddas upp (måste vara i CSV-format, kodade i UTF-8):"
@@ -11301,6 +11333,11 @@ msgid "These will be automatically applied when you register for a new event."
 msgstr ""
 "Dessa kommer att tillämpas automatiskt när du anmäler dig till ett nytt "
 "evenemang."
+
+msgid "This page was opened with another account: reload it to send the scans"
+msgstr ""
+"Den här sidan öppnades med ett annat konto: ladda om den för att skicka "
+"skanningarna"
 
 msgid "Upload this archive? Its photos and videos will be added to the album."
 msgstr ""
@@ -11590,6 +11627,10 @@ msgstr ""
 "din organisation"
 
 msgid ""
+"The page you sent was opened with another account, so nothing was saved."
+msgstr "Sidan du skickade öppnades med ett annat konto, så inget sparades."
+
+msgid ""
 "The reservation of these discounts has expired, so they were not applied"
 msgstr ""
 "Reservationen för de här rabatterna har gått ut, så de tillämpades inte"
@@ -11732,6 +11773,12 @@ msgstr ""
 msgid ""
 "The collection is ready to be delivered, give this link to the recipient:"
 msgstr "Insamlingen är klar att överlämnas, ge denna länk till mottagaren:"
+
+msgid ""
+"The data you just sent was not saved: enter the code, then send it again."
+msgstr ""
+"Uppgifterna du just skickade sparades inte: ange koden och skicka dem sedan "
+"igen."
 
 msgid ""
 "This payment has already been completed, you have not been charged again."
@@ -11989,6 +12036,12 @@ msgid ""
 msgstr ""
 "Du kan återkalla ditt samtycke till datadelning genom att klicka på den "
 "relaterade länken."
+
+msgid ""
+"You need to log in again: do it in another tab, then come back here to save"
+msgstr ""
+"Du måste logga in igen: gör det i en annan flik och kom sedan tillbaka hit "
+"för att spara"
 
 msgid ""
 "You will continue to receive communications related to those registrations."
@@ -13955,6 +14008,13 @@ msgstr ""
 "Visa hogst upp pa varje sida namnet pa organisationen, karaktaren och "
 "eventet."
 
+msgid ""
+"This page was opened with another account: copy the text you want to keep, "
+"then reload it"
+msgstr ""
+"Den här sidan öppnades med ett annat konto: kopiera texten du vill behålla "
+"och ladda sedan om sidan"
+
 #, python-format
 msgid ""
 "To participate in this event, you will have to pay the %(year)s annual "
@@ -14019,6 +14079,13 @@ msgid ""
 msgstr ""
 "Tilldela denna lagerartikel till ett eller flera områden i evenemanget och "
 "ange en kvantitet för varje."
+
+msgid ""
+"Go back to copy the text you want to keep, then open the page again with the"
+" right account"
+msgstr ""
+"Gå tillbaka och kopiera texten du vill behålla, öppna sedan sidan igen med "
+"rätt konto"
 
 #, python-format
 msgid ""

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block body_class %}
+    error-page
+{% endblock body_class %}
+{% block title %}
+    {% trans "Account changed" %}
+{% endblock title %}
+{% block nav %}
+{% endblock nav %}
+{% block content %}
+    {% trans "The page you sent was opened with another account, so nothing was saved." %}
+    <div class="spacer-double"></div>
+    <i>{% trans "Go back to copy the text you want to keep, then open the page again with the right account" %}</i>
+    {% include "elements/error_actions.html" %}
+{% endblock content %}

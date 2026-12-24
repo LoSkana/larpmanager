@@ -1,0 +1,8 @@
+title = "LarpManager gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Tests only contain dummy credentials"
+paths = ['''^larpmanager/tests/''']

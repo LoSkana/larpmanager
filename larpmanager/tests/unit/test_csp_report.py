@@ -228,7 +228,7 @@ class TestCspNonce(BaseTestCase):
 
     def test_page_nonce_matches_header(self):
         """Every inline script of a rendered page uses the nonce of the report-only policy."""
-        response = Client().get("/accounts/login/")
+        response = Client().get("/login/")
 
         assert response.status_code == HTTPStatus.OK
         header_nonces = re.findall(r"'nonce-([^']+)'", response.headers["Content-Security-Policy-Report-Only"])

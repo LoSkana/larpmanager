@@ -317,9 +317,11 @@ def create_member_profile_for_user(user: User, *, is_newly_created: bool) -> Non
     if is_newly_created:
         Member.objects.create(user=user)
 
-    # Sync email address from User model to Member profile
-    user.member.email = user.email
-    user.member.save()
+    # Sync email address from User model to Member profile. Not saved if unchanged: every login
+    # saves the user, and would make the profile forms already open look out of date
+    if user.member.email != user.email:
+        user.member.email = user.email
+        user.member.save()
 
 
 def process_membership_status_updates(membership: Membership) -> None:

@@ -12,6 +12,10 @@ window.lmTinymceUploadHandler = function(blobInfo, progress) {
         if (csrftoken) {
             xhr.setRequestHeader('X-CSRFToken', csrftoken);
         }
+        const pageMember = document.querySelector('[name=page_member]')?.value;
+        if (pageMember) {
+            xhr.setRequestHeader('X-Page-Member', pageMember);
+        }
 
         xhr.upload.onprogress = function(e) {
             progress(e.loaded / e.total * 100);

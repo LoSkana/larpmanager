@@ -84,9 +84,10 @@ class TestDebugUser(BaseTestCase):
         """An admin with an OTP device must have verified it in the session."""
         device = TOTPDevice.objects.create(user=self.admin, name="phone", confirmed=True)
         with self.settings(SINGLE_ORGANIZATION=None):
-            assert self.client.post(self.url).status_code == 403
+            self.assertRedirects(self.client.post(self.url), reverse("otp_verify"), fetch_redirect_response=False)
             assert not self._logs()
 
+            self._login(self.admin)
             session = self.client.session
             session[DEVICE_ID_SESSION_KEY] = device.persistent_id
             session.save()
