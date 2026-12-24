@@ -27,7 +27,7 @@ from typing import Any
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.cache import cache
-from django.core.exceptions import ObjectDoesNotExist
+from django.core.exceptions import ObjectDoesNotExist, ValidationError
 from django.db import transaction
 from django.http import Http404, HttpRequest, HttpResponse, HttpResponseRedirect, JsonResponse
 from django.shortcuts import redirect, render
@@ -56,6 +56,7 @@ from larpmanager.accounting.gateway.registry import PAYMENT_GATEWAYS
 from larpmanager.accounting.gateway.satispay import satispay_verify, satispay_webhook
 from larpmanager.accounting.gateway.stripe import stripe_webhook
 from larpmanager.accounting.gateway.sumup import sumup_webhook
+from larpmanager.accounting.invoice import confirm_invoice, get_invoice_page
 from larpmanager.accounting.member import (
     get_membership_fee_for_reg,
     info_accounting,
@@ -67,7 +68,6 @@ from larpmanager.accounting.registration import get_installment_schedule, get_qu
 from larpmanager.cache.association_text import get_association_text
 from larpmanager.cache.config import get_association_config
 from larpmanager.cache.event_text import get_event_text
-from larpmanager.cache.feature import get_association_features
 from larpmanager.cache.run import get_event_runs
 from larpmanager.forms.accounting import (
     AnyInvoiceSubmitForm,
@@ -98,20 +98,28 @@ from larpmanager.models.accounting import (
 )
 from larpmanager.models.association import Association, AssociationTextType
 from larpmanager.models.event import EventTextType
-from larpmanager.models.member import Member, MembershipStatus, NotificationType, get_user_membership
+from larpmanager.models.member import (
+    LogOperationType,
+    Member,
+    MembershipStatus,
+    NotificationType,
+    get_user_membership,
+)
 from larpmanager.models.registration import Registration
+from larpmanager.utils.auth.permission import has_association_permission
 from larpmanager.utils.core.base import (
     fetch_payment_details,
     get_context,
     get_event_context,
     update_payment_details,
 )
-from larpmanager.utils.core.checks import check_event_context
+from larpmanager.utils.core.checks import check_association_context, check_event_context
 from larpmanager.utils.core.common import (
     get_collection_partecipate,
     get_collection_redeem,
 )
 from larpmanager.utils.core.exceptions import RedirectError, check_association_feature
+from larpmanager.utils.edit.backend import save_log
 from larpmanager.utils.larpmanager.tasks import notify_admins
 from larpmanager.utils.registrations.status import _status_payment, registration_status
 from larpmanager.utils.services.easyverein.invoice import (
@@ -1432,26 +1440,32 @@ def accounting_submit(request: HttpRequest, payment_method: str, invoice_uuid: s
         messages.error(request, mes)
         return redirect("/" + redirect_path)
 
-    # Retrieve the payment invoice using UUID from URL
-    try:
-        inv = PaymentInvoice.objects.get(uuid=invoice_uuid, association_id=context["association_id"])
-    except ObjectDoesNotExist:
+    # Update invoice with submitted data, only if owned by the member and still to be submitted
+    with transaction.atomic():
+        inv = (
+            PaymentInvoice.objects.select_for_update()
+            .filter(
+                uuid=invoice_uuid,
+                member=context["member"],
+                association_id=context["association_id"],
+                status=PaymentStatus.CREATED,
+            )
+            .first()
+        )
+        if inv:
+            if payment_method == "any":
+                inv.text = form.cleaned_data["text"]
+            elif form.cleaned_data.get("invoice"):
+                inv.invoice = form.cleaned_data["invoice"]
+
+            # Mark as submitted and generate transaction ID
+            inv.status = PaymentStatus.SUBMITTED
+            inv.txn_id = timezone.now().timestamp()
+            inv.save()
+
+    if not inv:
         messages.error(request, _("Error processing payment, contact us"))
         return redirect("/" + redirect_path)
-
-    # Update invoice with submitted data atomically
-    with transaction.atomic():
-        if payment_method in {"wire", "paypal_nf"}:
-            # Only set invoice if one was provided
-            if form.cleaned_data.get("invoice"):
-                inv.invoice = form.cleaned_data["invoice"]
-        elif payment_method == "any":
-            inv.text = form.cleaned_data["text"]
-
-        # Mark as submitted and generate transaction ID
-        inv.status = PaymentStatus.SUBMITTED
-        inv.txn_id = timezone.now().timestamp()
-        inv.save()
 
     # Send notification for invoice review
     notify_invoice_check(inv)
@@ -1461,20 +1475,49 @@ def accounting_submit(request: HttpRequest, payment_method: str, invoice_uuid: s
     return accounting_profile_check(request, mes, inv)
 
 
+def _is_treasurer(context: dict) -> bool:
+    """Check if the current member is an appointed treasurer of the organization."""
+    if "treasurer" not in context["features"]:
+        return False
+    appointees = get_association_config(context["association_id"], "treasurer_appointees")
+    return str(context["member"].id) in [appointee.strip() for appointee in appointees.split(",")]
+
+
+def _check_invoice_confirm_context(request: HttpRequest, context: dict, invoice: PaymentInvoice) -> dict:
+    """Check that the user can confirm the invoice, and return the context to use.
+
+    Allowed to appointed treasurers, to who manages invoices of that type for the organization,
+    and, for registration payments, to who manages the payments of the event.
+
+    Raises:
+        UserPermissionError: If the user can't confirm the invoice
+
+    """
+    if _is_treasurer(context):
+        return context
+
+    page = get_invoice_page(invoice.typ)
+    if invoice.typ == PaymentType.REGISTRATION and not has_association_permission(request, context, page):
+        registration = Registration.objects.select_related("run").filter(pk=invoice.idx).first()
+        if registration:
+            return check_event_context(request, registration.run.get_slug(), "orga_payments")
+
+    return check_association_context(request, page)
+
+
 @login_required
 def accounting_confirm(request: HttpRequest, invoice_cod: str) -> HttpResponse:
-    """Confirm accounting payment invoice with authorization checks.
+    """Confirm a submitted payment invoice, after showing a confirmation page.
 
     Args:
         request: HTTP request object with user authentication
         invoice_cod: Invoice confirmation code
 
     Returns:
-        HttpResponse: Redirect to home page with success/error message
+        HttpResponse: Confirmation page on GET, redirect to home page with success/error message on POST
 
     Raises:
-        ObjectDoesNotExist: When invoice with given code is not found
-        PermissionDenied: When user lacks authorization to confirm invoice
+        UserPermissionError: When user lacks authorization to confirm invoice
 
     """
     # Retrieve invoice by confirmation code and association ID
@@ -1485,34 +1528,29 @@ def accounting_confirm(request: HttpRequest, invoice_cod: str) -> HttpResponse:
         messages.error(request, _("Payment not found"))
         return redirect("home")
 
+    context = _check_invoice_confirm_context(request, context, inv)
+
     # Check if invoice is in submittable status
     if inv.status != PaymentStatus.SUBMITTED:
         messages.error(request, _("Payment already confirmed"))
         return redirect("home")
 
-    # Authorization check: verify user permissions
-    found = False
-    association_id = context["association_id"]
+    # Links in emails open this page with a GET: ask to confirm before applying the change
+    if request.method != "POST":
+        context["el_name"] = str(inv)
+        return render(request, "elements/confirm_action.html", context)
 
-    # Check if user is appointed treasurer
-    if "treasurer" in get_association_features(association_id):
-        for mb in get_association_config(association_id, "treasurer_appointees").split(", "):
-            if not mb:
-                continue
-            if context["member"].id == int(mb):
-                found = True
+    try:
+        confirmed_invoice = confirm_invoice(inv, (PaymentStatus.SUBMITTED,))
+    except ValidationError as exc:
+        messages.error(request, "; ".join(exc.messages))
+        return redirect("home")
 
-    # For registration payments, check event permissions
-    if not found and inv.typ == PaymentType.REGISTRATION:
-        registration = Registration.objects.get(pk=inv.idx)
-        check_event_context(request, registration.run.get_slug())
+    if not confirmed_invoice:
+        messages.error(request, _("Payment already confirmed"))
+        return redirect("home")
 
-    # Atomically update invoice status to confirmed
-    with transaction.atomic():
-        inv.status = PaymentStatus.CONFIRMED
-        inv.save()
-
-    # Return success response
+    save_log(context, PaymentInvoice, confirmed_invoice, confirmed_invoice.uuid, operation_type=LogOperationType.UPDATE)
     messages.success(request, _("Payment confirmed"))
     return redirect("home")
 

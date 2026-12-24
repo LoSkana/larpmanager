@@ -32,13 +32,45 @@ from typing import TYPE_CHECKING
 
 from django.db import transaction
 
-from larpmanager.models.accounting import PaymentInvoice, PaymentStatus
+from larpmanager.models.accounting import PaymentInvoice, PaymentStatus, PaymentType
 from larpmanager.utils.core.common import clean, detect_delimiter
 
 if TYPE_CHECKING:
     from django.core.files.uploadedfile import InMemoryUploadedFile
 
 logger = logging.getLogger(__name__)
+
+# Slug of the organization permission / page managing the invoices of each type
+INVOICE_PAGES = {
+    PaymentType.DONATE: "exe_donations",
+    PaymentType.COLLECTION: "exe_collections",
+    PaymentType.MEMBERSHIP: "exe_membership",
+}
+INVOICE_DEFAULT_PAGE = "exe_payments"
+
+
+def get_invoice_page(invoice_type: str | None) -> str:
+    """Return the slug of the organization accounting page managing invoices of the type."""
+    return INVOICE_PAGES.get(invoice_type, INVOICE_DEFAULT_PAGE)
+
+
+def confirm_invoice(invoice: PaymentInvoice, allowed_statuses: tuple[str, ...]) -> PaymentInvoice | None:
+    """Confirm the invoice, locking its row, only if its current status is one of those allowed.
+
+    Returns:
+        The confirmed invoice, or None if its status does not allow the confirmation
+
+    Raises:
+        ValidationError: If the payment can't be registered
+
+    """
+    with transaction.atomic():
+        locked_invoice = PaymentInvoice.objects.select_for_update().get(pk=invoice.pk)
+        if locked_invoice.status not in allowed_statuses:
+            return None
+        locked_invoice.status = PaymentStatus.CONFIRMED
+        locked_invoice.save()
+    return locked_invoice
 
 
 def parse_payment_amount(value: str) -> float | None:
