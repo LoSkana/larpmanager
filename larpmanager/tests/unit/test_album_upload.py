@@ -121,3 +121,10 @@ class TestAlbumUpload(BaseTestCase):
         """A malicious zip gives an error in the form."""
         assert self.upload(make_zip({"../evil.png": make_picture()})) == (HTTPStatus.OK, 0)
         assert not AlbumUpload.objects.exists()
+
+    def test_zip_unknown_to_libmagic(self) -> None:
+        """A zip is accepted even if libmagic does not recognize it, other files are not."""
+        with patch("larpmanager.utils.core.validators.magic.from_buffer", return_value="application/octet-stream"):
+            assert self.upload(make_zip({"a.png": make_picture()})) == (HTTPStatus.FOUND, 0)
+            assert self.upload(b"PK\x03\x04 not a zip") == (HTTPStatus.OK, 0)
+        assert AlbumUpload.objects.count() == 1
