@@ -110,7 +110,7 @@ from larpmanager.utils.auth.sso import (
 )
 from larpmanager.utils.core.base import get_context, get_optional_context
 from larpmanager.utils.core.client_ip import get_client_ip
-from larpmanager.utils.core.common import get_badge, get_channel, get_contact, welcome_user
+from larpmanager.utils.core.common import get_assoc_member, get_badge, get_channel, get_contact, welcome_user
 from larpmanager.utils.core.exceptions import check_association_feature
 from larpmanager.utils.core.installation import delegated_email_domain
 from larpmanager.utils.edit.autosave import (
@@ -764,8 +764,8 @@ def chat(request: HttpRequest, slug: str) -> Any:
     context = get_context(request)
     check_association_feature(request, context, "chat")
 
-    # Get other user
-    context["member_public"] = get_member_uuid(slug)
+    # Get other user, only among the members of the association
+    context["member_public"] = get_assoc_member(slug, context["association_id"])
     member_id = context["member_public"].id
 
     my_member_id = context["member"].id
@@ -784,7 +784,7 @@ def chat(request: HttpRequest, slug: str) -> Any:
                 message=tx,
                 association_id=context["association_id"],
             ).save()
-            your_contact = get_contact(member_id, my_member_id)
+            your_contact = get_contact(member_id, my_member_id, context["association_id"])
             if not your_contact:
                 your_contact = Contact(
                     me_id=member_id,
@@ -795,7 +795,7 @@ def chat(request: HttpRequest, slug: str) -> Any:
             your_contact.num_unread += 1
             your_contact.last_message = timezone.now()
             your_contact.save()
-            mine_contact = get_contact(my_member_id, member_id)
+            mine_contact = get_contact(my_member_id, member_id, context["association_id"])
             if not mine_contact:
                 mine_contact = Contact(
                     me_id=my_member_id,
@@ -808,7 +808,7 @@ def chat(request: HttpRequest, slug: str) -> Any:
             messages.success(request, _("Message sent!"))
             return redirect(request.path_info)
 
-    mine_contact = get_contact(my_member_id, member_id)
+    mine_contact = get_contact(my_member_id, member_id, context["association_id"])
     if mine_contact:
         mine_contact.num_unread = 0
         mine_contact.save()

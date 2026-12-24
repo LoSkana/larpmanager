@@ -21,7 +21,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from larpmanager.cache.config import get_configs
+from larpmanager.cache.config import SECRET_CONFIGS, get_configs
 from larpmanager.models.association import Association
 from larpmanager.models.casting import Quest, QuestType, Trait
 from larpmanager.models.registration import Registration
@@ -65,6 +65,8 @@ def export_event(context: Any) -> Any:
     configuration_values = []
     for source, element in [("event", context["event"]), ("run", context["run"]), ("association", association)]:
         for config_name, config_value in get_configs(element).items():
+            if config_name in SECRET_CONFIGS:
+                continue
             configuration_values.append((source, config_name, config_value))
     export_data_rows = [("configuration", column_names, configuration_values)]
 

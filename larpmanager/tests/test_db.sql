@@ -5158,6 +5158,7 @@ INSERT INTO public.django_migrations VALUES (280, 'socialaccount', '0004_app_pro
 INSERT INTO public.django_migrations VALUES (281, 'socialaccount', '0005_socialtoken_nullable_app', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (282, 'socialaccount', '0006_alter_socialaccount_extra_data', '2025-01-01 00:00:00.000000+01');
 INSERT INTO public.django_migrations VALUES (283, 'larpmanager', '0218_sensitive_mail', '2025-01-01 00:00:00.000000+01');
+INSERT INTO public.django_migrations VALUES (284, 'larpmanager', '0219_encrypt_secret_configs', '2025-01-01 00:00:00.000000+01');
 
 INSERT INTO public.larpmanager_association VALUES (1, NULL, false, '2025-01-01 00:00:00.000000+01', '2025-01-01 00:00:00.000000+01', 'Test Orga', 'def', '2025-01-01 00:00:00.000000+01', 'association/d3f86006e94d41849dfd79d1172b9074.jpg', '', '', 'test@test.it', 'e', '', '', '', '', NULL, NULL, NULL, 'f', '', false, false, '\x5049644e665a4348497a436f4934724659396a76514c744f7254724c31564232717746464351364c566e343d', '', 1, false, 'u1', NULL, 'Europe/Rome');
 
@@ -8428,7 +8429,7 @@ SELECT pg_catalog.setval('public.django_admin_log_id_seq', 1, false);
 
 SELECT pg_catalog.setval('public.django_content_type_id_seq', 1, false);
 
-SELECT pg_catalog.setval('public.django_migrations_id_seq', 283, true);
+SELECT pg_catalog.setval('public.django_migrations_id_seq', 284, true);
 
 SELECT pg_catalog.setval('public.larpmanager_abilityexp_visible_characters_id_seq', 1, false);
 
@@ -10109,7 +10110,7 @@ ALTER TABLE ONLY public.larpmanager_config
     ADD CONSTRAINT unique_config_with_optional UNIQUE (name, deleted);
 
 ALTER TABLE ONLY public.larpmanager_contact
-    ADD CONSTRAINT unique_contact_with_optional UNIQUE (me_id, you_id, deleted);
+    ADD CONSTRAINT unique_contact_with_optional UNIQUE (me_id, you_id, association_id, deleted);
 
 ALTER TABLE ONLY public.larpmanager_criterionexp
     ADD CONSTRAINT unique_criterion_with_optional UNIQUE (event_id, number, deleted);
@@ -11865,7 +11866,7 @@ CREATE UNIQUE INDEX unique_character_without_optional ON public.larpmanager_char
 
 CREATE UNIQUE INDEX unique_config_without_optional ON public.larpmanager_config USING btree (name) WHERE (deleted IS NULL);
 
-CREATE UNIQUE INDEX unique_contact_without_optional ON public.larpmanager_contact USING btree (me_id, you_id) WHERE (deleted IS NULL);
+CREATE UNIQUE INDEX unique_contact_without_optional ON public.larpmanager_contact USING btree (me_id, you_id, association_id) WHERE (deleted IS NULL);
 
 CREATE UNIQUE INDEX unique_criterion_without_optional ON public.larpmanager_criterionexp USING btree (event_id, number) WHERE (deleted IS NULL);
 
@@ -13083,4 +13084,4 @@ ALTER TABLE ONLY public.socialaccount_socialaccount
     ADD CONSTRAINT socialaccount_socialaccount_user_id_8146e70c_fk_auth_user_id FOREIGN KEY (user_id) REFERENCES public.auth_user(id) DEFERRABLE INITIALLY DEFERRED;
 
 
--- LARPMANAGER_SCHEMA_VERSION: 0218_sensitive_mail
+-- LARPMANAGER_SCHEMA_VERSION: 0219_encrypt_secret_configs

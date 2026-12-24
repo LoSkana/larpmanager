@@ -43,7 +43,7 @@ from larpmanager.cache.feature import clear_event_features_cache, get_event_feat
 from larpmanager.cache.question import get_cached_writing_questions
 from larpmanager.forms.association import ExePreferencesForm
 from larpmanager.forms.base import THEME_HELP_TEXT, AppearanceTheme, BaseModelCssForm, BaseModelForm
-from larpmanager.forms.config import ConfigForm, ConfigType, PdfStyleConfigMixin
+from larpmanager.forms.config import SECRET_HELP_TEXT, ConfigForm, ConfigType, PdfStyleConfigMixin
 from larpmanager.forms.feature import FeatureForm, QuickSetupForm
 from larpmanager.forms.utils import (
     AssociationMemberS2WidgetMulti,
@@ -501,7 +501,7 @@ class OrgaConfigForm(ConfigForm):
             self.add_configs("mail_server_host_user", ConfigType.CHAR, field_label, field_help_text)
 
             field_label = "Password"
-            self.add_configs("mail_server_host_password", ConfigType.CHAR, field_label, field_help_text)
+            self.add_configs("mail_server_host_password", ConfigType.CHAR, field_label, SECRET_HELP_TEXT)
 
     def set_config_ensemble(self) -> None:
         """Configure ensemble character learning page settings."""

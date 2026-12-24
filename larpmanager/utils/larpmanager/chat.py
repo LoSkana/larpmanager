@@ -30,7 +30,7 @@ from django.urls import NoReverseMatch, reverse
 from django.utils.translation import get_language, gettext as _, override
 
 from larpmanager.cache.basic import get_association_basic_cache
-from larpmanager.cache.config import get_element_configs
+from larpmanager.cache.config import SECRET_CONFIGS, get_element_configs
 from larpmanager.cache.feature import get_event_features
 from larpmanager.forms.association import ExeConfigForm
 from larpmanager.forms.event import OrgaConfigForm
@@ -248,9 +248,11 @@ def _config_catalog() -> str:
 
 
 def _enabled_configs(element_id: int, model_name: str) -> str:
-    """List the configuration options set on an event or organization, with short values."""
+    """List the configuration options set on an event or organization, with short values, leaving out the secrets."""
     enabled = []
     for key, value in sorted(get_element_configs(element_id, model_name).items()):
+        if key in SECRET_CONFIGS:
+            continue
         text = str(value).strip()
         if not text or text.lower() in {"false", "0", "none"}:
             continue

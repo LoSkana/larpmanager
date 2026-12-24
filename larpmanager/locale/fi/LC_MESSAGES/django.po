@@ -6270,6 +6270,9 @@ msgstr "Erillinen maksuikkuna"
 msgid "Text length (max %(max)s)"
 msgstr "Tekstin pituus (enintään %(max)s)"
 
+msgid "The zip file is not valid"
+msgstr "Zip-tiedosto ei ole kelvollinen"
+
 msgid "These are our past events"
 msgstr "Nämä ovat aiemmat tapahtumamme"
 
@@ -10057,6 +10060,10 @@ msgstr ""
 "Kuvan lataamisessa tapahtui virhe. Yritä uudelleen tai käytä pienempää "
 "tiedostoa."
 
+#, python-format
+msgid "Files skipped because they are not valid images: %(count)d"
+msgstr "Ohitetut tiedostot, jotka eivät ole kelvollisia kuvia: %(count)d"
+
 msgid "If enabled, enables the reading view for writing elements."
 msgstr "Jos käytössä, se ottaa käyttöön kirjoituselementtien lukutilan."
 
@@ -10157,6 +10164,9 @@ msgstr "En tiedä, mitä sanoa. En uskonut, että näin kävisi."
 
 msgid "If you have a discount code, enter it here and press enter."
 msgstr "Jos sinulla on alennuskoodi, kirjoita se tähän ja paina enteriä."
+
+msgid "It is stored encrypted, leave empty to keep the current one"
+msgstr "Tallennetaan salattuna, jätä tyhjäksi, jos haluat säilyttää nykyisen"
 
 msgid "Manage all credit assignments issued to users across events"
 msgstr ""

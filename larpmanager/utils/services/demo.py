@@ -36,6 +36,7 @@ from django.db.models import Count, Min, Q
 from django.utils import timezone
 
 from larpmanager.cache.association import clear_association_cache
+from larpmanager.cache.config import SECRET_CONFIGS
 from larpmanager.models.accounting import (
     AccountingItemDiscount,
     AccountingItemExpense,
@@ -257,8 +258,11 @@ def _clone_association_row(clone_context: CloneContext, demo_type: Any, new_slug
         },
     )
 
-    # Association.save() sets "version" to the latest available: keep it, upsert the other configs
-    for config_row in AssociationConfig.objects.filter(association=template).exclude(name="version"):
+    # Association.save() sets "version" to the latest available: keep it, upsert the other configs.
+    # Secrets are encrypted with the key of the template: leave them out
+    for config_row in AssociationConfig.objects.filter(association=template).exclude(
+        name__in=["version", *SECRET_CONFIGS]
+    ):
         AssociationConfig.objects.update_or_create(
             association=new_association,
             name=config_row.name,
@@ -319,7 +323,8 @@ def _clone_event_children(clone_context: CloneContext, event_pk: int) -> None:
     event_filter = {"event_id": event_pk}
 
     _copy_all(clone_context, ProgressStep, event_filter)
-    _copy_all(clone_context, EventConfig, event_filter)
+    for config_row in EventConfig.objects.filter(**event_filter).exclude(name__in=SECRET_CONFIGS):
+        _copy_row(clone_context, config_row)
     _copy_all(clone_context, EventText, event_filter)
     _copy_all(clone_context, EventButton, event_filter)
 

@@ -6270,6 +6270,9 @@ msgstr "Ventana de pago independiente"
 msgid "Text length (max %(max)s)"
 msgstr "Longitud del texto (máx. %(max)s)"
 
+msgid "The zip file is not valid"
+msgstr "El archivo zip no es válido"
+
 msgid "These are our past events"
 msgstr "Estos son nuestros eventos anteriores"
 
@@ -10085,6 +10088,10 @@ msgid "Error uploading image. Please retry or use a smaller file."
 msgstr ""
 "Error al subir la imagen. Inténtalo de nuevo o usa un archivo más pequeño."
 
+#, python-format
+msgid "Files skipped because they are not valid images: %(count)d"
+msgstr "Archivos omitidos porque no son imágenes válidas: %(count)d"
+
 msgid "If enabled, enables the reading view for writing elements."
 msgstr ""
 "Si se activa, habilita la vista de lectura para los elementos de escritura."
@@ -10192,6 +10199,9 @@ msgstr "No sé qué decir. Nunca pensé que esto pasaría."
 
 msgid "If you have a discount code, enter it here and press enter."
 msgstr "Si tienes un código de descuento, introdúcelo aquí y pulsa Intro."
+
+msgid "It is stored encrypted, leave empty to keep the current one"
+msgstr "Se guarda cifrado, déjalo vacío para mantener el actual"
 
 msgid "Manage all credit assignments issued to users across events"
 msgstr ""

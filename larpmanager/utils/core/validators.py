@@ -18,6 +18,7 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 
+import zipfile
 from pathlib import Path
 from typing import Any
 
@@ -27,6 +28,8 @@ from django.core.exceptions import ValidationError
 from django.utils.deconstruct import deconstructible
 
 READ_SIZE = 2048
+
+ZIP_SIGNATURE = b"PK\x03\x04"
 
 
 @deconstructible
@@ -90,6 +93,10 @@ class FileTypeValidator:
         if detected_type in ("application/octet-stream", "application/vnd.ms-office"):
             detected_type = self._check_word_or_excel(fileobj, detected_type, extension)
 
+        # Some versions of libmagic do not recognize zip archives
+        if detected_type == "application/octet-stream" and self._is_zip(fileobj):
+            detected_type = "application/zip"
+
         # Validate MIME type against allowed types list
         # Check both exact match and category match (e.g., "image/*")
         if detected_type not in self.allowed_mimes and detected_type.split("/")[0] not in self.allowed_mimes:
@@ -138,6 +145,13 @@ class FileTypeValidator:
                 )
 
         return allowed_mime_types
+
+    @staticmethod
+    def _is_zip(file_object: Any) -> bool:
+        """Check if the file starts as a zip archive, and has a valid zip structure."""
+        is_zip = file_object.read(len(ZIP_SIGNATURE)) == ZIP_SIGNATURE and zipfile.is_zipfile(file_object)
+        file_object.seek(0)
+        return is_zip
 
     @staticmethod
     def _check_word_or_excel(file_object: Any, detected_mime_type: str, file_extension: str) -> str:

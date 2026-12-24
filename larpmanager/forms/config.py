@@ -32,16 +32,19 @@ from django.forms import Textarea
 from django.utils.html import escape, format_html, format_html_join
 from django.utils.translation import gettext_lazy as _
 
-from larpmanager.cache.config import reset_element_configs, save_all_element_configs
+from larpmanager.cache.config import SECRET_CONFIGS, reset_element_configs, save_all_element_configs
 from larpmanager.forms.base import BaseModelForm
 from larpmanager.forms.utils import AssociationMemberS2WidgetMulti, CSRFTinyMCE, get_members_queryset
 from larpmanager.models.utils import display_filename, upload_storage_name
 from larpmanager.utils.core.validators import FileTypeValidator
 from larpmanager.utils.io.media import organization_path
 from larpmanager.utils.io.pdf.engine import PDF_FONT_EXTENSIONS, PDF_FONT_TYPES, PDF_PAGE_SIZE_CHOICES
+from larpmanager.utils.services.secrets import encrypt_secret
 
 if TYPE_CHECKING:
     from larpmanager.models.base import BaseModel
+
+SECRET_HELP_TEXT = _("It is stored encrypted, leave empty to keep the current one")
 
 
 class ConfigType(IntEnum):
@@ -281,6 +284,13 @@ class ConfigForm(BaseModelForm):
         if field_value is None:
             return
 
+        # Secrets are stored encrypted, keeping the existing value if left empty
+        if field_key in SECRET_CONFIGS:
+            secret = field_value.strip()
+            if secret:
+                result_dict[field_key] = encrypt_secret(self._get_config_association_id(), secret)
+            return
+
         if field_definition["type"] == ConfigType.FILE:
             result_dict[field_key] = self._store_config_file(field_value, self.instance)
             return
@@ -294,6 +304,10 @@ class ConfigForm(BaseModelForm):
                 field_value = field_value.replace(r"//", r"/")
 
         result_dict[field_key] = field_value
+
+    def _get_config_association_id(self) -> int:
+        """Return the id of the organization the configuration belongs to."""
+        return getattr(self.instance, "association_id", None) or self.instance.pk
 
     @staticmethod
     def _store_config_file(field_value: Any, owner: Any = None) -> str:
@@ -454,6 +468,13 @@ class ConfigForm(BaseModelForm):
 
         # Create and add the form field
         self.fields[field_key] = self._get_form_field(field_type, config["label"], config["help_text"], extra_config)
+
+        # Secrets are never shown back
+        if field_key in SECRET_CONFIGS:
+            initial_value = None
+            self.fields[field_key].widget = forms.PasswordInput(
+                render_value=False, attrs={"autocomplete": "new-password"}
+            )
 
         # Show a link to the currently stored file
         if field_type == ConfigType.FILE and initial_value:

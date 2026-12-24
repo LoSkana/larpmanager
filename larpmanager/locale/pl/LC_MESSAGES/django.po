@@ -6270,6 +6270,9 @@ msgstr "Samodzielne okno płatności"
 msgid "Text length (max %(max)s)"
 msgstr "Długość tekstu (maks. %(max)s)"
 
+msgid "The zip file is not valid"
+msgstr "Plik zip jest nieprawidłowy"
+
 msgid "These are our past events"
 msgstr "Oto nasze poprzednie wydarzenia"
 
@@ -10067,6 +10070,10 @@ msgstr ""
 "Wystąpił błąd podczas przesyłania zdjęcia. Spróbuj jeszcze raz albo użyj "
 "pliku o mniejszym rozmiarze."
 
+#, python-format
+msgid "Files skipped because they are not valid images: %(count)d"
+msgstr "Pliki pominięte, ponieważ nie są prawidłowymi obrazami: %(count)d"
+
 msgid "If enabled, enables the reading view for writing elements."
 msgstr "Jeśli włączone, włącza widok do czytania elementów pisarskich."
 
@@ -10175,6 +10182,11 @@ msgstr "Nie wiem, co powiedzieć. Nigdy nie sądziłem, że do tego dojdzie."
 
 msgid "If you have a discount code, enter it here and press enter."
 msgstr "Jeśli posiadasz kod rabatowy, wprowadź go tutaj i naciśnij Enter."
+
+msgid "It is stored encrypted, leave empty to keep the current one"
+msgstr ""
+"Wartość jest przechowywana w postaci zaszyfrowanej, zostaw puste, aby "
+"zachować obecną"
 
 msgid "Manage all credit assignments issued to users across events"
 msgstr ""
