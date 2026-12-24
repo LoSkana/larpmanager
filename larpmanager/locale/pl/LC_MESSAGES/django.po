@@ -1443,6 +1443,9 @@ msgstr "Partnerzy"
 msgid "Passport"
 msgstr "Paszport"
 
+msgid "Password"
+msgstr "Hasło"
+
 msgid "Payments"
 msgstr "Płatności"
 
@@ -3642,6 +3645,9 @@ msgstr "Obszar magazynu"
 msgid "Warehouse tags"
 msgstr "Etykiety magazynowe"
 
+msgid "Wrong password"
+msgstr "Nieprawidłowe hasło"
+
 msgid "Your character"
 msgstr "Twoja postać"
 
@@ -3660,6 +3666,9 @@ msgstr "Przyznane przez %(name)s"
 
 msgid "Ability missing"
 msgstr "Brak umiejętności"
+
+msgid "Account changed"
+msgstr "Konto zostało zmienione"
 
 msgid "Add to xp award"
 msgstr "Dodaj do przyznania XP"
@@ -8641,6 +8650,9 @@ msgstr "Zostałeś zaproszony do roli: %(role)s"
 msgid "Your gifted registration has been redeemed!"
 msgstr "Twoja podarowana rejestracja została zrealizowana!"
 
+msgid "Your login has expired, please log in again"
+msgstr "Twoja sesja wygasła, zaloguj się ponownie"
+
 msgid "(Optional) Maximum number of spots available"
 msgstr "(Opcjonalnie) Maksymalna liczba dostępnych miejsc"
 
@@ -9453,6 +9465,9 @@ msgstr ""
 "Zobacz wszystkie terminy, których trzeba dotrzymać w związku z tym "
 "wydarzeniem"
 
+msgid "Wrong password or code, the device was not removed"
+msgstr "Nieprawidłowe hasło lub kod, urządzenie nie zostało usunięte"
+
 msgid "You can now scan QR codes to check-in participants"
 msgstr "Możesz teraz skanować kody QR, aby zameldować uczestników"
 
@@ -10114,6 +10129,9 @@ msgstr ""
 "Zmniejsz pasek boczny, żeby zyskać więcej miejsca, albo powiększ go z "
 "powrotem"
 
+msgid "Remove your authenticator device before setting a password"
+msgstr "Usuń swoje urządzenie uwierzytelniające, zanim ustawisz hasło"
+
 msgid "Sign up for the event, or update your registration options"
 msgstr "Zarejestruj się na wydarzenie albo uaktualnij swoje opcje rejestracji"
 
@@ -10561,6 +10579,10 @@ msgstr ""
 msgid "The answer to this question is only visible to the participant"
 msgstr "Odpowiedź na to pytanie jest widoczna tylko dla uczestnika"
 
+msgid "The password of your main account changed, please log in again"
+msgstr ""
+"Hasło do Twojego głównego konta zostało zmienione, zaloguj się ponownie"
+
 msgid "These are the workshops you must complete before you can play."
 msgstr "To warsztaty, które musisz ukończyć, zanim będziesz mógł grać."
 
@@ -10948,6 +10970,10 @@ msgid "List of newsletter subscribers who have not yet played this event:"
 msgstr ""
 "Lista subskrybentów newslettera, którzy jeszcze nie grali w tym wydarzeniu:"
 
+msgid "Log in again in another tab, then come back here to send the scans"
+msgstr ""
+"Zaloguj się ponownie w innej karcie, a potem wróć tutaj, aby wysłać skany"
+
 msgid "Manage all warehouse items, their containers, tags, and quantities"
 msgstr ""
 "Zarządzaj wszystkimi pozycjami magazynowymi, ich pojemnikami, etykietami i "
@@ -10962,6 +10988,9 @@ msgstr ""
 msgid "Next payment: %(quota)s%(currency)s, expected within %(days)s days"
 msgstr ""
 "Następna płatność: %(quota)s%(currency)s, spodziewana w ciągu %(days)s dni"
+
+msgid "Remove your authenticator device before connecting another account"
+msgstr "Usuń swoje urządzenie uwierzytelniające, zanim połączysz inne konto"
 
 msgid "Select the types of writing elements that this question applies to"
 msgstr "Wybierz typy elementów pisma, których dotyczy to pytanie"
@@ -11262,6 +11291,10 @@ msgstr "Terminy płatności zostaną równo rozłożone od daty rejestracji."
 msgid "Present (in the relationships of this character is present the other)"
 msgstr "Obecność (w relacjach tej postaci występuje druga postać)"
 
+msgid "Remove your authenticator device before changing your email addresses"
+msgstr ""
+"Usuń swoje urządzenie uwierzytelniające, zanim zmienisz swoje adresy e-mail"
+
 msgid "Select the files to upload (must be in CSV format, encoded in UTF-8):"
 msgstr ""
 "Wybierz pliki do przesłania (muszą być w formacie CSV, zakodowane w UTF-8):"
@@ -11377,6 +11410,9 @@ msgid "These will be automatically applied when you register for a new event."
 msgstr ""
 "Zostaną one automatycznie zastosowane, gdy zarejestrujesz się na nowe "
 "wydarzenie."
+
+msgid "This page was opened with another account: reload it to send the scans"
+msgstr "Ta strona była otwarta na innym koncie: odśwież ją, aby wysłać skany"
 
 msgid "Upload this archive? Its photos and videos will be added to the album."
 msgstr "Przesłać to archiwum? Jego zdjęcia i filmy zostaną dodane do albumu."
@@ -11669,6 +11705,11 @@ msgstr ""
 "organizacją"
 
 msgid ""
+"The page you sent was opened with another account, so nothing was saved."
+msgstr ""
+"Wysłana strona była otwarta na innym koncie, więc nic nie zostało zapisane."
+
+msgid ""
 "The reservation of these discounts has expired, so they were not applied"
 msgstr "Rezerwacja tych zniżek wygasła, więc nie zostały zastosowane"
 
@@ -11811,6 +11852,12 @@ msgstr ""
 msgid ""
 "The collection is ready to be delivered, give this link to the recipient:"
 msgstr "Zbiórka jest gotowa do przekazania, podaj ten link odbiorcy:"
+
+msgid ""
+"The data you just sent was not saved: enter the code, then send it again."
+msgstr ""
+"Wysłane przed chwilą dane nie zostały zapisane: wpisz kod, a potem wyślij je"
+" ponownie."
 
 msgid ""
 "This payment has already been completed, you have not been charged again."
@@ -12070,6 +12117,12 @@ msgid ""
 "You can withdraw your consent to data sharing by clicking the related link."
 msgstr ""
 "Możesz wycofać zgodę na udostępnianie danych, klikając odpowiedni link."
+
+msgid ""
+"You need to log in again: do it in another tab, then come back here to save"
+msgstr ""
+"Musisz zalogować się ponownie: zrób to w innej karcie, a potem wróć tutaj, "
+"aby zapisać"
 
 msgid ""
 "You will continue to receive communications related to those registrations."
@@ -14045,6 +14098,13 @@ msgid ""
 "of the event."
 msgstr "Pokazuj u góry każdej strony nazwę organizacji, postaci i wydarzenia."
 
+msgid ""
+"This page was opened with another account: copy the text you want to keep, "
+"then reload it"
+msgstr ""
+"Ta strona była otwarta na innym koncie: skopiuj tekst, który chcesz "
+"zachować, a potem ją odśwież"
+
 #, python-format
 msgid ""
 "To participate in this event, you will have to pay the %(year)s annual "
@@ -14109,6 +14169,13 @@ msgid ""
 msgstr ""
 "Przypisz ten przedmiot magazynowy do jednego lub większej liczby obszarów "
 "wydarzenia, ustawiając ilość dla każdego z nich."
+
+msgid ""
+"Go back to copy the text you want to keep, then open the page again with the"
+" right account"
+msgstr ""
+"Wróć, aby skopiować tekst, który chcesz zachować, a potem otwórz stronę "
+"ponownie na właściwym koncie"
 
 #, python-format
 msgid ""

@@ -24,6 +24,7 @@ from django.contrib.auth import get_user, get_user_model, login
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect
 
+from larpmanager.utils.auth.second_factor import restore_login_state
 from larpmanager.utils.auth.sso import (
     LOGIN_BINDING_COOKIE,
     PENDING_LOGIN_TOKEN_SESSION_KEY,
@@ -93,9 +94,8 @@ class TokenAuthMiddleware:
             )
             return protect_token_response(redirect(clean_url))
 
-        user_id, binding = stored
-        if is_bound_session_token(request, binding):
-            return self._login_bound(request, token, user_id, clean_url)
+        if is_bound_session_token(request, stored[1]):
+            return self._login_bound(request, token, stored, clean_url)
 
         # A visitor already logged in keeps their session, whoever the token belongs to
         if get_user(request).is_authenticated:
@@ -106,11 +106,12 @@ class TokenAuthMiddleware:
         return protect_token_response(redirect("login_token_confirm"))
 
     @staticmethod
-    def _login_bound(request: HttpRequest, token: str, user_id: int, clean_url: str) -> HttpResponse:
+    def _login_bound(request: HttpRequest, token: str, stored: tuple, clean_url: str) -> HttpResponse:
         """Log in the browser that requested the token, consuming token and binding cookie.
 
         Only the request that actually removes the token from the cache logs in.
         """
+        user_id, _binding, second_factor, main_account = stored
         if not consume_session_token(token):
             logger.info("Cross-subdomain login token already consumed for host %s", request.get_host())
         else:
@@ -118,6 +119,7 @@ class TokenAuthMiddleware:
                 user = get_user_model().objects.get(pk=user_id)
                 welcome_user(request, user)
                 login(request, user, backend=get_user_backend())
+                restore_login_state(request, user, second_factor=second_factor, main_account=main_account)
             except get_user_model().DoesNotExist:
                 logger.warning("Cross-subdomain login token referenced missing user %s", user_id)
 

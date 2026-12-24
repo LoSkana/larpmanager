@@ -21,6 +21,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
+from allauth.account.views import email as allauth_email, password_set
 from axes.utils import reset as axes_reset
 from django.conf import settings
 from django.contrib import messages
@@ -28,9 +29,11 @@ from django.contrib.auth import authenticate, login
 from django.contrib.auth.models import User
 from django.contrib.auth.views import PasswordResetConfirmView, PasswordResetView
 from django.db import IntegrityError
+from django.shortcuts import redirect
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme, urlencode
 from django.utils.translation import gettext_lazy as _
+from django_otp import user_has_device
 from django_registration import signals
 from django_registration.backends.one_step.views import RegistrationView
 
@@ -208,3 +211,25 @@ class MyPasswordResetConfirmView(AssocVersionMixin, PasswordResetConfirmView):
         axes_reset(username=form.user.get_username())
 
         return response
+
+
+def set_first_password(request: HttpRequest) -> HttpResponse:
+    """Set the password of a user without one, unless they have an OTP device.
+
+    Otherwise an open session would be enough to add a login method to a protected account.
+    """
+    if user_has_device(request.user):
+        messages.error(request, _("Remove your authenticator device before setting a password"))
+        return redirect("security")
+    return password_set(request)
+
+
+def manage_email_addresses(request: HttpRequest) -> HttpResponse:
+    """Manage the email addresses of the user, unless they have an OTP device.
+
+    A new address could be used to log in through a social account without giving the OTP code.
+    """
+    if user_has_device(request.user):
+        messages.error(request, _("Remove your authenticator device before changing your email addresses"))
+        return redirect("security")
+    return allauth_email(request)

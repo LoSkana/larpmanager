@@ -1443,6 +1443,9 @@ msgstr "Partenaires"
 msgid "Passport"
 msgstr "Passeport"
 
+msgid "Password"
+msgstr "Mot de passe"
+
 msgid "Payments"
 msgstr "Paiements"
 
@@ -3642,6 +3645,9 @@ msgstr "Zone d'entreposage"
 msgid "Warehouse tags"
 msgstr "Étiquettes d'entrepôt"
 
+msgid "Wrong password"
+msgstr "Mot de passe incorrect"
+
 msgid "Your character"
 msgstr "Ton personnage"
 
@@ -3660,6 +3666,9 @@ msgstr "Attributions de %(name)s"
 
 msgid "Ability missing"
 msgstr "Capacité manquante"
+
+msgid "Account changed"
+msgstr "Compte changé"
 
 msgid "Add to xp award"
 msgstr "Ajouter à l'attribution d'XP"
@@ -8649,6 +8658,9 @@ msgstr "Tu as été invité(e) au rôle : %(role)s"
 msgid "Your gifted registration has been redeemed!"
 msgstr "Ton inscription offerte a été réclamée !"
 
+msgid "Your login has expired, please log in again"
+msgstr "Ta connexion a expiré, reconnecte-toi"
+
 msgid "(Optional) Maximum number of spots available"
 msgstr "(Facultatif) Nombre maximal de places disponibles"
 
@@ -9475,6 +9487,9 @@ msgstr "Total des frais de participation réduits par des remises"
 msgid "View all deadlines that must be met for this event"
 msgstr "Voir toutes les dates limites à respecter pour cet événement"
 
+msgid "Wrong password or code, the device was not removed"
+msgstr "Mot de passe ou code incorrect, l'appareil n'a pas été supprimé"
+
 msgid "You can now scan QR codes to check-in participants"
 msgstr ""
 "Tu peux maintenant scanner les codes QR pour faire le check-in des "
@@ -10183,6 +10198,10 @@ msgid "Reduce the sidebar to gain more space, or enlarge it again"
 msgstr ""
 "Réduis la barre latérale pour gagner de la place, ou agrandis-la à nouveau"
 
+msgid "Remove your authenticator device before setting a password"
+msgstr ""
+"Supprime ton appareil d'authentification avant de définir un mot de passe"
+
 msgid "Sign up for the event, or update your registration options"
 msgstr "Inscris-toi à l'événement ou modifie tes options d'inscription"
 
@@ -10674,6 +10693,9 @@ msgstr ""
 msgid "The answer to this question is only visible to the participant"
 msgstr "La réponse à cette question n'est visible que par le participant"
 
+msgid "The password of your main account changed, please log in again"
+msgstr "Le mot de passe de ton compte principal a changé, reconnecte-toi"
+
 msgid "These are the workshops you must complete before you can play."
 msgstr "Voici les ateliers que tu dois suivre avant de pouvoir jouer."
 
@@ -11089,6 +11111,10 @@ msgid "List of newsletter subscribers who have not yet played this event:"
 msgstr ""
 "Liste des abonnés à la newsletter qui n'ont pas encore joué cet événement:"
 
+msgid "Log in again in another tab, then come back here to send the scans"
+msgstr ""
+"Reconnecte-toi dans un autre onglet, puis reviens ici pour envoyer les scans"
+
 msgid "Manage all warehouse items, their containers, tags, and quantities"
 msgstr ""
 "Gérer tous les articles de l'entrepôt, leurs conteneurs, leurs étiquettes et"
@@ -11102,6 +11128,10 @@ msgstr ""
 #, python-format
 msgid "Next payment: %(quota)s%(currency)s, expected within %(days)s days"
 msgstr "Prochain paiement : %(quota)s%(currency)s, prévu dans %(days)s jours"
+
+msgid "Remove your authenticator device before connecting another account"
+msgstr ""
+"Supprime ton appareil d'authentification avant de connecter un autre compte"
 
 msgid "Select the types of writing elements that this question applies to"
 msgstr ""
@@ -11438,6 +11468,11 @@ msgstr ""
 msgid "Present (in the relationships of this character is present the other)"
 msgstr "Présent (dans les relations de ce personnage, l'autre est présent)"
 
+msgid "Remove your authenticator device before changing your email addresses"
+msgstr ""
+"Supprime ton appareil d'authentification avant de modifier tes adresses "
+"e-mail"
+
 msgid "Select the files to upload (must be in CSV format, encoded in UTF-8):"
 msgstr ""
 "Sélectionne les fichiers à téléverser (ils doivent être au format CSV, "
@@ -11566,6 +11601,11 @@ msgid "These will be automatically applied when you register for a new event."
 msgstr ""
 "Ces paramètres seront automatiquement appliqués quand tu t'inscriras à un "
 "nouvel événement."
+
+msgid "This page was opened with another account: reload it to send the scans"
+msgstr ""
+"Cette page a été ouverte avec un autre compte : recharge-la pour envoyer les"
+" scans"
 
 msgid "Upload this archive? Its photos and videos will be added to the album."
 msgstr ""
@@ -11896,6 +11936,12 @@ msgstr ""
 " contacter ton organisation"
 
 msgid ""
+"The page you sent was opened with another account, so nothing was saved."
+msgstr ""
+"La page que tu as envoyée a été ouverte avec un autre compte, donc rien n'a "
+"été enregistré."
+
+msgid ""
 "The reservation of these discounts has expired, so they were not applied"
 msgstr ""
 "La réservation de ces réductions a expiré, elles n'ont donc pas été "
@@ -12052,6 +12098,12 @@ msgstr ""
 msgid ""
 "The collection is ready to be delivered, give this link to the recipient:"
 msgstr "La cagnotte est prête à être remise, donne ce lien au destinataire :"
+
+msgid ""
+"The data you just sent was not saved: enter the code, then send it again."
+msgstr ""
+"Les données que tu viens d'envoyer n'ont pas été enregistrées : saisis le "
+"code, puis envoie-les à nouveau."
 
 msgid ""
 "This payment has already been completed, you have not been charged again."
@@ -12332,6 +12384,12 @@ msgid ""
 msgstr ""
 "Tu peux retirer ton consentement au partage des données en cliquant sur le "
 "lien correspondant."
+
+msgid ""
+"You need to log in again: do it in another tab, then come back here to save"
+msgstr ""
+"Tu dois te reconnecter : fais-le dans un autre onglet, puis reviens ici pour"
+" enregistrer"
 
 msgid ""
 "You will continue to receive communications related to those registrations."
@@ -14348,6 +14406,13 @@ msgstr ""
 "Affiche en haut de chaque page le nom de l'organisation, du personnage et de"
 " l'événement."
 
+msgid ""
+"This page was opened with another account: copy the text you want to keep, "
+"then reload it"
+msgstr ""
+"Cette page a été ouverte avec un autre compte : copie le texte que tu veux "
+"garder, puis recharge-la"
+
 #, python-format
 msgid ""
 "To participate in this event, you will have to pay the %(year)s annual "
@@ -14412,6 +14477,13 @@ msgid ""
 msgstr ""
 "Attribue cet article d'entrepôt à une ou plusieurs zones de l'événement, en "
 "définissant une quantité pour chacune."
+
+msgid ""
+"Go back to copy the text you want to keep, then open the page again with the"
+" right account"
+msgstr ""
+"Reviens en arrière pour copier le texte que tu veux garder, puis ouvre à "
+"nouveau la page avec le bon compte"
 
 #, python-format
 msgid ""

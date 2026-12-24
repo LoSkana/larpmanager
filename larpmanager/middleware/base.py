@@ -20,10 +20,19 @@
 from django.conf import settings as conf_settings
 from django.http import HttpRequest
 
+# Values of the Sec-Fetch-Dest header of requests that show a page
+PAGE_DESTINATIONS = ("document", "iframe", "frame")
+
 
 def is_ajax(http_request: HttpRequest) -> bool:
     """Check if request is an AJAX request."""
     return http_request.META.get("HTTP_X_REQUESTED_WITH") == "XMLHttpRequest"
+
+
+def is_background_request(request: HttpRequest) -> bool:
+    """Check if the request was made by a page (script, image...) instead of opening one."""
+    destination = request.headers.get("Sec-Fetch-Dest")
+    return is_ajax(request) or bool(destination and destination not in PAGE_DESTINATIONS)
 
 
 def show_toolbar(request: HttpRequest) -> bool:

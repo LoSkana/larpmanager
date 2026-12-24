@@ -1443,6 +1443,9 @@ msgstr "Συνεργάτες"
 msgid "Passport"
 msgstr "Διαβατήριο"
 
+msgid "Password"
+msgstr "Κωδικός πρόσβασης"
+
 msgid "Payments"
 msgstr "Πληρωμές"
 
@@ -3642,6 +3645,9 @@ msgstr "Περιοχή αποθήκης"
 msgid "Warehouse tags"
 msgstr "Ετικέτες αποθήκης"
 
+msgid "Wrong password"
+msgstr "Λάθος κωδικός πρόσβασης"
+
 msgid "Your character"
 msgstr "Ο χαρακτήρας σου"
 
@@ -3660,6 +3666,9 @@ msgstr "Αναθέσεις του %(name)s"
 
 msgid "Ability missing"
 msgstr "Λείπει η ικανότητα"
+
+msgid "Account changed"
+msgstr "Ο λογαριασμός άλλαξε"
 
 msgid "Add to xp award"
 msgstr "Προσθήκη σε ανάθεση XP"
@@ -8642,6 +8651,9 @@ msgstr "Έχεις προσκληθεί στον ρόλο: %(role)s"
 msgid "Your gifted registration has been redeemed!"
 msgstr "Η χαρισμένη εγγραφή σου εξαργυρώθηκε!"
 
+msgid "Your login has expired, please log in again"
+msgstr "Η σύνδεσή σου έληξε, συνδέσου ξανά"
+
 msgid "(Optional) Maximum number of spots available"
 msgstr "(Προαιρετικό) Μέγιστος αριθμός διαθέσιμων θέσεων"
 
@@ -9473,6 +9485,10 @@ msgstr "Συνολικό ποσό τελών συμμετοχής που μει�
 msgid "View all deadlines that must be met for this event"
 msgstr "Δες όλες τις προθεσμίες που πρέπει να τηρηθούν για αυτή την εκδήλωση"
 
+msgid "Wrong password or code, the device was not removed"
+msgstr ""
+"Λάθος κωδικός πρόσβασης ή κωδικός επαλήθευσης, η συσκευή δεν αφαιρέθηκε"
+
 msgid "You can now scan QR codes to check-in participants"
 msgstr ""
 "Ora puoi scansionare i codici QR per effettuare il check-in dei partecipanti"
@@ -10186,6 +10202,9 @@ msgstr ""
 "Σμίκρυνε την πλαϊνή μπάρα για να κερδίσεις περισσότερο χώρο ή μεγάλωσέ την "
 "ξανά"
 
+msgid "Remove your authenticator device before setting a password"
+msgstr "Αφαίρεσε τη συσκευή ελέγχου ταυτότητας πριν ορίσεις κωδικό πρόσβασης"
+
 msgid "Sign up for the event, or update your registration options"
 msgstr "Εγγράψου στην εκδήλωση ή ενημέρωσε τις επιλογές εγγραφής σου"
 
@@ -10680,6 +10699,9 @@ msgstr ""
 msgid "The answer to this question is only visible to the participant"
 msgstr "Η απάντηση σε αυτή την ερώτηση είναι ορατή μόνο στον συμμετέχοντα"
 
+msgid "The password of your main account changed, please log in again"
+msgstr "Ο κωδικός πρόσβασης του κύριου λογαριασμού σου άλλαξε, συνδέσου ξανά"
+
 msgid "These are the workshops you must complete before you can play."
 msgstr ""
 "Αυτά είναι τα εργαστήρια που πρέπει να ολοκληρώσεις πριν μπορέσεις να "
@@ -11108,6 +11130,11 @@ msgstr ""
 "Λίστα συνδρομητών ενημερωτικών δελτίων που δεν έχουν παίξει ακόμη αυτό το "
 "event:"
 
+msgid "Log in again in another tab, then come back here to send the scans"
+msgstr ""
+"Συνδέσου ξανά σε άλλη καρτέλα και μετά γύρνα εδώ για να στείλεις τις "
+"σαρώσεις"
+
 msgid "Manage all warehouse items, their containers, tags, and quantities"
 msgstr ""
 "Διαχειρίσου όλα τα είδη αποθήκης, τα δοχεία, τις ετικέτες και τις ποσότητές "
@@ -11122,6 +11149,10 @@ msgstr ""
 msgid "Next payment: %(quota)s%(currency)s, expected within %(days)s days"
 msgstr ""
 "Επόμενη πληρωμή: %(quota)s%(currency)s, αναμένεται εντός %(days)s ημερών"
+
+msgid "Remove your authenticator device before connecting another account"
+msgstr ""
+"Αφαίρεσε τη συσκευή ελέγχου ταυτότητας πριν συνδέσεις άλλον λογαριασμό"
 
 msgid "Select the types of writing elements that this question applies to"
 msgstr ""
@@ -11461,6 +11492,11 @@ msgstr ""
 msgid "Present (in the relationships of this character is present the other)"
 msgstr "Παρόν (στις σχέσεις αυτού του χαρακτήρα υπάρχει ο άλλος)"
 
+msgid "Remove your authenticator device before changing your email addresses"
+msgstr ""
+"Αφαίρεσε τη συσκευή ελέγχου ταυτότητας πριν αλλάξεις τις διευθύνσεις email "
+"σου"
+
 msgid "Select the files to upload (must be in CSV format, encoded in UTF-8):"
 msgstr ""
 "Επίλεξε τα αρχεία για ανέβασμα (πρέπει να είναι σε μορφή CSV, κωδικοποιημένα"
@@ -11587,6 +11623,11 @@ msgstr ""
 
 msgid "These will be automatically applied when you register for a new event."
 msgstr "Θα εφαρμοστούν αυτόματα όταν εγγραφείς σε νέα εκδήλωση."
+
+msgid "This page was opened with another account: reload it to send the scans"
+msgstr ""
+"Αυτή η σελίδα είχε ανοιχτεί με άλλον λογαριασμό: φόρτωσέ την ξανά για να "
+"στείλεις τις σαρώσεις"
 
 msgid "Upload this archive? Its photos and videos will be added to the album."
 msgstr ""
@@ -11915,6 +11956,12 @@ msgstr ""
 " επικοινωνούν με τον οργανισμό σου"
 
 msgid ""
+"The page you sent was opened with another account, so nothing was saved."
+msgstr ""
+"Η σελίδα που έστειλες είχε ανοιχτεί με άλλον λογαριασμό, οπότε δεν "
+"αποθηκεύτηκε τίποτα."
+
+msgid ""
 "The reservation of these discounts has expired, so they were not applied"
 msgstr "Η κράτηση αυτών των εκπτώσεων έληξε, οπότε δεν εφαρμόστηκαν"
 
@@ -12069,6 +12116,12 @@ msgid ""
 msgstr ""
 "Η συλλογή χρημάτων είναι έτοιμη να παραδοθεί, δώσε αυτόν τον σύνδεσμο στον "
 "παραλήπτη:"
+
+msgid ""
+"The data you just sent was not saved: enter the code, then send it again."
+msgstr ""
+"Τα δεδομένα που μόλις έστειλες δεν αποθηκεύτηκαν: βάλε τον κωδικό και μετά "
+"στείλ' τα ξανά."
 
 msgid ""
 "This payment has already been completed, you have not been charged again."
@@ -12349,6 +12402,12 @@ msgid ""
 msgstr ""
 "Μπορείς να ανακαλέσεις τη συγκατάθεσή σου για κοινοποίηση δεδομένων πατώντας"
 " τον σχετικό σύνδεσμο."
+
+msgid ""
+"You need to log in again: do it in another tab, then come back here to save"
+msgstr ""
+"Πρέπει να συνδεθείς ξανά: κάν' το σε άλλη καρτέλα και μετά γύρνα εδώ για να "
+"αποθηκεύσεις"
 
 msgid ""
 "You will continue to receive communications related to those registrations."
@@ -14369,6 +14428,13 @@ msgstr ""
 "Δείξε στην κορυφή κάθε σελίδας το όνομα του οργανισμού, του χαρακτήρα και "
 "του event."
 
+msgid ""
+"This page was opened with another account: copy the text you want to keep, "
+"then reload it"
+msgstr ""
+"Αυτή η σελίδα είχε ανοιχτεί με άλλον λογαριασμό: αντίγραψε το κείμενο που "
+"θέλεις να κρατήσεις και μετά φόρτωσέ την ξανά"
+
 #, python-format
 msgid ""
 "To participate in this event, you will have to pay the %(year)s annual "
@@ -14433,6 +14499,13 @@ msgid ""
 msgstr ""
 "Ανάθεσε αυτό το είδος αποθήκης σε έναν ή περισσότερους χώρους της εκδήλωσης,"
 " ορίζοντας ποσότητα για τον καθένα."
+
+msgid ""
+"Go back to copy the text you want to keep, then open the page again with the"
+" right account"
+msgstr ""
+"Γύρνα πίσω για να αντιγράψεις το κείμενο που θέλεις να κρατήσεις και μετά "
+"άνοιξε ξανά τη σελίδα με τον σωστό λογαριασμό"
 
 #, python-format
 msgid ""

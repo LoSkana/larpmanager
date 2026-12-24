@@ -84,11 +84,15 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     # OTP: marks request.user as verified if they passed 2FA
     'django_otp.middleware.OTPMiddleware',
+    # Blocks sessions of users with an OTP device that did not pass 2FA, whatever the login method
+    'larpmanager.middleware.second_factor.SecondFactorMiddleware',
     # Custom middleware for exception handling and locale
     'larpmanager.middleware.exception.ExceptionHandlingMiddleware',
     'larpmanager.middleware.broken.BrokenLinkEmailsMiddleware',
     'larpmanager.middleware.locale.LocaleAdvMiddleware',
     'larpmanager.middleware.association.AssociationIdentifyMiddleware',
+    # Refuses data sent from a page opened with another account
+    'larpmanager.middleware.page_member.PageMemberMiddleware',
     'larpmanager.middleware.translation.AssociationTranslationMiddleware',
     # Debug toolbar
     'debug_toolbar.middleware.DebugToolbarMiddleware',

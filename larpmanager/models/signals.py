@@ -22,10 +22,14 @@ from __future__ import annotations
 import logging
 from typing import Any
 
+from allauth.account.signals import user_logged_in as allauth_user_logged_in
+from allauth.socialaccount.signals import pre_social_login
 from axes.signals import user_locked_out
 from django.contrib.auth.models import User
+from django.db import transaction
 from django.db.models.signals import m2m_changed, post_delete, post_save, pre_save
 from django.dispatch import receiver
+from django_otp.plugins.otp_static.models import StaticDevice
 from django_otp.plugins.otp_totp.models import TOTPDevice
 from paypal.standard.ipn.signals import invalid_ipn_received, valid_ipn_received
 from safedelete.signals import post_softdelete, pre_softdelete
@@ -320,6 +324,7 @@ from larpmanager.models.writing import (
     replace_character_names,
 )
 from larpmanager.utils.auth.permission import auto_assign_event_permission_number
+from larpmanager.utils.auth.second_factor import on_social_login, refresh_otp_device_cache, refuse_social_connect
 from larpmanager.utils.core.clone_guard import is_clone_active
 from larpmanager.utils.core.guard import is_experience_recalc_deferred
 from larpmanager.utils.core.truncate_guard import truncate_char_fields
@@ -1170,6 +1175,18 @@ def _clear_otp_widget_cache_for_user(user_id: int) -> None:
     for event_id in event_ids:
         clear_widget_cache_for_event(event_id)
         clear_widget_cache_association(get_event_association_id(event_id))
+
+
+@receiver([post_save, post_delete], sender=TOTPDevice)
+@receiver([post_save, post_delete], sender=StaticDevice)
+def otp_device_presence_cache(sender: type, instance: TOTPDevice | StaticDevice, **kwargs: Any) -> None:
+    """Update the cached OTP device presence of the device's user, once the change is visible to other requests."""
+    user_id = instance.user_id
+    transaction.on_commit(lambda: refresh_otp_device_cache(user_id))
+
+
+allauth_user_logged_in.connect(on_social_login, dispatch_uid="second_factor_social_login")
+pre_social_login.connect(refuse_social_connect, dispatch_uid="second_factor_social_connect")
 
 
 @receiver(post_save, sender=TOTPDevice)

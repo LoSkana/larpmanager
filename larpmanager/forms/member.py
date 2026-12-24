@@ -1142,7 +1142,13 @@ class OTPVerifyForm(forms.Form):
 
 
 class OTPConfirmForm(forms.Form):
-    """Single-field form for confirming a new TOTP device during profile setup."""
+    """Form for confirming a new TOTP device during profile setup, asking the password to users who know it."""
+
+    password = forms.CharField(
+        strip=False,
+        widget=forms.PasswordInput(attrs={"class": "form-control", "autocomplete": "current-password"}),
+        label=_("Password"),
+    )
 
     token = forms.CharField(
         max_length=6,
@@ -1151,3 +1157,9 @@ class OTPConfirmForm(forms.Form):
         ),
         label=_("6-digit code from your authenticator app"),
     )
+
+    def __init__(self, *args: Any, ask_password: bool, **kwargs: Any) -> None:
+        """Drop the password field if it is not to be asked."""
+        super().__init__(*args, **kwargs)
+        if not ask_password:
+            del self.fields["password"]

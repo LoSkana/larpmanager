@@ -24,8 +24,9 @@ from django.contrib import admin
 from django.shortcuts import redirect
 from django.templatetags.static import static as static_url
 from django.urls import include, path
-from django.views.generic.base import TemplateView
+from django.views.generic.base import RedirectView, TemplateView
 
+from larpmanager.views import auth as views_auth
 from larpmanager.views import larpmanager as views_lm
 
 def redirect_register(request):
@@ -41,7 +42,14 @@ urlpatterns = [
     path('tinymce/', include('tinymce.urls')),
     path('accounts/register/', redirect_register, name='django_registration_register'),
     path('accounts/', include('django_registration.backends.one_step.urls')),
-    path('accounts/', include('django.contrib.auth.urls')),
+    # Shadows the allauth credential login: the only one is the 'login' page
+    path('accounts/login/', RedirectView.as_view(pattern_name='login', query_string=True)),
+    # Shadows the allauth signup, that skips captcha, data sharing consent and membership.
+    # Signups through a social login use their own url
+    path('accounts/signup/', RedirectView.as_view(pattern_name='registration_register', query_string=True)),
+    # Shadow the allauth pages, that need no other proof than the open session
+    path('accounts/password/set/', views_auth.set_first_password),
+    path('accounts/email/', views_auth.manage_email_addresses),
     path('accounts/', include('allauth.urls')),
     path('i18n/', include('django.conf.urls.i18n')),
     path('select2/', include('django_select2.urls')),

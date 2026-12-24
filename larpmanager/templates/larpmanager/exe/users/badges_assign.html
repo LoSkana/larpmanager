@@ -183,9 +183,9 @@
         var data = new FormData();
         data.append('badge_uuid', current_badge);
         data.append('member_uuid', member_uuid);
-        data.append('csrfmiddlewaretoken', csrf_token);
+        data.append('csrfmiddlewaretoken', getCookie('csrftoken') || csrf_token);
 
-        fetch(toggle_url, { method: 'POST', body: data })
+        fetch(toggle_url, { method: 'POST', body: data, headers: { 'X-Page-Member': lmPageMember } })
             .then(function(r) { return r.json(); })
             .then(function(json) {
                 if (json.res !== 'ok') {

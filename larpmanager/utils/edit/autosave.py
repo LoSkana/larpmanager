@@ -43,7 +43,7 @@ STALE_TOLERANCE = 0.001
 DRAFT_TTL = 7 * 24 * 60 * 60
 
 # Control fields posted by the auto-save JS that must never be replayed verbatim on restore
-DRAFT_EXCLUDED_FIELDS = ("ajax", "csrfmiddlewaretoken", "base_updated")
+DRAFT_EXCLUDED_FIELDS = ("ajax", "csrfmiddlewaretoken", "page_member", "base_updated")
 
 
 def set_auto_save(context: dict) -> None:

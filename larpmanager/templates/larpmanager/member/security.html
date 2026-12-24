@@ -28,6 +28,21 @@
                                 {% csrf_token %}
                                 <input type="hidden" name="action" value="delete">
                                 <input type="hidden" name="device_id" value="{{ device.pk }}">
+                                {% if ask_password %}
+                                    <input type="password"
+                                           name="password"
+                                           required
+                                           autocomplete="current-password"
+                                           aria-label="{% trans "Password" %}"
+                                           placeholder="{% trans "Password" %}">
+                                {% endif %}
+                                <input type="text"
+                                       name="token"
+                                       required
+                                       maxlength="6"
+                                       autocomplete="one-time-code"
+                                       aria-label="{% trans "6-digit code from your authenticator app" %}"
+                                       placeholder="{% trans "6-digit code from your authenticator app" %}">
                                 <input type="submit" class="otp_delete" value="{% trans "Remove" %}">
                             </form>
                         </td>

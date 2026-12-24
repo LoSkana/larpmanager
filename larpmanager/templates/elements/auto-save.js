@@ -1,3 +1,4 @@
+{% load i18n %}
 {% include "elements/writing/token.js" %}
 
 <script nonce="{{ csp_nonce }}">
@@ -12,6 +13,7 @@ var type = '{{ type }}';
 var timeout = 15 * 1000;
 var post_url = '{{ request.path }}';
 var hasNetworkError = false;
+var failToast = null;
 
 function submitForm(auto) {
     return new Promise(function(resolve, reject) {
@@ -38,13 +40,36 @@ function submitForm(auto) {
             formData += "&edit_uuid=" + edit_uuid + "&type=" + type + "&token=" + token;
         }
 
+        function saveFailed(status, reason) {
+            console.log('Auto-save failed:', status, reason);
+            hasNetworkError = true;
+            failToast = $.toast({
+                text: status === 401 ? '{% filter escapejs %}{% trans "You need to log in again: do it in another tab, then come back here to save" %}{% endfilter %}' :
+                    status === 409 ? '{% filter escapejs %}{% trans "This page was opened with another account: copy the text you want to keep, then reload it" %}{% endfilter %}' : 'Network or server error',
+                showHideTransition: 'slide',
+                icon: 'error',
+                position: 'mid-center',
+                textAlign: 'center',
+                allowToastClose: true,
+                hideAfter: false,
+                stack: 1
+            });
+            reject('ajax-fail');
+        }
+
         $.ajax({
             type: "POST",
             url: post_url,
             data: formData,
             timeout: timeout
         }).done(function(data, textStatus, xhr) {
+            if (isLoginPage(data)) {
+                saveFailed(401, 'login page');
+                return;
+            }
             setTimeout(confirmSubmit, 100);
+            if (failToast) failToast.reset();
+            failToast = null;
 
             // Try to parse JSON if it looks like JSON
             var msg = null;
@@ -94,23 +119,11 @@ function submitForm(auto) {
             } else {
                 // clean only if nothing changed while saving
                 if (window.tinyMCE && typeof tinyMCE.triggerSave === 'function') tinyMCE.triggerSave();
-                if ($('form').serialize() === sentForm) window.lmFormDirty = false;
+                if (withoutCsrf($('form').serialize()) === withoutCsrf(sentForm)) window.lmFormDirty = false;
                 resolve(true);
             }
         }).fail(function(xhr) {
-            console.log('Auto-save failed:', xhr.status, xhr.statusText);
-            hasNetworkError = true;
-            $.toast({
-                text: 'Network or server error',
-                showHideTransition: 'slide',
-                icon: 'error',
-                position: 'mid-center',
-                textAlign: 'center',
-                allowToastClose: true,
-                hideAfter: false,
-                stack: 1
-            });
-            reject('ajax-fail');
+            saveFailed(xhr.status, xhr.statusText);
         }).always(function() {
             setTimeout(()=>submitForm(true).catch(()=>{}), timeout);
         });
