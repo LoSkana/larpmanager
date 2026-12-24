@@ -19,8 +19,10 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 
 import json
+import logging
 from datetime import UTC, datetime, timedelta
 from typing import Any
+from zipfile import BadZipFile
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -66,9 +68,12 @@ from larpmanager.utils.core.paginate import orga_paginate
 from larpmanager.utils.edit.backend import backend_edit
 from larpmanager.utils.edit.base import render_frame_or_fallback
 from larpmanager.utils.edit.orga import OrgaAction, orga_delete, orga_edit, orga_new
+from larpmanager.utils.security import ZipSecurityError
 from larpmanager.utils.services.bulk import handle_bulk_orga_items, handle_bulk_orga_manifest
 from larpmanager.utils.services.miscellanea import get_warehouse_optionals, upload_albums
 from larpmanager.utils.services.writing import writing_post
+
+logger = logging.getLogger(__name__)
 
 
 @login_required
@@ -122,16 +127,22 @@ def orga_albums_upload(request: HttpRequest, event_slug: str, album_slug: str) -
     # Handle POST request for file upload
     if request.method == "POST":
         # Create form with uploaded files and POST data
-        form = UploadAlbumsForm(request, event_slug.POST, request.FILES)
+        form = UploadAlbumsForm(request.POST, request.FILES)
 
         # Validate form data and process upload
         if form.is_valid():
-            # Upload files to the specified album
-            upload_albums(context["album"], request.FILES["elem"])
-
-            # Show success message and redirect to same page
-            messages.success(request, event_slug, _("Photos and videos successfully uploaded!"))
-            return redirect(request, event_slug.path_info)
+            try:
+                skipped = upload_albums(context["album"], form.cleaned_data["file"])
+            except (BadZipFile, ZipSecurityError):
+                logger.warning("Refused zip for album %s", context["album"].id, exc_info=True)
+                form.add_error("file", _("The zip file is not valid"))
+            else:
+                messages.success(request, _("Photos and videos successfully uploaded!"))
+                if skipped:
+                    messages.warning(
+                        request, _("Files skipped because they are not valid images: %(count)d") % {"count": skipped}
+                    )
+                return redirect(request.path_info)
     else:
         # Create empty form for GET request
         form = UploadAlbumsForm()

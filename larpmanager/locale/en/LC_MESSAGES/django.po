@@ -1283,6 +1283,9 @@ msgstr ""
 msgid "Writing options"
 msgstr ""
 
+msgid "It is stored encrypted, leave empty to keep the current one"
+msgstr ""
+
 msgid "Page size"
 msgstr ""
 
@@ -15282,7 +15285,14 @@ msgstr ""
 msgid "View balances and transfer history for this character inventory"
 msgstr ""
 
+msgid "The zip file is not valid"
+msgstr ""
+
 msgid "Photos and videos successfully uploaded!"
+msgstr ""
+
+#, python-format
+msgid "Files skipped because they are not valid images: %(count)d"
 msgstr ""
 
 msgid "Warehouse quantities already committed for this event"

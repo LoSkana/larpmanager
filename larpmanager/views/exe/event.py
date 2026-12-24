@@ -46,9 +46,8 @@ from larpmanager.models.event import (
     Run,
 )
 from larpmanager.utils.auth.permission import is_association_admin
-from larpmanager.utils.core.base import get_context
 from larpmanager.utils.core.checks import check_association_context
-from larpmanager.utils.core.common import get_coming_runs, get_event_template
+from larpmanager.utils.core.common import get_coming_runs, get_event_template, get_object_uuid
 from larpmanager.utils.core.exceptions import UserPermissionError
 from larpmanager.utils.edit.backend import backend_get
 from larpmanager.utils.edit.exe import ExeAction, exe_delete, exe_edit, exe_form, exe_new
@@ -201,8 +200,8 @@ def exe_templates_delete(request: HttpRequest, template_uuid: str) -> HttpRespon
 @login_required
 def exe_templates_config(request: HttpRequest, template_uuid: str) -> HttpResponse:
     """Configure templates for organization events."""
-    # Initialize user context and get event template
-    add_ctx = get_context(request)
+    # Check user permissions and get event template
+    add_ctx = check_association_context(request, "exe_templates")
     get_event_template(add_ctx, template_uuid)
 
     # Update context with event features and configuration
@@ -215,7 +214,7 @@ def exe_templates_config(request: HttpRequest, template_uuid: str) -> HttpRespon
 @login_required
 def exe_templates_roles_new(request: HttpRequest, template_uuid: str) -> HttpResponse:
     """Edit or create template roles for an event."""
-    add_ctx = get_context(request)
+    add_ctx = check_association_context(request, "exe_templates")
     get_event_template(add_ctx, template_uuid)
     return exe_form(request, add_ctx, "exe_templates", {}, ExeTemplateRolesForm)
 
@@ -223,8 +222,10 @@ def exe_templates_roles_new(request: HttpRequest, template_uuid: str) -> HttpRes
 @login_required
 def exe_templates_roles_edit(request: HttpRequest, template_uuid: str, role_uuid: str | None) -> HttpResponse:
     """Edit or create template roles for an event."""
-    add_ctx = get_context(request)
+    add_ctx = check_association_context(request, "exe_templates")
     get_event_template(add_ctx, template_uuid)
+    # The role must belong to the template
+    get_object_uuid(EventRole, role_uuid, event=add_ctx["event"])
     return exe_form(request, add_ctx, "exe_templates", {}, ExeTemplateRolesForm, role_uuid)
 
 

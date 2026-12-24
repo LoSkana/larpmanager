@@ -29,6 +29,7 @@ from larpmanager.cache.config import get_event_config
 from larpmanager.mail.backends import DefaultEmailBackend, EmailBackend, SESEmailBackend, SMTPEmailBackend
 from larpmanager.models.association import Association
 from larpmanager.models.event import Run
+from larpmanager.utils.services.secrets import decrypt_association_secret, decrypt_secret
 
 logger = logging.getLogger(__name__)
 
@@ -104,11 +105,14 @@ def _get_event_smtp_config(run_id: int) -> dict | None:
                 bypass_cache=True,
             ),
             "username": host_user,
-            "password": get_event_config(
-                event.id,
-                "mail_server_host_password",
-                context=cache_context,
-                bypass_cache=True,
+            "password": decrypt_secret(
+                event.association_id,
+                get_event_config(
+                    event.id,
+                    "mail_server_host_password",
+                    context=cache_context,
+                    bypass_cache=True,
+                ),
             ),
             "use_tls": get_event_config(
                 event.id,
@@ -146,7 +150,7 @@ def _get_association_smtp_config(association_id: int) -> dict | None:
             "host": association.get_config("mail_server_host", bypass_cache=True),
             "port": association.get_config("mail_server_port", bypass_cache=True),
             "username": host_user,
-            "password": association.get_config("mail_server_host_password", bypass_cache=True),
+            "password": decrypt_association_secret(association_id, "mail_server_host_password", bypass_cache=True),
             "use_tls": association.get_config("mail_server_use_tls", bypass_cache=True),
         }
 

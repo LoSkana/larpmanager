@@ -6270,6 +6270,9 @@ msgstr "Fristående betalningsfönster"
 msgid "Text length (max %(max)s)"
 msgstr "Textlängd (max %(max)s)"
 
+msgid "The zip file is not valid"
+msgstr "Zip-filen är inte giltig"
+
 msgid "These are our past events"
 msgstr "Dessa är våra tidigare evenemang"
 
@@ -10042,6 +10045,10 @@ msgid "Error uploading image. Please retry or use a smaller file."
 msgstr ""
 "Fel vid uppladdning av bilden. Försök igen eller använd en mindre fil."
 
+#, python-format
+msgid "Files skipped because they are not valid images: %(count)d"
+msgstr "Filer som hoppades över eftersom de inte är giltiga bilder: %(count)d"
+
 msgid "If enabled, enables the reading view for writing elements."
 msgstr "Om aktiverat aktiveras läsvyn för skrivelement."
 
@@ -10142,6 +10149,9 @@ msgstr ""
 
 msgid "If you have a discount code, enter it here and press enter."
 msgstr "Om du har en rabattkod anger du den här och trycker på Enter."
+
+msgid "It is stored encrypted, leave empty to keep the current one"
+msgstr "Det lagras krypterat, lämna tomt för att behålla det nuvarande"
 
 msgid "Manage all credit assignments issued to users across events"
 msgstr ""

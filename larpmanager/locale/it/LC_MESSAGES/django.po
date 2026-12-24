@@ -6270,6 +6270,9 @@ msgstr "Finestra di pagamento autonoma"
 msgid "Text length (max %(max)s)"
 msgstr "Lunghezza del testo (max %(max)s)"
 
+msgid "The zip file is not valid"
+msgstr "Il file zip non è valido"
+
 msgid "These are our past events"
 msgstr "Ecco i nostri eventi passati"
 
@@ -10089,6 +10092,10 @@ msgstr ""
 "Errore durante il caricamento dell'immagine. Riprova oppure usa un file più "
 "piccolo."
 
+#, python-format
+msgid "Files skipped because they are not valid images: %(count)d"
+msgstr "File ignorati perché non sono immagini valide: %(count)d"
+
 msgid "If enabled, enables the reading view for writing elements."
 msgstr ""
 "Se abilitato, abilita la vista di lettura per gli elementi di scrittura."
@@ -10199,6 +10206,10 @@ msgstr "Non so bene cosa dire. Non pensavo sarebbe mai successo."
 
 msgid "If you have a discount code, enter it here and press enter."
 msgstr "Se possiedi un codice di sconto, inseriscilo qui e premi invio."
+
+msgid "It is stored encrypted, leave empty to keep the current one"
+msgstr ""
+"Viene salvato in forma cifrata, lascia vuoto per mantenere quello attuale"
 
 msgid "Manage all credit assignments issued to users across events"
 msgstr ""

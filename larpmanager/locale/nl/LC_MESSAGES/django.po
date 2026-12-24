@@ -6270,6 +6270,9 @@ msgstr "Zelfstandig betalingsvenster"
 msgid "Text length (max %(max)s)"
 msgstr "Tekstlengte (max. %(max)s)"
 
+msgid "The zip file is not valid"
+msgstr "Het zipbestand is niet geldig"
+
 msgid "These are our past events"
 msgstr "Dit zijn onze evenementen uit het verleden"
 
@@ -10085,6 +10088,11 @@ msgstr ""
 "Fout bij het uploaden van de afbeelding. Probeer het nog eens of gebruik een"
 " kleiner bestand."
 
+#, python-format
+msgid "Files skipped because they are not valid images: %(count)d"
+msgstr ""
+"Bestanden overgeslagen omdat het geen geldige afbeeldingen zijn: %(count)d"
+
 msgid "If enabled, enables the reading view for writing elements."
 msgstr ""
 "Indien ingeschakeld, wordt de leesweergave voor schrijfelementen "
@@ -10194,6 +10202,11 @@ msgstr ""
 
 msgid "If you have a discount code, enter it here and press enter."
 msgstr "Als je een kortingscode hebt, voer die dan hier in en druk op enter."
+
+msgid "It is stored encrypted, leave empty to keep the current one"
+msgstr ""
+"Dit wordt versleuteld opgeslagen, laat het leeg om de huidige waarde te "
+"behouden"
 
 msgid "Manage all credit assignments issued to users across events"
 msgstr ""

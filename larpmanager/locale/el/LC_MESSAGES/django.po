@@ -6270,6 +6270,9 @@ msgstr "Αυτόνομο παράθυρο πληρωμής"
 msgid "Text length (max %(max)s)"
 msgstr "Μήκος κειμένου (μέγ. %(max)s)"
 
+msgid "The zip file is not valid"
+msgstr "Το αρχείο zip δεν είναι έγκυρο"
+
 msgid "These are our past events"
 msgstr "Αυτά είναι τα προηγούμενα event μας"
 
@@ -10130,6 +10133,10 @@ msgstr ""
 "Σφάλμα κατά τη μεταφόρτωση της εικόνας. Δοκίμασε ξανά ή χρησιμοποίησε "
 "μικρότερο αρχείο."
 
+#, python-format
+msgid "Files skipped because they are not valid images: %(count)d"
+msgstr "Αρχεία που παραλείφθηκαν επειδή δεν είναι έγκυρες εικόνες: %(count)d"
+
 msgid "If enabled, enables the reading view for writing elements."
 msgstr ""
 "Αν ενεργοποιηθεί, ενεργοποιεί την προβολή ανάγνωσης για στοιχεία συγγραφής."
@@ -10246,6 +10253,10 @@ msgstr "Δεν ξέρω τι να πω. Ποτέ δεν πίστευα ότι θ
 
 msgid "If you have a discount code, enter it here and press enter."
 msgstr "Αν έχεις κωδικό έκπτωσης, εισήγαγέ τον εδώ και πάτησε enter."
+
+msgid "It is stored encrypted, leave empty to keep the current one"
+msgstr ""
+"Αποθηκεύεται κρυπτογραφημένο, άφησέ το κενό για να διατηρήσεις το τρέχον"
 
 msgid "Manage all credit assignments issued to users across events"
 msgstr ""

@@ -28,13 +28,14 @@ from django.core.validators import RegexValidator
 from django.db import transaction
 from django.db.models import QuerySet
 from django.forms import Textarea
+from django.utils.text import format_lazy
 from django.utils.translation import gettext_lazy as _, pgettext
 
 from larpmanager.cache.config import get_association_config, reset_association_configs, save_all_element_configs
 from larpmanager.cache.feature import get_association_features, reset_association_features
 from larpmanager.cache.links import reset_event_links
 from larpmanager.forms.base import THEME_HELP_TEXT, AppearanceTheme, BaseModelCssForm, BaseModelForm
-from larpmanager.forms.config import ConfigForm, ConfigType
+from larpmanager.forms.config import SECRET_HELP_TEXT, ConfigForm, ConfigType
 from larpmanager.forms.feature import FeatureForm, QuickSetupForm
 from larpmanager.forms.utils import (
     AssociationMemberS2WidgetMulti,
@@ -62,13 +63,10 @@ from larpmanager.utils.services.easyverein.client import (
     EASYVEREIN_OIDC_CLIENT_CONFIG,
     EASYVEREIN_OIDC_SECRET_CONFIG,
     EASYVEREIN_ORGS_CONFIG,
-    EASYVEREIN_SECRET_CONFIGS,
     EASYVEREIN_TOKEN_CONFIG,
-    encrypt_easyverein_token,
 )
 from larpmanager.utils.services.mattermost import (
     MATTERMOST_TOKEN_CONFIG,
-    encrypt_mattermost_token,
     validate_mattermost_url,
 )
 
@@ -444,21 +442,6 @@ class ExeConfigForm(ConfigForm):
         super().__init__(*args, **kwargs)
         self.prevent_canc = True
 
-        # The access token is never shown back: an empty field keeps the stored one
-        if MATTERMOST_TOKEN_CONFIG in self.fields:
-            self.fields[MATTERMOST_TOKEN_CONFIG].widget = forms.PasswordInput(
-                render_value=False, attrs={"autocomplete": "new-password"}
-            )
-            self.fields[MATTERMOST_TOKEN_CONFIG].initial = ""
-            self.initial[MATTERMOST_TOKEN_CONFIG] = ""
-
-        # The EasyVerein token and login secret are stored encrypted and never shown back
-        for key in EASYVEREIN_SECRET_CONFIGS:
-            if key in self.fields:
-                self.fields[key].widget = forms.PasswordInput(render_value=False)
-                self.fields[key].initial = ""
-                self.initial.pop(key, None)
-
     def save(self, commit: bool = True) -> Association:  # noqa: FBT001, FBT002
         """Save the configuration, updating the published sessions if the options of the EasyVerein calendar change."""
         association_id = self.instance.id
@@ -469,19 +452,10 @@ class ExeConfigForm(ConfigForm):
         return instance
 
     def _get_custom_field(self, field_definition: dict, result_dict: dict) -> None:
-        """Store integration tokens encrypted, keeping the existing value if left empty."""
-        key = field_definition["key"]
-        if key not in (MATTERMOST_TOKEN_CONFIG, *EASYVEREIN_SECRET_CONFIGS):
-            super()._get_custom_field(field_definition, result_dict)
-            return
-
-        token = (self.cleaned_data.get(key) or "").strip()
-        if token:
-            encrypt = encrypt_mattermost_token if key == MATTERMOST_TOKEN_CONFIG else encrypt_easyverein_token
-            result_dict[key] = encrypt(self.instance.id, token)
-            if key == EASYVEREIN_TOKEN_CONFIG:
-                # A new token may belong to another EasyVerein organization: ask it again
-                result_dict[EASYVEREIN_ORGS_CONFIG] = ""
+        """Ask again the EasyVerein organizations when the token changes, since it may belong to another one."""
+        super()._get_custom_field(field_definition, result_dict)
+        if field_definition["key"] == EASYVEREIN_TOKEN_CONFIG and EASYVEREIN_TOKEN_CONFIG in result_dict:
+            result_dict[EASYVEREIN_ORGS_CONFIG] = ""
 
     def set_configs(self) -> None:
         """Configure association-level settings."""
@@ -619,7 +593,7 @@ class ExeConfigForm(ConfigForm):
             self.add_configs("mail_server_host_user", ConfigType.CHAR, username_label, empty_help_text)
 
             password_label = "Password"  # noqa: S105
-            self.add_configs("mail_server_host_password", ConfigType.CHAR, password_label, empty_help_text)
+            self.add_configs("mail_server_host_password", ConfigType.CHAR, password_label, SECRET_HELP_TEXT)
 
     def set_config_others(self) -> None:
         """Configure miscellaneous association settings."""
@@ -977,7 +951,7 @@ class ExeConfigForm(ConfigForm):
         )
 
         field_label = "ILDB - API key"
-        field_help_text = _("Authentication token (mark all permissions).")
+        field_help_text = format_lazy("{} {}", _("Authentication token (mark all permissions)."), SECRET_HELP_TEXT)
         self.add_configs("ildb_api_key", ConfigType.CHAR, field_label, field_help_text)
 
         field_label = "ILDB - Team ID"
@@ -1011,8 +985,10 @@ class ExeConfigForm(ConfigForm):
         self.add_configs("app_integration_redirect_url", ConfigType.CHAR, field_label, field_help_text)
 
         field_label = _("Shared secret")
-        field_help_text = _(
-            "Secret key used to sign the JWT token for SSO authentication with the external application.",
+        field_help_text = format_lazy(
+            "{} {}",
+            _("Secret key used to sign the JWT token for SSO authentication with the external application."),
+            SECRET_HELP_TEXT,
         )
         self.add_configs("app_integration_secret", ConfigType.CHAR, field_label, field_help_text)
 

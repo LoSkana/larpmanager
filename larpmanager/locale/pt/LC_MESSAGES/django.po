@@ -6270,6 +6270,9 @@ msgstr "Janela de pagamento autónoma"
 msgid "Text length (max %(max)s)"
 msgstr "Comprimento do texto (máx. %(max)s)"
 
+msgid "The zip file is not valid"
+msgstr "O ficheiro zip não é válido"
+
 msgid "These are our past events"
 msgstr "Estes são os nossos eventos passados"
 
@@ -10048,6 +10051,10 @@ msgid "Error uploading image. Please retry or use a smaller file."
 msgstr ""
 "Erro ao carregar a imagem. Tenta novamente ou usa um ficheiro mais pequeno."
 
+#, python-format
+msgid "Files skipped because they are not valid images: %(count)d"
+msgstr "Ficheiros ignorados porque não são imagens válidas: %(count)d"
+
 msgid "If enabled, enables the reading view for writing elements."
 msgstr "Se ativado, ativa a vista de leitura para elementos de escrita."
 
@@ -10150,6 +10157,9 @@ msgstr "Não sei bem o que dizer. Nunca pensei que isto aconteceria."
 
 msgid "If you have a discount code, enter it here and press enter."
 msgstr "Se tens um código de desconto, introduz-o aqui e prime Enter."
+
+msgid "It is stored encrypted, leave empty to keep the current one"
+msgstr "É guardado de forma encriptada, deixa vazio para manter o atual"
 
 msgid "Manage all credit assignments issued to users across events"
 msgstr ""

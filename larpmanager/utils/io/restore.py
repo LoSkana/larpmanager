@@ -31,6 +31,7 @@ from django.conf import settings
 from django.contrib.auth.models import User
 from django.utils.translation import gettext_lazy as _
 
+from larpmanager.cache.config import SECRET_CONFIGS
 from larpmanager.models.base import Feature
 from larpmanager.models.casting import QuestType
 from larpmanager.models.event import EventConfig, RunConfig
@@ -194,7 +195,9 @@ def _preview_configuration(context: dict, df: pd.DataFrame) -> dict:
         name = str(row.get("name", "")).strip()
         if not name:
             continue
-        if source == "event":
+        if name in SECRET_CONFIGS:
+            skips.append(f"{source} / {name}")
+        elif source == "event":
             exists = (config_event(event, name).id, name) in event_names
             (updates if exists else creates).append(f"event / {name}")
         elif source == "run":
@@ -512,7 +515,8 @@ def _exec_configuration(context: dict, df: pd.DataFrame) -> list[str]:
         source = str(row.get("source", "event")).strip()
         name = str(row.get("name", "")).strip()
         value = str(row.get("value", "")).strip()
-        if not name:
+        # Secrets are encrypted with the key of their organization: they must be inserted again
+        if not name or name in SECRET_CONFIGS:
             continue
         if source == "event":
             target = config_event(event, name)

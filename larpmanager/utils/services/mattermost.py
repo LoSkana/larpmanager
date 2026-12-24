@@ -36,7 +36,6 @@ from typing import TYPE_CHECKING, Any
 from urllib.parse import quote
 
 import requests
-from cryptography.fernet import Fernet, InvalidToken
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
@@ -61,6 +60,7 @@ from larpmanager.models.event import DevelopStatus, Event
 from larpmanager.models.registration import Registration, RegistrationTicket, TicketTier
 from larpmanager.utils.core.installation import single_organization_slug
 from larpmanager.utils.larpmanager.tasks import background_auto
+from larpmanager.utils.services.secrets import decrypt_association_secret, encrypt_secret
 
 if TYPE_CHECKING:
     import socket
@@ -142,18 +142,9 @@ def ticket_channels_config(ticket_uuid: str) -> str:
     return f"mattermost_channels_{ticket_uuid}"
 
 
-def _get_cipher(association_id: int) -> Fernet:
-    """Return the cipher of the organization key."""
-    key = Association.objects.values_list("key", flat=True).get(pk=association_id)
-    if not key:
-        msg = f"Organization {association_id} has no encryption key"
-        raise MattermostError(msg)
-    return Fernet(bytes(key))
-
-
 def encrypt_mattermost_token(association_id: int, token: str) -> str:
     """Encrypt an access token with the organization key."""
-    return _get_cipher(association_id).encrypt(token.encode()).decode()
+    return encrypt_secret(association_id, token)
 
 
 def save_mattermost_token(association_id: int, token: str) -> None:
@@ -165,14 +156,7 @@ def save_mattermost_token(association_id: int, token: str) -> None:
 
 def get_mattermost_token(association_id: int) -> str:
     """Return the decrypted access token of an organization, or an empty string."""
-    stored = get_association_config(association_id, MATTERMOST_TOKEN_CONFIG)
-    if not stored:
-        return ""
-    try:
-        return _get_cipher(association_id).decrypt(str(stored).encode()).decode()
-    except (InvalidToken, MattermostError):
-        logger.warning("Mattermost token of organization %s cannot be decrypted", association_id)
-        return ""
+    return decrypt_association_secret(association_id, MATTERMOST_TOKEN_CONFIG)
 
 
 def is_mattermost_active(association_id: int) -> bool:

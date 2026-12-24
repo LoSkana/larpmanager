@@ -6270,6 +6270,9 @@ msgstr "Samostatné platební okno"
 msgid "Text length (max %(max)s)"
 msgstr "Délka textu (max. %(max)s znaků)"
 
+msgid "The zip file is not valid"
+msgstr "Soubor zip není platný"
+
 msgid "These are our past events"
 msgstr "Toto jsou naše minulé akce"
 
@@ -10041,6 +10044,10 @@ msgid "Error uploading image. Please retry or use a smaller file."
 msgstr ""
 "Došlo k chybě při nahrávání obrázku. Zkus to znovu nebo použij menší soubor."
 
+#, python-format
+msgid "Files skipped because they are not valid images: %(count)d"
+msgstr "Soubory přeskočené, protože nejsou platnými obrázky: %(count)d"
+
 msgid "If enabled, enables the reading view for writing elements."
 msgstr "Je-li povoleno, aktivuje zobrazení pro čtení prvků při psaní."
 
@@ -10137,6 +10144,10 @@ msgstr "Nevím, co na to říct. Nikdy by mě nenapadlo, že se to stane."
 
 msgid "If you have a discount code, enter it here and press enter."
 msgstr "Pokud máš slevový kód, zadej ho sem a stiskni Enter."
+
+msgid "It is stored encrypted, leave empty to keep the current one"
+msgstr ""
+"Ukládá se šifrovaně, nech prázdné, pokud chceš zachovat stávající hodnotu"
 
 msgid "Manage all credit assignments issued to users across events"
 msgstr "Spravuj všechna přidělení kreditů uživatelům napříč akcemi"

@@ -198,6 +198,17 @@ CONFIG_DEFAULTS: dict[str, Any] = {
     "vote_min": "1",
     "writing_relationship_length": 10000,
 }
+# Configs stored encrypted with the organization key: never shown back, exported or copied to another organization
+SECRET_CONFIGS = frozenset(
+    {
+        "app_integration_secret",
+        "easyverein_api_token",
+        "easyverein_oidc_secret",
+        "ildb_api_key",
+        "mail_server_host_password",
+        "mattermost_token",
+    }
+)
 CONFIG_DEFAULT_PREFIXES: list[tuple[str, Any]] = [
     ("pub_", ""),
     ("show_", "[]"),
