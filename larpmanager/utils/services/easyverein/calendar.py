@@ -41,8 +41,8 @@ from larpmanager.cache.basic import get_event_basic_cache
 from larpmanager.cache.config import get_association_config, save_single_config_by_id
 from larpmanager.models.event import DevelopStatus, Event, Run, RunConfig
 from larpmanager.models.miscellanea import EasyvereinLink
-from larpmanager.templatetags.show_tags import _sanitize_html
 from larpmanager.utils.core.headers import get_association_url
+from larpmanager.utils.core.sanitize import _sanitize_html
 from larpmanager.utils.larpmanager.tasks import background_auto
 from larpmanager.utils.services.easyverein.client import EasyvereinClient, EasyvereinError, is_easyverein_active
 

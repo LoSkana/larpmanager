@@ -27,6 +27,7 @@ from django.core.exceptions import ObjectDoesNotExist
 from django.urls import get_resolver
 
 from larpmanager.models.access import AssociationPermission, EventPermission
+from larpmanager.utils.larpmanager.tasks import notify_admins
 
 logger = logging.getLogger(__name__)
 
@@ -243,9 +244,6 @@ def _drop_unresolvable_permissions(permission_data: list[dict], permission_type:
     missing_slugs = [permission["slug"] for permission in permission_data if permission["slug"] not in url_names]
     if not missing_slugs:
         return permission_data
-
-    # Avoid circular import
-    from larpmanager.utils.larpmanager.tasks import notify_admins  # noqa: PLC0415
 
     logger.error("%s permissions without URL pattern: %s", permission_type, missing_slugs)
     notify_admins(

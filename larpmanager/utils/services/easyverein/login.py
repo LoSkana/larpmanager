@@ -32,6 +32,7 @@ import logging
 import re
 from typing import TYPE_CHECKING, Any
 
+from allauth.socialaccount.models import SocialApp
 from django.conf import settings as conf_settings
 
 from larpmanager.cache.config import get_association_config
@@ -45,7 +46,6 @@ from larpmanager.utils.services.easyverein.client import (
 )
 
 if TYPE_CHECKING:
-    from allauth.socialaccount.models import SocialApp
     from django.http import HttpRequest
 
 logger = logging.getLogger(__name__)
@@ -71,8 +71,6 @@ def is_easyverein_login_enabled(association_id: int | None) -> bool:
 
 def build_easyverein_app(association_id: int) -> SocialApp | None:
     """Return the (unsaved) OpenID Connect app of the EasyVerein login of an organization."""
-    from allauth.socialaccount.models import SocialApp  # noqa: PLC0415  # app registry must be ready
-
     if not is_easyverein_login_enabled(association_id):
         return None
     secret = decrypt_association_secret(association_id, EASYVEREIN_OIDC_SECRET_CONFIG)

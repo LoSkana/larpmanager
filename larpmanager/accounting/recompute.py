@@ -69,6 +69,7 @@ from larpmanager.utils.core.clone_guard import is_clone_active
 from larpmanager.utils.core.nav import invalidate_user_nav_entries
 from larpmanager.utils.larpmanager.tasks import background_auto
 from larpmanager.utils.publication.base import publish_registration
+from larpmanager.utils.services.easyverein.invoice import queue_registration_invoice
 from larpmanager.utils.services.mattermost import queue_registration_mattermost
 
 if TYPE_CHECKING:
@@ -171,9 +172,6 @@ def _refresh_dependents(registration: Registration) -> None:
         queue_registration_mattermost(registration)
 
     # Issue, update or cancel the EasyVerein invoice
-    # Imported here: the EasyVerein services import the template tags, which import these modules
-    from larpmanager.utils.services.easyverein.invoice import queue_registration_invoice  # noqa: PLC0415
-
     queue_registration_invoice(registration)
 
 

@@ -55,6 +55,7 @@ from larpmanager.utils.larpmanager.tasks import background_auto, my_send_mail
 from larpmanager.utils.registrations.characters import get_character_full_options_message
 from larpmanager.utils.registrations.context import get_checkin_qr_path
 from larpmanager.utils.registrations.shared_requests import get_request_run_names
+from larpmanager.utils.services.easyverein.invoice import has_issued_invoice
 
 if TYPE_CHECKING:
     from django.http import HttpRequest
@@ -90,7 +91,7 @@ REGISTRATION_MAIL_INVOICE = "invoice"
 
 def _defer_to_invoice(instance: Registration, kind: str) -> bool:
     """Return whether the mail to the participant waits for the EasyVerein invoice, to be sent with it."""
-    # Imported here: the EasyVerein services import the mail utilities
+    # Circular: easyverein.mail imports this module
     from larpmanager.utils.services.easyverein.mail import defer_registration_mail  # noqa: PLC0415
 
     return defer_registration_mail(instance, kind)
@@ -98,9 +99,6 @@ def _defer_to_invoice(instance: Registration, kind: str) -> bool:
 
 def _has_issued_invoice(instance: Registration) -> bool:
     """Return whether the participant got an EasyVerein invoice, that must not be paid once cancelled."""
-    # Imported here: the EasyVerein services import the mail utilities
-    from larpmanager.utils.services.easyverein.invoice import has_issued_invoice  # noqa: PLC0415
-
     return has_issued_invoice(instance)
 
 

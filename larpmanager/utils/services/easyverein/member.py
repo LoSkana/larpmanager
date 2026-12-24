@@ -573,7 +573,7 @@ def _portrait_content(member: Member, content: bytes) -> bytes | None:
     """Return a downloaded picture as the JPEG of a portrait, None if too big or not a valid image."""
     if len(content) > EASYVEREIN_PICTURE_MAX_SIZE:
         return None
-    # Imported here: the upload utilities import the EasyVerein services
+    # Circular: the upload package imports the registrations, which import easyverein.invoice
     from larpmanager.utils.io.upload.images import normalize_profile_image  # noqa: PLC0415
 
     try:
@@ -658,7 +658,8 @@ def sync_member_from_login(member: Member, extra_data: dict, association_id: int
         sync_easyverein_member(member.id)
 
     # Invoices that could not be issued before (e.g. EasyVerein unreachable) are retried at login
-    from larpmanager.utils.services.easyverein.invoice import sync_member_missing_invoices  # noqa: PLC0415  # circular
+    # Circular: easyverein.invoice imports this module
+    from larpmanager.utils.services.easyverein.invoice import sync_member_missing_invoices  # noqa: PLC0415
 
     sync_member_missing_invoices(member.id)
 

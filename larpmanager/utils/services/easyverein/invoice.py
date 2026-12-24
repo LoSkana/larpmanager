@@ -77,7 +77,7 @@ from larpmanager.models.form import BaseQuestionType, RegistrationChoice
 from larpmanager.models.member import Member, Membership
 from larpmanager.models.miscellanea import EasyvereinRegistration
 from larpmanager.models.registration import Registration
-from larpmanager.templatetags.show_tags import _sanitize_html
+from larpmanager.utils.core.sanitize import _sanitize_html
 from larpmanager.utils.larpmanager.tasks import background_auto
 from larpmanager.utils.services.easyverein.client import (
     EasyvereinBusyError,
@@ -875,7 +875,7 @@ def sync_registration_invoice(registration_id: int, attempt: int = 0, failures: 
     if error and failures < FAILED_RETRY_ATTEMPTS:
         sync_registration_invoice(registration_id, 0, failures + 1, schedule=FAILED_RETRY_SECONDS * 2**failures)
         return
-    # Imported here: the mails of the registrations import these services
+    # Circular: easyverein.mail imports this module
     from larpmanager.utils.services.easyverein.mail import (  # noqa: PLC0415
         notify_invoice_failure,
         send_waiting_registration_mails,
