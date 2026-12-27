@@ -173,11 +173,6 @@ def add_context_by_uuid(
         context["name"] = str(obj)
 
 
-def get_member(member_uuid: str) -> Member:
-    """Get member by UUID with proper error handling."""
-    return get_object_uuid(Member, member_uuid)
-
-
 def get_assoc_member(member_uuid: str, association_id: int) -> Member:
     """Get a member by UUID, scoped to those with a Membership in the association."""
     queryset = Member.objects.filter(memberships__association_id=association_id).distinct()
@@ -190,10 +185,10 @@ def get_help_question_member(member_uuid: str, association_id: int) -> Member:
     return get_object_uuid(Member, member_uuid, queryset_base=queryset)
 
 
-def get_contact(member_id: int, other_member_id: int) -> object | None:
-    """Get contact relationship between two members."""
+def get_contact(member_id: int, other_member_id: int, association_id: int) -> object | None:
+    """Get contact relationship between two members in an association."""
     try:
-        return Contact.objects.get(me_id=member_id, you_id=other_member_id)
+        return Contact.objects.get(me_id=member_id, you_id=other_member_id, association_id=association_id)
     except ObjectDoesNotExist:
         return None
 
@@ -234,9 +229,9 @@ def get_album(context: dict, album_uuid: str) -> None:
 
 
 def get_album_cod(context: dict, album_code: str) -> None:
-    """Get album by code and add it to context, raising 404 if not found."""
+    """Get album by code and add it to context, scoped to the current run, raising 404 if not found."""
     try:
-        context["album"] = Album.objects.get(cod=album_code)
+        context["album"] = Album.objects.get(cod=album_code, run=context["run"])
     except ObjectDoesNotExist as err:
         msg = "Album does not exist"
         raise Http404(msg) from err

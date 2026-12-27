@@ -36,6 +36,7 @@ from larpmanager.mail.factory import (
     _is_ses_configured,
 )
 from larpmanager.tests.unit.base import BaseTestCase
+from larpmanager.utils.services.secrets import encrypt_secret
 
 
 class TestSMTPEmailBackend(BaseTestCase):
@@ -398,7 +399,7 @@ class TestFactoryHelpers(BaseTestCase):
                     'mail_server_host_user': 'user@event.com',
                     'mail_server_host': 'smtp.event.com',
                     'mail_server_port': 587,
-                    'mail_server_host_password': 'password',
+                    'mail_server_host_password': encrypt_secret(event.association_id, 'password'),
                     'mail_server_use_tls': True,
                 }
                 return config_map.get(key, kwargs.get('default_value', ''))

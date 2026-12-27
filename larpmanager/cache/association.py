@@ -200,7 +200,7 @@ def _init_features(association: Association, cache_element: dict) -> None:
         cache_element[config_key] = association.get_config(config_key)
 
         # Add mail server connection parameters
-        for setting in ["host", "port", "host_user", "host_password"]:
+        for setting in ["host", "port", "host_user"]:
             config_key = "mail_server_" + setting
             cache_element[config_key] = association.get_config(config_key)
 

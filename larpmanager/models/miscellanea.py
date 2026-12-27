@@ -119,9 +119,9 @@ class Contact(BaseModel):
     class Meta:
         ordering: ClassVar[list] = ["me", "you"]
         constraints: ClassVar[list] = [
-            UniqueConstraint(fields=["me", "you", "deleted"], name="unique_contact_with_optional"),
+            UniqueConstraint(fields=["me", "you", "association", "deleted"], name="unique_contact_with_optional"),
             UniqueConstraint(
-                fields=["me", "you"],
+                fields=["me", "you", "association"],
                 condition=Q(deleted=None),
                 name="unique_contact_without_optional",
             ),

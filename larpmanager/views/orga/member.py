@@ -44,8 +44,7 @@ from larpmanager.utils.core.common import (
     _get_help_questions,
     format_email_body,
     format_email_skipped,
-    get_member,
-    get_object_uuid,
+    get_help_question_member,
 )
 from larpmanager.utils.core.paginate import orga_paginate
 from larpmanager.utils.larpmanager.tasks import (
@@ -350,7 +349,7 @@ def orga_questions_answer(request: HttpRequest, event_slug: str, member_uuid: st
     context = check_event_context(request, event_slug, "orga_questions")
 
     # Get the member who submitted the question
-    member = get_object_uuid(Member, member_uuid)
+    member = get_help_question_member(member_uuid, context["association_id"])
 
     # Handle form submission for organizer's answer
     if request.method == "POST":
@@ -406,8 +405,8 @@ def orga_questions_answer(request: HttpRequest, event_slug: str, member_uuid: st
 
 def _orga_questions_close_name(request: HttpRequest, event_slug: str, member_uuid: str) -> str:
     """Return the label of the help question being closed."""
-    check_event_context(request, event_slug, "orga_questions")
-    member = get_member(member_uuid)
+    context = check_event_context(request, event_slug, "orga_questions")
+    member = get_help_question_member(member_uuid, context["association_id"])
     return str(_("Close question of %(member)s") % {"member": member})
 
 
@@ -417,7 +416,7 @@ def orga_questions_close(request: HttpRequest, event_slug: str, member_uuid: str
     """Close a help question for an organization event."""
     context = check_event_context(request, event_slug, "orga_questions")
 
-    member = get_member(member_uuid)
+    member = get_help_question_member(member_uuid, context["association_id"])
     # Get the most recent help question for this member and run
     question = (
         HelpQuestion.objects.filter(

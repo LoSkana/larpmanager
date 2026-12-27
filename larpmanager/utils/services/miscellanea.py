@@ -19,6 +19,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import os
@@ -36,7 +37,7 @@ from django.core.files.base import ContentFile
 from django.db import models
 from django.db.models import Sum
 from django.shortcuts import render
-from PIL import Image as PILImage, ImageOps
+from PIL import Image as PILImage, ImageOps, UnidentifiedImageError
 
 from larpmanager.cache.basic import get_run_basic_cache
 from larpmanager.cache.config import get_association_config
@@ -50,6 +51,30 @@ if TYPE_CHECKING:
     from django.http import HttpRequest, HttpResponse
 
 logger = logging.getLogger(__name__)
+
+# Image formats accepted in albums, with the extension given to the stored file
+ALBUM_IMAGE_EXTENSIONS = {"JPEG": "jpg", "MPO": "jpg", "PNG": "png", "GIF": "gif", "WEBP": "webp"}
+
+
+def _fit_name(model_class: type[models.Model], name: str) -> str:
+    """Shorten a name to the length allowed by the model, keeping different names distinct."""
+    max_length = model_class._meta.get_field("name").max_length  # noqa: SLF001  # Django model metadata
+    if len(name) <= max_length:
+        return name
+    digest = hashlib.md5(name.encode(), usedforsecurity=False).hexdigest()[:8]
+    return f"{name[: max_length - len(digest) - 1]}-{digest}"
+
+
+def _read_album_image(path: Path) -> tuple[str, int, int] | None:
+    """Return extension, width and height of an image, or None if it is not a valid one."""
+    try:
+        with PILImage.open(path) as image_file:
+            extension = ALBUM_IMAGE_EXTENSIONS.get(image_file.format)
+            width, height = image_file.size
+            image_file.verify()
+    except (UnidentifiedImageError, PILImage.DecompressionBombError, OSError, SyntaxError, ValueError):
+        return None
+    return (extension, width, height) if extension else None
 
 
 def upload_albums_dir(main: Any, cache_subs: dict, name: str) -> Any:
@@ -71,164 +96,107 @@ def upload_albums_dir(main: Any, cache_subs: dict, name: str) -> Any:
         - Updates cache_subs dictionary with newly created albums
 
     """
-    # Extract directory path, removing filename component
-    path_obj = Path(name)
-    directory_path = str(path_obj.parent) if path_obj.parent != Path() else ""
+    # Files outside any directory go in the main album
+    directory = Path(name).parent
+    if directory == Path():
+        return main
 
-    # Check if this directory path is already cached
+    directory_path = str(directory)
     if directory_path not in cache_subs:
-        # Determine parent directory for hierarchy creation
-        parent_path_obj = Path(directory_path) if directory_path else Path()
-        parent_directory_path = (
-            str(parent_path_obj.parent) if directory_path and parent_path_obj.parent != Path() else ""
-        )
-        if not parent_directory_path or parent_directory_path == "":
-            parent_album = main
-        else:
-            parent_album = cache_subs[parent_directory_path]
-
-        # Search for existing sub-album with matching name
-        existing_album = None
-        album_name = path_obj.parent.name if path_obj.parent != Path() else ""
-
-        # Query existing sub-albums to avoid duplicates
-        for sub_album in parent_album.sub_albums.all():
-            if sub_album.name == album_name:
-                existing_album = sub_album
-
-        # Create new album if none exists
-        if not existing_album:
-            existing_album = Album()
-            existing_album.cod = uuid4().hex
-            existing_album.name = album_name
-            existing_album.parent = parent_album
-            existing_album.run = main.run
-            existing_album.save()
-
-        # Cache the album for future lookups
-        cache_subs[directory_path] = existing_album
+        # Find or create the album of the parent directory first
+        parent_album = upload_albums_dir(main, cache_subs, directory_path)
+        album_name = _fit_name(Album, directory.name)
+        album = parent_album.sub_albums.filter(name=album_name).first()
+        if not album:
+            album = Album.objects.create(
+                cod=uuid4().hex,
+                name=album_name,
+                parent=parent_album,
+                run_id=main.run_id,
+                association_id=main.association_id,
+            )
+        cache_subs[directory_path] = album
 
     return cache_subs[directory_path]
 
 
-def upload_albums_el(alb: models.Model, name: str, main: models.Model, o_path: str) -> None:
-    """Upload individual file from zip archive to album.
-
-    Processes a single file from a zip archive, creates album upload and image records,
-    and moves the file to the appropriate media directory structure.
+def upload_albums_el(alb: models.Model, name: str, main: models.Model, o_path: Path, image: tuple) -> None:
+    """Add an image extracted from a zip archive to an album, unless one with the same name is already there.
 
     Args:
-        alb: Album instance to upload the file to
+        alb: Album instance to add the image to
         name: File name from zip archive (including path if nested)
         main: Main album instance containing run and event references
-        o_path: Output path where zip contents were extracted
-
-    Side Effects:
-        - Creates AlbumUpload and AlbumImage database records
-        - Moves file from extraction path to media directory
-        - Creates directory structure if it doesn't exist
-        - Generates unique filename using UUID to prevent conflicts
-
-    Returns:
-        None
+        o_path: Path where zip contents were extracted
+        image: Extension, width and height of the image
 
     """
-    # Check if file already exists in album to avoid duplicates
-    upload_name = Path(name).name
-    for existing_upload in alb.uploads.all():
-        if existing_upload.name == upload_name:
-            return
-
-    # Create album upload record for the file
-    album_upload = AlbumUpload()
-    album_upload.album = alb
-    album_upload.name = upload_name
-    album_upload.typ = AlbumUpload.PHOTO
-    album_upload.save()
-
-    # Create associated album image record
-    album_image = AlbumImage()
-    album_image.upload = album_upload
-
-    # Generate unique filename preserving original extension
-    filename_parts = upload_name.split(".")
-    file_extension = filename_parts[-1] if len(filename_parts) > 1 and filename_parts[-1] else "tmp"
-    unique_filename = f"{uuid4().hex}.{file_extension}"
-
-    # Build destination path starting from media root
-    run_cache = get_run_basic_cache(main.run_id)
-    destination_path = Path(conf_settings.MEDIA_ROOT) / "albums" / run_cache["slug"] / str(run_cache["number"])
-
-    # Traverse album hierarchy to build nested directory structure
-    parent_album = alb.parent
-    parent_directories = []
-    while parent_album is not None:
-        parent_directories.append(parent_album.id)
-        parent_album = parent_album.parent
-    parent_directories.reverse()
-
-    # Remote storage: save the extracted file below the organization
-    if s3_enabled():
-        source_path = Path(o_path, name)
-        relative_path = Path("albums", run_cache["slug"], str(run_cache["number"]))
-        relative_path = relative_path.joinpath(*[str(directory_id) for directory_id in parent_directories])
-        with PILImage.open(source_path) as image_file:
-            album_image.width, album_image.height = image_file.size
-        album_image.original = save_local_file(
-            source_path, organization_path(str(relative_path / unique_filename), alb)
-        )
-        album_image.save()
+    upload_name = _fit_name(AlbumUpload, Path(name).name)
+    if alb.uploads.filter(name=upload_name).exists():
         return
 
-    # Create directory structure for nested albums
-    for directory_id in parent_directories:
-        destination_path = destination_path / str(directory_id)
-        if not destination_path.exists():
-            destination_path.mkdir(mode=0o770, parents=True, exist_ok=True)
+    # The extension comes from the content: the one in the archive cannot be trusted
+    extension, width, height = image
+    unique_filename = f"{uuid4().hex}.{extension}"
 
-    # Complete the file path with unique filename
-    destination_path = destination_path / unique_filename
-    logger.debug("Uploading album image to: %s", destination_path)
+    # Nested directories follow the album hierarchy
+    parent_directories = []
+    parent_album = alb.parent
+    while parent_album is not None:
+        parent_directories.insert(0, str(parent_album.id))
+        parent_album = parent_album.parent
+    run_cache = get_run_basic_cache(main.run_id)
+    relative_path = Path("albums", run_cache["slug"], str(run_cache["number"]), *parent_directories, unique_filename)
 
-    # Move file from extraction path to final destination
-    Path(o_path, name).rename(destination_path)
+    source_path = Path(o_path, name)
+    if s3_enabled():
+        # Remote storage: save the extracted file below the organization
+        original = save_local_file(source_path, organization_path(str(relative_path), alb))
+    else:
+        destination_path = Path(conf_settings.MEDIA_ROOT) / relative_path
+        destination_path.parent.mkdir(mode=0o770, parents=True, exist_ok=True)
+        source_path.rename(destination_path)
+        original = str(relative_path)
 
-    # Store file path and extract image dimensions
-    album_image.original = destination_path
-    with PILImage.open(destination_path) as image_file:
-        album_image.width, album_image.height = image_file.size
-    album_image.save()
+    album_upload = AlbumUpload.objects.create(album=alb, name=upload_name, typ=AlbumUpload.PHOTO)
+    AlbumImage.objects.create(upload=album_upload, original=original, width=width, height=height)
 
 
-def upload_albums(main: Any, el: Any) -> None:
-    """Extract and upload all files from zip archive to album structure.
+def upload_albums(main: Any, el: Any) -> int:
+    """Extract a zip archive and add its images to the album, with a nested album for each directory.
 
     Args:
         main: Main album instance
         el: Zip file to extract
 
-    Side effects:
-        Extracts zip file, creates album structure, uploads all images
+    Returns:
+        Number of files skipped as they are not valid images
 
     Raises:
+        BadZipFile: If the file is not a valid zip archive
         ZipSecurityError: If ZIP file contains malicious content
 
     """
     cache_subalbums = {}
+    skipped = 0
 
     extraction_path = Path(conf_settings.MEDIA_ROOT) / "zip" / uuid4().hex
+    try:
+        with zipfile.ZipFile(el, "r") as zip_file:
+            safe_extract_zip(zip_file, extraction_path)
+            filenames = [file_info.filename for file_info in zip_file.infolist() if not file_info.is_dir()]
 
-    with zipfile.ZipFile(el, "r") as zip_file:
-        safe_extract_zip(zip_file, extraction_path)
-
-        for filename in zip_file.namelist():
-            file_info = zip_file.getinfo(filename)
-            album = upload_albums_dir(main, cache_subalbums, filename)
-            if file_info.is_dir():
+        for filename in filenames:
+            image = _read_album_image(extraction_path / filename)
+            if not image:
+                skipped += 1
                 continue
-            upload_albums_el(album, filename, main, extraction_path)
+            album = upload_albums_dir(main, cache_subalbums, filename)
+            upload_albums_el(album, filename, main, extraction_path, image)
+    finally:
+        shutil.rmtree(extraction_path, ignore_errors=True)
 
-    shutil.rmtree(extraction_path)
+    return skipped
 
 
 def zipdir(path: Any, ziph: Any) -> None:

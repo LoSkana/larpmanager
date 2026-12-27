@@ -46,6 +46,7 @@ from larpmanager.models.event import DevelopStatus, Event, Run
 from larpmanager.models.registration import Registration, RegistrationTicket, TicketTier
 from larpmanager.utils.core.common import clean_html, get_exec_language, parse_multi_config
 from larpmanager.utils.larpmanager.tasks import my_send_mail, notify_admins
+from larpmanager.utils.services.secrets import decrypt_association_secret
 
 if TYPE_CHECKING:
     from larpmanager.models.association import Association
@@ -129,7 +130,7 @@ def _get_ildb_context(event: Event, run: Run | None = None) -> IldbCtx | None:
     When run is provided, ildb_event_id is the stored ILDB run ID (empty if not yet published).
     """
     association = event.association
-    api_key = get_association_config(association.id, ILDB_CONFIG_KEY)
+    api_key = decrypt_association_secret(association.id, ILDB_CONFIG_KEY)
     team_id = get_association_config(association.id, ILDB_TEAM_CONFIG_KEY)
     if not api_key or not team_id:
         return None

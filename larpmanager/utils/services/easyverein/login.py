@@ -41,9 +41,9 @@ from larpmanager.models.association import Association
 from larpmanager.utils.services.easyverein.client import (
     EASYVEREIN_OIDC_CLIENT_CONFIG,
     EASYVEREIN_OIDC_SECRET_CONFIG,
-    decrypt_association_secret,
     get_easyverein_orgs,
 )
+from larpmanager.utils.services.secrets import decrypt_association_secret
 
 if TYPE_CHECKING:
     from django.http import HttpRequest

@@ -62,6 +62,7 @@ from larpmanager.utils.core.exceptions import check_association_feature
 from larpmanager.utils.io.pdf import (
     print_handout,
 )
+from larpmanager.utils.services.secrets import decrypt_association_secret
 
 logger = logging.getLogger(__name__)
 
@@ -484,7 +485,7 @@ def app_integration_redirect(request: HttpRequest) -> HttpResponse:
 
     association_id = context["association_id"]
 
-    secret = get_association_config(association_id, "app_integration_secret")
+    secret = decrypt_association_secret(association_id, "app_integration_secret")
     redirect_url = get_association_config(association_id, "app_integration_redirect_url")
     algorithm = get_association_config(association_id, "app_integration_algorithm")
 

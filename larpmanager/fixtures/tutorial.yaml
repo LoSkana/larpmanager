@@ -434,7 +434,7 @@
       <ul>
       <li><strong>Publish staff:</strong> If checked, the list of staff members in each event role is shared as well;</li>
       <li><strong>Publish players</strong>: If checked, the list of participants with their character is shared as well (the nickname is used, if set, to protect folk's identities);</li>
-      <li><strong>ILDB - API key</strong>: Insert the token generated on ILDB: go to "Change profile" / "Create API Token". Make sure to mark all permissions.</li>
+      <li><strong>ILDB - API key</strong>: Insert the token generated on ILDB: go to "Change profile" / "Create API Token". Make sure to mark all permissions. It is stored encrypted and never shown again: leave the field empty to keep the current one.</li>
       <li><strong>ILDB - Team ID</strong>: Insert the ID of your team / organization on ILDB. Can be found by looking at the url when accessing "Your organization", as the number after "https://www.larpdatabase.com/teams/".</li>
       </ul>
       <hr>
@@ -2371,7 +2371,7 @@
       <ul>
       <li><strong>Button text</strong>: the label of the topbar button.</li>
       <li><strong>Redirect URL</strong>: the address of your application.</li>
-      <li><strong>Shared secret</strong>: the key used to sign the login token, if your application supports single sign-on.</li>
+      <li><strong>Shared secret</strong>: the key used to sign the login token, if your application supports single sign-on. It is stored encrypted and never shown again: leave the field empty to keep the current one.</li>
       <li><strong>Algorithm</strong>: the signing algorithm of the token (default: HS256).</li>
       </ul>
       <hr>
@@ -2503,7 +2503,7 @@
       <hr>
       <p>Set the mail server details in <a href="/redirect/manage/config/custom_mail_server/" target="_blank" rel="noopener"><strong>Organization &gt; Configuration &gt; Customised mail server</strong></a>:</p>
       <p><img src="/static/tutorials/999_manage-mails_02.webp" alt="Organization mail server" width="983" height="467"></p>
-      <p>Insert the required information; all the emails regarding your events are sent using those connection details.</p>
+      <p>Insert the required information; all the emails regarding your events are sent using those connection details. The password is stored encrypted and never shown again: leave the field empty to keep the current one.</p>
       <p><em>If you're not sure, ask your email provider for these details.</em> </p>
       <p><em>If you encounter any issue, please contact us, or your email provider, to check them.</em></p>
       <hr>

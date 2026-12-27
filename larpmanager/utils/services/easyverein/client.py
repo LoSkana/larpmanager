@@ -32,13 +32,13 @@ from typing import TYPE_CHECKING, Any
 from urllib.parse import urlparse
 
 import requests
-from cryptography.fernet import Fernet, InvalidToken
 from django.core.cache import cache
 from django.db import connection
 
 from larpmanager.cache.config import get_association_config, save_single_config_by_id
 from larpmanager.cache.feature import get_association_features
 from larpmanager.models.association import Association
+from larpmanager.utils.services.secrets import decrypt_association_secret, encrypt_secret
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -59,8 +59,6 @@ EASYVEREIN_ORGS_CONFIG = "easyverein_orgs"
 EASYVEREIN_ORGS_RETRY_SECONDS = 60
 EASYVEREIN_OIDC_CLIENT_CONFIG = "easyverein_oidc_client_id"
 EASYVEREIN_OIDC_SECRET_CONFIG = "easyverein_oidc_secret"  # noqa: S105  # config name, not a secret
-# Configs stored encrypted with the organization key, never shown back
-EASYVEREIN_SECRET_CONFIGS = (EASYVEREIN_TOKEN_CONFIG, EASYVEREIN_OIDC_SECRET_CONFIG)
 
 
 class EasyvereinError(Exception):
@@ -110,18 +108,9 @@ def is_easyverein_active(association_id: int) -> bool:
     return bool(get_association_config(association_id, EASYVEREIN_TOKEN_CONFIG))
 
 
-def _get_cipher(association_id: int) -> Fernet:
-    """Return the Fernet cipher built on the organization encryption key."""
-    key = Association.objects.values_list("key", flat=True).get(pk=association_id)
-    if not key:
-        msg = f"Association {association_id} has no encryption key"
-        raise EasyvereinError(msg)
-    return Fernet(bytes(key))
-
-
 def encrypt_easyverein_token(association_id: int, token: str) -> str:
     """Encrypt an API token with the organization key."""
-    return _get_cipher(association_id).encrypt(token.encode()).decode()
+    return encrypt_secret(association_id, token)
 
 
 def save_easyverein_token(association_id: int, token: str) -> None:
@@ -129,18 +118,6 @@ def save_easyverein_token(association_id: int, token: str) -> None:
     save_single_config_by_id(
         Association, association_id, EASYVEREIN_TOKEN_CONFIG, encrypt_easyverein_token(association_id, token)
     )
-
-
-def decrypt_association_secret(association_id: int, config_name: str, *, bypass_cache: bool = False) -> str:
-    """Return a secret config of an organization decrypted with its key, or an empty string."""
-    encrypted = get_association_config(association_id, config_name, bypass_cache=bypass_cache)
-    if not encrypted:
-        return ""
-    try:
-        return _get_cipher(association_id).decrypt(encrypted.encode()).decode()
-    except InvalidToken:
-        logger.warning("Cannot decrypt %s of association %s", config_name, association_id)
-        return ""
 
 
 def get_association_token(association_id: int, *, bypass_cache: bool = False) -> str:

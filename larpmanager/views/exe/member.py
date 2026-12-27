@@ -292,7 +292,7 @@ def exe_membership_evaluation(request: HttpRequest, member_uuid: str) -> HttpRes
     context = _check_membership_context(request)
 
     # Get member and their membership status
-    member = get_object_uuid(Member, member_uuid)
+    member = get_assoc_member(member_uuid, context["association_id"])
     get_user_membership(member, context["association_id"])
 
     if request.method == "POST":
@@ -1082,7 +1082,11 @@ def exe_badges_toggle(request: HttpRequest) -> JsonResponse:
         member_uuid = request.POST["member_uuid"]
 
         badge = Badge.objects.get(uuid=badge_uuid, association_id=context["association_id"])
-        member = Member.objects.get(uuid=member_uuid)
+        member = (
+            Member.objects.filter(memberships__association_id=context["association_id"])
+            .distinct()
+            .get(uuid=member_uuid)
+        )
 
         if badge.members.filter(pk=member.pk).exists():
             badge.members.remove(member)
