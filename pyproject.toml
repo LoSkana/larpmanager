@@ -70,7 +70,7 @@ dependencies = [
   "pytest-rerunfailures==16.7",
   "pytest-timeout==2.4.0",
   "pytest-xdist==3.9.0",
-  "python-dateutil==2.9.0.post0",
+  "python-dateutil==4.0.0",
   "python-magic==0.4.27",
   "python-redsys==2.3.1",
   "python-slugify==9.2.1",
