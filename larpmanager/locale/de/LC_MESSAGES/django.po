@@ -10551,6 +10551,9 @@ msgstr "Zahlungsstatus für die Veranstaltungstickets und Zusatzleistungen"
 msgid "This EasyVerein account does not belong to this organization."
 msgstr "Dieses EasyVerein-Konto gehört nicht zu dieser Organisation."
 
+msgid "This EasyVerein login conflicts with an existing account. Please contact an administrator."
+msgstr "Diese EasyVerein-Anmeldung steht im Konflikt mit einem bestehenden Konto. Bitte wende dich an die Administration."
+
 msgid "To receive the invoice, please fill in your personal profile."
 msgstr ""
 "Um die Rechnung zu erhalten, vervollständige bitte dein persönliches Profil."

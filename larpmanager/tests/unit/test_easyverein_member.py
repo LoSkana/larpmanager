@@ -22,11 +22,16 @@
 
 from datetime import date, timedelta
 from io import BytesIO
+from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
 import pytest
 import urllib3
+from allauth.account.models import EmailAddress
 from allauth.core.exceptions import ImmediateHttpResponse
+from allauth.socialaccount.models import SocialAccount, SocialApp, SocialLogin
+from allauth.socialaccount.providers.openid_connect.provider import OpenIDConnectProvider
+from django.contrib.auth.models import User
 from django.contrib.messages.storage.fallback import FallbackStorage
 from django.db import DatabaseError
 from django.test import RequestFactory, override_settings
@@ -35,6 +40,7 @@ from PIL import Image
 
 from larpmanager.cache.config import get_member_config, save_single_config
 from larpmanager.cache.feature import reset_association_features
+from larpmanager.models.association import AssociationSkin
 from larpmanager.models.base import Feature
 from larpmanager.models.member import Member
 from larpmanager.tests.unit.base import BaseTestCase
@@ -532,6 +538,7 @@ class TestEasyvereinLoginLinking(BaseTestCase):
     def setUp(self) -> None:
         """Enable the integration and prepare an existing account with the email of the login."""
         super().setUp()
+        AssociationSkin.objects.get_or_create(pk=1, defaults={"name": "Test", "domain": "example.com"})
         self.association = self.get_association()
         feature, _created = Feature.objects.get_or_create(slug="easyverein", defaults={"overall": True})
         self.association.features.add(feature)
@@ -566,6 +573,24 @@ class TestEasyvereinLoginLinking(BaseTestCase):
             MySocialAccountAdapter().pre_social_login(request, sociallogin)
         sociallogin.connect.assert_called_once_with(request, self.existing)
 
+    def test_trusted_org_links_the_existing_account_in_allauth(self) -> None:
+        """A trusted login creates the social link without creating a second user."""
+        request = _request(self.association.id)
+        provider = OpenIDConnectProvider(
+            request, app=SocialApp(provider="openid_connect", provider_id="easyverein", name="EasyVerein")
+        )
+        sociallogin = provider.sociallogin_from_response(request, {"userinfo": _claims()})
+        sociallogin.lookup()
+        with (
+            override_settings(EASYVEREIN_TRUSTED_ORGS=[ORG]),
+            patch.object(SocialAccount, "get_provider", return_value=MagicMock()),
+            patch.object(MySocialAccountAdapter, "send_notification_mail"),
+        ):
+            MySocialAccountAdapter().pre_social_login(request, sociallogin)
+        assert sociallogin.user.pk == self.existing.pk
+        assert SocialAccount.objects.filter(user=self.existing, provider="easyverein", uid="77").exists()
+        assert User.objects.filter(email__iexact="erika@example.com").count() == 1
+
     def test_other_org_refused(self) -> None:
         """A login from an EasyVerein organization the token of the organization does not reach is refused."""
         sociallogin = self._sociallogin(org="999")
@@ -580,3 +605,151 @@ class TestEasyvereinLoginLinking(BaseTestCase):
         with pytest.raises(ImmediateHttpResponse):
             MySocialAccountAdapter().pre_social_login(_request(self.association.id), sociallogin)
         self.sync.assert_not_called()
+
+    def test_existing_account_linked_to_another_easyverein_org_is_refused(self) -> None:
+        """A trusted login cannot replace an existing link to a different EasyVerein organization."""
+        save_single_config(self.existing.member, "easyverein_member_id", "77")
+        save_single_config(self.existing.member, "easyverein_org", "999")
+        sociallogin = self._sociallogin()
+        with override_settings(EASYVEREIN_TRUSTED_ORGS=[ORG]), pytest.raises(ImmediateHttpResponse):
+            MySocialAccountAdapter().pre_social_login(_request(self.association.id), sociallogin)
+        sociallogin.connect.assert_not_called()
+        self.sync.assert_not_called()
+
+    def test_existing_account_linked_to_same_easyverein_identity_is_allowed(self) -> None:
+        """A returning user can still log in when both the organization and member match."""
+        save_single_config(self.existing.member, "easyverein_member_id", "77")
+        save_single_config(self.existing.member, "easyverein_org", ORG)
+        SocialAccount.objects.create(
+            user=self.existing, provider="easyverein", uid="77", extra_data={"userinfo": _claims()}
+        )
+        sociallogin = self._sociallogin()
+        sociallogin.user = self.existing
+        MySocialAccountAdapter().pre_social_login(_request(self.association.id), sociallogin)
+        self.sync.assert_called_once()
+
+    def test_returning_user_can_keep_their_own_old_email_as_username(self) -> None:
+        """A user's old username is not a collision with another account."""
+        self.existing.username = "erika@example.com"
+        self.existing.email = "new-address@example.com"
+        self.existing.save(update_fields=["username", "email"])
+        save_single_config(self.existing.member, "easyverein_member_id", "77")
+        save_single_config(self.existing.member, "easyverein_org", ORG)
+        SocialAccount.objects.create(
+            user=self.existing, provider="easyverein", uid="77", extra_data={"userinfo": _claims()}
+        )
+        sociallogin = self._sociallogin()
+        sociallogin.user = self.existing
+        MySocialAccountAdapter().pre_social_login(_request(self.association.id), sociallogin)
+        self.sync.assert_called_once()
+
+    def test_existing_social_account_without_confirmed_identity_is_refused(self) -> None:
+        """A stored social account without an independently recorded identity needs review."""
+        SocialAccount.objects.create(
+            user=self.existing, provider="easyverein", uid="77", extra_data={"userinfo": _claims()}
+        )
+        sociallogin = self._sociallogin()
+        sociallogin.user = self.existing
+        with pytest.raises(ImmediateHttpResponse):
+            MySocialAccountAdapter().pre_social_login(_request(self.association.id), sociallogin)
+        self.sync.assert_not_called()
+
+    def test_same_org_different_member_is_refused(self) -> None:
+        """A different EasyVerein member cannot replace an existing link in the same organization."""
+        save_single_config(self.existing.member, "easyverein_member_id", "78")
+        save_single_config(self.existing.member, "easyverein_org", ORG)
+        sociallogin = self._sociallogin()
+        with override_settings(EASYVEREIN_TRUSTED_ORGS=[ORG]), pytest.raises(ImmediateHttpResponse):
+            MySocialAccountAdapter().pre_social_login(_request(self.association.id), sociallogin)
+        sociallogin.connect.assert_not_called()
+
+    def test_conflicting_org_is_refused_before_allauth_replaces_stored_claims(self) -> None:
+        """A UID reused by another organization cannot overwrite the existing social account's claims."""
+        save_single_config(self.existing.member, "easyverein_member_id", "77")
+        save_single_config(self.existing.member, "easyverein_org", "999")
+        account = SocialAccount.objects.create(
+            user=self.existing, provider="easyverein", uid="77", extra_data={"userinfo": _claims(org="999")}
+        )
+        sociallogin = SocialLogin(
+            user=User(),
+            account=SocialAccount(provider="easyverein", uid="77", extra_data={"userinfo": _claims()}),
+        )
+        with pytest.raises(ImmediateHttpResponse):
+            MySocialAccountAdapter().populate_user(_request(self.association.id), sociallogin, {})
+        account.refresh_from_db()
+        assert account.extra_data["userinfo"]["myself"]["org"] == "999"
+
+    def test_easyverein_email_lookup_waits_for_organization_checks(self) -> None:
+        """Allauth must not connect an account by email before checking its EasyVerein organization."""
+        sociallogin = SocialLogin(
+            user=User(email="erika@example.com"),
+            account=SocialAccount(provider="easyverein", uid="new", extra_data={"userinfo": _claims()}),
+            email_addresses=[EmailAddress(email="erika@example.com", verified=True)],
+        )
+        sociallogin.lookup()
+        assert sociallogin.user.id is None
+
+    def test_duplicate_email_requires_admin(self) -> None:
+        """Ambiguous existing accounts are not automatically merged."""
+        self.create_user(username="other", email="ERIKA@example.com")
+        sociallogin = self._sociallogin()
+        with override_settings(EASYVEREIN_TRUSTED_ORGS=[ORG]), pytest.raises(ImmediateHttpResponse):
+            MySocialAccountAdapter().pre_social_login(_request(self.association.id), sociallogin)
+        sociallogin.connect.assert_not_called()
+
+    def test_email_used_as_another_users_username_requires_admin(self) -> None:
+        """An email matching only a different user's username must not link either account."""
+        self.create_user(username="erika@example.com", email="someone.else@example.com")
+        sociallogin = self._sociallogin()
+        with override_settings(EASYVEREIN_TRUSTED_ORGS=[ORG]), pytest.raises(ImmediateHttpResponse):
+            MySocialAccountAdapter().pre_social_login(_request(self.association.id), sociallogin)
+        sociallogin.connect.assert_not_called()
+
+    def test_new_users_with_same_first_name_use_their_email_as_username(self) -> None:
+        """Two people with the same first name get distinct email-based usernames."""
+        adapter = MySocialAccountAdapter()
+        request = _request(self.association.id)
+        provider = OpenIDConnectProvider(
+            request, app=SocialApp(provider="openid_connect", provider_id="easyverein", name="EasyVerein")
+        )
+        for index in (1, 2):
+            email = f"robert{index}@example.com"
+            claims = {**_claims(), "sub": f"new-{index}", "given_name": "Robert", "email": email}
+            sociallogin = provider.sociallogin_from_response(request, {"userinfo": claims})
+            sociallogin.lookup()
+            adapter.pre_social_login(request, sociallogin)
+            user = adapter.save_user(request, sociallogin)
+            assert user.username == email
+            assert User.objects.get(pk=user.pk).username == email
+
+    def test_email_entered_in_social_signup_form_is_username(self) -> None:
+        """An email collected by allauth's signup form is used as the new username too."""
+        email = "form@example.com"
+        sociallogin = SocialLogin(
+            user=User(first_name="Robert"),
+            account=SocialAccount(provider="easyverein", uid="form", extra_data={}),
+        )
+        form = SimpleNamespace(cleaned_data={"email": email})
+        user = MySocialAccountAdapter().save_user(_request(self.association.id), sociallogin, form)
+        assert user.username == email
+
+    def test_new_user_with_unavailable_email_username_is_refused(self) -> None:
+        """Do not generate an ambiguous username when an email is already another user's username."""
+        User.objects.create_user(username="taken@example.com", email="different@example.com")
+        sociallogin = SocialLogin(
+            user=User(first_name="Robert", email="taken@example.com"),
+            account=SocialAccount(provider="easyverein", uid="taken", extra_data={}),
+        )
+        with pytest.raises(ImmediateHttpResponse):
+            MySocialAccountAdapter().save_user(_request(self.association.id), sociallogin)
+        assert not User.objects.filter(email="taken@example.com").exists()
+
+    def test_new_user_with_invalid_email_username_is_refused(self) -> None:
+        """An email valid as an address but invalid as a Django username needs review."""
+        sociallogin = SocialLogin(
+            user=User(first_name="Robert", email="name!@example.com"),
+            account=SocialAccount(provider="easyverein", uid="invalid", extra_data={}),
+        )
+        with pytest.raises(ImmediateHttpResponse):
+            MySocialAccountAdapter().save_user(_request(self.association.id), sociallogin)
+        assert not User.objects.filter(email="name!@example.com").exists()
