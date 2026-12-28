@@ -26,7 +26,7 @@ import re
 import traceback
 import unicodedata
 from dataclasses import dataclass
-from email.utils import formataddr
+from email.header import Header
 from functools import wraps
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -827,7 +827,10 @@ def _build_email_message(subj: str, body: str, m_email: str, metadata: dict) -> 
     Returns:
         EmailMultiAlternatives instance ready to send
     """
-    sender = formataddr((clean_sender(metadata["sender_name"]), metadata["sender_email"]))
+    sender_name = clean_sender(metadata["sender_name"])
+    if not sender_name.isascii():
+        sender_name = Header(sender_name, "utf-8").encode()
+    sender = f"{sender_name} <{metadata['sender_email']}>"
 
     if metadata.get("base_url"):
         body = absolute_email_urls(body, metadata["base_url"])

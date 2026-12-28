@@ -139,6 +139,20 @@ class TestEmailMessageBuilding:
         assert "\n" not in message.from_email
         assert message.message()["Bcc"] is None
 
+    def test_build_email_message_with_internationalized_sender_domain(self):
+        metadata = {
+            "sender_email": "from@b\u00fccher.example",
+            "sender_name": "S\u00fcdandryll",
+            "headers": {},
+            "bcc_recipients": [],
+        }
+
+        message = _build_email_message(subj="Test", body="Test", m_email="to@example.com", metadata=metadata)
+        sender, address = parseaddr(message.message()["From"])
+
+        assert str(make_header(decode_header(sender))) == "S\u00fcdandryll"
+        assert address == "from@xn--bcher-kva.example"
+
     def test_build_email_message_basic(self):
         """Test building basic email message."""
         metadata = {
