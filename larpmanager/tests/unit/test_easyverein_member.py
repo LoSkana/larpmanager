@@ -679,13 +679,27 @@ class TestEasyvereinLoginLinking(BaseTestCase):
         account.refresh_from_db()
         assert account.extra_data["userinfo"]["myself"]["org"] == "999"
 
+    @override_settings(SOCIALACCOUNT_ADAPTER="larpmanager.utils.auth.adapter.MySocialAccountAdapter")
     def test_easyverein_email_lookup_waits_for_organization_checks(self) -> None:
         """Allauth must not connect an account by email before checking its EasyVerein organization."""
         sociallogin = SocialLogin(
             user=User(email="erika@example.com"),
             account=SocialAccount(provider="easyverein", uid="new", extra_data={"userinfo": _claims()}),
             email_addresses=[EmailAddress(email="erika@example.com", verified=True)],
+            provider=OpenIDConnectProvider(
+                _request(self.association.id),
+                app=SocialApp(
+                    provider="openid_connect",
+                    provider_id="easyverein",
+                    name="EasyVerein",
+                    settings={"email_authentication": True},
+                ),
+            ),
         )
+        with override_settings(SOCIALACCOUNT_ADAPTER="allauth.socialaccount.adapter.DefaultSocialAccountAdapter"):
+            sociallogin.lookup()
+        assert sociallogin.user.pk == self.existing.pk
+        sociallogin.user = User(email="erika@example.com")
         sociallogin.lookup()
         assert sociallogin.user.id is None
 
