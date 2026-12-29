@@ -140,19 +140,24 @@
             </div>
         </div>
         <div id="teasers" class="hide">
-            {% for chnum, el in chars.items %}
-                {% if not el.hide %}
-                    <div class="{{ el.uuid }}">{% show_char el.teaser run 1 %}</div>
-                {% endif %}
-            {% endfor %}
+            {% if show_character.teaser %}
+                {% for chnum, el in chars.items %}
+                    {% if not el.hide %}
+                        <div class="{{ el.uuid }}">{% show_char el.teaser run 1 %}</div>
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
         </div>
     {% endif %}
 {% endblock content %}
 {% block js %}
+    {{ search_data|json_script:"search-data" }}
     <script nonce="{{ csp_nonce }}">
-window['all'] = {{ chars_json | safe }};
+var search_data = JSON.parse(document.getElementById('search-data').textContent) || {};
 
-window['facs'] = {{ factions_json | safe }};
+window['all'] = search_data.characters || {};
+
+window['facs'] = search_data.factions || {};
 
 window['blank'] = "{% static 'larpmanager/assets/blank-avatar.svg' %}";
 
@@ -182,9 +187,9 @@ window['texts'] = {
 
 window['fields'] = {}
 
-window['questions'] = {{ questions_json | safe }};
-window['options'] = {{ options_json | safe }};
-window['searchable'] = {{ searchable_json | safe }};
+window['questions'] = search_data.questions || {};
+window['options'] = search_data.options || {};
+window['searchable'] = search_data.searchable || {};
 
 // Example filter buttons in the instructions are decorative only
 document.addEventListener('click', function(event) {

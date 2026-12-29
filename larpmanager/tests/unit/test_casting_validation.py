@@ -92,10 +92,7 @@ class TestCastingValidationFunctions(BaseTestCase):
 
         casting_characters(context, self.registration)
 
-        # Parse the choices JSON to verify ordering
-        import json
-
-        choices = json.loads(context["choices"])
+        choices = context["choices"]
 
         # Get all character UUIDs in order they appear (now using UUID strings)
         character_uuids = []
