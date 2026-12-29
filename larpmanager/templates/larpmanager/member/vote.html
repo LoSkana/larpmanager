@@ -40,7 +40,7 @@
                                     <td>
                                         <b>{{ el }}</b>
                                     </td>
-                                    <td>{{ el.presentation | safe }}</td>
+                                    <td>{{ el.presentation | sanitize_html }}</td>
                                 </tr>
                             {% endfor %}
                         </table>
