@@ -40,10 +40,11 @@ from django.contrib.auth.models import User, update_last_login
 from django.contrib.auth.signals import user_login_failed
 from django.contrib.auth.views import redirect_to_login
 from django.core import signing
-from django.core.exceptions import ImproperlyConfigured, ObjectDoesNotExist, ValidationError
+from django.core.exceptions import ImproperlyConfigured, ValidationError
 from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
 from django.core.validators import URLValidator
+from django.db import IntegrityError, transaction
 from django.db.models import Prefetch
 from django.http import (
     Http404,
@@ -1019,6 +1020,36 @@ def unsubscribe(request: HttpRequest, token: str = "") -> HttpResponse:
     return render(request, "larpmanager/general/unsubscribe.html", {**get_optional_context(request), **ctx})
 
 
+def _get_vote_candidates(context: dict) -> list[Member]:
+    """Return the candidates configured by the association, ignoring the ids that are not valid."""
+    config = get_association_config(context["association_id"], "vote_candidates", context=context)
+    candidate_ids = [int(el) for el in config.split(",") if el.strip().isdecimal()]
+    return list(Member.objects.filter(pk__in=candidate_ids))
+
+
+def _save_votes(request: HttpRequest, context: dict) -> None:
+    """Register the votes submitted by the member, if their number is within the configured limits."""
+    chosen = [candidate for candidate in context["candidates"] if request.POST.get(f"vote_{candidate.uuid}")]
+    if not context["vote_min"] <= len(chosen) <= context["vote_max"]:
+        limits = ((_("Minimum number of votes:"), "vote_min"), (_("Maximum number of votes:"), "vote_max"))
+        messages.error(request, " ".join(f"{label} {context[key]}." for label, key in limits))
+        return
+
+    try:
+        with transaction.atomic():
+            for number, candidate in enumerate(chosen, start=1):
+                Vote.objects.create(
+                    member=context["member"],
+                    association_id=context["association_id"],
+                    year=context["year"],
+                    number=number,
+                    candidate=candidate,
+                )
+    except IntegrityError:
+        # The votes of a concurrent submission are already registered
+        logger.warning("Votes already registered for member %s", context["member"].id)
+
+
 @login_required
 def vote(request: HttpRequest) -> HttpResponse:
     """Handle voting functionality for association members.
@@ -1064,38 +1095,14 @@ def vote(request: HttpRequest) -> HttpResponse:
     association_id = context["association_id"]
 
     context["vote_open"] = get_association_config(association_id, "vote_open", context=context)
-    context["vote_cands"] = get_association_config(association_id, "vote_candidates", context=context).split(",")
-    context["vote_min"] = get_association_config(association_id, "vote_min", context=context)
-    context["vote_max"] = get_association_config(association_id, "vote_max", context=context)
+    context["vote_min"] = int(get_association_config(association_id, "vote_min", context=context) or 1)
+    context["vote_max"] = int(get_association_config(association_id, "vote_max", context=context) or 1)
+    context["candidates"] = _get_vote_candidates(context)
 
     # Process vote submission if POST request
-    if request.method == "POST":
-        cnt = 0
-        # Iterate through candidate IDs and record votes
-        for m_id in context["vote_cands"]:
-            v = request.POST.get(f"vote_{m_id}")
-            if not v:
-                continue
-            cnt += 1
-            # Create vote record for each selected candidate
-            Vote.objects.create(
-                member=context["member"],
-                association_id=context["association_id"],
-                year=context["year"],
-                number=cnt,
-                candidate_id=m_id,
-            )
+    if request.method == "POST" and context["vote_open"]:
+        _save_votes(request, context)
         return redirect(request.path_info)
-
-    # Build list of candidate objects for display
-    context["candidates"] = []
-    for mb in context["vote_cands"]:
-        try:
-            idx = int(mb)
-            context["candidates"].append(Member.objects.get(pk=idx))
-        except (ValueError, ObjectDoesNotExist) as e:
-            # Skip invalid candidate IDs
-            logger.debug("Invalid candidate ID or member not found: %s: %s", mb, e)
 
     # Randomize candidate order to prevent position bias
     random.shuffle(context["candidates"])
