@@ -2320,7 +2320,7 @@
       <hr>
       <h2>Copying from another event</h2>
       <p><em>Reuse the setup of a previous event.</em> To use it, activate the <a href="/redirect/event/manage/features/copy/on/" target="_blank" rel="noopener"><strong>Copy</strong></a> feature.</p>
-      <p>Go to <a href="/redirect/event/manage/copy/" target="_blank" rel="noopener"><strong>Event &gt; Copy</strong></a>, choose the event to copy from in <strong>Parent</strong>, and select the elements to copy in <strong>Target</strong> (configuration, tickets, registration form, characters, factions, and more):</p>
+      <p>Go to <a href="/redirect/event/manage/copy/" target="_blank" rel="noopener"><strong>Event &gt; Copy</strong></a>, choose the event to copy from in <strong>Parent</strong>, and select the elements to copy in <strong>Target</strong> (configuration, tickets, registration form, characters, factions, and more). Only the events where you are an organizer, or can use the Copy page, are listed; roles can be copied only by organizers of this event:</p>
       <p><img src="/static/tutorials/415_event-tools_05.webp" alt="Copy elements from another event" width="992" height="656"></p>
       <p><em>Note: elements of this event with the same name are overwritten.</em></p>
       <hr>

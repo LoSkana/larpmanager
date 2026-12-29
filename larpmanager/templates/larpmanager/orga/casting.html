@@ -148,20 +148,22 @@
 {% endblock content %}
 {% block js %}
     <script src="{% static "node_modules/javascript-lp-solver/dist/solver.global.js" %}"></script>
+    {{ casting_data|json_script:"casting-data" }}
     <script nonce="{{ csp_nonce }}">
+var casting_data = JSON.parse(document.getElementById('casting-data').textContent);
 window['num_pref'] = {{ num_choices }};
-window['choices'] = {{ choices | safe }};
-window['players'] = {{ players | safe }};
-window['chosen'] = {{ chosen | safe }};
-window['not_chosen'] = {{ not_chosen | safe }};
-window['preferences'] = {{ preferences | safe }};
-window['didnt_choose'] = {{ didnt_choose | safe }};
-window['nopes'] = {{ nopes | safe }};
-window['taken'] = {{ taken | safe }};
-window['pref_counts'] = {{ pref_counts | safe }};
-window['mirrors'] = {{ mirrors | safe }};
+window['choices'] = casting_data.choices;
+window['players'] = casting_data.players;
+window['chosen'] = casting_data.chosen;
+window['not_chosen'] = casting_data.not_chosen;
+window['preferences'] = casting_data.preferences;
+window['didnt_choose'] = casting_data.didnt_choose;
+window['nopes'] = casting_data.nopes;
+window['taken'] = casting_data.taken;
+window['pref_counts'] = casting_data.pref_counts;
+window['mirrors'] = casting_data.mirrors;
 window['casting_avoid'] = {{ casting_avoid | yesno:"true,false" }};
-window['avoids'] = {{ avoids | safe }};
+window['avoids'] = casting_data.avoids;
 window['csrf_token'] = "{{ csrf_token }}";
 {% if quest_type %}
 window['toggle_url'] = "{% url 'orga_casting_toggle' run.get_slug quest_type.uuid %}";

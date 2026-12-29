@@ -470,6 +470,22 @@ def _resolve_element_uuid(
     return None
 
 
+def _is_delete_refused(request: HttpRequest, context: dict) -> bool:
+    """Return whether the request asks to delete an element that cannot be deleted from its form.
+
+    Settings forms edit the event, the organization or the member themselves, and other
+    forms mark with prevent_canc the elements that must always exist.
+    """
+    if request.POST.get("delete") != "1":
+        return False
+
+    is_settings = any(context.get(key) for key in ("event_form", "assoc_form", "member_form"))
+    if context["el"] is None or is_settings or getattr(context["form"], "prevent_canc", False):
+        messages.error(request, _("Operation not allowed"))
+        return True
+    return False
+
+
 def _backend_save(
     request: HttpRequest,
     context: dict,
@@ -481,7 +497,7 @@ def _backend_save(
     """Handle form submission and return True if saved successfully, or HttpResponse for AJAX."""
     context["form"] = form_type(request.POST, request.FILES, instance=context["el"], context=context)
 
-    if not context["form"].is_valid():
+    if not context["form"].is_valid() or _is_delete_refused(request, context):
         return False
 
     # Handle AJAX auto-save for writing elements

@@ -37,7 +37,6 @@ from larpmanager.forms.utils import (
     TimePickerInput,
     get_run_choices,
 )
-from larpmanager.models.event import Event
 from larpmanager.models.miscellanea import (
     Album,
     HelpQuestion,
@@ -442,17 +441,17 @@ class OrgaCopyForm(BaseForm):
 
         self.fields["parent"] = forms.ChoiceField(
             required=True,
-            choices=[
-                (el.id, el.name)
-                for el in Event.objects.filter(association_id=self.params["association_id"], template=False)
-            ],
+            choices=self.params["copy_sources"],
             help_text="The event from which you will copy the elements",
         )
         self.fields["parent"].widget = EventS2Widget()
         self.configure_field_association("parent", self.params["association_id"])
-        self.fields["parent"].widget.set_exclude(self.params["event"].id)
+        self.fields["parent"].widget.set_allowed([event_id for event_id, _name in self.params["copy_sources"]])
 
         cho = get_copy_choices(self.params["features"])
+        # Roles carry members and permissions: only the organizers can copy them
+        if not self.params.get("is_organizer"):
+            cho = [(key, label) for key, label in cho if key != "role"]
 
         self.fields["target"] = forms.MultipleChoiceField(
             required=True,

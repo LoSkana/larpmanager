@@ -20,7 +20,6 @@
 
 from __future__ import annotations
 
-import json
 import logging
 import random
 from typing import Any
@@ -512,17 +511,19 @@ def get_casting_data(
 
     # Serialize all data to JSON for client-side casting algorithm
     context["num_choices"] = min(context["casting_max"] + unchosen_padding, len(available_choices))
-    context["choices"] = json.dumps(available_choices)
-    context["mirrors"] = json.dumps(mirror_characters)
-    context["players"] = json.dumps(players_info)
-    context["preferences"] = json.dumps(player_preferences)
-    context["taken"] = json.dumps(taken_characters)
-    context["not_chosen"] = json.dumps(unchosen_characters)
-    context["chosen"] = json.dumps(list(chosen_characters.keys()))
-    context["didnt_choose"] = json.dumps(players_without_choices)
-    context["nopes"] = json.dumps(character_avoidances)
-    context["avoids"] = json.dumps(avoidance_texts)
-    context["pref_counts"] = json.dumps(real_preference_counts)
+    context["casting_data"] = {
+        "choices": available_choices,
+        "mirrors": mirror_characters,
+        "players": players_info,
+        "preferences": player_preferences,
+        "taken": taken_characters,
+        "not_chosen": unchosen_characters,
+        "chosen": list(chosen_characters.keys()),
+        "didnt_choose": players_without_choices,
+        "nopes": character_avoidances,
+        "avoids": avoidance_texts,
+        "pref_counts": real_preference_counts,
+    }
 
     # Load priority configuration for algorithm weighting
     for priority_key in ("reg_priority", "pay_priority"):
