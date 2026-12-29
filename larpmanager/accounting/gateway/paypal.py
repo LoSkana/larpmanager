@@ -26,6 +26,7 @@ import logging
 from datetime import timedelta
 from typing import TYPE_CHECKING, Any
 
+from django.conf import settings as conf_settings
 from django.core import signing
 from django.core.exceptions import ObjectDoesNotExist
 from django.urls import reverse
@@ -100,6 +101,14 @@ def get_paypal_form(request: HttpRequest, context: dict, invoice: PaymentInvoice
     context["paypal_form"] = PayPalPaymentsForm(initial=paypal_payment_data)
 
 
+def _is_accepted_environment(ipn_obj: Any) -> bool:
+    """Return whether the notification can be registered: sandbox ones, carrying no real money, only in test mode."""
+    if ipn_obj.test_ipn and not conf_settings.PAYPAL_TEST:
+        logger.error("PayPal IPN: Sandbox notification refused: %s, TxnID: %s", ipn_obj.invoice, ipn_obj.txn_id)
+        return False
+    return True
+
+
 def handle_valid_paypal_ipn(ipn_obj: Any) -> bool | None:
     """Handle valid PayPal IPN notifications.
 
@@ -110,7 +119,7 @@ def handle_valid_paypal_ipn(ipn_obj: Any) -> bool | None:
         Result from invoice_received_money or None
 
     """
-    if ipn_obj.payment_status == ST_PP_COMPLETED:
+    if ipn_obj.payment_status == ST_PP_COMPLETED and _is_accepted_environment(ipn_obj):
         # SECURITY: Verify receiver email matches expected business email
         # This prevents attackers from crediting invoices with payments to their own PayPal account
         try:
