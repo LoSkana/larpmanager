@@ -26,7 +26,7 @@ from decimal import Decimal
 from typing import Any
 from unittest.mock import MagicMock, patch
 
-from django.test import RequestFactory
+from django.test import RequestFactory, override_settings
 from paypal.standard.models import ST_PP_COMPLETED
 
 from larpmanager.accounting.gateway.paypal import get_paypal_form, handle_valid_paypal_ipn
@@ -54,6 +54,8 @@ class TestPaypalIpnCurrency(BaseTestCase):
         checkout_cod: str = "COD-IPN",
         checkout_amount: Decimal = Decimal(100),
         checkout_age: timedelta = timedelta(0),
+        *,
+        test_ipn: bool = False,
     ) -> tuple[Any, PaymentInvoice]:
         """Handle a completed notification, returning its result and the updated invoice.
 
@@ -91,6 +93,7 @@ class TestPaypalIpnCurrency(BaseTestCase):
             mc_gross=Decimal(100),
             mc_fee=Decimal(3),
             txn_id="TXN1",
+            test_ipn=test_ipn,
         )
         # The stored details hold only the gateway fields, never the currency
         with patch(
@@ -160,6 +163,30 @@ class TestPaypalIpnCurrency(BaseTestCase):
     def test_expired_checkout_in_association_currency_accepted(self) -> None:
         """Test a payment notified late is registered if the association currency did not change."""
         result, invoice = self._receive(Currency.USD, "USD", checkout_currency="USD", checkout_age=timedelta(days=30))
+
+        assert result is True
+        assert invoice.status != PaymentStatus.CREATED
+
+    @override_settings(PAYPAL_TEST=False)
+    def test_sandbox_notification_rejected(self) -> None:
+        """Test a sandbox payment is not registered by a live installation."""
+        result, invoice = self._receive(Currency.EUR, "EUR", test_ipn=True)
+
+        assert result is None
+        assert invoice.status == PaymentStatus.CREATED
+
+    @override_settings(PAYPAL_TEST=False)
+    def test_live_notification_accepted(self) -> None:
+        """Test a real payment is registered by a live installation."""
+        result, invoice = self._receive(Currency.EUR, "EUR")
+
+        assert result is True
+        assert invoice.status != PaymentStatus.CREATED
+
+    @override_settings(PAYPAL_TEST=True)
+    def test_sandbox_notification_accepted_in_test_mode(self) -> None:
+        """Test a sandbox payment is registered by a test installation."""
+        result, invoice = self._receive(Currency.EUR, "EUR", test_ipn=True)
 
         assert result is True
         assert invoice.status != PaymentStatus.CREATED
