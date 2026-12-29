@@ -829,7 +829,8 @@ def _build_email_message(subj: str, body: str, m_email: str, metadata: dict) -> 
     """
     sender_name = clean_sender(metadata["sender_name"])
     if not sender_name.isascii():
-        sender_name = Header(sender_name, "utf-8").encode()
+        # No folding: Django rejects addresses containing line breaks
+        sender_name = Header(sender_name, "utf-8").encode(maxlinelen=0)
     sender = f"{sender_name} <{metadata['sender_email']}>"
 
     if metadata.get("base_url"):

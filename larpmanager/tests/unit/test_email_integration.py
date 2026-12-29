@@ -108,7 +108,15 @@ class TestEmailMessageBuilding:
 
     @pytest.mark.parametrize(
         "name",
-        ["S\u00fcdandryll", "\u0395\u03bb\u03bb\u03ac\u03b4\u03b1", "Su\u0308dandryll"],
+        [
+            "S\u00fcdandryll",
+            "\u0395\u03bb\u03bb\u03ac\u03b4\u03b1",
+            "Su\u0308dandryll",
+            # Long enough to be folded by the default header encoding
+            "Associazione Culturale di Gioco di Ruolo dal Vivo Citt\u00e0 Perdute",
+            "\u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ae \u039b\u03ad\u03c3\u03c7\u03b7 \u03a0\u03b1\u03b9\u03c7\u03bd\u03b9\u03b4\u03b9\u03ce\u03bd \u03a1\u03cc\u03bb\u03c9\u03bd",
+            "\u00dc" * 100,
+        ],
     )
     def test_build_email_message_preserves_unicode_sender(self, name):
         metadata = {
@@ -124,6 +132,8 @@ class TestEmailMessageBuilding:
         assert str(make_header(decode_header(sender))) == name
         assert address == "from@example.com"
         assert message.from_email.isascii()
+        assert "\n" not in message.from_email
+        assert message.message().as_bytes()
 
     def test_build_email_message_cleans_header_breaks(self):
         metadata = {
