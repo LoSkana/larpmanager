@@ -42,7 +42,13 @@ from django.db import DatabaseError, transaction
 from django.utils import timezone
 from PIL import Image
 
-from larpmanager.cache.config import get_association_config, get_member_config, save_single_config
+from larpmanager.cache.config import (
+    get_association_config,
+    get_member_config,
+    reset_member_configs,
+    save_single_config,
+    save_single_config_by_id,
+)
 from larpmanager.models.member import Member, MemberConfig
 from larpmanager.utils.larpmanager.tasks import background_auto
 from larpmanager.utils.services.easyverein.client import (
@@ -145,6 +151,18 @@ NATIONALITY_ADJECTIVES = {
     "canadian": "CA",
     "liechtensteinisch": "LI",
 }
+
+# Member configs describing the linked EasyVerein member. The url of the picture is not one of them:
+# it tells that the portrait comes from EasyVerein, so that the next one can replace it
+EASYVEREIN_IDENTITY_CONFIGS = (
+    "easyverein_member_id",
+    "easyverein_org",
+    "easyverein_fields",
+    "easyverein_groups",
+    "easyverein_join_date",
+    "easyverein_resignation_date",
+    "easyverein_resigned",
+)
 
 EASYVEREIN_MEMBER_QUERY = (
     "{id,joinDate,resignationDate,_profilePicture,memberGroups{start,end,memberGroup{name}},"
@@ -441,7 +459,19 @@ def _fit_field(field: str, value: Any) -> Any:
 
 
 def apply_easyverein_profile(member: Member, profile: dict) -> None:
-    """Update the member fields and the EasyVerein status from normalized profile data."""
+    """Update the member fields and the EasyVerein status from normalized profile data, all or nothing."""
+    try:
+        with transaction.atomic():
+            _save_easyverein_profile(member, profile)
+    except Exception:
+        # The values cached meanwhile were not saved
+        reset_member_configs(member.id)
+        raise
+
+
+def _save_easyverein_profile(member: Member, profile: dict) -> None:
+    """Save the member fields and the EasyVerein configs of a profile."""
+    _clear_previous_easyverein_link(member.id, profile)
     changed = False
     managed = set(get_easyverein_managed_fields(member.id))
     for field in EASYVEREIN_LOCKED_FIELDS:
@@ -488,6 +518,56 @@ def contact_config_name(org: str, suffix: str = "id") -> str:
 def _phone_taken(member: Member, phone: str) -> bool:
     """Return whether another member already has the phone number: it must be unique, deleted members included."""
     return Member.all_objects.filter(phone_contact=phone).exclude(pk=member.pk).exists()
+
+
+def _lock_easyverein_link(member_id: int, easyverein_id: str) -> bool:
+    """Return whether the member is linked to the EasyVerein member, locking the link until the transaction ends."""
+    link = MemberConfig.objects.select_for_update().filter(member_id=member_id, name="easyverein_member_id").first()
+    return link is not None and link.value == easyverein_id
+
+
+def _clear_easyverein_data(member_id: int, org: str = "") -> None:
+    """Empty the data of the linked EasyVerein member, with its contact in the organization if given.
+
+    Only existing configs are updated, so that it can run while the member is being deleted.
+    """
+    names = list(EASYVEREIN_IDENTITY_CONFIGS)
+    if org:
+        names.extend(contact_config_name(org, suffix) for suffix in ("id", "owned", "hash"))
+    MemberConfig.objects.filter(member_id=member_id, name__in=names).update(value="")
+    reset_member_configs(member_id)
+    # Again once the change is visible to the other requests, that may have cached the old values
+    transaction.on_commit(lambda: reset_member_configs(member_id))
+
+
+def unlink_easyverein_member(member_id: int, easyverein_id: str) -> bool:
+    """Forget the EasyVerein data of a member, if linked to the given EasyVerein member; return whether it was."""
+    with transaction.atomic():
+        if not _lock_easyverein_link(member_id, easyverein_id):
+            return False
+        org = MemberConfig.objects.filter(member_id=member_id, name="easyverein_org").first()
+        _clear_easyverein_data(member_id, org.value if org else "")
+    return True
+
+
+def link_easyverein_member(member_id: int, easyverein_id: str, org: str) -> None:
+    """Link a member to an EasyVerein member, whose data are read in the background."""
+    save_single_config_by_id(Member, member_id, "easyverein_member_id", easyverein_id)
+    save_single_config_by_id(Member, member_id, "easyverein_org", org)
+    transaction.on_commit(lambda: sync_easyverein_member(member_id))
+
+
+def _clear_previous_easyverein_link(member_id: int, profile: dict) -> None:
+    """Empty the data of the EasyVerein member linked before, when the profile is of another one."""
+    linked_id = get_member_config(member_id, "easyverein_member_id")
+    linked_org = get_member_config(member_id, "easyverein_org")
+    org = profile.get("org") or ""
+    if not linked_id or not profile.get("member_id"):
+        return
+    if linked_id == profile["member_id"] and (not linked_org or not org or linked_org == org):
+        return
+    # Contacts are kept by organization: that of another one is still valid
+    _clear_easyverein_data(member_id, org if org == linked_org else "")
 
 
 def is_easyverein_linked(member_id: int) -> bool:
@@ -746,9 +826,11 @@ def _sync_org_members(
             for member_id in member_ids:
                 updated += _sync_org_member(client, member_id, profile)
 
-        missing_ids = [member_id for missing in set(chunk) - found for member_id in links[missing]]
-        for member in Member.objects.filter(pk__in=missing_ids):
-            save_single_config(member, "easyverein_resigned", "True")
+        for missing in set(chunk) - found:
+            for member in Member.objects.filter(pk__in=links[missing]):
+                with transaction.atomic():
+                    if _lock_easyverein_link(member.id, missing):
+                        save_single_config(member, "easyverein_resigned", "True")
     return updated
 
 
@@ -759,6 +841,9 @@ def _sync_org_member(client: EasyvereinClient, member_id: int, profile: dict) ->
         return False
     try:
         with transaction.atomic():
+            if not _lock_easyverein_link(member_id, profile["member_id"]):
+                # Disconnected, or linked to another EasyVerein member, while EasyVerein was replying
+                return False
             apply_easyverein_profile(member, profile)
         download_easyverein_picture(member, profile.get("picture", ""), client)
     except (DatabaseError, ValidationError, ValueError, OSError):

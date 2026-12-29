@@ -23,7 +23,8 @@ import logging
 from typing import Any
 
 from allauth.account.signals import user_logged_in as allauth_user_logged_in
-from allauth.socialaccount.signals import pre_social_login
+from allauth.socialaccount.models import SocialAccount
+from allauth.socialaccount.signals import pre_social_login, social_account_added
 from axes.signals import user_locked_out
 from django.contrib.auth.models import User
 from django.db import transaction
@@ -323,6 +324,7 @@ from larpmanager.models.writing import (
     get_event_elements,
     replace_character_names,
 )
+from larpmanager.utils.auth.adapter import MySocialAccountAdapter
 from larpmanager.utils.auth.permission import auto_assign_event_permission_number
 from larpmanager.utils.auth.second_factor import on_social_login, refresh_otp_device_cache, refuse_social_connect
 from larpmanager.utils.core.clone_guard import is_clone_active
@@ -367,6 +369,12 @@ from larpmanager.utils.services.character import (
 )
 from larpmanager.utils.services.easyverein.calendar import queue_event_calendar, queue_run_calendar
 from larpmanager.utils.services.easyverein.invoice import queue_registration_invoice
+from larpmanager.utils.services.easyverein.login import EASYVEREIN_PROVIDER, get_claim_org
+from larpmanager.utils.services.easyverein.member import (
+    get_easyverein_claims,
+    link_easyverein_member,
+    unlink_easyverein_member,
+)
 from larpmanager.utils.services.event import (
     assign_previous_campaign_character,
     create_default_event_setup,
@@ -1187,6 +1195,33 @@ def otp_device_presence_cache(sender: type, instance: TOTPDevice | StaticDevice,
 
 allauth_user_logged_in.connect(on_social_login, dispatch_uid="second_factor_social_login")
 pre_social_login.connect(refuse_social_connect, dispatch_uid="second_factor_social_connect")
+
+
+@receiver(social_account_added)
+def sync_connected_easyverein(sender: type, request: Any, sociallogin: Any, **kwargs: Any) -> None:
+    """Synchronize the member as soon as an EasyVerein account is connected to their user."""
+    MySocialAccountAdapter.sync_easyverein(request, sociallogin.user, sociallogin)
+
+
+@receiver(post_delete, sender=SocialAccount)
+def unlink_removed_easyverein(sender: type, instance: SocialAccount, **kwargs: Any) -> None:
+    """Forget the EasyVerein data of the member when its account is removed, by the user or by an administrator.
+
+    If the user has another EasyVerein account, the member is linked to that one.
+    """
+    if instance.provider != EASYVEREIN_PROVIDER:
+        return
+    member_id = Member.objects.filter(user_id=instance.user_id).values_list("id", flat=True).first()
+    if not member_id or not unlink_easyverein_member(member_id, instance.uid):
+        return
+    other = (
+        SocialAccount.objects.filter(user_id=instance.user_id, provider=EASYVEREIN_PROVIDER)
+        .order_by("-last_login")
+        .first()
+    )
+    org = get_claim_org(get_easyverein_claims(other.extra_data)) if other else ""
+    if org:
+        link_easyverein_member(member_id, other.uid, org)
 
 
 @receiver(post_save, sender=TOTPDevice)

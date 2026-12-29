@@ -34,6 +34,8 @@ from typing import TYPE_CHECKING, Any
 
 from allauth.socialaccount.models import SocialApp
 from django.conf import settings as conf_settings
+from django.contrib.auth.models import User
+from django.db.models import Q
 
 from larpmanager.cache.config import get_association_config
 from larpmanager.cache.feature import get_association_features
@@ -55,7 +57,8 @@ EASYVEREIN_OIDC_SERVER_URL = "https://easyverein.com/oauth2/.well-known/openid-c
 # myself and custom carry member id, organization, groups and profile data
 EASYVEREIN_OIDC_SCOPES = ["openid", "profile", "myself", "custom"]
 EASYVEREIN_OIDC_SESSION_KEY = "easyverein_oidc_association"
-OIDC_CALLBACK_URL_NAME = "openid_connect_callback"
+# Pages of a login already started, served by the main domain: the callback, and the form asking for another email
+LOGIN_RUNNING_URL_NAMES = ("openid_connect_callback", "socialaccount_signup")
 AFTER_LOGIN_SLUG_RE = re.compile(r"/after_login/(?P<slug>[\w-]+)/")
 
 
@@ -99,13 +102,13 @@ def get_login_association_id(request: HttpRequest | None) -> int | None:
     """Return the organization whose EasyVerein login is running.
 
     At the start it is the organization of the page the login comes from (or of the
-    current domain), remembered in the session; at the callback it is the remembered one.
+    current domain), remembered in the session; in the following pages it is the remembered one.
     """
     if request is None:
         return None
     session = getattr(request, "session", None)
     match = getattr(request, "resolver_match", None)
-    if match is not None and match.url_name == OIDC_CALLBACK_URL_NAME:
+    if match is not None and match.url_name in LOGIN_RUNNING_URL_NAMES:
         return session.get(EASYVEREIN_OIDC_SESSION_KEY) if session is not None else None
     association_id = _association_from_next(request) or (getattr(request, "association", None) or {}).get("id")
     if association_id and session is not None:
@@ -158,3 +161,20 @@ def is_trusted_org(org: str) -> bool:
     """
     trusted = {str(value) for value in getattr(conf_settings, "EASYVEREIN_TRUSTED_ORGS", []) or []}
     return bool(org) and org in trusted
+
+
+def get_email_owners(email: str) -> list[User]:
+    """Return the first users (at most two) having the email address.
+
+    Secondary addresses count only when verified, since any user can add the one of somebody else.
+    """
+    return list(
+        User.objects.filter(Q(email__iexact=email) | Q(emailaddress__email__iexact=email, emailaddress__verified=True))
+        .distinct()
+        .order_by("id")[:2]
+    )
+
+
+def is_signup_email_available(email: str) -> bool:
+    """Return whether a new EasyVerein account can use the email, also as its username."""
+    return bool(email) and not get_email_owners(email) and not User.objects.filter(username__iexact=email).exists()

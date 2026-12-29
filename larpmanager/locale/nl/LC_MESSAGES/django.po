@@ -14424,6 +14424,13 @@ msgstr ""
 "fouten bij de validatie van de fiscale codes"
 
 msgid ""
+"This EasyVerein login conflicts with an existing account. Please contact an "
+"administrator."
+msgstr ""
+"Deze EasyVerein-login conflicteert met een bestaand account. Neem contact op"
+" met een beheerder."
+
+msgid ""
 "Track which registered participants have completed all required workshops in"
 " the past year"
 msgstr ""

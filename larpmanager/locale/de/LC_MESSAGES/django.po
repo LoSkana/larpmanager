@@ -14564,6 +14564,13 @@ msgstr ""
 "Validierungsfehlern bei den Steuerkennzeichen"
 
 msgid ""
+"This EasyVerein login conflicts with an existing account. Please contact an "
+"administrator."
+msgstr ""
+"Diese EasyVerein-Anmeldung steht im Konflikt mit einem bestehenden Konto. "
+"Bitte wende dich an die Administration."
+
+msgid ""
 "Track which registered participants have completed all required workshops in"
 " the past year"
 msgstr ""

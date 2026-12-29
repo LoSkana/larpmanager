@@ -14531,6 +14531,13 @@ msgstr ""
 "compris les erreurs de validation des codes fiscaux"
 
 msgid ""
+"This EasyVerein login conflicts with an existing account. Please contact an "
+"administrator."
+msgstr ""
+"Cette connexion EasyVerein est en conflit avec un compte existant. Merci de "
+"contacter un administrateur."
+
+msgid ""
 "Track which registered participants have completed all required workshops in"
 " the past year"
 msgstr ""

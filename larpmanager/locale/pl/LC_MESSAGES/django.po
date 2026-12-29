@@ -14223,6 +14223,13 @@ msgstr ""
 "weryfikacją kodów podatkowych"
 
 msgid ""
+"This EasyVerein login conflicts with an existing account. Please contact an "
+"administrator."
+msgstr ""
+"To logowanie przez EasyVerein koliduje z istniejącym kontem. Skontaktuj się "
+"z administratorem."
+
+msgid ""
 "Track which registered participants have completed all required workshops in"
 " the past year"
 msgstr ""

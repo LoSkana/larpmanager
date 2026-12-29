@@ -14130,6 +14130,13 @@ msgstr ""
 "skattekoder"
 
 msgid ""
+"This EasyVerein login conflicts with an existing account. Please contact an "
+"administrator."
+msgstr ""
+"Den här EasyVerein-inloggningen står i konflikt med ett befintligt konto. "
+"Kontakta en administratör."
+
+msgid ""
 "Track which registered participants have completed all required workshops in"
 " the past year"
 msgstr ""

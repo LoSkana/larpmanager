@@ -14267,6 +14267,13 @@ msgstr ""
 "código fiscal"
 
 msgid ""
+"This EasyVerein login conflicts with an existing account. Please contact an "
+"administrator."
+msgstr ""
+"Este início de sessão do EasyVerein entra em conflito com uma conta "
+"existente. Contacta um administrador."
+
+msgid ""
 "Track which registered participants have completed all required workshops in"
 " the past year"
 msgstr ""
