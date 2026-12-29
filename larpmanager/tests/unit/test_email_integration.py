@@ -1,5 +1,7 @@
 """Integration tests for email sending system."""
 
+from email.header import decode_header, make_header
+from email.utils import parseaddr
 from unittest.mock import Mock, patch
 
 import pytest
@@ -103,6 +105,63 @@ class TestEmailMetadataPreparation(BaseTestCase):
 
 class TestEmailMessageBuilding:
     """Tests for email message construction."""
+
+    @pytest.mark.parametrize(
+        "name",
+        [
+            "S\u00fcdandryll",
+            "\u0395\u03bb\u03bb\u03ac\u03b4\u03b1",
+            "Su\u0308dandryll",
+            # Long enough to be folded by the default header encoding
+            "Associazione Culturale di Gioco di Ruolo dal Vivo Citt\u00e0 Perdute",
+            "\u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ae \u039b\u03ad\u03c3\u03c7\u03b7 \u03a0\u03b1\u03b9\u03c7\u03bd\u03b9\u03b4\u03b9\u03ce\u03bd \u03a1\u03cc\u03bb\u03c9\u03bd",
+            "\u00dc" * 100,
+        ],
+    )
+    def test_build_email_message_preserves_unicode_sender(self, name):
+        metadata = {
+            "sender_email": "from@example.com",
+            "sender_name": name,
+            "headers": {},
+            "bcc_recipients": [],
+        }
+
+        message = _build_email_message(subj="Test", body="Test", m_email="to@example.com", metadata=metadata)
+        sender, address = parseaddr(message.message()["From"])
+
+        assert str(make_header(decode_header(sender))) == name
+        assert address == "from@example.com"
+        assert message.from_email.isascii()
+        assert "\n" not in message.from_email
+        assert message.message().as_bytes()
+
+    def test_build_email_message_cleans_header_breaks(self):
+        metadata = {
+            "sender_email": "from@example.com",
+            "sender_name": "Name\r\nBcc: other@example.com",
+            "headers": {},
+            "bcc_recipients": [],
+        }
+
+        message = _build_email_message(subj="Test", body="Test", m_email="to@example.com", metadata=metadata)
+
+        assert "\r" not in message.from_email
+        assert "\n" not in message.from_email
+        assert message.message()["Bcc"] is None
+
+    def test_build_email_message_with_internationalized_sender_domain(self):
+        metadata = {
+            "sender_email": "from@b\u00fccher.example",
+            "sender_name": "S\u00fcdandryll",
+            "headers": {},
+            "bcc_recipients": [],
+        }
+
+        message = _build_email_message(subj="Test", body="Test", m_email="to@example.com", metadata=metadata)
+        sender, address = parseaddr(message.message()["From"])
+
+        assert str(make_header(decode_header(sender))) == "S\u00fcdandryll"
+        assert address == "from@xn--bcher-kva.example"
 
     def test_build_email_message_basic(self):
         """Test building basic email message."""
