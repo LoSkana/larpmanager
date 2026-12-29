@@ -58,10 +58,6 @@ SESSION_TOKEN_TTL = 300
 # cross-subdomain token to the browser that requested it
 LOGIN_BINDING_COOKIE = "lm_login_binding"
 
-# Session key holding the cross-subdomain token (and the page it landed on) of an
-# anonymous visitor, until they confirm to continue as the account it belongs to
-PENDING_LOGIN_TOKEN_SESSION_KEY = "pending_login_token"  # noqa: S105  # session key, not a secret
-
 # Session key holding (next_url, timestamp) of the last login/signup entry point
 # visited, used as a fallback when a user abandons that attempt (e.g. to register
 # through a different entry point) and the query parameter is lost by the time

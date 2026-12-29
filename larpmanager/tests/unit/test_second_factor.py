@@ -185,13 +185,6 @@ class TestSecondFactor(BaseTestCase):
                 else:
                     self._assert_challenged()
 
-    def test_subdomain_token_confirmed_carries_second_factor(self) -> None:
-        """A cross-subdomain login confirmed by the visitor keeps the second factor of the issuing session."""
-        token = issue_session_token(self.user.pk, second_factor=True)[0]
-        self.client.get(self.page, {"token": token})
-        self.client.post(reverse("login_token_confirm"))
-        self._assert_logged_in(self.user)
-
     def _enable_delegated(self) -> User:
         association = self.get_association()
         feature, _created = Feature.objects.get_or_create(slug="delegated_members", defaults={"overall": True})

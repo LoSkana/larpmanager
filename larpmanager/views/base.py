@@ -165,7 +165,7 @@ def after_login(request: HttpRequest, subdomain: str, path: str = "") -> HttpRes
 
     Note:
         The session token is single use and expires after SESSION_TOKEN_TTL seconds;
-        it logs in directly only the browser holding its binding cookie.
+        it logs in only the browser holding its binding cookie.
 
     """
     # Check if user is authenticated, redirect to login if not
