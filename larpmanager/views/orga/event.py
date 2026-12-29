@@ -52,7 +52,7 @@ from larpmanager.mail.base import send_role_invite_email
 from larpmanager.models.access import AssociationPermission, AssociationRole, EventPermission, EventRole, RoleInvite
 from larpmanager.models.base import Feature
 from larpmanager.models.event import Event, EventButton, EventText, Run
-from larpmanager.utils.auth.permission import get_event_roles, get_index_event_permissions
+from larpmanager.utils.auth.permission import get_event_roles, get_index_event_permissions, has_event_permission
 from larpmanager.utils.core.checks import check_event_context
 from larpmanager.utils.core.common import clear_messages, get_feature, is_rate_limited
 from larpmanager.utils.core.copy import copy, get_copy_sections, read_copy_picks
@@ -871,6 +871,16 @@ def orga_run_quick_edit_registration(request: HttpRequest, event_slug: str) -> H
     return _orga_run_quick_edit(request, event_slug, OrgaRunRegistrationForm, _("Registration settings updated!"))
 
 
+def _get_copy_sources(request: HttpRequest, context: dict) -> list[tuple[int, str]]:
+    """Return id and name of the other events of the association whose elements the user can copy."""
+    events = Event.objects.filter(association_id=context["association_id"], template=False)
+    return [
+        (event_id, name)
+        for event_id, name, slug in events.exclude(pk=context["event"].id).values_list("id", "name", "slug")
+        if slug and has_event_permission(request, context, slug, "orga_copy")
+    ]
+
+
 @login_required
 def orga_copy(request: HttpRequest, event_slug: str) -> Any:
     """Handle event copying functionality for organizers.
@@ -887,6 +897,7 @@ def orga_copy(request: HttpRequest, event_slug: str) -> Any:
 
     """
     context = check_event_context(request, event_slug, "orga_copy")
+    context["copy_sources"] = _get_copy_sources(request, context)
 
     if request.method == "POST":
         form = OrgaCopyForm(request.POST, request.FILES, context=context)

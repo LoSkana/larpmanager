@@ -687,18 +687,18 @@ class EventS2Widget(S2Widget):
         """Set the association ID for this widget."""
         self.association_id = association_id
 
-    def set_exclude(self, exclude_value: int) -> None:
-        """Set the exclude flag."""
-        self.excl = exclude_value
+    def set_allowed(self, event_ids: list[int]) -> None:
+        """Restrict the widget to the given events."""
+        self.allowed = event_ids
 
     def get_queryset(self) -> QuerySet[Event]:
-        """Get non-template events for the association, optionally excluding a specific event."""
+        """Get non-template events for the association, optionally limited to the allowed ones."""
         # Filter non-template events for the association
         queryset = Event.objects.filter(association_id=self.association_id, template=False)
 
-        # Exclude specific event if excl attribute is set
-        if hasattr(self, "excl"):
-            queryset = queryset.exclude(pk=self.excl)
+        # Keep only the given events if allowed attribute is set
+        if hasattr(self, "allowed"):
+            queryset = queryset.filter(pk__in=self.allowed)
 
         return queryset
 
