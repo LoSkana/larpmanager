@@ -1,13 +1,13 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n show_tags %}
 {% block title %}
     {% trans "Registration conditions" %}
 {% endblock title %}
 {% block content %}
     {% if event_text %}
         <h2>{% blocktrans %}Conditions of {{ event }}{% endblocktrans %}</h2>
-        {{ event_text | safe }}
+        {{ event_text | sanitize_html }}
         <br />
     {% endif %}
-    {{ association_text | safe }}
+    {{ association_text | sanitize_html }}
 {% endblock content %}

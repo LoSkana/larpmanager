@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n show_tags %}
 {% block title %}
     {% if character %}
         {{ character }} - {% trans "Edit" %} -
@@ -11,7 +11,7 @@
 {% block content %}
     <div class="user_resize platform">
         {% if user_character_text %}
-            {{ user_character_text | safe }}
+            {{ user_character_text | sanitize_html }}
             <hr />
         {% endif %}
         {% if avatar_form %}
@@ -46,8 +46,8 @@
     var hide_unavailable = {{ hide_unavailable | yesno:"true,false" }};
 
     var diss = '-------';
-    var submitted = {{ submitted | safe }};
-    var mandatory = {{ form.mandatory | safe }};
+    var submitted = {{ submitted | script_json }};
+    var mandatory = {{ form.mandatory | script_json }};
 
     {% include "elements/form/mandatory.js" %}
 

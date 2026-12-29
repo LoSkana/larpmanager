@@ -378,7 +378,7 @@ var download_text = '{% filter escapejs %}{% trans "Download" %}{% endfilter %}'
 
 var accounting = true;
 
-window.trigger_togs = {{ default_fields | safe }};
+window.trigger_togs = {{ default_fields | script_json }};
 
 {% include "elements/questions/load.js" %}
 

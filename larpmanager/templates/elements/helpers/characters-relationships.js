@@ -56,7 +56,7 @@ window.addEventListener('DOMContentLoaded', function() {
                 </td>
             </tr>
         </table>
-        `.format(ch_uuid, ch_name, charUrl);
+        `.format(ch_uuid, $('<s>').text(ch_name).html(), charUrl);
 
         $('#form_relationships').prepend(html);
 

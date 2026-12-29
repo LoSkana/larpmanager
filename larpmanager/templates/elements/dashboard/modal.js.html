@@ -70,7 +70,7 @@ window.addEventListener('DOMContentLoaded', function() {
      * Listen for messages from iframe
      */
     window.addEventListener('message', function(e) {
-        if (!e.data || !e.data.type) return;
+        if (e.origin !== window.location.origin || !e.data || !e.data.type) return;
 
         switch(e.data.type) {
             case 'dashboard_form_saved':

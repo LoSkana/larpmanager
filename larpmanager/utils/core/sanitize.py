@@ -65,7 +65,33 @@ _ALLOWED_HTML_TAGS = {
     "td",
     "details",
     "summary",
+    "tfoot",
+    "caption",
+    "colgroup",
+    "col",
+    "figure",
+    "figcaption",
+    "small",
+    "del",
+    "ins",
+    "strike",
+    "mark",
+    "center",
+    "dl",
+    "dt",
+    "dd",
 }
+
+# Media tags kept only where the text is shown in a page of the platform
+_EMBED_HTML_TAGS = {"video", "audio", "source"}
+
+# Embedded pages: only the players and maps also allowed by the frame-src policy
+_EMBED_URL_PATTERN = re.compile(
+    r"(https:)?//(www\.youtube(-nocookie)?\.com/embed/|www\.google\.com/maps/embed)[^\s\\]*", re.IGNORECASE
+)
+
+# Tags whose content is code, never text to show
+_CODE_HTML_TAGS = {"script", "style", "iframe"}
 
 _ALLOWED_HTML_ATTRS: dict[str, set[str]] = {
     "*": {"class", "id", "style"},
@@ -73,7 +99,19 @@ _ALLOWED_HTML_ATTRS: dict[str, set[str]] = {
     "img": {"src", "alt", "width", "height"},
     "td": {"colspan", "rowspan"},
     "th": {"colspan", "rowspan", "scope"},
+    "table": {"border", "cellpadding", "cellspacing"},
+    "col": {"span"},
+    "ol": {"start", "type"},
+    "i": {"title", "aria-hidden"},
+    "details": {"open"},
+    "iframe": {"src", "width", "height", "title", "allowfullscreen", "frameborder"},
+    "video": {"src", "width", "height", "poster", "controls"},
+    "audio": {"src", "controls"},
+    "source": {"src", "type"},
 }
+
+_URL_ATTRS = {"href", "src", "poster"}
+_BOOLEAN_ATTRS = {"open", "controls", "allowfullscreen"}
 
 _DANGEROUS_CSS_PATTERN = re.compile(r"javascript:|expression\s*\(|url\s*\(", re.IGNORECASE)
 
@@ -187,22 +225,40 @@ def _is_safe_url(value: str) -> bool:
 class _HtmlSanitizer(HTMLParser):
     """HTML sanitizer that strips dangerous tags and attributes to prevent XSS."""
 
-    def __init__(self, extra_attrs: dict[str, set[str]] | None = None) -> None:
+    def __init__(self, extra_attrs: dict[str, set[str]] | None = None, *, embeds: bool = False) -> None:
         super().__init__(convert_charrefs=False)
         self._parts: list[str] = []
         self._extra_attrs = extra_attrs or {}
+        self._embeds = embeds
+        self._allowed_tags = _ALLOWED_HTML_TAGS | _EMBED_HTML_TAGS if embeds else _ALLOWED_HTML_TAGS
+        # Tag whose content is being skipped
+        self._skipped_tag: str | None = None
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        if tag not in _ALLOWED_HTML_TAGS:
+        if self._skipped_tag:
             return
+        if tag in _CODE_HTML_TAGS:
+            self._skipped_tag = tag
+            if tag == "iframe" and self._embeds and _EMBED_URL_PATTERN.fullmatch(dict(attrs).get("src") or ""):
+                self._add_tag(tag, attrs)
+                self._parts.append("</iframe>")
+            return
+        if tag in self._allowed_tags:
+            self._add_tag(tag, attrs)
+
+    def _add_tag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        """Write the opening tag, with its allowed attributes only."""
         allowed = _ALLOWED_HTML_ATTRS.get("*", set()) | _ALLOWED_HTML_ATTRS.get(tag, set())
         allowed |= self._extra_attrs.get("*", set()) | self._extra_attrs.get(tag, set())
         safe_attrs = []
         has_target = False
         for attr, raw_val in attrs:
+            if attr in allowed and attr in _BOOLEAN_ATTRS:
+                safe_attrs.append(f" {attr}")
+                continue
             if attr not in allowed or raw_val is None:
                 continue
-            if attr in ("href", "src") and not _is_safe_url(raw_val):
+            if attr in _URL_ATTRS and not _is_safe_url(raw_val):
                 continue
             val = _sanitize_style(raw_val) if attr == "style" else raw_val
             if not val and attr == "style":
@@ -216,17 +272,26 @@ class _HtmlSanitizer(HTMLParser):
         self._parts.append(f"<{tag}{''.join(safe_attrs)}>")
 
     def handle_endtag(self, tag: str) -> None:
-        if tag in _ALLOWED_HTML_TAGS:
+        if self._skipped_tag:
+            if tag == self._skipped_tag:
+                self._skipped_tag = None
+            return
+        if tag in self._allowed_tags:
             self._parts.append(f"</{tag}>")
 
+    def _add_text(self, text: str) -> None:
+        """Write a piece of text, unless it is the content of a skipped tag."""
+        if not self._skipped_tag:
+            self._parts.append(text)
+
     def handle_data(self, data: str) -> None:
-        self._parts.append(escape(data))
+        self._add_text(escape(data))
 
     def handle_entityref(self, name: str) -> None:
-        self._parts.append(f"&{name};")
+        self._add_text(f"&{name};")
 
     def handle_charref(self, name: str) -> None:
-        self._parts.append(f"&#{name};")
+        self._add_text(f"&#{name};")
 
     def get_html(self) -> str:
         return "".join(self._parts)
@@ -244,15 +309,16 @@ def _escape_plain_symbols(text: str) -> str:
     return head + closing + tail.replace("<", "&lt;")
 
 
-def _sanitize_html(text: str, extra_attrs: dict[str, set[str]] | None = None) -> str:
+def _sanitize_html(text: str, extra_attrs: dict[str, set[str]] | None = None, *, embeds: bool = False) -> str:
     """Sanitize HTML to prevent XSS while preserving safe formatting tags.
 
     extra_attrs allows further attributes by tag ("*" for all tags), e.g. the style
-    attribute, whose CSS is still checked against dangerous patterns.
+    attribute, whose CSS is still checked against dangerous patterns. embeds keeps
+    the videos, the audio files, and the pages embedded from the allowed sites.
     """
     if not text:
         return text
-    sanitizer = _HtmlSanitizer(extra_attrs)
+    sanitizer = _HtmlSanitizer(extra_attrs, embeds=embeds)
     sanitizer.feed(_escape_plain_symbols(text))
     sanitizer.close()
     return sanitizer.get_html()

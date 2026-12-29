@@ -23,7 +23,8 @@
                             <a href="#" class="my_toggle" tog="f_{{ key }}">{% trans "Show" %}</a>
                         </p>
                         <div class="hide f_{{ key }}">
-                            <textarea name="rel_{{ key }}" id="rel_{{key}}">{{ item.direct | safe }}</textarea>
+                            <textarea name="rel_{{ key }}"
+                                      id="rel_{{ key }}">{{ item.direct | force_escape }}</textarea>
                             <div class="helptext">
                                 {% blocktrans with max=form.relationship_max_length %}text length: <span class="count"></span> / {{ max }}{% endblocktrans %}
                             </div>

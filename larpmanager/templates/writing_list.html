@@ -1,5 +1,5 @@
 {% extends "utils.html" %}
-{% load i18n static %}
+{% load i18n static show_tags %}
 {% block special %}
     manage
 {% endblock special %}
@@ -96,7 +96,7 @@
 
         var accounting = false;
 
-        window.trigger_togs = {{ default_fields | safe }};
+        window.trigger_togs = {{ default_fields | script_json }};
 
         {% include "elements/questions/load.js" %}
     </script>

@@ -131,6 +131,10 @@ def validate_css(value: str) -> None:
     if _find_stray_closing_brace(value):
         raise forms.ValidationError(_("Invalid CSS: unexpected '}' closing a block that was never opened."))
 
+    # The CSS is written inside a style tag, which it must not close
+    if "</style" in value.lower():
+        raise forms.ValidationError(_("Invalid CSS: %(error)s") % {"error": "</style>"})
+
     context = pisaContext("")
     context.parseCSS()
     try:

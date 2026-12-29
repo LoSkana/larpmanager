@@ -25,15 +25,15 @@ var hide_unavailable = {{ hide_unavailable | yesno:"true,false" }};
 
 {% endif %}
 
-var mandatory = {{ form.mandatory | safe }};
+var mandatory = {{ form.mandatory | script_json }};
 
-var sections = {{ form.sections | safe }};
+var sections = {{ form.sections | script_json }};
 
 var tokens = parseLocalNum("{{ member.tokens }}");
 var credit = parseLocalNum("{{ member.credit }}");
 var tot_payed = parseLocalNum("{{ tot_payed }}");
 
-var tickets_map = {{ form.tickets_map | safe }};
+var tickets_map = {{ form.tickets_map | script_json }};
 
 var ticket_price = {% if form.ticket_price %}{{ form.ticket_price }}{% else %}0{% endif %};
 
@@ -41,7 +41,7 @@ function parseLocalNum(num) {
     return +(num.replace(",", "."));
 }
 
-var submitted = {{ submitted | safe }};
+var submitted = {{ submitted | script_json }};
 
  // currency symbol escaped, so symbols like "$" are not read as regex anchors
  var currency_regex = '{{ currency_symbol|escapejs }}'.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

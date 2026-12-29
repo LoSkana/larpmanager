@@ -536,6 +536,11 @@ def _pdf_bands(context: dict, configs: dict, title: str) -> None:
         context["footer_content"] = _PDF_LINKS_HTML.format(links=links)
 
 
+def _contain_css(css: str) -> str:
+    """Return equivalent CSS code that cannot close the style tag it is written in."""
+    return css.replace("</", "<\\/")
+
+
 def _add_pdf_style(context: dict, configs: dict, page_css: str, title: str) -> None:
     """Add to the context the PDF styling built from the given PDF options.
 
@@ -558,6 +563,7 @@ def _add_pdf_style(context: dict, configs: dict, page_css: str, title: str) -> N
         utility_code = utility_code_match.replace("#", "")
         util = get_object_or_404(Util, cod=utility_code)
         context["page_css"] = context["page_css"].replace(utility_code_match, util.util.url)
+    context["page_css"] = _contain_css(context["page_css"])
     logger.debug("Processed PDF css: %s characters", len(context["page_css"]))
 
 
@@ -588,7 +594,8 @@ def add_handout_pdf_instructions(context: dict) -> None:
 
     """
     template = context["handout"].template
-    context["page_css"] = (template.css if template else "") or ""
+    template_css = (template.css if template else "") or ""
+    context["page_css"] = _contain_css(template_css)
     context["header_content"] = ""
     context["footer_content"] = ""
     if not template:
@@ -600,7 +607,7 @@ def add_handout_pdf_instructions(context: dict) -> None:
     if not any(value and str(value).strip() for value in configs.values()):
         return
 
-    _add_pdf_style(context, configs, context["page_css"], context["handout"].data["name"])
+    _add_pdf_style(context, configs, template_css, context["handout"].data["name"])
 
 
 def xhtml_pdf(context: dict, template_path: str, output_filename: str, *, html: bool = False) -> None:

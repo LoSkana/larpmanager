@@ -6,7 +6,7 @@
 {% block content %}
     <div class="user_resize platform form_container">
         {% if payments_text %}
-            {{ payments_text | safe }}
+            {{ payments_text | sanitize_html }}
             <hr />
         {% endif %}
         {% if invoice %}
