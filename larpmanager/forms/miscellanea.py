@@ -406,7 +406,7 @@ class ShuttleServiceEditForm(ShuttleServiceForm):
 
     class Meta:
         model = ShuttleService
-        fields = "__all__"
+        exclude = ("member",)
 
         widgets: ClassVar[dict] = {
             "date": DatePickerInput,

@@ -383,9 +383,19 @@ def workshop_answer(request: HttpRequest, event_slug: str, module_uuid: str) -> 
     return render(request, "larpmanager/event/workshops/failed.html", context)
 
 
+def _shuttle_filters(request: HttpRequest, context: dict) -> dict:
+    """Return the filters selecting the shuttle requests the user can see and edit."""
+    filters = {"association_id": context["association_id"]}
+    if not is_shuttle(request, context):
+        filters["member"] = context["member"]
+    return filters
+
+
 @login_required
 def shuttle(request: HttpRequest) -> Any:
     """Display shuttle service requests for the current association.
+
+    The shuttle staff sees all the requests, the other members only their own.
 
     Args:
         request: HTTP request object
@@ -398,17 +408,11 @@ def shuttle(request: HttpRequest) -> Any:
     check_association_feature(request, context, "shuttle")
     # get last shuttle requests
     ref = local_day_start(timezone.localdate() - timedelta(days=5))
+    requests = ShuttleService.objects.filter(**_shuttle_filters(request, context)).order_by("status", "date", "time")
     context.update(
         {
-            "list": ShuttleService.objects.exclude(status=ShuttleStatus.DONE)
-            .filter(association_id=context["association_id"])
-            .order_by("status", "date", "time"),
-            "is_shuttle": is_shuttle(request),
-            "past": ShuttleService.objects.filter(
-                created__gt=ref,
-                status=ShuttleStatus.DONE,
-                association_id=context["association_id"],
-            ).order_by("status", "date", "time"),
+            "list": requests.exclude(status=ShuttleStatus.DONE),
+            "past": requests.filter(created__gt=ref, status=ShuttleStatus.DONE),
         },
     )
     return render(request, "larpmanager/general/shuttle.html", context)
@@ -445,6 +449,8 @@ def shuttle_new(request: HttpRequest) -> Any:
 def shuttle_edit(request: HttpRequest, shuttle_uuid: Any) -> Any:
     """Edit existing shuttle service request.
 
+    The shuttle staff manages any request of the association, the other members only the details of their own.
+
     Args:
         request: HTTP request object
         shuttle_uuid: Shuttle service UUID to edit
@@ -456,14 +462,15 @@ def shuttle_edit(request: HttpRequest, shuttle_uuid: Any) -> Any:
     context = get_context(request)
     check_association_feature(request, context, "shuttle")
 
-    shuttle = get_object_uuid(ShuttleService, shuttle_uuid)
+    shuttle = get_object_uuid(ShuttleService, shuttle_uuid, **_shuttle_filters(request, context))
+    form_class = ShuttleServiceEditForm if is_shuttle(request, context) else ShuttleServiceForm
     if request.method == "POST":
-        form = ShuttleServiceEditForm(request.POST, instance=shuttle, request=request, context=context)
+        form = form_class(request.POST, instance=shuttle, request=request, context=context)
         if form.is_valid():
             form.save()
             return redirect("shuttle")
     else:
-        form = ShuttleServiceEditForm(instance=shuttle, request=request, context=context)
+        form = form_class(instance=shuttle, request=request, context=context)
     context.update({"form": form, "name": _("Modify shuttle request")})
     return render(request, "larpmanager/general/edit.html", context)
 
