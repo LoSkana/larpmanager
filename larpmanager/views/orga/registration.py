@@ -117,6 +117,7 @@ from larpmanager.utils.services.easyverein.discount import EASYVEREIN_DISCOUNT_T
 from larpmanager.utils.services.easyverein.invoice import get_easyverein_booked
 from larpmanager.utils.services.event import reload_registrations
 from larpmanager.utils.users.member_flags import get_member_flags_html, member_flags_active
+from larpmanager.utils.users.shared_fields import hide_unshared_fields
 from larpmanager.views.orga.member import member_field_correct
 
 if TYPE_CHECKING:
@@ -594,6 +595,11 @@ def orga_registrations(request: HttpRequest, event_slug: str) -> HttpResponse:
     context["registration_list"] = list(que.select_related("member"))
 
     _registrations_prepare_membership(context)
+
+    # The age is shown only when computed from a birth date shared with the association
+    if context["registration_reg_que_age"]:
+        members = [r.member for r in context["registration_list"]]
+        hide_unshared_fields(members, context["association_id"], ("birth_date",))
 
     # Process each registration to add computed fields
     for r in context["registration_list"]:
@@ -1583,6 +1589,9 @@ def orga_registration_member(request: HttpRequest, event_slug: str) -> JsonRespo
                 "legal_name",
                 "birth_date",
                 "birth_place",
+                "birth_province",
+                "nationality",
+                "gender",
                 "fiscal_code",
                 "document_type",
                 "document",
@@ -1596,6 +1605,7 @@ def orga_registration_member(request: HttpRequest, event_slug: str) -> JsonRespo
     # Process and display configured member fields
     member_cls: type[Member] = Member
     member_fields = sorted(context["members_fields"])
+    hide_unshared_fields([member], context["association_id"])
     member_field_correct(member, member_fields)
 
     # Iterate through each configured field and add to display

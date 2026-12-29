@@ -55,6 +55,7 @@ from larpmanager.utils.larpmanager.tasks import (
 )
 from larpmanager.utils.security.confirm import confirm_post
 from larpmanager.utils.users.member import NOTHING_TO_REPORT_FIELDS, get_mail, is_uninformative_answer
+from larpmanager.utils.users.shared_fields import hide_unshared_fields
 
 if TYPE_CHECKING:
     from django.http import HttpRequest, HttpResponse
@@ -126,6 +127,7 @@ def orga_safety(request: HttpRequest, event_slug: str) -> HttpResponse:
     que = Registration.objects.filter(run=context["run"], cancellation_date__isnull=True)
     # Exclude members without safety data and optimize with select_related
     que = que.exclude(member__safety__isnull=True).select_related("member")
+    hide_unshared_fields([el.member for el in que], context["association_id"])
 
     # Filter members with informative safety information
     for el in que:
@@ -178,6 +180,7 @@ def orga_diet(request: HttpRequest, event_slug: str) -> HttpResponse:
     context["list"] = []
     que = Registration.objects.filter(run=context["run"], cancellation_date__isnull=True)
     que = que.exclude(member__diet__isnull=True).select_related("member")
+    hide_unshared_fields([el.member for el in que], context["association_id"])
 
     # Filter members with informative dietary info and attach character data
     for el in que:
@@ -637,6 +640,7 @@ def orga_sensitive(request: HttpRequest, event_slug: str) -> HttpResponse:
 
     # Query and process member data
     context["list"] = Member.objects.filter(id__in=member_list).order_by("created")
+    hide_unshared_fields(context["list"], context["association_id"])
     for el in context["list"]:
         # Attach character assignments to each member
         if el.uuid in member_chars:

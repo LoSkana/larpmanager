@@ -3278,6 +3278,9 @@ msgstr "Sök guider"
 msgid "Self-catering"
 msgstr "Självhushåll"
 
+msgid "Shared fields"
+msgstr "Delade fält"
+
 msgid "Shared secret"
 msgstr "Delad hemlighet"
 
@@ -9789,6 +9792,10 @@ msgstr "Innehållet i medlemsansökan är ifyllt med användardata"
 msgid "Create at least one ticket type for event registrations"
 msgstr "Skapa minst en biljettyp för anmälningar till evenemang"
 
+#, python-format
+msgid "Data requested since your last confirmation: %(fields)s"
+msgstr "Uppgifter som begärts sedan din senaste bekräftelse: %(fields)s"
+
 msgid "Deletion started, it may take a few minutes to complete"
 msgstr "Raderingen har startat, det kan ta några minuter innan den är klar"
 
@@ -12004,6 +12011,12 @@ msgstr ""
 msgid ""
 "Optional - Indicates whether the ticket can be gifted to other participants"
 msgstr "Valfritt - Anger om biljetten kan ges som gåva till andra deltagare"
+
+msgid ""
+"Profile fields the member shared with the organization, separated by commas"
+msgstr ""
+"Profilfält som medlemmen har delat med organisationen, separerade med "
+"kommatecken"
 
 msgid ""
 "Select a participant and a target event to initiate a registration transfer"
@@ -16543,13 +16556,6 @@ msgstr ""
 "maximalt antal alternativ (0 = ingen begränsning)"
 
 msgid ""
-"Configure which personal data fields are collected during registration, "
-"setting each field as mandatory, optional, or absent"
-msgstr ""
-"Ange vilka fält för personuppgifter som ska samlas in vid registreringen och"
-" ställ in varje fält som obligatoriskt, valfritt eller utelämnat"
-
-msgid ""
 "Manage association memberships: review applicants, approve or reject "
 "requests, and track renewal status for the current year"
 msgstr ""
@@ -17924,6 +17930,17 @@ msgstr ""
 "med de viktigaste stegen för att skapa ditt första evenemang och öppna "
 "anmälningarna. När du följer den slutför du \"Lite Mode\"-vägen och låser "
 "upp alla funktioner."
+
+msgid ""
+"Configure which personal data fields are collected during registration, "
+"setting each field as mandatory, optional, or absent. The data of a field "
+"added later is visible only after each participant confirms their profile "
+"again"
+msgstr ""
+"Ställ in vilka personuppgiftsfält som samlas in vid anmälan och ange om "
+"varje fält ska vara obligatoriskt, valfritt eller inte finnas med. "
+"Uppgifterna i ett fält som läggs till senare syns först när varje deltagare "
+"har bekräftat sin profil igen"
 
 msgid ""
 "The text of the element on the left does NOT refer to the character whose "

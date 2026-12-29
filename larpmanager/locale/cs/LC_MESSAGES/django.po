@@ -3278,6 +3278,9 @@ msgstr "Hledat návody"
 msgid "Self-catering"
 msgstr "Vlastní stravování"
 
+msgid "Shared fields"
+msgstr "Sdílená pole"
+
 msgid "Shared secret"
 msgstr "Sdílené tajemství"
 
@@ -9788,6 +9791,10 @@ msgstr "Obsah žádosti o členství vyplněný údaji uživatele"
 msgid "Create at least one ticket type for event registrations"
 msgstr "Vytvoř alespoň jeden typ vstupenky pro registrace na událost"
 
+#, python-format
+msgid "Data requested since your last confirmation: %(fields)s"
+msgstr "Údaje požadované od tvého posledního potvrzení: %(fields)s"
+
 msgid "Deletion started, it may take a few minutes to complete"
 msgstr "Mazání bylo zahájeno, dokončení může trvat několik minut"
 
@@ -11886,6 +11893,10 @@ msgid ""
 "Optional - Indicates whether the ticket can be gifted to other participants"
 msgstr ""
 "Nepovinný údaj - označuje, zda lze vstupenku darovat dalším účastníkům"
+
+msgid ""
+"Profile fields the member shared with the organization, separated by commas"
+msgstr "Pole profilu, která člen sdílí s organizací, oddělená čárkami"
 
 msgid ""
 "Select a participant and a target event to initiate a registration transfer"
@@ -16334,13 +16345,6 @@ msgstr ""
 "možností maximální počet možností (0 = bez omezení)"
 
 msgid ""
-"Configure which personal data fields are collected during registration, "
-"setting each field as mandatory, optional, or absent"
-msgstr ""
-"Nastav, která pole s osobními údaji se při registraci shromažďují, a urči, "
-"zda je každé pole povinné, volitelné nebo chybí."
-
-msgid ""
 "Manage association memberships: review applicants, approve or reject "
 "requests, and track renewal status for the current year"
 msgstr ""
@@ -17688,6 +17692,17 @@ msgstr ""
 "se základními kroky, jak vytvořit svou první akci a otevřít registrace. Když"
 " ho budeš následovat, dokončíš cestu \"Lite Mode\" a odemkneš všechny "
 "funkce."
+
+msgid ""
+"Configure which personal data fields are collected during registration, "
+"setting each field as mandatory, optional, or absent. The data of a field "
+"added later is visible only after each participant confirms their profile "
+"again"
+msgstr ""
+"Nastav, které osobní údaje se shromažďují při registraci, a u každého pole "
+"urči, zda je povinné, volitelné, nebo se nezobrazuje. Údaje z později "
+"přidaného pole se zobrazí až poté, co každý účastník znovu potvrdí svůj "
+"profil"
 
 msgid ""
 "The text of the element on the left does NOT refer to the character whose "

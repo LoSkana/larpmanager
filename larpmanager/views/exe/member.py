@@ -71,6 +71,7 @@ from larpmanager.models.member import (
     MemberFlagDef,
     Membership,
     MembershipStatus,
+    NewsletterChoices,
     VolunteerRegistry,
     Vote,
     get_user_membership,
@@ -109,6 +110,7 @@ from larpmanager.utils.users.member_flags import (
     member_flags_active,
     set_member_flags,
 )
+from larpmanager.utils.users.shared_fields import get_shared_fields, hide_unshared_fields
 from larpmanager.views.orga.member import member_field_correct, send_mail_batch
 
 logger = logging.getLogger(__name__)
@@ -292,7 +294,7 @@ def exe_membership_evaluation(request: HttpRequest, member_uuid: str) -> HttpRes
     context = _check_membership_context(request)
 
     # Get member and their membership status
-    member = get_assoc_member(member_uuid, context["association_id"])
+    member = _get_association_user(member_uuid, context["association_id"])
     get_user_membership(member, context["association_id"])
 
     if request.method == "POST":
@@ -324,6 +326,7 @@ def exe_membership_evaluation(request: HttpRequest, member_uuid: str) -> HttpRes
         form = MembershipResponseForm()
 
     # Add member and form to context
+    hide_unshared_fields([member], context["association_id"])
     context["member"] = member
     context["form"] = form
 
@@ -360,7 +363,7 @@ def exe_membership_evaluation(request: HttpRequest, member_uuid: str) -> HttpRes
 def exe_membership_request(request: HttpRequest, member_uuid: str) -> HttpResponse:
     """Handle membership request display for organization executives."""
     context = _check_membership_context(request)
-    member_request = get_assoc_member(member_uuid, context["association_id"])
+    member_request = _get_association_user(member_uuid, context["association_id"])
     return get_membership_request(context, member_request)
 
 
@@ -408,7 +411,12 @@ def exe_membership_check(request: HttpRequest) -> HttpResponse:
                 member.membership = memberships_dict[member.id]
 
         # Check each member's fiscal code for correctness
+        shared_fields = get_shared_fields(member_ids, context["association_id"])
+        hide_unshared_fields(members, context["association_id"])
         for member in members:
+            if "fiscal_code" not in shared_fields.get(member.id, ()):
+                continue
+
             # Skip members whose fiscal code was manually marked valid
             if get_member_config(member.id, "fiscal_code_valid"):
                 continue
@@ -499,6 +507,7 @@ def exe_member(request: HttpRequest, member_uuid: str) -> HttpResponse:
     """
     context = _check_users_context(request)
     context["member_edit"] = _get_association_user(member_uuid, context["association_id"])
+    hide_unshared_fields([context["member_edit"]], context["association_id"])
     context["frame"] = request.GET.get("frame") == "1"
     context["page_info"] = _("View the personal data the user shared with the organization.")
     context["profile_rows"] = _member_profile_rows(context, context["member_edit"])
@@ -649,7 +658,7 @@ def exe_membership_status(request: HttpRequest, member_uuid: str) -> HttpRespons
 
     """
     context = _check_membership_context(request)
-    context["member_edit"] = get_assoc_member(member_uuid, context["association_id"])
+    context["member_edit"] = _get_association_user(member_uuid, context["association_id"])
     context["membership_edit"] = get_object_or_404(
         Membership,
         member_id=context["member_edit"].id,
@@ -706,6 +715,7 @@ def exe_membership_registry(request: HttpRequest) -> HttpResponse:
 
         # Add processed member to context list
         context["list"].append(member)
+    hide_unshared_fields(context["list"], context["association_id"])
 
     # Render template with processed member data
     return render(request, "larpmanager/exe/users/registry.html", context)
@@ -867,6 +877,7 @@ def exe_enrolment(request: HttpRequest) -> HttpResponse:
         member.order = (ensure_timezone_aware(member.last_enrolment) - start).days
 
         context["list"].append(member)
+    hide_unshared_fields(context["list"], context["association_id"])
 
     return render(request, "larpmanager/exe/users/enrolment.html", context)
 
@@ -891,6 +902,7 @@ def exe_volunteer_registry(request: HttpRequest) -> HttpResponse:
         .select_related("member")
         .order_by("start", "member__surname")
     )
+    hide_unshared_fields([el.member for el in context["list"]], context["association_id"])
 
     return render(request, "larpmanager/exe/users/volunteer_registry.html", context)
 
@@ -940,6 +952,7 @@ def exe_volunteer_registry_print(request: HttpRequest) -> HttpResponse:
         .select_related("member")
         .order_by("start", "member__surname")
     )
+    hide_unshared_fields([el.member for el in context["list"]], context["association_id"])
 
     # Generate current date string for filename
     context["date"] = timezone.localdate().strftime("%Y-%m-%d")
@@ -1440,6 +1453,7 @@ def exe_newsletter(request: HttpRequest) -> Any:
     context["lst"] = {}
     for el in (
         Membership.objects.filter(association_id=context["association_id"])
+        .exclude(status=MembershipStatus.EMPTY)
         .select_related("member")
         .values_list("member__email", "member__language", "newsletter")
     ):
@@ -1480,8 +1494,10 @@ def exe_newsletter_csv(request: HttpRequest, lang: str) -> HttpResponse:
     response = csv_response(f"Newsletter-{lang}.csv")
     writer = SanitizingCsvWriter(csv.writer(response))
 
-    # Iterate through all memberships for the current association
-    for el in Membership.objects.filter(association_id=context["association_id"]).select_related("member"):
+    # Iterate through the members sharing their data, except those who refused the newsletter
+    memberships = Membership.objects.filter(association_id=context["association_id"])
+    memberships = memberships.exclude(status=MembershipStatus.EMPTY).exclude(newsletter=NewsletterChoices.NO)
+    for el in memberships.select_related("member"):
         m = el.member
 
         # Skip members who don't match the requested language
@@ -1492,8 +1508,8 @@ def exe_newsletter_csv(request: HttpRequest, lang: str) -> HttpResponse:
         lis = [m.email]
 
         # Add membership number or empty string if not available
-        if el.number:
-            lis.append(el.number)
+        if el.card_number:
+            lis.append(el.card_number)
         else:
             lis.append("")
 

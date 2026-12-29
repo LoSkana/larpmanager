@@ -3278,6 +3278,9 @@ msgstr "Buscar guías"
 msgid "Self-catering"
 msgstr "Comidas autogestionadas"
 
+msgid "Shared fields"
+msgstr "Campos compartidos"
+
 msgid "Shared secret"
 msgstr "Secreto compartido"
 
@@ -9817,6 +9820,10 @@ msgstr ""
 msgid "Create at least one ticket type for event registrations"
 msgstr "Crea al menos un tipo de entrada para las inscripciones a eventos"
 
+#, python-format
+msgid "Data requested since your last confirmation: %(fields)s"
+msgstr "Datos solicitados desde tu última confirmación: %(fields)s"
+
 msgid "Deletion started, it may take a few minutes to complete"
 msgstr "Eliminación iniciada, puede tardar unos minutos en completarse"
 
@@ -12228,6 +12235,12 @@ msgid ""
 "Optional - Indicates whether the ticket can be gifted to other participants"
 msgstr ""
 "Opcional - Indica si la entrada se puede regalar a otros participantes"
+
+msgid ""
+"Profile fields the member shared with the organization, separated by commas"
+msgstr ""
+"Campos del perfil que el miembro ha compartido con la organización, "
+"separados por comas"
 
 msgid ""
 "Select a participant and a target event to initiate a registration transfer"
@@ -16824,13 +16837,6 @@ msgstr ""
 "opciones múltiples, número máximo de opciones (0 = sin límite)"
 
 msgid ""
-"Configure which personal data fields are collected during registration, "
-"setting each field as mandatory, optional, or absent"
-msgstr ""
-"Configura qué campos de datos personales se recogen durante el registro, "
-"indicando si cada campo es obligatorio, opcional o no existe"
-
-msgid ""
 "Manage association memberships: review applicants, approve or reject "
 "requests, and track renewal status for the current year"
 msgstr ""
@@ -18227,6 +18233,17 @@ msgstr ""
 "pasos esenciales para crear tu primer evento y abrir las inscripciones. "
 "Siguiéndolo, completarás el recorrido \"Lite Mode\" y desbloquearás todas "
 "las funcionalidades."
+
+msgid ""
+"Configure which personal data fields are collected during registration, "
+"setting each field as mandatory, optional, or absent. The data of a field "
+"added later is visible only after each participant confirms their profile "
+"again"
+msgstr ""
+"Configura qué datos personales se recopilan durante la inscripción, "
+"estableciendo cada campo como obligatorio, opcional o ausente. Los datos de "
+"un campo añadido más adelante solo serán visibles después de que cada "
+"participante vuelva a confirmar su perfil"
 
 msgid ""
 "The text of the element on the left does NOT refer to the character whose "

@@ -3278,6 +3278,9 @@ msgstr "Szukaj poradników"
 msgid "Self-catering"
 msgstr "Samodzielne wyżywienie"
 
+msgid "Shared fields"
+msgstr "Udostępnione pola"
+
 msgid "Shared secret"
 msgstr "Wspólny sekret"
 
@@ -9799,6 +9802,10 @@ msgstr "Treść wniosku o członkostwo wypełniona danymi użytkownika"
 msgid "Create at least one ticket type for event registrations"
 msgstr "Utwórz co najmniej jeden typ biletu dla rejestracji na wydarzenia"
 
+#, python-format
+msgid "Data requested since your last confirmation: %(fields)s"
+msgstr "Dane wymagane od czasu Twojego ostatniego potwierdzenia: %(fields)s"
+
 msgid "Deletion started, it may take a few minutes to complete"
 msgstr "Usuwanie rozpoczęte, zakończenie może potrwać kilka minut"
 
@@ -12088,6 +12095,11 @@ msgid ""
 "Optional - Indicates whether the ticket can be gifted to other participants"
 msgstr ""
 "Opcjonalnie - wskazuje, czy bilet może zostać podarowany innym uczestnikom"
+
+msgid ""
+"Profile fields the member shared with the organization, separated by commas"
+msgstr ""
+"Pola profilu udostępnione organizacji przez członka, oddzielone przecinkami"
 
 msgid ""
 "Select a participant and a target event to initiate a registration transfer"
@@ -16645,14 +16657,6 @@ msgstr ""
 "przypadku opcji wielokrotnych, maksymalna liczba opcji (0 = brak limitu)"
 
 msgid ""
-"Configure which personal data fields are collected during registration, "
-"setting each field as mandatory, optional, or absent"
-msgstr ""
-"Ustal, które pola danych osobowych mają być gromadzone podczas rejestracji, "
-"określając dla każdego pola, czy jest ono obowiązkowe, opcjonalne czy nie ma"
-" go w ogóle"
-
-msgid ""
 "Manage association memberships: review applicants, approve or reject "
 "requests, and track renewal status for the current year"
 msgstr ""
@@ -18042,6 +18046,17 @@ msgstr ""
 "film z najważniejszymi krokami, by utworzyć swoje pierwsze wydarzenie i "
 "otworzyć zapisy. Dzięki niemu ukończysz ścieżkę \"Lite Mode\" i odblokujesz "
 "wszystkie funkcje."
+
+msgid ""
+"Configure which personal data fields are collected during registration, "
+"setting each field as mandatory, optional, or absent. The data of a field "
+"added later is visible only after each participant confirms their profile "
+"again"
+msgstr ""
+"Skonfiguruj, które dane osobowe są zbierane podczas rejestracji, ustawiając "
+"każde pole jako obowiązkowe, opcjonalne lub nieobecne. Dane z pola dodanego "
+"później są widoczne dopiero wtedy, gdy dany uczestnik ponownie potwierdzi "
+"swój profil"
 
 msgid ""
 "The text of the element on the left does NOT refer to the character whose "

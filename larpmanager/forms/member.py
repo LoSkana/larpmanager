@@ -69,6 +69,7 @@ from larpmanager.utils.core.validators import FileTypeValidator
 from larpmanager.utils.larpmanager.tasks import my_send_mail
 from larpmanager.utils.services.easyverein.member import get_easyverein_managed_fields, is_easyverein_linked
 from larpmanager.utils.users.member import NOTHING_TO_REPORT_FIELDS, is_uninformative_answer
+from larpmanager.utils.users.shared_fields import SHARED_PROFILE_FIELDS
 
 if TYPE_CHECKING:
     from collections.abc import Generator
@@ -615,9 +616,11 @@ class ProfileForm(BaseProfileForm):
         self.initial.setdefault("phone_contact", "+XX")
         self.initial.setdefault("birth_date", "00/00/0000")
 
-        # Add consent field only if membership data not yet compiled
-        share = self.instance.pk and self.params.get("membership").compiled
-        if not share:
+        # Ask consent until the profile is compiled, and again when the organization collects other fields
+        membership = self.params.get("membership") if self.instance.pk else None
+        compiled = bool(membership and membership.compiled)
+        added = set(self.get_shared_fields()) - set(membership.shared_fields.split(",")) if compiled else set()
+        if not compiled or added:
             self.fields["share"] = forms.BooleanField(
                 required=True,
                 label=_("Authorisation"),
@@ -626,6 +629,15 @@ class ProfileForm(BaseProfileForm):
                 )
                 + "?",
             )
+            if added:
+                labels = ", ".join(str(self.fields[name].label) for name in self.fields if name in added)
+                self.fields["share"].help_text += " " + _("Data requested since your last confirmation: %(fields)s") % {
+                    "fields": labels
+                }
+
+    def get_shared_fields(self) -> list[str]:
+        """Return the names of the fields shared with the organization by confirming this form."""
+        return [field_name for field_name in SHARED_PROFILE_FIELDS if field_name in self.fields]
 
     def _mark_mandatory_fields(self) -> None:
         """Set mandatory fields as required, and add the mandatory marker to their labels (name and surname always)."""
@@ -1001,7 +1013,7 @@ class ExeProfileForm(BaseModelForm):
     page_title = _("Profile")
 
     page_info = _(
-        "Configure which personal data fields are collected during registration, setting each field as mandatory, optional, or absent"
+        "Configure which personal data fields are collected during registration, setting each field as mandatory, optional, or absent. The data of a field added later is visible only after each participant confirms their profile again"
     )
 
     class Meta:
