@@ -20,7 +20,7 @@
 from __future__ import annotations
 
 from django.db import transaction
-from django.utils.html import escape
+from django.utils.html import format_html, format_html_join
 from django.utils.translation import gettext_lazy as _
 
 from larpmanager.cache.config import get_association_config, reset_member_configs, save_single_config
@@ -47,12 +47,13 @@ def get_member_flags_html(member: Member, association_id: int) -> str:
         return ""
 
     values = get_member_flag_values(member, flag_defs)
-    rows = []
-    for flag_def in flag_defs:
-        icon = '<i class="fa-solid fa-check"></i>' if values[flag_def.id] else ""
-        rows.append(f"<tr><td>{escape(flag_def.name)}</td><td>{icon}</td></tr>")
-
-    return f"<p><b>{_('Flags')}</b></p><table>{''.join(rows)}</table>"
+    icon = format_html('<i class="{}"></i>', "fa-solid fa-check")
+    rows = format_html_join(
+        "",
+        "<tr><td>{}</td><td>{}</td></tr>",
+        ((flag_def.name, icon if values[flag_def.id] else "") for flag_def in flag_defs),
+    )
+    return format_html("<p><b>{}</b></p><table>{}</table>", _("Flags"), rows)
 
 
 def get_member_flag_values(member: Member, flag_defs: list[MemberFlagDef]) -> dict[int, bool]:
@@ -113,7 +114,6 @@ def get_member_in_association(association_id: int, member_uuid: str) -> Member:
 
 def get_member_flags_eye_html(member_uuid: str, turl: str) -> str:
     """Build the read-only eye-icon link markup that opens the member status flags popup."""
-    return (
-        f" <a href='#' class='member_flags_eye' mid='{escape(member_uuid)}' turl='{escape(turl)}'>"
-        "<i class='fas fa-eye'></i></a>"
+    return format_html(
+        " <a href='#' class='member_flags_eye' mid='{}' turl='{}'><i class='fas fa-eye'></i></a>", member_uuid, turl
     )

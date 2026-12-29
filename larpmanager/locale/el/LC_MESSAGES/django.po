@@ -369,6 +369,9 @@ msgstr "Εκδήλωση"
 msgid "Field"
 msgstr "Πεδίο"
 
+msgid "Flags"
+msgstr "Επισημάνσεις"
+
 msgctxt "event"
 msgid "Genre"
 msgstr "Είδος"

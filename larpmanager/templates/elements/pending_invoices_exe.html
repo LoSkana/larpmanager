@@ -39,7 +39,7 @@
                         <td>{{ inv.method }}</td>
                         <td>{{ inv.mc_gross | format_decimal }}</td>
                         <td>{{ inv.causal }}</td>
-                        <td>{{ inv.get_details | safe }}</td>
+                        <td>{{ inv.get_details }}</td>
                         <td>{{ inv.created | date:"d/m/Y" }}</td>
                         <td>
                             <a href="{% url 'exe_invoices_delete' inv.uuid %}"

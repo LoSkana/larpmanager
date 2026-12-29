@@ -15010,6 +15010,9 @@ msgstr ""
 msgid "Place of birth not included in the ISTAT list"
 msgstr ""
 
+msgid "Flags"
+msgstr ""
+
 msgid "Registration completed successfully!"
 msgstr ""
 

@@ -26,6 +26,8 @@ from django.core.validators import MinValueValidator
 from django.db import models, transaction
 from django.db.models import Q
 from django.db.models.constraints import UniqueConstraint
+from django.utils.html import format_html
+from django.utils.safestring import SafeString
 from django.utils.translation import gettext_lazy as _, pgettext_lazy
 
 from larpmanager.models.association import Association
@@ -163,7 +165,7 @@ class PaymentInvoice(UuidMixin, BaseModel):
                  and payment code if available. Returns empty string if no method.
 
         """
-        details_html = ""
+        details_html = SafeString("")
 
         # Return empty string if no payment method is set
         if not self.method:
@@ -171,15 +173,15 @@ class PaymentInvoice(UuidMixin, BaseModel):
 
         # Add download link if invoice is available
         if self.invoice:
-            details_html += f" <a href='{self.download()}' target='_blank' download>Download</a>"
+            details_html += format_html(" <a href='{}' target='_blank' download>Download</a>", self.download())
 
         # Append payment method text description
         if self.text:
-            details_html += f" {self.text}"
+            details_html += format_html(" {}", self.text)
 
         # Append payment code if available
         if self.cod:
-            details_html += f" {self.cod}"
+            details_html += format_html(" {}", self.cod)
 
         return details_html
 
