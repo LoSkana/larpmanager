@@ -34,7 +34,7 @@ from django.db import transaction
 from django.http import Http404, HttpRequest, HttpResponse, HttpResponseRedirect, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
-from django.utils.html import escape
+from django.utils.html import escape, format_html
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
 from slugify import slugify
@@ -1562,14 +1562,14 @@ def orga_registration_member(request: HttpRequest, event_slug: str) -> JsonRespo
         return JsonResponse({"k": 0})
 
     # Build member information HTML starting with name and profile
-    text = f"<h2>{member.display_real()}</h2>"
+    text = format_html("<h2>{}</h2>", member.display_real())
 
     # Add profile image if available
     if member.profile:
-        text += f"<img src='{member.profile_thumb.url}' class='member-popup-thumb' />"
+        text += format_html("<img src='{}' class='member-popup-thumb' />", member.profile_thumb.url)
 
     # Always include email address
-    text += f"<p><b>Email</b>: {member.email}</p>"
+    text += format_html("<p><b>Email</b>: {}</p>", member.email)
 
     # Define fields to exclude from display based on permissions
     exclude = ["profile", "newsletter", "language", "presentation"]
@@ -1612,7 +1612,7 @@ def orga_registration_member(request: HttpRequest, event_slug: str) -> JsonRespo
 
         # Only display fields with actual values
         if value:
-            text += f"<p><b>{field_label}</b>: {value}</p>"
+            text += format_html("<p><b>{}</b>: {}</p>", field_label, value)
 
     # Append member status flags, if the pseudo-feature is active for the association
     if member_flags_active(context["association_id"], context):

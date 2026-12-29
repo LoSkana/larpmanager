@@ -369,6 +369,9 @@ msgstr "Evenement"
 msgid "Field"
 msgstr "Veld"
 
+msgid "Flags"
+msgstr "Markeringen"
+
 msgctxt "event"
 msgid "Genre"
 msgstr "Genre"

@@ -29,6 +29,7 @@ from django.http import Http404, HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
 from larpmanager.accounting.balance import (
@@ -133,7 +134,7 @@ def exe_outflows(request: HttpRequest) -> HttpResponse:
             ],
             # Define custom display callbacks for specific fields
             "callbacks": {
-                "statement": lambda el: f"<a href='{el.download()}'>Download</a>",
+                "statement": lambda el: format_html("<a href='{}'>Download</a>", el.download()),
                 "type": lambda el: el.get_exp_display(),
             },
             # DB paths for callback fields, enabling sort and search on these columns
@@ -207,7 +208,7 @@ def exe_inflows(request: HttpRequest) -> HttpResponse:
             ],
             # Configure custom rendering callbacks for special fields
             "callbacks": {
-                "statement": lambda el: f"<a href='{el.download()}'>Download</a>",
+                "statement": lambda el: format_html("<a href='{}'>Download</a>", el.download()),
             },
             "delete_view": "exe_inflows_delete",
         },
@@ -483,10 +484,14 @@ def exe_expenses(request: HttpRequest) -> HttpResponse:
             # Define custom rendering callbacks for specific fields
             "callbacks": {
                 # Render statement as downloadable link
-                "statement": lambda el: f"<a href='{el.download()}'>Download</a>",
+                "statement": lambda el: format_html("<a href='{}'>Download</a>", el.download()),
                 # Show approve button only for non-approved expenses
                 "action": lambda el: (
-                    f"<a href='{reverse('exe_expenses_approve', args=[el.uuid])}' class='frame-confirm'>{approve}</a>"
+                    format_html(
+                        "<a href='{}' class='frame-confirm'>{}</a>",
+                        reverse("exe_expenses_approve", args=[el.uuid]),
+                        approve,
+                    )
                     if not el.is_approved
                     else ""
                 ),
@@ -622,10 +627,8 @@ def exe_payments(request: HttpRequest) -> HttpResponse:
     def _member_cell(row: AccountingItemPayment) -> str:
         if not row.member:
             return ""
-        cell = str(row.member)
-        if show_flags_eye:
-            cell += get_member_flags_eye_html(row.member.uuid, flags_url)
-        return cell
+        eye = get_member_flags_eye_html(row.member.uuid, flags_url) if show_flags_eye else ""
+        return format_html("{}{}", row.member, eye)
 
     # Configure pagination context with field definitions and data callbacks
     context.update(
@@ -643,7 +646,7 @@ def exe_payments(request: HttpRequest) -> HttpResponse:
                 "net": lambda el: format_decimal(el.net),
                 "trans": lambda el: format_decimal(el.trans) if el.trans else "",
                 "receipt": lambda el: (
-                    f"<a href='{el.inv.download()}' target='_blank' download>{_('Download')}</a>"
+                    format_html("<a href='{}' target='_blank' download>{}</a>", el.inv.download(), _("Download"))
                     if el.inv and el.inv.invoice and el.pay == PaymentChoices.MONEY
                     else ""
                 ),
@@ -685,7 +688,7 @@ def exe_payment_member_flags(request: HttpRequest) -> JsonResponse:
     except (ObjectDoesNotExist, KeyError):
         return JsonResponse({"k": 0})
 
-    message = f"<h2>{member}</h2>" + get_member_flags_html(member, context["association_id"])
+    message = format_html("<h2>{}</h2>{}", member, get_member_flags_html(member, context["association_id"]))
     return JsonResponse({"k": 1, "v": message})
 
 
@@ -868,7 +871,7 @@ def exe_refunds(request: HttpRequest) -> HttpResponse:
                 "status": lambda el: el.get_status_display(),
                 # Show action button only for unpaid refunds
                 "action": lambda el: (
-                    f"<a href='{reverse('exe_refunds_confirm', args=[el.uuid])}'>{done}</a>"
+                    format_html("<a href='{}'>{}</a>", reverse("exe_refunds_confirm", args=[el.uuid]), done)
                     if el.status != RefundStatus.PAYED
                     else ""
                 ),

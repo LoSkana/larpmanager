@@ -369,6 +369,9 @@ msgstr "Událost"
 msgid "Field"
 msgstr "Pole"
 
+msgid "Flags"
+msgstr "Příznaky"
+
 msgctxt "event"
 msgid "Genre"
 msgstr "Žánr"

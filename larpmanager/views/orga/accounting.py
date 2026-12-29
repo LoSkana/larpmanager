@@ -24,6 +24,7 @@ from django.core.exceptions import ObjectDoesNotExist
 from django.http import Http404, HttpRequest, HttpResponse, HttpResponseRedirect, JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
+from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
 from larpmanager.accounting.balance import get_run_accounting
@@ -469,10 +470,8 @@ def orga_payments(request: HttpRequest, event_slug: str) -> HttpResponse:
         member = row.registration.member if row.registration else None
         if not member:
             return ""
-        cell = str(member)
-        if show_flags_eye:
-            cell += get_member_flags_eye_html(member.uuid, flags_url)
-        return cell
+        eye = get_member_flags_eye_html(member.uuid, flags_url) if show_flags_eye else ""
+        return format_html("{}{}", member, eye)
 
     # Configure context with database relations and field callbacks
     context.update(
@@ -490,7 +489,7 @@ def orga_payments(request: HttpRequest, event_slug: str) -> HttpResponse:
                 "net": lambda el: format_decimal(el.net),
                 "trans": lambda el: format_decimal(el.trans) if el.trans else "",
                 "receipt": lambda el: (
-                    f"<a href='{el.inv.download()}' target='_blank' download>{_('Download')}</a>"
+                    format_html("<a href='{}' target='_blank' download>{}</a>", el.inv.download(), _("Download"))
                     if el.inv and el.inv.invoice and el.pay == PaymentChoices.MONEY
                     else ""
                 ),
@@ -531,7 +530,7 @@ def orga_payment_member_flags(request: HttpRequest, event_slug: str) -> JsonResp
     except (ObjectDoesNotExist, KeyError):
         return JsonResponse({"k": 0})
 
-    message = f"<h2>{member}</h2>" + get_member_flags_html(member, context["association_id"])
+    message = format_html("<h2>{}</h2>{}", member, get_member_flags_html(member, context["association_id"]))
     return JsonResponse({"k": 1, "v": message})
 
 
@@ -646,7 +645,9 @@ def orga_outflows(request: HttpRequest, event_slug: str) -> HttpResponse:
             # Define custom display callbacks for specific fields
             "callbacks": {
                 # Create download link for statement documents
-                "statement": lambda el: f"<a href='{el.download()}' target='_blank' download>Download</a>",
+                "statement": lambda el: format_html(
+                    "<a href='{}' target='_blank' download>Download</a>", el.download()
+                ),
                 # Display human-readable type labels
                 "type": lambda el: el.get_exp_display(),
             },
@@ -717,7 +718,9 @@ def orga_inflows(request: HttpRequest, event_slug: str) -> HttpResponse:
             ],
             # Define custom callback functions for rendering specific table cells
             "callbacks": {
-                "statement": lambda el: f"<a href='{el.download()}' target='_blank' download>Download</a>",
+                "statement": lambda el: format_html(
+                    "<a href='{}' target='_blank' download>Download</a>", el.download()
+                ),
             },
             "delete_view": "orga_inflows_delete",
         },
@@ -797,10 +800,16 @@ def orga_expenses(request: HttpRequest, event_slug: str) -> HttpResponse:
             # Define callback functions for custom column rendering
             "callbacks": {
                 # Generate download link for expense statement documents
-                "statement": lambda el: f"<a href='{el.download()}' target='_blank' download>Download</a>",
+                "statement": lambda el: format_html(
+                    "<a href='{}' target='_blank' download>Download</a>", el.download()
+                ),
                 # Show approval link only for unapproved items when approval is enabled
                 "action": lambda el: (
-                    f"<a href='{reverse('orga_expenses_approve', args=[context['run'].get_slug(), el.uuid])}' class='frame-confirm'>{approve}</a>"
+                    format_html(
+                        "<a href='{}' class='frame-confirm'>{}</a>",
+                        reverse("orga_expenses_approve", args=[context["run"].get_slug(), el.uuid]),
+                        approve,
+                    )
                     if not el.is_approved and not context["disable_approval"]
                     else ""
                 ),

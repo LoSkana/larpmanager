@@ -369,6 +369,9 @@ msgstr "Tapahtuma"
 msgid "Field"
 msgstr "Kenttä"
 
+msgid "Flags"
+msgstr "Merkinnät"
+
 msgctxt "event"
 msgid "Genre"
 msgstr "Genre"

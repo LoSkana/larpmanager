@@ -44,6 +44,7 @@ from django.http import HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import render
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.html import conditional_escape
 from django.utils.translation import gettext_lazy as _
 
 from larpmanager.models.accounting import (
@@ -487,6 +488,11 @@ def _get_query_params(request: HttpRequest) -> tuple[int, int, list[str], dict[s
     return start, length, order, filters
 
 
+def _escape_cell(value: Any) -> Any:
+    """Return a table cell value safe to be shown as HTML: numbers and markup built with format_html are kept."""
+    return value if isinstance(value, int | float) else conditional_escape(value)
+
+
 def _prepare_data_json(
     context: dict, elements: list, edit_view: str, *, is_executive: bool = True, delete_view: str | None = None
 ) -> list[dict[str, str]]:
@@ -562,11 +568,12 @@ def _prepare_data_json(
         # Add data for each configured field, starting from column 2
         for column_index, (field_name, _field_label) in enumerate(context["fields"], start=2):
             if field_name in field_to_formatter:
-                row_data[str(column_index)] = field_to_formatter[field_name](model_object)
+                value = field_to_formatter[field_name](model_object)
             else:
                 # Default: try to get attribute from model, convert to string
                 value = getattr(model_object, field_name, "")
-                row_data[str(column_index)] = str(value) if value is not None else ""
+                value = str(value) if value is not None else ""
+            row_data[str(column_index)] = _escape_cell(value)
 
         # Add delete button if delete_view is provided
         if delete_view:
