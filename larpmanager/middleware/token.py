@@ -21,13 +21,14 @@ import logging
 from collections.abc import Callable
 
 from django.contrib.auth import get_user, get_user_model, login
+from django.contrib.auth.views import redirect_to_login
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect
+from django.urls import reverse
 
 from larpmanager.utils.auth.second_factor import restore_login_state
 from larpmanager.utils.auth.sso import (
     LOGIN_BINDING_COOKIE,
-    PENDING_LOGIN_TOKEN_SESSION_KEY,
     consume_session_token,
     is_bound_session_token,
     login_binding_cookie_domain,
@@ -44,10 +45,10 @@ logger = logging.getLogger(__name__)
 class TokenAuthMiddleware:
     """Middleware to handle the cross-subdomain login token.
 
-    Takes the 'token' query parameter off the URL. The token logs in directly
-    only the browser that requested it (holding its binding cookie); any other
-    anonymous visitor is asked to confirm the account first, and a visitor
-    already logged in keeps their own session.
+    Takes the 'token' query parameter off the URL. The token logs in only the
+    browser that requested it (holding its binding cookie); any other anonymous
+    visitor is sent to the login page, and a visitor already logged in keeps
+    their own session.
     """
 
     def __init__(self, get_response: Callable) -> None:
@@ -62,13 +63,13 @@ class TokenAuthMiddleware:
 
         Returns:
             HttpResponse: Redirect to the clean URL without the token (logged in when
-                         the token is bound to this browser), to the login confirmation
-                         page for an unbound token on an anonymous visitor, or the
-                         normal response if there is no token
+                         the token is bound to this browser), to the login page
+                         for a token of another browser on an anonymous visitor,
+                         or the normal response if there is no token
 
         Note:
             A link carrying someone else's token must never switch the visitor's
-            account unnoticed. Invalid, expired or already used tokens are only
+            account. Invalid, expired or already used tokens are only
             logged, as the token value itself must never reach the response.
 
         """
@@ -101,9 +102,9 @@ class TokenAuthMiddleware:
         if get_user(request).is_authenticated:
             return protect_token_response(redirect(clean_url))
 
-        # Ask the anonymous visitor to confirm the account before logging in
-        request.session[PENDING_LOGIN_TOKEN_SESSION_KEY] = [token, clean_url]
-        return protect_token_response(redirect("login_token_confirm"))
+        # The token was requested by another browser: the visitor logs in with their own credentials
+        logger.info("Cross-subdomain login token refused, not bound to this browser, for host %s", request.get_host())
+        return protect_token_response(redirect_to_login(clean_url, reverse("login")))
 
     @staticmethod
     def _login_bound(request: HttpRequest, token: str, stored: tuple, clean_url: str) -> HttpResponse:
