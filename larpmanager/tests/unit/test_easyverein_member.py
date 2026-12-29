@@ -30,28 +30,40 @@ import urllib3
 from allauth.account.models import EmailAddress
 from allauth.core.exceptions import ImmediateHttpResponse
 from allauth.socialaccount.models import SocialAccount, SocialApp, SocialLogin
+from allauth.socialaccount.providers.base import AuthProcess
 from allauth.socialaccount.providers.openid_connect.provider import OpenIDConnectProvider
-from django.contrib.auth.models import User
+from django.contrib.auth.models import AnonymousUser, User
 from django.contrib.messages.storage.fallback import FallbackStorage
 from django.db import DatabaseError
 from django.test import RequestFactory, override_settings
+from django.urls import reverse
 from django.utils import timezone
 from PIL import Image
 
 from larpmanager.cache.config import get_member_config, save_single_config
 from larpmanager.cache.feature import reset_association_features
-from larpmanager.models.association import AssociationSkin
+from larpmanager.forms.social import SocialSignupForm
+from larpmanager.models.association import Association, AssociationSkin
 from larpmanager.models.base import Feature
 from larpmanager.models.member import Member
 from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.utils.auth.adapter import MySocialAccountAdapter
-from larpmanager.utils.services.easyverein.client import EasyvereinClient, EasyvereinError, save_easyverein_token
+from larpmanager.utils.services.easyverein.client import (
+    EasyvereinClient,
+    EasyvereinError,
+    encrypt_easyverein_token,
+    save_easyverein_token,
+)
+from larpmanager.utils.services.easyverein.login import EASYVEREIN_OIDC_SESSION_KEY, build_easyverein_app
 from larpmanager.utils.services.easyverein.member import (
+    _sync_org_members,
     apply_easyverein_profile,
     build_residence_address,
+    contact_config_name,
     get_easyverein_claims,
     get_easyverein_groups,
     get_easyverein_managed_fields,
+    is_easyverein_active_member,
     is_easyverein_association_member,
     is_easyverein_department_member,
     is_easyverein_linked,
@@ -608,8 +620,7 @@ class TestEasyvereinLoginLinking(BaseTestCase):
 
     def test_existing_account_linked_to_another_easyverein_org_is_refused(self) -> None:
         """A trusted login cannot replace an existing link to a different EasyVerein organization."""
-        save_single_config(self.existing.member, "easyverein_member_id", "77")
-        save_single_config(self.existing.member, "easyverein_org", "999")
+        self._link_existing(uid="78", org="999")
         sociallogin = self._sociallogin()
         with override_settings(EASYVEREIN_TRUSTED_ORGS=[ORG]), pytest.raises(ImmediateHttpResponse):
             MySocialAccountAdapter().pre_social_login(_request(self.association.id), sociallogin)
@@ -643,21 +654,304 @@ class TestEasyvereinLoginLinking(BaseTestCase):
         MySocialAccountAdapter().pre_social_login(_request(self.association.id), sociallogin)
         self.sync.assert_called_once()
 
-    def test_existing_social_account_without_confirmed_identity_is_refused(self) -> None:
-        """A stored social account without an independently recorded identity needs review."""
-        SocialAccount.objects.create(
-            user=self.existing, provider="easyverein", uid="77", extra_data={"userinfo": _claims()}
+    def _callback_login(self, email: str = "erika@example.com", org: str = ORG, **state: str) -> tuple:
+        """Run the steps of the login callback up to the adapter checks; return the request and the login."""
+        request = _request(self.association.id)
+        request.user = self.existing if state else AnonymousUser()
+        provider = OpenIDConnectProvider(
+            request, app=SocialApp(provider="openid_connect", provider_id="easyverein", name="EasyVerein")
         )
+        with override_settings(SOCIALACCOUNT_ADAPTER="larpmanager.utils.auth.adapter.MySocialAccountAdapter"):
+            claims = {**_claims(org=org), "email": email}
+            sociallogin = provider.sociallogin_from_response(request, {"userinfo": claims})
+            sociallogin.state.update(state)
+            sociallogin.lookup()
+            MySocialAccountAdapter().pre_social_login(request, sociallogin)
+        return request, sociallogin
+
+    def _link_existing(self, uid: str = "77", org: str = ORG) -> SocialAccount:
+        """Link the existing account to an EasyVerein member, without a saved identity."""
+        claims = {**_claims(org=org), "sub": uid}
+        return SocialAccount.objects.create(
+            user=self.existing, provider="easyverein", uid=uid, extra_data={"userinfo": claims}
+        )
+
+    def _save_identity(self, **configs: str) -> None:
+        """Save the configs of a synchronized member, linked to the member 77 unless told otherwise."""
+        values = {"member_id": "77", "org": ORG, "groups": '["Hauptverein"]', **configs}
+        for name, value in values.items():
+            save_single_config(self.existing.member, f"easyverein_{name}", value)
+
+    def _connect(self, email: str = "erika@example.com") -> None:
+        """Connect the EasyVerein account from the open session of the existing user."""
+        request, sociallogin = self._callback_login(email=email, process=AuthProcess.CONNECT)
+        with (
+            patch.object(SocialAccount, "get_provider", return_value=MagicMock()),
+            patch.object(MySocialAccountAdapter, "send_notification_mail"),
+        ):
+            sociallogin.connect(request, self.existing)
+
+    def test_connected_account_is_synchronized_and_can_log_in(self) -> None:
+        """An account connected from an open session is synchronized at once, also if that fails it can log in."""
+        self.sync.side_effect = RuntimeError("offline")
+        self._connect()
+        self.sync.assert_called_once()
+        _unused, sociallogin = self._callback_login()
+        assert sociallogin.user.pk == self.existing.pk
+        assert self.sync.call_count == 2
+
+    def test_connected_again_is_synchronized(self) -> None:
+        """Connecting again an account already connected synchronizes the member."""
+        self._link_existing()
+        self._callback_login(process=AuthProcess.CONNECT)
+        self.sync.assert_called_once()
+
+    def test_connect_with_email_of_another_account(self) -> None:
+        """The open session identifies the user: the EasyVerein email may belong to somebody else."""
+        self.create_user(username="shared@example.com", email="shared@example.com")
+        self._connect(email="shared@example.com")
+        assert SocialAccount.objects.get(uid="77").user_id == self.existing.pk
+
+    def test_removed_account_forgets_the_member(self) -> None:
+        """Removing the social account, also from the admin, clears the data of the EasyVerein member."""
+        contact = contact_config_name(ORG)
+        save_single_config(self.existing.member, contact, "1001")
+        self._save_identity()
+        member_id = self.existing.member.id
+        assert is_easyverein_active_member(member_id)
+        self._link_existing().delete()
+        for name in ("easyverein_member_id", "easyverein_org", "easyverein_groups", contact):
+            assert get_member_config(member_id, name) == ""
+        assert not is_easyverein_active_member(member_id)
+
+    def test_removed_account_keeps_the_picture_url(self) -> None:
+        """The portrait is still known to come from EasyVerein, so the next account can replace it."""
+        self._save_identity(picture="https://easyverein.com/app/image/1.png")
+        self._link_existing().delete()
+        assert (
+            get_member_config(self.existing.member.id, "easyverein_picture") == "https://easyverein.com/app/image/1.png"
+        )
+
+    def test_removed_account_links_the_remaining_one(self) -> None:
+        """Without the account synchronized last, the member is linked to the other one of the user."""
+        self._link_existing()
+        self._save_identity(member_id="78", org="999")
+        account = self._link_existing(uid="78", org="999")
+        member_id = self.existing.member.id
+        with (
+            patch("larpmanager.utils.services.easyverein.member.sync_easyverein_member") as sync,
+            self.captureOnCommitCallbacks(execute=True),
+        ):
+            account.delete()
+        assert get_member_config(member_id, "easyverein_member_id") == "77"
+        assert get_member_config(member_id, "easyverein_org") == ORG
+        assert get_member_config(member_id, "easyverein_groups") == ""
+        sync.assert_called_once_with(member_id)
+
+    def test_failed_profile_keeps_the_previous_link(self) -> None:
+        """If the profile of another member cannot be saved, the data of the previous one is kept."""
+        self._save_identity()
+        member = self.existing.member
+        profile = {"member_id": "78", "org": ORG, "name": "Other"}
+        with patch.object(Member, "save", side_effect=DatabaseError), pytest.raises(DatabaseError):
+            apply_easyverein_profile(member, profile)
+        assert get_member_config(member.id, "easyverein_member_id") == "77"
+        assert is_easyverein_active_member(member.id)
+
+    def test_link_by_email_does_not_overwrite_synchronized_data(self) -> None:
+        """The member is saved by the login before being synchronized, not after."""
+        calls = MagicMock()
         sociallogin = self._sociallogin()
-        sociallogin.user = self.existing
-        with pytest.raises(ImmediateHttpResponse):
+        sociallogin.connect = calls.connect
+        with (
+            override_settings(EASYVEREIN_TRUSTED_ORGS=[ORG]),
+            patch.object(MySocialAccountAdapter, "update_member", calls.update_member),
+        ):
             MySocialAccountAdapter().pre_social_login(_request(self.association.id), sociallogin)
+        assert [call[0] for call in calls.mock_calls] == ["update_member", "connect"]
+
+    def test_removed_account_keeps_the_data_of_another_one(self) -> None:
+        """Removing an account does not clear the data written by another one."""
+        self._save_identity(member_id="78")
+        self._link_existing().delete()
+        assert get_member_config(self.existing.member.id, "easyverein_member_id") == "78"
+
+    def test_user_with_linked_account_can_be_deleted(self) -> None:
+        """Deleting the user removes the social account without errors."""
+        self._save_identity()
+        self._link_existing()
+        user_id = self.existing.pk
+        self.existing.delete()
+        assert not SocialAccount.objects.filter(user_id=user_id).exists()
+
+    def test_saved_identity_without_account_is_ignored(self) -> None:
+        """A user who disconnected an account before its data was cleared can connect another one."""
+        self._save_identity(member_id="78", org="999")
+        self._connect()
+        assert SocialAccount.objects.filter(user=self.existing, uid="77").exists()
+
+    def test_user_with_two_accounts_can_use_both(self) -> None:
+        """A returning login is not compared with the other EasyVerein accounts of the user."""
+        self._link_existing()
+        self._link_existing(uid="78", org="999")
+        self._save_identity(member_id="78", org="999")
+        _unused, sociallogin = self._callback_login()
+        assert sociallogin.user.pk == self.existing.pk
+        self.sync.assert_called_once()
+
+    def test_profile_of_another_member_replaces_the_previous_data(self) -> None:
+        """Groups of the member linked before are not kept when the API gives none for the new one."""
+        self._save_identity()
+        apply_easyverein_profile(self.existing.member, {"member_id": "78", "org": ORG})
+        assert get_member_config(self.existing.member.id, "easyverein_member_id") == "78"
+        assert get_member_config(self.existing.member.id, "easyverein_groups") == ""
+
+    def test_sync_does_not_restore_a_removed_link(self) -> None:
+        """A member disconnected while EasyVerein replies is neither linked again nor marked as resigned."""
+        for found in (True, False):
+            self._save_identity()
+            account = self._link_existing()
+
+            def reply(*_args: object, _account: SocialAccount = account, _found: bool = found) -> list:
+                _account.delete()
+                return [{"id": 77}] if _found else []
+
+            client = MagicMock()
+            client.get_all.side_effect = reply
+            member_id = self.existing.member.id
+            assert _sync_org_members(client, ORG, ["77"], {"77": [member_id]}) == 0
+            assert get_member_config(member_id, "easyverein_member_id") == ""
+            assert not get_member_config(member_id, "easyverein_resigned")
+
+    def test_stored_claims_without_org(self) -> None:
+        """Claims stored without organization are accepted only if the member has the same one saved."""
+        SocialAccount.objects.create(
+            user=self.existing, provider="easyverein", uid="77", extra_data={"userinfo": _claims(org="")}
+        )
+        with pytest.raises(ImmediateHttpResponse):
+            self._callback_login()
+        self._save_identity()
+        self._callback_login()
+        self.sync.assert_called_once()
+
+    def test_unverified_secondary_email_is_ignored(self) -> None:
+        """An address added by another user and never verified does not block its real owner."""
+        EmailAddress.objects.create(user=self.existing, email="victim@example.com", verified=False)
+        with override_settings(EASYVEREIN_TRUSTED_ORGS=[ORG]):
+            request, sociallogin = self._callback_login(email="victim@example.com")
+        assert sociallogin.user.id is None
+        assert self._signup_form(sociallogin, "victim@example.com").is_valid()
+        user = MySocialAccountAdapter().save_user(request, sociallogin)
+        assert user.username == "victim@example.com"
+
+    def test_untrusted_org_with_taken_email_gets_the_signup_form(self) -> None:
+        """Without trust a taken email is not refused: the signup form asks for another one."""
+        self.create_user(username="other", email="ERIKA@example.com")
+        self.create_user(username="old@example.com", email="new@example.com")
+        for email in ("erika@example.com", "old@example.com"):
+            request, sociallogin = self._callback_login(email=email)
+            assert sociallogin.user.id is None
+            assert not MySocialAccountAdapter().is_auto_signup_allowed(request, sociallogin)
+        request, sociallogin = self._callback_login(email="free@example.com")
+        assert MySocialAccountAdapter().is_auto_signup_allowed(request, sociallogin)
+
+    @staticmethod
+    def _signup_form(sociallogin: SocialLogin, email: str) -> SocialSignupForm:
+        """Build the signup form of a social login, filled with an email."""
+        return SocialSignupForm({"email": email}, sociallogin=sociallogin)
+
+    def test_signup_form_reports_taken_emails(self) -> None:
+        """An email or username of another user is a field error, any letter case."""
+        self.create_user(username="old@example.com", email="Upper@example.com")
+        _unused, sociallogin = self._callback_login(email="free@example.com")
+        for email in ("old@example.com", "upper@example.com"):
+            assert "email" in self._signup_form(sociallogin, email).errors
+        assert self._signup_form(sociallogin, "free@example.com").is_valid()
+
+    @override_settings(SOCIALACCOUNT_ADAPTER="larpmanager.utils.auth.adapter.MySocialAccountAdapter")
+    def test_signup_page_of_the_second_organization(self) -> None:
+        """The signup page uses the app of the organization of the login, and stores only the email entered."""
+        second = Association.objects.create(name="Second", slug="second", skin_id=1)
+        second.features.add(Feature.objects.get(slug="easyverein"))
+        reset_association_features(second.id)
+        for association, client_id in ((self.association, "c-first"), (second, "c-second")):
+            save_single_config(association, "easyverein_oidc_client_id", client_id)
+            save_single_config(
+                association, "easyverein_oidc_secret", encrypt_easyverein_token(association.id, "secret")
+            )
+        save_easyverein_token(second.id, "token")
+        save_single_config(second, "easyverein_orgs", ORG)
+
+        request = _request(second.id)
+        app = build_easyverein_app(second.id)
+        sociallogin = OpenIDConnectProvider(request, app=app).sociallogin_from_response(
+            request, {"userinfo": _claims()}
+        )
+        session = self.client.session
+        session["socialaccount_sociallogin"] = sociallogin.serialize()
+        session[EASYVEREIN_OIDC_SESSION_KEY] = second.id
+        session.save()
+
+        url = reverse("socialaccount_signup")
+        assert self.client.get(url).status_code == 200
+        # A taken email is an error of the form, that can be sent again
+        response = self.client.post(url, {"email": "erika@example.com"})
+        assert response.status_code == 200
+        assert "email" in response.context["form"].errors
+        assert self.client.post(url, {"email": "mine@example.com"}).status_code == 302
+        user = User.objects.get(username="mine@example.com")
+        assert user.email == "mine@example.com"
+        assert list(EmailAddress.objects.filter(user=user).values_list("email", flat=True)) == ["mine@example.com"]
+        assert self.sync.call_args.args[2] == second.id
+
+    def test_login_after_failed_first_sync(self) -> None:
+        """A failed synchronization at signup is repeated at the next login."""
+        self.sync.side_effect = RuntimeError("offline")
+        request, sociallogin = self._callback_login(email="new@example.com")
+        user = MySocialAccountAdapter().save_user(request, sociallogin)
+        self.sync.side_effect = None
+        _unused, sociallogin = self._callback_login(email="new@example.com")
+        assert sociallogin.user.pk == user.pk
+        assert self.sync.call_count == 2
+
+    def test_login_with_member_id_without_org(self) -> None:
+        """A member linked before the organization was saved can log in."""
+        self._link_existing()
+        save_single_config(self.existing.member, "easyverein_member_id", "77")
+        self._callback_login()
+        self.sync.assert_called_once()
+
+    def test_unsynced_account_of_other_org_is_refused(self) -> None:
+        """Without a saved identity the stored claims still tell the organization."""
+        self._link_existing()
+        save_single_config(self.association, "easyverein_orgs", f"{ORG},999")
+        with pytest.raises(ImmediateHttpResponse):
+            self._callback_login(org="999")
+        self.sync.assert_not_called()
+
+    def test_returning_user_with_email_of_another_account(self) -> None:
+        """A linked user can log in also when their EasyVerein email belongs to other accounts."""
+        self._link_existing()
+        self.create_user(username="other", email="shared@example.com")
+        self.create_user(username="third", email="SHARED@example.com")
+        _unused, sociallogin = self._callback_login(email="shared@example.com")
+        assert sociallogin.user.pk == self.existing.pk
+        self.sync.assert_called_once()
+
+    def test_connect_without_session_is_left_to_allauth(self) -> None:
+        """A connection whose session ended does not fail nor link anything."""
+        request = _request(self.association.id)
+        request.user = AnonymousUser()
+        sociallogin = self._sociallogin()
+        sociallogin.state = {"process": AuthProcess.CONNECT}
+        with override_settings(EASYVEREIN_TRUSTED_ORGS=[ORG]):
+            MySocialAccountAdapter().pre_social_login(request, sociallogin)
+        sociallogin.connect.assert_not_called()
         self.sync.assert_not_called()
 
     def test_same_org_different_member_is_refused(self) -> None:
         """A different EasyVerein member cannot replace an existing link in the same organization."""
-        save_single_config(self.existing.member, "easyverein_member_id", "78")
-        save_single_config(self.existing.member, "easyverein_org", ORG)
+        self._link_existing(uid="78")
         sociallogin = self._sociallogin()
         with override_settings(EASYVEREIN_TRUSTED_ORGS=[ORG]), pytest.raises(ImmediateHttpResponse):
             MySocialAccountAdapter().pre_social_login(_request(self.association.id), sociallogin)
@@ -758,12 +1052,14 @@ class TestEasyvereinLoginLinking(BaseTestCase):
             MySocialAccountAdapter().save_user(_request(self.association.id), sociallogin)
         assert not User.objects.filter(email="taken@example.com").exists()
 
-    def test_new_user_with_invalid_email_username_is_refused(self) -> None:
-        """An email valid as an address but invalid as a Django username needs review."""
+    def test_new_user_with_invalid_email_username_gets_a_derived_one(self) -> None:
+        """An email valid as an address but not as a username gives a unique username derived from it."""
+        User.objects.create_user(username="obrien", email="different@example.com")
         sociallogin = SocialLogin(
-            user=User(first_name="Robert", email="name!@example.com"),
+            user=User(first_name="Robert", email="o'brien@example.com"),
             account=SocialAccount(provider="easyverein", uid="invalid", extra_data={}),
         )
-        with pytest.raises(ImmediateHttpResponse):
-            MySocialAccountAdapter().save_user(_request(self.association.id), sociallogin)
-        assert not User.objects.filter(email="name!@example.com").exists()
+        user = MySocialAccountAdapter().save_user(_request(self.association.id), sociallogin)
+        assert user.email == "o'brien@example.com"
+        assert user.username.startswith("obrien")
+        assert user.username != "obrien"

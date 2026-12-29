@@ -20,10 +20,9 @@
 from __future__ import annotations
 
 import logging
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, NoReturn
 
 from allauth.account.adapter import DefaultAccountAdapter, get_adapter as get_account_adapter
-from allauth.account.models import EmailAddress
 from allauth.core.exceptions import ImmediateHttpResponse
 from allauth.socialaccount.adapter import DefaultSocialAccountAdapter
 from allauth.socialaccount.models import SocialAccount
@@ -32,7 +31,6 @@ from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
-from django.db.models import Q
 from django.shortcuts import redirect
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
@@ -46,8 +44,10 @@ from larpmanager.utils.services.easyverein.login import (
     EASYVEREIN_PROVIDER,
     easyverein_login_apps,
     get_claim_org,
+    get_email_owners,
     get_login_association_id,
     is_login_org_valid,
+    is_signup_email_available,
     is_trusted_org,
 )
 from larpmanager.utils.services.easyverein.member import get_easyverein_claims, sync_member_from_login
@@ -60,7 +60,8 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-def _refuse_easyverein_conflict(request: HttpRequest, reason: str) -> None:
+def _refuse_easyverein_conflict(request: HttpRequest, reason: str) -> NoReturn:
+    """Log the reason, tell the user to contact an administrator and go back to the login page."""
     logger.warning("EasyVerein login requires administrator review: %s", reason)
     messages.error(
         request, _("This EasyVerein login conflicts with an existing account. Please contact an administrator.")
@@ -68,49 +69,34 @@ def _refuse_easyverein_conflict(request: HttpRequest, reason: str) -> None:
     raise ImmediateHttpResponse(redirect("login"))
 
 
-def _check_easyverein_account(request: HttpRequest, user: User, claims: dict) -> None:
-    """Reject links to a different or unidentified EasyVerein account."""
-    org = get_claim_org(claims)
-    member_id = str(claims.get("sub") or "")
-    member = getattr(user, "member", None)
-    linked_id = ""
-    linked_org = ""
-    if member:
-        linked_id = str(get_member_config(member.id, "easyverein_member_id") or "")
-        linked_org = str(get_member_config(member.id, "easyverein_org") or "")
-        if linked_id and (linked_org != org or not member_id or linked_id != member_id):
-            _refuse_easyverein_conflict(request, "member already linked to another EasyVerein identity")
-        if linked_org and linked_org != org:
-            _refuse_easyverein_conflict(request, "member belongs to another EasyVerein organization")
-    accounts = SocialAccount.objects.filter(user=user, provider=EASYVEREIN_PROVIDER)
-    if accounts.exists() and (not linked_id or not linked_org):
-        _refuse_easyverein_conflict(request, "existing social account has no confirmed EasyVerein identity")
-    for account in accounts:
-        stored_org = get_claim_org(get_easyverein_claims(account.extra_data))
-        if stored_org != org or not member_id or account.uid != member_id:
-            _refuse_easyverein_conflict(request, "social account belongs to another EasyVerein identity")
+def _check_easyverein_org(request: HttpRequest, account: SocialAccount, claims: dict) -> None:
+    """Reject a login whose organization is not the one of the stored social account with the same id."""
+    stored_org = get_claim_org(get_easyverein_claims(account.extra_data))
+    member = getattr(account.user, "member", None)
+    if not stored_org and member and get_member_config(member.id, "easyverein_member_id") == account.uid:
+        # Old logins may have been stored without the organization: the one saved on the member counts
+        stored_org = get_member_config(member.id, "easyverein_org")
+    if stored_org != get_claim_org(claims):
+        _refuse_easyverein_conflict(request, "social account belongs to another EasyVerein organization")
 
 
-def _easyverein_email_owner(request: HttpRequest, email: str, current_user: User | None = None) -> User | None:
-    """Find an unambiguous owner and reject usernames belonging to another user."""
+def _check_no_easyverein_account(request: HttpRequest, user: User) -> None:
+    """Reject a new link to a user already having an EasyVerein account."""
+    if SocialAccount.objects.filter(user=user, provider=EASYVEREIN_PROVIDER).exists():
+        _refuse_easyverein_conflict(request, "user already linked to another EasyVerein account")
+
+
+def _easyverein_email_owner(request: HttpRequest, email: str) -> User | None:
+    """Return the only user to link by email, rejecting ambiguous emails and usernames of another user."""
     if not email:
         return None
-    owners = list(
-        User.objects.filter(Q(email__iexact=email) | Q(emailaddress__email__iexact=email)).distinct().order_by("id")[:2]
-    )
+    owners = get_email_owners(email)
     if len(owners) > 1:
         _refuse_easyverein_conflict(request, "email belongs to multiple accounts")
     owner = owners[0] if owners else None
-    if (
-        owner
-        and owner.email.lower() != email.lower()
-        and not EmailAddress.objects.filter(user=owner, email__iexact=email, verified=True).exists()
-    ):
-        _refuse_easyverein_conflict(request, "email is an unverified secondary address")
     usernames = User.objects.filter(username__iexact=email)
-    username_owner = owner or current_user
-    if username_owner:
-        usernames = usernames.exclude(pk=username_owner.pk)
+    if owner:
+        usernames = usernames.exclude(pk=owner.pk)
     if usernames.exists():
         _refuse_easyverein_conflict(request, "email is another account's username")
     return owner
@@ -227,11 +213,11 @@ class MySocialAccountAdapter(DefaultSocialAccountAdapter):
             claims = self.check_easyverein_login(request, sociallogin)
             account = (
                 SocialAccount.objects.filter(provider=EASYVEREIN_PROVIDER, uid=sociallogin.account.uid)
-                .select_related("user")
+                .select_related("user__member")
                 .first()
             )
             if account:
-                _check_easyverein_account(request, account.user, claims)
+                _check_easyverein_org(request, account, claims)
         return user
 
     @staticmethod
@@ -258,29 +244,38 @@ class MySocialAccountAdapter(DefaultSocialAccountAdapter):
         """Validate the EasyVerein identity before logging in or linking an account."""
         user = sociallogin.user
         claims = self.check_easyverein_login(request, sociallogin)
-        email = str(claims.get("email") or user.email or "").strip()
         connecting = sociallogin.state.get("process") == AuthProcess.CONNECT
-        current_user = request.user if connecting else user if user.id else None
-        owner = _easyverein_email_owner(request, email, current_user)
-        if user.id and owner and owner.pk != user.pk:
-            _refuse_easyverein_conflict(request, "email belongs to a different account")
-        if connecting:
-            if user.id and user.pk != request.user.pk:
-                _refuse_easyverein_conflict(request, "social account belongs to a different account")
-            if owner and owner.pk != request.user.pk:
-                _refuse_easyverein_conflict(request, "email belongs to a different account")
-            _check_easyverein_account(request, request.user, claims)
+        if connecting and not request.user.is_authenticated:
+            # The session ended meanwhile: allauth refuses the connection
             return
         if user.id:
-            _check_easyverein_account(request, user, claims)
+            # Identified by the social account, checked by populate_user: the email, that may be shared, does not matter
+            if connecting and user.pk != request.user.pk:
+                _refuse_easyverein_conflict(request, "social account belongs to a different account")
             self.sync_easyverein(request, user, sociallogin)
             return
+        if connecting:
+            # Identified by the open session, whatever the email is: synchronized once the connection is made
+            _check_no_easyverein_account(request, request.user)
+            return
+        if not is_trusted_org(get_claim_org(claims)):
+            # Never linked by email: if it is taken, the signup form asks for another one
+            return
+        email = str(claims.get("email") or user.email or "").strip()
+        owner = _easyverein_email_owner(request, email)
         if owner:
-            _check_easyverein_account(request, owner, claims)
-            if is_trusted_org(get_claim_org(claims)):
-                sociallogin.connect(request, owner)
-                self.update_member(owner, sociallogin)
-                self.sync_easyverein(request, owner, sociallogin)
+            _check_no_easyverein_account(request, owner)
+            # Before the connection, that synchronizes the member: its data must not be overwritten
+            self.update_member(owner, sociallogin)
+            sociallogin.connect(request, owner)
+
+    def is_auto_signup_allowed(self, request: HttpRequest, sociallogin: SocialLogin) -> bool:
+        """Show the signup form when the email of an EasyVerein login cannot be used by a new account."""
+        if sociallogin.account.provider == EASYVEREIN_PROVIDER and not is_signup_email_available(
+            sociallogin.user.email.strip()
+        ):
+            return False
+        return super().is_auto_signup_allowed(request, sociallogin)
 
     def pre_social_login(self, request: HttpRequest, sociallogin: SocialLogin) -> None:
         """Handle social login before user creation.
@@ -348,16 +343,23 @@ class MySocialAccountAdapter(DefaultSocialAccountAdapter):
         if sociallogin.account.provider == EASYVEREIN_PROVIDER:
             email = (form.cleaned_data.get("email") if form else sociallogin.user.email) or ""
             email = email.strip().lower()
-            if not email or _easyverein_email_owner(request, email):
+            if not is_signup_email_available(email):
                 _refuse_easyverein_conflict(request, "email is missing or already belongs to an account")
+            account_adapter = get_account_adapter(request)
+            username = email
             try:
                 User._meta.get_field("username").clean(email, sociallogin.user)  # noqa: SLF001
-                get_account_adapter(request).clean_username(email)
+                account_adapter.clean_username(email)
             except ValidationError:
-                _refuse_easyverein_conflict(request, "email cannot be used as a username")
-            sociallogin.user.username = email
+                # Valid as an email address but not as a username: derive a unique one from it
+                username = account_adapter.generate_unique_username([email])
+            sociallogin.user.username = username
+            # The email sent by EasyVerein may be of another user: only the one of the account is stored
+            sociallogin.email_addresses = [
+                address for address in sociallogin.email_addresses if address.email.lower() == email
+            ]
             if form:
-                form.cleaned_data["username"] = email
+                form.cleaned_data["username"] = username
 
         # Create the base user instance using parent implementation
         user = super().save_user(request, sociallogin, form)

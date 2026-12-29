@@ -545,6 +545,7 @@ LOGOUT_REDIRECT_URL = 'home'
 # when users have username different from email
 SOCIALACCOUNT_EMAIL_AUTHENTICATION = True
 SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
+SOCIALACCOUNT_FORMS = {'signup': 'larpmanager.forms.social.SocialSignupForm'}
 ACCOUNT_UNIQUE_EMAIL = True
 
 ACCOUNT_LOGIN_METHODS = {'email', 'username'}

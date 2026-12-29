@@ -13945,6 +13945,13 @@ msgstr ""
 "ověřování daňového identifikačního čísla"
 
 msgid ""
+"This EasyVerein login conflicts with an existing account. Please contact an "
+"administrator."
+msgstr ""
+"Toto přihlášení přes EasyVerein je v konfliktu s existujícím účtem. Obraťte "
+"se prosím na administrátora."
+
+msgid ""
 "Track which registered participants have completed all required workshops in"
 " the past year"
 msgstr ""

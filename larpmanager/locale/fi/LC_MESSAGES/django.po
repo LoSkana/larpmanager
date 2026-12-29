@@ -14149,6 +14149,13 @@ msgstr ""
 "verotunnisteen vahvistusvirheet"
 
 msgid ""
+"This EasyVerein login conflicts with an existing account. Please contact an "
+"administrator."
+msgstr ""
+"Tämä EasyVerein-kirjautuminen on ristiriidassa olemassa olevan tilin kanssa."
+" Ota yhteyttä ylläpitäjään."
+
+msgid ""
 "Track which registered participants have completed all required workshops in"
 " the past year"
 msgstr ""

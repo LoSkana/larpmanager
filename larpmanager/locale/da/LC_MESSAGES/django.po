@@ -14089,6 +14089,13 @@ msgstr ""
 "fejl i validering af skatte-ID"
 
 msgid ""
+"This EasyVerein login conflicts with an existing account. Please contact an "
+"administrator."
+msgstr ""
+"Dette EasyVerein-login er i konflikt med en eksisterende konto. Kontakt "
+"venligst en administrator."
+
+msgid ""
 "Track which registered participants have completed all required workshops in"
 " the past year"
 msgstr ""

@@ -14562,6 +14562,13 @@ msgstr ""
 "σφαλμάτων επικύρωσης φορολογικού κωδικού"
 
 msgid ""
+"This EasyVerein login conflicts with an existing account. Please contact an "
+"administrator."
+msgstr ""
+"Αυτή η σύνδεση μέσω EasyVerein έρχεται σε διένεξη με υπάρχοντα λογαριασμό. "
+"Επικοινώνησε με έναν διαχειριστή."
+
+msgid ""
 "Track which registered participants have completed all required workshops in"
 " the past year"
 msgstr ""

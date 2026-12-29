@@ -13634,6 +13634,11 @@ msgstr ""
 msgid "Hidden character"
 msgstr ""
 
+msgid ""
+"This EasyVerein login conflicts with an existing account. Please contact an "
+"administrator."
+msgstr ""
+
 msgid "This EasyVerein account does not belong to this organization."
 msgstr ""
 

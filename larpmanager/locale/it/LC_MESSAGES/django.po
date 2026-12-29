@@ -14432,6 +14432,13 @@ msgstr ""
 "gli errori di convalida del codice fiscale"
 
 msgid ""
+"This EasyVerein login conflicts with an existing account. Please contact an "
+"administrator."
+msgstr ""
+"Questo accesso EasyVerein è in conflitto con un account esistente. Contatta "
+"un amministratore."
+
+msgid ""
 "Track which registered participants have completed all required workshops in"
 " the past year"
 msgstr ""
