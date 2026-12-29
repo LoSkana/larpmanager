@@ -3278,9 +3278,6 @@ msgstr "Cerca nelle guide"
 msgid "Self-catering"
 msgstr "Pasti autogestiti"
 
-msgid "Shared fields"
-msgstr "Campi condivisi"
-
 msgid "Shared secret"
 msgstr "Segreto condiviso"
 
@@ -9824,10 +9821,6 @@ msgstr ""
 msgid "Create at least one ticket type for event registrations"
 msgstr "Crea almeno un tipo di biglietto per le registrazioni agli eventi"
 
-#, python-format
-msgid "Data requested since your last confirmation: %(fields)s"
-msgstr "Dati richiesti dopo la tua ultima conferma: %(fields)s"
-
 msgid "Deletion started, it may take a few minutes to complete"
 msgstr "Eliminazione avviata, potrebbe richiedere qualche minuto"
 
@@ -12255,12 +12248,6 @@ msgid ""
 msgstr ""
 "Facoltativo - Indica se il biglietto può essere regalato ad altri "
 "partecipanti"
-
-msgid ""
-"Profile fields the member shared with the organization, separated by commas"
-msgstr ""
-"Campi del profilo che il membro ha condiviso con l'organizzazione, separati "
-"da virgole"
 
 msgid ""
 "Select a participant and a target event to initiate a registration transfer"
@@ -16852,6 +16839,14 @@ msgstr ""
 "opzioni multiple, numero massimo di opzioni (0 = nessun limite)"
 
 msgid ""
+"Configure which personal data fields are collected during registration, "
+"setting each field as mandatory, optional, or absent"
+msgstr ""
+"Configura quali campi relativi ai dati personali vengono raccolti durante la"
+" registrazione, indicando per ciascun campo se è obbligatorio, facoltativo o"
+" assente"
+
+msgid ""
 "Manage association memberships: review applicants, approve or reject "
 "requests, and track renewal status for the current year"
 msgstr ""
@@ -18264,17 +18259,6 @@ msgstr ""
 " i passaggi essenziali per creare il tuo primo evento e aprire le "
 "iscrizioni. Seguendolo, completerai il percorso \"Lite Mode\" e sbloccherai "
 "tutte le funzionalità."
-
-msgid ""
-"Configure which personal data fields are collected during registration, "
-"setting each field as mandatory, optional, or absent. The data of a field "
-"added later is visible only after each participant confirms their profile "
-"again"
-msgstr ""
-"Configura quali dati personali vengono raccolti durante l'iscrizione, "
-"impostando ogni campo come obbligatorio, facoltativo o assente. I dati di un"
-" campo aggiunto in seguito sono visibili solo dopo che ogni partecipante ha "
-"confermato di nuovo il proprio profilo"
 
 msgid ""
 "The text of the element on the left does NOT refer to the character whose "

@@ -122,7 +122,6 @@
       <li><strong>Legal Gender:</strong> as it appears on official documents. It will only be used for internal bureaucratic purposes, and will NEVER be displayed to other participants.</li>
       <li><strong>Presentation</strong>: A short personal description, used in advanced features.</li>
       </ul><p><em>Note: If a participant previously provided this data when registering for an event from another organization using LarpManager, the data is pre-filled.</em></p>
-      <p>You see only the data that participants shared with your organization by confirming their profile. If you add a field later, participants are asked for their consent again, and its data becomes visible once they confirm their profile.</p>
       <hr>
       <h2>Sensitive data</h2>
       <p>You can review all participant data of each event in <a href="/redirect/event/manage/sensitive/" target="_blank" rel="noopener"><strong>Event &gt; Users</strong></a>.</p>

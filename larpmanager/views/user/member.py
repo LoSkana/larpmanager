@@ -226,7 +226,6 @@ def _save_profile(request: HttpRequest, context: dict, form: ProfileForm, member
     # Update membership status
     membership = context["membership"]
     membership.compiled = True
-    membership.shared_fields = ",".join(form.get_shared_fields())
     if membership.status == MembershipStatus.EMPTY:
         membership.status = MembershipStatus.JOINED
     membership.save()
@@ -513,8 +512,8 @@ def profile_privacy(request: HttpRequest) -> HttpResponse:
 def profile_privacy_rewoke(request: HttpRequest, slug: str) -> HttpResponse:
     """Withdraw the consent to share the profile with an association.
 
-    The association no longer reads the profile fields, and consent is asked again
-    before they are shared. A membership removed by the association is left as is.
+    The membership is no longer active, and consent is asked again before the next
+    signup. A membership removed by the association is left as is.
 
     Args:
         request: The HTTP request object containing user information
@@ -534,7 +533,6 @@ def profile_privacy_rewoke(request: HttpRequest, slug: str) -> HttpResponse:
     )
     membership.status = MembershipStatus.EMPTY
     membership.compiled = False
-    membership.shared_fields = ""
     membership.save()
 
     messages.success(request, _("Data share removed successfully!"))
@@ -1184,7 +1182,6 @@ def delegated(request: HttpRequest) -> HttpResponse:
             # Mark membership as compiled for new delegated account
             mb = get_user_membership(user.member, context["association_id"])
             mb.compiled = True
-            mb.shared_fields = ",".join(form.get_shared_fields())
             mb.save()
 
             messages.success(request, _("New delegate user added!"))

@@ -589,13 +589,6 @@ class Membership(BaseModel):
         help_text=_("Whether the member has completed their profile information"),
     )
 
-    shared_fields = models.TextField(
-        blank=True,
-        default="",
-        verbose_name=_("Shared fields"),
-        help_text=_("Profile fields the member shared with the organization, separated by commas"),
-    )
-
     credit = models.DecimalField(
         max_digits=10,
         decimal_places=2,

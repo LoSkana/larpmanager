@@ -110,7 +110,6 @@ from larpmanager.utils.users.member_flags import (
     member_flags_active,
     set_member_flags,
 )
-from larpmanager.utils.users.shared_fields import get_shared_fields, hide_unshared_fields
 from larpmanager.views.orga.member import member_field_correct, send_mail_batch
 
 logger = logging.getLogger(__name__)
@@ -326,7 +325,6 @@ def exe_membership_evaluation(request: HttpRequest, member_uuid: str) -> HttpRes
         form = MembershipResponseForm()
 
     # Add member and form to context
-    hide_unshared_fields([member], context["association_id"])
     context["member"] = member
     context["form"] = form
 
@@ -411,12 +409,7 @@ def exe_membership_check(request: HttpRequest) -> HttpResponse:
                 member.membership = memberships_dict[member.id]
 
         # Check each member's fiscal code for correctness
-        shared_fields = get_shared_fields(member_ids, context["association_id"])
-        hide_unshared_fields(members, context["association_id"])
         for member in members:
-            if "fiscal_code" not in shared_fields.get(member.id, ()):
-                continue
-
             # Skip members whose fiscal code was manually marked valid
             if get_member_config(member.id, "fiscal_code_valid"):
                 continue
@@ -507,7 +500,6 @@ def exe_member(request: HttpRequest, member_uuid: str) -> HttpResponse:
     """
     context = _check_users_context(request)
     context["member_edit"] = _get_association_user(member_uuid, context["association_id"])
-    hide_unshared_fields([context["member_edit"]], context["association_id"])
     context["frame"] = request.GET.get("frame") == "1"
     context["page_info"] = _("View the personal data the user shared with the organization.")
     context["profile_rows"] = _member_profile_rows(context, context["member_edit"])
@@ -715,7 +707,6 @@ def exe_membership_registry(request: HttpRequest) -> HttpResponse:
 
         # Add processed member to context list
         context["list"].append(member)
-    hide_unshared_fields(context["list"], context["association_id"])
 
     # Render template with processed member data
     return render(request, "larpmanager/exe/users/registry.html", context)
@@ -877,7 +868,6 @@ def exe_enrolment(request: HttpRequest) -> HttpResponse:
         member.order = (ensure_timezone_aware(member.last_enrolment) - start).days
 
         context["list"].append(member)
-    hide_unshared_fields(context["list"], context["association_id"])
 
     return render(request, "larpmanager/exe/users/enrolment.html", context)
 
@@ -902,7 +892,6 @@ def exe_volunteer_registry(request: HttpRequest) -> HttpResponse:
         .select_related("member")
         .order_by("start", "member__surname")
     )
-    hide_unshared_fields([el.member for el in context["list"]], context["association_id"])
 
     return render(request, "larpmanager/exe/users/volunteer_registry.html", context)
 
@@ -952,7 +941,6 @@ def exe_volunteer_registry_print(request: HttpRequest) -> HttpResponse:
         .select_related("member")
         .order_by("start", "member__surname")
     )
-    hide_unshared_fields([el.member for el in context["list"]], context["association_id"])
 
     # Generate current date string for filename
     context["date"] = timezone.localdate().strftime("%Y-%m-%d")

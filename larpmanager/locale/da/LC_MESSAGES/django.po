@@ -3278,9 +3278,6 @@ msgstr "Søg i guider"
 msgid "Self-catering"
 msgstr "Selvforplejning"
 
-msgid "Shared fields"
-msgstr "Delte felter"
-
 msgid "Shared secret"
 msgstr "Delt hemmelighed"
 
@@ -9788,11 +9785,6 @@ msgstr "Indholdet af medlemsanmodningen udfyldt med brugerdata"
 msgid "Create at least one ticket type for event registrations"
 msgstr "Opret mindst én billettype til eventregistreringer"
 
-#, python-format
-msgid "Data requested since your last confirmation: %(fields)s"
-msgstr ""
-"Oplysninger, der er anmodet om siden din seneste bekræftelse: %(fields)s"
-
 msgid "Deletion started, it may take a few minutes to complete"
 msgstr "Sletningen er startet, det kan tage et par minutter at blive færdig"
 
@@ -11964,11 +11956,6 @@ msgid ""
 "Optional - Indicates whether the ticket can be gifted to other participants"
 msgstr ""
 "Valgfrit - Angiver, om billetten kan gives som gave til andre deltagere"
-
-msgid ""
-"Profile fields the member shared with the organization, separated by commas"
-msgstr ""
-"Profilfelter, som medlemmet har delt med organisationen, adskilt af kommaer"
 
 msgid ""
 "Select a participant and a target event to initiate a registration transfer"
@@ -16498,6 +16485,13 @@ msgstr ""
 "valgmuligheder, maksimalt antal muligheder (0 = ingen grænse)"
 
 msgid ""
+"Configure which personal data fields are collected during registration, "
+"setting each field as mandatory, optional, or absent"
+msgstr ""
+"Konfigurer, hvilke felter med personoplysninger der indsamles under "
+"tilmelding, og angiv hvert felt som obligatorisk, valgfrit eller fraværende"
+
+msgid ""
 "Manage association memberships: review applicants, approve or reject "
 "requests, and track renewal status for the current year"
 msgstr ""
@@ -17867,17 +17861,6 @@ msgstr ""
 "vigtigste trin til at oprette dit første event og åbne for tilmeldinger. Når"
 " du følger den, gennemfører du \"Lite Mode\"-forløbet og låser op for alle "
 "funktionerne."
-
-msgid ""
-"Configure which personal data fields are collected during registration, "
-"setting each field as mandatory, optional, or absent. The data of a field "
-"added later is visible only after each participant confirms their profile "
-"again"
-msgstr ""
-"Vælg, hvilke personoplysninger der indsamles under tilmeldingen, og angiv "
-"for hvert felt, om det er obligatorisk, valgfrit eller fraværende. "
-"Oplysningerne i et felt, der tilføjes senere, er først synlige, når den "
-"enkelte deltager har bekræftet sin profil igen"
 
 msgid ""
 "The text of the element on the left does NOT refer to the character whose "

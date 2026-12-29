@@ -3278,9 +3278,6 @@ msgstr "Søk i guider"
 msgid "Self-catering"
 msgstr "Selvhushold"
 
-msgid "Shared fields"
-msgstr "Delte felt"
-
 msgid "Shared secret"
 msgstr "Delt hemmelighet"
 
@@ -9791,10 +9788,6 @@ msgstr "Innholdet i medlemsforespørselen fylles med brukerdata"
 msgid "Create at least one ticket type for event registrations"
 msgstr "Opprett minst én billettype for arrangementspåmeldinger"
 
-#, python-format
-msgid "Data requested since your last confirmation: %(fields)s"
-msgstr "Data forespurt siden din siste bekreftelse: %(fields)s"
-
 msgid "Deletion started, it may take a few minutes to complete"
 msgstr "Slettingen har startet, det kan ta noen minutter før den er ferdig"
 
@@ -12029,10 +12022,6 @@ msgstr ""
 msgid ""
 "Optional - Indicates whether the ticket can be gifted to other participants"
 msgstr "Valgfritt - Angir om billetten kan gis i gave til andre deltakere"
-
-msgid ""
-"Profile fields the member shared with the organization, separated by commas"
-msgstr "Profilfelt medlemmet har delt med organisasjonen, atskilt med komma"
 
 msgid ""
 "Select a participant and a target event to initiate a registration transfer"
@@ -16571,6 +16560,13 @@ msgstr ""
 "alternativer, maksimalt antall alternativer (0 = ingen begrensning)"
 
 msgid ""
+"Configure which personal data fields are collected during registration, "
+"setting each field as mandatory, optional, or absent"
+msgstr ""
+"Angi hvilke personopplysningsfelt som skal samles inn ved registrering, og "
+"merk hvert felt som obligatorisk, valgfritt eller utelatt"
+
+msgid ""
 "Manage association memberships: review applicants, approve or reject "
 "requests, and track renewal status for the current year"
 msgstr ""
@@ -17947,17 +17943,6 @@ msgstr ""
 "de viktigste stegene for å opprette ditt første arrangement og åpne "
 "påmeldingene. Når du følger den, fullfører du \"Lite Mode\"-løypa og låser "
 "opp alle funksjonene."
-
-msgid ""
-"Configure which personal data fields are collected during registration, "
-"setting each field as mandatory, optional, or absent. The data of a field "
-"added later is visible only after each participant confirms their profile "
-"again"
-msgstr ""
-"Konfigurer hvilke personopplysninger som samles inn under påmeldingen, og "
-"angi hvert felt som obligatorisk, valgfritt eller fraværende. Dataene i et "
-"felt som legges til senere, blir først synlige etter at hver deltaker har "
-"bekreftet profilen sin på nytt"
 
 msgid ""
 "The text of the element on the left does NOT refer to the character whose "

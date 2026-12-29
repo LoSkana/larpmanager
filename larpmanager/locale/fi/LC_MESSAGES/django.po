@@ -3278,9 +3278,6 @@ msgstr "Hae oppaita"
 msgid "Self-catering"
 msgstr "Omatoiminen ruokailu"
 
-msgid "Shared fields"
-msgstr "Jaetut kentät"
-
 msgid "Shared secret"
 msgstr "Jaettu salaisuus"
 
@@ -9800,10 +9797,6 @@ msgstr "Käyttäjätiedoilla täytetyn jäsenyyspyynnön sisältö"
 msgid "Create at least one ticket type for event registrations"
 msgstr "Luo vähintään yksi lipputyyppi tapahtumien rekisteröintiä varten"
 
-#, python-format
-msgid "Data requested since your last confirmation: %(fields)s"
-msgstr "Edellisen vahvistuksesi jälkeen pyydetyt tiedot: %(fields)s"
-
 msgid "Deletion started, it may take a few minutes to complete"
 msgstr "Poisto aloitettu, sen valmistuminen voi kestää muutaman minuutin"
 
@@ -12059,12 +12052,6 @@ msgid ""
 "Optional - Indicates whether the ticket can be gifted to other participants"
 msgstr ""
 "Valinnainen - Ilmoittaa, voidaanko lippu lahjoittaa muille osallistujille"
-
-msgid ""
-"Profile fields the member shared with the organization, separated by commas"
-msgstr ""
-"Profiilikentät, jotka jäsen on jakanut organisaation kanssa, pilkuilla "
-"erotettuina"
 
 msgid ""
 "Select a participant and a target event to initiate a registration transfer"
@@ -16559,6 +16546,13 @@ msgstr ""
 "vaihtoehtojen enimmäismäärä (0 = ei rajoitusta)"
 
 msgid ""
+"Configure which personal data fields are collected during registration, "
+"setting each field as mandatory, optional, or absent"
+msgstr ""
+"Määritä, mitkä henkilötietokentät kerätään rekisteröitymisen yhteydessä, ja "
+"määritä kukin kenttä pakolliseksi, valinnaiseksi tai poissaolevaksi"
+
+msgid ""
 "Manage association memberships: review applicants, approve or reject "
 "requests, and track renewal status for the current year"
 msgstr ""
@@ -17944,17 +17938,6 @@ msgstr ""
 "jossa käydään läpi tärkeimmät vaiheet ensimmäisen tapahtumasi luomiseen ja "
 "ilmoittautumisten avaamiseen. Sen avulla suoritat \"Lite Mode\" -polun ja "
 "avaat kaikki ominaisuudet."
-
-msgid ""
-"Configure which personal data fields are collected during registration, "
-"setting each field as mandatory, optional, or absent. The data of a field "
-"added later is visible only after each participant confirms their profile "
-"again"
-msgstr ""
-"Määritä, mitä henkilötietoja ilmoittautumisen yhteydessä kerätään, ja aseta "
-"jokainen kenttä pakolliseksi, valinnaiseksi tai pois käytöstä. Myöhemmin "
-"lisätyn kentän tiedot näkyvät vasta, kun kukin osallistuja on vahvistanut "
-"profiilinsa uudelleen"
 
 msgid ""
 "The text of the element on the left does NOT refer to the character whose "

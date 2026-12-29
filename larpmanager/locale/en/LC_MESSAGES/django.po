@@ -2872,10 +2872,6 @@ msgstr ""
 msgid "Managed in EasyVerein"
 msgstr ""
 
-#, python-format
-msgid "Data requested since your last confirmation: %(fields)s"
-msgstr ""
-
 msgid ""
 "Looks like an account already exists with this phone number! You can recover "
 "your account from the login page, or contact support if you need assistance."
@@ -2977,9 +2973,7 @@ msgstr ""
 
 msgid ""
 "Configure which personal data fields are collected during registration, "
-"setting each field as mandatory, optional, or absent. The data of a field "
-"added later is visible only after each participant confirms their profile "
-"again"
+"setting each field as mandatory, optional, or absent"
 msgstr ""
 
 msgid "Password"
@@ -5631,13 +5625,6 @@ msgid "Profile completed"
 msgstr ""
 
 msgid "Whether the member has completed their profile information"
-msgstr ""
-
-msgid "Shared fields"
-msgstr ""
-
-msgid ""
-"Profile fields the member shared with the organization, separated by commas"
 msgstr ""
 
 msgid "Credit balance"

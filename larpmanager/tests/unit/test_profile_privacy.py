@@ -18,7 +18,7 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 
-"""Tests for the profile fields read by an association: only those the member shared with it."""
+"""Tests for the access of an association to the profile of its members, and for its withdrawal."""
 
 from http import HTTPStatus
 from unittest.mock import patch
@@ -41,18 +41,17 @@ from larpmanager.models.base import Feature
 from larpmanager.models.member import Member, Membership, MembershipStatus, NewsletterChoices
 from larpmanager.tests.unit.base import BaseTestCase
 from larpmanager.utils.io.pdf import sheets
-from larpmanager.utils.users.shared_fields import SHARED_PROFILE_FIELDS, hide_unshared_fields
 
 
-class TestSharedProfileFields(BaseTestCase):
-    """The profile is one for all the associations, each reads only what the member confirmed to it."""
+class TestProfilePrivacy(BaseTestCase):
+    """An association reads the fields it collects, of its own members."""
 
     def setUp(self) -> None:
-        """Create a player with health data, sharing only the diet, and an administrator."""
+        """Create a player with a compiled profile, and an administrator."""
         super().setUp()
         self.association = self.get_association()
         self.association.mandatory_fields = "diet"
-        self.association.optional_fields = "safety,phone_contact"
+        self.association.optional_fields = "phone_contact,gender"
         self.association.save()
         clear_association_cache(self.association.slug)
         self.run = self.get_run()
@@ -69,7 +68,6 @@ class TestSharedProfileFields(BaseTestCase):
         self.membership = Membership.objects.get(member=self.player, association=self.association)
         self.membership.status = MembershipStatus.JOINED
         self.membership.compiled = True
-        self.membership.shared_fields = "diet"
         self.membership.save()
         self.create_registration(member=self.player, run=self.run)
 
@@ -119,29 +117,35 @@ class TestSharedProfileFields(BaseTestCase):
         return response.content.decode()
 
     def test_staff_pages(self) -> None:
-        """Each page with personal data shows the shared fields only."""
-        slug = self.run.get_slug()
-        assert "Vegan" in self._get("orga_diet", slug)
-        assert "Asthma" not in self._get("orga_safety", slug)
-        assert "+390000001" not in self._get("orga_sensitive", slug)
+        """The staff reads the fields collected by the association, as soon as they are activated."""
         content = self._get("exe_member", self.player.uuid)
         assert "Vegan" in content
         assert "Asthma" not in content
-        assert "+390000001" not in content
-        popup = self.client.post(reverse("orga_registration_member", args=[slug]), {"mid": self.player.uuid})
-        assert "Vegan" in popup.json()["v"]
-        assert "Asthma" not in popup.json()["v"]
 
-        # Hiding the fields never changes the stored profile
-        self.player.refresh_from_db()
-        assert self.player.safety == "Asthma"
+        self.association.optional_fields = "phone_contact,gender,safety"
+        self.association.save()
+        clear_association_cache(self.association.slug)
+        assert "Asthma" in self._get("exe_member", self.player.uuid)
+        assert "Asthma" in self._get("orga_safety", self.run.get_slug())
 
-        self.membership.shared_fields = "diet,safety"
-        self.membership.save()
-        assert "Asthma" in self._get("orga_safety", slug)
+    def test_member_popup(self) -> None:
+        """The popup shows the official data only with the permission on sensitive data."""
+        Member.objects.filter(pk=self.player.pk).update(gender="f")
+        url = reverse("orga_registration_member", args=[self.run.get_slug()])
+        label = str(Member._meta.get_field("gender").verbose_name)  # noqa: SLF001  # Django model metadata
+        assert label in self.client.post(url, {"mid": self.player.uuid}).json()["v"]
+
+        staff = self._create_member("shared_staff")
+        role = EventRole.objects.create(event=self.event, number=2, name="Staff")
+        role.permissions.add(EventPermission.objects.get(slug="orga_registrations"))
+        role.members.add(staff)
+        self._login(staff)
+        content = self.client.post(url, {"mid": self.player.uuid}).json()["v"]
+        assert "+390000001" in content
+        assert label not in content
 
     def test_membership_request(self) -> None:
-        """The template of the membership request receives the shared fields only."""
+        """The template of the membership request receives the profile, without internal fields."""
         with (
             patch.object(sheets, "xhtml_pdf") as render,
             patch.object(sheets, "return_pdf"),
@@ -151,10 +155,9 @@ class TestSharedProfileFields(BaseTestCase):
         text.assert_called_once_with(self.association.id, AssociationTextType.MEMBERSHIP)
         data = render.call_args.args[0]["member"]
         assert data["diet"] == "Vegan"
-        assert data["safety"] == ""
-        assert data["phone_contact"] == ""
         assert data["name"] == "Ann"
         assert "media_token" not in data
+        assert "search" not in data
 
     def test_visitor_is_not_reachable(self) -> None:
         """Who only visited the site of the association has no page in the membership management."""
@@ -176,23 +179,8 @@ class TestSharedProfileFields(BaseTestCase):
         self.membership.save()
         assert self.player.email not in self.client.get(url).content.decode()
 
-    def test_consent_is_asked_for_added_fields(self) -> None:
-        """The consent is asked again only when the organization collects fields not shared yet."""
-        params = {
-            "association_id": self.association.id,
-            "members_fields": {"diet", "safety"},
-            "membership": self.membership,
-            "features": {},
-        }
-        form = ProfileForm(instance=self.player, context=params)
-        assert "share" in form.fields
-        assert "Safety" in form.fields["share"].help_text
-        self.membership.shared_fields = ",".join(form.get_shared_fields())
-        assert self.membership.shared_fields == "diet,safety"
-        assert "share" not in ProfileForm(instance=self.player, context=params).fields
-
     def test_withdrawal(self) -> None:
-        """Withdrawing the consent requires a confirmation, and hides all the fields."""
+        """Withdrawing the consent requires a confirmation, and the consent is then asked again."""
         self._login(self.player)
         url = reverse("profile_privacy_rewoke", args=[self.association.slug])
         self.client.get(url)
@@ -203,12 +191,14 @@ class TestSharedProfileFields(BaseTestCase):
         self.membership.refresh_from_db()
         assert self.membership.status == MembershipStatus.EMPTY
         assert not self.membership.compiled
-        assert self.membership.shared_fields == ""
 
-        # A new signup does not share the profile again
-        self.player.join(self.association.id)
-        hide_unshared_fields([self.player], self.association.id)
-        assert not any(getattr(self.player, field_name) for field_name in SHARED_PROFILE_FIELDS)
+        params = {
+            "association_id": self.association.id,
+            "members_fields": {"diet"},
+            "membership": self.membership,
+            "features": {},
+        }
+        assert "share" in ProfileForm(instance=self.player, context=params).fields
 
     def test_removed_member_stays_removed(self) -> None:
         """A member removed by the association cannot clear the removal by withdrawing the consent."""

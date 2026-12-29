@@ -41,7 +41,6 @@ from larpmanager.utils.io.pdf.engine import (
     xhtml_pdf,
 )
 from larpmanager.utils.services.character import get_character_relationships, get_character_sheet
-from larpmanager.utils.users.shared_fields import hide_unshared_fields
 
 if TYPE_CHECKING:
     from django.http import HttpResponse
@@ -54,8 +53,7 @@ def get_membership_request(context: dict, member: Member) -> HttpResponse:
     # Get the file path for the member's request document
     file_path = member.get_request_filepath()
 
-    # Prepare template context with the member data shared with the association, as plain strings
-    hide_unshared_fields([member], context["association_id"])
+    # Prepare template context with member data as plain strings
     member_data = {
         field.name: str(getattr(member, field.name) or "")
         for field in member._meta.fields  # noqa: SLF001  # Django model metadata
