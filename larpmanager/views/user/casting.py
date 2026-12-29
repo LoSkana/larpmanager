@@ -19,7 +19,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Proprietary
 from __future__ import annotations
 
-import json
 import logging
 from typing import TYPE_CHECKING, Any
 
@@ -53,11 +52,16 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
+def _get_choice_data(element_data: dict) -> dict:
+    """Return the data of a character or trait shown in the preferences widget."""
+    return {key: element_data[key] for key in ("number", "name", "title", "factions") if key in element_data}
+
+
 def casting_characters(context: dict, registration: Registration) -> None:
     """Populate context with character choices available for casting based on registration.
 
     This function filters available characters based on registration ticket tier,
-    organizes them by faction, and prepares JSON data for frontend consumption.
+    organizes them by faction, and prepares the data for frontend consumption.
 
     Args:
         context (dict): Context dictionary to be populated with character choices and factions.
@@ -70,7 +74,6 @@ def casting_characters(context: dict, registration: Registration) -> None:
 
     Note:
         - Filters out filler characters for non-filler ticket tiers
-        - Converts faction and character data to JSON for frontend use
         - Adds faction filters for primary and transversal faction types
 
     """
@@ -99,13 +102,15 @@ def casting_characters(context: dict, registration: Registration) -> None:
 
         # Add each character from the faction to choices with display info, sorted by number
         for character in sorted(faction.chars, key=lambda c: c.number):
-            character_choices_by_faction[faction_key][str(character.uuid)] = character.show(context["run"])
+            character_choices_by_faction[faction_key][str(character.uuid)] = _get_choice_data(
+                character.show(context["run"])
+            )
             valid_character_uuids.add(str(character.uuid))
             total_characters += 1
 
-    # Convert faction and character data to JSON for frontend consumption
-    context["factions_json"] = json.dumps(faction_dict)
-    context["choices"] = json.dumps(character_choices_by_faction)
+    # Faction and character data for the preferences widget
+    context["casting_factions"] = faction_dict
+    context["choices"] = character_choices_by_faction
     context["valid_element_ids"] = valid_character_uuids
 
     # Add faction filters for primary and transversal faction types, only if factions are visible
@@ -123,7 +128,7 @@ def casting_quest_traits(context: dict, typ: str) -> None:
 
     Filters quests by event and type, then collects unassigned traits
     for each quest. Updates the context with faction names and trait
-    choices formatted as JSON strings for frontend consumption.
+    choices for frontend consumption.
 
     Args:
         context: Template context dictionary to update with faction and choice data
@@ -154,7 +159,7 @@ def casting_quest_traits(context: dict, typ: str) -> None:
             # Skip traits that are already assigned using pre-fetched set
             if trait.id in assigned_trait_ids_set:
                 continue
-            available_traits[str(trait.uuid)] = trait.show()
+            available_traits[str(trait.uuid)] = _get_choice_data(trait.show())
             valid_trait_ids.add(str(trait.uuid))
             total_traits += 1
 
@@ -166,9 +171,9 @@ def casting_quest_traits(context: dict, typ: str) -> None:
         trait_choices[quest_uuid] = available_traits
         quest_dict[quest_uuid] = quest_name
 
-    # Serialize data as JSON for frontend consumption
-    context["factions_json"] = json.dumps(quest_dict)
-    context["choices"] = json.dumps(trait_choices)
+    # Quest and trait data for the preferences widget
+    context["casting_factions"] = quest_dict
+    context["choices"] = trait_choices
     context["valid_element_ids"] = valid_trait_ids
 
 
@@ -363,7 +368,7 @@ def get_previous_casting(request: HttpRequest, context: dict, member: Member, re
     """Retrieve previous casting choices and avoidance preferences.
 
     Fetches existing casting choices for a member and populates the context
-    with serialized data. Also retrieves casting avoidance preferences if they exist.
+    with them. Also retrieves casting avoidance preferences if they exist.
 
     Args:
         request: HTTP request object
@@ -386,8 +391,8 @@ def get_previous_casting(request: HttpRequest, context: dict, member: Member, re
         for casting_item in Casting.objects.filter(run=context["run"], member=member, typ=casting_type).order_by("pref")
     ]
 
-    # Serialize casting choices as JSON for frontend consumption
-    context["already"] = json.dumps(previous_choices)
+    # Casting choices already saved, for the preferences widget
+    context["already"] = previous_choices
 
     # Handle different casting types with appropriate data population
     if not casting_type:

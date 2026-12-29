@@ -1,10 +1,13 @@
 {% load i18n %}
+{{ casting_factions|json_script:"casting-factions" }}
+{{ choices|json_script:"casting-choices" }}
+{{ already|json_script:"casting-already" }}
 <script nonce="{{ csp_nonce }}">
 var casting_max = {{ casting_max }};
 var casting_min = {{ casting_min }};
-var factions_dict = {{ factions_json | safe }};
-var choices_dict = {{ choices | safe }};
-var already = {{ already | safe }};
+var factions_dict = JSON.parse(document.getElementById('casting-factions').textContent);
+var choices_dict = JSON.parse(document.getElementById('casting-choices').textContent);
+var already = JSON.parse(document.getElementById('casting-already').textContent);
 
 var all_chars = [];
 (function() {

@@ -905,6 +905,50 @@ def event_redirect(request: HttpRequest, event_slug: str) -> HttpResponseRedirec
     return redirect("event", event_slug=event_slug)
 
 
+# Character data sent to the search page, on top of the fields depending on the visibility settings
+SEARCH_CHARACTER_KEYS = (
+    "number",
+    "uuid",
+    "name",
+    "factions",
+    "cover",
+    "thumb",
+    "player",
+    "player_uuid",
+    "player_prof",
+)
+
+
+def _get_search_data(context: dict) -> dict:
+    """Return the data sent to the browser by the search page, limited to what its visitors can see."""
+    visible = context["show_character"]
+    questions = context["questions"]
+
+    characters = {}
+    for number, character in context["chars"].items():
+        if character.get("hide"):
+            continue
+        data = {key: character[key] for key in SEARCH_CHARACTER_KEYS if key in character}
+        data["title"] = (character.get("title") or "") if "show_all" in context or "title" in visible else ""
+        data["teaser"] = (character.get("teaser") or "") if "teaser" in visible else ""
+        data["fields"] = {key: value for key, value in character.get("fields", {}).items() if key in questions}
+        characters[number] = data
+
+    return {
+        "characters": characters,
+        "factions": {
+            number: {key: faction[key] for key in ("number", "name", "typ", "uuid") if key in faction}
+            for number, faction in context["factions"].items()
+            if faction.get("typ") != FactionType.SECRET
+        },
+        "questions": {
+            key: {"name": question["name"], "order": question["order"]} for key, question in questions.items()
+        },
+        "options": {key: {"name": option["name"]} for key, option in context["options"].items()},
+        "searchable": context["searchable"],
+    }
+
+
 def search(request: HttpRequest, event_slug: str) -> HttpResponse:
     """Display event search page with character gallery and search functionality.
 
@@ -917,7 +961,6 @@ def search(request: HttpRequest, event_slug: str) -> HttpResponse:
 
     Returns:
         HttpResponse: Rendered search.html template with searchable character data
-        and JSON-serialized context for frontend functionality
 
     Note:
         Characters and their fields are filtered based on visibility permissions
@@ -959,18 +1002,7 @@ def search(request: HttpRequest, event_slug: str) -> HttpResponse:
             key: value for key, value in fields_data["searchable"].items() if key not in fields_to_remove
         }
 
-        # Filter character fields based on visibility settings
-        for character_data in context["chars"].values():
-            character_data["fields"] = {
-                key: value for key, value in character_data.get("fields", {}).items() if key not in fields_to_remove
-            }
-
-    # Serialize context data to JSON for frontend consumption
-    for context_key in ["chars", "factions", "questions", "options", "searchable"]:
-        if context_key not in context:
-            context[context_key] = {}
-        # Create JSON versions of each data structure
-        context[f"{context_key}_json"] = json.dumps(context[context_key])
+        context["search_data"] = _get_search_data(context)
 
     return render(request, "larpmanager/event/search.html", context)
 
