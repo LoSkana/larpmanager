@@ -71,6 +71,7 @@ from larpmanager.models.member import (
     MemberFlagDef,
     Membership,
     MembershipStatus,
+    NewsletterChoices,
     VolunteerRegistry,
     Vote,
     get_user_membership,
@@ -292,7 +293,7 @@ def exe_membership_evaluation(request: HttpRequest, member_uuid: str) -> HttpRes
     context = _check_membership_context(request)
 
     # Get member and their membership status
-    member = get_assoc_member(member_uuid, context["association_id"])
+    member = _get_association_user(member_uuid, context["association_id"])
     get_user_membership(member, context["association_id"])
 
     if request.method == "POST":
@@ -360,7 +361,7 @@ def exe_membership_evaluation(request: HttpRequest, member_uuid: str) -> HttpRes
 def exe_membership_request(request: HttpRequest, member_uuid: str) -> HttpResponse:
     """Handle membership request display for organization executives."""
     context = _check_membership_context(request)
-    member_request = get_assoc_member(member_uuid, context["association_id"])
+    member_request = _get_association_user(member_uuid, context["association_id"])
     return get_membership_request(context, member_request)
 
 
@@ -649,7 +650,7 @@ def exe_membership_status(request: HttpRequest, member_uuid: str) -> HttpRespons
 
     """
     context = _check_membership_context(request)
-    context["member_edit"] = get_assoc_member(member_uuid, context["association_id"])
+    context["member_edit"] = _get_association_user(member_uuid, context["association_id"])
     context["membership_edit"] = get_object_or_404(
         Membership,
         member_id=context["member_edit"].id,
@@ -1440,6 +1441,7 @@ def exe_newsletter(request: HttpRequest) -> Any:
     context["lst"] = {}
     for el in (
         Membership.objects.filter(association_id=context["association_id"])
+        .exclude(status=MembershipStatus.EMPTY)
         .select_related("member")
         .values_list("member__email", "member__language", "newsletter")
     ):
@@ -1480,8 +1482,10 @@ def exe_newsletter_csv(request: HttpRequest, lang: str) -> HttpResponse:
     response = csv_response(f"Newsletter-{lang}.csv")
     writer = SanitizingCsvWriter(csv.writer(response))
 
-    # Iterate through all memberships for the current association
-    for el in Membership.objects.filter(association_id=context["association_id"]).select_related("member"):
+    # Iterate through the members sharing their data, except those who refused the newsletter
+    memberships = Membership.objects.filter(association_id=context["association_id"])
+    memberships = memberships.exclude(status=MembershipStatus.EMPTY).exclude(newsletter=NewsletterChoices.NO)
+    for el in memberships.select_related("member"):
         m = el.member
 
         # Skip members who don't match the requested language
@@ -1492,8 +1496,8 @@ def exe_newsletter_csv(request: HttpRequest, lang: str) -> HttpResponse:
         lis = [m.email]
 
         # Add membership number or empty string if not available
-        if el.number:
-            lis.append(el.number)
+        if el.card_number:
+            lis.append(el.card_number)
         else:
             lis.append("")
 

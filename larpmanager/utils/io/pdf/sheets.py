@@ -54,7 +54,11 @@ def get_membership_request(context: dict, member: Member) -> HttpResponse:
     file_path = member.get_request_filepath()
 
     # Prepare template context with member data as plain strings
-    member_data = {field.name: str(getattr(member, field.name) or "") for field in member._meta.fields}  # noqa: SLF001
+    member_data = {
+        field.name: str(getattr(member, field.name) or "")
+        for field in member._meta.fields  # noqa: SLF001  # Django model metadata
+        if field.name not in ("media_token", "search")
+    }
     member_data["display_member"] = member.display_member()
     member_data["display_real"] = member.display_real()
     member_data["get_residence"] = member.get_residence()

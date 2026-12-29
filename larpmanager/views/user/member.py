@@ -53,7 +53,7 @@ from django.http import (
     HttpResponseRedirect,
     JsonResponse,
 )
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.module_loading import import_string
@@ -137,6 +137,7 @@ from larpmanager.utils.io.media import organization_path
 from larpmanager.utils.io.pdf import get_membership_request
 from larpmanager.utils.io.upload import normalize_profile_image, rotate_stored_image
 from larpmanager.utils.larpmanager.versions import LATEST_AVAILABLE_VERSION, VERSIONS
+from larpmanager.utils.security.confirm import confirm_post
 from larpmanager.utils.services.easyverein.invoice import queue_profile_invoices
 from larpmanager.utils.users.fiscal_code import calculate_fiscal_code
 from larpmanager.utils.users.member import get_leaderboard, get_member_uuid
@@ -507,47 +508,35 @@ def profile_privacy(request: HttpRequest) -> HttpResponse:
 
 
 @login_required
+@confirm_post(el_name=lambda _request, slug: slug)
 def profile_privacy_rewoke(request: HttpRequest, slug: str) -> HttpResponse:
-    """Revoke data sharing permission for a user's membership in an association.
+    """Withdraw the consent to share the profile with an association.
 
-    Sets the membership status to EMPTY, effectively removing data sharing consent
-    for the user's membership in the specified association.
+    The membership is no longer active, and consent is asked again before the next
+    signup. A membership removed by the association is left as is.
 
     Args:
         request: The HTTP request object containing user information
         slug: The URL slug identifier for the association
 
     Returns:
-        HttpResponse: Redirect to the profile_privacy page
+        HttpResponse: Redirect to the privacy page of the profile
 
     Raises:
-        Http404: When association or membership is not found, or other errors occur
+        Http404: When the user has no active membership in the association
 
     """
-    # Initialize context with default user data
-    context = get_context(request)
-    context.update({"member": request.user.member})
+    membership = get_object_or_404(
+        Membership.objects.exclude(status=MembershipStatus.REWOKED),
+        association__slug=slug,
+        member=request.user.member,
+    )
+    membership.status = MembershipStatus.EMPTY
+    membership.compiled = False
+    membership.save()
 
-    try:
-        # Retrieve the association by slug
-        association = Association.objects.get(slug=slug)
-
-        # Get the user's membership for this association
-        membership = Membership.objects.get(association=association, member=request.user.member)
-
-        # Revoke data sharing by setting status to EMPTY
-        membership.status = MembershipStatus.EMPTY
-        membership.save()
-
-        # Notify user of successful operation
-        messages.success(request, _("Data share removed successfully!"))
-    except Exception as err:
-        # Handle any errors by raising 404
-        msg = "error in performing request"
-        raise Http404(msg) from err
-
-    # Redirect back to privacy settings page
-    return redirect("privacy")
+    messages.success(request, _("Data share removed successfully!"))
+    return redirect("profile_privacy")
 
 
 @login_required
