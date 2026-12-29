@@ -6,7 +6,7 @@
 {% block content %}
     {% if show_quest.teaser %}
         <h2>{{ writing_field_names.teaser }}</h2>
-        <div class="plot">{{ quest.teaser | safe }}</div>
+        <div class="plot">{{ quest.teaser | sanitize_html }}</div>
     {% endif %}
     {% include "elements/sheet/fields.html" with char=quest_fields %}
     {% if show_trait %}
@@ -14,7 +14,7 @@
         {% for el in traits %}
             <div class="go-inline">
                 <b>{{ el.name }} </b>
-                {% if show_trait.teaser and el.teaser %}- {{ el.teaser | safe }}{% endif %}
+                {% if show_trait.teaser and el.teaser %}- {{ el.teaser | sanitize_html }}{% endif %}
                 {% include "elements/sheet/fields.html" with char=el.fields %}
             </div>
             <hr class="clear" />

@@ -1,3 +1,4 @@
+{# djlint:off H005,H016 #}
 {% load show_tags static %}
 <!DOCTYPE html>
 <html>
@@ -8,6 +9,6 @@
     <body>
         {% if header_content %}<div id="header_content">{{ header_content | safe }}</div>{% endif %}
         {% if footer_content %}<div id="footer_content">{{ footer_content | safe }}</div>{% endif %}
-        {{ handout.data.text | safe }}
+        {{ handout.data.text | sanitize_html }}
     </body>
 </html>

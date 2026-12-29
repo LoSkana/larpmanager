@@ -20,6 +20,7 @@
 from __future__ import annotations
 
 import contextlib
+import json
 import logging
 import re
 from pathlib import Path
@@ -30,6 +31,7 @@ from django import template
 from django.conf import settings as conf_settings
 from django.contrib.auth import REDIRECT_FIELD_NAME
 from django.core.files.storage import default_storage
+from django.core.serializers.json import DjangoJSONEncoder
 from django.db.models import Max
 from django.templatetags.static import static
 from django.urls import reverse
@@ -672,7 +674,18 @@ def get_field(form: Form, field_name: str) -> BoundField | str:
 @register.filter
 def sanitize_html(text: str) -> str:
     """Template filter to sanitize HTML and return safe string."""
-    return mark_safe(_sanitize_html(str(text)) if text else "")  # noqa: S308
+    return mark_safe(_sanitize_html(str(text), embeds=True) if text else "")  # noqa: S308
+
+
+# Characters able to close a script block, or to open a comment in it
+_SCRIPT_JSON_ESCAPES = {ord(">"): "\\u003E", ord("<"): "\\u003C", ord("&"): "\\u0026"}
+
+
+@register.filter
+def script_json(value: Any) -> str:
+    """Template filter to write a value as JSON inside a script block; a string is taken as already serialized."""
+    text = value if isinstance(value, str) else json.dumps(value, cls=DjangoJSONEncoder)
+    return mark_safe(text.translate(_SCRIPT_JSON_ESCAPES))  # noqa: S308
 
 
 @register.simple_tag(takes_context=True)

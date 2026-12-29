@@ -1,3 +1,4 @@
+{# djlint:off H021,H025 #}
 {% load i18n tz show_tags static %}
 {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
 {% define "" as old_section %}
@@ -20,17 +21,15 @@
             <div class="form_container auto_resize {% if not form.show_sections %}hide{% endif %} sec_{{ section | slugify }}">
                 {% if section in form.section_descriptions %}
                     {% get_field form.section_descriptions section as description %}
-                    {{ description | safe }}
+                    {{ description | sanitize_html }}
                 {% endif %}
                 <table>
                     {% define section as old_section %}
         {% endif %}
     {% endif %}
-    {# djlint:off H021 #}
     <tr id="{{ field.auto_id }}_tr"
         {% if field.field.custom_class %}class="{{ field.field.custom_class }}"{% endif %}
         {% if field.field.custom_style %}style="{{ field.field.custom_style }}"{% endif %}>
-        {# djlint:on #}
         <th>
             {% if form.plot_reorder_uuids and field.auto_id in form.plot_reorder_uuids %}
                 {% get_field form.plot_reorder_uuids field.auto_id as plot_uuid %}
@@ -76,7 +75,7 @@
             {% endif %}
             {% if field.help_text %}
                 <br>
-                <div class="helptext">{{ field.help_text | safe }}</div>
+                <div class="helptext">{{ field.help_text | sanitize_html }}</div>
             {% endif %}
             {% if field.auto_id in form.max_lengths %}
                 {% get_field form.max_lengths field.auto_id as args %}

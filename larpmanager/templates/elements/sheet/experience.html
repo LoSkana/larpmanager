@@ -8,7 +8,7 @@
         {% for el in sheet_calls %}
             <div class="inline-p">
                 <b>{{ el.name }}</b>
-                {% if el.descr %}- {{ el.descr | safe }}{% endif %}
+                {% if el.descr %}- {{ el.descr | sanitize_html }}{% endif %}
             </div>
         {% endfor %}
     {% endif %}
@@ -37,9 +37,9 @@
                     {% if el.get_description %}
                         <span class="ability-desc">
                             {% if pdf %}
-                                - {{ el.get_description | safe }}
+                                - {{ el.get_description | sanitize_html }}
                             {% else %}
-                                - {{ el.get_description | calls_tooltip:sheet_calls | safe }}
+                                - {{ el.get_description | sanitize_html | calls_tooltip:sheet_calls | safe }}
                             {% endif %}
                         </span>
                     {% endif %}

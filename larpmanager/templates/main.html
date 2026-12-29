@@ -82,7 +82,7 @@
                 {% if association.footer %}
                     <div class="footer-text">
                         <hr />
-                        {{ association.footer | safe }}
+                        {{ association.footer | sanitize_html }}
                     </div>
                 {% endif %}
                 <table class="mob no_v22">

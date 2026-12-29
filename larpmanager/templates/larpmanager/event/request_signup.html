@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n show_tags %}
 {% block title %}
     {% trans "Request to signup" %} - {{ run.search }}
 {% endblock title %}
@@ -11,7 +11,7 @@
                 {% blocktrans with events=request_events %}This signup request covers {{ events }}. When approving it, the organizers choose which of them you join.{% endblocktrans %}
             </p>
         {% endif %}
-        {% if approval_text %}<p>{{ approval_text|safe }}</p>{% endif %}
+        {% if approval_text %}<p>{{ approval_text|sanitize_html }}</p>{% endif %}
         <form id="request_signup"
               action="{{ request.path }}"
               method="post"

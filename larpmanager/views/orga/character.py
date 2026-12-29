@@ -954,7 +954,7 @@ def orga_writing_excel_edit(request: HttpRequest, event_slug: str, writing_type:
         else:
             name = _("Text length (max %(max)s)") % {"max": context["question"].max_length}
         # Generate counter display with current/max length format
-        counter = f'<div class="helptext">{name}: <span class="count"></span></div>'
+        counter = format_html('<div class="helptext">{}: <span class="count"></span></div>', name)
 
     # Prepare localized labels and form field references
     confirm = _("Confirm")
@@ -963,18 +963,26 @@ def orga_writing_excel_edit(request: HttpRequest, event_slug: str, writing_type:
     field = context["form"][context["field_key"]]
 
     # Build complete form HTML with header, input field, and controls
-    value = f"""
-        <h2>{context["question"].name}: {context["element"]}</h2>
+    value = format_html(
+        """
+        <h2>{}: {}</h2>
         <form id='form-excel'>
-            <div id='{field.auto_id}_tr'>
-                {field.as_widget()}
-                {counter}
+            <div id='{}_tr'>
+                {}
+                {}
             </div>
         </form>
         <br />
-        <input type='submit' value='{confirm}'>
+        <input type='submit' value='{}'>
         <a href="#" class="close"><i class="fa-solid fa-xmark"></i></a>
-    """
+    """,
+        context["question"].name,
+        context["element"],
+        field.auto_id,
+        field.as_widget(),
+        counter,
+        confirm,
+    )
 
     # Construct JSON response with form data and editor configuration
     response = {

@@ -8,6 +8,9 @@ window.addEventListener('DOMContentLoaded', function() {
 
     function add_plot_role(plot_id, plot_name) {
 
+        // names are written by users, and must never be parsed as HTML
+        plot_name = $('<s>').text(plot_name).html();
+
         var html = `
         <tr id="id_pl_{0}_tr">
             <th>
@@ -23,7 +26,7 @@ window.addEventListener('DOMContentLoaded', function() {
                 <div class="helptext">{2}</div>
             </td>
         </tr>
-        `.format(plot_id, plot_name, plotRoleHelp.replace('%(name)s', plot_name));
+        `.format(plot_id, plot_name, plotRoleHelp.replace('%(name)s', () => plot_name));
 
         $('#id_plots_tr').parent().append(html);
 

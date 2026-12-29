@@ -44,7 +44,7 @@
             <hr class="clear" />
             {% if check %}
                 {% include "elements/sheet/pdf.html" %}
-                {% if intro %}<div class="char_intro">{{ intro | safe }}</div>{% endif %}
+                {% if intro %}<div class="char_intro">{{ intro | sanitize_html }}</div>{% endif %}
                 {% include "elements/sheet/texts.html" with char=sheet_char %}
                 {% include "elements/sheet/experience.html" %}
                 {% include "elements/sheet/inventories.html" %}

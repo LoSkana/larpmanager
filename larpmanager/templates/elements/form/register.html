@@ -1,3 +1,4 @@
+{# djlint:off H025 #}
 {% load tz show_tags static i18n %}
 {% include "elements/form/errors.html" %}
 {% include "elements/form/informations.html" %}
@@ -20,7 +21,7 @@
                 <div class="hide sec_{{ section | slugify }}">
                     {% if section in form.section_descriptions %}
                         {% get_field form.section_descriptions section as description %}
-                        {{ description | safe }}
+                        {{ description | sanitize_html }}
                     {% endif %}
                     <table class="mob section" section="{{ section | slugify }}">
                         {% define section as old_section %}
@@ -49,7 +50,7 @@
                 {% endif %}
                 {% if field.help_text %}
                     <br>
-                    <div class="helptext">{{ field.help_text | safe }}</div>
+                    <div class="helptext">{{ field.help_text | sanitize_html }}</div>
                 {% endif %}
                 {% if field.auto_id in form.max_lengths %}
                     {% get_field form.max_lengths field.auto_id as args %}

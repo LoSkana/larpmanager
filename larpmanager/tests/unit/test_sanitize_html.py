@@ -49,7 +49,7 @@ class TestSanitizeHtml(BaseTestCase):
         html = (
             '<p style="color:red" onclick="alert(1)">x</p><script>alert(1)</script><a href="javascript:alert(1)">l</a>'
         )
-        assert _sanitize_html(html) == '<p style="color:red;">x</p>alert(1)<a>l</a>'
+        assert _sanitize_html(html) == '<p style="color:red;">x</p><a>l</a>'
 
     def test_style_cannot_break_out_of_attribute(self) -> None:
         """Quotes inside a style value stay escaped within the attribute."""
@@ -81,3 +81,28 @@ class TestSanitizeHtml(BaseTestCase):
         for scheme in ("javascript&colon;", "&#106;avascript:", "java&Tab;script:"):
             with self.subTest(scheme=scheme):
                 assert _sanitize_html(f'<a href="{scheme}alert(1)">l</a>') == "<a>l</a>"
+
+    def test_code_is_removed_with_its_content(self) -> None:
+        """The content of scripts and styles is not shown as text."""
+        assert _sanitize_html("<style>p{color:red}</style><p>a</p><script>if(a<b){}</script>b") == "<p>a</p>b"
+
+    def test_embeds(self) -> None:
+        """Videos and allowed players are kept only on request, any other embedded page is removed."""
+        player = '<iframe src="https://www.youtube.com/embed/abc" width="560" allowfullscreen></iframe>'
+        video = '<video controls width="300"><source src="/media/a.mp4" type="video/mp4"></video>'
+        assert _sanitize_html(player, embeds=True) == player
+        assert _sanitize_html(video, embeds=True) == video
+        assert _sanitize_html(f"a{player}{video}b") == "ab"
+        for src in (
+            "javascript:alert(1)",
+            "https://evil.example/www.youtube.com/embed/abc",
+            "https://www.youtube.com.evil.example/embed/abc",
+            "https://www.youtube.com@evil.example/embed/abc",
+            "data:text/html,x",
+            "/logout/",
+        ):
+            with self.subTest(src=src):
+                html = f'a<iframe src="{src}" srcdoc="x" onload="run()"></iframe>b'
+                assert _sanitize_html(html, embeds=True) == "ab"
+        html = f'{player[:-10]} onload="run()" srcdoc="x"></iframe>'
+        assert "run()" not in _sanitize_html(html, embeds=True)

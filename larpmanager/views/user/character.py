@@ -62,7 +62,7 @@ from larpmanager.models.writing import (
     CharacterStatus,
     get_event_elements,
 )
-from larpmanager.templatetags.show_tags import get_tooltip
+from larpmanager.templatetags.show_tags import get_tooltip, sanitize_html
 from larpmanager.utils.core.base import get_event_context
 from larpmanager.utils.core.common import get_element, get_element_event, get_player_relationship
 from larpmanager.utils.core.exceptions import SignupError
@@ -1127,7 +1127,7 @@ def character_abilities(request: HttpRequest, event_slug: str, character_uuid: s
             "rank": rank,
             "name": ability.name,
             "cost": ability.cost,
-            "descr": ability.get_description or "",
+            "descr": sanitize_html(ability.get_description),
             "prereqs": [p.name for p in ability.prerequisites.all()],
             "system": ability.system.name if multiple_systems else "",
             "creation_only": ability.creation_only,

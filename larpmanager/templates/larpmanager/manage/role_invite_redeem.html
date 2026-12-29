@@ -1,5 +1,5 @@
 {% extends "utils.html" %}
-{% load i18n %}
+{% load i18n show_tags %}
 {% block title %}
     {% trans "Accept role invitation" %}
 {% endblock title %}
@@ -21,7 +21,7 @@
             <br />
             <div class="consent-block">
                 {% if privacy_text %}
-                    <div class="privacy-text">{{ privacy_text | safe }}</div>
+                    <div class="privacy-text">{{ privacy_text | sanitize_html }}</div>
                 {% else %}
                     <p>
                         <i>{% trans "By accepting this invitation, your profile data (name, email, and other information you have provided) will be shared with this organization through the LarpManager platform." %}</i>

@@ -29,6 +29,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from django.urls import reverse
+from django.utils.html import escape
 from django.utils.translation import gettext_lazy as _
 
 from larpmanager.cache.association_text import get_association_text
@@ -50,6 +51,11 @@ if TYPE_CHECKING:
     from django.http import HttpRequest
 
 
+def _join_names(names: list[str]) -> str:
+    """Return the names as a list to be put in a message, which is shown as HTML."""
+    return ", ".join(escape(name) for name in names)
+
+
 def _check_otp_priority(context: dict, actions_data: dict, data_key: str, permission_key: str, role_label: str) -> None:
     """Add a priority listing role members (precomputed in the widget cache) without OTP enabled."""
     names = actions_data.get(data_key, {}).get("names", [])
@@ -59,7 +65,7 @@ def _check_otp_priority(context: dict, actions_data: dict, data_key: str, permis
     _add_priority(
         context,
         _("%(role)s without two-factor authentication (OTP) enabled: %(list)s")
-        % {"role": role_label, "list": ", ".join(names)},
+        % {"role": role_label, "list": _join_names(names)},
         permission_key,
     )
 
@@ -96,7 +102,7 @@ def _exe_pending_approval_actions(context: dict, actions_data: dict) -> None:
         runs_to_conclude = actions_data["past_runs"]["runs"]
         _add_action(
             context,
-            _("Mark as completed: <b>%(list)s</b>.") % {"list": ", ".join(runs_to_conclude)},
+            _("Mark as completed: <b>%(list)s</b>.") % {"list": _join_names(runs_to_conclude)},
             "exe_events",
         )
 
@@ -207,7 +213,8 @@ def _exe_publisher_actions(context: dict, actions_data: dict) -> None:
     if actions_data.get("ildb_unpublished_runs", {}).get("count", 0) > 0:
         _add_action(
             context,
-            _("Publish to ILDB: <b>%(list)s</b>.") % {"list": ", ".join(actions_data["ildb_unpublished_runs"]["runs"])},
+            _("Publish to ILDB: <b>%(list)s</b>.")
+            % {"list": _join_names(actions_data["ildb_unpublished_runs"]["runs"])},
             "exe_events",
         )
     if actions_data.get("ildb_token_expired"):
@@ -216,7 +223,7 @@ def _exe_publisher_actions(context: dict, actions_data: dict) -> None:
         _add_action(
             context,
             _("Not yet on LARP Radar, check description and coordinates: <b>%(list)s</b>.")
-            % {"list": ", ".join(actions_data["radar_unpublished_runs"]["runs"])},
+            % {"list": _join_names(actions_data["radar_unpublished_runs"]["runs"])},
             "exe_events",
         )
 
@@ -368,7 +375,7 @@ def _orga_incomplete_questions_priorities(context: dict, actions_data: dict) -> 
     ):
         incomplete = actions_data.get(key, {})
         if incomplete.get("count", 0) > 0:
-            _add_priority(context, message % {"list": ", ".join(incomplete["names"])}, view)
+            _add_priority(context, message % {"list": _join_names(incomplete["names"])}, view)
 
 
 def _orga_actions_priorities(context: dict, features: dict) -> None:
@@ -468,7 +475,7 @@ def _orga_casting_actions(context: dict, enabled_features: dict[str, Any], actio
             quest_type_names = actions_data["quest_types_without_quests"]["names"]
             _add_priority(
                 context,
-                _("Quest types without quests: %(list)s") % {"list": ", ".join(quest_type_names)},
+                _("Quest types without quests: %(list)s") % {"list": _join_names(quest_type_names)},
                 "orga_quests",
             )
 
@@ -476,7 +483,7 @@ def _orga_casting_actions(context: dict, enabled_features: dict[str, Any], actio
             quest_names = actions_data["quests_without_traits"]["names"]
             _add_priority(
                 context,
-                _("Quests without traits: %(list)s") % {"list": ", ".join(quest_names)},
+                _("Quests without traits: %(list)s") % {"list": _join_names(quest_names)},
                 "orga_traits",
             )
 
@@ -522,7 +529,7 @@ def _orga_exp_actions(context: dict, enabled_features: dict, actions_data: dict)
         ability_type_names = actions_data["ability_types_without_abilities"]["names"]
         _add_priority(
             context,
-            _("Ability types without abilities: %(list)s") % {"list": ", ".join(ability_type_names)},
+            _("Ability types without abilities: %(list)s") % {"list": _join_names(ability_type_names)},
             "orga_exp_abilities",
         )
 
@@ -582,7 +589,7 @@ def _orga_registration_accounting_actions(context: dict, enabled_features: dict[
                 _add_priority(
                     context,
                     _("Some installments have both date and days set (mutually exclusive): %(list)s")
-                    % {"list": ", ".join(installments_names)},
+                    % {"list": _join_names(installments_names)},
                     "orga_registration_installments",
                 )
 
@@ -592,7 +599,7 @@ def _orga_registration_accounting_actions(context: dict, enabled_features: dict[
                 _add_priority(
                     context,
                     _("Some tickets are missing a final installment (0 amount): %(list)s")
-                    % {"list": ", ".join(tickets_names)},
+                    % {"list": _join_names(tickets_names)},
                     "orga_registration_installments",
                 )
 

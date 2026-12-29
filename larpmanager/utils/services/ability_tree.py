@@ -31,6 +31,7 @@ from larpmanager.cache.experience import get_event_exp_exclusives
 from larpmanager.models.experience import AbilityExp
 from larpmanager.models.form import WritingOption
 from larpmanager.models.writing import get_event_elements
+from larpmanager.utils.core.sanitize import _sanitize_html
 from larpmanager.utils.services.experience import (
     _apply_modifier_cost,
     check_available_ability_exp,
@@ -257,7 +258,7 @@ def _ability_node(ability: AbilityExp) -> dict[str, Any]:
         "type_name": ability.typ.name if ability.typ else "",
         "system": ability.system.name,
         "cost": ability.cost,
-        "descr": ability.get_description or "",
+        "descr": _sanitize_html(ability.get_description or "", embeds=True),
         "creation_only": ability.creation_only,
     }
 

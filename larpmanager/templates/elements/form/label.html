@@ -1,4 +1,5 @@
+{% load show_tags %}
 <label id="lbl_{{ field.auto_id }}">
-    {{ field.label | safe }}
+    {{ field.label | sanitize_html }}
     {% if field.field.required and "(*)" not in field.label %}(*){% endif %}
 </label>

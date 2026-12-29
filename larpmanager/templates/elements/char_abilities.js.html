@@ -2,7 +2,7 @@
 {{ exp_calls|json_script:"exp-calls" }}
 <script nonce="{{ csp_nonce }}">
 
-const abilities = {{ available | safe }};
+const abilities = {{ available | script_json }};
 
 // Calls written in uppercase in the ability descriptions, shown with a hover tooltip
 const callDescr = {};
@@ -45,7 +45,7 @@ function wrapCalls(root) {
 window.addEventListener('DOMContentLoaded', function() {
     $('form[enctype="multipart/form-data"]').attr('data-confirm', '{% filter escapejs %}{% trans "Buy the selected ability?" %}{% endfilter %}');
 
-    const typeOrder = {{ type_available | safe }};
+    const typeOrder = {{ type_available | script_json }};
     const typeIds = Object.keys(typeOrder);
 
     let activeType = null;

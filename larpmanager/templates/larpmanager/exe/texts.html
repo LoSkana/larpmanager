@@ -1,5 +1,5 @@
 {% extends "utils.html" %}
-{% load i18n %}
+{% load i18n show_tags %}
 {% block title %}
     {% trans "Texts" %} - {% trans "Organization" %}
 {% endblock title %}
@@ -33,7 +33,7 @@
                     <td>
                         {% if el.default %}<i class="fa-solid fa-check"></i>{% endif %}
                     </td>
-                    <td>{{ el.text | safe | striptags | truncatechars:300 }}</td>
+                    <td>{{ el.text | sanitize_html | striptags | truncatechars:300 }}</td>
                     <td>
                         <a href="{% url 'exe_texts_delete' el.uuid %}"
                            qtip="{% trans "Delete" %}"

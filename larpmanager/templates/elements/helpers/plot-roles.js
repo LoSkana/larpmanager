@@ -33,7 +33,7 @@ window.addEventListener('DOMContentLoaded', function() {
                 <div class="helptext">{{ form.role_help_text }} {1}</div>
             </td>
         </tr>
-        `.format(ch_id, ch_name, charUrl);
+        `.format(ch_id, $('<s>').text(ch_name).html(), charUrl);
 
         $('#main_form table tbody').append(html);
 

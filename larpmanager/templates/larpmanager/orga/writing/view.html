@@ -35,7 +35,7 @@
             {% include "elements/sheet/texts.html" with char=element %}
         {% else %}
             <h2 class="c">{% trans "Presentation" %}</h2>
-            <div class="plot">{{ el.teaser | safe }}</div>
+            <div class="plot">{{ el.teaser | sanitize_html }}</div>
             <h2 class="c">{% trans "Text" %}</h2>
             <div class="plot">{% show_char el.data run 1 %}</div>
         {% endif %}

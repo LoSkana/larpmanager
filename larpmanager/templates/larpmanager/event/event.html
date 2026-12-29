@@ -171,7 +171,7 @@
                         <p class="event-tagline">{{ event.tagline }}</p>
                     </div>
                 {% endif %}
-                {% if event.description %}<div class="event-card">{{ event.description | safe }}</div>{% endif %}
+                {% if event.description %}<div class="event-card">{{ event.description | sanitize_html }}</div>{% endif %}
             </div>
             <div class="event-side">
                 {% if event.cover %}

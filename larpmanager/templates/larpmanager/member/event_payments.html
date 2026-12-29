@@ -9,7 +9,7 @@
 {% block content %}
     <div class="user_resize platform">
         {% if payments_text %}
-            {{ payments_text | safe }}
+            {{ payments_text | sanitize_html }}
             <hr />
         {% endif %}
         <h2>{% trans "Payment summary" %}</h2>

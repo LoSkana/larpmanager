@@ -675,7 +675,7 @@ class TestEasyvereinInvoice(BaseTestCase):
 
         info = get_invoice_display(self._refresh())["payment_info"]
         assert info.startswith(
-            "<p><b>Test Verein</b><br>IBAN DE89 3704 0044 0532 0130 00, BIC COBADEFFXXX</p>alert(1)"
+            "<p><b>Test Verein</b><br>IBAN DE89 3704 0044 0532 0130 00, BIC COBADEFFXXX</p>"
             f'<p>Ref {self.number(1)}</p><table><tr><td style="vertical-align: top;"><img class="epc-qr"'
         )
         assert info.endswith('<td valign="top">Scan</td></tr></table>')

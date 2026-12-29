@@ -90,7 +90,7 @@
 
 {% endif %}
 {% if form.country_subdivisions_map %}
-    var countrySubdivisions = {{ form.country_subdivisions_map | safe }};
+    var countrySubdivisions = {{ form.country_subdivisions_map | script_json }};
 
     function province_update() {
         let countryCode = $('#id_residence_address_0').val();

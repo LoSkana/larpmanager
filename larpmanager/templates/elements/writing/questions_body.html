@@ -44,7 +44,7 @@
                 {% if que.typ == "progress" %}
                     {% include "elements/show_progress.html" with el=el %}
                 {% elif que.typ == "title" %}
-                    {{ el.title | safe | striptags }}
+                    {{ el.title | striptags }}
                 {% elif que.typ == "assigned" %}
                     {% if el.assigned_id %}{{ assigned|get:el.assigned_id }}{% endif %}
                 {% elif que.typ == "faction" %}
