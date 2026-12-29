@@ -1,10 +1,10 @@
-{% load i18n show_tags %}
+{% load i18n %}
 <script nonce="{{ csp_nonce }}">
 var casting_max = {{ casting_max }};
 var casting_min = {{ casting_min }};
-var factions_dict = {{ factions_json | script_json }};
-var choices_dict = {{ choices | script_json }};
-var already = {{ already | script_json }};
+var factions_dict = {{ factions_json | safe }};
+var choices_dict = {{ choices | safe }};
+var already = {{ already | safe }};
 
 var all_chars = [];
 (function() {
