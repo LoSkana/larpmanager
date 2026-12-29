@@ -221,14 +221,17 @@ def get_context_member(request: HttpRequest, context: dict) -> None:
     context["is_staff"] = request.user.is_staff
 
 
-def is_shuttle(request: HttpRequest) -> bool:
-    """Check if the requesting user is a shuttle operator for the association."""
+def is_shuttle(request: HttpRequest, context: dict) -> bool:
+    """Check if the user is shuttle staff: any member with a role in the association, or listed as operator."""
     # Check if user has an associated member profile
     if not hasattr(request.user, "member"):
         return False
 
+    if context.get("association_role"):
+        return True
+
     # Verify user is in association's shuttle operators list
-    return request.user.member.id in request.association.get("shuttle", {})
+    return request.user.member.id in request.association.get("shuttle", [])
 
 
 def update_payment_details(context: dict) -> None:
