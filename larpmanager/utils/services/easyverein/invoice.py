@@ -313,11 +313,14 @@ def _build_invoice_items(registration: Registration, association_id: int) -> lis
             }
         )
 
-    choices = RegistrationChoice.objects.filter(
-        registration=registration,
-        question__typ__in=[BaseQuestionType.SINGLE, BaseQuestionType.MULTIPLE],
-        option__price__gt=0,
-    ).select_related("question", "option")
+    choices = (
+        RegistrationChoice.objects.filter(
+            registration=registration,
+            question__typ__in=[BaseQuestionType.SINGLE, BaseQuestionType.MULTIPLE],
+        )
+        .exclude(option__price=0)
+        .select_related("question", "option")
+    )
     items.extend(
         {
             "key": f"option:{choice.option.uuid}",
@@ -339,6 +342,8 @@ def _build_invoice_items(registration: Registration, association_id: int) -> lis
         }
         for question, unit_price, quantity in get_registration_quantities(registration)
     )
+
+    items = _cap_option_discounts(items, _decimal(registration.surcharge))
 
     if not registration.redeem_code:
         # As the registration fee, the total is never negative: discounts deduct at most what is left
@@ -366,6 +371,24 @@ def _build_invoice_items(registration: Registration, association_id: int) -> lis
     items.extend(_balance_items(registration, association_id, _items_total(items)))
 
     return [{**defaults, **item} for item in items]
+
+
+def _cap_option_discounts(items: list[dict], surcharge: Decimal) -> list[dict]:
+    """Keep option discounts from reducing the invoice below zero."""
+    available = sum((_item_amount(item) for item in items if item["unitPrice"] > 0), surcharge)
+    capped = []
+    for item in items:
+        amount = _item_amount(item)
+        if amount < 0:
+            deduction = min(-amount, max(available, Decimal(0)))
+            if not deduction:
+                continue
+            available -= deduction
+            if deduction < -amount:
+                item["quantity"] = 1
+                item["unitPrice"] = -float(deduction)
+        capped.append(item)
+    return capped
 
 
 def _balance_items(registration: Registration, association_id: int, remaining: Decimal) -> list[dict]:

@@ -1699,6 +1699,11 @@ class OrgaRegistrationOptionForm(BaseModelForm):
         question = self.params.get("question")
         if question and question.applicable != RegistrationQuestionApplicable.REGISTRATION:
             self.delete_field("price")
+        if question and (
+            question.applicable != RegistrationQuestionApplicable.REGISTRATION
+            or question.typ not in (BaseQuestionType.SINGLE, BaseQuestionType.MULTIPLE)
+        ):
+            self.delete_field("default")
 
         # Ranking options are ordered, not selected: no price nor availability limit
         if question and question.typ == RegistrationQuestionType.RANKING:
@@ -1709,6 +1714,22 @@ class OrgaRegistrationOptionForm(BaseModelForm):
         """Treat blank price as 0."""
         value = self.cleaned_data.get("price")
         return value if value is not None else 0
+
+    def clean_default(self) -> bool:
+        """Keep the defaults within the question's selection limit."""
+        value = self.cleaned_data["default"]
+        question = self.params.get("question")
+        if value and question:
+            others = RegistrationOption.objects.filter(question=question, default=True).exclude(pk=self.instance.pk)
+            if question.typ == BaseQuestionType.SINGLE and others.exists():
+                raise ValidationError(_("Only one option can be the default for a single choice question"))
+            if (
+                question.typ == BaseQuestionType.MULTIPLE
+                and question.max_length
+                and others.count() >= question.max_length
+            ):
+                raise ValidationError(_("The number of defaults cannot exceed the maximum number of selections"))
+        return value
 
     def clean_max_available(self) -> int:
         """Treat blank max_available as 0."""

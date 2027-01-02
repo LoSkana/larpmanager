@@ -383,10 +383,7 @@ def init_form_submitted(context: dict, form: object, request: HttpRequest, regis
     """
     context["submitted"] = request.POST.dict()
     if hasattr(form, "questions"):
-        for question in form.questions:
-            if question["id"] in form.singles:
-                # Use question["uuid"] for form field keys (internal form processing)
-                context["submitted"][get_question_key(question)] = str(form.singles[question["id"]].option.uuid)
+        _init_submitted_questions(context, form)
 
     if registration:
         if registration.ticket_id:
@@ -401,6 +398,15 @@ def init_form_submitted(context: dict, form: object, request: HttpRequest, regis
 
     if not context["submitted"].get("ticket") and hasattr(form, "initial") and form.initial.get("ticket"):
         context["submitted"]["ticket"] = str(form.initial["ticket"])
+
+
+def _init_submitted_questions(context: dict, form: Any) -> None:
+    for question in form.questions:
+        key = get_question_key(question)
+        if question["id"] in form.singles:
+            context["submitted"][key] = str(form.singles[question["id"]].option.uuid)
+        elif not form.is_bound and form.initial.get(key):
+            context["submitted"][key] = form.initial[key]
 
 
 def _warn_expired_discounts(request: HttpRequest, context: dict) -> None:

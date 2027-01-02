@@ -21,7 +21,6 @@ When opt is None, renders the blank row used as the "new option" template.
         <td class="io-col-num">
             <input type="number"
                    name="price"
-                   min="0"
                    step="0.01"
                    value="{% if opt %}{{ opt.price|stringformat:'g' }}{% endif %}"
                    placeholder="0" />
@@ -66,7 +65,11 @@ When opt is None, renders the blank row used as the "new option" template.
                            name="default"
                            class="checkbox_single"
                            {% if opt and opt.default %}checked{% endif %} />
-                    <span class="helptext">{% trans "Assigned automatically when the participant cannot answer the question" %}</span>
+                    {% if inline_cfg.show_price %}
+                        <span class="helptext">{% trans "Preselect this option for new registrations" %}</span>
+                    {% else %}
+                        <span class="helptext">{% trans "Assigned automatically when the participant cannot answer the question" %}</span>
+                    {% endif %}
                     <span class="io-error-msg" data-field="default"></span>
                 </div>
             {% endif %}

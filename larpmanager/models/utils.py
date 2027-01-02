@@ -132,7 +132,7 @@ def get_option_form_text(option: dict, currency_symbol: str | None = None, event
     formatted_text = name
 
     # Append formatted price with currency symbol if applicable
-    if price and ((isinstance(price, Decimal) and price > 0) or (isinstance(price, (int, float)) and price > 0)):
+    if price and isinstance(price, (Decimal, int, float)):
         if not currency_symbol and event_association:
             currency_symbol = event_association.get_currency_symbol()
         if currency_symbol:

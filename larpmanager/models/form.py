@@ -863,8 +863,13 @@ class RegistrationOption(UuidMixin, OrderMixin, BaseModel):
         decimal_places=2,
         default=0,
         verbose_name=_("Price"),
-        help_text=_("Optional - Amount added to the registration fee if selected (0 = no extra cost)"),
-        validators=[MinValueValidator(0)],
+        help_text=_("Amount added to the registration fee if selected; a negative amount reduces the fee"),
+    )
+
+    default = models.BooleanField(
+        default=False,
+        verbose_name=_("Default"),
+        help_text=_("Preselect this option for new registrations"),
     )
 
     max_available = models.IntegerField(

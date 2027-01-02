@@ -18665,3 +18665,15 @@ msgstr ""
 " während der Veranstaltung nicht darauf stoßen wirst, aber wir werden "
 "sicherstellen, dass sie nicht Teil deiner Hauptquests sind). Lass das Feld "
 "leer, wenn du nichts zu berichten hast!"
+
+msgid "Amount added to the registration fee if selected; a negative amount reduces the fee"
+msgstr "Betrag, der bei Auswahl zum Anmeldepreis addiert wird; ein negativer Betrag reduziert den Preis"
+
+msgid "Preselect this option for new registrations"
+msgstr "Diese Option bei neuen Anmeldungen vorauswählen"
+
+msgid "Only one option can be the default for a single choice question"
+msgstr "Bei einer Einzelauswahl kann nur eine Option voreingestellt sein"
+
+msgid "The number of defaults cannot exceed the maximum number of selections"
+msgstr "Die Anzahl der Voreinstellungen darf die maximale Anzahl auswählbarer Optionen nicht überschreiten"

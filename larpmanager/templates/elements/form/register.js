@@ -45,7 +45,7 @@ var submitted = {{ submitted | script_json }};
 
  // currency symbol escaped, so symbols like "$" are not read as regex anchors
  var currency_regex = '{{ currency_symbol|escapejs }}'.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
- var price_regex = new RegExp('(\\d+(?:\\.\\d+)?)' + currency_regex, 'g');
+ var price_regex = new RegExp('(-?\\d+(?:\\.\\d+)?)' + currency_regex, 'g');
 
  function get_price(s) {
      found = s.match(price_regex);
