@@ -323,6 +323,20 @@ class TestEasyvereinInvoice(BaseTestCase):
         options = [(item["title"], item["unitPrice"]) for item in items if item["title"].startswith("Extras")]
         assert options == [("Extras: Meals", 30.0), ("Extras: Bed", 15.0)]
 
+    def test_discount_option_invoice_matches_fee_and_is_capped(self) -> None:
+        event = self.run.event
+        question = RegistrationQuestion.objects.create(event=event, typ="s", name="Sleeping", order=1)
+        option = RegistrationOption.objects.create(event=event, question=question, name="Home", price=-20)
+        RegistrationChoice.objects.create(registration=self.registration, question=question, option=option)
+        for price, expected in ((-20, 190), (-500, 0)):
+            option.price = price
+            option.save()
+            registration = self._refresh()
+            items = build_invoice_items(registration, self.association.id)
+            total = sum(Decimal(str(item["unitPrice"])) * item["quantity"] for item in items)
+            assert total == get_registration_iscr(registration) == expected
+            assert any(item["key"] == f"option:{option.uuid}" and item["unitPrice"] < 0 for item in items)
+
     def test_issue_invoice_once(self) -> None:
         """A guest gets a contact and one invoice; an unchanged registration is not invoiced again."""
         sync_registration_invoice(self.registration.id)

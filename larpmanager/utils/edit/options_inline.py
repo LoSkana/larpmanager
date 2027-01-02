@@ -37,6 +37,7 @@ from larpmanager.models.form import (
     QuestionApplicable,
     RegistrationOption,
     RegistrationQuestion,
+    RegistrationQuestionApplicable,
     WritingOption,
     WritingQuestion,
     _get_writing_mapping,
@@ -138,7 +139,12 @@ def inline_options_config(context: dict, permission: str) -> dict[str, Any]:
             "show_max": True,
             "show_requirements": False,
             "show_tickets": False,
-            "show_default": False,
+            "show_default": any(
+                isinstance(context.get(key), RegistrationQuestion)
+                and context[key].typ in (BaseQuestionType.SINGLE, BaseQuestionType.MULTIPLE)
+                and context[key].applicable == RegistrationQuestionApplicable.REGISTRATION
+                for key in ("question", "el")
+            ),
         }
 
     # Secondary (expandable) row is needed when there is more than the name to edit

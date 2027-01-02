@@ -53,3 +53,22 @@ def test_user_register_option_price(pw_page: Any) -> None:
     page.locator(f"#id_que_{question.uuid}").get_by_text("2", exact=True).click()
     page.get_by_role("button", name="Continue").click()
     expect_normalized(page, page.locator("#riepilogo"), "115€")
+
+
+def test_default_and_discount_option(pw_page: Any) -> None:
+    """The preselected bed is included, and choosing home reduces the displayed total."""
+    page, live_server, _ = pw_page
+    event = Event.objects.get(slug="test")
+    RegistrationTicket.objects.filter(event=event).update(price=75)
+    question = RegistrationQuestion.objects.create(event=event, typ="s", name="Sleeping", order=50)
+    RegistrationOption.objects.create(event=event, question=question, name="Bed", default=True, order=1)
+    RegistrationOption.objects.create(event=event, question=question, name="Home", price=-20, order=2)
+
+    login_orga(page, live_server)
+    go_to(page, live_server, "/test/register")
+    _wait_lm_ready(page)
+    field = page.locator(f"#id_que_{question.uuid}")
+    assert field.get_by_label("Bed").is_checked()
+    field.get_by_text("Home", exact=True).click()
+    page.get_by_role("button", name="Continue").click()
+    expect_normalized(page, page.locator("#riepilogo"), "55€")

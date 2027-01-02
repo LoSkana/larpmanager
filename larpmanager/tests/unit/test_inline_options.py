@@ -81,6 +81,40 @@ class TestInlineOptionsEndpoints(BaseTestCase):
         assert option.price == 10
         assert option.question_id == question.id
 
+    def test_discount_and_default_can_be_saved(self) -> None:
+        question = self._question()
+        response = self._call(
+            options_inline_save,
+            {"question_uuid": str(question.uuid), "name": "Home", "price": "-25", "default": "1"},
+        )
+        assert response.status_code == 200
+        option = RegistrationOption.objects.get(uuid=json.loads(response.content)["option"]["uuid"])
+        assert option.price == -25
+        assert option.default
+
+    def test_single_choice_rejects_a_second_default(self) -> None:
+        question = self._question()
+        RegistrationOption.objects.create(event=self.get_event(), question=question, name="Bed", default=True)
+        response = self._call(
+            options_inline_save,
+            {"question_uuid": str(question.uuid), "name": "Home", "default": "1"},
+        )
+        assert response.status_code == 400
+        assert "default" in json.loads(response.content)["errors"]
+
+    def test_multiple_choice_defaults_respect_the_limit(self) -> None:
+        question = self._question()
+        question.typ = "m"
+        question.max_length = 1
+        question.save()
+        RegistrationOption.objects.create(event=self.get_event(), question=question, name="Bed", default=True)
+        response = self._call(
+            options_inline_save,
+            {"question_uuid": str(question.uuid), "name": "Tent", "default": "1"},
+        )
+        assert response.status_code == 400
+        assert "default" in json.loads(response.content)["errors"]
+
     def test_inline_save_partial_update_keeps_other_fields(self) -> None:
         question = self._question()
         option = RegistrationOption.objects.create(

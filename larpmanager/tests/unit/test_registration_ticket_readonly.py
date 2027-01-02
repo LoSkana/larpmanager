@@ -142,6 +142,34 @@ class TestRegistrationTicketReadonly(BaseTestCase):
         form.is_valid()
         assert form.cleaned_data.get(key) == str(hotel.uuid)
 
+    def test_registration_option_defaults_only_apply_to_new_registrations(self) -> None:
+        question, hotel, camping = self.question_with_options(event=self.event)
+        hotel.default = True
+        hotel.save()
+        key = f"que_{question.uuid}"
+        form = RegistrationForm(context=self._context())
+        assert form.initial[key] == str(hotel.uuid)
+        registration = self.create_registration(member=self.member, run=self.run, ticket=self.standard)
+        form = RegistrationForm(context=self._context(), instance=registration)
+        assert key not in form.initial
+        RegistrationChoice.objects.create(question=question, option=camping, registration=registration)
+        form = RegistrationForm(context=self._context(), instance=registration)
+        assert form.initial[key] == str(camping.uuid)
+
+    def test_multiple_options_can_be_preselected(self) -> None:
+        question, hotel, camping = self.question_with_options(
+            event=self.event, typ=BaseQuestionType.MULTIPLE, status=QuestionStatus.OPTIONAL
+        )
+        hotel.default = camping.default = True
+        hotel.save()
+        camping.save()
+        form = RegistrationForm(context=self._context())
+        assert set(form.initial[f"que_{question.uuid}"]) == {str(hotel.uuid), str(camping.uuid)}
+
+        form = RegistrationForm(data={"ticket": str(self.standard.uuid)}, context=self._context())
+        form.is_valid()
+        assert form.cleaned_data[f"que_{question.uuid}"] == []
+
     def test_locked_question_without_answer(self) -> None:
         """A locked question added after the registration was saved can still be answered once."""
         registration = self.create_registration(member=self.member, run=self.run, ticket=self.standard)

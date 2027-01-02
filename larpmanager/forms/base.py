@@ -55,6 +55,7 @@ from larpmanager.models.form import (
     RegistrationChoice,
     RegistrationOption,
     RegistrationQuestion,
+    RegistrationQuestionApplicable,
     RegistrationQuestionType,
     WritingQuestionType,
     get_min_length_types,
@@ -872,7 +873,7 @@ class BaseRegistrationForm(BaseModelFormRun):
             if self._use_inline_widgets_v20:
                 price = option.get("price", 0) if isinstance(option, dict) else getattr(option, "price", 0)
                 price_text = None
-                if price and price > 0 and cs:
+                if price and cs:
                     price_text = f"{decimal_to_str(price)}{cs}"
                 metadata[option_uuid] = {
                     "name": option["name"] if isinstance(option, dict) else option.name,
@@ -1771,6 +1772,8 @@ class BaseRegistrationForm(BaseModelFormRun):
             # Only set initial value if the option is still available in the current context
             if any(choice[0] == option_uuid_str for choice in available_choices):
                 self.initial[field_key] = option_uuid_str
+        else:
+            self._init_single_default(field_key, question, available_choices, is_field_active=is_field_active)
 
     def init_multiple(
         self,
@@ -1857,6 +1860,34 @@ class BaseRegistrationForm(BaseModelFormRun):
                 if selected_choice.option and str(selected_choice.option.uuid) in available_choice_uuids
             ]
             self.initial[field_key] = initial_option_uuids
+        elif self._registration_defaults_allowed(question, is_field_active=is_field_active):
+            self.initial[field_key] = self._available_registration_defaults(question, available_choices)
+
+    def _registration_defaults_allowed(self, question: dict, *, is_field_active: bool) -> bool:
+        return (
+            self.option_class is RegistrationOption
+            and question.get("applicable") == RegistrationQuestionApplicable.REGISTRATION
+            and not self.instance.pk
+            and not self.is_bound
+            and is_field_active
+        )
+
+    def _init_single_default(
+        self, field_key: str, question: dict, choices: list[tuple], *, is_field_active: bool
+    ) -> None:
+        if self._registration_defaults_allowed(question, is_field_active=is_field_active):
+            defaults = self._available_registration_defaults(question, choices)
+            if defaults:
+                self.initial[field_key] = defaults[0]
+
+    def _available_registration_defaults(self, question: dict, choices: list[tuple]) -> list[str]:
+        available = {str(value) for value, _label in choices}
+        unavailable = self.unavail.get(question["uuid"], self.unavail.get(str(question["uuid"]), []))
+        return [
+            str(option["uuid"])
+            for option in question.get("options", [])
+            if option.get("default") and str(option["uuid"]) in available and str(option["uuid"]) not in unavailable
+        ]
 
     def reorder_field(self, field_name: str) -> None:
         """Move field to end of fields dictionary."""
